@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/cc.css" />
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+
+
+	<style type="text/css">
+		.txt{padding: 4px 0;text-indent:4px;}
+		.awsui-select{width:100%;}
+	</style>
+	<title>数据库连接配置</title>
+	<script type="text/javascript">
+		$(document).ready(function(){
+
+
+			//select2处理
+			var sw ="100%";
+			var selectopt = {
+				width: sw
+			}
+			$("#serviceName").select2(selectopt);
+			var selectopt = {
+				width: sw
+			}
+			$("#portName").select2(selectopt);
+			var selectopt = {
+				width: sw
+			}
+			$("#operate").select2(selectopt);
+			var selectopt = {
+				width: sw
+			}
+			$("#policy").select2(selectopt);
+
+			//页面高度处理
+			var contentH = $(window).height() - $(".ccinfo-content-panel").offset().top - $(".commonpage-bottom-toolbar").height();
+			$(".ccinfo-content-panel").height(contentH);
+
+			$(".cancelccinfobtn").off("click").on("click",function(){
+				var that = window.top;
+				var w = $(window.parent.window).width();
+				that.$(".awsui-sidebar").animate({
+					'right': '-' + w + 'px'
+				}, 1000);
+				that.$.mask("close");
+		    });
+
+
+			$(".ccAdd").off("click").on("click",function(){
+				saveStore();
+			});
+
+
+			$(".cc-soap-server").off("click").on("click",function(){
+				genClientJar();
+			});
+
+			var debugOpt ={
+				swheight:20
+			};
+			var onsw = $(".js-switch-on").switchButton(debugOpt);
+			onsw.changeStatus(<#debug>);
+			$("#sid").val(parent.sid);
+
+		});
+		function initGroupEditor(){
+			awsui.ajax.request({
+				url: './w',
+				method: 'POST',
+				data: {
+					cmd: "CONSOLE_I_CC_DESIGN_GROUP",
+					sid: parent.sid,
+					type :'<#type>'
+				},
+				success: function(source){
+					$("#group").combobox({
+						width: 320,
+						multiple: false,
+						listHeight: 120,
+						editable: true,
+						source: awsui.decode(source)
+					});
+				}
+			})
+		}
+		function initLoad(){
+			FrmDialog.open({
+				title: "资源浏览",
+				width: 600,
+				height: 250,
+				url: "./w",
+				data: {
+					sid: parent.sid,
+					cmd: 'CONSOLE_I_CC_DESIGN_DETAIL_WS',
+					uuid: '<#id>'
+				}
+			});
+		}
+
+		function genClientJar(){
+			$.simpleAlert("正在处理，请稍候...", "info", "no");
+			awsui.ajax.request({
+				url: './jd',
+				alert : false,
+				method: 'POST',
+				data: {
+					cmd: "CONSOLE_I_CC_DESIGN_WS_GEN_CLIENTJAR",
+					sid: parent.sid,
+					id: '<#id>'
+					//pkg:pkg
+				},
+				success:function(r){
+					var msg = r.data != null && r.data.desc != null ? r.data.desc : r.msg;
+					$.simpleAlert(msg, r.result, "no");
+				}
+			})
+			var options = {
+				title : "设置",
+				content:"包(-p)：<input id='pkg'/>",
+				type:"alert",
+				onConfirm: function(){
+					var pkg = $("#pkg").val();
+				}
+			};
+			//$.confirm(options);
+		}
+
+		function serviceChange(sv){
+			if (sv !== "") {
+				awsui.ajax.request({
+					url: './w',
+					method: 'POST',
+					data: {
+						cmd: "CONSOLE_I_CC_DESIGN_WS_PORTINFO",
+						sid: parent.sid,
+						id: '<#id>',
+						sv: sv
+					},
+					success: function(msg){
+						$("#ptd").html("");
+						$("#ptd").html(msg);
+						//$("#portName").customSelect();
+						//$("#portName").addClass("hasCustomSelect").addClass("awsui-ux-title");
+
+
+						var scrollBarW= scrollbarWidth();
+						var sw = $(".nametdcls").width();
+						var selectopt = {
+							width: sw
+						}
+						$("#portName").select2(selectopt);
+					}
+				})
+			}
+
+		}
+		function portChange(p){
+			if (p != "" && $("#serviceName").val() != "") {
+				awsui.ajax.request({
+					url: './w',
+					method: 'POST',
+					data: {
+						cmd: "CONSOLE_I_CC_DESIGN_WS_OPERATEINFO",
+						sid: parent.sid,
+						id: '<#id>',
+						sv: $("#serviceName").val(),
+						p: p
+					},
+					success: function(msg){
+						$("#otd").html("");
+						$("#otd").html(msg);
+						//$("#operate").customSelect();
+						//$("#operate").addClass("hasCustomSelect").addClass("awsui-ux-title");
+
+						var scrollBarW= scrollbarWidth();
+						var sw = $(".nametdcls").width();
+						var selectopt = {
+							width: sw
+						}
+						$("#operate").select2(selectopt);
+					}
+				})
+
+			}
+		}
+		function testConnect(){
+			var url = "./w?cmd=CONSOLE_I_CC_DESIGN_SIMULATE_WS&sid=" + parent.sid + "&id=<#id>";
+			$('#addModelIframe').attr('src',url)
+			$('#addModel-dialog').attr('title',"模拟")
+			$("#addModel-dialog").dialog();
+			$(".content-wrap").css("height","317px");
+		}
+		//保存 zhangmeng
+		function saveStore(){
+			if ($("#name").val() == "") {
+				$.simpleAlert("[名称]不允许为空", "info");
+				return;
+			}
+			if ($("#wsdlUrl").val() == "") {
+				$.simpleAlert("[服务WSDL]不允许为空", "info");
+				return;
+			}
+			if ($("#serviceName").val() == "") {
+				$.simpleAlert("[服务]不允许为空", "info");
+				return;
+			}
+			if ($("#portName").val() == "") {
+				$.simpleAlert("[端口]不允许为空", "info");
+				return;
+			}
+			if ($("#operate").val() == "") {
+				//$.simpleAlert("[操作]不允许为空", "info");
+				//return;
+			}
+			var cf = {
+				serviceName : $("#serviceName").val(),
+				portName : $("#portName").val(),
+				operate : $("#operate").val(),
+				icon : $("#icon").val(),
+				wsdlUrl : $("#wsdlUrl").val(),
+				policy : $("#policy").val(),
+				SEI : $("#SEI").val(),
+				isManaged : $("#managed").prop("checked")
+			};
+			if(window.getExtendProps){
+				var ext = getExtendProps();
+				if(ext===false){
+					return;
+				}
+				if (ext != null && ext != "") {
+					cf.extprops = ext;
+				}
+			}
+			awsui.ajax.request({
+				url : './jd',
+				method : 'POST',
+				data : {
+					sid : $("#sid").val(),
+					cmd : 'CONSOLE_I_CC_WS_BASE_SAVE',
+					id : $("#id").val(),
+					debug : $("#debug").prop("checked"),
+					name : $("#name").val(),
+					group : $("#group").val(),
+					properties : awsui.encode(cf)
+				},ok:function(r) {
+					var that = parent;
+					var rightContentFrames = window.top.$("#frmMain").find(".content-right-content-frames[tit=cc]");
+					that = rightContentFrames[0].contentWindow;
+					that.loadCcDataList("refresh");
+ 				},
+				err:function(r){
+
+					$.simpleAlert("server error", "error");
+				}
+			});
+		}
+	</script>
+</head>
+<body>
+<form action="./w" method=post id = frmMain name=frmMain>
+	<div class="ccinfo-content-panel">
+		<table class="awsui-ux">
+			<tbody><tr><td>
+				<fieldset>
+					<legend>基本信息</legend>
+					<table class="awsui-ux">
+						<!--<colgroup>
+							<col class="awsui-ux-title" style = "width:210px;">
+							<col class="awsui-input">
+						</colgroup>-->
+						<tr>
+							<td class='awsui-ux-title nametdcls' colspan='2'><span class='ccrequired'>名称</span></td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/>
+							</td>
+						</tr>
+
+						<!--<tr>
+							<td class='awsui-ux-title'>名称</td>
+							<td class='required'><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>WSDL地址</span></td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="wsdlUrl" id="wsdlUrl" class="awsui-input" value = "<#wsdlUrl>"/>
+							</td>
+						</tr>
+						<!--<tr>
+							<td class='awsui-ux-title'>WSDL地址</td>
+							<td class='required'>
+								<input type="text" name="wsdlUrl" id="wsdlUrl" class="awsui-input" value = "<#wsdlUrl>"/>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>Service Name(服务)</span></td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<#serviceName>
+							</td>
+						</tr>
+						<!--<tr>
+							<td  class='awsui-ux-title'>Service Name(服务)</td>
+							<td class="required">
+								<#serviceName>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>Port Name(端口)</span></td>
+						</tr>
+						<tr>
+							<td colspan='2' id = "ptd">
+								<#portName>
+							</td>
+						</tr>
+						<!--<tr>
+							<td  class='awsui-ux-title'>Port Name(端口)</td>
+							<td id = "ptd" class="required">
+								<#portName>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>Operation Name(操作)</td>
+						</tr>
+						<tr>
+							<td colspan='2' id = "otd">
+								<#operate>
+							</td>
+						</tr>
+
+						<!--<tr>
+							<td  class='awsui-ux-title'>Operation Name(操作)</td>
+							<td id = "otd">
+								<#operate>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>服务接口(SEI)</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="SEI" id="SEI" class="awsui-input" value = "<#SEI>" placeholder="用于服务代理／服务任务等场景需要提供"/>
+							</td>
+						</tr>
+						<!--<tr>
+							<td  class='awsui-ux-title'>服务接口(SEI)</td>
+							<td>
+								<input type="text" name="SEI" id="SEI" class="awsui-input" value = "<#SEI>" placeholder="用于服务代理／服务任务等场景需要提供"/>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>访问策略</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<#policy>
+							</td>
+						</tr>
+						<!--<tr>
+							<td  class='awsui-ux-title'>访问策略</td>
+							<td id = "otd">
+								<#policy>
+							</td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>图标信息</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="icon" id="icon" class="awsui-input" value = "<#icon>"/>
+							</td>
+						</tr>
+						<!--<tr>
+							<td class="awsui-ux-title">图标信息</td>
+							<td><input type="text" name="icon" id="icon" class="awsui-input" value = "<#icon>"/></td>
+						</tr>-->
+						<!--<tr style="display:none;">
+							<td  class='awsui-ux-title'>分组</td>
+							<td><input type="text" name="group" id="group" class="awsui-input" value = "<#group>" /></td>
+						</tr>-->
+					</table>
+				</fieldset>
+			</td></tr>
+			<#ExtendProperties>
+			<tr><td>
+				<fieldset>
+					<legend>运行</legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'  style = "width:180px;">出站日志</td>
+							<td align="left"><input id='debug' type="checkbox" class="js-switch-on" checked="checked"></td>
+						</tr>
+					</table>
+				</fieldset>
+			</td></tr>
+			<tr class="managedInfoUx"><td>
+				<#managedInfo>
+			</td></tr>
+			</tbody></table>
+
+	</div>
+
+
+	
+	
+	<input type="hidden" name="cmd" id="cmd" value = "CONSOLE_I_CC_WS_BASE"/>
+	<input type="hidden" name="type" id="type" value = "<#type>"/>
+	<input type="hidden" name="id" id="id" value = "<#id>"/>
+	<input type="hidden" name="appId" id="appId" value = "<#appId>"/>
+	<input type="hidden" name="sid" id="sid"/>
+</form>
+<div class="commonpage-bottom-toolbar" style="">
+	<!--<div class="jobidpanel" style="display:none;"></div>-->
+	<div class="button ccleftbtn cc-soap-server">生成服务客户端</div>
+	<div class="button cancelccinfobtn cccancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue  ccsavebtn saveccinfobtn ccAdd" >保存</button>
+</div>
+<div id="addModel-dialog" title="" style="width:700px;height:350px;display:none;">
+	<iframe name="addModelIframe" id="addModelIframe" frameborder=0 style="width:100%;height:90%;" src=''>
+	</iframe>
+</div>
+</body>
+</html>

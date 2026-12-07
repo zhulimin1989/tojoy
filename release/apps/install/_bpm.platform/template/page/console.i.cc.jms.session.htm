@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<title>会话定义</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.jms.session.js"></script>
+<script type="text/javascript">
+	var jmsId = "<#jmsId>";
+	var sid = "<#sid>";
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain id = "frmMain">
+<div class="awsui-toolbar">
+    <a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-add"></span><span class="title">保存</span></a>
+</div>
+  <div style="padding:26px 0px 0px 0px;"></div>
+  <div  width = "100%">
+  <fieldset class="awsui-ux">
+ 			<legend>会话信息</legend>
+  <table class="awsui-ux">
+	 	<tr> 
+             <td class='awsui-ux-title'>事务支持</td>
+             <td colspan=2><#transacted></td>
+        </tr>
+        <tr> 
+            <td class='awsui-ux-title'>消息确认类型</td>
+            <td colspan=2><#acknowledgeMode></td>
+        </tr>
+  </table>
+  </fieldset>
+  </div>
+<input type=hidden name=sid value = "<#sid>">
+<input type=hidden name=cmd>
+<input type=hidden name='id' id='id' value='<#id>'> 
+</form>
+</body>
+</html>

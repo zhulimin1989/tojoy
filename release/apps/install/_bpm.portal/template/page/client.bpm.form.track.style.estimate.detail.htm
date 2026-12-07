@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>流程跟踪</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<style>
+			.sideTop {
+				background-color: #39A773;
+				height: 44px;
+				padding-top: 8px;
+				font-size: 20px;
+				vertical-align: top;
+				color: #F3F3F3;
+				padding-left: 6px;
+			}
+			.infoTop {
+				font-size: 16px;
+				padding: 10px;
+			}
+			.centerDiv {
+				padding: 0px;
+			}
+			.node {
+				padding: 5px;
+				width: 76px;
+				display: inline-block;
+				text-align: center;
+			}
+			.node .usernametext {
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				font-size: 13px;
+				text-align: center;
+			}
+			.photo {
+			}
+			.photo img {
+				height: 55px;
+				width: 55px;
+			}
+
+			.no-participants {
+				padding: 10px;
+			}
+			.divbottom {
+				font-size: 16px;
+				padding: 10px;
+				position: absolute;
+				color: red;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="sideTop">
+			<#nodeName>
+		</div>
+		<div class="infoTop">
+			任务执行人预判如下:
+		</div>
+		<form name="frmMain" method="post" >
+			<div class="centerDiv">
+				<#nodes>
+			</div>
+			<div class="divbottom">
+				预判结果仅供参考，以实际业务发生为准。
+			</div>
+			<#sid>
+		</form>
+	</body>
+</html>

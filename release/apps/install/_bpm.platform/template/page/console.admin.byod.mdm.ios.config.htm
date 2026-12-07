@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+
+<body>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+<script type="text/javascript">
+
+var lastCheck = new Date().getTime();
+var checkTimer = function() {
+  var check = new Date().getTime();
+  // 检测异常中断. 当从Safari跳转到安装配置文件界面时,timer会暂停
+  if (check - lastCheck > 1000) {
+    window.location.href='byod.portal://';
+    return;
+  }
+
+  lastCheck = check;
+  setTimeout(checkTimer, 50);
+}
+
+$(function() {
+ checkTimer();
+  window.location.href = "<#profile>";
+});
+
+</script>
+</body>
+</html>

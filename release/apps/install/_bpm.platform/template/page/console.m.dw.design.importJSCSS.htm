@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 引入外部的文件或文件 = "<I18N#引入外部的文件或文件>";
+			var 保存成功 = "<I18N#保存成功>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title><I18N#设计器></title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <!--语法高亮-->
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        <script src="../commons/js/awsui.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.importJSCSS.js"></script>
+        <style>
+            .blackCodeScreen {
+				position :inherit;
+                background-color:#282828;
+            }
+        </style>
+    </head>
+    <body style="overflow: hidden;">
+        <form action="./w" method="post" name="frmMain">
+            <div id="headDiv" style="padding:10px">
+                <div class="blackCodeScreen">
+                    <div class="jtitle">
+                        <span name="font"><I18N#引入外部的js文件或css文件></span>
+						<button id="saveBtn" class="awsui-btn awsui-btn-green" style="<#btnStyle>color: #FFF; background-color: #5BB75B;float:right;margin-top: 4px;margin-right: 9px;" type="button" ><I18N#保存></button>
+						<div class="awsui-btn-group"  style="float:right">
+							<button id="urlBtn" class="awsui-btn" type="button" ><I18N#URL外链></button>
+							<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),false, event, true) "><I18N#PC预览></button>
+							<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),true, event, true) "><I18N#移动预览></button>
+						</div>
+                    </div>
+                    <div id="javaScriptArea" class="javaScriptArea">
+                        <div class="leftDiv">
+                            <!-- 引入JS示例：<br>&lt;script type='text/javascript' src='../apps/com.actionsoft.apps.***/js/***.js'&gt;&lt;/script&gt;<br>引入CSS示例：<br>&lt;link type='text/css' rel='stylesheet' href='../apps/com.actionsoft.apps.***/css/***.css'/&gt;<br>-->
+                            <textarea id="viewAfterLoadEventScript" class="awsui-textarea" placeholder="<I18N#说明>：1、<I18N#在portal/apps目录下找到相应APPID文件夹并放入要调用的文件><br>&nbsp;&nbsp;&nbsp;2、<I18N#按照Menu中的示例格式进行调用>"><#jsExtend></textarea>
+                        </div>
+                    </div>
+                </div>
+               </div>
+            <#sid>
+            <input type=hidden name=cmd id=cmd />
+            <input type=hidden name=ccId id=ccId value='<#ccId>'/>
+            <input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+            <input type=hidden name=layoutId id=layoutId value='<#layoutId>'/>
+            <input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+            <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+            <input type=hidden name=resourceId id=resourceId value=''/>
+            <input type=hidden name=resourceType id=resourceType value=''/>
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+
+        <script>
+                var showInfo = [{
+            category: "<I18N#示例>",
+            items: [{
+                name: "<I18N#引入>JS",
+                base: "&lt;script type='text/javascript' src='../apps/com.actionsoft.apps.***/js/***.js'&gt;&lt;/script&gt;",
+                title: ""
+            },{
+				name: "<I18N#引入CSS>",
+				base: "&lt;link type='text/css' rel='stylesheet' href='../apps/com.actionsoft.apps.***/css/***.css'/&gt;",
+				title: ""
+			},{
+				name: "<I18N#自定义Grid参数配置>",
+				base: "&lt;script type='text/javascript'&gt;\n\tDWGrid.customGridSetting = function(setting){\n\t\tsetting.numberCell = {show: false}  //<I18N#隐藏序号>\n\t\tif(setting.columnModel[0].dataIndx == '$fx1'){\n\t\t\tsetting.columnModel[0].hidden = true; //<I18N#隐藏checkBox注翻页记忆选中功能因此会失效>\n\t\t}\n\t\tsetting.dataModel.sorting = 'remote'; //<I18N#表头排序使用远程排序请根据需要使用>\n\t}\n&lt;/script&gt;",
+				title: "<I18N#请参照> PQGrid API：<br><br><a href='https://paramquery.com/api#option-numberCell' target='_blank' style='color:blue;'>PQGrid<I18N#官方>API</a><br><br>PS：<span style='color:red'><I18N#非程序猿请谨慎修改></span>"
+			},{
+				name: "<I18N#实现列表展开子表>",
+				base: "&lt;script type='text/javascript'&gt;\n\tDWGrid.customGridSetting = function(setting){\n\t\t\tsetting.colModel = [{ title: '', minWidth: 27, maxWidth: 27, type: 'detail', resizable: false, editable: false }].concat(setting.colModel);\n\t\t\tsetting.freezeCols = 0; //<I18N#根据界面情况控制列锁否则会界面混乱>\n\t\t\tsetting.scrollModel = {   flexContent: true };\n\t\t\tsetting.detailModel =  { \n\t\t\t\t\tinit: function (ui) {\n\t\t\t\t\t\t\tvar iframeId = 'zone'+ ui.rowData._ID;\n\t\t\t\t\t\t\tvar html = '<iframe id=\\''+ iframeId +'\\'style=\\'width: 100%;height:100%;border:0\\'/>'; //<I18N#自己的HTML代码>\n\t\t\t\t\t\t\t\tvar $detail = $('<div style=\\'width:700px;height:300px;border:1px solid #c8c8c8;border-radius:2px;\\'></div>');\n\t\t\t\t\t\t\t\t$detail.html(html);\n\t\t\t\t\t\t\t\treturn $detail;\n\t\t\t\t\t},\n\t\t\t\t\tbind: function(ui){\n\t\t\t\t\t\t\tvar iframeId = 'zone'+ ui.rowData._ID;\n\t\t\t\t\t\t\topenUrlByFrame(iframeId, { //<I18N#打开>iframe\n\t\t\t\t\t\t\t\t\tsid : sessionId,\n\t\t\t\t\t\t\t\t\t\tcmd : 'CLIENT_DW_PORTAL',\n\t\t\t\t\t\t\t\t\t\tprocessGroupId : 'obj_2d99d69154784d3dae66711c2bb1bee2',\n\t\t\t\t\t\t\t\t\t\tappId : 'com.actionsoft.apps.newapp',\n\t\t\t\t\t\t\t\t\t\tdwViewId : 'obj_6f6ef14cb31a48bfb0f402c61d7a031d',\n\t\t\t\t\t\t\t\t\t\thideSearcher : true,\n\t\t\t\t\t\t\t\t\t\thideToolbar : true,\n\t\t\t\t\t\t\t\t\t\tcondition : '[{tp:\\'<I18N#文本>\\',cp:\\'=\\',fd:\\'_BINDID\\',cv:\\''+ ui.rowData._BINDID +'\\'}]'\n\t\t\t\t\t\t\t\t});\n\t\t\t\t\t}\n\t\t\t\t}\n\t}\n&lt;/script&gt;",
+				title: ""
+			}]
+        }]
+        </script>
+    </body>
+</html>

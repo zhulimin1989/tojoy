@@ -1,0 +1,102 @@
+	<tr>
+	<td>
+		<fieldset>
+			<legend>
+				<I18N#触发规则>
+			</legend>
+			<table class="awsui-ux">
+				<tr>
+					<td colspan="2">
+					<input id='type0' type="radio" class="awsui-radio" name="type" value="0" checked="checked" />
+					<label for='type0' class="awsui-radio-label"><I18N#每天> </label>
+					<input type="radio" id='type1' class="awsui-radio" name="type" value="1" />
+					<label for='type1' class="awsui-radio-label"><I18N#每周></label>
+					<input type="radio" id='type2' class="awsui-radio" name="type" value="2" />
+					<label for='type2' class="awsui-radio-label"><I18N#每月></label>
+					<input type="radio" id='type3' class="awsui-radio" name="type" value="3" />
+					<label for='type3' class="awsui-radio-label"><I18N#每季></label>
+					<input type="radio" id='type4' class="awsui-radio" name="type" value="4" />
+					<label for='type4' class="awsui-radio-label"><I18N#每年></label>
+					<input type="radio" id='type5' class="awsui-radio" name="type" value="5" />
+					<label for='type5' class="awsui-radio-label"><I18N#Cron表达式></label>
+					<input type="radio" id='type6' class="awsui-radio" name="type" value="6" />
+					<label for='type6' class="awsui-radio-label"><I18N#JOB_可定频率></label>
+					<input type="radio" id='type7' class="awsui-radio" name="type" value="7" />
+					<label for='type7' class="awsui-radio-label"><I18N#触发器></label></td>
+				</tr>
+				<tr>
+ 					<td colspan="2">
+					<table class='awsui-ux' style='padding:0px;'>
+						<tr>
+							<td id="dayDiv" class="day-item-cls" style="display: none;" colspan="2">
+								<span ></span>
+							</td>
+							<td colspan="2">
+							<div id="weekDiv" class="day-item-cls" style="display: none;">
+							<table class='awsui-ux' style='padding:0px;'>
+								<tr>
+									<td>
+										<span style="display: inline-block;margin-top:4px;"><I18N#JOB_第></span>&nbsp;&nbsp; <span class="required"><input name="daysOfWeek" id="daysOfWeek" title="<I18N#1-7，周日开始，英文逗号隔开，例如：1,3,4>" class='txt' type="text" style='width:175px'  maxlength="32"/></span><span style="display: inline-block;margin-top:4px;"><I18N#JOB_日></span>
+									</td>
+								</tr>
+							</table></div>
+							<div id="monthDiv" class="day-item-cls" style="display: none;" >
+							<table class='awsui-ux' style='padding:0px;'>
+								<tr>
+									<td valign='middle'>
+										<span style="display: inline-block;margin-top:4px;"><I18N#JOB_第></span>&nbsp;&nbsp; <span class="required"><input type="text" name="daysOfMonth" id="daysOfMonth"  title="<I18N#1-31，英文逗号隔开，例如：2,4,5>" class='txt'  style='width:175px'  maxlength="32"/></span><span style="display: inline-block;margin-top:4px;"><I18N#JOB_日></span>
+									</td>
+								</tr>
+							</table></div>
+							<div id="quarterDiv" class="day-item-cls" style="display: none;" ><#quarterDiv></div>
+							<div id="yearDiv" class="day-item-cls" style="display: none;" > <#yearDiv> </div>
+							<div id="awsDiv"  class="day-item-cls" style="display: none;" >
+							<table class="day-item-cls">
+								<tr id = "periodTR">
+									<td  style="width:80px;text-align: left;"><I18N#JOB_文本_重复次数></I18N></td>
+									<td>
+									<span class="required">
+										<select class="awsui-select" id="fixedFreSelect" onchange="changeFixedFreSelect(this)">
+										    <option value="-1"><I18N#JOB_文本_无限次></option>
+										    <option value="0"><I18N#JOB_文本_手工执行></option>
+										    <option value="1"><I18N#JOB_文本_自定义></option>
+										</select>
+									</span>
+									&nbsp;&nbsp;&nbsp;&nbsp;
+										<input name="timez"  id = "timez" maxlength="10" class='txt' type="text" style="width:75px;display: none;" value="-1">
+									</td>
+								</tr>
+							</table>
+							<table>
+								<tr id="periodTR2">
+									<td  id = "periodTD" style="width:80px;text-align: left;"><I18N#JOB_文本_执行间隔></td>
+									<td><span class="required">
+										<input name="period" id ="period" class='txt' type="text" style="width:90px;min-width: 0;"  maxlength="10"> <span style='display: inline-block;height: 28px;line-height: 29px;vertical-align: -webkit-baseline-middle;'><I18N#JOB_秒></I18N></span>
+									</span></td>
+								</tr>
+							</table></div>
+							<div id="cronDiv" class="day-item-cls" style="display: none;" >
+							<table class='awsui-ux' style='width:100%;padding:0px;'>
+								<tr>
+									<td> <span style="display: inline-block;margin-top:4px;"></span>&nbsp;&nbsp;&nbsp; <span class="required">
+										<input name="cronExp" placeholder='【<I18N#示例：0 15 10 ? * 6#3>】'   class="awsui-input" id="cronExp" type="text" style="" maxlength="32">
+									</span><span id = "triggerSpan"></span></td>
+								</tr>
+							</table></div>
+							<div id="triggerDiv" class="day-item-cls" style="display: none;" >
+							<table class='awsui-ux' style='width:100%;padding:0px;'>
+								<tr>
+									<td class="required">
+										<input name="trigger" id="trigger" class="awsui-input" placeholder='<I18N#JOB_接口>：com.actionsoft.bpms.schedule.ITrigger' type="text" style="" maxlength="120">
+									</td>
+								</tr>
+							</table></div>
+							<div id = "hhmmssDiv" class="day-item-cls" style=""><#hourDiv></div>
+							</td>
+						</tr>
+					</table></td>
+				</tr>
+			</table>
+		</fieldset>
+	</td>
+</tr>

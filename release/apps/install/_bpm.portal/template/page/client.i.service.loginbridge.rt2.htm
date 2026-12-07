@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<title>手工登录页面</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+</head>
+<body>
+  <table width="90%" height="90%" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      
+    <td align="center" valign="middle" bgcolor="#CCCCCC"><div align="left"><font size="5" face="Verdana, Arial, Helvetica, sans-serif"><strong><font size="6">&nbsp;我的<#title></font></strong></font> 
+      </div>
+      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+        <tr bgcolor="6891A7"> 
+          <td width="32%" rowspan="3"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">&nbsp;<#loginBridge></font></td>
+          <td width="47%"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">&nbsp; 
+            
+            </font></td>
+          <td width="21%" rowspan="3"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">&nbsp;</font></td>
+        </tr>
+        <tr bgcolor="6891A7">
+          <td><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif"><div id="showTime" align="center">正在验证身份...</div></font></td>
+        </tr>
+        <tr bgcolor="6891A7"> 
+          <td>&nbsp;</td>
+        </tr>
+      </table>
+      <div align="right">点击此处<a href="./w?sid=<#sid>&cmd=CONSOLE_I_CC_LOGINBRIDGE_RUNTIME1_OPEN&loginBridgeId=<#loginBridgeId>" onclick="p=-1;return true;">重新配置</a>我的登录参数</div></td>
+    </tr>
+  </table>
+  <script lanauage=JavaScript>
+function loginSystem(){
+	p--;
+	if(p==0){
+		<#formName>.submit();
+	}else if(p>0){
+		showTime.innerText=showTime.innerText+">";
+	}
+}
+var p=10;
+setInterval("loginSystem()",100);
+</script>
+</body>
+</html>

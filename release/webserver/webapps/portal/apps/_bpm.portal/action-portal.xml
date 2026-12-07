@@ -1,0 +1,803 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aws-actions>
+    <cmd-bean name="CLIENT_APP_SERVER_PROBE"/>
+    <cmd-bean name="CLIENT_USER_LOGIN"/>
+    <cmd-bean name="CLIENT_USER_INSTANCE_NODE"/>
+    <cmd-bean name="CLIENT_USER_BPMCLIENT"/>
+    <cmd-bean name="CLIENT_USER_HOME"/>
+    <cmd-bean name="CLIENT_USER_BPMCLIENT_SID">
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_UPDATE_PASSWORD">
+        <param name="oldPassword"/>
+        <param name="password"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_PORTAL_ENV">
+        <param name="tokenId"/>
+        <param name="lang"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_URLTOKEN">
+        <param name="tokenId"/>
+        <param name="lang"/>
+        <param name="deviceType"/>
+        <param name="ext"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_CHECKPWD_JSON">
+        <param name="tokenId"/>
+        <param name="username"/>
+        <param name="password"/>
+        <param name="lang"/>
+        <param name="deviceType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_URLTOKEN_SESSIONID">
+        <param name="tokenId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_M_PROCESS_DESIGNER_PORTAL">
+        <param name="appId"/>
+        <param name="processDefId"/>
+        <param name="categoryName"/>
+        <param name="processName"/>
+        <param name="processGroupId"/>
+        <param name="processGroupName"/>
+        <param name="isSupport"/>
+        <param name="extend"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_OPEN">
+        <param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="openState"/>
+		<param name="currentPage"/>
+		<param name="formDefId"/>
+		<param name="boId"/>
+		<param name="lang"/>
+		<param name="displayToolbar"/>
+		<param name="param"/>
+		<param name="extParam"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_JSON">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="openState"/>
+		<param name="currentPage"/>
+		<param name="formDefId"/>
+		<param name="boId"/>
+		<param name="lang"/>
+		<param name="displayToolbar"/>
+		<param name="param"/>
+		<param name="extParam"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_FORM_EDITOR_PERMISSIONS">
+		<param name="type"/>
+		<param name="id"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_GET_HISTORYVALUE">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="userTaskDefId"/>
+		<param name="processDefId"/>
+		<param name="formId"/>
+        <param name="boId"/>
+        <param name="lastTime"/>
+        <param name="indx"/>
+        <param name="size"/>
+        <param name="start"/>
+        <param name="isMobile"/>
+    </cmd-bean>
+
+    <cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_GET_HISTORYVALUE_JSON">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="userTaskDefId"/>
+        <param name="processDefId"/>
+        <param name="formId"/>
+        <param name="boId"/>
+        <param name="lastTime"/>
+        <param name="indx"/>
+        <param name="size"/>
+        <param name="start"/>
+        <param name="isMobile"/>
+    </cmd-bean>
+
+    <cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_SET_SECURITY_LAYER">
+        <param name="processInstId"/>
+        <param name="securityLayer"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_GET_SECURITY_LEVEL_DATA">
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_SET_FILE_SECURITY_LEVEL">
+        <param name="processInstId"/>
+        <param name="id"/>
+        <param name="value"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_TRACK_STEP_OPEN">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_TRACK_OPEN">
+        <param name="processInstId"/>
+        <param name="supportCanvas"/>
+        <param name="formInfo"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_TRACK_DEFAULT_DETAIL_OPEN">
+        <param name="processInstId"/>
+        <param name="activityDefId"/>
+        <param name="type"/>
+        <param name="estimate"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_TRACK_DEFAULT_DETAIL_POPBOX_OPEN">
+        <param name="processInstId"/>
+        <param name="activityDefId"/>
+        <param name="targetUser"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_EDITGRID_GET_DEFAULT_ROWDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="boDefId"/>
+        <param name="bindId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_P_SAVE_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formData"/>
+        <param name="oldFormData"/>
+        <param name="gridData"/>
+        <param name="formDefId"/>
+        <param name="boId"/>
+        <param name="boDefId"/>
+        <param name="isCreate"/>
+        <param name="commentInfo"/>
+        <param name="isTransact"/>
+        <param name="isValidateForm"/>
+        <param name="oldFormDataExtend"/>
+        <param name="formDataExtends"/>
+        <param name="isNew"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_SAVE_COMMENT">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="commentInfo"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_SAVE_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="boDefId"/>
+        <param name="gridData"/>
+        <param name="oldData"/>
+        <param name="fieldTableBindId"/>
+        <param name="oldGridDataExtends"/>
+        <param name="gridDataExtends"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_COPY_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="sourceRowBoId"/>
+        <param name="cpCount"/>
+        <param name="fieldTableBindId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_REMOVE_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="ids"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_GET_DATA_JSON">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="boId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="start"/>
+        <param name="condition"/>
+        <param name="fieldTableBindId"/>
+        <param name="isDetail"/>
+        <param name="isAll"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_GET_GRID_FILE">
+        <param name="boId"/>
+        <param name="boItemName"/>
+        <param name="readonly"/>
+        <param name="boDefId"/>
+        <param name="uiSetting"/>
+        <param name="rowIndx"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_GET_GRID_HTML">
+        <param name="boId"/>
+        <param name="boItemName"/>
+        <param name="readonly"/>
+        <param name="boDefName"/>
+        <param name="rowIndx"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_GET_GRID_XCODE">
+        <param name="boId"/>
+        <param name="boItemName"/>
+        <param name="boDefName"/>
+        <param name="value"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_OPEN_ROWDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="rowBoId"/>
+        <param name="boId"/>
+        <param name="subLinkInfo"/>
+        <param name="fieldTableBindId"/>
+        <param name="prevFormItemDefId"/>
+        <param name="prevBoId"/>
+        <param name="isCreate"/>
+        <param name="isDetail"/>
+        <param name="fieldTableBoItemName"/>
+        <param name="bindId"/>
+        <param name="mainFormData"/>
+        <param name="openByBOUrl"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_OPEN_JSON">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="rowBoId"/>
+        <param name="boId"/>
+        <param name="subLinkInfo"/>
+        <param name="fieldTableBindId"/>
+        <param name="prevFormItemDefId"/>
+        <param name="prevBoId"/>
+        <param name="isCreate"/>
+        <param name="isDetail"/>
+        <param name="fieldTableBoItemName"/>
+        <param name="bindId"/>
+        <param name="mainFormData"/>
+        <param name="openByBOUrl"/>
+        <param name="openGridData" encrypt="true"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_SAVE_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="rowBoId"/>
+        <param name="formData"/>
+        <param name="oldFormData"/>
+        <param name="isCreate"/>
+        <param name="fieldTableBindId"/>
+        <param name="prevFormItemDefId"/>
+        <param name="prevBoId"/>
+        <param name="isMulti"/>
+        <param name="formDataExtends"/>
+        <param name="oldFormDataExtends"/>
+        <param name="gridData"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_COPY_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="sourceRowBoId"/>
+        <param name="cpCount"/>
+        <param name="fieldTableBindId"/>
+        <param name="prevFormItemDefId"/>
+        <param name="prevBoId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_PAGE_GET_DATA_HTML">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="condition"/>
+        <param name="formItemDefId"/>
+        <param name="fieldTableBindId"/>
+        <param name="isDetail"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_REMOVE_ROWDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="ids"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_COMMONGRID_ADD">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="boId"/>
+        <param name="openState"/>
+        <param name="start"/>
+		<param name="condition"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_TRANSACT">
+		<param name="processInstId"/>
+		<param name="isBatch"/>
+		<param name="taskInstId"/>
+		<param name="openState"/>
+		<param name="currentPage"/>
+		<param name="selectRole"/>
+		<param name="isVue"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_SAVE_COMMENT_SEND">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="commentInfo"/>
+        <param name="isVue"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_SPECIFY_STEP">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="nextActivityDefId"/>
+        <param name="isVue" default="false"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_GOTO_EXEC_PAGE">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="selectRole"/>
+        <param name="isVue"/>
+	</cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_GOTO_HISTORY_SEND">
+        <param name="userTaskDefId"/>
+        <param name="taskInstId"/>
+        <param name="processInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_GOTO_HISTORY_SEND_JSON">
+        <param name="userTaskDefId"/>
+        <param name="taskInstId"/>
+        <param name="processInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_TRANSACT_COMPLETE_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="priority"/>
+        <param name="activityDefId"/>
+        <param name="participants"/>
+        <param name="title"/>
+        <param name="isBranchValue"/>
+        <param name="param"/>
+        <param name="isVue" default="false"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_RECEIVE_TRANSACT">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_CLAIMTASK">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_UNCLAIMTASK">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_DEL_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="extend"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_MODIFY_OK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="comment"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_FORM_EXPORT_PDF">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_NODE_COUNTERSIGN_PAGE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_MAIN_TASKINST_GETTARGET">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_MAIN_TASKINST_CHANGETARGET">
+        <param name="taskInstId"/>
+        <param name="operate"/>
+        <param name="targets"/>
+        <param name="commentMsg"/>
+        <param name="transfer"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_CC_TASK_PAGE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="readToType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_REISSUE_TASK_PAGE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_REISSUE_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="participant"/>
+        <param name="commentInfo"/>
+        <param name="transfer"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_CC_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="participant"/>
+        <param name="title"/>
+        <param name="commentInfo"/>
+        <param name="ccFlag"/>
+        <param name="mailFlag"/>
+        <param name="transfer"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_CC_CANCEL">
+        <param name="boId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_DELEGATE_TASK_PAGE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="appId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_DELEGATE_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="participant"/>
+        <param name="opinion"/>
+        <param name="commentId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_PAGE">
+        <param name="appId"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="activeType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="participant"/>
+        <param name="title"/>
+        <param name="commentInfo"/>
+        <param name="type"/>
+        <param name="transfer"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_OK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="commentInfo"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_OK_PAGE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="appId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_TAKEBACK">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_URGE_TASK_PAGE">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_URGE_TASK">
+        <param name="taskInstId"/>
+        <param name="processInstId"/>
+        <param name="stepNo"/>
+        <param name="toStepId"/>
+        <param name="processDefId"/>
+        <param name="urgeContent"/>
+        <param name="commentInfo"/>
+        <param name="isUrge" default="true"/>
+        <param name="isVue" default="false"/>
+    </cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_CHECK_OPERATION">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="op"/>
+	</cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_URGECANCEL_TASK_PAGE">
+        <param name="taskInstId"/>
+        <param name="commentInfo"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_JSONTREE">
+        <param name="requestType"/>
+        <param name="param1"/>
+        <param name="param2"/>
+        <param name="param3"/>
+        <param name="condition"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_ADHOC_TASK_SEARCH_JSONTREE">
+        <param name="requestType"/>
+        <param name="param1"/>
+        <param name="param2"/>
+        <param name="param3"/>
+        <param name="condition"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_TASK_FILE_ROVEME">
+        <param name="uuId"/>
+        <param name="appId"/>
+        <param name="boId"/>
+        <param name="fileName"/>
+        <param name="boItemName"/>
+        <param name="repositoryName"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_EXTENDBUTTON_EXEC">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="btnId"/>
+        <param name="btnName"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_PRINT">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_CHECK_FORM_PRINT_TIME">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_SNAPSHOT_OPEN">
+        <param name="processInstId"/>
+        <param name="versionId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_SNAPSHOT_OPEN_URL">
+        <param name="versionId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="bindId"/>
+        <param name="config"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_PLUS">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="bindId"/>
+        <param name="config"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETTEMPLATE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="bindId"/>
+        <param name="config"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_CHECKEXCELFILE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="fieldTableBindId"/>
+        <param name="groupValue"/>
+        <param name="fileName"/>
+        <param name="originalFileName"/>
+    </cmd-bean>
+
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETCHECKPROCESS">
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETCHECKRESULT">
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_EXECUTEIMPORTEVENT">
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETIMPORTPROCESS">
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_STOP">
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_REMOVECACHE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="id"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETERRORMSG">
+        <param name="id"/>
+        <param name="boDefName"/>
+        <param name="boItemName"/>
+        <param name="pageSize"/>
+        <param name="pageNo"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETIMPORTRESULT">
+        <param name="id"/>
+
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_EXPDATA_GETIMPORTTASKBYIP">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_IMPDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="fieldTableBindId"/>
+        <param name="groupValue"/>
+        <param name="fileName"/>
+        <param name="originalFileName"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_IAECHECK">
+        <param name="cacheId"/>
+        <param name="order"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_IAEHISTORY">
+        <param name="cacheId"/>
+        <param name="order"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GRID_DLTPL">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="boId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GET_CHECKOUT_INFO">
+        <param name="processInstId"/>
+        <param name="userTaskDefId"/>
+        <param name="appId"/>
+        <param name="formDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_GET_CHECKOUT_RIGHT">
+        <param name="processInstId"/>
+        <param name="userTaskDefId"/>
+        <param name="appId"/>
+        <param name="formDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PROCESSVAR_SAVE">
+        <param name="processInstId"/>
+        <param name="processVarName"/>
+        <param name="processVarValue"/>
+    </cmd-bean>
+
+    <cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_FAVORITE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formDefId"/>
+        <param name="lang"/>
+        <param name="title"/>
+        <param name="isCancel"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_MAIN_PAGE_GET_QRCODE">
+        <param name="appId"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formDefId"/>
+        <param name="boId"/>
+        <param name="lang"/>
+        <param name="displayToolbar"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_COMMENTS_LIB_JSON">
+        <param name="taskInstId"/>
+        <param name="keyWord"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_MOBILE_COMMENTSLIB_OPEN">
+        <param name="taskInstId"/>
+        <param name="keyWord"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_OLD_MOBILE_COMMENTSLIB_OPEN">
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_MOBILE_COMMENTSLIB_OPEN_AJAX">
+        <param name="taskInstId"/>
+        <param name="keyWord"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_MOBILE_COMMENTSLIB_REMOVE_BY_BOID">
+        <param name="boId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_MOBILE_VIEW_IMG">
+        <param name="url"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_GET_DATA_SUMMARY">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formItemDefId"/>
+        <param name="openState"/>
+        <param name="condition"/>
+        <param name="fieldTableBindId"/>
+        <param name="curPageData"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_RULE_EXECUTE_ATSCRIPT">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="script"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_RULE_CALC_EXECUTE_GRID_FUNCTION">
+        <param name="boDefName"/>
+        <param name="processInstId"/>
+        <param name="column"/>
+        <param name="curPageData"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_RULE_CALC_BATCH_EXECUTE_GRID_RULE">
+        <param name="boDefName"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="targetField"/>
+        <param name="formula"/>
+        <param name="fields"/>
+        <param name="calcField"/>
+        <param name="curPageData"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_RULE_CALC_BATCH_EXECUTE_GRID_RULES">
+        <param name="boDefName"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="formulaInfos"/>
+        <param name="fields"/>
+        <param name="calcField"/>
+        <param name="curPageData"/>
+        <param name="dataIds"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_RULE_EXECUTE_GRID_SUBMITRULES_BYPAGE">
+        <param name="boDefName"/>
+        <param name="formItemId"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="submitRules"/>
+        <param name="curPageData"/>
+        <param name="mainData"/>
+        <param name="mainBODefId"/>
+        <param name="diyOrderByStatement"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_EDITGRID_REMOVE_UNSAVEDATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="openState"/>
+        <param name="currentPage"/>
+        <param name="formItemDefId"/>
+        <param name="ids"/>
+        <param name="boDefName"/>
+        <param name="processDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_OPEN_RELATE_FORM">
+        <param name="boDefId"/>
+        <param name="boItemDefId"/>
+        <param name="value"/>
+        <param name="formDefId"/>
+        <param name="isSplit"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_GET_FIELD_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="boId"/>
+        <param name="fieldTableBindId"/>
+        <param name="formItemDefId"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_PAGE_S_GET_FORM_DATA">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="boId"/>
+        <param name="formDefId"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_FORM_PAGE_S_INIT_BO">
+		<param name="processInstId"/>
+		<param name="taskInstId"/>
+		<param name="boId"/>
+		<param name="formDefIds"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_BPM_TASK_TRANSFER_USER_DATA">
+		<param name="me"/>
+		<param name="processInstId"/>
+	</cmd-bean>
+	<cmd-bean name="CLIENT_TOOLS_WECHAT_YIJING_CONFIG_INFO">
+	</cmd-bean>
+</aws-actions>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件选择地址组件</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var boItemData = <#boItemData>;
+			var hasAddrData = <#hasAddrData>;
+			var hasPinyinField = <#hasPinyinField>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<!--<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>-->
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/mobile/location/js/console.m.ui.design.mobile.location.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+			#dictkey{
+				display: none !important;
+			}
+			#dictkey + .select2-container{
+				display: none !important;
+			}
+		</style>
+		<script>
+			var aMapKey = '<#aMapKey>';
+			//定义如下结构
+			var UIConfig = {
+				//获取UI组件的配置信息，由UI组件设置界面会调用
+				//该函数必须实现
+				getConfigJson : function() {
+					var data = {};
+					data.type = $("input[name=type]:checked").val();
+					data.detailAddress = $("input[name=detailAddress]:checked").val();
+					data.detailAddressBackField = $("#detailAddressSelect option:selected").val();
+					data.provinceBackField = $("#provinceSelect option:selected").val();
+					data.cityBackField = $("#citySelect option:selected").val();
+					if(data.type === "3" && data.detailAddress === "1"){
+						if(!data.detailAddressBackField){
+							$.simpleAlert('请选择详细地址的回填字段','warning');
+							return false;
+						}
+					}
+					data.map = $("input[name=map]:checked").val();
+					data.defaultLocation = $("input[name=defaultLocation]:checked").val();
+					data.placeholder = $('#placeholder').val();
+					var longLat = $("#longLatSelect option:selected").val();
+					data.longLatBackField = longLat;
+					if(data.map === '1') {
+						if(!longLat){
+							$.simpleAlert('经纬度回填字段不允许为空', 'warning');
+							return false;
+						}
+						var aMapKey = $('#aMapKey').val();
+						if (!aMapKey) {
+							$.simpleAlert('高德Key不允许为空', 'warning');
+							return false;
+						}else{
+							//保存key
+							var url = './jd?cmd=CONSOLE_M_UI_CONFIG_SAVE_AMAP_KEY&sid='+sessionId+'&aMapKey='+aMapKey;
+							awsui.ajax.post(url, {}, function (r) {
+								if (r['result'] == 'ok') {
+								}
+							});
+						}
+					}
+
+					//返回组件的配置的json格式，json数据根据需求进行定义
+					return awsui.encode(data);//一个字符串形式的json数据
+				},
+				//由于HTML页面的数据并不在Java代码中处理，需要该函数将组件的配置信息初始化到界面上
+				initConfigJson : function() {
+					if(!hasAddrData){
+						// $.simpleAlert('未查询到省市县基础数据，请确认当前应用可以正常访问基础字典的[省市县国标字典]数据','warning');
+					}else{
+						if(!hasPinyinField){
+							$.simpleAlert('省市县国标字典缺少拼音字段，请升级基础字典应用','warning');
+						}
+					}
+					$('#placeholder').val(componentSetting.placeholder);
+					//初始化模式选择radio
+					if(componentSetting.type){//保存过
+						$("#radioType"+componentSetting.type).check("check");
+						if(componentSetting.type==="1"){
+							$('#backCodeTable').hide();
+							$('#provinceTr').hide();
+							$('#cityTr').hide();
+							// $('#detailTR').hide();
+						}else if(componentSetting.type==="2"){
+							$('#backCodeTable').show();
+							$('#provinceTr').show();
+							$('#cityTr').hide();
+							// $('#detailTR').hide();
+						}else if(componentSetting.type==="3"){
+							$('#backCodeTable').show();
+							$('#provinceTr').show();
+							$('#cityTr').show();
+							// $('#detailTR').show();
+						}
+					}else{//默认选择 省/市/县
+						$("#radioType3").check("check");
+						$('#backCodeTable').show();
+					}
+					$('#detailAddressSelect').boMetadataSelect({
+						allowClear: true,
+						placeholder: '请选择详细地址的回填字段[必填]',
+						data: boItemData,
+						dropdownCssClass: "awsui-select2-dropdown-height",
+						showBOFieldName: true,
+						defaultValue: componentSetting.detailAddressBackField
+					});
+					$('#provinceSelect').boMetadataSelect({
+						allowClear: true,
+						placeholder: '请选省的回填字段[非必填]',
+						data: boItemData,
+						dropdownCssClass: "awsui-select2-dropdown-height",
+						showBOFieldName: true,
+						defaultValue: componentSetting.provinceBackField
+					});
+					$('#citySelect').boMetadataSelect({
+						allowClear: true,
+						placeholder: '请选市的回填字段[非必填]',
+						data: boItemData,
+						dropdownCssClass: "awsui-select2-dropdown-height",
+						showBOFieldName: true,
+						defaultValue: componentSetting.cityBackField
+					});
+					//初始化详细地址radio
+					if(componentSetting.detailAddress){//保存过
+						$("#radioDetailAddress"+componentSetting.detailAddress).check("check");
+						if(componentSetting.detailAddress === "1"){
+							$('#detailAddressTable').show();
+						}
+					}else{//默认选择 关闭
+						$("#radioDetailAddress0").check("check");
+					}
+					//初始化地图选点radio
+					if(componentSetting.map) {//保存过
+						$("#radioMap"+componentSetting.map).check("check");
+						if(componentSetting.map === "1"){
+							$("#defaultLocationTable").show();
+						}
+					}else{//默认关闭
+						$("#radioMap0").check("check");
+					}
+					//初始化地图选点radio
+					if(componentSetting.defaultLocation) {//保存过
+						$("#defaultLocation"+componentSetting.defaultLocation).check("check");
+					}else{//默认关闭
+						$("#defaultLocation0").check("check");
+					}
+					//初始化高德key
+					if(aMapKey){
+						$('#aMapKey').val(aMapKey);
+					}
+					$('#longLatSelect').boMetadataSelect({
+						allowClear: true,
+						placeholder: '请选经纬度的回填字段[必填]',
+						data: boItemData,
+						dropdownCssClass: "awsui-select2-dropdown-height",
+						showBOFieldName: true,
+						defaultValue: componentSetting.longLatBackField
+					});
+				}
+			};
+			$(function(){
+				//设置页面高度
+				parent.$("#DisplayFrame").height($(window.parent.document).height() - 182);
+				//详细地址radio的change事件
+				$("input[name='detailAddress']").on("ifChanged",function(){
+					var detailAddressVal = $("input[name=detailAddress]:checked").val();
+					if(detailAddressVal==="0"){
+						$('#detailAddressTable').hide();
+					}else if(detailAddressVal==="1"){
+						$('#detailAddressTable').show();
+					}
+				});
+				//模式的click事件
+				$("input[name='type']").on("ifChanged",function(){
+					var type = $("input[name=type]:checked").val();
+					if(type==="1"){
+						$('#backCodeTable').hide();
+						$('#provinceTr').hide();
+						$('#cityTr').hide();
+						// $('#detailTR').hide();
+					}else if(type==="2"){
+						$('#backCodeTable').show();
+						$('#provinceTr').show();
+						$('#cityTr').hide();
+						// $('#detailTR').hide();
+					}else if(type==="3"){
+						$('#backCodeTable').show();
+						$('#provinceTr').show();
+						$('#cityTr').show();
+						// $('#detailTR').show();
+					}
+				});
+				$("input[name='map']").on("ifChanged",function(){
+					var type = $("input[name=map]:checked").val();
+					if(type==="1"){
+						$('#defaultLocationTable').show();
+					}else{
+						$('#defaultLocationTable').hide();
+					}
+				});
+			});
+		</script>
+	</head>
+	<body style="overflow: auto;">
+		<form id='frmMain' name='frmMain'>
+			<#dictRequireHtml>
+			<table style="width: 98%;border: 0px">
+				<tr>
+					<td style="width:18%;">空值提示</td>
+					<td>
+						<input id="placeholder" type="text" class="awsui-input" autocomplete="off" style="width: calc(97% + 1px);"/>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:110px; vertical-align: top;padding-top: 8px;">模式选择</td>
+					<td>
+						<input class="awsui-radio" name="type" id="radioType1" value="1" type="radio" >
+						<label class="awsui-radio-label" for="radioType1">省&nbsp;&nbsp;</label>
+						<input class="awsui-radio" name="type" id="radioType2" value="2" type="radio">
+						<label class="awsui-radio-label" for="radioType2">省/市&nbsp;&nbsp;</label>
+						<input class="awsui-radio" name="type" id="radioType3" value="3" type="radio">
+						<label class="awsui-radio-label" for="radioType3">省/市/县&nbsp;&nbsp;</label>
+						<table id="backCodeTable" style="width: 100%;border: 0px;display:none;" >
+							<tr id="provinceTr">
+								<td style="width:30%;" nowrap="nowrap">省代码回填字段<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="选择的省代码将回填到指定字段，该回填字段自动在表单隐藏"></td>
+								<td>
+									<select id="provinceSelect" style="width: 100%;"></select>
+								</td>
+							</tr>
+							<tr id="cityTr">
+								<td style="width:30%;" nowrap="nowrap">市代码回填字段<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="选择的市代码将回填到指定字段，该回填字段自动在表单隐藏"></td>
+								<td>
+									<select id="citySelect" style="width: 100%;"></select>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+
+				<tr id="detailTR">
+					<td style="vertical-align: top;padding-top: 8px;">详细地址</td>
+					<td>
+						<input class="awsui-radio" name="detailAddress" id="radioDetailAddress1" value="1" type="radio" >
+						<label class="awsui-radio-label" for="radioDetailAddress1">开启</label>
+						<input class="awsui-radio" name="detailAddress" id="radioDetailAddress0" value="0" type="radio">
+						<label class="awsui-radio-label" for="radioDetailAddress0">关闭</label>
+						<table id="detailAddressTable" style="width: 100%;border: 0px;display:none;" >
+							<tr>
+								<td style="width:35%;" nowrap="nowrap">详细地址回填字段<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="输入的地址将回填到指定字段，该回填字段自动在表单隐藏"></td>
+								<td >
+									<span class="required"><select id="detailAddressSelect" style="width: 100%;"></select></span>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td style="vertical-align:top;padding-top: 8px;">地图选点</td>
+					<td>
+						<input class="awsui-radio" name="map" id="radioMap1" value="1" type="radio" >
+						<label class="awsui-radio-label" for="radioMap1">开启</label>
+						<input class="awsui-radio" name="map" id="radioMap0" value="0" type="radio">
+						<label class="awsui-radio-label" for="radioMap0">关闭</label>
+						<table id="defaultLocationTable" style="width: 100%;border: 0px;display:none;" >
+							<tr>
+								<td>
+									高德Key<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="AWS PaaS基础门户参数[定位组件和省市县组件的高德Key]的快捷设置">
+								</td>
+								<td>
+									<span class="required"><input id="aMapKey" type="text" class="awsui-input" style="width: calc(96% + 1px);"/></span>
+								</td>
+							</tr>
+							<tr>
+								<td style="width:35%;" nowrap="nowrap">经纬度回填字段<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="地图选点的经纬度将回填到指定字段，该回填字段自动在表单隐藏"></td>
+								<td >
+									<span class="required"><select id="longLatSelect" style="width: 100%;"></select></span>
+								</td>
+							</tr>
+							<tr>
+								<td style="width:30%;" nowrap="nowrap">默认位置<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="PC端默认显示城市中心，移动端支持详细地址定位。"></td>
+								<td >
+									<input class="awsui-radio" name="defaultLocation" id="defaultLocation0" value="0" type="radio" >
+									<label class="awsui-radio-label" for="defaultLocation1">无</label>
+									<input class="awsui-radio" name="defaultLocation" id="defaultLocation1" value="1" type="radio">
+									<label class="awsui-radio-label" for="defaultLocation0">填单人位置</label>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+		</form>
+	</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html style="height:initial">
+	<head>
+		<script>
+			var 请选择部门节点 = "<I18N#请选择部门节点>";
+			var 无数据 = "<I18N#无数据>";
+			var 移动部门节点不能包含目标部门节点 = "<I18N#移动部门节点不能包含目标部门节点>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<#aws:css>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dept.tree.js"></script>
+		<script type="text/javascript">
+			var departmentTree;
+			var treeJson = <#treeJson>;
+		</script>
+		<style type="text/css">
+			td.bar {
+				background-image: url(../apps/_bpm.platform/img/model/pageindex-background.gif);
+				background-repeat: no-repeat;
+				font-size: 12px;
+				line-height: normal;
+				height: 30px;
+				padding-right: 10px;
+				text-align: right;
+			}
+			.sousuo {
+				position: relative;
+				margin-bottom: 10px;
+			}
+			#back{
+				position: absolute;
+				top: 3px;
+			    right: 35px;
+			    width: 20px;
+			    border: 1px solid transparent;
+			    padding-left: 4px;
+			    border-radius: 2px;
+			    cursor:pointer;
+			    display:none;
+			}
+			#back:hover{
+			    border: 1px solid transparent;
+			}
+			tr.current td {
+			    background-color: #8cbff4;
+			    color: #fff;
+			}
+			#departmentTree {
+				overflow-y: hidden;
+			}
+		</style>
+		<title><I18N#部门树></title>
+	</head>
+	<body >
+		<div style="margin: 10px 20px;">
+			<div class="sousuo">
+				<input type="text"  id="buttonedit" class="txt" style="height:16px;" placeholder="<I18N#输入需要检索的关键字>">
+				<div id="back" title="<I18N#返回>" onclick="backToTree();"><img src="../commons/img/back.png"/>
+				</div>
+			</div>
+			<div class="searchCont" style="width: 100%;height: 155px; display: none;">
+				<div class="tablecont">
+					<table class="table table-bordered" width="100%">
+						<thead>
+							<tr>
+								<th style="width:12%;"><I18N#序号></th>
+								<th style="width:32%;text-align: left;"><I18N#名称></th>
+								<th style="width:51%;text-align: left;"><I18N#全路径></th>
+							</tr>
+						</thead>
+						<tbody id="searcontent">
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<ul id="departmentTree" style="width:100%;"></ul>
+		</div>
+		<form action="./w" method=post name=frmMain>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=idField value="<#idField>">
+			<input type=hidden name=nameField value="<#nameField>">
+			<input type=hidden name=fillId value="<#fillId>">
+			<input type=hidden name=fillName value="<#fillName>">
+			<input type=hidden name=grid value="<#grid>">
+			<input type=hidden name=valueType value="<#valueType>">
+			<#sid>
+		</form>
+	</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>概览</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <!--语法高亮-->
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/clike/clike.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/dashboard/console.dashboard.common.css"/>
+		<script type="text/javascript">
+		  $(document).ready(function(){
+			  	var alspCodeEditor = CodeMirror.fromTextArea(document.getElementById("code"), {
+					lineNumbers : true,
+					matchBrackets : true,
+					readOnly : true,
+					tabSize : 4,
+					theme : "night",
+					mode: "text/x-java",
+					lineWrapping:true
+				});
+			  	alspCodeEditor.setSize($("#title-el").width(true), $(window).height() - $(".awsui-ux").outerHeight(true) - $("#title-el").outerHeight(true));
+			  	var rd = <#metricHis>;
+				var option = {
+					  title : {
+					        text: '90天趋势分析',
+					        x: 20
+					    },
+					    grid:{
+					    	x : 0,
+					    	y : 0,
+					    	x2 : 0,
+					    	y2 : 0,
+					    	borderWidth : 0
+					    },
+					    tooltip : {
+					        trigger : 'axis'
+					    },
+					    xAxis : [
+					        {
+					            type : 'category',
+					            boundaryGap : false,
+					            axisLine:{
+					            	show : true,
+					                lineStyle:{
+								        color : '#BDBEBF',
+						            	width: 2,
+						                type: 'solid'
+						           }	
+					            },
+					            axisTick : {show:false},
+					            axisLabel : {
+					            	textStyle:{color:"white"}
+					            },
+					            splitLine:{show : false} ,
+					            data : rd["xAxis"]
+					        }
+					    ],
+					    yAxis : [
+					        {
+					            type : 'value',
+					            splitLine:{show : false} ,
+					            axisLabel : {
+					            	textStyle:{color:"white"}
+					            },
+					            axisLine:{
+							        show : false
+					            }
+					        }
+					    ],
+					    series : [
+				        {
+				            name:'发生次数',
+				            type:'line',
+				            symbol : 'none',
+				            smooth:true,
+				            itemStyle: {
+				            	normal: {
+				            		areaStyle: {color : "#389dff", type: 'default'},
+				            	     lineStyle:{
+									        color : '#389dff'
+							           }
+				            	}
+				            },
+				            data : rd["seria"]
+				        }
+				    ]
+				};
+				if(rd.seria.length > 0){
+					var myChart = echarts.init(document.getElementById("chart_metric"));
+					myChart.setOption(option);
+				}else{
+					$("#chart_metric").hide();
+				}
+		  });
+		</script>
+	</head>
+	<body >
+		<form id="frmMain" name="frmMain" method="post">
+			<div style="position:absolute;right:20px;top:20px;"><img src='<#levelImg>'></div>
+			<table class="awsui-ux" style="table-layout: fixed"> 
+				<col width="80"/>
+				<col />
+				<tr height="28">
+					<td colspan='2'><span style="font-weight: bold;"><#content></span></td>
+				</tr>	
+				<tr height="28">
+					<td>发生时间</td>
+					<td><#eventTime></td>
+				</tr>
+				<#app>
+				<#alarmrule>
+				<tr><td colspan='2'><div style="height:1px;border-top:1px solid #D3D3D3;width:100%;margin:12px 0 0;"></div></td></tr>
+			</table>
+			<div id='chart_metric' style="height:136px;"></div>
+			<div id='title-el' style='padding-left:20px;background-color: #434a53;color:white; height:26px; line-height:26px;'>详细信息</div>
+			<textarea id='code' style="overflow-y:auto;" ><#takeDetail></textarea>
+			<#sid>
+		</form>
+	</body>
+</html>

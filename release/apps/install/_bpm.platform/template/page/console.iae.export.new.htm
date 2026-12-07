@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/iae/console.iae.export.new.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+	<table border='0' cellpadding='0' cellspacing='5'   style='margin:10px 10px;align:left;'>
+		
+		<tr>
+				<td width=20% align='left' valign='top' nowrap>文件名</td>
+				<td ><#expJarName> </td>
+			</tr>
+			<tr>
+				<td align='left' valign='top' nowrap>关联模型</td>
+				
+				<td><#relation><label><input name='isExpData' type=checkbox disabled value='1' checked/>仅存储BO记录</label></td>
+			</tr>
+			<tr>
+				<td align='left' valign='top' nowrap>系统菜单</td>
+				<td><#navHtml></td>
+			</tr>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=taskId value="">
+	<input type=hidden name=tempIsExpDate value="">
+	<input type=hidden name=boxType value='-2'>
+	<input type=hidden name=pageNow value='1'>
+</form>
+<script type="text/javascript">
+relationModel();
+relationData();
+</script>
+</body>
+</html>

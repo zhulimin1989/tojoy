@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="content" content="基于AWSUI-atformula的主流前端响应式框架">
+    <meta name="keywords" content="公式编辑器 - AWSUI">
+    <title>atformula</title>
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../../css/awsui.css">
+    <link rel="stylesheet" href="../css/uidoc.css?v=1">
+    <link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+    <link rel="stylesheet" href="../../js/jquery/themes/default/ui/aws.pqgrid.css"/>
+    <link rel="stylesheet" href="../../js/jquery/themes/default/ui/aws.pqgrid.custom.css"/>
+</head>
+<body>
+	<div class="awsui-wrapper">
+		<div class="col-sm-12 col-md-12 col-xs-12 col-lg-12 awsui-border-bottom">
+			<div class="awsui-markdown">
+				<h1 class="title2" id="at">公式编辑器</h1>
+				<p class="awsui-margin-bottom-14">
+					<code>AWSUI</code>公式编辑器,适用于<code>input、textArea</code>。
+				</p>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-code-title title2" id="event">
+				引入文件
+			</div>
+			<p class="awsui-margin-top-5">务必确保路径正确</p>
+			<div class="awsui-code-info">
+					<pre><code class="language-html">&lt;script src="../commons/js/jquery/scripts/ui/at.js"&gt;&lt;/script&gt;
+	</code></pre>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-markdown">
+				<div class="awsui-code-title">
+					API
+				</div>
+				<ul>
+					<li>$(el).atFormula(config)</li>
+				</ul>
+				<p>config 参数如下：</p>
+			</div>
+			<table class="awsui-table awsui-margin-bottom-24">
+				<thead>
+				<tr>
+					<th width="20%">参数</th>
+					<th width="40%">说明</th>
+					<th width="20%">类型</th>
+					<th>默认值</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>contextData</td>
+					<td>
+						{<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;data:[],<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;appId :'',<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;formDefId:'',<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;processDefId:'',<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;showRelateModel:true,<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;calcRuleType:false,<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;addObjectFieldType:false,<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;showOrgnaization:true,<br/>
+						&nbsp;&nbsp;&nbsp;&nbsp;click:['form','$[]','$']<br/>
+						}<br/>
+						<code>参数说明请参考：<a href="#contextData">options</a></code>
+					</td>
+					<td>object</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>sid</td>
+					<td>sid是登录后生成的，必填</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>id</td>
+					<td>当前初始对象的id，必填</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>width</td>
+					<td>宽度，选填</td>
+					<td>string</td>
+					<td>100%</td>
+				</tr>
+				<tr>
+					<td>height</td>
+					<td>高度，选填</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>defaultValue</td>
+					<td>默认初始值</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>autofocus</td>
+					<td>光标是否自动定位</td>
+					<td>boolean</td>
+					<td>true</td>
+				</tr>
+				<tr>
+					<td>targetWindow</td>
+					<td>目标窗口，默认是当前窗口</td>
+					<td>string</td>
+					<td>当前窗口</td>
+				</tr>
+				</tbody>
+			</table>
+			<p id="contextData">contextData 参数如下：</p>
+			<table class="awsui-table awsui-margin-bottom-24">
+				<thead>
+				<tr>
+					<th width="20%">参数</th>
+					<th width="40%">说明</th>
+					<th width="20%">类型</th>
+					<th>默认值</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr>
+					<td>data</td>
+					<td>
+						作用：根据BODefID查询数据源或者自定义数据源， <br/>
+						数组格式，参数值为三种，<br/>
+						1、根据click参数配置或默认的@form()回填格式：<br/>
+						“BO_”+BODefID,例：“BO_0bb17b87-3d03-40a9-816f-012914d34e69”；<br/>
+						2、回填值格式为“#[ ]”，“$[ ]”的bo模型，分别为：<br/>
+						“#_BO_”+BODefID,<br/>
+						“$_BO_”+BODefID<br/>
+						3、自定义数据源<br/>
+						格式为: var obj={tableData:[{}],constdata:[{}]}<br/>
+						tableData: 自定义bo模型数据源，参数值配置如下:<br/>
+						{
+							id:'字段name',name:'字段名称',boName:'表名',boTitle:'表中文名',iconFont:{code:"&#58995;",color:"#f5bf46"}
+						},  //<code>(id,name必填，其他几个选填)</code><br/>
+						Constdata：自定义常量，参数配置如下：<br/>
+						{name:'',id:''}<br/>
+					</td>
+					<td>array</td>
+					<td>[]</td>
+				</tr>
+				<tr>
+					<td>appId</td>
+					<td>应用id,需要展示关联应用模型（showRelateModel为true）时，用于查找关联应用下的数据，根据参数formDefId，processDefId以及boid查询数据源场景时，都需要传该参数</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>formDefId</td>
+					<td>表单模型id,选填，根据该参数查询该表单绑定的bo模型，以及关联应用下表单被哪些流程/DW绑定，展示流程中的其他bo模型</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>processDefId</td>
+					<td>流程定义id,选填，查找关联应用中，该流程绑定的表单中的bo模型</td>
+					<td>string</td>
+					<td>—</td>
+				</tr>
+				<tr>
+					<td>showRelateModel</td>
+					<td>是否展示关联模型，true 展示，false 不展示，默认为true</td>
+					<td>boolean</td>
+					<td>true</td>
+				</tr>
+				<tr>
+					<td>calcRuleType</td>
+					<td>当前仅使用在表单规则自定义规则设计，特殊展示方式，默认为false</td>
+					<td>boolean</td>
+					<td>false</td>
+				</tr>
+				<tr>
+					<td>addObjectFieldType</td>
+					<td>是否组装formulaLabelMap时候，bo模型字段添加格式为boid:{fieldName:fieldTitle},防止$ #取值有相同的field
+						默认 false</td>
+					<td>boolean</td>
+					<td>false</td>
+				</tr>
+				<tr>
+					<td>showOrganization</td>
+					<td>是否展示组织数据，true 展示 ，false 不展示，默认为 true</td>
+					<td>boolean</td>
+					<td>true</td>
+				</tr>
+				<tr>
+					<td>showCCVarData</td>
+					<td>是否展示CC相关的环境变量，true 展示 ，false 不展示，默认为 true</td>
+					<td>boolean</td>
+					<td>false</td>
+				</tr>
+				<tr>
+					<td>click</td>
+					<td>回填字段格式，选填，默认，参数值：['form','$[]','params']</td>
+					<td>function</td>
+					<td>—</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-code-title title2" id="event1">
+				内置编辑器
+			</div>
+			<p class="awsui-margin-top-5">内置编辑器。</p>
+			<div class="awsui-code-demo">
+				<input id="atFormula" type="text" class="awsui-input awsui-at ">
+				<span class="awsui-iconfont awsui-iconimg-right">&#59095;</span>
+				<!--<img src="../img/form/@format.png" alt="" style="margin-top:10px;margin-bottom: 10px">-->
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+			<div class="awsui-code-info">
+						<pre><code class="language-html">&lt;input type="text" id="atFormula" class="awsui-input"&gt;
+&lt;span class="awsui-iconfont awsui-iconimg-right"&gt;&amp;#59095;&lt;/span&gt;
+	</code></pre>
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+			<div class="awsui-code-info">
+				<pre><code class="language-js">$("#atFormula").atFormula({
+	sid: 'aa164673-d688-44b1-badf-524e981dc777', //sid是登录后生成的
+	url: '../js/atExample.json' //临时测试url,仅供参考，平台不需要配置
+});
+</code></pre>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-code-title title2" id="event2">
+				示例1
+			</div>
+			<p class="awsui-margin-top-5">自定义bo数据源+常量数据源+boid获取数据源。</p>
+			<div class="awsui-code-demo">
+				<img src="../img/atformula1.png" class="img-responsive">
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+			<div class="awsui-code-info">
+            <pre><code class="language-html">&lt;div class="awsui-code-demo"&gt;
+    &lt;textarea class="awsui-textarea" id='test'&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+</code></pre>
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+			<div class="awsui-code-info">
+                    <pre><code class="language-js">var atObj = $("#test");
+var contextData = {};
+var formulaData = [“BO_0bb17b87-3d03-40a9-816f-012914d34e69”，“BO_0bb17b87-3d03-40a9-816f-012914d34e69”];
+var obj = {
+tableData: [{"name": "姓名33", "id": "name33", "boName": "AA", "boTitle": "哈哈"}, {"name": "姓名2", "id": "name2"}],
+constdata: [{"name": "姓名6", "id": "name6"}, {"name": "姓名7", "id": "name7"}]
+}
+formulaData  = formulaData .concat(obj);
+contextData.data = formulaData;
+contextData.appId = $("#appId").val();//用于获取关联应用的bo模型
+contextData.click=[“form”,”$”];
+var options = {
+   height: 21,
+   sid: sessionId,
+   defaultValue: atObj.val(),
+   contextData: contextData,
+   id: atObj.attr("id")
+
+}
+var atmirro = atObj.awsFormula(options);
+</code></pre>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-code-title title2" id="event3">
+				示例2
+			</div>
+			<p class="awsui-margin-top-5">回填格式为$[],#[]。</p>
+			<div class="awsui-code-demo">
+				<img src="../img/atformula2.png" class="img-responsive">
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+			<div class="awsui-code-info">
+            <pre><code class="language-html">&lt;div class="awsui-code-demo"&gt;
+    &lt;textarea class="awsui-textarea" id='test'&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+</code></pre>
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+			<div class="awsui-code-info">
+                    <pre><code class="language-js">var atObj = $("#test");
+var contextData = {};
+var formulaData = [];
+formulaData.push("#_BO_0bb17b87-3d03-40a9-816f-012914d34e69");
+formulaData.push("$_BO_de3062eb-4901-4a5e-a860-cd3c962f478f");
+contextData.data = formulaData;
+contextData.appId = $("#appId").val();
+var op
+}
+var atmirro = atObj.awsFormula(options);
+</code></pre>
+			</div>
+		</div>
+		<div class="col-sm-12 col-md-12 col-xs-12">
+			<div class="awsui-code-title title2" id="event4">
+				示例3
+			</div>
+			<p class="awsui-margin-top-5">默认回填@form()格式，根据formid查询数据源，不显示关联模型数据源。</p>
+			<div class="awsui-code-demo">
+				<img src="../img/atformula3.png" class="img-responsive">
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+			<div class="awsui-code-info">
+            <pre><code class="language-html">&lt;div class="awsui-code-demo"&gt;
+    &lt;textarea class="awsui-textarea" id='test'&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+</code></pre>
+			</div>
+			<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+			<div class="awsui-code-info">
+                    <pre><code class="language-js">var atObj = $("#test");
+var contextData = {};
+contextData.data = [];
+contextData.formDefId= “9072b960-ce17-417b-9aee-4de8514cb037”;
+contextData.showRelateModel=false;
+var options = {
+   height: 21,
+   sid: sessionId,
+   defaultValue: “”,
+   contextData: contextData,
+   id: atObj.attr("id"),
+   autofocus: true
+}
+var atmirro = atObj.awsFormula(options);
+</code></pre>
+			</div>
+		</div>
+	</div>
+	<div class="section_right">
+		<div class="nav">
+			<!-- 右侧导航 -->
+		</div>
+	</div>
+	<div class="navTop">
+		<img src="../img/top.png" alt=""/>
+	</div>
+	<script src="../../js/jquery/scripts/jquery.js"></script>
+	<script src="../../js/awsui.js"></script>
+	<script src="../../js/jquery/scripts/ui/at.js"></script>
+	<script src="../prism/prism.js"></script>
+	<script src="../js/public.js?v=1"></script>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#atFormula').atFormula({
+				sid: 'aa164673-d688-44b1-badf-524e981dc777',
+				url: '../js/atExample.json'
+			});
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aws-actions>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_MAIN">
+        <param name="processGroupId"/>
+        <param name="boxType"/>
+        <param name="isShowNav"/>
+        <param name="boxTitle"/>
+        <param name="old"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK">
+        <param name="appId"/>
+        <param name="boxType"/>
+        <param name="processGroupId"/>
+        <param name="start"/>
+        <param name="pageLimit"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_PAGE">
+        <param name="start"/>
+        <param name="limit"/>
+        <param name="processGroupId"/>
+        <param name="boxType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_NEW"></cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_NOBO_REMOVE">
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+        <param name="processDefId"/>
+        <param name="userTaskDefId"/>
+        <param name="isParallelTask"/>
+        <param name="parentProcessInstId"/>
+        <param name="parentTaskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_REMOVE">
+        <param name="ids"/>
+        <param name="processInstId"/>
+        <param name="owner"/>
+        <param name="title"/>
+        <param name="begin"/>
+        <param name="end"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_UNDO">
+        <param name="taskInstId"/>
+        <param name="undoReason"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESS_REVOCATION">
+        <param name="processInstId"/>
+        <param name="revocationReason"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESS_REMINDERS">
+        <param name="processInstId"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_SRAECH">
+        <param name="appId"/>
+        <param name="start"/>
+        <param name="limit"/>
+        <param name="processGroupId"/>
+        <param name="boxType"/>
+        <param name="owner"/>
+        <param name="title"/>
+        <param name="begin"/>
+        <param name="end"/>
+        <param name="iobd"/>
+        <param name="ior"/>
+        <param name="ios"/>
+        <param name="ioc"/>
+        <param name="extObj"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESSINST_CREATE_PREPARE">
+        <param name="processGroupId"/>
+        <param name="processDefId"/>
+        <param name="isAjax"/>
+        <param name="isDwCreate" default="false"/>
+        <param name="isVue" default="false"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESSINST_CREATE">
+        <param name="processGroupId"/>
+        <param name="processDefId"/>
+        <param name="title"/>
+        <param name="createUserLocation"/>
+        <param name="startEventId"/>
+        <param name="transferPriority"/>
+        <param name="isDwCreate" default="false"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESSINST_CREATE_AJAX_PREPAGE">
+        <param name="processGroupId"/>
+        <param name="processDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESSINST_CREATE_AJAX">
+        <param name="processGroupId"/>
+        <param name="processDefId"/>
+        <param name="title"/>
+        <param name="createUserLocation"/>
+        <param name="startEventId"/>
+        <param name="transferPriority"/>
+        <param name="isDwCreate" default="false"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_PROCESSINST_CREATE_AJAX_INFOPAGE">
+        <param name="info"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_MEMBERLIST">
+        <param name="term"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_GET_TASKINSTID">
+        <param name="processInstId"/>
+        <param name="extendParam"/>
+    </cmd-bean>
+
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_SECOND_VER">
+        <param name="appId"/>
+        <param name="boxType"/>
+        <param name="processGroupId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_SECOND_LIST">
+        <param name="appId"/>
+        <param name="start"/>
+        <param name="pageLimit"/>
+        <param name="processGroupId"/>
+        <param name="boxType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_GET_PROCESS_NAME">
+        <param name="processGroupId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_WORKLIST_TASK_GET_PROCESS_IOX_DATA">
+    </cmd-bean>
+    <cmd-bean name="CLIENT_M_PROCESS_GET_TASK_OPINION_HISTORY">
+        <param name="processInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_PUBLISHTMODEL">
+        <param name="modelType"/>
+        <param name="modelId"/>
+        <param name="publishInfo"/>
+        <param name="imgSource"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_PUBLISHTMODEL_UPDATE">
+        <param name="modelType"/>
+        <param name="modelId"/>
+        <param name="publishInfo"/>
+        <param name="imgSource"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_CANCELMODEL">
+        <param name="productId"/>
+        <param name="isvId"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_DOWNMODEL">
+        <param name="modelId"/>
+        <param name="appMemo"/>
+        <param name="isvId"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_INSTALLMODEL">
+        <param name="appId"/>
+        <param name="categoryName"/>
+        <param name="productId"/>
+        <param name="modelId"/>
+        <param name="modelType"/>
+        <param name="ifClone"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_GETTMODELDETAIL">
+        <param name="modelId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_QUERYMODELTEMPLATEINFO">
+        <param name="modelId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_M_PROCESS_CREATE_CCTASK_COMMENT">
+    </cmd-bean>
+    <cmd-bean name="CLIENT_BPM_FORM_WPS_NPS_PARAMS">
+        <param name="appId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_QUERYMODELTEMPLATEBYSEARCH">
+        <param name="page"/>
+        <param name="size"/>
+        <param name="keyword"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_QUERYMODELTEMPLATELIST">
+        <param name="categoryId"/>
+        <param name="categoryType"/>
+        <param name="page"/>
+        <param name="size"/>
+        <param name="keyword"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_GETQRCODE">
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_BIND">
+        <param name="scene"/>
+        <param name="source"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_SEND_SMS">
+        <param name="code"/>
+        <param name="mobile"/>
+        <param name="type"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_ADD_USER">
+        <param name="scene"/>
+        <param name="source"/>
+        <param name="user"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_QUERY_USER">
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_USER_LOGIN">
+        <param name="code"/>
+        <param name="mobile"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_SCANEVENT">
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_EXIST_USER">
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_SAVEAPP">
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_MYDENYMODEL">
+        <param name="keyword"/>
+        <param name="pageIndex"/>
+        <param name="pageSize"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_MYPUBLISHEDMODEL">
+        <param name="keyword"/>
+        <param name="pageIndex"/>
+        <param name="pageSize"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_MYUPDATINGMODEL">
+        <param name="keyword"/>
+        <param name="pageIndex"/>
+        <param name="pageSize"/>
+        <param name="userId"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_UI_DATA_LINKAGE_GET_DEFAULT_VALUE">
+        <param name="boDefId"/>
+        <param name="boItemId"/>
+        <param name="formData" encrypt="true"/>
+        <param name="cascadeArr"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="API_INSTALL_MODEL">
+        <param name="modelId"/>
+        <param name="productId"/>
+        <param name="modelType"/>
+        <param name="userName"/>
+        <param name="subCategoryName"/>
+        <param name="publishName"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_APPSTORE_CHECK_MODEL_PREVIEW">
+        <param name="modelId"/>
+        <param name="modelType"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_APPSTORE_GET_MODEL_PREVIEWURL">
+        <param name="modelId"/>
+        <param name="modelType"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_MODELTEMPLATE_HISTORY">
+        <param name="modelId"/>
+        <param name="pageIndex"/>
+        <param name="pageSize"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_FORM_SHARE_LINK_VISIT">
+        <param name="shareLinkId"/>
+        <param name="processInstId"/>
+        <param name="password"/>
+        <param name="lang"/>
+        <param name="device"/>
+        <param name="requestType"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_FORM_SHARE_LINK_INFO">
+        <param name="msg"/>
+        <param name="shareLinkUrl"/>
+        <param name="infoType"/>
+        <param name="paramExt"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_FORM_SHARE_LINK_PASSWORD">
+        <param name="msg"/>
+        <param name="shareLinkUrl"/>
+        <param name="paramExt"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_FORM_DESIGNER_GETSHARELINKLIST">
+        <param name="formDefId"/>
+        <param name="shareLinkId"/>
+        <param name="limit"/>
+        <param name="currentPage"/>
+        <param name="condition"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_FORM_DESIGNER_GETSHARELINKLISTCONDITIONS">
+        <param name="shareLinkId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_FORM_DESIGNER_GETSHARELINKLISTDETAIL">
+        <param name="shareLinkId"/>
+        <param name="processInstId"/>
+        <param name="taskInstId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_FORM_DESIGNER_SAVESHARELINKLISTCONFIG">
+        <param name="shareLinkListId"/>
+        <param name="shareLinkListConfig"/>
+    </cmd-bean>
+    <cmd-bean name="CLIENT_FORM_STRENGTHENUI_GETCREATEDATAURL">
+        <param name="dataSource" encrypt="true"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_PROCESS_DESIGNER_GETDATATRIGGER">
+        <param name="processDefId"/>
+    </cmd-bean>
+    <cmd-bean name="CONSOLE_M_PROCESS_DESIGNER_GETDATATRIGGEROPTION">
+        <param name="appId"/>
+        <param name="processDefId"/>
+        <param name="formDefId"/>
+    </cmd-bean>
+</aws-actions>

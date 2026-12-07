@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>调度服务主页面</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.main.css"/>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.timeline.css"/>
+
+
+		<style type="text/css">
+
+		</style>
+		<script type="text/javascript">
+		var optType = "<#optType>";
+		var targetAppId = "<#targetAppId>";
+		var showCreateDialog = "<#showCreateDialog>";
+		var parentSideBar = "1";
+		var choseApplication = "<I18N#请选择一个应用>"
+		var newTitle = "<I18N#JOB_新增>"
+
+		var interfaceMessageError ="<I18N#JOB_接口>";
+		var applicationNameIsNotEmpty ="<I18N#应用名称不允许为空>";
+		var taskNameNotEmpty ="<I18N#[任务名称]不允许为空>";
+		var taskNameLenthLength ="<I18N#[任务名称]长度不允许超出120个字符>";
+		var taskExecute ="<I18N#任务执行类>";
+		var notEmpty ="<I18N#不允许为空>";
+		var customerParamLength ="<I18N#[自定义参数]长度不允许超出480个字符>";
+		var descriptionLength ="<I18N#[描述]长度不允许超出个480字符>";
+		var dbConnectionMessageError = "<I18N#[DB连接]不允许为空>"
+
+		var job_translate_inputApplicationName = "<I18N#请输入正确的应用名称>"
+		var job_translate_choseJobType = "<I18N#请选择定时器类型>"
+		var job_translate_jobEid = "<I18N#JOB_编辑>"
+		var packUp = "<I18N#收起>"
+		var saveUse= "<I18N#JOB_保存并应用>"
+		var job_translate_requestError = "<I18N#网络有问题请求失败>"
+		var job_translate_reminder = "<I18N#JOB_提示>"
+		var job_translate_confirm = "<I18N#JOB_确定要>"
+		var job_translate_run = "<I18N#JOB_运行>"
+		var job_translate_pause = "<I18N#JOB_暂停>"
+		var job_translate_task = "<I18N#JOB_任务吗?>"
+		var job_translate_confirm_job_task = "<I18N#确定要调度任务吗？>"
+		var job_translate_d_delete = "<I18N#JOB_不允许删除>"
+		var job_translate_confirm_delete = "<I18N#确定要删除吗？>"
+		var job_translate_chose_delete_remark = "<I18N#请选择要删除的记录>"
+		var job_translate_lock_task = "<I18N#JOB_锁定任务>"
+
+		</script>
+		<script>
+
+		</script>
+	</head>
+	<body class="awsui-layout">
+		 <div id ="job-layout" class="job-layout ">
+			 <div id="job-layout-head" class="job-layout-head">
+				 <!-- 定时器 日志 tab -->
+				 <div class="switch-job-tr-panel" style="display: block;">
+					 <span class="switch-job-tr-panel-item current" id="job-tab-title" vtype="0"><I18N#定时器></span>
+					 <span class="switch-job-tr-panel-item" id="log-tab-title" vtype="1" style="margin-left:1px;"><I18N#日志></span>
+
+				 </div>
+			 </div>
+			 <div id="job-layout-right" class="job-layout-right">
+				 <div class="switch-job-tr-panel-content current" id="job-tab-content" >
+					 <div class="job-toobar">
+
+						 <div class="awsui-iconfont refreshjobbtn" >&#58999;</div>
+						 <span   type="button" class="newjobbtn awsui-btn awsui-btn-blue" style="display:inline-block;;margin-right:0px;padding:0px 14px"><div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;新建</span>
+
+
+						 <div class="job-filter-panel" style="float: right;">
+							 <input id='jobName' type="text" style="height:20px;width:250px;padding-left: 3px;margin-right:14px;outline: none;"   placeholder="<I18N#搜索任务名称>" >
+							 <span  style="margin-left:10px;"></span>
+							 <select id ='jobType' >
+								 <option value=''><I18N#请选择分类></option>
+								 <option value='DEFAULT'><I18N#常规Job></option>
+								 <option value='SQL'>DB Job</option>
+								 <option value='webservice'>SOAP Job</option>
+								 <option value='NativeCall'>NativeCall Job</option>
+								 <option value='http'>HTTP(S) Job</option>
+							 </select>
+							 <select id ='appTypeSel'   class="js-example-basic-single" style="width: 200px;">
+							 </select>
+						 </div>
+
+
+					 </div>
+					 <div class="job-list-panel">
+
+					 </div>
+				 </div>
+				 <div class="switch-job-tr-panel-content" id="log-tab-content" style="display:none;">
+					 <div class="joblog-toobar">
+						 <div class="awsui-iconfont refreshjoblogbtn">&#58999;</div>
+						 <div class="awsui-btn-group joblog-btn-group">
+							 <button id="todaybtn" type="button" class="awsui-btn date-flag-btn-group currentDate" dateFlag="1" style="margin-right: 0px;"><I18N#今天></button>
+							 <button id="yestorday" type="button" class="awsui-btn date-flag-btn-group" dateFlag="2" style="margin-right: 10px;"><I18N#昨天></button>
+							 <button id="lastetTwoWeek" type="button" class="awsui-btn date-flag-btn-group" dateFlag="3" style="margin-right: 10px;"><I18N#最近两周></button>
+							 <button id="lastetAMonth" type="button" class="awsui-btn date-flag-btn-group" dateFlag="4" style="margin-right: 10px;"><I18N#最近一个月></button>
+						 </div>
+						 <div class="joblog-type-radio">
+							 <input class="awsui-radio" id="logtype1" name="logTypeGroup" value="1" type="radio" checked>
+							 <label class="awsui-radio-label" for="logtype1"><I18N#全部></label>
+							 <input class="awsui-radio" id="logtype2" name="logTypeGroup" value="2" type="radio">
+							 <label class="awsui-radio-label" for="logtype2"><I18N#成功></label>
+							 <input class="awsui-radio" id="logtype3" name="logTypeGroup" value="3" type="radio">
+							 <label class="awsui-radio-label" for="logtype3"><I18N#失败></label>
+						 </div>
+						 <span class="appTypeSelForLogPanel">
+						 <select id ='appTypeSelForLog'   class="js-example-basic-single" style="width: 200px;">
+						 </select>
+						 </span>
+
+ 					 </div>
+					 <div class="joblog-list-panel" id="joblog-list-panel">
+
+
+					 </div>
+				 </div>
+			 </div>
+		 </div>
+
+
+
+
+
+		 <div id="add-schedule-dlg" style="display: none;">
+			 <table class="awsui-ux" >
+				 <tbody>
+				 <tr >
+					 <td class="awsui-ux-title"><I18N#应用名称></td>
+					 <td id='appContent' class="required" >
+						 <select id="appName"  class="js-example-basic-single"  ></select>
+					 </td>
+				 </tr>
+				 <tr>
+					 <td colspan="2"  style="border-bottom: 1px solid rgb(224, 222, 222)" width="100%" height="15px">
+				 </tr>
+				 <tr>
+					 <td class="awsui-ux-title"  style="vertical-align:top"><div style="margin-top: 10px;"><I18N#定时器类型></div></td>
+					 <td id='appType'>
+						 <ul id="ul" style="margin-top: 5px;">
+							 <li>
+								 <div style="width:150px;height:110px;margin:auto auto;position: relative;" id="d1" align="center">
+									 <div style="height: 55px;" id="div_DEFAULT"  class="div-type"   align="center"  onmousemove="mouseover('d1')"  onmouseout="mouseout('d1')"  onclick="selType('DEFAULT','常规Job','d1')" >
+										 <canvas id="myCanvas1" width="60" height="55" class="canvas"></canvas>
+										 <div class="imgSty">
+											 <i class="awsui-iconfont" style="color:#01c595;font-size: 25px;">&#58978;</i>
+											 <!--
+																					 <img class="img-smart"  src="../commons/img/model/job/job.png"  >
+											 -->
+										 </div>
+										 <div  id="divimg_DEFAULT"></div>
+									 </div>
+									 <div align="center"><strong style="font-size: larger;">Job</strong><br/> <span style="font-size: 12px;color: slategray;"><I18N#常规定时任务></span></div>
+								 </div>
+							 </li>
+							 <li>
+								 <div style="width:150px;height:110px;margin:auto auto;position: relative;" id="d2" align="center">
+									 <div style="height: 55px;" id="div_webservice"   class="div-type"  align="center" onmousemove="mouseover('d2')"  onmouseout="mouseout('d2')"  onclick="selType('webservice','SOAP Job','d2')">
+										 <canvas id="myCanvas2" width="60" height="55" class="canvas" ></canvas>
+										 <div class="imgSty">
+											 <i class="awsui-iconfont" style="color:#01c595;font-size: 25px;">&#58899;</i>
+											 <!--
+																					 <img name="img_type" class="img-smart" src="../commons/img/model/job/soap.png" >
+											 -->
+										 </div>
+										 <div  id="divimg_webservice"  ></div>
+									 </div>
+									 <div align="center"><strong style="font-size: larger;">SOAP Job</strong><br/> <span style="font-size: 12px;color: slategray;white-space: pre-line;"><I18N#定时访问SOAP Web服务></span></div>
+								 </div>
+							 </li>
+							 <li >
+								 <div style="width:150px;height:110px;margin:auto auto;position: relative;" id="d3" align="center">
+									 <div style="height: 55px;" id="div_http"  class="div-type" align="center"  onmousemove="mouseover('d3')"  onmouseout="mouseout('d3')" onclick="selType('http','HTTP Job','d3')">
+										 <canvas id="myCanvas3" width="60" height="55" class="canvas" > </canvas>
+										 <div class="imgSty">
+											 <i class="awsui-iconfont" style="color:#01c595;font-size: 25px;">&#xe9e7;</i>
+											 <!--
+																					 <img name="img_type" class="img-smart" src="../commons/img/model/job/http.png" >
+											 -->
+										 </div>
+										 <div  id="divimg_http"  ></div>
+										 <div   style="position: absolute; "></div>
+									 </div>
+									 <div  align="center"><strong style="font-size: larger;">HTTP Job</strong><br/> <span style="font-size: 12px;color: slategray; white-space: pre-line"><I18N#定时访问Http(s) Web服务></span></div>
+								 </div>
+							 </li>
+							 <li>
+								 <div style="width:150px;height:110px;margin:auto auto;position: relative;" id="d4" align="center">
+									 <div  style="height: 55px;" id="div_SQL" class="div-type"  align="center"  onmousemove="mouseover('d4')"  onmouseout="mouseout('d4')" onclick="selType('SQL','DB Job','d4')">
+										 <canvas id="myCanvas4" width="60" height="55" class="canvas" ></canvas>
+										 <div class="imgSty">
+											 <i class="awsui-iconfont" style="color:#01c595;font-size: 25px;">&#58898;</i>
+											 <!--
+																					 <img name="img_type" class="img-smart" src="../commons/img/model/job/db.png" >
+											 -->
+										 </div>
+										 <div id="divimg_SQL"  ></div>
+									 </div>
+									 <div align="center"> <strong style="font-size: larger;">SQL Job</strong><br/> <span style="font-size: 12px;color: slategray;"><I18N#定时执行数据库SQL></span></div>
+								 </div>
+							 </li>
+						 </ul>
+					 </td>
+				 </tr>
+				 </tbody>
+			 </table>
+
+		 </div>
+
+
+		 <form action="./w" method="post" name="frmMain" id = "frmMain">
+			 <input type=hidden name=sid id="sid" value="<#sid>">
+			 <input type=hidden name=cmd value="">
+			 <input type=hidden name=tasks value="">
+			 <input type=hidden name=isPause value="">
+			 <input type=hidden name=isSchedule value="">
+			 <input type=hidden name=flag value="">
+			 <input type=hidden name=appId  id=appId value="">
+			 <input type=hidden name="appIdForLog"  id="appIdForLog" value="">
+			 <input type=hidden name=type  id=type value="">
+			 <input type=hidden name=typeName  id=typeName value="">
+			 <input type="hidden" name="checkAllKey" value="false">
+
+		 </form>
+		 <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+		 <script type="text/javascript" src="../commons/js/awsui.js"></script>
+		 <script type="text/javascript" src="../commons/js/public.js"></script>
+		 <script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.job.main.js"></script>
+	</body>
+</html>

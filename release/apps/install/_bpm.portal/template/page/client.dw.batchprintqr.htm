@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title>批量打印二维码打印设置</title>
+	<!--基本样式和js -->
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript">
+		var sid = "<#sid>";
+		var appId = "<#appId>";
+		var formDefId = "<#formDefId>";
+		var bindIdColumn = "<#bindIdColumn>";
+		var warningInfo = "<#warningInfo>";
+		var boId = "<#boId>";
+		var qrCodeTextRequiredFlag = false;
+		var formulaLabelMap = <#formulaLabelMap>;
+		var sqlListColumn = <#sqlListColumn>;
+		var boExpressKeywords = <#boExpressKeywords>;
+ 	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<style>
+		.batchPrintTable .awsui-ux-title{
+			font-weight: bold;
+			text-align:center;
+			padding-left:0px;
+		}
+		.batchPrintTable .awsui-ux-title-ext{
+			font-weight: bold;
+		}
+		.batchPrintTable .divTitle{
+			display: inline-block;
+			float: left;
+			height:38px;
+			line-height:38px;
+		}
+		.radioWrap{
+			padding-left:20px;
+			display:inline-block;
+			height:38px;
+			line-height:38px;
+			overflow:hidden;
+			font-weight: normal;
+		}
+		.layout-left{
+			/* A4 210mm*297mm  */
+			display: inline-block;
+			width:210px;
+			height:297px;
+			border:1px solid #e8e8e8;
+		}
+		.layout-right{
+			display: inline-block;
+			float: right;
+			width: 235px;
+			height: 300px;
+			padding-right: 0px;
+
+		}
+
+		.layout-right-top{
+			height:140px;
+		}
+		.layout-right-bottom{
+			height:150px;
+		}
+
+		.layout-right-top .awsui-radio-label {
+			padding-right:45px;
+		}
+		.padding-input{
+			width: 39px;
+			height: 25px;
+			top:5px;
+			padding:4px 3px;
+		}
+
+		.layout-right-bottom .awsui-left-label {
+			vertical-align: middle;
+			white-space: normal;
+			max-width: 300px;
+			margin-left: 4px;
+			margin-right: 0px;
+			line-height: 30px;
+			display:inline-block;
+			margin-bottom:5px;
+		}
+		.layout-right-bottom .awsui-right-label {
+			vertical-align: middle;
+			white-space: normal;
+			max-width: 300px;
+			margin-left: 0px;
+			margin-right: 25px;
+			line-height: 30px;
+			display:inline-block;
+			margin-bottom:5px;
+		}
+		.awsui-tableqr-label{
+			vertical-align: middle;
+			white-space: normal;
+			max-width: 300px;
+			margin-left: 0px;
+			margin-right: 28px;
+			line-height: 30px;
+		}
+		.tableqr-input{
+			width:80px;
+			margin-right:15px;
+		}
+		.tableqrparam{
+			height:25px;
+			line-height:25px;
+			/*
+			width:135px;
+			*/
+			width:37%;
+			margin-top:5px;
+		}
+		.lineremove{
+			display:inline-block;
+			cursor:pointer;
+			vertical-align: top;
+			margin-top:4px;
+			color:red;
+		}
+		.each-var-map{
+			height:35px;
+			line-height:18px;
+		}
+		.each-var-map:hover{
+
+		}
+		.addline{
+			margin-top: 10px;
+			display: inline-block;
+		}
+		.checkboxwrap{
+			display:inline-block;
+		}
+		.hovershowcls{
+			display:none;
+			margin-left:2px;
+			margin-top:-4px;
+ 			height: 26px;
+			/*line-height: 21px;*/
+			padding-bottom: 20px;
+			vertical-align: middle;
+		}
+
+		.each-preview-row{
+			display:inline;
+			float:left;
+ 			margin: 5px;
+		}
+		.each-preview-row-code{
+			margin:10% auto 0 auto;
+			background :#e6e6e6;
+
+ 		}
+		.each-preview-row-text{
+			text-align :center;
+			color:#888888;
+		}
+		.tabletr-line-panel-wrap{
+			height:260px;
+			overflow-x:hidden;
+			overflow-y:auto;
+		}
+		.awsui-radio-label-tip{
+			color:#888888;
+		}
+
+		.tabletr-line-panel-wrap .CodeMirror{
+			display:inline-block;
+		}
+		.CodeMirror-wrap pre.CodeMirror-line{
+			line-height: 15px !important;
+		}
+		.tabletr-line-panel .rightDiv{
+			top: 4px !important;
+		}
+	</style>
+</head>
+<body style="overflow:hidden;min-width:736px;">
+
+<table class="awsui-ux batchPrintTable" style="width: 100%;padding-top:0px;">
+	<tr>
+		<td width="55%"></td><td   width="45%"></td>
+	</tr>
+	<tr>
+		<td colspan = '2'>
+			<input class="awsui-radio" id="checkedData" name="radioQrDataScope" value="0" type="radio"/>
+			<label class="awsui-radio-label" for="checkedData">打印勾选数据</label>
+			<input class="awsui-radio" id="allData" name="radioQrDataScope" value="1" type="radio"/>
+			<label class="awsui-radio-label" for="allData">打印全部数据</label>
+			<label class="awsui-radio-label-tip">(前10000条)</label>
+		</td>
+	</tr>
+	<tr>
+		<td colspan = '2' style="border-bottom:1px solid #e8e8e8;">
+		</td>
+	</tr>
+	<tr>
+		<td class='awsui-ux-title'  align="center" width="55%" style="text-align:left;">排版布局（A4纸）</td>
+		<td class='awsui-ux-title-ext' align="left" width="45%"><div class="divTitle">二维码下方内容</div><div class="radioWrap" style="display: inline-block;">
+			<input class="awsui-radio" id="customTitle" name="radioTextShowType" value="0" type="radio" checked/>
+			<label class="awsui-radio-label" for="customTitle">自定义标题</label>
+			<input class="awsui-radio" id="table" name="radioTextShowType" value="1" type="radio"/>
+			<label class="awsui-radio-label" for="table">表格</label>
+			</div>
+			<div class="addline" id="insertLine" style="float: right;padding-right: 40px;display: none;cursor: pointer;color:#5092e3;font-weight: normal;">
+				<i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加行</div>
+		</td>
+	</tr>
+	<tr>
+		<td width="55%" >
+			<div>
+				<div class="layout-left"></div>
+			     <div class="layout-right">
+					 <div class="layout-right-top">
+						 <table class="" style="width: 100%;">
+							 <tr>
+								 <td colspan = '2' height="30" style="vertical-align: top;">
+									 二维码（列 × 行）
+								 </td>
+							 </tr>
+							 <tr>
+								 <td style="line-height:35px;">
+									 <input class="awsui-radio" id="layout1" name="layoutGroup" value="0" type="radio"/>
+									 <label class="awsui-radio-label" for="layout1">1 × 1</label>
+									 <input class="awsui-radio" id="layout2" name="layoutGroup" value="1" type="radio"/>
+									 <label class="awsui-radio-label" for="layout2">1 × 2</label>
+									 <br/>
+									 <input class="awsui-radio" id="layout3" name="layoutGroup" value="2" type="radio"/>
+									 <label class="awsui-radio-label" for="layout3">2 × 3</label>
+									 <input class="awsui-radio" id="layout4" name="layoutGroup" value="3" type="radio" checked/>
+									 <label class="awsui-radio-label" for="layout4">3 × 4</label>
+								 </td>
+
+							 </tr>
+						 </table>
+					 </div>
+					 <div class="layout-right-bottom">
+						 <table class="" style="width: 100%;">
+							 <tr>
+								 <td colspan = '2' height="40">
+									页边距
+								 </td>
+							 </tr>
+							 <tr>
+								 <td  style="line-height:40px;">
+									 <label class="awsui-left-label" for="paddingTop">上</label>
+									 <input class="awsui-input padding-input" id="paddingTop" name="paddingGroup" value="12.7" type="input" />
+									 <label class="awsui-right-label" for="paddingTop">mm</label>
+
+									 <label class="awsui-left-label" for="paddingBottom">下</label>
+									 <input class="awsui-input padding-input" id="paddingBottom" name="paddingGroup" value="12.7" type="input"/>
+									 <label class="awsui-right-label" for="paddingBottom">mm</label>
+                                     <br/>
+									 <label class="awsui-left-label" for="paddingLeft">左</label>
+									 <input class="awsui-input padding-input" id="paddingLeft" name="paddingGroup" value="12.7" type="input"/>
+									 <label class="awsui-right-label" for="paddingLeft">mm</label>
+
+									 <label class="awsui-left-label" for="paddingRight">右</label>
+									 <input class="awsui-input padding-input" id="paddingRight" name="paddingGroup" value="12.7" type="input"/>
+									 <label class="awsui-right-label" for="paddingRight">mm</label>
+								 </td>
+							 </tr>
+						 </table>
+					 </div>
+				 </div>
+			</div>
+		</td>
+		<td width="45%" style="vertical-align: top;">
+
+			<div class="qr-text-panel customqr required">
+				<input type="input" class="awsui-input awsui-at" id="customText" placeholder="可以输入任意内容，使用公式编辑器可以获取字段的引用"/>
+			</div>
+			<div class="qr-text-panel tableqr" style="display:none;">
+				<table style="width: 100%;">
+					<tr>
+						<td colspan = '2'>
+							<label class="awsui-tableqr-label">标题列</label>
+							<input class="awsui-input tableqr-input" id="labelWidth"  placeholder="40%" type="input" value="40%"/>
+
+							<label class="awsui-tableqr-label">值内容</label>
+							<input class="awsui-input  tableqr-input" id="valueWidth" placeholder="60%" type="input" value="60%"/>
+						</td>
+					</tr>
+					<tr>
+						<td colspan = '2' style="border-bottom:1px solid #e8e8e8;">
+						</td>
+					</tr>
+					<tr>
+						<td colspan = '2'>
+							<div class="tabletr-line-panel-wrap">
+							<div class="tabletr-line-panel">
+							</div>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+<script>
+
+	function resizePage(){
+		var wH = $(window).width();
+		//console.log(wH);
+		if(800 < wH &&  wH < 880){
+			$(".layout-right").css("width","220px");
+			$(".layout-left").css("width","189px");
+			$(".layout-left").css("height","267.3px");
+		}else if(0 < wH &&  wH < 800){
+			//800*600
+			$(".layout-left").css("width","189px");
+			$(".layout-left").css("height","267.3px");
+			$(".layout-right-top  .awsui-radio-label").css("padding-right","25px");
+			$(".layout-right-bottom .awsui-right-label").css("margin-right","0px");
+			$(".layout-right-bottom .awsui-left-label").css("margin-left","0px");
+			$(".layout-right").css("width","180px");
+			$(".tableqr-input").css("width","20%");
+			$(".tableqrparam").css("width","37%");
+		}
+	}
+
+	$(document).ready(function(){
+		resizePage();
+		//提示出警告信息
+		if(warningInfo!=""){
+			$.simpleAlert(warningInfo, "warning", 3000);
+		}
+
+		if(!qrCodeTextRequiredFlag){
+			$(".customqr").removeClass("required");
+		}
+		var selectedItems = parent.getGridSelectedRows();
+		if(selectedItems.length>0){
+			$("#checkedData").check("check");
+			parent.$(".button.qrpdfblue").removeAttr("disabled");
+			parent.$(".button.qrpdfblue").removeClass("disable");
+		}else{
+			$("#allData").check("check");
+			parent.$(".button.qrpdfblue").removeAttr("disabled");
+			parent.$(".button.qrpdfblue").removeClass("disable");
+		}
+		$("#checkedData").on("ifChanged", function () {
+			if ($(this).prop("checked")  && selectedItems.length == 0) {
+				$.simpleAlert("请先勾选要打印的数据");
+				parent.$(".button.qrpdfblue").attr("disabled", true);
+				parent.$(".button.qrpdfblue").addClass("disable");
+				return false;
+			}else{
+				parent.$(".button.qrpdfblue").removeAttr("disabled");
+				parent.$(".button.qrpdfblue").removeClass("disable");
+			}
+		});
+
+		$("#allData").on("ifChanged", function () {
+			parent.$(".button.qrpdfblue").removeAttr("disabled");
+			parent.$(".button.qrpdfblue").removeClass("disable");
+		});
+
+
+		$("input[name='radioTextShowType']").on("ifChanged",function(){
+			if($(this).val()=="0"){
+				$(".customqr").show();
+				$(".tableqr").hide();
+				$("#insertLine").hide();
+			}else{
+				$(".customqr").hide();
+				$(".tableqr").show();
+				$("#insertLine").show();
+				if($(".each-var-map").length==0){
+					doAddLine();
+				}
+			}
+		});
+
+		previewLayout("3");
+		$("input[name='layoutGroup']").on("ifChanged",function(){
+			previewLayout($(this).val());
+
+		});
+
+
+		registerLineEvent();
+
+
+		$(".addline").off("click").on("click",function(){
+			doAddLine();
+		});
+
+		registerCustomTextFormulaData();
+	});
+
+	function registerCustomTextFormulaData(){
+		if(bindIdColumn==""){
+			var d = [];
+			var obj = {
+				tableData:sqlListColumn
+			};
+			d = d.concat(obj);
+			var contextData = {
+				data:d, //["BO_"+boId],
+				click: ["$[]"],
+				appId: "",
+				showOrgnaization:false
+
+			};
+			var option = {
+				height: 45,
+				sid: sid,
+				inDialog: true,
+				defaultValue: $("#customText").val(),
+				contextData: contextData,
+				targetWindow: parent.parent.FrmDialog ?  parent.parent : parent,
+				id: "customText",
+				// readOnly: "nocursor"
+			}
+			$("#customText").awsFormula(option);
+		}else{
+			var d = [];
+			var obj = {
+				tableData:sqlListColumn
+			};
+			d = d.concat(obj);
+			var contextData = {
+ 				data: d,
+				click: ["$[]"],
+				appId: "",
+				showOrgnaization:false
+			};
+			var option = {
+				height: 45,
+				sid: sid,
+				inDialog: true,
+				defaultValue: $("#customText").val(),
+				contextData: contextData,
+				targetWindow: parent.parent.FrmDialog ?  parent.parent : parent,
+				id: "customText",
+				// readOnly: "nocursor"
+			}
+			$("#customText").awsFormula(option);
+		}
+
+	}
+
+	function registerTableParamFormulaData(obj){
+		if(bindIdColumn==""){
+			var d = [];
+			var dataOpt = {
+				tableData:sqlListColumn
+			};
+			d = d.concat(dataOpt);
+			var contextData = {
+				data: d,//["BO_"+boId],
+				click: [ "$[]"],
+				appId: "",
+				showOrgnaization:false
+			};
+			var width =$(obj).width();
+			if($(".tabletr-line-panel").find(".CodeMirror").length>0){
+				width = $(".tabletr-line-panel").find(".CodeMirror:first").width();
+			}
+			if(width<100){
+				width = "37%";
+			}
+			var option = {
+				width: width,
+				sid: sid,
+				inDialog: true,
+				defaultValue: $(obj).val(),
+				contextData: contextData,
+				targetWindow: parent.parent.FrmDialog ?  parent.parent : parent,
+				id: $(obj).attr("id"),
+				// readOnly: "nocursor"
+			}
+			$(obj).awsFormula(option);
+		}else{
+			var d = [];
+			var objExt = {
+				tableData:sqlListColumn
+			};
+			d = d.concat(objExt);
+
+			var contextData = {
+				data: d,
+				click: ["$[]"],
+				appId: "",
+				showOrgnaization:false
+			};
+			var width =$(obj).width();
+			if($(".tabletr-line-panel").find(".CodeMirror").length>0){
+				width = $(".tabletr-line-panel").find(".CodeMirror:first").width();
+			}
+			if(width<100){
+				width = "37%";
+			}
+			var option = {
+				width: width,
+				sid: sid,
+				inDialog: true,
+				defaultValue: $(obj).val(),
+				contextData: contextData,
+				targetWindow: parent.parent.FrmDialog ?  parent.parent : parent,
+				id: $(obj).attr("id"),
+				// readOnly: "nocursor"
+			}
+			$(obj).awsFormula(option);
+		}
+
+	}
+
+	function doAddLine(){
+		var labelId= "label_"+new Date().getTime();
+		var valueId= "value_"+new Date().getTime();
+		var html='';
+		html+='<div class="each-var-map">';
+		html+='	<input type="text" id="'+labelId+'" class="awsui-input tableqrparam labelParam awsui-at" placeholder="输入标题文字">';
+		html+='	<input type="text" id="'+valueId+'" class="awsui-input tableqrparam valueParam awsui-at" placeholder="输入值，可以使用公式编辑器获取字段的引用">';
+		html+='<div class="hovershowcls">';
+		html+='<div class="checkboxwrap">';
+		html+='	<input class="awsui-checkbox markbrcls" value="0" type="checkbox" checked/>';
+		html+='	<label class="awsui-checkbox-label"> 换行 </label>';
+		html+='	</div>';
+		html+='	<i class=" awsui-iconfont lineremove" awsui-qtip="删除">&#xe626;</i>';
+		html+='	</div>';
+		html+='	</div>';
+		$(".tabletr-line-panel").append(html);
+		registerTableParamFormulaData($("#"+labelId));
+		registerTableParamFormulaData($("#"+valueId));
+		registerLineEvent();
+	}
+
+	function previewLayout(type){
+		$(".layout-left").empty();
+		var wH = $(window).width();
+		var html="";
+		if(type=="0"){
+			//1*1 1列1行
+			html+=getPreviewHtml(1,"95%","97%");
+		}else if(type=="1"){
+            //1*2 1列2行
+			if(800 < wH &&  wH < 880){
+				html+=getPreviewHtml(2,"94%","45%");
+			}else if(0 < wH &&  wH < 800){
+				html+=getPreviewHtml(2,"93%","44%");
+			}else{
+				html+=getPreviewHtml(2,"95%","46%");
+			}
+
+		}else if(type=="2"){
+			//2*3 2列3行
+			if(800 < wH &&  wH < 880){
+				html+=getPreviewHtml(6,"44%","29%");
+			}else if(0 < wH &&  wH < 800){
+				html+=getPreviewHtml(6,"43%","28%");
+			}else{
+				html+=getPreviewHtml(6,"45%","29.5%");
+			}
+		}else if(type=="3"){
+			//3*4 3列4行
+			if(800 < wH &&  wH < 880){
+				html+=getPreviewHtml(12,"27.5%","20.0%");
+			}else if(0 < wH &&  wH < 800){
+				html+=getPreviewHtml(12,"26.5%","19.0%");
+			}else{
+				html+=getPreviewHtml(12,"28.5%","21.0%");
+			}
+		}else{
+
+		}
+		$(".layout-left").append(html);
+	}
+
+	function getPreviewHtml(size,width,height){
+		var html="";
+		for(var i = 0 ;i<size;i++){
+			html+="<div class='each-preview-row' style='width:"+width+";height:"+height+"'>";
+			html+="<div class='each-preview-row-code' style='width:80%;height:80%'></div>";
+			html+="<div class='each-preview-row-text'>xxxxxx</div>";
+			html+="</div>";
+		}
+		return html;
+	}
+
+	function registerLineEvent(){
+		$(".markbrcls").check();
+
+		$(".lineremove").off("click").on("click",function(){
+			$(this).parents(".each-var-map").remove();
+		});
+
+
+		$(".each-var-map").off('mouseenter').on('mouseenter', function (e) {
+			$(".hovershowcls").css("display","none");
+			 $(this).find(".hovershowcls").css("display","inline-block");
+		});
+
+		$(".each-var-map").off('mouseleave').on('mouseleave', function (e) {
+			$(".hovershowcls").css("display","none");
+		});
+
+		resizePage();
+	}
+
+
+	//保存前校验
+	function validate() {
+		var flag = true;
+
+		var checkedDataFlag = $("#checkedData").prop("checked");
+		var allDataFlag = $("#allData").prop("checked");
+		if(!checkedDataFlag  && !allDataFlag){
+			$.simpleAlert("请先选择要打印的数据范围", "info", 2000);
+			return false;
+		}
+
+		var layoutTop = $("#paddingTop").val();
+		var layoutBottom = $("#paddingBottom").val();
+		var layoutLeft = $("#paddingLeft").val();
+		var layoutRight = $("#paddingRight").val();
+		if (!layoutTop) {
+			$.simpleAlert("页面上边距不允许为空", "info", 2000);
+			return;
+		}
+		if (!layoutBottom) {
+			$.simpleAlert("页面下边距不允许为空", "info", 2000);
+			return;
+		}
+		if (!layoutLeft) {
+			$.simpleAlert("页面左边距不允许为空", "info", 2000);
+			return;
+		}
+		if (!layoutRight) {
+			$.simpleAlert("页面右边距不允许为空", "info", 2000);
+			return;
+		}
+		if ($("#customTitle").prop("checked")) {
+			if(qrCodeTextRequiredFlag){
+				if (!$("#customText").val()) {
+					$.simpleAlert("自定义标题不允许为空", "info", 2000);
+					return;
+				}
+			}
+		}else{
+			if(qrCodeTextRequiredFlag){
+				if (!$("#labelWidth").val()) {
+					$.simpleAlert("标题列不允许为空", "info", 2000);
+					return;
+				}
+				if (!$("#valueWidth").val()) {
+					$.simpleAlert("值内容不允许为空", "info", 2000);
+					return;
+				}
+			}
+
+			var templateParamStr = "";
+			$(".tabletr-line-panel").find(".each-var-map").each(function (i, ele) {
+				var p1 = $(ele).find(".labelParam").val();
+				var p2 = $(ele).find(".valueParam").val();
+				var brFlag = "0"//换行  1 不换行
+ 				if ($(ele).find(".markbrcls").prop('checked')) {
+					brFlag ="0";
+				}else{
+					brFlag ="1";
+				}
+				templateParamStr +=   p1 + "####" + p2 + "####"+brFlag+","
+			});
+			if (templateParamStr.length > 0) {
+				templateParamStr = templateParamStr.substring(0, templateParamStr.length - 1);
+			}
+			var templateParam = templateParamStr;
+			if(qrCodeTextRequiredFlag){
+				if ($.trim(templateParam) == '') {
+					$.simpleAlert("二维码下方内容不允许为空，请添加行信息");
+					$.mask("close");
+					return false;
+				}
+
+				var emptyFlag = false;
+				$(".each-var-map").find(".tableqrparam").each(function (i, ele) {
+					if ($(ele).val() == "") {
+						emptyFlag = true;
+					}
+				});
+				if (emptyFlag) {
+					$.simpleAlert("请完善二维码内容行信息");
+					$.mask("close");
+					return false;
+				}
+
+			}
+
+		}
+		return flag;
+	}
+
+	function getQrPrintSettingParams() {
+ 		var configJson = {};
+		var dataScope ="0";//0 勾选 1全部
+		if ($("#checkedData").prop("checked")) {
+			dataScope = 0;
+		}
+		if ($("#allData").prop("checked")) {
+			dataScope = 1;
+		}
+		var layoutRow ="4";// 1234
+		if ($("#layout1").prop("checked")) {
+			layoutRow = 1;
+		}
+		if ($("#layout2").prop("checked")) {
+			layoutRow = 2;
+		}
+		if ($("#layout3").prop("checked")) {
+			layoutRow = 3;
+		}
+		if ($("#layout4").prop("checked")) {
+			layoutRow = 4;
+		}
+		var layoutTop = $("#paddingTop").val();
+		var layoutBottom = $("#paddingBottom").val();
+		var layoutLeft = $("#paddingLeft").val();
+		var layoutRight = $("#paddingRight").val();
+		var qrTextType ="0"; //0(自定义标题) 1表格
+		if ($("#customTitle").prop("checked")) {
+			qrTextType = 0;
+		}
+		if ($("#table").prop("checked")) {
+			qrTextType = 1;
+		}
+		var qrTableTitleWidth = $("#labelWidth").val();
+		var qrTableValueWidth = $("#valueWidth").val();
+		var qrText = getQrText();
+
+		configJson.dataScope = dataScope;
+		configJson.layoutRow = layoutRow;
+		configJson.layoutTop = layoutTop;
+		configJson.layoutBottom = layoutBottom;
+		configJson.layoutLeft = layoutLeft;
+		configJson.layoutRight = layoutRight;
+		configJson.qrTextType = qrTextType;
+		configJson.qrText = qrText;
+		configJson.qrTableTitleWidth = qrTableTitleWidth;
+		configJson.qrTableValueWidth = qrTableValueWidth;
+		configJson.formDefId = formDefId;
+		configJson.bindIdColumn = bindIdColumn;
+  		return awsui.encode(configJson);
+	}
+
+
+	function getQrText(){
+		var qrTextType ="0"; //0(自定义标题) 1表格
+		if ($("#customTitle").prop("checked")) {
+			qrTextType = 0;
+		}
+		if ($("#table").prop("checked")) {
+			qrTextType = 1;
+		}
+ 		var qrText ="XXX";// XXXXX OR   AAA1####BBB1####CCCC1,AAA2####BBB2####CCCC2,AAA3####BBB3####CCCC3
+		if(qrTextType =="0"){
+			qrText =  $("#customText").val();
+		}else{
+			//表格数据拼接  AAA1####BBB1####CCCC1,AAA2####BBB2####CCCC2,AAA3####BBB3####CCCC3
+			var templateParamStr = "";
+			$(".tabletr-line-panel").find(".each-var-map").each(function (i, ele) {
+				var p1 = $(ele).find(".labelParam").val();
+				var p1Encode   = BASE64.encoder(p1);
+				var p2 = $(ele).find(".valueParam").val();
+				var p2Encode   = BASE64.encoder(p2);
+				var brFlag = "0"//换行  1 不换行
+				if ($(ele).find(".markbrcls").prop('checked')) {
+					brFlag ="0";
+				}else{
+					brFlag ="1";
+				}
+				templateParamStr +=   p1 + "####" + p2 + "####"+brFlag+",eachEnd";//以 ,eachEnd结尾
+			});
+			if (templateParamStr.length > 0) {
+				templateParamStr = templateParamStr.substring(0, templateParamStr.length - 8);
+			}
+			qrText = templateParamStr;
+		}
+		return qrText;
+	}
+
+
+	function getQrTextEncode(){
+		var qrTextType ="0"; //0(自定义标题) 1表格
+		if ($("#customTitle").prop("checked")) {
+			qrTextType = 0;
+		}
+		if ($("#table").prop("checked")) {
+			qrTextType = 1;
+		}
+		var qrText ="XXX";// XXXXX OR   AAA1####BBB1####CCCC1,AAA2####BBB2####CCCC2,AAA3####BBB3####CCCC3
+		if(qrTextType =="0"){
+			qrText =  $("#customText").val();
+		}else{
+			//表格数据拼接  AAA1####BBB1####CCCC1,AAA2####BBB2####CCCC2,AAA3####BBB3####CCCC3
+			var templateParamStr = "";
+			$(".tabletr-line-panel").find(".each-var-map").each(function (i, ele) {
+				var p1 = $(ele).find(".labelParam").val();
+				var p1Encode   = BASE64.encoder(p1);
+				var p2 = $(ele).find(".valueParam").val();
+				var p2Encode   = BASE64.encoder(p2);
+				var brFlag = "0"//换行  1 不换行
+				if ($(ele).find(".markbrcls").prop('checked')) {
+					brFlag ="0";
+				}else{
+					brFlag ="1";
+				}
+				templateParamStr +=   p1Encode + "####" + p2Encode + "####"+brFlag+",eachEnd";//以 ,eachEnd结尾
+			});
+			if (templateParamStr.length > 0) {
+				templateParamStr = templateParamStr.substring(0, templateParamStr.length - 8);
+			}
+			qrText = templateParamStr;
+		}
+		return qrText;
+	}
+
+	function showLoading(loadingTxt){
+		$.simpleAlert(loadingTxt, "loading");
+	}
+
+	function closeLoading(){
+		$.simpleAlert("close");
+	}
+
+
+</script>
+</body>
+</html>

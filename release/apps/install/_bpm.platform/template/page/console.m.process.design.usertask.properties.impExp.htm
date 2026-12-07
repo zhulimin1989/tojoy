@@ -1,0 +1,69 @@
+<!-- 导入导出 -->
+<div id="toolbar-impExp" class="toolbar-items-container" style="display:none; overflow:auto;">
+	<form action="./w" method="post" name="frmMain5" id="frmMain5">
+		
+		<table class="awsui-ux" width='100%'>
+			<tr>
+				<td width="10%"><I18N#数据模型></td>
+				<td >
+				<span class="required"></span><select style='width:100%;' name='source' id='source' class=actionsoftSelect>
+					<#source>
+				</select>
+				</td>
+			</tr>
+			<tr>
+				<td><I18N#动作></td>
+				<td>
+				<span class="required"></span><select style='width:100%;' name='action' id='action' class=actionsoftSelect>
+					<#action>
+				</select></td>
+			</tr>
+			<tr>
+				<td><I18N#数据格式></td>
+				<td>
+				<span class="required"></span><select style='width:100%;' name='dataType' id='dataType' class=actionsoftSelect>
+					<#dataType>
+				</select></td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<div class="properties-toolbar">
+						<button type="button" id="createButton1" class="button green small readonlyHide" onClick="doAdd(frmMain5);return false;"><I18N#添加></button>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<table id="impExpListTable"  class="table table-bordered" width="100%" cellspacing="0">
+						<thead>
+							<tr>
+								<th width="30%">
+									<I18N#表单模型>
+								</th>
+								<th width="30%">
+									<I18N#数据模型>
+								</th>
+								<th width="15%">
+									<I18N#动作>
+								</th>
+								<th width="15%">
+									<I18N#数据格式>
+								</th>
+								<th width="10%" nowrap>
+									<I18N#操作>
+								</th>
+							</tr>
+						</thead>
+						<tbody><#listImpExp></tbody>
+					</table>
+				</td>
+			</tr>
+		</table>
+		
+		<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden name=processDefId value='<#processDefId>'>
+		<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+		<input type=hidden name=idList value="">
+	</form>
+</div>

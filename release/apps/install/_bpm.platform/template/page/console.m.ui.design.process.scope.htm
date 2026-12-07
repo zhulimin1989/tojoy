@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> <I18N#委托流程范围></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+
+    <style>
+        td{
+            padding: 2px 0px;height: 27px;
+        }
+    </style>
+	<script>
+
+		var 请选择 = "<I18N#请选择>";
+		var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 回填字段不允许为空 = "<I18N#回填字段不允许为空>";
+		var 取值字段和回填字段必须相对应 = "<I18N#取值字段和回填字段必须相对应>";
+		var fields=<#fields>; // 回填字段列表
+		var userFields=<#userFields>;//选择字段
+		var componentSetting=<#componentSetting>;
+	</script>
+</head>
+<body style="overflow:hidden;">
+<form id='frmMain' name='frmMain'>
+    <table style="border:0px;width:100%;" cellpadding="0" cellspacing="0">
+    <tbody>
+        <tr>
+            <td style="width: 18%;"><I18N#流程定义范围></td>
+            <td class="scope-propertites">
+                <input class="awsui-checkbox" id="showTestProcess" name="checkboxChange" value="false" type="checkbox"/>
+                <label class="awsui-checkbox-label" for="showTestProcess"><I18N#展示设计流程></label>
+
+                <input class="awsui-checkbox" id="showStopProcess" name="checkboxChange" value="false" type="checkbox"/>
+                <label class="awsui-checkbox-label" for="showStopProcess"><I18N#展示停用流程></label>
+
+                <input class="awsui-checkbox" id="showOnlineProcess" name="checkboxChange" value="false" type="checkbox"/>
+                <label class="awsui-checkbox-label" for="showOnlineProcess"><I18N#展示运行流程></label>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <input class="awsui-checkbox" id="showAllProcess" name="checkboxChange" value="false" type="checkbox"/>
+                <label class="awsui-checkbox-label" for="showAllProcess"><I18N#展示流程版本号></label>
+
+                <input class="awsui-checkbox" id="showDWProcess" name="checkboxChange" value="false" type="checkbox"/>
+                <label class="awsui-checkbox-label" for="showDWProcess"><I18N#展示DW流程></label>
+            </td>
+        </tr>
+
+		<tr id='processType'>
+			<td ><I18N#流程模式></td>
+			<td >
+				<!--onclick="UIConfig.isSetProcessCascadeType('userCommon');" onclick="UIConfig.isSetProcessCascadeType('userAdvanced'); nodeProcesscompleteProcess"-->
+				<input  type="radio" class="awsui-radio" checked="checked" name="processMode" id="completeProcess" value="completeProcess">
+				<label class="awsui-radio-label" for="completeProcess"><I18N#完整流程>&nbsp;&nbsp;&nbsp;</label>
+				<input   type="radio" class="awsui-radio" name="processMode" id="nodeProcess" value="nodeProcess" >
+				<label class="awsui-radio-label" for="nodeProcess"><I18N#流程节点></label></td>
+		</tr>
+		<tr id='process'>
+			<td ><I18N#模式></td>
+			<td >
+				<!--onclick="UIConfig.isSetProcessCascadeType('userCommon');" onclick="UIConfig.isSetProcessCascadeType('userAdvanced'); mode normal"-->
+				<input  type="radio" class="awsui-radio" checked="checked" name="mode" id="processModeCom" value="normal">
+				<label class="awsui-radio-label" for="processModeCom"><I18N#普通模式>&nbsp;&nbsp;&nbsp;</label>
+				<input   type="radio" class="awsui-radio"    name="mode" id="processModeAdv" value="advanced" >
+				<label class="awsui-radio-label" for="processModeAdv"><I18N#高级模式></label></td>
+		</tr>
+
+
+		<tr id='processAdvancedChoice'>
+			<td ><I18N#选择模式></td>
+			<td >
+				<input type="radio" class="awsui-radio"  name="choiceType" id="single" value="single">
+				<label class="awsui-radio-label" for="single"><I18N#单选>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+				<input  type="radio" class="awsui-radio" name="choiceType"  id="multiple" value="multiple" ><!--disabled=disabled-->
+				<label class="awsui-radio-label" for="multiple"><I18N#多选></label></td>
+		</tr>
+		<tr id="processAdvancedSeparated" >
+			<td><I18N#分隔符></td>
+			<td>
+				<input type="radio" name="delimiter" id='delimiter0' class="awsui-radio" value=' ' checked>
+				<label class="awsui-radio-label" for="delimiter0"><I18N#空格></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+				<input type="radio" name="delimiter"  id='delimiter1' class="awsui-radio" value=','>
+				<label class="awsui-radio-label" for="delimiter1"><I18N#逗号></label>&nbsp;&nbsp;
+			</td>
+		</tr>
+		<tr id="processAdvancedSourceField">
+			<td style="width: 18%;" nowrap="nowrap"><I18N#取值字段></td>
+			<td style="width: 82%;padding-right: 10px;">
+				<span class="required" style="display:block;">
+					<input type="text"  class='awsui-input' style="width:98%;" name="sourceField" id="sourceField" value="" >
+				</span>
+				<!--<input type="text"  class='txt' style="width:98%;" name="sourceField" id="sourceField" value="" >-->
+			</td>
+		</tr>
+		<tr id="processAdvancedtargetField">
+			<td style="width: 18%;"><I18N#回填字段></td>
+			<td style="width: 82%;padding-right: 10px;">
+				<span class="required" style="display:block;">
+					<input type="text" class='awsui-input' style="width:98%;"  name="scopeTargetField" id="scopeTargetField" value=""  placeholder="请选择">
+				</span>
+				<!--<input type="text" class='awsui-input' style="width:98%;"  name="scopeTargetField" id="scopeTargetField" value=""  placeholder="请选择">-->
+			</td>
+		</tr>
+
+		<tr>
+			<td style='width: 100%;' colspan="2">
+				<div style="margin-top: 5px">
+					<font color="green">/**</font><br/>
+					<font color="green">&nbsp;&nbsp;* <I18N#在存储模型中更改组件对应的长度属性，建议1000></font><br/>
+					<font color="green">&nbsp;&nbsp;*/</font><br/>
+				</div>
+
+			</td>
+		</tr>
+
+
+
+    </tbody>
+    </table>
+</form>
+<input type="hidden" id='sid' name='sid' value='<#sid>' />
+<input type="hidden" id='componentSetting' name='sid' value='<#componentSetting>' />
+<script>
+
+
+	var comboboxSource = [];
+	for (var i = 0; i < userFields.length; i++) {
+		var child = userFields[i].children;
+		if (child) {
+			for (var j = 0; j < child.length; j++) {
+				var field = {};
+				field.value = child[j].id;
+				field.label = child[j].text;
+				comboboxSource.push(field);
+			}
+		} else {
+			var field = {};
+			field.value = userFields[i].id;
+			field.label = userFields[i].text;
+			comboboxSource.push(field);
+		}
+	}
+	userFields = comboboxSource;
+	var sourceFieldOptions = {
+		multiple: true,
+		selectListHeight: 200,
+		listHeight: 100,
+		width: "99.5%",
+		placeholder: 请选择,
+		allowClear: true,
+		data: userFields,
+		selectVal: componentSetting.sourceField,
+		editable: false
+	};
+	var targetFieldOptions = {
+		multiple: true,
+		selectListHeight: 200,
+		//listWidth: $("#scopeTargetField").width(),
+		listHeight: 100,
+		placeholder: 请选择,
+		allowClear: true,
+		width: "99.5%",
+		data: fields,
+		selectVal: componentSetting.scopeTargetField,
+		seperator: ",",
+		editable: false
+	};
+
+	var scopeTargetFieldValue = "";
+	var sourceFieldValue = "";
+    $(document).ready(function() {
+
+		parent.$("#DisplayFrame").height(400);
+
+		sourceFieldValue = $("#sourceField").combobox(sourceFieldOptions);
+		scopeTargetFieldValue = $("#scopeTargetField").combobox(targetFieldOptions);
+		var config = componentSetting;
+		var checkBoxAll = $("input[name='checkboxChange']");
+        UIConfig.initConfigJson();
+        $("input[name='checkboxChange']").on("ifChanged",function(){
+            if($(this).prop("checked")){
+                $(this).val("true");
+            }
+            else {
+                $(this).val("false");
+            }
+        });
+
+		$("#processModeCom").on("ifClicked", function () {
+			/*$("input[name='choiceType']").val('multiple');
+			UIConfig.isSetProcessCascadeChoiceType('multiple');*/
+			UIConfig.isSetProcessCascadeType('userCommon');
+		});
+		$("#processModeAdv").on("ifClicked", function () {
+			/*$("input[name='choiceType']").val('multiple');
+			UIConfig.isSetProcessCascadeChoiceType('multiple');*/
+			UIConfig.isSetProcessCascadeType('userAdvanced');
+		});
+
+        $.each(checkBoxAll,function(j,checkbox){
+            for(var k in config) {
+                if (k=="showTestProcess"&&config[k] == "true") {
+                    $("#showTestProcess").parent().addClass("checked");
+                    $("#showTestProcess").val("true");
+                }
+                else if (k=="showStopProcess"&&config[k] == "true") {
+                    $("#showStopProcess").parent().addClass("checked");
+                    $("#showStopProcess").val("true");
+                }
+                else if (k=="showOnlineProcess"&&config[k] == "true") {
+                    $("#showOnlineProcess").parent().addClass("checked");
+                    $("#showOnlineProcess").val("true");
+                }
+                else if (k=="showDWProcess"&&config[k]== "true") {
+                    $("#showDWProcess").parent().addClass("checked");
+                    $("#showDWProcess").val("true");
+                } else if (k=="showAllProcess"&&config[k]== "true") {
+                    $("#showAllProcess").parent().addClass("checked");
+                    $("#showAllProcess").val("true");
+                }
+            }
+        });
+    });
+	var UIConfig = {
+		getConfigJson: function () {
+			var data = {};
+			data.showStopProcess = $("#showStopProcess").val();
+			data.showOnlineProcess = $("#showOnlineProcess").val();
+			data.showDWProcess = $("#showDWProcess").val();
+			data.showAllProcess = $("#showAllProcess").val();
+			data.showTestProcess = $("#showTestProcess").val();
+			data.isAdvMode = $("#processModeCom").prop("checked") ? false : true;
+			data.processType = $("#nodeProcess").prop("checked") ? "nodeProcess" : "completeProcess";
+			if(data.isAdvMode){
+				var processDefSetting = {};
+				// 分隔符
+				processDefSetting.delimiter = $("#delimiter0").prop("checked") ? " " : ",";
+				// 选择模式
+				processDefSetting.choiceType = $("#single").prop("checked") ? "single" : "multiple";
+				data.processDefSetting = processDefSetting;
+
+				var fillBackFields = scopeTargetFieldValue.getValue();
+				if (fillBackFields == null) {
+					fillBackFields = $("#scopeTargetField").combobox("option", "value");
+				}
+
+				var sourceField = ($("#sourceField").val() || "").toString();
+				var fillBackFields = scopeTargetFieldValue.getValue();
+				if (fillBackFields == null) {
+					fillBackFields = $("#scopeTargetField").combobox("option", "value");
+				}
+				data.sourceField = sourceField;
+				data.scopeTargetField = fillBackFields ? fillBackFields : "";
+				if (trim(data.scopeTargetField).length == 0) {
+					$.simpleAlert("取值字段不允许为空");
+					return false;
+				}
+				if (trim(data.scopeTargetField).length == 0) {
+					//data.error = 回填字段不允许为空;
+					$.simpleAlert("回填字段不允许为空");
+					return false;
+				}
+				var countFields = sourceField.split(",");
+				var countfillBackFields = fillBackFields.split(",");
+				if (countFields.length != countfillBackFields.length) {
+					//data.error = 取值字段和回填字段必须相对应;
+					$.simpleAlert("[取值字段]和[回填字段]必须相对应");
+					return false;
+				}
+			}
+			else {
+				var processDefSetting = {};
+				// 分隔符
+				processDefSetting.delimiter = $("#delimiter0").prop("checked") ? " " : ",";
+				// 选择模式
+				processDefSetting.choiceType = "multiple";
+				data.processDefSetting = processDefSetting;
+				data.deptSourceField = "";
+				data.deptTargetField = "";
+
+			}
+			return awsui.encode(data);
+		},
+		initConfigJson: function () {
+			this.initForm();
+			var processType = componentSetting.processType;
+			$("input[name='processMode'][value='" + processType + "']").check("option", "checked", true);
+			//processType = $("#nodeProcess").prop("checked") ? "nodeProcess" : "completeProcess";
+			$("#single").on("ifClicked", function () {
+				$("input[name='choiceType']").val('single');
+				UIConfig.isSetProcessCascadeChoiceType('single');
+			});
+			$("#multiple").on("ifClicked", function () {
+				$("input[name='choiceType']").val('multiple');
+				UIConfig.isSetProcessCascadeChoiceType('multiple');
+			});
+			$("input[name='mode']").on("ifClicked", function () {
+				//mode normal
+				if($(this).val() == "normal"){
+					UIConfig.isSetProcessCascadeType('userCommon');
+
+				}else{
+					UIConfig.isSetProcessCascadeType('userAdvanced');
+				}
+			});
+			parent.$("#DisplayFrame").height(document.body.scrollHeight);
+		},
+
+
+		isSetProcessCascadeChoiceType: function (type) {
+			if (type == 'multiple') {
+				$("tr[id^=processAdvancedSeparated]").show();
+				$("tr[id^=userAdvancedItemDisplay]").show();
+			} else if (type == 'single') {
+
+				$("tr[id^=processAdvancedSeparated]").hide();
+				$("tr[id^=userAdvancedItemDisplay]").hide();
+			}
+			parent.$("#DisplayFrame").height(document.body.scrollHeight);
+		},
+
+		isSetProcessCascadeType: function (type) {
+			if (type == 'userCommon') {
+				$("tr[id^=processAdvanced]").hide();
+				parent.$("#DisplayFrame").height(document.body.scrollHeight);
+			} else if (type == 'userAdvanced') {
+				$("tr[id^=processAdvanced]").show();
+				parent.$("#DisplayFrame").height(document.body.scrollHeight + 20);
+			}
+		},
+		initForm: function(){
+			var isAdvMode = componentSetting.isAdvMode;
+			//$("input[name='addressType'][value='user']").check("option", "checked", true);
+			if (isAdvMode) {
+				// 高级
+				$("input[name='mode'][value='advanced']").check("option", "checked", true);
+				UIConfig.isSetProcessCascadeType('userAdvanced');
+				//分隔符
+				var delimiter= componentSetting.processDefSetting.delimiter;
+				$("input[name='delimiter'][value='" + delimiter + "']").check("option", "checked", true);
+				//选择模式
+				var choiceType = componentSetting.processDefSetting.choiceType;
+				$("input[name='choiceType'][value='"+choiceType+"']").check("option", "checked", true);
+				UIConfig.isSetProcessCascadeChoiceType(choiceType);
+
+
+				for (var i = 0; i < userFields.length; i++) {
+					var data = userFields[i];
+					var label = data.label;
+					var value = data.value;
+					if ((componentSetting.sourceField + sourceFieldOptions.seperator).indexOf(value + sourceFieldOptions.seperator) >= 0) {
+						componentSetting.sourceField = componentSetting.sourceField.replace(value, label);
+					}
+				}
+				parent.$("#DisplayFrame").height(document.body.scrollHeight);
+			} else {
+				var delimiter = " ";
+				var choiceType = "multiple";
+				if (componentSetting.processDefSetting && componentSetting.processDefSetting.delimiter) {
+					delimiter = componentSetting.processDefSetting.delimiter;
+					choiceType = componentSetting.processDefSetting.choiceType;
+				}
+				$("input[name='delimiter'][value='" + delimiter + "']").check("option", "checked", true);
+				$("input[name='choiceType'][value='" + choiceType + "']").check("option", "checked", true);
+				//processType = $("#nodeProcess").prop("checked") ? "nodeProcess" : "completeProcess";
+				if (choiceType == 'multiple') {
+					$("tr[id^=userAdvancedSeparated]").show();
+				}
+				$("input[name='choiceType']").val(choiceType);
+				$("input[name='mode'][value='normal']").check("option", "checked", true);
+				$("tr[id^=processAdvanced]").hide();
+				parent.$("#DisplayFrame").height(document.body.scrollHeight);
+			}
+			return true;
+		},
+	};
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3c.org/TR/1999/REC-html401-19991224/loose.dtd">
+<HTML>
+	<HEAD>
+		<title>JS Callback Proxy</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<!-- JQuery -->
+		<script type="text/javascript" src="../../../commons/js/jquery/scripts/jquery.js"></script>
+		<script>
+			function getData() {
+				for (var i = 0; i < top.frames.length; i++) {
+				    try{
+                        var frame = top.frames[i];
+                        if (frame.WorkbenchContentEvent) {
+                            if (document.URL.indexOf("isDeleteTask") > 0) {
+                                var isDeleteTask = document.URL.substring(document.URL.indexOf("=") + 1);
+                                frame.WorkbenchContentEvent.contentEvent.deleteEAITask();
+                            }
+                            frame.WorkbenchContentEvent.contentEvent.returnTaskListPage();
+                            return;
+                        }
+                    }catch (e){}
+				}
+				try{
+					var frame = top.opener.parent;
+					if (frame.WorkbenchContentEvent) {
+						if (document.URL.indexOf("isDeleteTask") > 0) {
+							var isDeleteTask = document.URL.substring(document.URL.indexOf("=") + 1);
+							frame.WorkbenchContentEvent.contentEvent.deleteEAITask();
+						}
+						frame.WorkbenchContentEvent.contentEvent.returnTaskListPage();
+						return;
+					}
+				}catch (e){}
+			}
+		</script>
+	</HEAD>
+	<BODY onload="getData();"></BODY>
+</HTML>

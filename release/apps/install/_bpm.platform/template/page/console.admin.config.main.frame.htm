@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>服务器配置管理</title>
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.config.welcome.tab.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.config.main.frame.js"></script>
+<style type="text/css">
+<!--
+#modelTree {
+	float:left;
+	margin:0px;
+	border:0px solid #c3daf9;
+	width:100%;
+	height:100%;
+}
+.treeIconRoot .x-tree-node-icon{
+	background:transparent url(../aws_img/left_blue/img/base.gif)!important;
+	background-repeat: no-repeat;
+}
+.treeIconNode .x-tree-node-icon{
+	background:transparent url(../aws_img/config_folder.gif)!important;
+	background-repeat: no-repeat;
+}
+.treeIconLeaf .x-tree-node-icon{
+	background:transparent url(../aws_img/config_item.gif)!important;
+	background-repeat: no-repeat;
+}
+-->
+</style>
+</head>
+<body>
+	
+<form action="./w" method=post name=frmMain >
+		<div id="configWin"></div>
+		<div id="configWin2"></div>
+	<table  align="center">
+		<tr >
+			<td width="100%">	<div id="configCenter" ></div></td>	
+		</tr>	
+	</table>
+	
+	<div id="modelTree" ></div>
+	
+	<table id = "activeOverviewPanel" width = "96%" style = "margin-left:12px;margin-right:12px;margin-top:12px;" align = "center" cellpadding="0" cellspacing="0">
+	<tr><td><em><h1>欢迎使用AWS系统参数配置中心</h1></em><hr/></td></tr>
+    <tr>
+    	<td valign="top">
+		    <table border=0 width = 100%>
+			    <tr>
+			    	<td valign = "top">
+			    		<div style = "line-height: 1.5;">AWS BPM平台为系统管理和平台扩展开发提供了配置工具，如果您不是系统管理员或经过训练的专业工程师，请勿使用该功能</div>
+			    	</td>
+			    	<td width = "50%"><br><br><br><br><br><br><br><br><img src='../aws_img/system_configuration_center.png'></td>
+				</tr>
+		    </table>
+	<div id='mailTest_p' style="display:none">
+			<div id='mail_text_el'><table width="100%" height="100%" border="0" ><td><textarea name="mailText" id="mailText" cols="58" rows="13"><#mailText></textarea></td> </tr></table></div>
+ </div>
+ <#sid>
+<script type="text/javascript">
+ <#SID_THREAD>
+ var hostName='<#BPMHostName>';
+ var isCluster=<#isCluster>;
+// Ext.EventManager.onDocumentReady(AWS_RUNTIME_CONFIG_FORM.Grid.init, AWS_RUNTIME_CONFIG_FORM.Grid, true);
+	Ext.EventManager.onDocumentReady(SystemConfigView.init, SystemConfigView, true);
+	Ext.EventManager.onDocumentReady(SystemConfigModelTreeObject.init, SystemConfigModelTreeObject, true);
+</script>
+  <input type="hidden" name="BPMHostName" value="<#BPMHostName>" />
+  </form>
+</body>
+</html>

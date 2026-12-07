@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<script>
+	  if(window.navigator.userAgent.indexOf('MSIE') > -1 || window.navigator.userAgent.indexOf('Trident') > -1){
+		  window.location.replace("../not_support_vue.htm");
+	  }
+	</script>
+	<meta charset="UTF-8" />
+	<link rel="icon" href="../apps/_bpm.portal/yijing/portal/favicon.ico" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>易鲸云</title>
+	<link type='text/css' rel='stylesheet' href='../commons/css/font/iconfont.css'/>
+<script type='text/javascript' src='../commons/js/util/Base64.js'></script>
+<script type='text/javascript' src='../commons/awsui/js/icon.array.js'></script>
+	<script>
+        const settingParam = <#settingParam>;
+        const axiosBaseUrl = "./";
+        const production = true;
+        const devUserInfo = {};
+        /*settingParam.appId = 'com.actionsoft.apps.saas100';
+        settingParam.sessionId='97e38875-77fc-40c9-9c2e-43b879485c97'
+        settingParam.mainCorpId='dingd01235ff529dcefc4ac5d6980864d335';
+        settingParam.wpsCooperation=false; //wps协作  属于wps+ 相关 和wps 不是同一个项目
+        settingParam.LogoCopywriting={"name":"易鲸云","logo":""} // 修改名称 logo 替换文案
+        settingParam.isDingAdmin=true
+        settingParam.isFeiShuEnv=false
+        settingParam.mode='vertical' //vertical,horizontal
+        settingParam.currentAppId=''
+        settingParam.client=''
+        settingParam.isDingDingDaRuntime=false
+        settingParam.isPersonal=true
+        settingParam.showUserTour=true
+        settingParam.funId='';
+        settingParam.isFunctionShow=false;
+        settingParam.isWps2t=false;
+        settingParam.isWps=true;
+        settingParam.customization = false; //定制化开发，仅在川海云环境支持，点击出现侧边栏
+        settingParam.isExperience = false; //展示立即体验
+        settingParam.favicon = ''; //ico*!/
+        settingParam.wpsavatar='';//wps环境下的用户头像
+        settingParam.icon96Url='http://localhost:8088/static/img/logo.db498c23.png'//wps环境下应用图标
+        settingParam.showWorkbench=true//wps环境下应用图标
+        settingParam.isShowCreateApp=false//wps环境下应用图标*/
+	  function setCookie(c_name,value,expiredays){
+		  var exdate=new Date()
+		  exdate.setDate(exdate.getDate()+expiredays)
+		  document.cookie=c_name+ "=" +escape(value)+
+			  ((expiredays==null) ? "" : ";expires="+exdate.toGMTString())
+	  }
+	  window.onload=function(){
+		  if(settingParam.isWps2t){
+			  document.getElementById("app").setAttribute("style",'font-family:Microsoft YaHei');
+			  if(favicon!=''){
+				  document.getElementById("faviconId").setAttribute("href",settingParam.favicon);
+				  localStorage.setItem('favicon',settingParam.favicon);
+			  } else{
+				  let  faviconUrl=  localStorage.getItem('favicon');
+				  document.getElementById("faviconId").setAttribute("href",faviconUrl);
+			  }
+		  }
+		  setCookie("AWSSESSIONID", settingParam.sessionId, 30*60*1000);
+		  var stateObject = {};
+		  var title = "Wow Title";
+		  //var newUrl = "/portal/r/w?cmd=CLIENT_USER_HOME";
+		  var newUrl = "../r/home";
+		  history.pushState(stateObject,title,newUrl)
+	  }
+	</script>
+  <script type="module" crossorigin src="../apps/_bpm.portal/yijing/portal/js/entry-index-53c42c00.js"></script>
+  <link rel="modulepreload" href="../apps/_bpm.portal/yijing/portal/js/chunck-vendor-942ab1a8.js">
+  <link rel="stylesheet" href="../apps/_bpm.portal/yijing/portal/assets/asset-style-293fc23f.css">
+</head>
+<body>
+<div id="app"></div>
+
+</body>
+</html>
+

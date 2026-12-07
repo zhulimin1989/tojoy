@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<style type="text/css">
+			.parentCls {
+				<#parentCls>
+			}
+			.leafCls {
+				<#leafCls>
+			}
+			.sousuo {
+				position: relative;
+				margin-bottom: 10px;
+			}
+			.searchCont {
+				display: none;
+			}
+			.searchCont .table.table-bordered td, .searchCont .table.table-bordered th {
+				padding: 5px;
+			}
+			.hov {
+				cursor: pointer;
+			}
+			.hov:hover {
+				background-color: #EDF9FB;
+			}
+			#back{
+				position: absolute;
+				top: 3px;
+			    right: 33px;
+			    width: 20px;
+			    border: 1px solid #FFF;
+			    padding-left: 4px;
+			    border-radius: 2px;
+			    cursor:pointer;
+			    display:none;
+			}
+			#back:hover{
+			    border: 1px solid #E6E6E6;
+			}
+			.selectMult{
+    				overflow: auto;
+				border: 1px solid #E0E0E0;
+			}
+			.tablecont{
+				overflow:auto;
+			}
+		</style>
+		<script type="text/javascript">
+			var 正在加载 = "<I18N#正在加载>";
+			var dictionaryTree;
+			var 无数据 = "<I18N#未找到能够回填的数据>";
+			var boItemName='<#boItemName>';
+			var config= JSON.parse(unescape("<#config>"));
+			var formData = <#formData>;
+			var rowData = <#rowData>;
+			var pid = "-1";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/treedictionary/js/console.m.ui.design.dict.treedictionary.runtime.js"></script>
+		<style type="text/css">
+		</style>
+		<title><I18N#树形数据字典></title>
+	</head>
+	<body style="overflow:hidden;padding:10px;">
+		<table width="100%" style="table-layout: fixed;" >
+			<tr>
+				<td>
+					<div class="sousuo">
+						<input type="text"  id="buttonedit" class="awsui-input" style="height:16px;box-sizing: content-box;" placeholder="<I18N#输入需要检索的关键字>">
+						<div id="back" title="<I18N#返回>" onclick="backToTree();"><img src="../commons/img/back.png"/>
+						</div>
+					</div>
+					<div class="searchCont">
+						<table width="100%" >
+							<tr>
+								<td>
+									<div class="tablecont">
+										<table class="table table-bordered" width="100%">
+											<thead>
+												<tr>
+													<th  style="width:5%;display: none;" id="cbox"><input type="checkbox" class="awsui-checkbox check-group"/></th>
+													<th style="width:12%;"><I18N#序号></th>
+													<th  style="width:30%;text-align: left;"><I18N#名称></th>
+													<th  style="width:53%;text-align: left;"><I18N#全路径></th>
+												</tr>
+											</thead>
+											<tbody id="searcontent"></tbody>
+										</table>
+									</div>
+								</td>
+								<td id="selectTd" style="width: 25%;">
+									<div class="selectMult"></div>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<ul id="dictionaryTree" name='dictionaryTree' style='width:100%;height:260px;display:none;'></ul>
+				</td>
+			</tr>
+		</table>
+		<form action="./w" method=post name=frmMain>
+			<input type=hidden name=cmd value="">
+			<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+		</form>
+	</body>
+	</html>

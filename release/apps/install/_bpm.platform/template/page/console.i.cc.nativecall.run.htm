@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../aws_css/jcc.css" />
+<link rel=Stylesheet type='text/css' media=all href='../aws_css/public.css'/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<title>Native Call连接配置</title>
+<script type="text/javascript">
+	var proc_id = '<#proc_id>';
+	var sid = '<#sid>';
+	var id = '<#id>';
+	function refreshContent(){
+		awsui.ajax.request({
+		    url : "./jd",
+		    method : "POST",
+		    data : {
+		    	id : id,
+		    	sid : sid,
+		    	proId : proc_id,
+		    	cmd : "CONSOLE_I_CC_DESIGN_SIMULATE_NC_JSON"
+		    },
+		    ok : function(r) {
+		    	if(r.data && r.data.info){
+		    		$("#infos").append(r.data.info);
+		    	}
+		    }
+		});
+	}
+	var _handler;
+	$(function(){
+		_handler = setInterval("refreshContent()", 1200);
+	});
+</script>
+</head>
+<body>
+<form action="./message.wf" method=post id = frmMain name=frmMain>
+<div width = "100%" align = "center">
+<table width = "96%" id = 'infos'>
+</table>
+</div>	 
+</form>
+</body>
+</html>

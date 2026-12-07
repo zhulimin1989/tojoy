@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BYOD概览</title>
+	</head>
+	<meta name="decorator" content="none"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.generalview_new.css" />
+    <script src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.generalview_new.js"></script>
+    <script type="text/javascript" src="../apps/_bpm.platform/js/byod/console.admin.byod.util.js"></script>
+	<script>
+			var sid="<#sid>";
+			
+			var allUserCount="<#allUserCount>";
+			var haveDeviceUserCount = '<#haveDeviceUserCount>';
+	    	var noDeviceUserCount = "<#noDeviceUserCount>";
+	    		
+			var countAndroid = '<#countAndroid>';
+	    	var countiOS = "<#countiOS>";
+	    	
+	    	var countPhoneAndroid = '<#countPhoneAndroid>';
+	    	var countPadAndroid = "<#countPadAndroid>";
+	        var iPhoneCount = '<#iPhoneCount>';
+	    	var iPadCount = "<#iPadCount>";
+	    	
+	        var companyCount = '<#companyCount>';
+	    	var userCount = "<#userCount>";
+	    	
+	    	var forbiddenCount_company = "<#forbiddenCount_company>";
+	    	var outofLineCount_company = "<#outofLineCount_company>";
+	    	var normalCount_company = "<#normalCount_company>";
+	    	var forbiddenCount_personal = "<#forbiddenCount_personal>";
+	    	var outofLineCount_personal = "<#outofLineCount_personal>";
+	    	var normalCount_personal = "<#normalCount_personal>";
+	    </script>
+	<body style="overflow-y: hidden;">
+			<div class="outermostlayer_first">
+				<div class="outermostlayer_title">设备概览</div>
+				<div class="transverse"></div>
+				<div style="text-align: center;display: block;width: 100%;">
+				<div id="leftDiv" >
+					<div class="leftdiv_first">已注册</div>
+					<div class="leftdiv_second"><#sum></div>
+					<div class="leftdiv_third">个移动设备</div>
+					<div class="leftdiv_fourth">
+						<img src="../apps/_bpm.platform/img/byod/mdm/havedevice_ico.png" /> 有移动设备用户</div>
+					<div class="leftdiv_third">
+						<img src="../apps/_bpm.platform/img/byod/mdm/nodevice_ico.png" /> 无移动设备用户</div>
+					<div class="leftdiv_third">
+						<div id="slider" class="generalview-slider" >
+							<div class="generalview-slider-bar" id="generalviewRatio" >
+								<span id="havedevicepercent"></span>
+							</div>
+							<span id="nodevicepercent"></span>
+						</div>
+					</div>
+				</div>
+				<div id="rightDiv">
+					<div id="typediv" style="display: inline-block;width:48%;height:360px;">
+						<div id='main_type' style="display: inline-block;width:300px;height:360px;">	</div>
+					</div>
+					<div id="ownerdiv" style="display: inline-block;width:48%;height:360px;">
+						<div id='main_owner' style="display: inline-block;width:48%;height:360px;">	</div>
+					</div>
+				</div>
+			</div>
+			<div id="piedlg" title="设备统计" style="width:700px;height:500px;display:none;">
+			    <div id="piedlgcontent" style="height:420px;overflow: auto;" class="dlg-content awsui-ux">
+			        <div id="devicechart" tit="devicechart">
+						<div id='main_devicechart' style="width:400px;height:330px;">
+						</div>
+					</div>
+			    </div>
+			</div>
+			</div>
+			<div class="outermostlayer_dividing"></div>
+			<div class="outermostlayer_second">
+				<div class="outermostlayer_secondtitle">
+					<div class="titlediv">设备警告</div>
+					<div class="showalldiv">
+						<span id="appMes" style="font-size:14px;color:gray;">
+							<a href="javascript:void(0)" onclick="Dashboard.showList();return false;" style="color:	#0000FF;">查看全部</a>
+						</span>
+					</div>
+				</div>
+				<div class="transverse"></div>
+				<div id="mainDiv" style="height:100%;">
+					<div id="listDiv" style="height:100%;">
+						<table id='innerTable'  cellpadding="0" cellspacing="0">
+							<#htmlList>
+						</table>
+					</div>
+				</div>
+			<div id="detailDiv1">
+				<div class="wiz-buttons" style="margin-left:-4px;">
+					<a id="right" class="button"  onclick="Equipment.showList();return false;" style="float: left;margin: 0px 2px 2px 15px;background-color: #eaeaea;">
+						<span class="icon icon-edit"></span>
+						<span class="title">返回</span>
+					</a>
+				</div>
+				<div style="margin-left:10px;" class="titleHead">
+					&nbsp;设备列表&nbsp;><span style="margin: 0px;" class="titleHead" id="tit"></span>
+				</div>
+				<div style="margin-left:10px;margin-top:10px;">
+					<input type="text" id="searchText2" placeholder="搜索设备" style="width:350px;" class="awsui-input"/>
+				</div>
+				<table id="maintable" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;font-size:12px;margin-left:10px;">
+					<tr>
+						<td>
+						<div id="toolbar-tab" class="toolbar-tab-box">
+							<ul class="toolbar-tabs">
+								<li name="toolbartab" toolbarId="toolbar-basicinfo" id='toolbarOverview' class="tab-normal" active="true">
+									设备信息
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-applist" class="tab-normal">
+									应用列表
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-historyevent" id='toolbarInfo' style='height: 100%;' class="tab-active">
+									历史事件<span id='mes'></span>
+								</li>
+							</ul>
+						</div></td>
+					</tr>
+					<tr>
+						<td>
+						<div id="toolbar-area" style="width:100%;background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+							<div id="toolbar-basicinfo" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-applist" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-historyevent" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+						</div></td>
+					</tr>
+				</table>
+			</div>
+			<div title="提示" style="width:272px; height:106px;display:none;z-index: 9999;" id="confirmDialog">
+					<div id='content' style='margin:10px;height:20px;'>
+						  <div class="msg">
+						  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+						  </div>
+					</div>
+			</div>		
+		</div>
+	</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Apple证书管理</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/reference/jquery-ui.css">
+		
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script src="../commons/js/jquery/scripts/ui/aws.wizard.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.applecer.css" />
+		<script src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.applecer.js"></script>
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/math.uuid.js"></script>
+
+		<script>
+			var sid = "<#sid>";
+			var iscert = "<#iscert>";
+			var appleId = "<#appleId>";
+			var pwd = "<#pwd>";
+			var isCreate = "<#isCreate>";
+			var result = '<#result>';
+			var expires = "<#expires>";
+			
+		</script>
+	</head>
+	<body id="cer_body" style="overflow-y: hidden">
+		<div class="cer-div" style="display: block;">
+			<div class="intruduce-div">
+				<span>您需要有Apple推送通知服务（APNs）证书才能管理iOS设备。</span>
+				<br />
+				<span>点击下方的“创建证书”以创建新证书</span>
+				<!--
+					<br />
+				<span>如果您已经有一份（APNs）证书，可使用下面的“上传已有证书”上传。</span>
+				-->
+			</div>
+			<div>
+				<button id="create-cer" class="awsui-btn awsui-btn-blue">创建证书</button>
+				<!--<button id="upload-cer" class="button">上传已有证书</button>-->
+			</div>
+		</div>
+		<div class="cerinfo" style="display: none;">
+			<div id="certDiv"  style="text-align: left; padding: 10px 46px 10px 46px; margin:10px 76px 10px 76px;" >
+				<span id="expireWarning">MDM推送通知服务证书已上传</span> 
+			</div>
+			<div style="width: 90%;display: inline-block;">
+				<form>
+					<hr />
+					<table class="awsui-ux">
+						<tr>
+							<td class="awsui-ux-title">主题</td>
+							<td>
+								<div class="textcls">
+								<span id="certopics"></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title">签发者信息</td>
+							<td>
+								<div class="textcls">
+								<span id="certheissuerinfo"></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title">生效日期</td>
+							<td>
+								<div class="textcls">
+								<span id="ceravailabilitydate"></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title">到期日期</td>
+							<td>
+								<div class="textcls">
+								<span id="cerexpirationdate"></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title">指纹</td>
+							<td>
+								<div class="textcls">
+								<span id="cerfingerprint"></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title">Apple ID</td>
+							<td>
+								<div class="textcls">
+								<span id="cerappleid"></span>
+								</div>
+							</td>
+						</tr>
+					</table>
+					<hr />
+					<div>
+						<button id="upload-newcer" class="awsui-btn awsui-btn-blue">上传新证书</button>
+						<button id="renew-cer" class="awsui-btn awsui-btn-blue" style="display: none;">续订</button>
+						<button id="delete-cer" class="awsui-btn">删除</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	    <div id="cer" style="margin-top:10px; margin-left:100px;">
+			<div id="wizard-dig" style="display:none;" title="Apple证书管理">
+					<div id="awsui-wizard" class="awsui-wizard">
+						<div class="awsui-wizard-content">
+							<div id="create-new-cer-firstitem">
+								<div class="create-new-cer-firstdiv" id="create-new-cer-first" style="display: none;">
+									<span>您需要访问Apple公司的网站来创建一个推送通知服务证书，要创建此证书，您需要准备以下两项：</span><br />
+									<span>1.下载AWS PaaS证书签名请求（<a id="apnplist" href="#">APN_PLIST.xml</a>），稍后您需要将此文件上传到Apple网站。</span><br />
+									<span>2.一个专门用于MDM的Apple　ID。如果您没有，<a href="https://appleid.apple.com/account" target="_blank">请创建一个</a>。</span><br />
+									<span>以上两项准备好后，请访问Apple公司的官网创建推送通知服务证书（<a href="javascript:void(0);" onclick="APNsInstruction('create');">说明</a>）。<a href="https://identity.apple.com/pushcert/" target="_blank">点此访问Apple官网</a></span>
+								</div>
+								<div class="create-new-cer-firstdiv" id="renew-cer-first" style="display: none;">
+									<span>您需要访问Apple公司的网站来更新您的推送通知服务证书，要更新此证书，您需要准备以下两项：</span><br />
+									<span>1.下载AWS PaaS证书签名请求（<a id="apnplistxd" href="#">APN_PLIST.xml</a>），稍后您需要将此文件上传到Apple网站。</span><br />
+									<span>2.您创建此证书的原始Apple　ID是<span id="appleidspan"></span></span><br />
+									<span>请访问Apple公司的官网创建推送通知服务证书（<a href="javascript:void(0);" onclick="APNsInstruction('xd');">说明</a>）。<a href="https://identity.apple.com/pushcert/" target="_blank">点此访问Apple官网</a></span>
+								</div>
+							</div>
+							<div style="display:none;" class="awsui-wizard-content-item">
+								<div style="margin: 35px; line-height: 50px;text-align: left;">
+									<span style="margin-left: 45px;">请上传从Apple网站下载的推送通知服务证书,该证书名叫“MDM_Beijing Actionsoft Co.,Ltd._Certificate.pem”</span><br />
+									<form>
+										<table class="awsui-ux">
+											<tr>
+												<td class="awsui-ux-title">推送通知服务证书</td>
+												<td class="required" style="line-height: 18px;">
+													<div  style="line-height: 18px;"><input id="cer-file" name="cer-file" class="awsui-textbox" style="width: 92%;float: left;" placeholder="上传.pem文件"/></div>
+													
+												</td>
+												<td style="width: 3%;"> <span id="cer-attachment" class="cer-attachment">上传</span> </td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title" style="line-height: 15px;">Apple ID</td>
+												<td><input id="appleid" name="appleid" class="awsui-input" style="  width: 92%; float: left; line-height: 15px;"/></td>
+												<td> </td>
+											</tr>
+										</table>
+									</form>					
+								</div>
+							</div>
+						<!--	<div style="display:none;" class="awsui-wizard-content-item">
+								<div style="margin: 50px;text-align: left;">
+									<span style="margin-left: 45px;">请设置APNS证书密码</span><br />
+									<form>
+										<table class="awsui-ux">
+											<tr style="height: 50px;">
+												<td class="awsui-ux-title">密码</td>
+												<td>
+													<span class="required"><input id="cer-pwd" name="cer-pwd" type="password" class="awsui-input" /></span>
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">确认密码</td>
+												<td><span class="required">
+													<input id="cer-repwd" name="cer-repwd" type="password" class="awsui-input" /></span>
+												</td>
+											</tr>
+										</table>
+									</form>
+								</div>
+						</div>-->
+							<div style="display:none;" class="awsui-wizard-content-item">
+								<div style="margin: 35px; line-height: 30px;text-align: left;">
+								<form>
+									<table class="awsui-ux" style="white-space: normal;">
+										<tr>
+											<td class="awsui-ux-title">主题</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-topics"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="awsui-ux-title">签发者信息</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-theissuerinfo"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="awsui-ux-title">生效日期</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-availabilitydate"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="awsui-ux-title">到期日期</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-expirationdate"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="awsui-ux-title">指纹</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-fingerprint"></span>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="awsui-ux-title">Apple ID</td>
+											<td>
+												<div class="textcls">
+													<span id="cer-appleid"></span>
+												</div>
+											</td>
+										</tr>
+									</table>
+								</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div title="提示" style="width:600px; height:150px;display:none;z-index: 9999;" id="confirmDialog">
+			<div id='content' style='margin:10px;height:65px;'>
+				  <div style="text-align: left;">
+				  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+				  </div>
+			</div>
+		</div>
+	</body>
+</html>

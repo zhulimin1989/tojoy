@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>流程跟踪</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.portal/css/client.bpm.form.track.style.default.detail.css'/>
+		<script>
+		function clickPop(obj,processInstId,activityDefId,taskInstId,targetUser){
+			$("#messageDiv").html("");
+			awsui.ajax.request({
+				type : "POST",
+				url : "../r/jd",
+				dataType : "json",
+				alert : false,
+				data : {
+					sid: $("#sid").val(),
+					cmd : 'CLIENT_BPM_FORM_TRACK_DEFAULT_DETAIL_POPBOX_OPEN',
+					processInstId : processInstId,
+					activityDefId:activityDefId,
+					taskInstId:taskInstId,
+					targetUser:targetUser
+				},
+				ok : function(r) {
+					if(r.data.message != ''){
+						$("#messageDiv").html(r.data.message);
+						$("#versionListDiv").popbox({
+					        target:obj,
+					        width:$(window).width() - 100,
+					        height: 320,
+					        callBack : function(){
+							    //连线
+							    if($("#messageDiv .bqzone").length == 0){
+							    	return;
+							    }
+							    var dotLineFlag = {};
+							    $("div[pidFlag]").each(function(){
+						    		var pid = $(this).attr("pidFlag");
+						    		var flag = dotLineFlag[pid];
+						    		if(!flag){
+					    				dotToDots(pid);
+					    				dotLineFlag[pid] = true;
+					    			}
+							    });
+					        }
+					    });
+					    $(document).quicktip();
+					}
+				},
+				err : function(r){
+					$.simpleAlert(r.msg, r.result);
+				}
+			});
+		}
+		function dotToDots(pid){
+			var offset;
+			var adjustT = 9;
+			var adjustL = -29;
+			var obj = $("#messageDiv .bqzone .nodes");
+			$("div[pidFlag="+pid+"]").each(function(i){
+				var thisoffset =  $(this).offset();
+				if(offset){
+					//与上个节点连线
+					var height = thisoffset.top - offset.top;
+					var top = offset.top - obj.offset().top + adjustT;
+					var left = thisoffset.left + adjustL;
+					var style = "style='height:"+height+"px;top:"+top+"px;left:"+left+"px;'"
+					obj.append("<div class='bqVline' "+style+"></div>");
+				}
+				offset = thisoffset;
+			});
+		}
+		$(function(){
+			$(".centerDiv").height($(window).height() - $(".sideTop").height() - 3);
+			if(window.isYijingWechat) {
+				$(".userText").each(function () {
+					var userName = $(this).find(".awsui-user-profile").html();
+					$(this).find(".awsui-user-profile").html("<ww-open-data type=\"userName\" style=\"display:inline-block;\" openid=\"" + userName + "\"></ww-open-data>")
+				})
+			}
+			bindAllWWOpenData();
+		});
+		function bindAllWWOpenData() {
+			if (window.isYijingWechat) {
+				var querySelector = document.querySelectorAll('ww-open-data');
+				try {
+					if (self.frameElement && self.frameElement.tagName == "IFRAME") {
+						top.window.WWOpenData.bindAll(querySelector);
+					} else {
+						window.WWOpenData.bindAll(querySelector);
+					}
+				} catch (e) {
+					console.log("WWOpenData.bind不存在");
+				}
+			}
+		}
+		</script>
+	</head>
+	<body>
+	<div class="sideTop">
+		<div class="sideButton">
+			<#form>
+		</div>
+		<table class="trackhead">
+       		<tbody>
+       			<tr>
+		         <td width="70%" colspan="2"  style = "padding-left: 58px;" class="titleTd"><#nodeName></td>
+		         <td width="30%"  style = "padding-left: 23px;"></td>
+       			</tr>
+       			<tr>
+		         <td width="29%"  style = "padding-left: 58px;height: 25px;vertical-align: top;"><#com></td>
+		         <td width="41%"  style = "text-align: center;"  style = "height: 25px;vertical-align: top;"><I18N#执行情况></td>
+		         <td width="30%"  style = "text-align: center;"  style = "height: 25px;vertical-align: top;"><#go></td>
+       			</tr>
+  			</tbody>
+  		</table>
+	</div>
+		<form name="frmMain" method="post" >
+			<div class="centerDiv">
+				<table class="trackcenter">
+		       		<tbody>
+		       			<tr>
+				         <td width="29%">
+				         	<#firstInfo>
+				         </td>
+				         <td width="41%" style="background-color:#F7F7F7;">
+				         	<#secondInfo>
+				         </td>
+				         <td width="30%">
+				         	<#thirdInfo>
+				         </td>
+		       			</tr>
+		  			</tbody>
+		  		</table>
+		  	</div>
+			<#sid>
+			<div id="versionListDiv" class="awsui-popbox" style="padding-bottom:2px;">
+				<div id="messageDiv" class="messageDiv"></div>
+			</div>
+	</body>
+</html>

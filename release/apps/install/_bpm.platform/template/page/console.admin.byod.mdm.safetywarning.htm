@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BYOD安全警告</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.core.js"></script>
+		
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/console.admin.byod.util.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script type="text/javascript">
+            var navIndex = '<#navIndex>';
+            var sid="<#sid>";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.safetywarning.js"></script>
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.safetywarning.css"/>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.public.css" />
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/math.uuid.js"></script>
+
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<style>
+			.ellipsis {
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: normal;
+			}
+			.infolist.info {
+				min-width: 250px;
+				max-width: 450px;
+				font-size: 14px;
+				width: 60%;
+			}
+			.infolist.appname {
+				min-width: 200px;
+				max-width: 400px;
+				font-size: 14px;
+				width: 20%;
+				color: gray;
+			}
+			.infolist.time {
+				width: 100px;
+				font-size: 12px;
+				color: gray;
+				white-space: nowrap;
+			}
+			
+		</style>
+	</head>
+
+	<body>
+		<form id="frmMain" name="frmMain">
+			<div id="mainDiv" style="width:100%;font-size:12px;">
+				<div id="contentDiv" style="width:100%;">
+					<div id="navDiv" style="margin-top:20px; margin-left:20px;border-right:1px solid green;width:153px;border-right:2px solid #e5e5e5;float:left;">
+						<div class="nav active" navIndex="2">
+							<div style="position:absolute;height:50px;line-height:50px;">
+								警告列表
+							</div>
+						</div>
+						<div class="nav" navIndex="3">
+							<div style="position:absolute;height:50px;line-height:50px;">
+								策略配置
+							</div>
+						</div>
+					</div>
+					<div id="listContentDiv" style="margin-top:10px; float:left">
+						<#list>
+					</div>
+				</div>
+			</div>
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+		</form>
+	</body>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.safetywarning.strategycfg.security.js"></script>
+</html>

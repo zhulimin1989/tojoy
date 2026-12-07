@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<head>
+	<title>关联已办任务列表</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<style type="text/css">
+		.title {
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis
+		}
+	</style>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+	<script src='../commons/plug-in/iScroll/iscroll.js'></script>
+	<script type="text/jscript">
+		var num=<#num>;
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/ui/process/relatedprocesstask/js/console.m.ui.design.process.relatedprocesstask.list.js"></script>
+</head>
+<body class="awsui-layout">
+	<form action="./w" method=post name=frmMain>
+		<div id='container'>
+			<div id='center'>
+				<div style="margin: 10px 0 0 4px;" id='topContent'>
+					<table  border="0" class="awsui-ux" style="padding:0;">
+						<tr>
+							<td style="padding-left: 8px;width: 75px;"> <I18N#关联流程分类></td>
+							<td style="padding-left: 10px;"><#processGroup></td>
+							<td style="padding-left: 8px;width: 60px;"> <I18N#模糊查询></td>
+							<td style="padding-right:15px;">
+								<input type='text' name='filterSearcher' class='txt' id='filterSearcher' placeholder="<I18N#搜索任务标题>">
+							</td>
+						</tr>
+					</table>
+
+				</div>
+				<div>
+					<table class="awsui-ux" style="padding:10px 0px;white-space: normal;padding-bottom: 0px;margin-bottom: -8px;"  id='contentHead'>
+						<tr>
+							<td >
+							<table class="table table-thin table-condensed">
+								<thead>
+									<tr>
+										<td style="width: 20px;">&nbsp;</td>
+										<td style='width:160px;'><I18N#流程名></td>
+										<td style='min-width:250px;'><I18N#任务标题></td>
+										<td style='width:150px;'><I18N#结束时间></td>
+									</tr>
+								</thead>
+							</table></td>
+						</tr>
+					</table>
+				</div>
+				<div style="overflow-y:auto;width:100%;"  id='content'>
+					<table style="width:100%;table-layout: fixed;" class="table table-thin table-striped table-hover table-condensed" id='contentList'>
+						<#list>
+					</table>
+				</div>
+			</div>
+			<div id="bottom">
+				<div id="Pagination" style='margin:10px 0 0 5px;' ></div>
+			</div>
+		</div>
+
+		<ul id="contextMenu1" class="awsui-menu" style="display:none;width: 250px"></ul>
+		<input type="hidden" name="sid" value=<#sid> >
+		<input type="hidden" name="condition" value='' >
+		<input type="hidden" name="boName" value=<#boName>>
+		<input type="hidden" name="boId" value=<#boId>>
+		<input type="hidden" name="boItemName" value=<#boItemName>>
+		<input type="hidden" name="processInstanceId" value=<#processInstanceId>>
+		<input type="hidden" name="versionId" value=<#versionId>>
+		<input type="hidden" name="ccTask" value='<#ccTask>'/>
+	</form>
+</body>
+</html>

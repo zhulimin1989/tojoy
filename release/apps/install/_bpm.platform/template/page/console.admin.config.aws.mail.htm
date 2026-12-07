@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>邮件配置管理</title>
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.config.mail.config.js"></script>
+<style type="text/css">
+<!--
+-->
+</style>
+</head>
+<body>
+	
+<form action="./w" method=post name=frmMain >
+	<div id='email_service' class="x-hide-display">
+		<iframe name="Email_Service_Frame" id="Email_Service_Frame"  src='<#Email_Service_Frame>' frameborder=0 height=100% width=100% ></iframe>
+	</div>
+	<div id='email_template' class="x-hide-display">
+		<iframe name="Email_Template_Frame" id="Email_Template_Frame" src='<#Email_Template_Frame>'  frameborder=0 height=100% width=100% ></iframe>
+	</div>
+	<script type="text/javascript">
+		Ext.EventManager.onDocumentReady(SystemConfigView.init, SystemConfigView, true);
+	</script>
+ </form>
+</body>
+</html>

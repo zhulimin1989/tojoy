@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/cc.css" />
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>JNDI连接配置</title>
+<script type="text/javascript">
+$(function(){
+	var protocalVal ="<#protocalVal>";
+	var referralVal ="<#referralVal>";
+	var authoritativeVal ="<#authoritativeVal>";
+
+	$("input[type='password']").addClass("txt");
+	$("input[type='radio']").addClass("awsui-radio");
+	$("input[type='checkbox']").addClass("awsui-checkbox");
+	var width = $("#diyGrid").parent().width();
+	buildGrid("diyGrid",<#diyData>,{width:width});
+    initGroupEditor();
+	var debugOpt ={
+		swheight:20
+	};
+    var onsw=$(".js-switch-on").switchButton(debugOpt);
+    onsw.changeStatus(<#debug>);
+
+	var select2W= "100%";
+
+	var selectopt = {
+		width: select2W
+	}
+	$(de("#java.naming.security.protocol")).select2(selectopt);
+	$(de("#java.naming.security.protocol")).val(protocalVal).trigger("change");
+
+	var selectopt = {
+		width: select2W
+	}
+	$(de("#java.naming.referral")).select2(selectopt);
+	$(de("#java.naming.referral")).val(referralVal).trigger("change");
+
+
+	var selectopt = {
+		width: select2W
+	}
+	$(de("#java.naming.authoritative")).select2(selectopt);
+	$(de("#java.naming.authoritative")).val(authoritativeVal).trigger("change");
+
+});
+
+function de(s){
+	return s.replace(/\./g,"\\.");
+}
+
+function initGroupEditor(){
+	awsui.ajax.request({
+            url: './w',
+            method: 'POST',
+            data: {
+                cmd: "CONSOLE_I_CC_DESIGN_GROUP",
+                sid: parent.sid,
+                type :'<#type>'
+            },
+            success: function(source){
+				source=awsui.decode(source);
+				$("#group").combobox({
+                    width: 320,
+                    multiple: false,
+                    listHeight: 120,
+                    editable: true,
+                    source: source
+                });
+            }
+        })
+}
+// 校验方法
+function isValid(){
+	var valid = true;
+	var ps = ["name","java.naming.provider.url"];
+	var psTip = ["名称","服务提供者URL"];
+	for (var i = 0; i < ps.length; i++) {
+		var id = ps[i];
+		var datas = document.getElementById(id).value;
+		if (datas.length == 0) {
+			$.simpleAlert("[" + psTip[i] + "]" + "不允许为空", "info");
+			return false;
+		}
+	}
+	return true;
+}
+
+// 获得当前配置信息
+function getProfile() {
+	var profile = {};
+	var ps = <#propertieIds>;
+	ps.push("desc");
+	for (var i = 0; i < ps.length; i++) {
+		profile[ps[i]] = $("[id='"+ps[i]+"']").val();
+	}
+	profile["diyData"] = getDiyData();
+	return awsui.encode(profile);
+}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post id = frmMain name=frmMain>
+	<!--<div id='tools' class="awsui-toolbar fixed" style="display:none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+		<span class="separator"></span> 
+		<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+	</div>-->
+	<table class="awsui-ux">
+		<tr>
+			<td>
+       <fieldset>
+	  	<legend>基本信息</legend>
+	  <table class="awsui-ux">
+	  	<!--<col class='awsui-ux-title'></col>
+		<col class='txt'></col>
+		<col class='awsui-ux-title'></col>
+		<col class='txt'></col>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'><span class='ccrequired'>名称</span></td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/>
+			  </td>
+		  </tr>
+
+	   <!-- <tr>
+	      <td class='awsui-ux-title'>名称</td>
+	      <td colspan=3><span class="required"><input type="text" name="name" id="name" class="txt" value = "<#name>"/></span></td>
+	    </tr>-->
+	    <#attrs>
+		 <!--
+		 <tr>
+			  <td class='awsui-ux-title' colspan='2'>扩展属性</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <div class="awsui-toolbar">
+					  <a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+					  <span class="separator"></span>
+					  <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+				  </div>
+				  <div id = "diyGrid"></div>
+			  </td>
+		  </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>描述</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea>
+			  </td>
+		  </tr>
+	 <!--  <tr>
+	      <td class="awsui-ux-title">描述</td>
+	      <td colspan="3"><textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea></td>
+	    </tr>-->
+	    <tr style="display:none;">
+	      <td class='awsui-ux-title'>分组</td>
+	      <td colspan=3><input type="text" name="group" id="group" class="awsui-input" value = "<#group>" /></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+
+				<fieldset>
+					<legend>扩展属性</legend>
+					<table class="awsui-ux">
+						<tr class="extproptr">
+							<td colspan='2'>
+								<!--<div class="awsui-toolbar" style="width:100%;">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+								</div>-->
+								<div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+									<a type="button" id="addRecord" onclick="addRecord();" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+										<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+									</a>
+									<a type="button" id="deleteRecord" onclick="deleteRecord('diyGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+										<i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+									</a>
+								</div>
+								<div id="diyGrid"  style="width:100%;"></div>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+
+	  </td></tr>
+	   <tr><td>  
+	  	 <fieldset>
+	  	<legend>运行</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	    	<td class='awsui-ux-title'>出站日志</td>
+			<td align="left" colspan='3'><input id='debug' type="checkbox" class="js-switch-on" checked="checked"></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	  </td></tr>
+     <tr class="managedInfoUx"><td>
+        <#managedInfo>
+     </td></tr>
+	</table>  
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+  	<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+
+</body>
+</html>

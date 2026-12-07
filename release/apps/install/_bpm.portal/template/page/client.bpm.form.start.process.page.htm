@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title><I18N#启动一个新的>...</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var isMobile = "<#isMobile>";
+		var defaultTitle = "<#title>"
+		if(isMobile == 'true'){
+			document.write('<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/mui.all.min.css">');
+			document.write('<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css">');
+		}
+		$(function(){
+			try{
+				if (parent.dTarget !== undefined && parent.dTarget.target == "inner") {
+					$(".awsui-toolbar").css("margin-top", "16px");
+				}
+			}catch(e){}
+			if(isMobile == 'true'){
+				$("#pc_div").remove();
+				if(defaultTitle!=''){
+				$('#mobile_div #title').attr('readonly',"true");
+				}
+			}else{
+				$("#mobile_div").remove();
+			}
+			if ($("#createUserLocation").length > 0&&isMobile == 'true') {
+				$("#createUserLocation").parent().parent().prepend("<div id='showtitle'" +
+					" style='width: 100%;white-space: normal;word-wrap: break-word;border: 0px;position: relative;top: 7px;'>"+$("#createUserLocation option[value='"+$("#createUserLocation").val()+"']").html()+"</div>");
+				$("#createUserLocation").parent().css({
+					position:"absolute",
+					left:"0px",
+					height:"12px",
+					top:"12px"
+				});
+				$("#createUserLocation").change(function () {
+					var val = $("#createUserLocation").val();
+					$("#showtitle").html($("#createUserLocation option[value='"+val+"']").html());
+				});
+			}
+			sliderClick();
+		});
+		function mobileCancel(){
+			if(parent.DWApi){
+				//dw时关闭窗口
+				parent.DWApi.behavior.closeCurrentOpenPage();
+				return;
+			}
+			window.location.href ='./w?cmd=com.actionsoft.apps.workbench_mobile_start_grouping_list_page&sid='+$("#sid").val();
+		}
+
+		function sliderClick() {
+			var opt = {
+				color: '#fff',
+				border: '1px solid #007aff',
+				'background-color': '#007aff'
+			}
+			$(".slider").off("click").on("click", function () {
+				var $this=$(this);
+				$(".slider").each(function () {
+					$(this).removeAttr('style');
+					$(this).removeClass('mui-btn-blue');
+				});
+				$this.addClass("mui-btn-blue");
+				$this.css(opt);
+				$("#mobile_div input[name='transferPriorityUI']").val($this.attr("value"));
+			});
+		}
+	</script>
+	<#wpsNpsPage>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.start.process.page.js"></script>
+	<style>
+	.awsui-ux-title{
+		width:15% !important;
+	}
+	.slider{
+		padding: 3px 20px !important;
+	}
+	</style>
+	</head>
+	<body style="position: fixed; width: 100%;">
+		<form action="./w" method="post" id="frmMain" name="frmMain">
+			<div id = "pc_div">
+				<div class="awsui-toolbar">
+					<span class="toolbarText" style="font-size: 18px;"><#page_title></span>
+					<span class="button blue align-right" onclick="execMyCommand();return false;"><I18N#下一步></span>
+					<span class="button align-right" onclick="cancelCommand();"><I18N#放弃></span>
+				</div>
+				<div align="center" style="font-size: 20px;height: 18px;line-height: 18px; margin-top: 10px;font-weight: bold;" id=showTitle>
+					&nbsp;
+				</div>
+				<table class="awsui-ux">
+					<tr style="<#titleDisplay>">
+						<td width="15%" id='titleTr' height="27"><I18N#标题>(<I18N#便于检索>)</td>
+						<td class="awsui-ux-content"><input onKeyUp='setTitle(frmMain);' type='text' name='title' class ='txt' style="width:99%;" maxlength='100' value="<#title>"><#js></td>
+					</tr>
+					<tr style="<#userLocationInfoDisplay>">
+						<td width="15%" height="27"><I18N#身份></td>
+						<td class="awsui-ux-content"><#createUserLocation> <br/><I18N#如果兼职身份不在列表中请检查兼职角色是否有当前流程的启动权限></td>
+					</tr>
+					<tr style="<#startEventDisplay>">
+						<td width="15%" height="27"><I18N#开始></td>
+						<td class="awsui-ux-content"><select id="startEventId" name="startEventId" class="awsui-select" style="width:100%;"><#startEventOptions></select></td>
+					</tr>
+                    <tr style="<#transferPriorityDisplay>">
+						<td width="15%" height="27"><I18N#优先级></td>
+						<td class="awsui-ux-content">
+                            <input type="radio" name='transferPriorityUI' id='transferPriorityUI1' class='awsui-radio' value="1"  checked="checked"/>
+                            <label for='transferPriorityUI1' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#无></label>
+                            <input type="radio" name='transferPriorityUI' id='transferPriorityUI2' class='awsui-radio' value="3" />
+                            <label for='transferPriorityUI2' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#高></label>
+                            <input type="radio" name='transferPriorityUI' id='transferPriorityUI3' class='awsui-radio' value="2" />
+                            <label for='transferPriorityUI3' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#中></label>
+                            <input type="radio" name='transferPriorityUI' id='transferPriorityUI0' class='awsui-radio' value="0" />
+                            <label for='transferPriorityUI0' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#低></label>
+                        </td>
+					</tr>
+				</table>
+			</div>
+			<div id='mobile_div'>
+				<div style='line-height: 40px;height:40px;'>
+					<span class="toolbarText" style="font-size: 18px;"><#page_title></span>
+				</div>
+				<table class="awsui-ux table-striped" style="padding: 0px;" width="100%" cellspacing="0" cellpadding="0">
+					<tr>
+						<td class="awsui-ux-title"><label><I18N#标题></label></td>
+						<td class="aws-form-ux-content">
+							<span class="mui-input-row">
+								<input type="text" style='border:0px;'  placeholder="<I18N#标题>" class="awsui-input" name="title" id="title" value="<#title>" maxlength='100'>
+							</span>
+						</td>
+					</tr>
+					<tr style="<#userLocationInfoDisplay>">
+						<td class="awsui-ux-title"><label><I18N#身份></label></td>
+						<td class="aws-form-ux-content">
+							<#userTitle>
+							<div class="mui-icon-div">
+								<span style='display:inline-block;width:100%;overflow:hidden;text-overflow: ellipsis;white-space: nowrap;'><#userRoles></span>
+								<span class="mui-icon-span">
+									<span class="mui-icon mui-icon-select"></span>
+								</span>
+							</div>
+						</td>
+					</tr>
+					<tr style="<#startEventDisplay>">
+						<td class="awsui-ux-title"><label><I18N#开始></label></td>
+						<td class="aws-form-ux-content">
+							<div class="mui-icon-div">
+								<select id="startEventId" name="startEventId"><#startEventOptions></select>
+								<span class="mui-icon-span">
+									<span class="mui-icon mui-icon-select"></span>
+								</span>
+							</div>
+						</td>
+					</tr>
+					<tr style="<#transferPriorityDisplay>">
+						<td class="awsui-ux-title"><I18N#优先级></td>
+						<td class="aws-form-ux-content">
+<!--							<div class="mui-input-row mui-radio">-->
+<!--								<label for="transferPriorityUI1"><I18N#无></label>-->
+<!--								<input name='transferPriorityUI' id='transferPriorityUI1' type="radio" value="1" checked="checked">-->
+<!--							</div>-->
+<!--							<div class="mui-input-row mui-radio">-->
+<!--								<label for="transferPriorityUI2"><I18N#高></label>-->
+<!--								<input name='transferPriorityUI' id='transferPriorityUI2' type="radio" value="3">-->
+<!--							</div>-->
+<!--							<div class="mui-input-row mui-radio">-->
+<!--								<label for="transferPriorityUI3"><I18N#中></label>-->
+<!--								<input name='transferPriorityUI' id='transferPriorityUI3' type="radio" value="2">-->
+<!--							</div>-->
+<!--							<div class="mui-input-row mui-radio">-->
+<!--								<label for="transferPriorityUI0"><I18N#低></label>-->
+<!--								<input name='transferPriorityUI' id='transferPriorityUI0' type="radio" value="0">-->
+<!--							</div>-->
+							<div class="moveSliderDiv" id='FJ' name="form_ui_moveSliderDiv" style="width:100%;">
+								<div class="moveSlider" name="form_ui_moveSlider" style="font-size: 15px">
+									<div class="sliders" name='form_ui_sliders_FJ'>
+										<div class="slider" name="form_ui_slider" value="1">无</div>
+										<div class="slider" name="form_ui_slider" value="3">高</div>
+										<div class="slider" name="form_ui_slider" value="2">中</div>
+										<div class="slider" name="form_ui_slider" value="0">低</div>
+									</div>
+								</div>
+								<input type="hidden" name="transferPriorityUI" value="1"/></div>
+						</td>
+					</tr>
+				</table>
+				<nav id="form_nav" class="mui-bar mui-bar-tab" style="z-index: 100; display: table;">
+			        <div id="saveButtons" style="width:100%;padding:12px 0px 12px 12px;">
+			            <div class="mui-tab-item">
+							<button type="button" class="mobile-button mui-btn-task-zuofei" onclick="mobileCancel();return false;">放弃</button>
+						</div>
+						<div class="mui-tab-item">
+							<button type="button" class="mui-btn-primary mui-btn-execute mobile-button" onclick="execMyCommand('CLIENT_BPM_WORKLIST_PROCESSINST_CREATE');return false;">下一步</button>
+						</div>
+					</div>
+			    </nav>
+			</div>
+			<input type="hidden" name="cmd">
+			<input type="hidden" name="sid" id='sid' value='<#sid>'>
+			<input type="hidden" name="processGroupId" value='<#processGroupId>'>
+			<input type="hidden" name="processDefId" value='<#processDefId>'>
+			<input type="hidden" id="isAjax" name="isAjax" value='<#isAjax>'>
+			<input type="hidden" id="appId" name="appId" value='<#appId>'>
+		</form>
+	</body>
+</html>

@@ -1,0 +1,189 @@
+<div id="consoleSetting">
+</div>
+<div id="vueEditTopMask" class="vueEditMask vueEditTopMask"></div>
+<div id="vueEditBottomMask" class="vueEditMask vueEditBottomMask"></div>
+<div id="vueEditLeftMask" class="vueEditMask vueEditLeftMask"></div>
+<div id="vueEditRightMask" class="vueEditMask vueEditRightMask"></div>
+<script type="text/x-template" id="console-setting-template-menu">
+	<div>
+		<div id="vueAdvancedOptionsMaskLayer" class="vue_advanced_options_mask_layer" v-show="whetherOpenMask"></div>
+		<popListDom :menuList="menuList" :transmit="nextTransmit" @liClick="liClick" @openState="openState" :style="popStyle"
+					@move="DWDesigner.tree.checkTreeSortMove" @start="DWDesigner.tree.dragTreeStart" @sort="DWDesigner.tree.dragTreeEnd"
+		/>
+		<div id="console-setting-treeBtn" class="console-setting-divbutton setting-treeBtn">
+			<i class="awsui-iconfont">&#xe8d1;</i>
+		</div>
+		<!-- toolbar 部分 -->
+		<div id="designerToolbar" v-show="editType == 'toolbar' && enterEdit">
+			<itemMenu :option="toolbarEditOpt" :menuData="toolbar" @sort="sortEndToolbar" :close="toClose">
+				<template slot="custom" slot-scope="item">
+					<button type="button" :class="btnClass(item.data)" :style="btnStyle(item.data)" :id="item.data.refbuttonid == 'new' ? 'enterEditNewBtn' : null"
+						v-if = "isConfigBtn(item)"
+						>
+						<i class="awsui-iconfont " v-if="item.data.id=='addbtn1212'" style="margin-right:4px;font-size: 12px !important;">&#xe8b4;</i>
+						<template v-if="item.data.refbuttonid == 'separator'">|</template>
+						<template v-else>{{item.data.label}}</template>
+						<i class="awsui-iconfont btn-menu-down">&#xe606;</i>
+					</button>
+				</template>
+			</itemMenu>
+		</div>
+		<div id="designerToolbarIcon" v-show="editType == 'toolbar' && enterEdit" style="float:right;">
+			<itemMenu :option="toolbarEditRightIconOpt" :menuData="toolbarRightBtn" :close="toClose">
+				<template slot="custom" slot-scope="item">
+					<div :class="{'DW-right-icon-btn':true, 'editRightBtn':true,'editRightBtnUnAdd':  item.data.create || !item.data.btn.isshow} " @click="toolbarIconClick(item.data)" v-show="ishowLeftToolbar(item.data)">
+						<i class="awsui-iconfont" v-html="item.data.icon"></i>
+						<div class="console-setting-divbutton console-setting-sorted " @click="openSorted()" style="position: absolute;" v-if="item.data.refbuttonid == 'sorted'">
+							<i class="awsui-iconfont" style="">&#xe636;</i>
+						</div>
+					</div>
+				</template>
+			</itemMenu>
+		</div>
+		<div id="console-setting-toolbar-btn" class="console-setting-toolbar-btn" :style="toolbarBottomBtnStyle" v-show="editType == 'toolbar'">
+			<template v-if="!enterEdit">
+				<div class="console-setting-divbutton" @click="toenterEditToolbar()" style="align-items: baseline;">
+					<i class="awsui-iconfont">&#xe8b6;</i>
+					配置按钮
+				</div>
+			</template>
+			<template v-else>
+				<button type="button" class="awsui-btn awsui-btn-blue" style="margin-right:10px;" @click="saveToolbar()">保存</button>
+				<button type="button" class="awsui-btn " @click="outEditToolbar()">取消</button>
+			</template>
+		</div>
+		<!-- groupSearcher 部分 -->
+		<div id="designerGroupSearch" v-show="editType == 'groupSearch' && enterEdit">
+			<itemMenu :option="groupSearchEditOpt" :menuData="groupSearch" @sort="sortEndGroupSearch" :close="toClose">
+				<template slot="custom" slot-scope="item">
+					<button type="button" :class="btnGroupSearchClass(item.data)" :style="item.data.id=='addbtn9527' ? {color:'#3380e6',display: 'flex','align-items': 'baseline' , 'font-size':'12px !important', 'padding-top': '4px'} : {}" @click="DWDesigner.groupSearch.addGroupSearch(item.data)">
+						<i class="awsui-iconfont " v-if="item.data.id=='addbtn9527'" style="margin-right:4px;font-size: 12px !important;">&#xe8b4;</i>{{item.data.label}}
+						<i class="awsui-iconfont btn-menu-down" v-if="item.data.id!='addbtn9527'">&#xe606;</i>
+					</button>
+				</template>
+			</itemMenu>
+		</div>
+		<div id="console-setting-groupSearch-btn" class="console-setting-toolbar-btn" :style="groupSearchBottomBtnStyle" v-show="editType == 'groupSearch'">
+			<template v-if="!enterEdit">
+				<div class="console-setting-divbutton" @click="toenterEditGroupSearch()" style="align-items: baseline;">
+					<i class="awsui-iconfont">&#xe8d2;</i>
+					配置分组标签
+				</div>
+			</template>
+			<template v-else>
+				<button type="button" class="awsui-btn awsui-btn-blue" style="margin-right:10px;" @click="saveGroupSearch()">保存</button>
+				<button type="button" class="awsui-btn " @click="outEditGroupSearch()">取消</button>
+			</template>
+		</div>
+		<!-- searcher 部分 -->
+		<div id="designerSearcher" class="designerSearcher" v-show="editType == 'searcher' && enterEdit" style="height:229px;">
+			<div class="designerSearcher-left">
+				<itemMenu :option="searcherEditOpt" :menuData="searcher" @sort="sortEndSearcher" @move="checkMoveSearcher" :close="toClose"
+						  @childrenDragMove="childrenDragMove" @childrenDragStart="childrenDragStart" @childrenDragSort="childrenDragSort"
+						  dragClass="searcherDragDiv">
+					<template slot="custom" slot-scope="item">
+						<button type="button" class="button" v-if="item.data.id=='addbtn1213'" :style="item.data.style" @click="DWDesigner.searcher.addLikeCond()">
+							<i class="awsui-iconfont " style="margin-right:4px;font-size: 12px !important;">&#xe8b4;</i>{{item.data.label}}
+						</button>
+						<template v-else>
+							<span class="required searcher-editor" v-show="item.data.required"></span>
+							<i class="awsui-iconfont downMenuIcon">&#xe606;</i>
+							<div class="stext">{{item.data.label}}</div>
+							<div class="inputDiv " style="display: inline-block; padding-top: 3px; vertical-align: middle;">
+								<template v-if="item.data.rangeSearch">
+									<span class="select2 select2-container  select2-container--default select2-container--focus" style="width: 186px;"><span class="selection"><span class="select2-selection select2-selection--single"><span class="select2-selection__rendered">全部</span><span class="select2-selection__arrow"><b></b></span></span></span><span class="dropdown-wrapper"></span></span>
+								</template>
+								<template v-else-if="item.data.uicomponent == '复选组'">
+									<div style="display: flex;align-items: center;height:30px;">
+										复选组
+										<div class="icheckbox_minimal-grey" style="position: relative;margin-left:6px;">
+											<ins class="iCheck-helper" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
+										</div>
+									</div>
+								</template>
+								<template v-else-if="item.data.uicomponent == '级联'">
+									<template v-for="(sel, index) in item.data.uirefObj.datas">
+										<template v-if="index > 0">{{sel.linkString}}</template>
+										<span class="select2 select2-container  select2-container--default select2-container--focus"
+											  :style="{width: sel.width == '' ? '77px' : sel.width}">
+											<span class="selection">
+												<span class="select2-selection select2-selection--single">
+													<span class="select2-selection__rendered">请选择</span>
+													<span class="select2-selection__arrow" role="presentation">
+														<b role="presentation"></b>
+													</span>
+												</span>
+											</span>
+											<span class="dropdown-wrapper"></span>
+										</span>
+									</template>
+								</template>
+								<template v-else-if="item.data.uicomponent == '数据字典'">
+									<span class="awsui-buttonedit-wrap" style="width: 150px;">
+										<input class="txt dictInput awsui-buttonedit" readonly style="cursor: initial;width: 146px; padding-right: 26px;" placeholder="数据字典">
+										<span class="awsui-iconfont awsui-iconfont-buttonedit-search click">&#59113;</span>
+									</span>
+								</template>
+								<template v-else-if="item.data.uicomponent == '范围'">
+									<div class="dw_mobile_data">
+										<input class="awsui-input" style="width: 87px;min-width:77px;cursor: initial;" type="text" readonly/>
+										<span class="dw_mobile_data_link" style="line-height:23px">-</span>
+										<input class="awsui-input" style="width: 87px;min-width: 62px;cursor: initial;" readonly type="text"/>
+									</div>
+								</template>
+								<template v-else-if="item.data.uicomponent == '地址簿'">
+									<div style="position: relative; max-height: 24px; width: 178px;" class="awsui-address fixed-h">
+										<div class="awsui-iconfont awsui-address-btn" style="position:relative;right:0px;z-index:4">&#59008;</div>
+										<div style="overflow: hidden; color: rgb(204, 204, 204); font-size: 13px; height: 24px; line-height: 25px; display: block; width: 148px;">地址簿</div>
+									</div>
+								</template>
+								<template v-else>
+									<input class="awsui-input" type="text" readonly style="cursor: initial;" :placeholder="item.data.uicomponent">
+								</template>
+							</div>
+						</template>
+					</template>
+				</itemMenu>
+			</div>
+			<div class="designerSearcher-right">
+				<!--高级选项-->
+				<advanced-option @advancedOptionMask="advancedOptionMask"/>
+			</div>
+		</div>
+		<div id="console-setting-searcher-btn" class="console-setting-searcher-btn" :style="searcherBottomBtnStyle" v-show="editType == 'searcher'">
+			<template v-if="!enterEdit">
+				<div class="console-setting-divbutton" @click="toenterEditSearcher()" style="align-items: baseline;">
+					<i class="awsui-iconfont">&#xe8d2;</i>
+					配置查询条件
+				</div>
+			</template>
+			<template v-else>
+				<button type="button" class="awsui-btn awsui-btn-blue" style="margin-right:10px;" @click="saveSearcher()">保存</button>
+				<button type="button" class="awsui-btn " @click="outEditSearcher()">取消</button>
+			</template>
+		</div>
+	</div>
+	<!--
+	<div style="display: inline-block;">
+		<select style="width:80px;">
+			<option value="5">每页5条</option>
+			<option value="10">每页10条</option>
+			<option value="15">每页15条</option>
+			<option value="20">每页20条</option>
+			<option value="20">每页30条</option>
+			<option value="20">每页50条</option>
+			<option value="20">每页100条</option>
+			<option value="20">每页200条</option>
+		</select>
+	</div>
+	-->
+</script>
+<script>
+	const DW_isShowFormPrint = "<#DW_isShowFormPrint>";
+</script>
+<script src="../commons/js/vue/vue@2.6.11.min.js"></script>
+<#buildScript>
+<link rel="stylesheet" href="../apps/_bpm.platform/dw/designer/designcss/console.m.dw.design.exec.public.css">
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.exec.public.js"></script>
+<#importJSAndCss>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.exec.vue.js"></script>

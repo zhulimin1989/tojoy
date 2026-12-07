@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1.0,minimum=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no, email=no">
+	<script type="text/javascript" src="aws.mobile.api.js"></script>
+<script>
+testCallBack
+
+function testCallBack()
+{
+	return 123;
+}
+
+function hideTitle()
+{
+	alert("a");
+awsWebview.hideTitle();
+}
+
+function showTitle()
+{
+	alert("a");
+awsWebview.showTitle();
+}
+
+function hideMenu()
+{
+	alert("b");
+awsWebview.hideMenu();
+}
+
+function showMenu()
+{
+	alert("c");
+awsWebview.showMenu();
+}
+
+function closeWebview()
+{
+	alert("d");
+awsWebview.closeCurrentWebview();
+}
+
+function uploadPhoto()
+{
+	alert("e");
+awsWebview.uploadPhoto();
+}
+
+function openProcess()
+{
+	alert("f");
+awsWebview.openProcessCenter();
+}
+
+function openCanledar()
+{
+	alert("g");
+awsWebview.openCanledar();
+}
+
+function openAppDetail()
+{
+	alert("h");
+awsWebview.openCanledarDetail('0023266a-f576-4141-a0a8-805613678b7b');
+}
+
+
+
+function openWebviewPost(){
+	alert("openWebviewPost");
+	var args = 
+	{
+		sid:"f281079e-4b92-46f7-84a1-f53c03613aeb",
+		cmd:"CLIENT_BPM_FORM_MAIN_PAGE_OPEN",
+		processInstId:"7377c37e-8350-48d2-8f46-d2960b76ccd5",
+		openState:1,
+		taskInstId:"211bcc11-52c3-43dd-9727-662e3d2112d2",
+		formDefId:"aa2c3590-ad1b-45d1-bd84-cc31f7ef8d10",
+		boId:"fb9c32a7-0b36-4a69-8050-7f7de855f297",
+		lang:"cn",
+		displayToolbar:true
+	};
+	awsWebview.openWebviewPost("http://test.bpmon.com:8088/portal/r/w", args, true);
+}
+
+function openWebview(){
+	alert("openWebview");
+	awsWebview.openWebview("http://test.bpmon.com:8088/portal/commons/js/webapi2.html?v=5");
+}
+
+function editDoc(){
+	awsWebview.editDoc("http://test.bpmon.com:8088/portal/commons/js/test.docx?fileName=test2.docx");
+}
+
+function setTitle(){
+	awsWebview.setTitle("修改标题成功");
+}
+
+function setTitleColor(){
+	awsWebview.setTitleColor("#111111","#CC0033","#CC0033","#666666");
+}
+
+function setCanGoback(goback){
+	awsWebview.setCanGoback(goback);
+}
+
+function closeCallBack(){
+	alert("close webview");
+}
+
+function addEventListener2(){
+	awsWebview.addEventListener("closeWebview", "closeCallBack()");
+}
+
+function getDeviceIdCallBack(deviceId){
+	alert(deviceId);
+}
+
+function getDeviceId(){
+	awsWebview.getDeviceId("getDeviceIdCallBack");
+}
+
+function loadUrl(){
+	window.location.href="http://www.baidu.com";
+}
+
+function getSignInfoCallBack(data){
+	alert("getSignInfoCallBack");
+	alert(data);
+}
+
+function getSignInfo(){
+	webview.getSignInfo("1111","getSignInfoCallBack")
+}
+
+function getAuthUserInfoCallBack(data){
+	alert("getAuthUserInfoCallBack");
+	alert(data);
+}
+
+function getAuthUserInfo(){
+	webview.getAuthUserInfo("getAuthUserInfoCallBack")
+}
+
+function getSignTokenCallBack(data){
+	alert("getSignTokenCallBack");
+	alert(data);
+}
+
+function getSignToken(){
+	webview.getSignToken("1111","getSignTokenCallBack")
+}
+
+function geCertInfoCallBack(data){
+	alert("geCertInfoCallBack");
+	alert(data);
+}
+
+function geCertInfo(){
+	webview.getCertInfo("123","geCertInfoCallBack")
+}
+
+function getAngle(start,end){
+	 var diff_x = end.x - start.x,
+     diff_y = end.y - start.y;
+
+	return Math.atan(diff_y/diff_x)*180/Math.PI;
+}
+
+// alert(getAngle({x:0,y:0},{x:1,y:1}))
+
+
+var server = "http://test.bpmon.com:8088/portal/r/uf?appId=com.actionsoft.apps.process.test&sid=ace29903-ff56-4a2b-957e-8d1f3cce7ef5&groupValue=%7B%22boItemName%22:%22PINGBAN%22,%22processInstId%22:%22e5269d5f-83ba-4969-984f-e47cb6039193%22,%22taskInstId%22:%22ce74da5a-fe9b-4f44-b24b-34f6a25ff67a%22,%22boId%22:%2239cf7396-2a94-4fe5-b262-ff9134559d0b%22,%22boDefId%22:%22239b0104-1b48-4e6b-8b8f-c69d21274648%22%7D&fileValue=iosdbfile&repositoryName=!form-ui-file-&extParam=";
+
+function chooseImageAlbum(){
+	
+	 var invoiceMobileAppParams = {
+             success: 'invoiceHome.mobileAppSuccessCallback',
+             fail: 'invoiceHome.mobileAppFailCallback',
+             count: 4,
+             sizeType: ['original'],
+             sourceType: ['album'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+         awsWebview.chooseImage(invoiceMobileAppParams)
+
+	
+}
+
+function chooseImage(){
+	 var invoiceMobileAppParams = {
+             success: 'invoiceHome.mobileAppSuccessCallback',
+             fail: 'invoiceHome.mobileAppFailCallback',
+             count: 6,
+             sizeType: ['original'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+         awsWebview.chooseImage(invoiceMobileAppParams)
+
+}
+
+function chooseImageNotSave(){
+	 var invoiceMobileAppParams = {
+             success: 'invoiceHome.mobileAppSuccessCallback',
+             fail: 'invoiceHome.mobileAppFailCallback',
+             count: 9,
+             sizeType: ['original'],
+             sourceType: ['album', 'camera'],
+             isSaveToAlbum: 0, 
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+         awsWebview.chooseImage(invoiceMobileAppParams)
+
+}
+
+function chooseImageCamera(){
+	 var invoiceMobileAppParams = {
+             success: 'invoiceHome.mobileAppSuccessCallback',
+             fail: 'invoiceHome.mobileAppFailCallback',
+             count: 3,
+             sizeType: ['original'],
+             sourceType: ['camera'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+         awsWebview.chooseImage(invoiceMobileAppParams)
+}
+
+function chooseImageCameraNotSave(){
+	 var invoiceMobileAppParams = {
+             success: 'invoiceHome.mobileAppSuccessCallback',
+             fail: 'invoiceHome.mobileAppFailCallback',
+             count: 9,
+             sizeType: ['original'],
+             sourceType: ['camera'],
+             isSaveToAlbum: 0,
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+         awsWebview.chooseImage(invoiceMobileAppParams)
+}
+
+</script>
+</head>
+<body>
+
+ <a href="muban.docx">文件下载</a>
+ <a href="http://192.168.0.213:8088/portal/r/w?sid=eb3c66fd-28be-422b-a3d1-80bbe9662f64&cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId=588b115e-b277-4588-85ff-d657a8eda325&openState=1&taskInstId=7545346c-b42a-4751-82b3-6f0271d43e5a&displayToolbar=true">文件下载2</a>
+ 
+<button onclick="hideTitle()">隐藏title</button>
+<button onclick="showTitle()">显示title</button>
+<button onclick="hideMenu()">隐藏菜单</button>
+<button onclick="showMenu()">显示菜单</button>
+<button onclick="closeWebview()">关闭页面</button>
+<button onclick="openProcess()">打开流程中心</button>
+<button onclick="openCanledar()">打开日程</button>
+<button onclick="openAppDetail()">打开日程详情</button>
+<button onclick="editDoc()">编辑文档</button>
+<button onclick="openWebview()">打开新窗口</button>
+<button onclick="openWebviewPost()">Post打开新窗口</button>
+<button onclick="setTitle()">修改title</button>
+<button onclick="setTitleColor()">修改title颜色</button>
+<button onclick="setCanGoback(true)">设置允许浏览器后退</button>
+<button onclick="setCanGoback(false)">设置不允许浏览器后退</button>
+<button onclick="loadUrl()">页面跳转</button>
+<button onclick="addEventListener2()">页面关闭监听</button>
+<button onclick="getSignInfo()">getSignInfo</button>
+<button onclick="getAuthUserInfo()">getAuthUserInfo</button>
+<button onclick="getSignToken()">getSignToken</button>
+<button onclick="geCertInfo()">geCertInfo</button>
+<button onclick="chooseImageAlbum()">相册4</button>
+<button onclick="chooseImage()">拍照相册6</button>
+<button onclick="chooseImageNotSave()">拍照相册不保存</button>
+<button onclick="chooseImageCamera()">拍照保存3</button>
+<button onclick="chooseImageCameraNotSave()">拍照不保存</button>
+<button onclick="getDeviceId()">getDeviceId</button>
+
+<form action="">
+ <input type="search"/>
+</form>
+
+
+
+</body>

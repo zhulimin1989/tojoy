@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BYOD移动设备-警告列表</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		
+
+
+		<script type="text/javascript" src="../apps/_bpm.platform/js/amc/console.admin.amc.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.safetywarning.js"></script>
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.public.css" />
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.warninglist.css"/>
+		<script>
+			var warningcount = "<#warningcount>";
+		</script>
+</head>
+<body>
+<div id="mainDiv" style="margin-left:10px;margin-top:0px;">
+	<div  class="awsui-toolbar" style="border-bottom: none;">
+				<div class="align-right">
+				    <span class="selectSpan" style="line-height:25px">设备状态 </span>
+					<select id="select_devicestatus" style="max-width: 100px ;height: 26px;" class="awsui-select">
+							<option value="-1">全部</option>
+						    <option value="1">启用</option>
+						    <option value="0">禁用</option>
+					</select>
+					&nbsp;
+					<span class="selectSpan" style="line-height:25px">警告信息 </span>
+					<select id="select_warningtype" style="max-width: 120px ;height: 26px;" class="awsui-select">
+					    <option value="-1">全部</option>
+					    <option value="1">设备越狱/root</option>
+					    <option value="3">设备密码不符合要求</option>
+					    <option value="0">异常登录</option>
+					</select>
+					&nbsp;
+					<span class="selectSpan" style="line-height:25px">事件状态 </span>
+					<select id="select_eventStatus" style="max-width: 100px ;height: 26px;" class="awsui-select">
+					    <option value="-1">全部</option>
+					    <option value="0">未处理</option>
+					    <option value="1">已处理</option>
+					</select>
+			    </div>
+	</div>
+	<div>
+		<table style="border-top:solid 1px #333333;border-bottom:solid 1px #333333;line-height: 40px;width: 100%" cellpadding="0" cellspacing="0">
+			<tr><th style="width:16%;max-width: 60px;min-width: 60px;">设备型号</th><th style="width: 15%;max-width: 45px;min-width: 45px;">警告时间</th><th style="width: 14.5%;max-width: 50px;min-width: 50px;">警告信息</th>
+				<th style="width: 11%;max-width: 35px;min-width: 35px;">使用者</th><th style="width: 10%;max-width: 35px;min-width: 35px;">所在部门</th><th style="width: 10.5%;max-width: 35px;min-width: 35px;">设备状态</th>
+				<th style="width: 24%;max-width: 80px;min-width: 80px">操作</th></tr>
+		</table>
+	</div>
+	<div id="listDiv" style="margin-top:1px;overflow: auto;">
+		<table style="width: 100%;height:100%;" id='innerTable' cellpadding="0" cellspacing="0">
+		</table>
+	</div>
+	<div style='float:left;padding:3px;display:block;border:0px ; height:25px;' id="Pagination"></div>			
+</div>
+
+<div id="detailDiv" style="display: none;">
+				<div class="wiz-buttons" style="margin-left:-4px;">
+					<a id="right" class="button"  onclick="Dashboard.showList();return false;" style="float: left;margin: 0px 2px 2px 15px;background-color: #eaeaea;">
+						<span class="icon icon-edit"></span>
+						<span class="title">返回</span>
+					</a>
+				</div>
+				<div style="margin-left:10px;" class="titleHead">
+					&nbsp;设备列表&nbsp;><span style="margin: 0px;" class="titleHead" id="tit"></span>
+				</div>
+				<div style="margin-left:10px;margin-top:10px;">
+					<input type="text" id="searchText2" placeholder="搜索设备" style="width:350px;" class="awsui-input"/>
+				</div>
+				<table id="maintable" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;font-size:12px;margin-left:10px;">
+					<tr>
+						<td>
+						<div id="toolbar-tab" class="toolbar-tab-box">
+							<ul class="toolbar-tabs">
+								<li name="toolbartab" toolbarId="toolbar-basicinfo" id='toolbarOverview' class="tab-normal" active="true">
+									设备信息
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-applist" class="tab-normal">
+									应用列表
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-historyevent" id='toolbarInfo' style='height: 100%;' class="tab-active">
+									历史事件<span id='mes'></span>
+								</li>
+							</ul>
+						</div></td>
+					</tr>
+					<tr>
+						<td>
+						<div id="toolbar-area" style="width:100%;background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+							<div id="toolbar-basicinfo" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-applist" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-historyevent" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+						</div></td>
+					</tr>
+				</table>
+		</div>
+		<form id="frmMain1" name="frmMain1">
+			<input type="hidden" id="warningpagenow" name="warningpagenow" value="" />
+		</form>
+		<div title="提示" style="width:272px; height:106px;display:none;z-index: 9999;" id="confirmDialog">
+			<div id='content' style='margin:10px;height:20px;'>
+				  <div class="msg">
+				  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+				  </div>
+			</div>
+		</div>
+
+</body>		
+</html>

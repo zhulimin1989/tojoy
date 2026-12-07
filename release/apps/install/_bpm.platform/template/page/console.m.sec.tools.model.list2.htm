@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>模块用户查看</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/portal/console.p.nav.userlist.js"></script>
+		<script type="text/javascript">
+			 var  start = <#start>; 
+			 var  end = <#end>; 
+		</script>
+	</head>
+	<body>
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div id="userListTab" style="position: relative;">
+				<table id='users' align='center' class='awsui-ux'><#userlist></table>
+				<div id='moreui' style='width:100%;text-align: center;position: fixed;bottom: 0;' class='awsui-btn'><I18N#更多...></div>
+			</div>
+			<div class="awsui-message-page" id="no-userlist" style="height:300px">
+				<div class="content">
+					<span class="icon" message-type="no_content"></span>
+					<span class="title">无数据</span>
+				</div>
+			</div>
+			<#sid>
+			<input type=hidden name=modelid id='modelid' value="<#modelid>">
+			<input type=hidden name=modelname value="<#modelname>">
+		</form>
+	</body>
+</html><!-- 编码更新为UTF8 -->

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>URL注册中心-分组</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+	$(document).ready(function(){
+		$("input[type='text']").addClass("txt");
+	})
+</script>
+<style type="text/css">
+	.url_button{
+		margin-left:200px;
+		margin-right:30px;
+	}
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+  <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+      <tr>
+        <td colspan="2"><div id=toolbar></div></td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center" valign="middle" height="50"><table cellpadding="0" cellspacing="0">
+            <tr>
+              <td height="35">分类名(<font color="red">*</font>):</td>
+              <td align="left"><#groupName></td>
+            </tr>
+            <tr>
+              <td height="35">管理员(<font color="red">*</font>):</td>
+              <td><#urlMaster></td>
+            </tr>
+          </table>
+		  <tr>
+              <td colspan="2" align="right">
+			 	 <input type="button" class="button blue" value="确定" id="ok" onclick="parent.ok('frmMain');">
+              	<input type="button" class="button blue" value="取消" id="cancell" onclick="parent.cancell();"> 
+			  </td>
+            </tr>
+		  </td>
+      </tr>
+  </table>
+  <#sid>
+  <input type=hidden name=cmd value="">
+  <input type=hidden name=groupUUID id=groupUUID value="<#groupUUID>">
+  <input type=hidden name=status id=status value="<#status>">
+</form>
+</body>
+</html>

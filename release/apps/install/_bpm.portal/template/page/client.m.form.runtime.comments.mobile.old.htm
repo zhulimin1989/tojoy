@@ -1,0 +1,150 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+	<meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+	<link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>
+	<style type="text/css">
+		.firstcol {
+			background-color: #f2f2f2;
+		}
+		#aws-form-wrapper1{
+			float: left;
+		}
+		.secondcol {
+
+		}
+		#aws-form-wrapper2{
+			float: left;
+			background-color: #ffffff;
+		}
+		.firstul {
+			list-style: none;
+			padding-left: 0;
+			margin-top: 0;
+			margin-bottom: 0;
+		}
+		.firstul li {
+			padding: 18px 10px;
+			word-wrap: break-word;
+		}
+		.firstul li.active {
+			background-color: white;
+			padding: 18px 10px 18px 5px;
+			font-weight: 600;
+		}
+		.firstul li.active:before {
+			content: "● ";
+			color: #ffa900;
+		}
+		.secondul {
+			padding-left: 0;
+			list-style: none;
+			margin-top: 0;
+			margin-bottom: 0;
+		}
+		.secondul li {
+			padding: 18px 10px;
+			word-wrap: break-word;
+			border-bottom: 1px solid #d8d8d8;
+		}
+		.secondul li.active {
+			color: #57BB07;
+			font-weight: 600;
+		}
+	</style>
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript">
+		$(function(){
+			/*第一列*/
+			var firstLiListHtml = '';
+			var i = 0;
+			for(var key in list){
+				firstLiListHtml += "<li key='" + key + "' onclick='firstColClick(this)'" + (i == 0 ? 'class="active"' : '') + ">" + list[key].name + "</li>";
+				i++;
+			}
+			$('.firstul').html(firstLiListHtml);
+
+			/*计算宽度*/
+			var firstColWidth = Math.floor($(document).width() * 0.4);
+			var secondColWidth = $(document).width() - firstColWidth;
+			$('.firstcol').css('width',firstColWidth + 'px');
+			$('.secondcol').css('width',secondColWidth + 'px');
+
+			$('#aws-form-wrapper1,#aws-form-wrapper2').height(parent.$("#commentsLibContentDiv").height() - $("header").height());
+			//var myScroll1 = new IScroll("#aws-form-wrapper1", {click : true});
+
+			$('#aws-form-wrapper1 li[class=active]').click();
+		})
+
+		/*第二列*/
+		function firstColClick(obj){
+			var curKey = $(obj).attr('key');
+			var lib = list[curKey].lib;
+			var secondLiListHtml = '';
+			for(var j = 0; j < lib.length; j++){
+				secondLiListHtml += "<li auditMenus='"+lib[j].menus+"' onclick='secondColClick(this)'><span tid='msgSpan'>" + lib[j].msg + "</span><br><span tid='menusSpan' style='font-size: 14px; color: gray;'>"+lib[j].menus+"</span></li>";
+			}
+			$('.firstul li').removeClass('active');
+			$(obj).addClass('active');
+			$('.secondul').html(secondLiListHtml);
+			//var myScroll2 = new IScroll("#aws-form-wrapper2", {click : true});
+		}
+
+		/*回填审批留言和审核菜单*/
+		function secondColClick(obj){
+			parent.$('#msg').val($(obj).find('span[tid=msgSpan]').text());
+
+			var auditMenus = $(obj).attr('auditMenus');
+
+			if(auditMenus.indexOf(',') != -1){//多个审核菜单
+				var menuFlag = false;
+				var menuArr = auditMenus.split(',');
+				for(var i = 0; i < menuArr.length; i++){
+					if(menuFlag){
+						break;
+					}
+					if(parent.$('input[name=commentOption][value='+menuArr[i]+']').length > 0){
+						parent.$('input[name=commentOption][value='+menuArr[i]+']')[0].checked=true;
+						menuFlag = true;
+					}
+				}
+			}else{//单个审核菜单
+				if(parent.$('input[name=commentOption][value='+auditMenus+']').length > 0){
+					parent.$('input[name=commentOption][value='+auditMenus+']')[0].checked=true;
+				}
+			}
+
+			var isMobile = parent.$("#isMobile").val();
+			if (isMobile == true || isMobile == "true") {
+				parent.mobileChooseDivShow.close();
+			}
+		}
+	</script>
+</head>
+<body>
+<form action="./login.wf" method="post" name="frmMain" >
+	<header class="mui-bar mui-bar-nav">
+		<a class="mui-action-back mui-icon mui-icon-left-nav mui-pull-left" onclick="javascript:parent.mobileChooseDivShow.close();"></a>
+		<h1 class="mui-title">审批意见列表</h1>
+	</header>
+
+	<div class="mui-content">
+		<div id="aws-form-wrapper1">
+			<div class="firstcol">
+				<ul class="firstul"></ul>
+			</div>
+		</div>
+		<div id="aws-form-wrapper2">
+			<div class="secondcol">
+				<ul class="secondul"></ul>
+			</div>
+		</div>
+	</div>
+</form>
+<script type='text/javascript' src='../commons/plug-in/iScroll/iscroll.js'></script>
+<script type="text/javascript">
+	var list = <#list>;
+</script>
+</body>
+</html>

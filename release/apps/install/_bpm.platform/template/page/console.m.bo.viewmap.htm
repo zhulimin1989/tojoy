@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 实体字段 = "<I18N#实体字段>";
+			var 虚拟字段 = "<I18N#虚拟字段>";
+			var 文本 = "<I18N#文本>";
+			var 数值 = "<I18N#数值>";
+			var 日期 = "<I18N#日期>";
+			var 大文本 = "<I18N#大文本>";
+			var 分类 = "<I18N#分类>";
+			var 名称 = "<I18N#名称>";
+			var 标题 = "<I18N#标题>";
+			var 类型 = "<I18N#类型>";
+			var 长度 = "<I18N#长度>";
+			var 允许空 = "<I18N#允许空>";
+			var 默认值 = "<I18N#默认值>";
+			var 有效性 = "<I18N#有效性>";
+			var 组件 = "<I18N#组件>";
+			var 允许显示 = "<I18N#允许显示>";
+			var 允许编辑 = "<I18N#允许编辑>";
+			var 允许插入 = "<I18N#允许插入>";
+			var 没有修改数据 = "<I18N#没有修改数据>";
+			var 错误原因 = "<I18N#错误原因>";
+			var 提示 = "<I18N#提示>";
+			var 表格中的下列数据没有保存成功 = "<I18N#表格中的下列数据没有保存成功>";
+			var 标题不允许包含减号 = "<I18N#标题不允许包含减号>";
+			var 标题不能为空 = "<I18N#标题不能为空>";
+			var 长度必须大于 = "<I18N#长度必须大于>";
+			var 长度必须是数值类型 = "<I18N#长度必须是数值类型>";
+			var 长度不能超过 = "<I18N#长度不能超过>";
+			var 长度需要一个数值除英文半角逗号不能出现其他字符 = "<I18N#长度需要一个数值除英文半角逗号不能出现其他字符>";
+			var 字段名称 = "<I18N#字段名称>";
+			var 是系统保留关键字 = "<I18N#是系统保留关键字>";
+			var 不允许被使用 = "<I18N#不允许被使用>";
+			var 请重新填写 = "<I18N#请重新填写>";
+			var 字段 = "<I18N#字段>";
+			var 已经存在 = "<I18N#已经存在>";
+			var 已经出现了一次 = "<I18N#已经出现了一次>";
+			var 高级排版 = "<I18N#高级排版>";
+			var 部门字典 = "<I18N#部门字典>";
+			var 选项卡 = "<I18N#选项卡>";
+			var 协同日程组件 = "<I18N#协同日程组件>";
+			var 通用评分组件 = "<I18N#通用评分组件>";
+			var 表单数据传输 = "<I18N#表单数据传输>";
+			var 组合属性录入 = "<I18N#组合属性录入>";
+			var HR绩效考核组件 = "<I18N#HR绩效考核组件>";
+			var 关联已办任务 = "<I18N#关联已办任务>";
+			var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+			var 执行删除操作会导致未保存的数据丢失是否执行删除操作 = "<I18N#执行删除操作会导致未保存的数据丢失是否执行删除操作>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 确定 = "<I18N#确定>";
+			var 请选择字段信息 = "<I18N#请选择字段信息>";
+			var 关闭 = "<I18N#关闭>";
+			var 从模板中组合 = "<I18N#从模板中组合>";
+			var 请保存表格中的数据 = "<I18N#请保存表格中的数据>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 可能包含非法字符或其他原因造成详细可查询日志 = "<I18N#可能包含非法字符或其他原因造成详细可查询日志>";
+			var 有效性设置成功 = "<I18N#有效性设置成功>";
+			var 数据有效性 = "<I18N#数据有效性>";
+		</script>
+<title><I18N#视图数据映射></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.viewmap.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var boDefId = "<#boDefId>";
+var boview = <#boview>;
+var uiList = <#uiList>;
+</script>
+<style type="text/css">
+body{overflow:hidden}
+</style>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+	<div class="awsui-toolbar" id="viewdata_toobar">
+		<div class="awsui-btn-group">
+			<button type="button" class="awsui-btn awsui-btn-green" id="save" onclick="saveGrid();" style="margin-right:10px;"><I18N#保存></button>
+		</div>
+		<div class="awsui-btn-group">
+			<button type="button" class="awsui-btn" id="combine" onclick="reloadGrid();" style="margin-right:10px;"><I18N#刷新></button>
+		</div>
+	</div>
+	<div id ='AWS_MetaData_Map_Grid'></div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=mapId value="">
+	<input type=hidden name=boDefId value='<#boDefId>'>
+</form>
+</body>
+</html>

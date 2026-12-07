@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#跳转></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script>
+		var 下一步 = "<I18N#下一步>";
+		var 提示 = "<I18N#提示>";
+		var 确定要跳转到该节点吗 = "<I18N#确定要跳转到该节点吗>？";
+		var taskSelectItem = <#taskSelectItem>;
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.jump.js"></script>
+		<style>
+			.mui-icon-span {
+			    padding-top: 0px;
+			}
+			.mui-icon-div select{
+				padding-right:25px;
+			}
+		</style>
+	</head>
+	<body >
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<div id='mobile-div'>
+				<div class="mui-content" id='sendDiv'>
+					<div style='float:right;' align='right'><span id="mui-icon-cancel" class="mui-icon mui-icon-cancel" onclick="cancelExecute();return false;"></span></div>
+					<div class="mui-content-padded" style='margin:0px 12px'>
+						<div class="mui-input-row" style='padding-top:10px;'>
+							<div style='float:left;'><I18N#自由节点></div> 
+						</div>
+						<div class="mui-input-row" style='line-height:40px;height:40px;width:100%;margin-top:20px;'>
+							<table class="awsui-ux">
+								<tr id="humanPerformerTR">
+									<td width="120" height="28"><I18N#跳转到></td>
+									<td class="awsui-ux-content">
+										<div class="mui-icon-div">
+											<#taskSelect>
+											<!--<span class="mui-icon-span"><span class="mui-icon mui-icon-select"></span></span>-->
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div class="mui-input-row mui-nav-padding" style='padding:50px 0px 12px 0px;'>
+							<div class='mui-tab-item' style='padding-right:0px;'>
+							 	<button type="button" id='next-step-button'  class="mui-btn-primary mui-btn-execute mobile-button"><I18N#下一步></button>
+							 </div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id='pc-div'>
+				<div class="awsui-toolbar">
+					<span class="toolbarText" style="font-size: 18px;"> <I18N#自由节点></span>
+				</div>
+				<table class="awsui-ux">
+					<tr id="humanPerformerTR">
+						<td width="120" height="28"><I18N#跳转到></td>
+						<td class="awsui-ux-content"><#taskSelect></td>
+					</tr>
+				</table>
+			</div>			
+			<input type="hidden" id="sid" name="sid" value='<#sid>'>
+			<input type="hidden" id="cmd" name="cmd">
+			<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+			<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+		</form>
+	</body>
+</html>

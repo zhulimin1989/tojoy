@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <title>UI组件条形/二维码</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var boExpressKeywords=parent.boExpressKeywords;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/adv/xcode/js/console.m.ui.design.adv.xcode.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td{
+				padding: 2px 0px;height: 27px;
+			}
+
+		</style>
+    </head>
+    <body style="overflow:hidden;height:auto;">
+        <form id='frmMain' name='frmMain' class="frmMainXcode">
+            <table style="width:100%;border:0px;" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                    	<td style="width:18%;">类型</td>
+						<td style="width:82%;" colspan="4">
+						<input onClick="UIConfig.isSetCascade(0);" type="radio"  checked="checked"  class="awsui-radio" name="code" id="code0" value="bCode" />
+						<label class='awsui-radio-label' for="code0">条形码</label>
+						<input onClick="UIConfig.isSetCascade(1);" type="radio" class="awsui-radio"   name="code" id="code1" value="qrCode" />
+						<label class='awsui-radio-label' for="code1">二维码 </label>
+						</td>
+					</tr>
+                    <tr >
+                        <td>表格中显示为</td>
+                        <td colspan="4" title="该项并非代表表单页面内容显示，代表的是在DW列表、子表列表等的一些相关列表场景中，如果设置图片，用一个条形码或二维码的的小图标代表该项；如果设置原值，则显示该项的实际值。" >
+                            <input type="radio" checked=checked name="gridShowType" class="awsui-radio" id="gridshowType_img" value="img"><label for="gridshowType_img">&nbsp;图片</label>
+                            &nbsp;&nbsp;
+                            <input type="radio" name="gridShowType" class="awsui-radio" id="gridshowType_value"  value="value"><label for="gridshowType_value">&nbsp;原值</label>                    
+                        </td>
+                    </tr>
+					<tr class="bcodeTr">
+						<td>显示类型</td>
+						<td colspan="4">
+							<input onClick="UIConfig.isSetShowType(0);" type="radio"  checked="checked"  class="awsui-radio" name="showType" id="showType0" value="0" />
+							<label class='awsui-radio-label' for="showType0">码和文字</label>
+							<input onClick="UIConfig.isSetShowType(1);" type="radio" class="awsui-radio"   name="showType" id="showType1" value="1" />
+							<label class='awsui-radio-label' for="showType1">码</label>
+							<input onClick="UIConfig.isSetShowType(2);" type="radio" class="awsui-radio"   name="showType" id="showType2" value="2" />
+							<label class='awsui-radio-label' for="showType2">文字 </label>
+						</td>
+					</tr>
+					<tr class="bcodeTr showType0Tr">
+						<td>文字显示位置</td>
+						<td colspan="4">
+							<input type="radio" class="awsui-radio" name="positionType" id="positionType0" value="0" />
+							<label class='awsui-radio-label' for="positionType0">码上方</label>
+							<input type="radio" checked="checked" class="awsui-radio"   name="positionType" id="positionType1" value="1" />
+							<label class='awsui-radio-label' for="positionType1">码下方</label>
+						</td>
+					</tr>
+					<tr class="bcodeTr showType0Tr">
+						<td>文字复制</td>
+						<td colspan="4">
+							<input type="radio" class="awsui-radio" name="copyType" id="copyType0" value="0" />
+							<label class='awsui-radio-label' for="copyType0">允许</label>
+							<input type="radio" checked="checked" class="awsui-radio"   name="copyType" id="copyType1" value="1" />
+							<label class='awsui-radio-label' for="copyType1">不允许</label>
+
+						</td>
+					</tr>
+					<!--
+					<tr class="bcodeTr">
+						<td>文本</td>
+						<td colspan="4">
+							<input checked=checked type="checkbox" class="awsui-checkbox" name="showMsgDec" id="showMsgDec" value="true">
+							<label for="showMsgDec">&nbsp;&nbsp;<I18N#显示>&nbsp;&nbsp;&nbsp;</label>
+						</td>
+					</tr>
+					-->
+					<tr class="barcode">
+						<td>图片配置</td>
+						<td>宽度(px)</td>
+						<td>
+							<input  type="text" class="awsui-input"  style="width:97%;"  name="width" id="barWidth" placeholder="不设置使用图片原始宽度，宽度决定了图片的清晰度" value="" title="宽度决定了图片的清晰度，请合理设置" />
+						</td>
+					</tr>
+					<tr class="xcode">
+						<td>图片配置</td>
+						<td>宽度(px)</td>
+						<td>
+							<input  type="text" class="awsui-input"  style="width:95%;"  name="width" id="width" value="100" title="宽度决定了图片的清晰度，请合理设置" />
+						</td>
+						<td>&nbsp;高度(px)</td>
+						<td>
+							<input  type="text" class="awsui-input"   style="width:93%;"  name="height" id="height" value="100" title="高度决定了图片的清晰度，请合理设置" />
+						</td>
+					</tr>
+					<tr id="bc">
+						<td>配置信息</td>
+						<td colspan="4">
+							<span class="required"><input type="text" class="txt" name="bCodeInfo"  style="width:97.7%;" title="一个由@命令提取的字段值" id="bCodeInfo" value="">
+								<font color="red">
+									注意：支持0~9数字,英文字符,@公式和/ + % $ - . 及空格；不支持中文，包括@公式解析后的中文
+								</font>	
+							</span>
+						</td>
+					</tr>
+					<tr id="qr" style='display:none;'>
+						<td>配置信息</td>
+						<td colspan="4">
+							<span class="required"><textarea class="awsui-textarea" name="qrCodeInfo" style="width:100%;height:40px;" title="一个由@命令提取的字段值" id="qrCodeInfo" value=""></textarea>
+							<font color="red">注：支持0~9数字,英文字符,@公式和/ + % $ - . 及空格</font>							
+							</span>
+					    </td>
+					</tr>
+                </tbody>
+            </table>
+        </form>
+    </body>
+</html>

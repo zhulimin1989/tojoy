@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>URL资源库</title>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<link href="../commons/css/awsui.css" rel="stylesheet">
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.UserTask.ActiveApp.selectUrlRepository.js"></script>
+</head>
+<body>
+<form action="./w" method="post" name="frmMain">
+<table border='0' cellpadding='0' cellspacing='0' width='100%' style='height: 187px;' >
+	<tr>
+		<td style="height:38px;width:84%;">			
+			<input type='text' class='txt' style='width:95%;' id='queryValue' placeholder="请输入URL页面名称或URL" onkeydown='if(event.keyCode==13){queryForm();return false;}'>
+		</td>
+		<td>
+			<button id='queryBtn' type="button" class="button" onclick='queryForm();return false;'>查询</button>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<div id='formSelect' style='height: 115px;'></div>
+		</td>
+		<td></td>
+	</tr>
+</table>
+
+ <#sid>
+<input type="hidden" name='workFlowId' id='workFlowId' value='<#wfId>'>
+<input type="hidden" name='workFlowStepId' id='workFlowStepId' value='<#wfsId>'>
+<input type="hidden" name='cmd' id='cmd'>
+</form>
+</body>
+</html>

@@ -1,0 +1,1734 @@
+/*重写Designer中的不可选中*/
+html, body {
+	-moz-user-select: auto;
+	-webkit-user-select: auto;
+	-ms-user-select: auto;
+	-khtml-user-select: auto;
+	user-select: auto;
+}
+
+/*重写dialog弹出框*/
+.awsui-dialog {
+	position: fixed;
+	z-index: 9999;
+	padding: 20px;
+	background-color: white;
+	border: 1px solid #C0C2C4;
+	display: inline-block;
+	color: #5B636B;
+	-moz-box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.2);
+	-webkit-box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.2);
+	-o-box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.2);
+	-ms-box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.2);
+	box-shadow: 0 5px 15px 0 rgba(0, 0, 0, 0.2);
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	-o-border-radius: 4px;
+	border-radius: 4px;
+}
+
+/*校验信息选中*/
+.console {
+	-moz-user-select: auto !important;
+	-webkit-user-select: auto !important;
+	-ms-user-select: auto !important;
+}
+
+.awsui-tabs-items.current.bottom {
+	margin-top: -1px;
+	padding-top: 1px;
+	border-bottom: 1px solid #ccc;
+	border-radius: 0px 0px 3px 3px;
+}
+
+/**
+ *各组件tip样式
+ */
+.tip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	/*width:25px;*/
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.tip div {
+	width: 25px;
+	height: 25px;
+	float: left;
+	border-right: 1px solid #3785ca;
+}
+
+.tip .widthNumber {
+	width: 50px;
+	height: 25px;
+	cursor: pointer;
+}
+
+.tip .widthNumber input {
+	height: 19px;
+}
+
+.tip .widthNumber .awsui-numberbox-arrow {
+	height: 23px;
+}
+
+.widthNumber div {
+	border: 0px;
+}
+
+.tip .dragComponent {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -927px;
+	border-right: 1px solid #3785ca !important;
+	cursor: pointer;
+
+}
+
+.tip .dragComponent:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -960px;
+}
+
+.tip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+	cursor: pointer;
+}
+
+.tip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.tip .filedgrid {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px 7px;
+	cursor: pointer;
+}
+
+.tip .filedgrid:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -184px;
+}
+
+.tip .del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	/*border-right: 0px;*/
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.tip .del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.tip .hidden_ui {
+	background: url("../../img/model/form_designer/hide_ui.svg") no-repeat 4px 4px;
+	border-right: 0px;
+	cursor: pointer;
+}
+
+.tip .hidden_ui:hover {
+	background-size: 10px;
+	background: #56a1e3 url("../../img/model/form_designer/hide_ui_white.svg") no-repeat 4px 4px;
+}
+
+.tip .onerowshow {
+	background: url("../../img/model/form_designer/oneline_blue.png") no-repeat 5px 5px;
+	border-right: 0px;
+	background-size: 15px;
+	cursor: pointer;
+}
+
+.tip .onerowshow:hover {
+	background-size: 10px;
+	background: #56a1e3 url("../../img/model/form_designer/oneline_white.png") no-repeat 5px 5px;
+}
+
+.tip .adjust_narrow {
+	cursor: pointer;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -514px;
+}
+
+.tip .adjust_narrow:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -544px;
+}
+
+.tip .adjust_width {
+	cursor: pointer;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -342px;
+	border-right: 0px !important;
+}
+
+.tip .adjust_width:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -485px;
+}
+
+.tip .ungroup {
+	width: 24px;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 5px -601px white;
+	border-left: 1px solid #3785ca;
+	border-top: 0px solid #3785ca;
+	border-right: 0px solid #3785ca;
+	border-bottom: 0px solid #3785ca !important;
+	cursor: pointer;
+}
+
+.tip .ungroup:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 5px -627px;
+}
+
+/**
+ *背景块tip样式
+ */
+.bgBlockTip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.bgBlockTip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.bgBlockTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.bgBlockTip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.bgBlockTip .delete {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	border-right: 0px;
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.bgBlockTip .delete:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+/*DW窗口*/
+
+.urlFrameTip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.urlFrameTip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.urlFrameTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.urlFrameTip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.urlFrameTip .delete {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	border-right: 0px;
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.urlFrameTip .delete:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+/**
+ *背景块tip样式
+ */
+.tipContainerTip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.tipContainerTip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.tipContainerTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.tipContainerTip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.tipContainerTip .delete {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	border-right: 0px;
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.tipContainerTip .delete:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+/**
+ *子表tip样式
+ */
+
+.subtip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.subtip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+	border-right: 1px solid #3785ca;
+}
+
+.subtip .dragComponent {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -927px;
+	border-right: 1px solid #3785ca !important;
+	cursor: pointer;
+
+}
+
+.subtip .dragComponent:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -960px;
+}
+
+.subtip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.subtip .split {
+	background: #3785ca;
+	width: 1px;
+}
+
+.subtip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.subtip .grid_del {
+	/*background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;*/
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+}
+
+.subtip .grid_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.subtip .grid_template {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -708px;
+}
+
+.subtip .grid_template:hover {
+	background: #56A1DE url("../../img/model/form_designer/rowactive.png") no-repeat 7px -747px;
+}
+
+.subtip .grid_preview {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 5px -656px;
+	border-right: 1px solid #3785ca;
+}
+
+.subtip .grid_preview:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 5px -680px;
+}
+
+.subtip .grid_remove {
+	background: url("../../img/model/form_designer/remove_grid1.png") no-repeat 5px 5px;
+	border-right: 0px;
+	background-size: 15px;
+}
+
+.subtip .grid_remove:hover {
+	background: #56a1e3 url("../../img/model/form_designer/remove_grid.png") no-repeat 5px 5px;
+	border-right: 0px;
+	background-size: 15px;
+}
+
+/**
+ *子表tip样式
+ */
+
+.subtip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.subtip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+	border-right: 1px solid #3785ca;
+}
+
+.subtip .dragComponent {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -927px;
+	border-right: 1px solid #3785ca !important;
+	cursor: pointer;
+
+}
+
+.subtip .dragComponent:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -960px;
+}
+
+/**
+ * 字段子表
+ */
+.filedSubGrid .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.filedSubGrid .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.filedSubGrid .grid_del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+}
+
+.filedSubGrid .grid_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.filedSubGrid .grid_template {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -708px;
+}
+
+.filedSubGrid .grid_template:hover {
+	background: #56A1DE url("../../img/model/form_designer/rowactive.png") no-repeat 7px -747px;
+}
+
+/**
+ *actionsoft Tip样式
+ */
+.actionsoftTip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border:0px solid #3785ca;
+	background: #fff;
+}
+
+.actionsoftTip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.actionsoftTip .dragComponent {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -927px;
+	cursor: pointer;
+
+}
+
+.actionsoftTip .dragComponent:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -960px;
+}
+
+/**
+ *logo Tip样式
+ */
+.logotip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.logotip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.logotip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.logotip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.browserTips {
+	width: 80%;
+	height: 25px;
+	background: #FFFFFF;
+	position: absolute;
+	z-index: 1;
+	top: 80px;
+	left: 200px;
+	line-height: 25px;
+	border: 1px solid gray;
+	border-radius: 2px;
+	display: none;
+	opacity: 0.8;
+}
+
+.browserContent {
+	margin: 0px 10px;
+	font-weight: bold;
+}
+
+.chrome {
+	font-weight: bold;
+	color: green;
+}
+
+.firefox {
+	font-weight: bold;
+	color: green;
+}
+
+.browserTips .close {
+	background: transparent url(../../img/model/form_designer/close.png) 0px -16px no-repeat;
+	position: absolute;
+	top: 5px;
+	right: 9px;
+	width: 16px;
+	height: 16px;
+	cursor: pointer;
+}
+
+.browserTips .close:hover {
+	background-position: 0px -32px;
+}
+
+/**
+ *tab样式
+ */
+.tabtip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.tabtip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+}
+
+.tabtip .tab_upadte {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -849px;
+}
+
+.tabtip .tab_upadte:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -891px;
+}
+
+/**
+ *手风琴tip样式
+ */
+
+.acctip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.acctip div, .tabtip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+	border-right: 1px solid #3785ca;
+}
+
+.acctip .acc_add, .tabtip .tab_add {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -51px white;
+}
+
+.acctip .acc_add:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -242px;
+}
+
+.tabtip .tab_add:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -242px;
+}
+.acctip .acc_upadte {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -849px;
+}
+
+.acctip .acc_upadte:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -891px;
+}
+
+.acctip .acc_del, .tabtip .tab_del {
+	border-right: 0px solid #3785ca;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+}
+
+.acctip .acc_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.tabtip .tab_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.accwidthtip,.common-tip {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 25px;
+	z-index: 2;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	border: 1px solid #3785ca;
+	background: #fff;
+}
+
+.accwidthtip div,.common-tip div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+	border-right: 1px solid #3785ca;
+}
+
+.accwidthtip .acc_width {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -779px;;
+}
+
+.accwidthtip .acc_width:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -812px;
+}
+
+.accwidthtip .acc_del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+	border-right: 0px solid #3785ca;
+}
+
+.accwidthtip .acc_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.accwidthtip span {
+	padding-right: 2px;
+}
+
+.common-tip .fieldset_del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+	border-right: 0px solid #3785ca;
+}
+
+.common-tip .fieldset_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+.fieldsetdelTip .fieldset_add {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -51px white;
+}
+
+.fieldsetdelTip .fieldset_add:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -242px;
+}
+
+.historyTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.historyTip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.historyTip .history_del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	border-right: 0px;
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.historyTip .history_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.qrCodeDataLinkTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.qrCodeDataLinkTip .setting:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -459px;
+}
+
+.qrCodeDataLinkTip .qrCodeDataLink_del {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px;
+	border-right: 0px;
+	cursor: pointer;
+	border-left: 1px solid #3785ca;
+}
+
+.qrCodeDataLinkTip .qrCodeDataLink_del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+.bottomtoolbar {
+	bottom: 0px;
+	position: fixed;
+	width: 1100px;
+	z-index: 999;
+	left: 250px;
+}
+
+.design {
+	min-width: 30px;
+	height: 21px;
+	line-height: 22px;
+	position: fixed;
+	right: 68px;
+	border-bottom: 1px solid #ccc;
+	border-radius: 0px 0px 3px 3px;
+	bottom: 0px;
+	z-index: 999;
+}
+
+.source {
+	min-width: 30px;
+	position: fixed;
+	z-index: 999;
+	bottom: 0px;
+	right: 0;
+	line-height: 22px;
+	height: 21px;
+}
+
+.rbox {
+	width: 100%;
+	height: 40px;
+	border: 0px solid red;
+}
+
+.cbox {
+	width: 40px;
+	height: 40px;
+	border: 0px solid red;
+	float: left;
+	margin: 4px;
+	margin-left: 20px;
+}
+
+.itemicon {
+	margin: 4px auto;
+	width: 24px;
+	height: 24px;
+	cursor: pointer;
+}
+
+.panel_box {
+	width: 38px;
+}
+
+.tab {
+	background: url("../../img/model/form_designer/layout/tab.png") no-repeat;
+}
+
+.column1 {
+	background: url("../../img/model/form_designer/layout/column1.png") no-repeat;
+}
+
+.column2 {
+	background: url("../../img/model/form_designer/layout/column2.png") no-repeat;
+}
+
+.column3 {
+	background: url("../../img/model/form_designer/layout/column3.png") no-repeat;
+}
+
+.column4 {
+	background: url("../../img/model/form_designer/layout/column4.png") no-repeat;
+}
+
+.simpleGrid {
+	background: url("../../img/model/form_designer/layout/simpleGrid.png") no-repeat;
+}
+
+.groupGrid {
+	background: url("../../img/model/form_designer/layout/groupGrid.png") no-repeat;
+}
+
+.bgBlock {
+	background: url("../../img/model/form_designer/layout/bgblock.png") no-repeat;
+}
+
+.hiddenFieldDiv {
+	background: url("../../img/model/form_designer/layout/hiddenFieldDiv.png") no-repeat;
+}
+
+.urlFrameContainerTy {
+	background: url("../../img/model/form_designer/layout/headIconZone.png") no-repeat;
+	background-size: 24px;
+}
+
+.accordion {
+	background: url("../../img/model/form_designer/layout/accordion.png") no-repeat;
+}
+
+.headIconZone {
+	background: url("../../img/model/form_designer/layout/headIconZone.png") no-repeat;
+}
+
+.urlFrameContainerTy {
+	background-size: 25px !important;
+	background: url("../../img/model/form_designer/layout/dwframe.png") no-repeat -1px 2px;
+}
+.segmentLine{
+	background: url("../../img/model/form_designer/layout/segmentline.png") no-repeat;
+	background-size: 24px;
+}
+
+.segmentTr {
+	background: url("../../img/model/form_designer/layout/segmenttr.png") no-repeat;
+	background-size: 22px;
+}
+
+.formDataHistory {
+	background: url("../../img/model/form_designer/layout/history.png") no-repeat;
+	background-size: 22px;
+}
+.itemtitle {
+	text-align: center;
+	white-space: nowrap;
+}
+
+.extbtn {
+	height: 20px;
+	vertical-align: middle;
+	width: 50px;
+	margin: 0px;
+	cursor: pointer;
+	/*cursor:*/
+}
+
+.opt {
+	padding: 5px 0px;
+	height: 26px;
+}
+
+#checkMsg {
+	border-left: 1px solid #cbcccc;
+	border-right: 1px solid #cbcccc;
+	position: absolute;
+	z-index: 12;
+	right: 0px;
+	bottom: 0px;
+	background: #FFFFFF;
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	border-radius: 0px 5px 5px 5px;
+}
+
+.checkHead {
+	border-top: 1px solid #cbcccc;
+	height: 36px;
+	line-height: 36px;
+	font-weight: bold;
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	border-radius: 5px 5px 0px 0px;
+}
+
+#shape_panel {
+	width: 100%;
+	overflow: hidden;
+	overflow-y: auto;
+	position: absolute;
+	background: #fafafa;
+	border-right: 1px solid #A2A2A2;
+}
+
+.panel_container .content {
+	margin: 0px;
+	width: 100%;
+	padding: 0px;
+}
+
+.checkHead .checkResult {
+	float: left;
+	margin-left: 10px;
+	cursor: pointer;
+}
+
+.expand {
+	float: right;
+	cursor: pointer;
+	background-position: 0px -620px;
+	background-image: url("../../img/model/form_designer/sprite.png");
+	height: 20px;
+	width: 20px;
+	opacity: 0.7;
+	margin: 6px 1px;
+}
+
+.collapse {
+	float: right;
+	cursor: pointer;
+	background-position: -40px -600px;
+	background-image: url("../../img/model/form_designer/sprite.png");
+	height: 20px;
+	width: 20px;
+	opacity: 0.7;
+	margin: 6px 1px;
+}
+
+.checkContent {
+	background: #000000;
+	border-top: 1px solid #999999;
+	display: none;
+	overflow: auto;
+	height: 170px;
+	width: 100%;
+	font-size: 12px;
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	border-radius: 0px 5px 5px 5px;
+}
+
+.checkContent table {
+	margin-left: 10px;
+}
+
+.checkContent .ok {
+	color: #00FF00;
+}
+
+.checkContent .err {
+	color: red;
+	font-weight: bold;
+}
+
+.errHeader {
+	background: #990000;
+	color: #FFF6D9;
+}
+
+.warnHeader {
+	background: yellow;
+}
+
+.infoHeader {
+	background: #FFFFFF;
+}
+
+#checkoutTip {
+	display: none;
+	position: absolute;
+	top: 20px;
+	left: 40px;
+	z-index: 1000;
+	width: 340px;
+	height: 40px;
+	line-height: 18px;
+	padding-top: 3px;
+	background-color: #FFF8DC;
+	border-radius: 8px;
+	border: #bfbfbf solid 0px;
+	-moz-user-select: none;
+	-webkit-text-size-adjust: none;
+	opacity: 0.8;
+}
+
+.seting {
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+	border: 0 none;
+	cursor: pointer;
+	background-repeat: no-repeat;
+	background-attachment: scroll;
+	/*background-image: url("../../img/model/form_designer/grid/seting.png");*/
+	margin-left: 2px;
+	margin-top: -30px;
+	float: right;
+	background-position: 0px 0;
+}
+
+/* 配色方案 区域 start*/
+div.formBuilder_color_items {
+	width: 120px;
+	height: 120px;
+}
+
+div.color_show_block {
+	padding: 8px 10% 0 10%;
+	height: 134px;
+}
+
+div.sdi_item {
+	margin-left: 6%;
+	margin-right: 6%;
+	margin-bottom: 12px;
+}
+
+.formBuilder_color_items {
+	float: left;
+	width: 46%;
+	height: 70px;
+	padding: 1px;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	margin: 2%;
+	margin-top: 3%;
+	margin-left: 2%;
+	margin-right: 2%;
+	border: 1px solid #D0D0D0;
+	cursor: pointer;
+	position: relative;
+	transition-property: all;
+	transition-duration: 200ms;
+	transition-delay: 0s;
+	transition-timing-function: ease-in-out;
+	-webkit-transition-property: all;
+	-webkit-transition-duration: 200ms;
+	-webkit-transition-delay: 0s;
+	-webkit-transition-timing-function: ease-in-out;
+	-moz-transition-property: all;
+	-moz-transition-duration: 200ms;
+	-moz-transition-delay: 0s;
+	-moz-transition-timing-function: ease-in-out;
+	-o-transition-property: all;
+	-o-transition-duration: 200ms;
+	-o-transition-delay: 0s;
+	-o-transition-timing-function: ease-in-out;
+}
+
+.formBuilder_color_items:hover {
+	border-color: #daedf0;
+	box-shadow: 0 0 6px #b6e0e9;
+}
+
+.active_color {
+	border-color: #A7CFF0;
+	box-shadow: 0 0 6px #7DCFE9;
+}
+
+.formBuilder_color_items span {
+	display: inline-block;
+	height: 35px;
+	width: 16%;
+}
+
+/* new form style part */
+.csb_title {
+	padding: 0 8px;
+	height: 18px;
+	text-align: center;
+	font-size: 12px;
+	padding-left: 9px;
+	padding-right: 8px;
+	padding-top: 6px;
+	padding-bottom: 3px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.csb_contect {
+	height: 103px;
+	padding-top: 1px;
+}
+
+.csb_contect p {
+	margin: 6px 10px 5px 10px;
+	height: 6px;
+}
+
+.schemeItem {
+	width: 142px;
+	height: 142px;
+	border: 1px solid #D0D0D0;
+	position: relative;
+	float: left;
+	cursor: pointer;
+}
+
+/*配色列表宽度*/
+#colorschemes {
+	max-width: 641px;
+	height: 316px;
+	overflow: auto;
+	z-index: 3;
+}
+
+.schemediv {
+	width: 144px;
+	margin: 3px;
+	height: 144px;
+	float: left;
+	border: 4px solid transparent !important;
+}
+
+.schemeSelect {
+	border: 4px solid #2EB5E5 !important;
+}
+
+.schemeUnSelect {
+	border: 4px solid transparent !important;
+}
+
+.schemeSelectedIconInner {
+	position: absolute;
+	bottom: 0px;
+	right: 0px;
+	width: 27px;
+	height: 27px;
+	background: url('../../img/model/form_designer/mark.png');
+}
+
+/* 配色方案 区域 end*/
+
+/**
+ * logo 列表显示区域
+ */
+
+.logo_list_panel {
+	line-height: 110px;
+	margin-top: 8px;
+}
+
+.logo_list_panel .logo_item {
+	margin: 4px;
+	cursor: pointer;
+	width: 120px;
+	height: 120px;
+	float: left;
+	position: relative;
+}
+
+.logo_list_panel img {
+	border: 1px solid #FFFFFF;
+	max-width: 118px;
+	max-height: 118px;
+	border-radius: 4px;
+}
+
+.logo_list {
+	margin: 0px auto;
+	width: 672px;
+}
+
+.current {
+	position: absolute;
+	width: 27px;
+	height: 27px;
+	background: url('../../img/model/form_designer/mark.png');
+}
+
+.selectLogo {
+	border: 3px solid #2EB5E5;
+}
+
+.unSelectLogo {
+	border: 3px solid #FFFFFF;
+}
+
+.logoDel {
+	background: transparent url('../../img/model/form_designer/delete.png') no-repeat;
+	position: absolute;
+	width: 26px;
+	height: 26px;
+	cursor: pointer;
+}
+
+/**
+ * 	拖拽操作区域
+ */
+#placeHolder {
+	height: 21px;
+	opacity: 0.7;
+	background-color: #FFFFFF;
+	border: 1px solid gray;
+	padding: 1px;
+}
+
+#dragUI {
+	width: 68%;
+	float: left;
+	margin: 2px;
+}
+
+#dragTitle {
+	width: 20%;
+	float: left;
+	margin: 2px;
+}
+
+/**
+ * 行操作Tip
+ */
+.rowOperation {
+	position: absolute;
+	top: 10px;
+	left: 20px;
+	height: 77px;
+	width: 25px;
+	z-index: 1;
+	zoom: 1;
+	display: none;
+	background-color: #56a1e3;
+	/*border: 1px solid #3785ca;*/
+	/*background: #fff;*/
+	background: transparent;
+}
+
+.rowOperation div {
+	width: 25px;
+	height: 25px;
+	cursor: pointer;
+	float: left;
+	border-bottom: 1px solid #3785ca;
+}
+
+.rowOperation .add {
+	border-top: 1px solid #3785ca;
+	border-left: 1px solid #3785ca;
+	border-right: 1px solid #3785ca;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -51px white;
+}
+
+.rowOperation .add:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 7px -242px;
+}
+
+.rowOperation .del {
+	width: 24px;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 8px -23px white;
+	border-left: 1px solid #3785ca;
+	border-top: 1px solid #3785ca;
+	border-right: 0px solid #3785ca;
+	border-bottom: 0px solid #3785ca !important;
+}
+
+.rowOperation .del:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -214px;
+}
+
+.rowOperation .up {
+	border-bottom: 0px solid #3785ca;
+	border-top: 1px solid #3785ca;
+	border-left: 1px solid #3785ca;
+	border-right: 1px solid #3785ca;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -277px white;
+}
+
+.rowOperation .up:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -375px;
+}
+
+.rowOperation .uptotop {
+	border-bottom: 1px solid #3785ca;
+	border-top: 1px solid #3785ca;
+	border-left: 0px solid #3785ca;
+	border-right: 1px solid #3785ca;
+	background: url("../../img/model/form_designer/uptotop.svg") no-repeat 7px 7px white;
+	background-size: 10px;
+}
+
+.rowOperation .uptotop:hover {
+	background: #56a1e3 url("../../img/model/form_designer/uptotopwhite.svg") no-repeat 7px 7px;
+	background-size: 10px;
+}
+
+.rowOperation .down {
+	border-top: 1px solid #3785ca;
+	border-left: 1px solid #3785ca;
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -309px white;
+	border-bottom: 0px solid #3785ca;
+}
+
+.rowOperation .down:hover {
+	background: #56a1e3 url("../../img/model/form_designer/rowactive.png") no-repeat 8px -400px;
+}
+
+.rowOperation .downtobottom {
+	border-top: 1px solid #3785ca;
+	border-right: 1px solid #3785ca;
+	background: url("../../img/model/form_designer/downtobottom.svg") no-repeat 7px 7px white;
+	border-bottom: 1px solid #3785ca;
+	background-size: 10px;
+}
+
+.rowOperation .downtobottom:hover {
+	background: #56a1e3 url("../../img/model/form_designer/downtowhite.svg") no-repeat 7px 7px ;
+	background-size: 10px;
+}
+
+.rowOperation .tmp {
+	height: 24px;
+	border: 0px;
+}
+
+.rowOperation .tmp2 {
+	height: 24px;
+	border-top: 1px solid #3785ca;
+	border-bottom: 0px solid #3785ca;
+
+}
+
+.tip .filed {
+	width: 50px;
+	text-align: center;
+	height: 25px;
+	background: #CCCCCC;
+	font-weight: bold;
+
+}
+
+.tip .filed_span {
+	/*margin: 3px 10px;*/
+	margin: 4px auto;
+	width: 100%;
+	height: 20px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/**
+ *移动组件确认框样式	
+ */
+
+#dialog_operation_area {
+	margin-top: -12px;
+
+}
+
+#dialog_operation_area .operation_area {
+	width: 260px;
+	margin: 0px auto;
+	overflow: auto;
+}
+
+/*移动图标*/
+#dialog_operation .move {
+	width: 110px;
+	height: 110px;
+	border-radius: 10px;
+	margin: 0px 5px;
+	border: 1px solid #CCCCCC;
+	float: left;
+	cursor: pointer;
+	background: url("../../img/model/form_designer/moveui.png") no-repeat 16px -458px;
+}
+
+#dialog_operation .move:hover {
+	background: #56a1e3 url("../../img/model/form_designer/moveui.png") no-repeat 16px -554px;
+}
+
+/*组合图标*/
+#dialog_operation .combination {
+	width: 110px;
+	height: 110px;
+	border-radius: 10px;
+	float: left;
+	margin: 0px 5px;
+	border: 1px solid #CCCCCC;
+	cursor: pointer;
+	background: url("../../img/model/form_designer/moveui.png") no-repeat 19px -124px;
+}
+
+#dialog_operation .combination:hover {
+	background: #56a1e3 url("../../img/model/form_designer/moveui.png") no-repeat 19px -345px;
+}
+
+.CodeMirror pre {
+	font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+}
+
+.CodeMirror-linenumber {
+	font-family: Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+}
+
+.mce-branding-powered-by {
+	display: none !important;
+}
+.mce-tinymce.mce-tinymce-inline {
+	z-index: 10 !important;
+}
+/*----分隔线样式---*/
+.segment-line-null{
+	border: 0px;
+}
+
+.segment-line-solid {
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.segment-line-dashed  {
+	border-bottom: 1px dashed #e5e5e5;
+}
+.segment-line-solid-high  {
+	border-bottom: 2px solid #e5e5e5;
+}
+.segmentLineTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+.fieldsetdelTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+.form-segmenting-line{
+	background-color: #fff;
+}
+
+
+.ok_hide{
+	color:#aaa;
+}
+.item_chk{
+	display: inline-block;
+	width: 365px;
+	margin-bottom: 5px;
+}
+/*控制当前表单的输入框*/
+.apply .awsui-numberbox{
+	height: 18px;
+}
+.apply .awsui-numberbox-arrow{
+	height:22px;
+}
+
+/*快速布局样式*/
+#tabItems div {
+	display: inline-block;
+	border-bottom: 1px solid #cccc;
+	margin-right: 2px;
+}
+
+#tabItems .tab-item {
+	padding: 5px 10px 0px 10px;
+}
+
+#tabItems span.tab_del {
+	display: inline-block;
+	background: url(../../img/model/form_designer/layout/close.png) no-repeat;
+	height: 12px;
+	width: 12px;
+	background-size: 12px;
+	cursor: pointer;
+}
+
+#tabItems #addItem {
+	display: inline-block;
+	background: url(../../img/model/form_designer/layout/add.png) no-repeat;
+	height: 17px;
+	width: 17px;
+	background-size: 19px;
+	position: relative;
+	top: 2px;
+	left: 5px;
+	cursor: pointer;
+}
+
+#tabItems .tabitemdiv.active {
+	color: #3785ca;
+	border-color: #3785ca;
+}
+
+.forms-icon.down {
+	background-position: 2px 3px;
+}
+
+/*dw容器配置界面*/
+#xpageDWtable td {
+	min-height: 40px;
+}
+
+#xpageDWtable {
+	margin-left: 40px;
+	margin-top: 25px;
+}
+
+.showURLInfo {
+	color: #1976D2;
+	cursor: pointer;
+	font-size: 13px;
+	margin-left: 2px;
+	margin-right: 2px;
+	font-weight: 800;
+}
+
+#urlFrameDialog .dialog-wrap.dlg-content {
+	overflow: hidden;
+	overflow-y: auto;
+}
+
+.readonlyCls {
+	display: none;
+}
+
+/** 二维码数据链 */
+
+.awsui-ux {
+	padding: 0px 10px;
+
+}
+
+.qrCodeDataLinkDlg_content td.awsui-ux-title {
+	padding-left: 0px;
+	height: 30px;
+	line-height: 30px;
+	font-weight: bold;
+}
+
+.qrCodeDataLinkDlg_content a {
+	font-size: 12px;
+	text-decoration: none;
+	color: #4183C4;
+	cursor: pointer;
+	font-weight: normal;
+	padding-left: 5px;
+}
+
+.qrCodeDataLinkDlg_content .awsui-iconfont {
+	font-size: 12px;
+	padding-right: 2px;
+}
+
+.acdata-list {
+	display: block;
+	overflow: auto;
+	position: relative;
+}
+
+.acdata-list-row {
+	border-bottom: 1px solid #e5e5e5;
+	overflow: hidden;
+	width: 100%;
+	height: 30px;
+	line-height: 30px;
+	text-align: center;
+}
+
+.acdata-list-row li {
+	cursor: pointer;
+	height: 30px;
+	display: inline-block;
+	cursor: default;
+}
+
+.advlisttable {
+	width: 100%;
+	border-bottom: 1px solid #e8e8e8;
+	table-layout: fixed;
+
+}
+
+.advlisttable tr td {
+	border-top: 1px solid #e8e8e8;
+}
+
+.eachaclisttable > tbody > tr:first-child > td {
+	border-top: none;
+}
+
+.qrAdvancedOp {
+	height: 18px;
+	width: 18px;
+	display: none;
+}
+
+.qradv-data-list-row {
+	border-bottom: 1px solid #e5e5e5;
+	overflow: hidden;
+	width: 100%;
+	/*
+	height: 30px;
+	*/
+	line-height: 28px;
+	text-align: center;
+}
+
+.acdata-list-header {
+	cursor: pointer;
+	border: 1px solid #e6e6e6;
+	overflow: hidden;
+	width: 100%;
+	height: 30px;
+	line-height: 30px;
+	text-align: center
+}
+
+.acdata-list-header li {
+	height: 30px;
+	display: inline-block;
+	background: #F7F7F7;
+	font-weight: 700;
+	cursor: default
+}
+
+/**
+ * 	对齐方式
+ */
+.leftalign {
+	text-align: left;
+}
+
+.rightalign {
+	text-align: right;
+}
+
+.middlealign {
+	text-align: center;
+}
+
+.w10 {
+	width: 10%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.w20 {
+	width: 20%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.w60 {
+	width: 60%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.w70 {
+	width: 70%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.w80 {
+	width: 80%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.w90 {
+	width: 80%;
+	white-space: nowrap;
+	word-break: keep-all;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.qrCodeDataLinkDlg_content .alldatatext {
+	display: inline-block;
+	vertical-align: middle;
+	font-size: 13px !important;
+	line-height: 18px;
+}
+
+.qrCodeDataLinkDlg_content .awsui-checkbox-label {
+	padding-right: 20px;
+}
+
+.qrCodeDataLinkDlg_content .awsui-radio-label {
+	padding-right: 20px;
+}
+
+.qr-advanced-panel .awsui-iconfont {
+	font-size: 16px;
+}
+
+.system-warning {
+	position: relative;
+	bottom: -25px;
+	border: 1px solid #ddd;
+	height: 32px;
+	line-height: 32px;
+	border: 1px solid #F38F0E;
+	box-shadow: 0 1px 5px 0 rgba(0, 0, 0, 0.2);
+	border-radius: 3px;
+	background-color: #FCFDD9;
+	opacity: 0.5;
+}

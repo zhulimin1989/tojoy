@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+
+<!-- 裁切 -->
+<link rel='stylesheet' type='text/css' href='../commons/js/jquery/scripts/ui/jquery.jcrop/css/jquery.Jcrop.css' />
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/jquery.jcrop/js/jquery.Jcrop.js'></script>
+<link rel='stylesheet' type='text/css' href='../apps/_bpm.platform/css/ui/console.common.logophoto.css'/>
+<script type='text/javascript' src='../apps/_bpm.platform/js/ui/console.common.logophoto.js'></script>
+<script type="text/javascript">
+var boItemName = '<#name>';
+var appId = '<#appId>';
+var groupValue = '<#groupValue>';
+var fileValue = '<#fileValue>';
+var src = '<#src>';
+var srcFileName = '<#srcFileName>';
+var destFileName = '<#destFileName>';
+var boName = '<#boName>';
+var picWidth = "<#picWidth>";
+var picHeight = "<#picHeight>";
+var picTitle = "<#picTitle>";
+var rowIndx = "<#rowIndx>";
+</script>
+
+<title>图片标识上传</title></head>
+<body style="background:#FFF;overflow-x:hidden;">
+<form action="./w" method="post" name="frmMain">
+    <!-- 上传图片标识 -->
+        <div class="uploadDlgContent">
+        	<div class="uploadImgDiv">
+	        	<span id="uploadImage_ui" class="button red"><I18N#选择图片></span>
+	        	<div class="userimgdiv">
+	        		<img id="userPhoto_ui" />
+	        	</div>
+	        	<span class="photoSpanCls"><I18N#原始图片></span>
+        	</div>
+        	<div class="preview-outer">
+	        	<span class="preview-title"><I18N#头像预览></span>
+				<div id="preview-pane_ui" class="previewPanel">
+					<!-- 方形 -->
+					<div class="preview-container">
+						<img id="userPhotoPreview_ui" class="jcrop-preview" />
+					</div>
+					
+					<!-- 圆形 -->
+					<div class="preview-container2">
+						<img id="userPhotoPreview2_ui" class="jcrop-preview"/>
+					</div>
+				</div>
+        	</div>
+			<div id="jcrop-botton" style="display: inline-block; position: absolute;width: 90px; right: 0px; bottom: 15px; text-align: center; ">
+				<span id="crop_ui" class="button green"><I18N#确定></span>
+			</div>
+			<div class="clear"></div>
+       </div>
+   <input type="hidden" id='sid' name="sid" value="<#sid>"/>
+</form>
+</body>
+</html>

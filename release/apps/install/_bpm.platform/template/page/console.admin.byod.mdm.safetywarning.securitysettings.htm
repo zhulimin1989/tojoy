@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.mousewheel.js"></script>
+	 <script src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.safetywarning.securitysettings.js"></script>
+	 <script>
+	 	var jaibreak = "<#jaibreak>";
+		var root = "<#root>";
+		var password = "<#password>";
+		var exceptionlogin = "<#exceptionlogin>";
+		var autolock = "<#autolock>";
+	 </script>
+</head>
+<body>
+<div style="padding-left: 50px;padding-top: 10px">
+	<div style="text-align: center;width: 375px;height: 34px;">
+		<div style="display: inline-block;font-size:14px;color:bold;float: left">
+			<label class="awsui-checkbox-label" for="ck1">不允许ios设备越狱</label>
+		</div>
+		<div style="display: inline-block;float: right">
+			<input id="jaibreak" type="checkbox"  class = "disabled" />
+		</div>
+	</div>
+	<br />
+	<div style="text-align: center;width: 375px;height: 34px;">
+		<div style="display: inline-block;font-size:14px;color:bold;float: left">
+			<label class="awsui-checkbox-label" for="ck2">不允许Android设备获取root权限</label>
+		</div>
+		<div style="display: inline-block;float: right">
+			<input id="root" type="checkbox"/>
+		</div>
+	</div>
+	<br />
+	
+	<div style="text-align: center;width: 375px;height: 34px;">
+		<div style="display: inline-block;font-size:14px;color:bold;float: left">
+			<label class="awsui-checkbox-label" for="ck4">设备须设置解锁密码</label>
+		</div>
+		<div style="display: inline-block;float: right">
+			<input id="password" type="checkbox" />
+		</div>
+	</div>
+	<br />
+	<div style="text-align: center;width: 375px;height: 34px;">
+		<div style="display: inline-block;font-size:14px;color:bold;float: left">
+			<label class="awsui-checkbox-label" for="ck5">异常登录时警告（设备被其他账户登录）</label>
+		</div>
+		<div style="display: inline-block;float: right">
+			<input id="exceptionlogin" type="checkbox" />
+		</div>
+	</div>
+	<br />
+	<div style="text-align: center;width: 375px;height: 34px;">
+		<div style="display: inline-block;font-size:14px;color:bold;float: left">
+			<label class="awsui-checkbox-label" for="ck3">设备自动锁屏时间</label>
+		</div>
+		<div style="display: inline-block;float: right">
+			<select id="autolockselect" class="awsui-select" style="width: 20px; height: 25px;">
+				<option><#autolock></option>
+				<!--<option id="time_1">5</option>
+				<option id="time_2">15</option>
+				<option id="time_3">30</option>
+				<option id="time_4">1</option>
+				<option id="time_5">2</option>
+				<option id="time_6">5分钟</option>
+				<option id="time_7">10分钟</option>-->
+			</select>
+		</div>
+	</div>
+	<br />
+</div>
+</body>
+</html>

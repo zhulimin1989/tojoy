@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 否 = "<I18N#否>";
+			var 是 = "<I18N#是>";
+			var 角色 = "<I18N#角色>";
+			var 角色岗位 = "<I18N#角色岗位>";
+			var 岗位 = "<I18N#岗位>";
+			var 角色名称 = "<I18N#名称>";
+			var 所属分类 = "<I18N#所属分类>";
+			var 类型 = "<I18N#类型>";
+			var 角色代码 = "<I18N#角色代码>";
+			var 角色描述 = "<I18N#角色描述>";
+			var 扩展标记 = "<I18N#扩展标记>";
+			var 效果类型 = "<I18N#效果类型>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 角色名称不允许包含特殊符号 = "<I18N#角色名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 角色名称不允许为空 = "<I18N#角色名称不允许为空>";
+			var 所属分类不允许为空 = "<I18N#所属分类不允许为空>";
+			var 角色代码不允许为空 = "<I18N#角色代码不允许为空>";
+			var 请填写内容 = "<I18N#请填写内容>";
+			var 扩展属性 = "<I18N#扩展属性>";
+			var 管理扩展属性 = "<I18N#管理扩展属性>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择 = "<I18N#请选择>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var extend1Label = "<#extend1Label>";
+			var extend2Label = "<#extend2Label>";
+			var extend3Label = "<#extend3Label>";
+			var extend4Label = "<#extend4Label>";
+			var extend5Label = "<#extend5Label>";
+			var orgExtendParamDatas = JSON.parse(unescape("<#orgExtendParams>"));
+		</script>
+<title><I18N#批量注册></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/<#jsFile>"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var isSuperMaster = <#isSuperMaster>;
+var showPositionFlag = true;
+<#varTags>
+</script>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed"  style='position:fixed;'>
+                    <span type="button" class="button blue" id="add" onclick="addRecords();"><I18N#添加></span>
+					<span type="button" class="button red" id="remove" onclick="delRecords();" ><I18N#删除></span>
+	</div>
+	<div id="editor-grid" ></div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

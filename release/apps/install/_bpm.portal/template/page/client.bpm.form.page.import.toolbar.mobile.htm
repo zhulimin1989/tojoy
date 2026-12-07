@@ -1,0 +1,39 @@
+<script>
+var mobileSecurityHtml = "<#mobileSecurityHtml>";
+var processDocType = "<#processDocType>";
+var processDocTitle = "<#processDocTitle>";
+</script>
+<div id="mainToolbar" style="width: 100%;">
+    <header id='mobile-header' class="mui-bar mui-bar-nav" style='display:none;z-index: 100;'>
+        <a class="mui-icon mui-icon-left-nav mui-pull-left" id='returnMobileButton'><font size="4">返回</font></a>
+        <!--a id='moreButton' href='#topPopover' style="display:<#moreButtonDisplay>;" class="mui-icon mui-icon-bars mui-pull-right"></a-->
+        <a id='mobile-weixin-message' style='display:none;' class="mui-icon mui-pull-right">
+            <img class="mui-pull-right mui-header-wechat" src="../apps/_bpm.portal/img/mobileui/wechat.png"/>
+        </a> 
+    </header>
+    
+    <div id="bottomPopover">
+        <#buttonToolTopbarMobile>
+    </div>
+
+    <nav id='form_nav' class="mui-bar mui-bar-tab">
+        <div id="saveButtons">
+            <#buttonToolBottombarMobile>
+            <div class="mui-tab-item" style="width: 0.01%;">
+                <span class="toolbarText align-right" id="processDoc" title="" style="<#processDocShow>"><i class="awsui-iconfont">&#xe66e;</i></span>
+            </div>
+        </div>
+    </nav>
+    <nav class="mui-bar mui-bar-tab" id='send_nav' style='display:none;background-color: #F3F3F3;z-index: 999;'>
+        <iframe id="dialog_toolbar_extend_btn_action_page_frame_mobile" name="dialog_toolbar_extend_btn_action_page_frame_mobile" src="" frameborder="0" width="100%" height="100%" style='bottom: 0px;position: absolute;'></iframe>
+    </nav>
+    
+    <div id='boItemNameSearch_div' class='mui-search-div'>
+    </div>
+    <div id="grid_data_open_div" name='grid_data_open_div' class="mui-search-div" border="0" style='width:100%;height:100%;z-index: 998;'>
+        <iframe id="grid_data_open_frame_mobile" name="grid_data_open_frame_mobile" scrolling='no' src="" style="width:100%;height: 100%;" frameborder="0"></iframe>
+    </div>
+        <input type='hidden' name='transactSingleTap' id='transactSingleTap' value='<#transactSingleTap>'>
+        <input type='hidden' name='isShowGroupchat' id='isShowGroupchat' value='<#isShowGroupchat>'>            
+        <input type='hidden' name='trackDisplay' id='trackDisplay' value='<#trackDisplay>'>            
+</div>

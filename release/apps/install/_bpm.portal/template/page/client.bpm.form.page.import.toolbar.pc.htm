@@ -1,0 +1,44 @@
+<style>
+	body {
+		margin-top: <#marginTop> !important;
+	}
+</style>
+<div id="mainToolbar" class="<#aws-form-main-toolbar> Noprint">
+	<div id="FormReturnZone" class="aws-form-main-toolbar-return-zone">
+		<span id="returnButton" class="button" style="margin: 0;" style="">
+			<span style="width: 16px;height: 16px;margin-right: -3px;margin-top: -3px;padding-right:5px; display: inline-block;vertical-align: middle;background: url(../commons/img/back.png) no-repeat !important;"></span><i18n#返回>
+		</span>
+		<span class="toolbarText" style="padding-left: 5px; font-size: 18px;height: 30px; line-height: 30px; vertical-align: bottom;max-width: 500px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;"><#taskTitle></span>
+	</div>
+	<div id="FormToolbar" class="awsui-toolbar aws-form-toolbar" style="<#hideToolbar>">
+		<span class="toolbarText align-right" id="moreActionButton" title=""><img src="../apps/_bpm.portal/img/form.toolbar.more.button.png"/></span>
+		<!-- 帮助说明（PAL管理要素审批助手和BPM流程说明） -->
+		<span class="toolbarText align-right" id="processDoc" title="" style="<#processDocShow>"><i class="awsui-iconfont">&#xe66e;</i></span>
+		<script type="text/javascript">
+			var processDocType = "<#processDocType>";
+			var processDocTitle = "<#processDocTitle>";
+            var trackOpenStyle = "<#trackOpenStyle>";
+            var taskTitle = "<#taskTitle>";//请不要使用该变量作为业务逻辑判断
+            //%%%%%%%%%%%%%新版本工具条%%%%%%%%%%%%%%%%
+			//表单工具条动作扩展功能
+			var formToolbarActionExtends = <#formToolbarActionExtends>;
+			try {
+				// 以下JavaScript函数使用插件机制注册
+				<#formToolbarActionExtendsJavaScript>
+			} catch (e) {
+			}
+            //新版本工具条结束
+			//%%%%%%%%%%%%%新版本工具条%%%%%%%%%%%%%%%%
+        </script>
+		<!--系统按钮，以及扩展按钮会替换这个标签-->
+        <#toolbar>
+	</div>
+</div>
+<!-- 工具栏审核菜单的附件区域 -->
+<div id="ActionsoftFormToolbarCommentFilesZone" class="awsui-popbox" style="overflow-y: auto;display: none;">
+	<div style="margin:20px;"><#ActionsoftFormToolbarCommentFilesZone></div>
+</div>
+<div id="AWSFormURLQRCode" class="awsui-popbox" style="display: none;">
+    <div style="position: relative;"><div id="QRCodeContent" style="position: absolute;top:-10px;left:-10px;"></div></div>
+</div>
+<ul id="moreActionMenu" style="padding-top: 10px;padding-bottom: 10px;" class="awsui-menu"></ul>

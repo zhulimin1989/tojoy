@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<script type="text/javascript">
+	var isMobile = parent.$("#isMobile").val() == "true";
+</script>
+<html>
+	<head>
+		<title>模板复制</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<link rel="stylesheet" href="../commons/css/font/iconfont.css"/>
+		<script type="text/javascript">
+			if(isMobile){
+				document.write("<link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>");
+				document.write("<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>");
+				document.write("<link type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'/>");
+				parent.$("#btn1").text("确定复制");
+			}
+		</script>
+		<script>
+			var 确定复制 = "<I18N#确定复制>";
+			var 模板复制 = "<I18N#模板复制>";
+			var 快速搜索模板名称=	"<I18N#快速搜索模板名称>";
+			var total = <#total>;
+			var consoleType ="<#consoleType>";
+			var mobile = "<#mobile>";
+		</script>
+
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+
+		<script type="text/javascript">
+			var mobile = $("#mobile").val();
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.form.copy.page.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.form.copy.complete.js"></script>
+		<script>
+			if(isMobile=="true"){
+				$("#copyPcClient").remove();
+			}
+			else {
+				$("#copyMobileClient").remove();
+			}
+			$("#content_list").height($("#copyPcClient").height() -55);
+
+		</script>
+		<style>
+			input[type=search]{
+				border: 1px solid #eaeaea;
+				width: 320px;
+				padding-left: 36px;
+				padding-right: 24px;
+				height: 37px;
+				margin-top: 1px;
+				background-color: #fff;
+				border-radius: 4px;
+			}
+			input:focus {
+				outline: none;
+			}
+
+			.select-icon {
+				display: inline-block;
+				width: 22px;
+				height: 26px;
+				background-size: 80%;
+				position: absolute;
+				top: 12px;
+				right: 6px;
+				cursor: pointer;
+			}
+			.awsui-iconfont{
+				display: inline-block;
+			}
+			.awsui-iconfont-buttonedit-search{
+				/*position: absolute;*/
+				padding-top: 4px;
+				cursor: pointer;
+			}
+			.mui-table-view-chevron{
+				height: 35px;
+			}
+			.select_item_left_console{
+				float:left;
+				width: 70%;
+				padding-left: 6px;
+				text-align: left;
+				padding-top: 6px;
+				padding-left: 12px;
+			}
+			.select_item_right_console{
+				float:right;
+				width:25%;
+				padding-top:12px;
+				text-align: right;
+				padding-right: 10px;
+			}
+			.select_item_left_client{
+				width: 70%;
+				float:left;
+				text-align: left;
+				padding-left: 12px;
+				padding-top: 6px;
+				padding-bottom:8px;
+			}
+			#condition{
+				padding-right: 17px !important;
+			}
+
+		</style>
+	</head>
+
+	<body id="select_body" style="background-color: #fff">
+		<!--搜索关键词-->
+		<div id="copyPcClient" name="pc">
+			<div style='height:50px;position: relative;background-color:#fff !important;'>
+				<div style='left:10px;right:9px;' id='search-input-pc'>
+					<input type="text" id='condition' name="condition" class="aswui-input" style='background-color: transparent;color: rgb(102, 102, 102);border: 1px solid rgb(234, 234, 234);padding-left: 8px;height: 33px;position:relative;left: 12px; ' placeholder="<I18N#快速搜索模板名称>">
+
+				</div>
+			</div>
+			<!--展示内容-->
+			<div id="content_list" style="height: 100%;overflow-x: hidden;overflow-y: auto;margin-top: -1px;">
+				<div id="contentDiv" class="table" style="text-align:center;width:100%;">
+					<div id="no_data" class='content' style='display:none;padding-top:10%;width: 100%;'>
+						<span class='icon' message-type='no_content' style='width: 100%'>
+							<img style='width: 100px;height: 100px;' src='../commons/js/jquery/themes/default/ui/images/messagePage/no_content.png'></span>
+						<span class='title' style='display: inline-block;width: 100%'>暂无可用模板</span>
+					</div>
+					<#selectTmp>
+				</div>
+			</div>
+			<div style="display:none;bottom: -1px;position: fixed;width: 100%;height: 28px;margin-top: -1px;padding-top: 3px;border-top: 1px solid #c5c5c5;border-bottom: 1px solid #c5c5c5;">
+
+			</div>
+		</div>
+
+		<div id="copyMobileClient" name="mobile">
+			<div id="topbtn" style='width:100%;height:50px;line-height: 50px;padding-top:5px;position: relative;background-color:#fff !important;'>
+				<div style='position: absolute;left:12px;right:12px;' id='search-input'>
+					<input  type="search" id='search-condition' class="mui-input-clear font15 search-input search" style='border: 1px solid #eaeaea;width:100%;padding-left:8px;height:33px;position: absolute;top:5px;color:#666;background-color:transparent' placeholder="<I18N#快速搜索模板名称>">
+					<span class="select-icon" id="search-icon"></span>
+				</div>
+			</div>
+
+
+
+			<div class="groupNodes mui-scroll-wrapper" style="height: 100%;overflow: auto;background-color:#ffffff">
+				<div class="mui-scroll data-list" style="height: 100%;">
+					<div id='no_data_mobile' class='nodata' style='display:none;text-align: center;height: 100%;width: 100%;padding-top:80px;background-color:#ffffff'>
+						<span style='display: inline-block;width: 100%;text-align: center;margin-bottom: 10px; padding-left: 15px'>
+						<img src='../commons/js/jquery/themes/default/ui/images/messagePage/no_content.png'></span>
+						<span style='display: inline-block;width: 100%;text-align: center;color: #999'>暂无可用模板</span>
+					</div>
+					<#selectTmp>
+				</div>
+			</div>
+		</div>
+
+	<input type="hidden" id="cmd" name="cmd">
+	<input type="hidden" id="commentId" name="commentId" value="<#commentId>">
+	<input type="hidden" name="commentInfo" value=''>
+	<input type="hidden" id="appId" name="appId" value="<#appId>">
+	<input type="hidden" id="sid" name="sid" value="<#sid>">
+	<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+	<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+	<input type="hidden" name="title" id="title"  value='<#title>' />
+	<input type="hidden" name="titleType" id="titleType" value='<#titleType>'/>
+	<input type="hidden" id="isCreate" name="isCreate" value="<#isCreate>" />
+	<input type="hidden" id="type" name="type" value="" />
+	<input type="hidden" id="addressConfig" name="addressConfig" value="<#addressConfig>" />
+	<input type="hidden" id="filterClass" name="filterClass" value="<#filterClass>" />
+	<input type="hidden" id="fileSizeMax" name="fileSizeMax" value="<#fileSizeMax>" />
+	<input type="hidden" name='consoleType' id='consoleType' value="<#consoleType>">
+	<input type="hidden" name='userTaskModelVersionId' id='userTaskModelVersionId' value="<#userTaskModelVersionId>">
+	<input type="hidden" name='processInstDefId' id='processInstDefId' value="<#processInstDefId>">
+	<input type="hidden" name='userTaskProcessActivityId' id='userTaskProcessActivityId' value="<#userTaskProcessActivityId>">
+	<input type="hidden" name='fixCopyTmp' id='fixCopyTmp' value="<#fixCopyTmp>">
+	<input type="hidden" name='mobile' id='mobile' value="<#mobile>">
+	<input type="hidden" name='total' id='total' value="<#total>">
+	</body>
+</html>

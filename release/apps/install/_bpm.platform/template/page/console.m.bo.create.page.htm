@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><I18N#创建一个新的存储模型>...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+<style type="text/css">
+.select2-container--default .select2-results>.select2-results__options{
+    max-height: 180px;
+}
+input:read-only {
+	background-color: initial;
+	opacity: 1;
+	filter: alpha(opacity=100);
+	outline: initial;
+}
+
+input:read-only:focus {
+	border: initial !important;
+	outline: initial;
+}
+
+input:read-only:hover {
+	border: initial;
+	outline: initial;
+}
+</style>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.create.page.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var boPrefix = "<#boPrefix>";
+var viewPrefix = "<#viewPrefix>";
+var 系统默认 = '<I18N#系统默认>';
+function getEntityName(objValue){
+	if(objValue == null || objValue == ''){
+		objValue = 系统默认;
+	}
+    document.getElementById("entityName").value = objValue;
+}
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name=frmMain>
+	<div class="modelTitle"><table><tr><td>
+		<img class="titleImg" style="<#imgDisplay>" src="<#appIcon>"/>
+		<div style="<#iconDisplay>background: <#iconColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+			<i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconCode></i>
+		</div>
+	</td><td><span class="titleText" title="<#appName>"><#newAppName></span></td></tr></table></div>
+		<table class="awsui-ux" style="width:100%;">
+			<colgroup>
+				<col style="width:15%">
+				<col style="width:35%">
+				<col style="width:15%">
+				<col style="width:35%">
+			</colgroup>
+			<tbody>
+				<tr>
+					<td class="awsui-ux-title"><I18N#存储名称>&nbsp;<span class="awsui-iconfont" style="cursor:help;" title="<I18N#一旦创建不允许修改>">&#58921;</span></td>
+					<td>
+						<style>
+							#showPrefix{
+								display: inline-block;
+								margin-top: 4px;
+								margin-left: 5px;
+								margin-right: -3px;
+							}
+							#entityNameTemp{
+								padding-left: 0px;
+								padding-top: 3px;
+								border:0;
+							}
+							.entityNameDiv{
+								border: 1px solid #d2d2d2;
+								border-top: 1px solid silver;
+								height: 26px;
+							}
+						</style>
+						<div class="entityNameDiv">
+							<div id="showPrefix"  title="<I18N#由开发者证书指定>"><#tablePrefix></div>
+							<input name="entityExit" type="text"  id="entityExit" value="<#tablePrefix>" style="display:none;"/>
+							<input name="entityNameTemp" style="height:26px" type="text" class="awsui-input" id="entityNameTemp" placeholder=<I18N#系统默认>" onchange="getEntityName(this.value);" title="<I18N#建议按子系统模块商业对象的简写命名>，<I18N#如>:CRM_CUST"  style="width:100px;"/>
+						</div>
+					</td>
+					<td class="awsui-ux-title"><I18N#标题名称></td>
+					<td>
+						<span class="required"><input class="awsui-input"  name="entityTitle" type="text" id="entityTitle" style="width: 100%;" placeholder="<I18N#如>：<I18N#客户>,<I18N#采购明细>"/></span>
+					</td>
+				</tr>
+				<tr>
+					<td class="awsui-ux-title"><I18N#存储类型></td>
+					<td>
+						<select name="boType" id="boType"    onChange="changePage(this);"  style="width:100%;" >
+							<option value="TABLE"><I18N#表>(Table)</option>
+							<option value="VIEW"><I18N#视图>(View)</option>
+							<option value="STRUCTURE"><I18N#结构>(Structure)</option>
+						</select>
+					</td>
+					<td class="awsui-ux-title"><I18N#模型分类></td>
+					<td><select name=groupName id=groupName style='width:100%'><#selectGroupName></select></td>
+				</tr>
+				<tr>
+					<td class="awsui-ux-title"><I18N#存储位置>&nbsp;<span class="awsui-iconfont" style="cursor:help;" title="<I18N#可以将表结构和数据关联到指定CC数据源>">&#58921;</span></td>
+					<td colspan=3>
+						<select id="target" name="target" width="100%"><#target></select>
+					</td>
+				</tr>
+				<tr class='view_area'>
+					<td class="awsui-ux-title"><I18N#视图类型></td>
+					<td colspan=3>
+						<#viewType>
+					</td>
+				</tr>
+				<tr class='view_area'>
+					<td class="awsui-ux-title">SQL<I18N#语句></td>
+					<td colspan=3>
+						<#viewSql>
+						<br>
+						<strong style='color:red;text-decoration: none;'>（<I18N#只需填写SELECT语句部分>）</strong>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	<#sid>
+	<input type=hidden name=cmd>
+	<input type="hidden" name="data" value=""/>
+	<input type="hidden" name="appId" value="<#appId>"/>
+	<input type="hidden" name="isContinueNew" value=""/>
+	<input type="hidden" name="entityName" id="entityName" value="<I18N#系统默认>">
+</form>
+</body>
+</html>
+

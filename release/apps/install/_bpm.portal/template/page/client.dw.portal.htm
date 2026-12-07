@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<script>
+	var ua = navigator.userAgent.toLowerCase();
+	if(ua.indexOf("msie") > -1){//如果是ie
+		if (!document.documentMode || document.documentMode < 8) {//特性检测
+			window.location.href = "../version.jsp";
+		}
+	}
+	<#isDesigner>
+</script>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title><#viewName></title>
+	<#importLink>
+	<#userExtendJs>
+	<script type="text/javascript">
+		var 自定义配置 ="<I18N#自定义配置>";
+		var 每 = "<I18N#每>";
+		var 合计   = "<I18N#合计>";
+		var 暂无搜索结果   = "<I18N#暂无数据>";
+		var 统计   = "<I18N#统计>";
+		var 收起 ="<I18N#收起>";
+		var 最大化 ="<I18N#最大化>";
+		var 还原窗口 ="<I18N#还原窗口>";
+		var 保存成功 ="<I18N#保存成功>";
+		var treeSearcherI18N ="<I18N#搜素结果的父节点保留所有后代节点。>";
+		var 已开启 ="<I18N#已开启>";
+		var 已关闭 ="<I18N#已关闭>";
+		var 你选中了清空委托记录 = "<I18N#你选中了清空委托记录>";
+		var 委托说明不允许为空 = "<I18N#委托说明不允许为空>";
+		var 失效时间不能小于生效时间 = "<I18N#失效时间不能小于生效时间>";
+		var 你选中了删除一条委托记录 = "<I18N#你选中了删除一条委托记录>";
+		var 你选中了已办任务收回 = "<I18N#你选中了已办任务收回>";
+		var 你选中了增加一条委托记录 = "<I18N#你选中了增加一条委托记录>";
+		var 委托说明 = "<I18N#委托说明>";
+		var 收回原因不允许为空 = "<I18N#收回原因不允许为空>";
+		var 流程不允许为空 = "<I18N#流程不允许为空>";
+		var 代理人不允许为空 = "<I18N#代理人不允许为空>";
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 撤销原因不允许为空 = "<I18N#撤销原因不允许为空>";
+		var 请检查工作台全局属性打开方式参数设置 = "<I18N#请检查工作台全局属性打开方式参数设置>";
+		var 撤销 = "<I18N#撤销>";
+		var 收回 = "<I18N#收回>";
+		var 确认要催办当前的办理者吗 = "<I18N#确认要催办当前的办理者吗>";
+		var 添加委托设置 = "<I18N#添加委托设置>";
+		var 失效时间不允许为空 = "<I18N#失效时间不允许为空>";
+		var 生效时间不允许为空 = "<I18N#生效时间不允许为空>";
+		var 数据已刷新 = "<I18N#页面已刷新>";
+		var tips ="<I18N#提示>";
+		var 重置 ="<I18N#重置>";
+		var 编辑信息 = '<I18N#编辑信息>';
+		var 详细信息 = '<I18N#详细信息>';
+		var 添加信息 = '<I18N#添加信息>';
+		var 下载附件 = '<I18N#下载附件>';
+		var 附件下载 = '<I18N#附件下载>';
+		var 编辑附件 = '<I18N#编辑附件>';
+		var 上传附件 = '<I18N#上传附件>';
+		var dataSourceType = '<#datasourcetype>';
+		var 暂无记录 = '<I18N#暂无记录>';
+		var 数据更新失败 = '<I18N#数据更新失败>';
+		var 数据加载失败 = '<I18N#数据加载失败>';
+		var 数据加载失败请查看日志信息或者请检查当前视图是否正确配置了数据源信息 = '<I18N#数据加载失败请查看日志信息或者请检查当前视图是否正确配置了数据源信息>';
+		var 当前的数据窗口模型不存在请检查配置 = '<I18N#当前的数据窗口模型不存在请检查配置>';
+		var 当前的数据窗口模型中数据列表存在问题请检查配置 = '<I18N#当前的数据窗口模型不存在请检查配置>';
+		var 数据加载失败执行SQL语句时出现错误 = '<I18N#数据加载失败执行SQL语句时出现错误>';
+		var 请检查所实施的SQL语句 = '<I18N#请检查所实施的SQL语句>';
+		var 在执行中发生异常 = '<I18N#在执行中发生异常>';
+		var securityText = {"0":"<I18N#普通>","1":"<I18N#秘密>","2":"<I18N#机密>","3":"<I18N#绝密>"};
+		var year = "<I18N#年>";
+		var month = "<I18N#月>";
+		var day = "<I18N#天>";
+		var hour = "<I18N#时>";
+		var minute = "<I18N#分>";
+		var second = "<I18N#秒>";
+		var titleTrack = "<I18N#跟踪>";
+		var titleEmail = "<I18N#通知>";
+		var titleSMS = "<I18N#短信>";
+		var titleRevocation = "<I18N#撤销>";
+		var titleLock = "<I18N#该任务不能撤销>";
+		var titleRevoke = "<I18N#收回>";
+		var 提示 = "<I18N#提示>";
+		var 继续 = "<I18N#继续>";
+		var 至少设置一个显示字段 = "<I18N#至少设置一个显示字段>";
+		var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+		var 每页显示行数 = "<I18N#每页显示行数>";
+		var 保存后需要刷新页面是否继续执行 = "<I18N#保存后需要刷新页面是否继续执行>";
+		var dwcustomgoon = "<I18N#dwcustomgoon>";
+		var 列宽列锁每页显示行数字段隐藏及顺序 = "<I18N#列宽列锁每页显示行数字段隐藏及顺序>";
+		var 此操作将会恢复到此视图的默认配置其中包括 = "<I18N#此操作将会恢复到此视图的默认配置其中包括>";
+		var 多级表头 = "<I18N#多级表头>";
+		var 删除成功 = "<I18N#删除成功>";
+		var 字典 = "<I18N#字典>";
+		var 上一步 = "<I18N#上一步>";
+		var 下一步 = "<I18N#下一步>";
+		var 完成 = "<I18N#完成>";
+		var 当前视图处于SQL数据源请自定义开发该行为 = "<I18N#当前视图处于SQL数据源，请自定义开发该行为>";
+		var 删除失败 = "<I18N#删除失败>";
+		var 请选择一条以上的数据 = "<I18N#请选择一条以上的数据>";
+		var 您选择的第 = "<I18N#您选择的第>";
+		var 行流程不允许删除 = "<I18N#行流程不允许删除>";
+		var 行数据不允许删除 = "<I18N#行数据不允许删除>";
+		var 行流程已开始不允许删除 = "<I18N#行流程已开始不允许删除>";
+		var 行为流程通知不允许删除 = "<I18N#行为流程通知不允许删除>";
+		var dwprintinfo = "<I18N#dwprintinfo>";
+		var 不能找到rowIndx请联系管理员检查模板信息 = "<I18N#不能找到rowIndx请联系管理员检查模板信息>";
+		var 必须保留 = "<I18N#必须保留>";
+		var 位小数 = "<I18N#位小数>";
+		var 必须为数字 = "<I18N#必须为数字>";
+		var  为数值类型不允许为空 = "<I18N#为数值类型不允许为空>";
+		var 长度不能大于 = "<I18N#长度不能大于>";
+		var 个字符 = "<I18N#个字符>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 缺少唯一标识字段 = "<I18N#缺少唯一标识字段>";
+		var 保存失败 = "<I18N#保存失败>";
+		var 数据缺少唯一标识字段请检查配置 = "<I18N#数据缺少唯一标识字段请检查配置>";
+		var 任务已删除 = "<I18N#任务已删除>";
+		var 确定要删除此下载记录吗 = "<I18N#确定要删除此下载记录吗>";
+		var 下载错误执行导出时失败 = "<I18N#下载错误执行导出时失败>";
+		var 正在写入文件 = "<I18N#正在写入文件>";
+		var 删除任务 = "<I18N#删除任务>";
+		var 正在准备数据 = "<I18N#正在准备数据>";
+		var 下载 = "<I18N#下载>";
+		var 删除 = "<I18N#删除>";
+		var 导出失败 = "<I18N#导出失败>";
+		var 隐藏 = "<I18N#隐藏>";
+		var 数据导出任务列表 = "<I18N#数据导出任务列表>";
+		var 请至少选择一列导出 = "<I18N#请至少选择一列导出>";
+		var 暂无任务 = "<I18N#暂无任务>";
+		var 如果实际数据大于 = "<I18N#如果实际数据大于>";
+		var 条数据需要更多的等待时间是否继续 = "<I18N#条数据需要更多的等待时间是否继续>";
+		var 限制条数需要填写正整数 = "<I18N#限制条数需要填写正整数>";
+		var 请至少选择一列导出 = "<I18N#请至少选择一列导出>";
+		var 填写0或不填为导出模板 = "<I18N#填写0或不填为导出模板>";
+		var 数值过大 = "<I18N#数值过大>";
+		var 扩展出现问题请联系管理员 = "<I18N#扩展出现问题请联系管理员>";
+		var 字段未配置或已配置字段已失效请配置数据信息 = "<I18N#字段未配置或已配置字段已失效请配置数据信息>";
+		var 无可显示的数据 = "<I18N#无可显示的数据>";
+		var 设计时不支持钻取方法 = "<I18N#设计时不支持钻取方法>";
+		var 存在正在导入的任务请稍后新建 = "<I18N#存在正在导入的任务请稍后新建>";
+		var 每页至少显示2行数据 = "<I18N#每页至少显示2行数据>";
+		var 导入数据 = "<I18N#导入数据>";
+		var 批量新增 = "<I18N#批量新增>";
+		var 批量更新 = "<I18N#批量更新>";
+		var 导入 = "<I18N#导入>";
+		var 校验 = "<I18N#校验>";
+		var 上传 = "<I18N#上传>";
+		var 推荐使用标准模板导入数据 = "<I18N#推荐使用标准模板导入数据>";
+		var 仅支持xls或xlsx格式的文件 = "<I18N#仅支持xls或xlsx格式的文件>";
+		var 单个文件大小不超过 = "<I18N#单个文件大小不超过>";
+		var 更新数据时只更新差异 = "<I18N#更新数据时只更新差异>";
+		var 请上传需要的Excel文件="<I18N#请上传需要的Excel文件>";
+		var 终止导入失败 = "<I18N#终止导入失败>";
+		var 终止导入成功 = "<I18N#终止导入成功>";
+		var 查看导出任务 = "<I18N#查看导出任务>";
+	</script>
+	<script type="text/javascript">
+		var isMobile = <#isMobile>;
+		var isMobile = false;
+		var sessionId = "<#sessionId>";
+		var processGroupName = "<#processGroupName>";
+		var processGroupId = "<#processGroupId>";
+		var processDefid = "<#processDefid>";
+		var activityDefid = "<#activityDefid>";
+		var boId = "<#boId>";
+		var boName = "<#boName>";
+		var dataBaseType = "<#dataBaseType>";
+		var $grid;
+		var dwId = "<#dwId>";
+		var dwViewId = "<#dwViewId>";
+		var viewType = "<#viewType>";
+		var viewSpecies = "<#viewSpecies>";
+		var engineType = "<#engineType>";
+		var dTarget = <#dTarget>;
+		var dsearch = <#dsearch>;
+		var isBoForm = <#isBoForm>;
+		var tarTitle = "<#title>";
+		var xmlConfig = [];
+		var addressConfig = [];
+		var treeDictConfig = [];
+		var DWcustomSet = <#DWcustomSet>;
+		var refConfig = {};
+		var isLike = <#isLike>;
+		var dwType = <#dwType>;
+		var dwReportType = <#dwReportType>;
+		var viewName = '<#viewName>';
+		var backUrl = <#backUrl>;
+		var urlParam = <#urlParam>;
+		var urlCondition = <#urlCondition>;
+	</script>
+	<#defalutHeight>
+</head>
+<body style="overflow:hidden;">
+<div id="dwMaker" style="position:absolute;top:0px;left:0px;height:100%;width:100%;background-color: #fff;z-index:789;display:none;"></div>
+<script>
+	if(!($.browser.isIE8||$.browser.isIE7)){$("#dwMaker").show()}
+</script>
+<form id="frmMain" name="frmMain"  action=""  style="overflow:hidden;">
+	<#content>
+	<#sid>
+	<input type="hidden" id="uid" name="uid" value="<#uid>">
+	<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+	<input type="hidden" id="cmd" name="cmd"/>
+	<input type="hidden" id="trackOpenStyle" name="trackOpenStyle"  value="<#trackOpenStyle>"/>
+	<input type="hidden" id="pageNow" name="pageNow" value=""/>
+	<!--当前展示页-->
+	<input type="hidden" id="pageCount" name="pageCount" value=""/>
+	<!--当前记录的总页数-->
+	<input type="hidden" id="formModelId" name="formModelId" value="0"/>
+	<input type="hidden" id="processInstId" name="processInstId" value=''/>
+	<input type="hidden" id="taskInstId" name="taskInstId" value=''/>
+	<input type="hidden" id="openState" name="openState" value=''/>
+	<input type="hidden" id="formId" name="formId" value=''/>
+	<input type="hidden" id="isReset" value="<#isReset>">
+	<input type="hidden" id="fColsH" value="-1">
+	<input type="hidden" id="multHeader" value="<#multHeader>">
+	<input type="hidden" id="customHeader" value="<#customHeader>">
+	<input type="hidden" id="hideColumnHtml" value="<#hideColumnHtml>">
+	<input type="hidden" id="showColumnHtml" value="<#showColumnHtml>">
+</form>
+<div style=" display:none; border:0px solid #000; width:160px; z-index:1000; top: 82px; left: 216px; position:absolute;" id="dia"></div>
+<div id='DWdownFileDiv' style='display:none;'>
+	<iframe id='DWdownFileFrame' name='DWdownFileFrame' src='' width='100%' height='100%'></iframe>
+</div>
+<div id="DW_content_export"  class="awsui-popbox">
+	<div id="econtentdiv" style="width:377px;margin:20px;">
+		<table class="awsui-ux" style="padding:0px;">
+			<tr>
+				<td width="30%"><I18N#文件格式></td>
+				<td width="70%">
+					<input class="awsui-radio" id="eexcel2007" checked="checked" name="dwexportradio"  value="excel2007" type="radio" />
+					<label for="eexcel2007" title="Excel 2007/2010 <I18N#工作簿>(*.xlsx)">&nbsp;*.xlsx</label>&nbsp;
+					<input class="awsui-radio" id="eexcel"name="dwexportradio"  value="excel" type="radio" />
+					<label for="eexcel" title="Excel 97-2003 <I18N#工作簿>(*.xls)">&nbsp;*.xls</label>&nbsp;
+<!--					<input class="awsui-radio" id="eepdf" name="dwexportradio"  value="pdf" type="radio"  />-->
+<!--					<label for="eepdf">&nbsp;*.pdf</label>&nbsp;-->
+					<input class="awsui-radio" id="eecsv" name="dwexportradio"  value="csv" type="radio" />
+					<label for="eecsv">&nbsp;*.csv</label></td>
+			</tr>
+			<tr style="display: <#showUseShowRule>">
+				<td width="30%"><I18N#显示规则></td>
+				<td width="70%">
+					<input class="awsui-checkbox" checked="checked" id="useShowRule" value="true" type="checkbox">
+					<label class="awsui-checkbox-label" for="useShowRule">应用</label>
+				</td>
+			</tr>
+			<tr id="pdfconfig" style="display: none">
+				<td>PDF<I18N#导出配置></td>
+				<td ><I18N#纸张大小>&nbsp;
+					<select id="paperSize" class="awsui-select" style="width:59px;min-width: 59px">
+						<option value="A0">A0</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option><option value="A4" selected="selected">A4</option><option value="A5">A5</option>
+					</select> &nbsp;&nbsp;&nbsp;<I18N#布局>&nbsp;
+					<select id="paperLayout" class="awsui-select" style="width:60px;min-width: 60px">
+						<option value="0" ><I18N#纵向></option><option value="1"><I18N#横向></option>
+					</select></td>
+			</tr>
+			<tr style="display: <#showExportInfo>">
+				<td><I18N#限制条数></td>
+				<td>
+					<span id="exportNo1">
+						<input type="radio" class="awsui-radio" id="exportPScp" name="exportPS" value="cp">
+					</span>
+					<span id="exportNo2" style="vertical-align:top;line-height: 27px;">
+						<label for="exportPScp"><I18N#当前页></label>
+					</span>
+					<span id="exportNo3" style="margin-left: 1px;">
+						<input type="radio" class="awsui-radio" checked id="exportPSall" name="exportPS" value="all">
+					</span>
+					<span id="exportNo4" style="vertical-align:top;line-height: 27px;">
+						<label for="exportPSall"><I18N#条数></label>
+					</span>
+					<input type="text" id="maxNum" maxlength="7" class="awsui-textbox" title="<I18N#填写0或不填为导出模板>" style="width:50px;min-width:50px;" value="50000">
+				</td>
+			</tr>
+			<tr  id="exportSelectedtr" style="display:none;">
+				<td></td>
+				<td>
+					<input type="radio" class="awsui-radio"  id="exportSelected" name="exportPS" value="selected">
+					<label for="exportSelected"><I18N#导出已选择的数据></label>
+				</td>
+			</tr>
+			<tr id="dwExportInfo" style="display: <#showExportInfo>">
+				<td colspan="2" valing="middle"><span><I18N#显示导出列></span>&nbsp;<a href="#"  onclick="exportColumnSelectAll();return false;" style="display:none;"><i18n#全选></a>&nbsp;<a style="display:none;" href="#" onclick="exportColumnDeselect();return false;"><i18n#反选></a></td>
+			</tr>
+			<tr style="display: <#showExportInfo>">
+				<td id="dwExportHideNames" colspan = "2">
+					<div style="width:100%;overflow: auto;max-height: 207px;padding: 1px;">
+						<table style="width:100%">
+							<#dwExportHideNames>
+						</table></div></td>
+			</tr>
+			<tr><td align="right" colspan = "2" style="padding-top: 4px;"><span class="button" style="margin:0px 4px 0px 0px;" onclick="showExportDataHistory()"><I18N#查看导出任务></span><span class="button green" style="margin:0px;" onclick="AWSDWExportData()"><I18N#导出></span></td></tr>
+		</table>
+	</div>
+</div>
+<div id="DW_content_print"  class="awsui-popbox">
+	<div id="printecontentdiv" style="width:377px;margin:20px;">
+		<table class="awsui-ux" style="padding:0px;">
+			<tr>
+				<td width="30%"><I18N#字体大小></td>
+				<td width="70%">
+					<input type="text" id="printFontSize" maxlength="7" class="awsui-input"  style="width:50px;min-width:50px;" value="15" >
+				</td>
+			</tr>
+			<tr id="dwPrintInfo" style="display: <#showExportInfo>">
+				<td colspan="2" valing="middle"><span><I18N#显示打印列></span>&nbsp;<a href="#"  onclick="printTool.columnSelectAll();return false;" style="display:none;"><i18n#全选></a>&nbsp;<a style="display:none;" href="#" onclick="printTool.columnDeselect();return false;"><i18n#反选></a></td>
+			</tr>
+			<tr style="display: <#showExportInfo>">
+				<td id="dwPrintHideNames" colspan = "2">
+					<div style="width:100%;overflow: auto;max-height: 207px;padding: 1px;">
+						<table style="width:100%">
+							<#dwExportHideNames>
+						</table></div></td>
+			</tr>
+			<tr><td align="right" colspan = "2" style="padding-top: 4px;"><span class="button green" style="margin:0px;" onclick="printTool.doDWPrint()"><I18N#打印></span></td></tr>
+		</table>
+	</div>
+</div>
+<div id="side_dw_m_page" class="dw-upd-container" style="width:0px;right: 0px;background-color: rgb(249, 249, 249);box-shadow: 0 0 15px #333;display:none;">
+	<div class="awsui-iconfont aws-form-side-operate" style="position:absolute;right:0px; z-index:5; background:transparent;width: 30px;z-index: 10;" title="<I18N#关闭>">&#xe6fe;</div>
+	<div class="aws-form-side-top" style="background: transparent;height:40px;display: none;">
+		<div class="aws-form-side-title" style="display: none;"></div>
+	</div>
+	<div class="aws-form-side-content-container" style="top:0px; border-left: 1px solid rgb(233, 233, 233); border-right: 1px solid rgb(233, 233, 233); right: 30px;">
+		<iframe id="side_dw_m_page_frame" name="side_dw_m_page_frame" src="../commons/wait.htm" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+</div>
+<!--<div id="side_dw_m_page" class="dw-upd-container" style="width:0px;right: 0px;display:none;">-->
+<!--	<div class="aws-form-side-top">-->
+<!--		<div class="awsui-iconfont aws-form-side-operate" title="<I18N#隐藏>">&#xe6fe;</div>-->
+<!--		<div class="aws-form-side-title"></div>-->
+<!--	</div>-->
+<!--	<div class="aws-form-side-content-container">-->
+<!--		<iframe id="side_dw_m_page_frame" name="side_dw_m_page_frame" src="../commons/wait.htm" frameborder="0" width="100%" height="100%"></iframe>-->
+<!--	</div>-->
+<!--</div>-->
+<#userProfileHtml>
+<form id="FrmPrint" name="FrmPrint" method="post" style="display: none;" action="./w">
+	<input type="hidden" name="cmd" value="CLIENT_DW_PRINT">
+	<input type="hidden" name="processInstId" value="">
+	<input type="hidden" name="taskInstId" value="">
+	<input type="hidden" name="formDefId" value="">
+	<input type="hidden" name="sid" value="">
+	<input type="hidden" name="dwViewId" value="">
+	<input type="hidden" name="appId" value="">
+	<input type="hidden" name="processGroupId" value="">
+	<input type="hidden" name="condition" value="">
+	<input type="hidden" name="pageNow" value="">
+	<textarea style="display:none;" name="printConfig">{}</textarea>
+</form>
+<form id="FrmAction" name="FrmAction" method="post" action="./w">
+	<input type="hidden" name="cmd" value="CLIENT_DW_PORTAL">
+	<input type="hidden" name="sid" value="">
+	<input type="hidden" name="processGroupName" value="">
+	<input type="hidden" name="processGroupId" value="">
+	<input type="hidden" name="dwViewId" value="">
+	<input type="hidden" name="condition" value="">
+	<input type="hidden" name="backUrl" value="">
+</form>
+<div id="dataViewDialog"    style="width:600px;display:none" title='数据视图'>
+	<div  id='showChartDataView' class="chartDataView"> </div>
+</div>
+<svg style="display: none;">
+	<symbol id="icon-next" viewBox="0 0 1024 1024">
+		<title>next</title>
+		<path d="M745.9 467.7c23.801 23.7 24.3 61.7 0.8 85.1l-383.2 382.7c-23.4 23.4-61.5 23.2-84.9-0.2l-1-1c-23.5-23.5-23.4-61.4 0.2-84.8l343.1-339-343.1-338.4c-23.6-23.3-23.7-60.7 0.3-83.9 23.8-23.1 62-23 86.2 1.1l381.6 378.4z"></path>
+	</symbol>
+	<symbol id="icon-prev" viewBox="0 0 1024 1024">
+		<title>prev</title>
+		<path d="M278.1 556.3c-23.8-23.7-24.3-61.7-0.8-85.1L660.5 88.5c23.4-23.4 61.5-23.2 84.9 0.2l1 1c23.5 23.5 23.4 61.4-0.2 84.8l-343.1 339 343.1 338.4c23.6 23.3 23.7 60.7-0.3 83.9-23.8 23.1-62 23-86.2-1.1L278.1 556.3z"></path>
+	</symbol>
+</svg>
+<div title="批量打印"   id="batch-formprint-dlg" style="display:none;">
+	<div id="batch-formprint-dlg-content" style="padding-top: 10px; height: 80px; overflow: hidden;">
+		<table class="awsui-ux batchPrintTable" style="width: 100%;padding-top:0px;">
+			<tr>
+				<td width="30%"></td><td   width="70%"></td>
+			</tr>
+			<tr>
+				<td colspan = '2'>
+					<input class="awsui-radio" id="checkedData" name="radioQrDataScope" value="0" type="radio"/>
+					<label class="awsui-radio-label" for="checkedData">打印勾选数据</label>
+					<input class="awsui-radio" id="allData" name="radioQrDataScope" value="1" type="radio"/>
+					<label class="awsui-radio-label" for="allData">打印全部数据</label>
+					<label class="awsui-radio-label-tip" style="vertical-align: middle;">(前10000条)</label>
+				</td>
+			</tr>
+			<tr class="formprint-tpllist-tr-cls">
+				<td width="30%">请选择模板</td>
+				<td width="70%">
+					<select id ="formPrintTplList"></select>
+				</td>
+			</tr>
+			<tr class="formprint-notpllist-tr-cls" style="display:none;line-height:35px;">
+				<td  colspan = '2'>没有可使用的打印模板</td>
+			</tr>
+		</table>
+	</div>
+</div>
+<#consoleSettingHtml>
+</body>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("#dwMaker").hide();
+		if($grid  && $grid.awsGrid("option").dataModel.data == null){
+			$grid.awsGrid("showLoading");
+			var code = setInterval(function(){ //防止不同步造成showloading不消失问题（概率极低）
+				if($grid.awsGrid("option").dataModel.data != null){
+					$grid.awsGrid("hideLoading");
+					window.clearInterval(code);
+				}
+			},100);
+		}
+		if(!isBoForm){
+			$.simpleAlert("<I18N#此数据视图绑定的数据源和表单不一致请联系管理员>","info","no");
+		}
+		setTimeout(function(){
+			$("#viewMenuDiv .DW_view_select").focus();//定位菜单
+		},1);
+	});
+</script>
+</html>

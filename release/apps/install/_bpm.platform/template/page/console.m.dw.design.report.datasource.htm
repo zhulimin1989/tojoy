@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 升序 = "<I18N#升序>";
+			var 降序 = "<I18N#降序>";
+			var 不统计 = "<I18N#不统计>";
+			var 计数 = "<I18N#计数>";
+			var 不重复计数 = "<I18N#不重复计数>";
+			var 求和 = "<I18N#求和>";
+			var 最大值 = "<I18N#最大值>";
+			var 最小值 = "<I18N#最小值>";
+			var 平均值 = "<I18N#平均值>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 获取字段信息 = "<I18N#获取字段信息>";
+			var 列名称 = "<I18N#列名称>";
+			var 列标题 = "<I18N#列标题>";
+			var 分组 = "<I18N#分组>";
+			var 统计类型 = "<I18N#统计类型>";
+			var 表名称 = "<I18N#表名称>";
+			var 表别名 = "<I18N#表别名>";
+			var 字段别名 = "<I18N#字段别名>";
+			var 排序 = "<I18N#排序>";
+			var 在此模型分类下匹配不到数据源信息或请检查该流程是否有任务节点绑定表单 = "<I18N#在此模型分类下匹配不到数据源信息或请检查该流程是否有任务节点绑定表单>";
+			var 提示 = "<I18N#提示>";
+			var 此数据列表已绑定该表单是否重新绑定 = "<I18N#此数据列表已绑定该表单是否重新绑定>";
+			var 未能正确获取数据请检查数据源是否存在可用字段或查看错误日志 = "<I18N#未能正确获取数据请检查数据源是否存在可用字段或查看错误日志>";
+			var 数据源 = "<I18N#数据源>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var SQL语句 = "<I18N#SQL语句>";
+			var 必须填写关键字和且要作为查询条件放在关键字后 = "<I18N#必须填写关键字和且要作为查询条件放在关键字后>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择要删除得字段 = "<I18N#请选择要删除得字段>";
+			var 确定要删除选中字段吗 = "<I18N#确定要删除选中字段吗>";
+			var 您选择的数据源无字段信息 = "<I18N#您选择的数据源无字段信息>";
+			var 已经没有字段可以添加啦 = "<I18N#已经没有字段可以添加啦>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><I18N#设计器></title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.report.datasource.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript">
+            var dwType = <#dwType>;
+            var dwReportType = <#dwReportType>;
+            var columns = <#columns>;
+            var sqlDataSourceChanged = false;
+		</script>
+		<style>
+		.awsui-toolbar .separator{
+		    margin: 0px 8px 0px 0px;
+		}
+		.aws-grid-toolbar .separator{
+		    margin: 0px 5px 0px 1px;
+		}
+		.aws-grid span {
+          vertical-align: middle;
+		}
+		.treeBMForm {
+			background-image: url("../commons/img/model/biz/form16.png") !important;
+			background-size: 16px !important;
+		}
+		.treeBMBO {
+			background-image: url("../commons/img/model/biz/bo16.png") !important;
+			background-size: 16px !important;
+		}
+		 .treeBMCategory {
+			 background: url(../commons/img/model/category16.png) 0% 0% / 16px no-repeat !important;
+		 }
+		  td span{
+		  vertical-align: top;
+		  }
+		  .help{
+		        vertical-align: top;
+                margin-top: 2px;
+                cursor:help;
+		  }
+		 .aws-grid .light_o{
+		          margin-right: 1px;
+				    vertical-align: middle;
+				    height: 6px;
+				    margin-top: -2px;
+		  }
+            .awsui-menu li {
+                padding: 0px 12px;
+                font-size: 15px;
+            }
+		</style>
+	</head>
+	<body>
+		<form action="./w" method="post" name="frmMain">
+			<div>
+				<div class="awsui-toolbar fixed" style="z-index: 10">
+                    <button id="saveBtn" class="button green" style="<#readonlyStyle>" type="button" ><I18N#保存></button>
+					<button  class="button" type="button"  style="float:right" value="<#dwViewId>" onclick="parent.previewDw($(this),true, event, true) "><I18N#移动预览></button>
+					<button  class="button" type="button" style="float:right" value="<#dwViewId>" onclick="parent.previewDw($(this),false, event, true) "><I18N#PC预览></button>
+					<button id="urlBtn" class="button" type="button" style="float:right"><I18N#URL外链></button>
+				</div>
+				<table class="awsui-ux">
+					<tr>
+						<td>
+						<fieldset>
+							<legend >
+								<input type="radio" name="dataSourceType"  <#boCheck> id="dataSourceTypeBO" class="awsui-radio" value="bo"/>
+								<label for="dataSourceTypeBO"><I18N#BO数据源></label>&nbsp;  
+                                <label >
+								    <input type="radio" name="dataSourceType"  <#sqlCheck>  id="dataSourceTypeSQL"  class="awsui-radio" value="sql"/>
+								    <label for="dataSourceTypeSQL"><I18N#SQL数据源></label>
+							     </label>
+							</legend>
+							<table class="awsui-ux" >
+							<tbody id="boParam" style="display:<#hideBo>">
+								<tr>
+									<td class="awsui-ux-title"><I18N#数据源></td>
+									<td>
+										<div id="ds_sql1" style="width: 100%">
+											<span class="required">
+												<input type="text" class="awsui-input" id="formName" name="formName"  value="<#formName>" readonly="readonly"/>
+												<input type="hidden" class="awsui-textbox" id="formId" name="formId" value="<#formId>" readonly="readonly"/>
+											</span> 
+										</div>
+									</td>
+								</tr>
+								<tr >
+									<td class="awsui-ux-title"><I18N#SQL语句补充></td>
+									<td >
+									    <textarea name='whereSqlTextArea' id='whereSqlTextArea' class='awsui-textarea awsui-at' style="height: 60px;"><#whereSqlTextArea></textarea>
+										<strong id="whereSqlTextAreaTip" style='color:#C2C2C2;text-decoration: none;display: none;'><I18N#注意Where子句开头不用填写WHERE关键字></strong>
+									</td>
+								</tr>
+								</tbody>
+								<tbody id="sqlParam"  style="display:<#hideSql>">
+									<tr>
+										<td class="awsui-ux-title"><I18N#数据源></td>
+										<td>
+												<#sqlDatasource>
+										</td>
+									</tr>
+									<tr >
+										<td class="awsui-ux-title"><I18N#SQL语句></td>
+										<td ><span class="required"><!--onclick="initSQL();"   onchange='javascript:sqlDataSourceChanged=true;compareSQL();' onblur='compareSQL();'-->
+										    <textarea name='sqlTextArea' style="height: 60px;" id='sqlTextArea' class='awsui-textarea awsui-at'><#sqlTextArea></textarea>
+											<strong id="sqlTextAreaTip" style='color:#C2C2C2;text-decoration: none;display: none;'><I18N#填写SQL语句时必须包含关键字 WHERE和且要作为查询条件放在WHERE关键字后></strong>
+										    </span>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#分组及统计>
+							</legend>
+							<div id = "groupGrid"></div>
+						</fieldset></td>
+					</tr>
+					<!-- 
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#字段排序>
+							</legend>
+							<div id = "sortGrid"></div>
+						</fieldset></td>
+					</tr>
+					 -->
+				</table>
+				
+			</div>
+			<!-- 隐藏区域 -->
+			<div id="dataSourceDialog" style="width:400px;height:480px;display:none;" title="<I18N#数据源>">
+				 <ul id="dataSourceTree" ></ul>
+			</div>
+			<#sid>
+			<input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+			<input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+			<input type="hidden" name="categoryName" id="categoryName" value="<#categoryName>"/>
+		</form>
+	</body>
+</html>

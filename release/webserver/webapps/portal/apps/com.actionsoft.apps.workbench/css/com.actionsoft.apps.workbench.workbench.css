@@ -1,0 +1,766 @@
+@CHARSET "UTF-8";
+
+body {
+	margin: 0px;
+	padding: 0px;
+	overflow-x: hidden;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+}
+
+/**导航栏  */
+#navDiv {
+	width: 180px;
+}
+
+ul {
+	font-size: 13px;
+	list-style: none;
+}
+
+#nav .normal {
+	padding-top: 2px;
+}
+
+ul li {
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#navDiv ul li {
+	color: #666666;
+	padding-left: 10px;
+}
+
+.normal li {
+	border-bottom: 0px solid #e6e6e6;
+	line-height: 37px;
+}
+
+.ul-simple li {
+	line-height: 40px;
+	border-bottom: 0px solid #e6e6e6;
+}
+
+#navDiv ul li .nav-right {
+	/*float: right;*/
+	margin-right: 2px;
+	position: absolute;
+	right: 0px;
+}
+
+.nav-left {
+	width: 100%;
+	float: left;
+}
+
+.normal .active {
+	color: #4a90e2 !important;
+}
+
+.ul-simple .active {
+	color: #4a90e2 !important;
+	background: #4a90e2;
+}
+
+a {
+	text-decoration: none;
+	color: black;
+	cursor: pointer;
+}
+
+li a {
+	color: #4183C4;
+}
+
+a:hover, a:active {
+	text-decoration: none;
+}
+
+#lTask {
+	border-top: 0px solid #e6e6e6;
+}
+
+/*导航栏展开时  鼠标hover样式*/
+#navDiv .normal li:hover {
+	background-color: #F2F5F9;
+}
+
+/*导航栏收起时  鼠标hover样式*/
+#navDiv .ul-simple li:hover {
+	background-color: #626d7b;
+}
+
+/*li 导航栏隐藏时的样式*/
+.simple {
+	border: 0px;
+}
+
+/**导航栏 end */
+iframe {
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: hidden;
+}
+
+/** 待办任务气泡提示  */
+.operation {
+	display: inline-block;
+	margin: 0 5px 0 0px;
+	padding: 5px;
+	line-height: 8px;
+	text-align: center;
+	vertical-align: middle;
+	border-radius: 10px;
+	font-weight: normal;
+	color: white;
+	background-color: #df5555;
+	font-size: 10px;
+	min-width: 10px;
+	height: 8px;
+}
+
+.operation-simple {
+	line-height: 10px;
+	vertical-align: text-top;
+	font-weight: normal;
+	font-size: 10px;
+	position: absolute;
+	right: 0px;
+	top: 2px;
+	color: #fff;
+	background: #df5555;
+	border-radius: 8px;
+	padding: 3px;
+	min-width: 15px;
+	text-align: center;
+}
+
+/** 工具栏 标题  */
+.mainTitle {
+	width: 200px;
+	font-size: 18px;
+	font-weight: normal;
+	height: 40px;
+	text-align: center;
+}
+
+.mainTitle span {
+	margin-top: 8px;
+	max-width: 195px;
+	display: inline-block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#taskReturnButton {
+	padding: 3px 13px;
+	position: absolute;
+	top: 1px;
+	left: 15px;
+}
+
+/** 工具栏  搜索  */
+#searchDiv {
+	position: absolute;
+	right: 2px;
+}
+
+#searchTitle {
+	position: absolute;
+	top: 6px;
+	right: 0px;
+	background: url('../../../commons/img/worklist/taskevent/search.png') no-repeat 0px 0px !important;
+}
+
+.searchMenu {
+	position: absolute;
+	top: 0px;
+	left: 5px;
+	background: url('../../../commons/img/worklist/taskevent/search-menu.png') no-repeat 0px 0px !important;
+	float: left;
+	vertical-align: middle
+}
+
+#barTitle {
+	width: 410px;
+	padding-left: 30px;
+	/** 设置四角弧度
+	 -webkit-border-radius:36px;
+	 -moz-border-radius:36px;
+	 border-radius:36px; */
+}
+
+/*覆盖toolbar的样式，去除下边框*/
+#toolbar.awsui-toolbar {
+	height: 32px;
+	font-size: 12px;
+	border: 0px solid #e0e0e0;
+	border-bottom: 0px solid #d5d5d5;
+	box-shadow: 0px 0px 0px #efefef;
+	background: #fefefe;
+	FILTER: progid: DXImageTransform . Microsoft . Gradient(gradientType = 0, startColorStr = #ffffff, endColorStr = #fefefe);
+	background: -ms-linear-gradient(top, #fff, #fefefe);
+	background: -moz-linear-gradient(top, #fff, #fefefe);
+	background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fff), to(#fefefe));
+	padding: 8px 10px 0px 0px;
+	border-top: 0px;
+	border-left: 0px;
+	border-right: 0px;
+}
+
+#delegationGoup {
+	margin-right: 0px;
+}
+
+/*覆盖布局中上部分的样式，去除下边框*/
+.awsui-layout-head {
+	position: absolute;
+	height: 85px;
+	width: 100%;
+	border-bottom: 0px solid #d5d5d5;
+	border-collapse: collapse;
+}
+
+/** 搜素框 */
+#processSearchTable {
+	width: 445px;
+	position: relative;
+	background-color: white;
+	z-index: 20;
+	border: 1px solid #c5c5c5 !important;
+	box-shadow: 0px 2px 10px rgba(0, 0, 0, .2);
+	display: none;
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+
+#td-button {
+	text-align: right;
+	padding-right: 12px;
+}
+
+#tool {
+	float: left;
+	padding-left: 0px;
+}
+
+/*内容框-包含iframe*/
+#contentDiv {
+	position: absolute;
+	top: 0px;
+	right: 0px;
+	overflow: hidden;
+}
+
+hr {
+	margin-top: 0px;
+	margin-right: 15px;
+	margin-left: 15px;
+	border: 1px solid #f8f8f8;
+}
+
+.hide {
+	display: none;
+}
+
+/*表格 表头栏*/
+#table-top {
+	margin-left: 0px;
+	margin-right: 2px;
+	border-top: 1px solid #f2f2f2;
+	font-size: 12px;
+}
+#listDiv {
+	margin-left: 0px;
+	margin-right: 2px;
+	position: relative;
+	height: 500px;
+	overflow: auto;
+	-moz-user-select: text;
+	-webkit-user-select: text;
+}
+
+.awsui-table-group-hd {
+	-moz-user-select: none;
+	-webkit-user-select: none;
+}
+
+#headerDiv {
+	min-width: 900px;
+}
+
+.tdata {
+	vertical-align: middle;
+	cursor: pointer;
+	display: table-row;
+}
+
+#contentDiv {
+	min-width: 660px;
+	border-left: 1px solid #f8f8f8;
+}
+
+#dataList > #frmMain > #contentDiv {
+	border-left: 0px;
+}
+
+#toolbar > #tool > #group {
+	margin-left: 9px;
+}
+
+.button.red {
+	background: red;
+	border: 1px solid #df5555;
+	color: #ffffff;
+	background-color: #df5555;
+}
+
+/* 导航栏下的显示/隐藏按钮*/
+#left-toggle {
+	padding-top: 10px;
+	position: absolute;
+	bottom: 6px;
+	width: 100%;
+	height: 25px;
+	cursor: pointer;
+	padding-left: 15px;
+}
+
+/*表格下的分页栏*/
+#table-bottom {
+	margin: 4px 5px 2px 0px;
+	height: 35px;
+	/* background-color: #ebebeb; */
+	/* border-bottom: 1px solid #dddddd; */
+	/* border-top: 1px solid #dddddd; */
+	vertical-align: middle;
+
+}
+
+#Pagination {
+	float: left;
+	margin-top: 5px;
+}
+
+.report-navigation-time-interval {
+	left: -150px;
+}
+
+/*文字溢出*/
+.ellipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#innerTable td {
+	border: solid #DBD4D4;
+	border-width: 0 0 1px 0;
+	white-space: nowrap;
+}
+
+#tableData tr td, #tableData tr th {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.listTable {
+	margin-top: 5px;
+	height: 40px;
+	line-height: 40px;
+	border-spacing: 0px;
+	width: 100%;
+	min-width: 750px;
+}
+
+.listToolbar {
+	height: 29px;
+	margin-left: 20px;
+	margin-right: 12px;
+	margin-top: 10px
+}
+
+/*表格   end */
+
+.delegationButton .button-group {
+	position: absolute;
+	top: 5px;
+	right: 5px;
+}
+
+/*分组 */
+#more-contextmenu {
+	width: auto;
+	max-width: 800px;
+	display: block;
+}
+
+/** 新建按钮选择框*/
+#groupMenu {
+	position: absolute;
+	top: 35px;
+	left: 58px;
+	background-color: white;
+	z-index: 2;
+	box-shadow: 0px 2px 10px rgba(0, 0, 0, .2);
+	width: 190px;
+}
+
+.content_layout_version_gorup {
+	/*float: left;
+	 overflow: auto;*/
+	border: 1px solid #C6C8CC;
+	margin: 5px 5px 10px;
+	padding-top: 10px;
+	padding-left: 2px;
+	-moz-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-webkit-box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+	-o-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-ms-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+	-moz-border-radius: 6px;
+	-webkit-border-radius: 6px;
+	-o-border-radius: 6px;
+	border-radius: 6px;
+}
+
+.content_layout_gorup {
+	/*float: left;
+	 overflow: auto;*/
+	border: 1px solid #C6C8CC;
+	margin: 5px 15px 10px 0;
+	padding: 2px;
+	-moz-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-webkit-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-o-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-ms-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-moz-border-radius: 6px;
+	-webkit-border-radius: 6px;
+	-o-border-radius: 6px;
+	border-radius: 6px;
+}
+
+.owner {
+	color: black !important;
+}
+
+.task-index {
+	font-weight: normal;
+}
+
+.task-num {
+	width: 30px;
+	min-width: 30px;
+	max-width: 30px;
+}
+
+/* 表格数据中第一行不显示上边框*/
+#tr0 .task {
+	border-top-width: 0px;
+}
+
+.task-owner {
+	width: 80px;
+	min-width: 80px;
+	max-width: 80px;
+}
+
+.task-title {
+
+}
+
+.task-title .navBox {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.task-date {
+	width: 150px;
+	min-width: 150px;
+	max-width: 150px;
+}
+
+.task-read_no {
+	font-weight: bold;
+}
+
+/*序号列*/
+.task-index {
+	font-weight: normal;
+	color: #000000;
+}
+
+/* 委托任务*/
+.task-wt, .task-wt td .owner {
+	color: #5BB75B !important;
+}
+
+.process-active {
+	/*background: #ccff8f;*/
+}
+
+.process-design {
+	/*background: #ffed80;*/
+}
+
+#tableData {
+	border-top-width: 0px;
+}
+
+.delegation-invalid {
+	color: #A2A2A2;
+}
+
+/* 导航栏选项*/
+.navBox {
+	vertical-align: middle;
+}
+.navTitleBox{
+	display: none;
+}
+.icon-16 {
+	width: 16px;
+	height: 16px;
+	display: inline-block;
+	vertical-align: middle;
+}
+/*任务表单&委托设置 */
+#dataForm, #delegationModifyPage {
+	display: none;
+	position: absolute;
+	overflow: hidden;
+}
+
+#dataList, #delegationList {
+	position: absolute;
+	width: 100%;
+}
+
+.countTip {
+	color: red;
+}
+/**委托设置*/
+#reason, #undoReason {
+	width: 100%;
+	height: 80px;
+}
+
+#beginTime, #endTime {
+	width: 100%;
+	padding: 2px 3px;
+}
+
+#delegateuser {
+	width: 100%;
+}
+
+/**导航栏列表的图标 */
+.icon-20 {
+	width: 21%;
+	display: inline-block;
+	vertical-align: middle;
+	text-align: center;
+}
+
+.icon-16.down {
+	background: url('../../../commons/js/jquery/themes/default/ui/images/toolbar.png') no-repeat;
+	background-position: 0px -21px;
+	margin-left: 1px;
+	position: static;
+	width: 10px;
+	height: 13px;
+}
+
+.icon-edit {
+	background: url('../../../commons/img/back.png') no-repeat !important;
+}
+
+.simple .icon-20, .icon-big {
+	width: 30px;
+	height: 40px;
+	display: inline-block;
+	vertical-align: middle;
+
+}
+
+/*导航栏展开时各任务选项按钮图标*/
+.normal li .icon-todo {
+	background: url('../../_bpm.portal/img/worklist/nav-task.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-track {
+	background: url('../../_bpm.portal/img/worklist/nav-send.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-history {
+	background: url('../../_bpm.portal/img/worklist/nav-history.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-绩效看板 {
+	background: url('../../_bpm.portal/img/worklist/nav-dashboard.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-委托设置 {
+	background: url('../../_bpm.portal/img/worklist/nav-delegate.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-unreadNotice {
+	background: url('../../_bpm.portal/img/worklist/nav-notification.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-notice {
+	background: url('../../_bpm.portal/img/worklist/nav-notification-history.png') no-repeat 0px 0px !important;
+}
+
+/*导航栏展开时各任务选项按钮图标----end*/
+/*导航栏收起时各任务选项按钮图标*/
+.simple .icon-todo {
+	background: url('../../_bpm.portal/img/worklist/nav-task-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-track {
+	background: url('../../_bpm.portal/img/worklist/nav-send-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-history {
+	background: url('../../_bpm.portal/img/worklist/nav-history-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-绩效看板 {
+	background: url('../../_bpm.portal/img/worklist/nav-dashboard-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-委托设置 {
+	background: url('../../_bpm.portal/img/worklist/nav-delegate-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-unreadNotice {
+	background: url('../../_bpm.portal/img/worklist/nav-notification-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-notice {
+	background: url('../../_bpm.portal/img/worklist/nav-notification-history-low.png') no-repeat 0px 0px !important;
+}
+
+.simple_iconfont {
+	font-size: 17px;
+	color: #ffffff;
+}
+
+/*导航栏收起时各任务选项按钮图标---end*/
+/*导航栏收起按钮图标*/
+
+/*导航栏展开按钮图标*/
+
+/*导航栏报表选项图标*/
+.icon-bb {
+	background: url('../../img/worklist/nav-document.png') no-repeat 0px 0px !important;
+}
+
+.icon-add {
+	background: url('../../../commons/js/jquery/themes/default/ui/images/add.gif') no-repeat 0px 0px !important;
+}
+
+/*导航栏选项图标*/
+.icon-nav {
+	background: url('../../../commons/img/forward_16.png') no-repeat 0px 2px !important;
+}
+
+/*任务优先级-低*/
+.icon-priority0 {
+	background: url('../../../commons/img/worklist/taskevent/task-priority0.png') no-repeat 0px 0px !important;
+}
+
+/*任务优先级-无*/
+.icon-priority1 {
+	background: url('../../../commons/img/worklist/taskevent/task-priority1.png') no-repeat 0px 0px !important;
+}
+
+/*任务优先级-中*/
+.icon-priority2 {
+	background: url('../../../commons/img/worklist/taskevent/task-priority2.png') no-repeat 0px 0px !important;
+}
+
+/*任务优先级-高*/
+.icon-priority3 {
+	background: url('../../../commons/img/worklist/taskevent/task-priority3.png') no-repeat 0px 0px !important;
+}
+
+/*任务收回*/
+.icon-revoke {
+	background: url('../../../commons/img/worklist/taskevent/task-undo.png') no-repeat 0px 0px !important;
+}
+
+/*流程跟踪*/
+.icon-track {
+	background: url('../../../commons/img/worklist/taskevent/process-track.png') no-repeat 0px 0px !important;
+}
+
+/*流程撤销*/
+.icon-revocation {
+	background: url('../../../commons/img/worklist/taskevent/process-undo.png') no-repeat 0px 0px !important;
+}
+
+.icon-lock {
+	background: url('../../../commons/img/worklist/taskevent/lock.png') no-repeat 0px 0px !important;
+}
+
+/*任务催办-email*/
+.icon-email {
+	background: url('../../../commons/img/worklist/taskevent/task-email.png') no-repeat 0px 0px !important;
+}
+
+/*任务催办-短信*/
+.icon-sms {
+	background: url('../../../commons/img/worklist/taskevent/task-sms.png') no-repeat 0px 0px !important;
+}
+
+.apps-no-record {
+	margin: 75px auto;
+	color: #AAAAAA;
+	text-align: center;
+	font-size: 16px;
+	width: 150px;
+	height: 150px;
+	line-height: 350px;
+	background: url(../img/icon_nodata.png);
+	background-repeat: no-repeat;
+	background-position: center;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	-khtml-user-select: none;
+	box-shadow: 0px 0px 20px #9c9c9c;
+	border-radius: 50%;
+
+}
+
+.apps-no-record:hover {
+	box-shadow: 0px 0px 30px #8c8c8c;
+
+}
+
+.table-thin {
+	border-top-width: 0px;
+}
+
+.table-striped > tbody > tr:nth-child(odd) > td, .table-striped > tbody > tr:nth-child(odd) > th {
+	background-color: #fdfdfd;
+}
+
+.table-thin > thead > tr > th, .table-thin > tbody > tr > th, .table-thin > tfoot > tr > th, .table-thin > thead > tr > td, .table-thin > tbody > tr > td, .table-thin > tfoot > tr > td {
+	border-bottom: 1px solid #f8f8f8;
+}
+
+.table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+	line-height: 1.6 !important;
+	border-top: 0px !important;
+}

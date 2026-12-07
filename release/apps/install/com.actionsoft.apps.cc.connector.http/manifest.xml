@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>HTTP Connector</name>  
+  <version>3.0</version>  
+  <buildNo>8</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" tablePrefix="ACT" url="http://www.actionsoft.com.cn">北京炎黄盈动科技发展有限责任公司</developer>  
+  <categoryVisible>false</categoryVisible>  
+  <description><![CDATA[连接HTTP服务]]></description>  
+  <details><![CDATA[ 本应用是AWS CC的官方连接适配器，为上层应用场景提供统一的HTTP服务访问和管理。
+
+主要功能
+- 支持符合HTTP 1.1/2.0规范的POST/GET/PUT/DELETE服务调用
+- 发布的API支持3.0.0 版本的 OpenAPI 规范
+- 提供CCAPI封装，方便开发者使用
+- 支持秘钥身份和CC环境变量，发布的API服务支持流控策略、访控策略
+- 支持SLA服务质量监控和告警通知，提供全局requestId
+- 提供访问日志开关
+- 提供结果日志开关
+- 支持数据服务（DS）的可视化建模和调用
+
+特别说明
+- 使用该应用要求AWS PaaS平台许可支持CC服务
+- 使用该应用要求AWS PaaS平台版本不低于6.4.3
+- 使用该应用要求必须安装SOAP Connector应用
+]]></details>  
+  <installListener/>  
+  <pluginListener>com.actionsoft.apps.cc.http.Plugins</pluginListener>  
+  <stopListener/>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <requires> 
+    <require appId="com.actionsoft.apps.cc.connector.soap" notActiveHandler="error"/> 
+  </requires>  
+  <reloadable>true</reloadable>  
+  <requires/>  
+  <properties> 
+    <property action="disabled" group="Http参数类型" name="httpParamType" title="Http参数类型" type="input" isSystem="false" desc="Http参数类型 ">Header,Body,Form,Query</property>  
+    <property action="edit" group="Header" name="指定客户端能够接收的内容类型" title="Accept" type="input" isSystem="false" desc="Accept: text/plain, text/html">Accept</property>  
+    <property action="edit" group="Header" name="浏览器可以接受的字符编码集" title="Accept-Charset" type="input" isSystem="false" desc="Accept-Charset: iso-8859-5">Accept-Charset</property>  
+    <property action="edit" group="Header" name="指定浏览器可以支持的web服务器返回内容压缩编码类型" title="Accept-Encoding" type="input" isSystem="false" desc="Accept-Encoding: compress, gzip">Accept-Encoding</property>  
+    <property action="edit" group="Header" name="浏览器可接受的语言" title="Accept-Language" type="input" isSystem="false" desc="Accept-Language: en,zh">Accept-Language</property>  
+    <property action="edit" group="Header" name="可以请求网页实体的一个或者多个子范围字段" title="Accept-Ranges" type="input" isSystem="false" desc="Accept-Ranges: bytes">Accept-Ranges</property>  
+    <property action="edit" group="Header" name="HTTP授权的授权证书" title="Authorization" type="input" isSystem="false" desc="Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==">Authorization</property>  
+    <property action="edit" group="Header" name="指定请求和响应遵循的缓存机制" title="Cache-Control" type="input" isSystem="false" desc="Cache-Control: no-cache">Cache-Control</property>  
+    <property action="edit" group="Header" name="表示是否需要持久连接。（HTTP 1.1默认进行持久连接）" title="Connection" type="input" isSystem="false" desc="Connection: close">Connection</property>  
+    <property action="edit" group="Header" name="请求的内容长度" title="Content-Length" type="input" isSystem="false" desc="Content-Length: 348">Content-Length</property>  
+    <property action="edit" group="Header" name="请求的与实体对应的MIME信息" title="Content-Type" type="input" isSystem="false" desc="Content-Type: application/x-www-form-urlencoded">Content-Type</property>  
+    <property action="edit" group="Header" name="请求发送的日期和时间" title="Date" type="input" isSystem="false" desc="Date: Tue, 15 Nov 2010 08:12:31 GMT">Date</property>  
+    <property action="edit" group="Header" name="请求的特定的服务器行为" title="Expect" type="input" isSystem="false" desc="Expect: 100-continue">Expect</property>  
+    <property action="edit" group="Header" name="发出请求的用户的Email" title="From" type="input" isSystem="false" desc="From: user@email.com">From</property>  
+    <property action="edit" group="Header" name="指定请求的服务器的域名和端口号" title="Host" type="input" isSystem="false" desc="Host: www.zcmhi.com">Host</property>  
+    <property action="edit" group="Header" name="只有请求内容与实体相匹配才有效" title="If-Match" type="input" isSystem="false" desc="If-Match: “737060cd8c284d8af7ad3082f209582d”">If-Match</property>  
+    <property action="edit" group="Header" name="如果请求的部分在指定时间之后被修改则请求成功，未被修改则返回304代码" title="If-Modified-Since" type="input" isSystem="false" desc="If-Modified-Since: Sat, 29 Oct 2010 19:43:31 GMT">If-Modified-Since</property>  
+    <property action="edit" group="Header" name="如果内容未改变返回304代码，参数为服务器先前发送的Etag，与服务器回应的Etag比较判断是否改变" title="If-None-Match" type="input" isSystem="false" desc="If-None-Match: “737060cd8c284d8af7ad3082f209582d”">If-None-Match</property>  
+    <property action="edit" group="Header" name="如果实体未改变，服务器发送客户端丢失的部分，否则发送整个实体。参数也为Etag" title="If-Range" type="input" isSystem="false" desc="If-Range: “737060cd8c284d8af7ad3082f209582d”">If-Range</property>  
+    <property action="edit" group="Header" name="只在实体在指定时间之后未被修改才请求成功" title="If-Unmodified-Since" type="input" isSystem="false" desc="If-Unmodified-Since: Sat, 29 Oct 2010 19:43:31 GMT">If-Unmodified-Since</property>  
+    <property action="edit" group="Header" name="限制信息通过代理和网关传送的时间" title="Max-Forwards" type="input" isSystem="false" desc="Max-Forwards: 10">Max-Forwards</property>  
+    <property action="edit" group="Header" name="用来包含实现特定的指令" title="Pragma" type="input" isSystem="false" desc="Pragma: no-cache">Pragma</property>  
+    <property action="edit" group="Header" name="连接到代理的授权证书" title="Proxy-Authorization" type="input" isSystem="false" desc="Proxy-Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==">Proxy-Authorization</property>  
+    <property action="edit" group="Header" name="只请求实体的一部分，指定范围" title="Range" type="input" isSystem="false" desc="Range: bytes=500-999">Range</property>  
+    <property action="edit" group="Header" name="先前网页的地址，当前请求网页紧随其后,即来路" title="Referer" type="input" isSystem="false" desc="Referer: http://www.zcmhi.com/archives/71.html">Referer</property>  
+    <property action="edit" group="Header" name="客户端愿意接受的传输编码，并通知服务器接受接受尾加头信息" title="TE" type="input" isSystem="false" desc="TE: trailers,deflate;q=0.5">TE</property>  
+    <property action="edit" group="Header" name="向服务器指定某种传输协议以便服务器进行转换（如果支持）" title="Upgrade" type="input" isSystem="false" desc="Upgrade: HTTP/2.0, SHTTP/1.3, IRC/6.9, RTA/x11">Upgrade</property>  
+    <property action="edit" group="Header" name="User-Agent的内容包含发出请求的用户信息" title="User-Agent" type="input" isSystem="false" desc="User-Agent: Mozilla/5.0 (Linux; X11)">User-Agent</property>  
+    <property action="edit" group="Header" name="通知中间网关或代理服务器地址，通信协议" title="Via" type="input" isSystem="false" desc="Via: 1.0 fred, 1.1 nowhere.com (Apache/1.1)">Via</property>  
+    <property action="edit" group="Header" name="关于消息实体的警告信息" title="Warning" type="input" isSystem="false" desc="Warn: 199 Miscellaneous warning">Warning</property>  
+    <property action="edit" group="发布" name="RS_SERVLET" title="发布" type="input" isSystem="false" desc="HTTP API参数" ref="">api</property>  
+    <property action="edit" group="导入CSV开关控制" name="importCSV" title="导入CSV开关控制" type="input" isSystem="false" desc="增加importCSV来控制导入csv功能是否展示" ref="">true</property> 
+  </properties>  
+  <allowStartup>true</allowStartup>  
+  <allowUpgradeByStore>true</allowUpgradeByStore>  
+  <depend versions="6.4" env="6.4.GA">_bpm.platform</depend>  
+  <modelAdministrator/>  
+  <installDate>2018-01-09 08:45:35</installDate>  
+  <productId/>  
+  <icon code="" color="#01c595"/> 
+</app>

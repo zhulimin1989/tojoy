@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件定位组件</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/mobile/location/js/console.m.ui.design.mobile.location.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+		<script>
+			var locationCenter=[];
+			var aMapKey = '<#aMapKey>';
+			//定义如下结构
+			var UIConfig = {
+				//获取UI组件的配置信息，由UI组件设置界面会调用
+				//该函数必须实现
+				getConfigJson : function() {
+					var data = {};
+					data.lnglan = $("#lnglan").prop("checked");
+					data.fineTuning = $("#fineTuning").prop("checked");
+					data.showMap = $("#showMap").prop("checked");
+					data.range = $("#range").val();
+					data.limitRange = $("#limitRange").prop("checked");
+					data.locationCenter=locationCenter;
+					if(data.limitRange){//如果开启了限制定位中心
+						if(!data.locationCenter || data.locationCenter.length === 0){//但是没有设置位置中心
+							$.simpleAlert('已经开启[限制定位范围]，请设置至少一个[定位中心]','warning');
+							return false;
+						}
+					}
+					var aMapKey = $('#aMapKey').val();
+					if (!aMapKey) {
+						$.simpleAlert('高德Key不允许为空', 'warning');
+						return false;
+					}else{
+						//保存key
+						var url = './jd?cmd=CONSOLE_M_UI_CONFIG_SAVE_AMAP_KEY&sid='+sessionId+'&aMapKey='+aMapKey;
+						awsui.ajax.post(url, {}, function (r) {
+							if (r['result'] == 'ok') {
+							}
+						});
+					}
+					//返回组件的配置的json格式，json数据根据需求进行定义
+					return awsui.encode(data);//一个字符串形式的json数据
+				},
+				//由于HTML页面的数据并不在Java代码中处理，需要该函数将组件的配置信息初始化到界面上
+				initConfigJson : function() {
+					if(componentSetting.locationCenter){
+						locationCenter = componentSetting.locationCenter;
+					}
+					if(locationCenter){
+						var html = '';
+						for(var i=0;i<locationCenter.length;i++){
+							html+='<tr>';
+							html+='		<td>'+locationCenter[i].address+'</td>';
+							html+='		<td>'+locationCenter[i].range+'</td>';
+							html+='		<td><button type="button" class="awsui-btn awsui-btn-icon" onclick="editCenter(this)"><i class="awsui-iconfont">&#xe636;</i></button><button type="button" class="awsui-btn awsui-btn-icon" onclick="deleteCenter(this)"><i class="awsui-iconfont">&#xe626;</i></button></td>';
+							html+='</tr>';
+						}
+						$('#rangeBody').append(html);
+					}
+					//根据实际需求处理表单内容
+					if(componentSetting.lnglan){
+						$("#lnglan").check("check");
+					}else{
+						$("#lnglan").check("uncheck");
+					}
+					if(componentSetting.fineTuning){
+						$("#fineTuning").check("check");
+						$("#range").prop("disabled", false);
+					}else{
+						$("#fineTuning").check("uncheck");
+						$("#range").prop("disabled", true);
+					}
+					if(componentSetting.showMap){
+						$("#showMap").check("check");
+						$("#fineTuningTable").show();
+					}else{
+						$("#showMap").check("uncheck");
+						$("#fineTuningTable").hide();
+					}
+					if(componentSetting.limitRange){
+						$("#limitRange").check("check");
+						$("#rangePanel").show();
+					}else{
+						$("#limitRange").check("uncheck");
+						$("#rangePanel").hide();
+					}
+					$("#range").val([componentSetting.range]).trigger("change");
+					//初始化高德key
+					if(aMapKey){
+						$('#aMapKey').val(aMapKey);
+					}
+				}
+			};
+			var map;
+			var loaded = false;
+			window.aMapLoaded = function () {
+				loaded=true;
+			};
+			$(function(){
+
+				var aMapKey = '<#aMapKey>';
+				if(!aMapKey){
+					$.simpleAlert('请在[AWS PaaS基础门户]设置[定位组件和省市县组件的高德Key]参数，否则组件无法正常使用','warning');
+				}
+				//加载高德
+				var aMapScript = document.createElement('script');
+				aMapScript.charset = 'utf-8';
+				aMapScript.src = 'https://webapi.amap.com/maps?v=2.0&key=' + aMapKey + '&callback=aMapLoaded&&plugin=AMap.ToolBar,AMap.Geocoder,AMap.Scale';
+				document.head.appendChild(aMapScript);
+
+				//初始化范围select2
+				var opt = {
+					width : 100,
+					data : [
+						{id:"100",text:"100米"},
+						{id:"200",text:"200米"},
+						{id:"500",text:"500米"},
+						{id:"1000",text:"1000米"},
+						{id:"2000",text:"2000米"},
+						{id:"5000",text:"5000米"}
+					],
+					minimumResultsForSearch:-1
+				};
+				if(componentSetting.fineTuning){
+					$("#range").select2($.extend({}, opt, {disabled:false}));
+				}else{
+					$("#range").select2($.extend({}, opt, {disabled:true}));
+				}
+				if(componentSetting.range) {
+					$("#range").val([componentSetting.range]).trigger("change");
+				}else{
+					$("#range").val(["100"]).trigger("change");
+				}
+				//显示地图开关
+				$("#showMap").on("ifClicked",function(){
+					if($(this).prop("checked")){
+						$("#fineTuningTable").hide();
+					} else {
+						$("#fineTuningTable").show();
+					}
+				});
+				//微调开关
+				$("#fineTuning").on("ifClicked",function(){
+					if($(this).prop("checked")){
+						$("#range").prop("disabled", true);
+					} else {
+						$("#range").prop("disabled", false);
+					}
+				});
+				//定位中心显示/隐藏
+				$("#limitRange").on("ifClicked",function(){
+					if($(this).prop("checked")){
+						$("#rangePanel").hide();
+					} else {
+						$("#rangePanel").show();
+
+					}
+					// parent.$("#DisplayFrame").height($("#frmMain").height() + 50); //
+				});
+				// parent.$("#DisplayFrame").height($("#frmMain").height() + 50); //
+				parent.$("#DisplayFrame").height($(window.parent.document).height() - 141);
+				try{
+					//应用只有只读权限
+					if(parent.isReadOnlyAppAuth){
+						$('#addRangeBtn').prop('disabled', true);
+						$('#rangeBody button').prop('disabled', true);
+					}
+				}catch (e) {
+
+				}
+			});
+			//新增定位中心
+			function addRange() {
+				if (!loaded) {
+					$.simpleAlert('正在加载地图资源，请稍后重试...');
+					return;
+				}
+				//默认100米
+				$('#rangeNumber').val(100);
+				$('#tipinput').val('');
+				$("#dialogRange").dialog({
+					width:$(window).width(),
+					height:$(window).height()-50,
+					closable:false,
+					buttons:[
+						{
+							text:'确定',cls:"blue",handler:function(){
+								if(dataAddress == ''){
+									$.simpleAlert('请选择位置');
+									return;
+								}
+								//校验范围
+								var rangeNumber = $('#rangeNumber').val();
+								if(rangeNumber == ''){
+									$.simpleAlert('请输入定位范围');
+									return;
+								}
+								if(!isNormalInteger(rangeNumber)){
+									$.simpleAlert('定位范围格式错误');
+									return;
+								}
+
+								//更新html
+								var html = '';
+								html+='<tr>';
+								html+='		<td>'+dataAddress+'</td>';
+								html+='		<td>'+rangeNumber+'</td>';
+								html+='		<td><button type="button" class="awsui-btn awsui-btn-icon" onclick="editCenter(this)"><i class="awsui-iconfont">&#xe636;</i></button><button type="button" class="awsui-btn awsui-btn-icon" onclick="deleteCenter(this)"><i class="awsui-iconfont">&#xe626;</i></button></td></td></td>';
+								html+='</tr>';
+								$('#rangeBody').append(html);
+								//存入内存值，以便保存
+								locationCenter.push({'address':dataAddress,'lanlat':dataLanlat,'range':rangeNumber})
+								$("#dialogRange").dialog('close');
+								try {
+									map && map.destroy();
+								} catch (e) {
+								}
+							}
+						},
+						{
+							text:'取消',handler:function(){
+								try {
+									map && map.destroy();
+								} catch (e) {
+								}
+								$("#dialogRange").dialog('close');
+							}
+						}
+					]
+				});
+				// parent.$("#DisplayFrame").height($("#frmMain").height() + 50); //
+				//创建高德地图对象
+				map = new AMap.Map("map", {
+					resizeEnable: true,
+					zoom: 13
+				});
+				var toolBar = new AMap.ToolBar({
+					position: {
+						top: '40px',
+						right: '6px'
+					}
+				});
+				map.addControl(toolBar);
+				var scale = new AMap.Scale();
+				map.addControl(scale);
+
+
+				var clickedMarkers = [];//点击地图的位置产生的marker
+				var infoWindow = new AMap.InfoWindow({offset: new AMap.Pixel(0, -30)});
+				var geocoder = new AMap.Geocoder({
+					// city: "010", //城市设为北京，默认：“全国”
+					// radius: 1000 //范围，默认：500
+					extensions: 'all'
+				});
+				map.on('click', function (e) {
+					geocoder.getAddress(e.lnglat, function (status, result) {
+						if (status === 'complete' && result.regeocode) {
+							var address = result.regeocode.formattedAddress;
+							//绘制marker
+							var marker = new AMap.Marker({
+								map: map,
+								position: e.lnglat
+							});
+							//放入数组，以便清除时使用
+							map.remove(clickedMarkers);
+							clickedMarkers = [];
+							clickedMarkers.push(marker);
+							map.setCenter(marker.getPosition());
+							infoWindow.setContent(createMarkerContent({name: '', address: address}));
+							infoWindow.open(map, e.lnglat);
+							dataAddress = address;
+							dataLanlat = [e.lnglat.lng,e.lnglat.lat];
+						} else {
+							console.error('根据经纬度查询地址失败')
+						}
+					});
+				});
+
+
+				//输入提示
+				var autoOptions = {
+					input: "tipinput"
+				};
+				var dataAddress = '';
+				var dataLanlat;
+				AMap.plugin(['AMap.PlaceSearch','AMap.AutoComplete'], function(){
+					var auto = new AMap.AutoComplete(autoOptions);
+					var placeSearch = new AMap.PlaceSearch({
+						map: map,
+						panel: "abc", // panel没用，充当僚机的，不然markerClick不触发！！！，想说一句高德垃圾！！
+					});  //构造地点查询类
+					auto.on("select", select);//注册监听，当选中某条记录时会触发
+					function select(e) {
+						placeSearch.setCity(e.poi.adcode);
+						placeSearch.search(e.poi.name);  //关键字查询查询
+						dataAddress = ''
+					}
+					placeSearch.on('markerClick',function(event){
+						var data = event.data;
+						dataAddress = data.cityname + data.adname + data.name;
+						dataLanlat = [data.location.lng, data.location.lat]
+					});
+				});
+			}
+			function createMarkerContent(poi) {  //信息窗体内容
+				var s = [];
+				s.push("<div style=\"text-align: center;font-weight: bold;font-size: 14px;margin-bottom: 2px;\">" + poi.name + "</div>");
+				// s.push("地址：" + district + poi.address);
+				s.push("<span style='display: inline-block;max-width:300px;'>地址：" + poi.address + "</span>");
+				return s.join("");
+			}
+			//校验正整数
+			function isNormalInteger(str) {
+				return /^\+?(0|[1-9]\d*)$/.test(str);
+			}
+			//编辑位置
+			function editCenter($this){
+				var i = $('#rangeBody tr').index($($this).parent('td').parent('tr'));
+				if (!loaded) {
+					$.simpleAlert('正在加载地图资源，请稍后重试...');
+					return;
+				}
+				$('#tipinput').val('');
+
+				$("#dialogRange").dialog({
+					width:$(window).width(),
+					height:$(window).height()-50,
+					closable:false,
+					buttons:[
+						{
+							text:'确定',cls:"blue",handler:function(){
+								if(dataAddress == ''){
+									$.simpleAlert('请选择位置');
+									return;
+								}
+								//校验范围
+								var rangeNumber = $('#rangeNumber').val();
+								if(rangeNumber == ''){
+									$.simpleAlert('请输入定位范围');
+									return;
+								}
+								if(!isNormalInteger(rangeNumber)){
+									$.simpleAlert('定位范围格式错误');
+									return;
+								}
+								//存入内存值，以便保存
+								locationCenter[i]={'address':dataAddress,'lanlat':dataLanlat,'range':rangeNumber};
+								//更新html
+								var html = '';
+								html+='<tr>';
+								html+='		<td>'+dataAddress+'</td>';
+								html+='		<td>'+rangeNumber+'</td>';
+								html+='		<td><button type="button" class="awsui-btn awsui-btn-icon" onclick="editCenter(this)"><i class="awsui-iconfont">&#xe636;</i></button><button type="button" class="awsui-btn awsui-btn-icon" onclick="deleteCenter(this)"><i class="awsui-iconfont">&#xe626;</i></button></td></td>';
+								html+='</tr>';
+								$('#rangeBody tr:eq('+i+')').replaceWith(html);
+								$("#dialogRange").dialog('close');
+								try {
+									map && map.destroy();
+								} catch (e) {
+								}
+							}
+						},
+						{
+							text:'取消',handler:function(){
+								try {
+									map && map.destroy();
+								} catch (e) {
+								}
+								$("#dialogRange").dialog('close');
+							}
+						}
+					]
+				});
+				//创建高德地图对象
+				map = new AMap.Map("map", {
+					resizeEnable: true,
+					zoom: 13,
+					center: locationCenter[i].lanlat
+				});
+				var toolBar = new AMap.ToolBar({
+					position: {
+						top: '40px',
+						right: '6px'
+					}
+				});
+				map.addControl(toolBar);
+				var scale = new AMap.Scale();
+				map.addControl(scale);
+
+
+				var clickedMarkers = [];//点击地图的位置产生的marker
+				var infoWindow = new AMap.InfoWindow({offset: new AMap.Pixel(0, -30)});
+				var geocoder = new AMap.Geocoder({
+					// city: "010", //城市设为北京，默认：“全国”
+					// radius: 1000 //范围，默认：500
+					extensions: 'all'
+				});
+				map.on('click', function (e) {
+					geocoder.getAddress(e.lnglat, function (status, result) {
+						if (status === 'complete' && result.regeocode) {
+							var address = result.regeocode.formattedAddress;
+							//绘制marker
+							var marker = new AMap.Marker({
+								map: map,
+								position: e.lnglat
+							});
+							//放入数组，以便清除时使用
+							map.remove(clickedMarkers);
+							clickedMarkers = [];
+							clickedMarkers.push(marker);
+							map.setCenter(marker.getPosition());
+							infoWindow.setContent(createMarkerContent({name: '', address: address}));
+							infoWindow.open(map, e.lnglat);
+							dataAddress = address;
+							dataLanlat = [e.lnglat.lng,e.lnglat.lat];
+						} else {
+							console.error('根据经纬度查询地址失败')
+						}
+					});
+				});
+
+				var marker = new AMap.Marker({
+					position: locationCenter[i].lanlat
+				});
+				marker.setMap(map);
+				//输入提示
+				var autoOptions = {
+					input: "tipinput"
+				};
+				var dataAddress = locationCenter[i].address;
+				var dataLanlat = locationCenter[i].lanlat;
+				AMap.plugin(['AMap.PlaceSearch','AMap.AutoComplete'], function(){
+					var auto = new AMap.AutoComplete(autoOptions);
+					var placeSearch = new AMap.PlaceSearch({
+						map: map,
+						panel: "abc", // panel没用，充当僚机的，不然markerClick不触发！！！，想说一句高德垃圾！！
+					});  //构造地点查询类
+					auto.on("select", select);//注册监听，当选中某条记录时会触发
+					function select(e) {
+						placeSearch.setCity(e.poi.adcode);
+						placeSearch.search(e.poi.name);  //关键字查询查询
+						dataAddress = ''
+					}
+					placeSearch.on('markerClick',function(event){
+						var data = event.data;
+						dataAddress = data.cityname + data.adname + data.name;
+						dataLanlat = [data.location.lng, data.location.lat]
+					});
+				});
+				$('#rangeNumber').val(locationCenter[i].range)
+			}
+			function deleteCenter($this){
+				var options = {
+					title : "提示",
+					content:"确认删除该地址吗？",
+					onConfirm: function(){
+						var i = $('#rangeBody tr').index($($this).parent('td').parent('tr'));
+						locationCenter.splice(i, 1);
+						$('#rangeBody tr:eq('+i+')').remove();
+					},
+					onCancel : function(){
+
+					}
+				};
+				$.confirm(options);
+			}
+		</script>
+	</head>
+	<body style="overflow: auto;">
+		<div id="abc" style="display:none;"></div>
+		<div title="定位中心" class="awsui-size-x-large awsui-hide" id="dialogRange">
+			<div id="map" style="width:100%;height:calc(100% - 50px)"></div>
+			<div id="myPageTop" style="position: absolute;top: 60px;right: 25px">
+				<input id="tipinput" type="text" placeholder="请输入搜索" class="awsui-input"/>
+			</div>
+			<div style="margin-top:10px;margin-left:10px;">
+				<div style="display:inline-block;position: relative; top: 5px;">定位范围</div>
+				<div style="display:inline-block;margin-left:20px;">
+					<div><input type="text" class="awsui-input" id="rangeNumber" value="500"/><span style="position: relative; top: 5px;left:5px;">米</span></div>
+					<!--<div>以定位中心为圆心设置定位半径</div>-->
+				</div>
+			</div>
+		</div>
+		<form id='frmMain' name='frmMain'>
+			<table style="width: 98%;border: 0px" id="urlSettingTable">
+				<tr>
+					<td style="width:140px;">
+						高德Key<img style="top:-2px;position: relative;margin-left: 5px;" src="../commons/img/help_16.png" awsui-qtip="AWS PaaS基础门户参数[定位组件和省市县组件的高德Key]的快捷设置">
+					</td>
+					<td>
+						<span class="required"><input id="aMapKey" type="text" class="awsui-input" style="width: calc(96% + 1px);"/></span>
+					</td>
+				</tr>
+				<tr>
+					<td>显示经纬度</td>
+					<td><input class="awsui-checkbox" id="lnglan" value="false" type="checkbox" ></td>
+				</tr>
+				<tr>
+					<td style="vertical-align: top;padding-top: 8px;">显示地图</td>
+					<td>
+						<input class="awsui-checkbox" id="showMap" value="false" type="checkbox"><span style="width:30px;display: inline-block;"></span>
+						<table id="fineTuningTable" style="width: 100%;border: 0px;display:none;" >
+							<tr>
+								<td>允许微调</td>
+								<td style="height:34px;"><input class="awsui-checkbox" id="fineTuning" value="false" type="checkbox"><span style="width:30px;display: inline-block;"></span><select id="range"></select></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td>限制定位范围</td>
+					<td><input class="awsui-checkbox" id="limitRange" value="false" type="checkbox" ></td>
+				</tr>
+			</table>
+			<div id="rangePanel" class="awsui-panel" style="display:none;">
+				<div class="awsui-panel-header awsui-align-center">
+					<span class="awsui-panel-header-title" style="width: calc(100% - 170px);">定位中心</span>
+					<!--width:144px;-->
+					<button type="button" class="awsui-btn" onclick="addRange()" style="width:144px;" id="addRangeBtn">新增定位中心</button>
+				</div>
+				<div class="awsui-panel-body">
+					<table class="awsui-table">
+						<thead>
+							<tr>
+								<th>位置</th>
+								<th>范围</th>
+								<th>操作</th>
+							</tr>
+						</thead>
+						<tbody id="rangeBody">
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style="width: 100%;">
+							<span style="color: green; ">/**</span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;* 定位后事件</span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;* </span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;* @param {String} boItemName 字段名</span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;* @param {String} longitude 经度</span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;* @param {String} latitude 纬度</span><br/>
+							<span style="color: green; ">&nbsp;&nbsp;*/</span><br/>
+							<span style="color: blue; ">function</span> <span style="font-weight:bold;">onLocationEvent</span>(<span style="font-style: italic;">boItemName, longitude, latitude</span>) {<br/>
+							<span style="color: green; ">&nbsp;&nbsp;//事件处理代码</span><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+		</form>
+	</body>
+</html>

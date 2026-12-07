@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>服务策略</title>
+<script type="text/javascript">
+	var id = '<#id>';
+	var properties = <#properties>;
+
+	function getProfile() {
+		var json = getFormData($("#frmMain"), ignorePropList);
+		return awsui.encode(json);
+	}
+	
+	function isValid(){
+		if (!checkInput([ "connectString" ], [ "连接信息" ])) {
+			return false;
+		}
+
+		return true;
+	}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+
+<form action="./w" method=post name=frmMain id = "frmMain">
+<!--<div class="awsui-toolbar fixed" style="display: none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+		<span class="separator"></span>
+		<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+</div>-->
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				<table style='width:100%'  class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>名称</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="txt"  value="<#name>">
+						</td>
+					</tr>
+				   <!--	<tr>
+				      <td class="awsui-ux-title">名称</td>
+				      <td><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>连接信息</span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="connectString" id="connectString" class ="txt"  value="<#connectString>" placeholder="示例：192.168.100.1:2181,192.168.100:2181,192.168.100.3:2181">
+						</td>
+					</tr>
+	       		   <!-- <tr>
+				      <td class="awsui-ux-title">连接信息</td>
+				      <td class="required"><input type="text"  name="connectString" id="connectString" class ="txt"  value="<#connectString>" placeholder="示例：192.168.100.1:2181,192.168.100:2181,192.168.100.3:2181"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>认证</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="authInfo" id="authInfo" class ="txt"  value="<#authInfo>" placeholder="示例：admin:123456">
+						</td>
+					</tr>
+	       		   <!-- <tr>
+				      <td class="awsui-ux-title">认证</td>
+				      <td><input type="text"  name="authInfo" id="authInfo" class ="txt"  value="<#authInfo>" placeholder="示例：admin:123456"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" name="desc" class ="txt" style='height:48px;'><#desc></textarea>
+						</td>
+					</tr>
+				   <!-- <tr>
+				      <td class="awsui-ux-title">描述</td>
+				      <td><textarea type="text"  id="desc" name="desc" class ="txt" style='height:48px;'><#desc></textarea></td>
+				    </tr>-->
+			    </table>
+			  </fieldset>
+	      </td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

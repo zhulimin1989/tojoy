@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>通知中心</title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.mousewheel.js"></script>
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	
+	<link type="text/css" rel="stylesheet" href="../apps/com.actionsoft.apps.notification/css/notification.css" />
+	<script>
+	var 无未读通知 = "<I18N#无未读通知>";
+	var 通知管理 = "<I18N#通知管理>";
+	var 无已读通知 = "<I18N#无已读通知>";
+	var 一键已读 = "<I18N#一键已读>";
+	var 加载更多 = "<I18N#加载更多>";
+	</script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.notification/js/notification.center.js"></script>
+	
+	<script type="text/javascript">
+		var sid = '<#sid>';
+		var initMessageId = '<#messageId>';
+	</script>
+</head>
+<body>
+	<div id="notificationCenterLayer" class="notification-container-outter">
+		<div class="notification-center-tabs">
+	  		<a tit="unread" class="active"><I18N#未读></a>
+		    <a tit="readed"><I18N#已读></a>
+		    <#notificationManager>
+	  	</div>
+   		<div class="notification-center-layer">
+   			<div id="notificationMessageLayer" class="notification-center-list-layer left">
+   			</div>
+   			<div id="notificationMessageDetailLayer" class="notification-center-list-layer center">
+   				<div id="notificationMessageDetailContainer" class="notification-detail-message-header-layer line">
+   				</div>
+   				<div id="notificationMessageContent" class="notification-detail-message-layer">
+   				</div>
+   			</div>
+   		</div>
+	</div>
+</body>
+</html>

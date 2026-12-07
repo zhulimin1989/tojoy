@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Welcome to AWSUI Index Page.</title>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript">
+var navtab;
+$(document).ready(function(){
+	$(window).layout({
+		left:{
+			target:"#left",
+			dragable:true,
+			title:"待分配列表",
+			afterDrag:function(width){
+				
+			}
+		},
+		right:{
+			target:"#right"
+		},
+		separater:{
+			target :"#layout-separater"
+		}
+		
+	});
+	$("#accordion").accordion({active:0});
+	navtab = awsui.tabs.init($("#awsui-tabs"),{contentPanel:$("#awsui-tabs-content")});
+	$("a[child-list]").bind("click",function(){
+			if ($(this).attr("todo") != null) {
+				$.simpleAlert("待实现，敬请期待...");
+				return;
+			}
+			openTab($(this));
+			$("a[child-list]").removeClass("current");
+			$(this).addClass("current");
+			if ($(this).attr("id") == "form_6") {
+				$("#awsui-tabs-bottom").show();
+				$(window).trigger("resize");
+			} else {
+				if ($("#awsui-tabs-bottom:visible")) {
+					$("#awsui-tabs-bottom").hide();
+					$(window).trigger("resize");
+				}
+			}
+		});
+		$(".ui-accordion-content").css("border-bottom","0px solid #c5c5c5");
+		$("a[child-list]:visible:first").trigger('click');
+	});
+	function openTab(obj) {
+		var id = obj.attr("id");
+		var url = obj.attr("url");
+		var title = obj.text();
+		var setting = {
+			item : {
+				index : id,
+				title : title,
+				index:"main"
+			},
+			contextMenu : true,
+			contextMenuTarget : "contextMenu1" 
+		};
+		if ($("#content").length<=0) {
+			var html = $(
+					"<iframe id='content' frameborder='0' index='"
+							+ id
+							+ "' height='100%' width='100%' class='awsui-layout-iframe' src='"
+							+ url + "'></iframe>").appendTo(
+					navtab.tabContentPanel);
+			navtab.addTab(setting);
+		}else
+		{
+			//更新内容
+			navtab.setTitle("main",title);
+			document.getElementById("content").src=url;
+		}
+		
+	}
+</script>
+</head>
+<body style='background-color:#FFF'>
+<div id="left">
+	<div id="accordion">
+		<a style='display:none' tit>待分配列表</a>
+		<div>
+			<#list>
+		</div>
+	</div>
+</div>
+<div id="layout-separater"></div>
+<div id="right">
+	<div id="awsui-tabs" class="awsui-tabs"></div>
+	<div id="awsui-tabs-content" class="awsui-tabs-panel"></div>
+</div>
+<ul id="contextMenu1" class="awsui-menu"></ul>
+</body>
+</html>

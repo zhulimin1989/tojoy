@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+l>
+<head>
+<title>URL Application</title>
+<meta HTTP-EQUIV="Content-Type" CONTENT="text/html;CHARSET=utf-8">
+<link rel=Stylesheet type='text/css' media=all href='../aws_css/public.css'>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<link rel="stylesheet" type="text/css" href="../aws_css/ext-all-patch.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/binddata.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript" src="../aws_js/leftMenu.js"></script>
+</head>
+<body leftmargin="5" topmargin="5">
+<form action="./message.wf" method=post name=frmMain>
+<iframe id=AWS_URLWindow name=AWS_URLWindow marginheight=0 marginwidth=0 frameborder="0" onload="initIFrame()" scrolling="no" width='100%' height='100%'></iframe>
+<br><br> 
+<div id=AWSSystemZone style='display:none'>
+<#Actionsoft>
+</div>
+<script language="JavaScript">
+	function initIFrame(){
+	//alert(document.all['AWS_URLWindow'].document.body.scrollHeight);
+		AWSSystemZone.style.display="";			
+		var hh=500;
+		if(document.all['AWS_URLWindow'].document.body.scrollHeight>hh){
+			hh=document.all['AWS_URLWindow'].document.body.scrollHeight;
+		}
+		document.all['AWS_URLWindow'].style.height=hh;		
+	}
+</script>
+</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

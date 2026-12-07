@@ -1,0 +1,105 @@
+		<script type="text/javascript">
+			var 存在 = "<I18N#存在>";
+			var 请选择 = "<I18N#请选择>";
+			var 默认该表单主表相同字段名单选 = "<I18N#默认该表单主表相同字段名单选>";
+			var 默认该表单子表首个相同字段名单选 = "<I18N#默认该表单子表首个相同字段名单选>";
+			var 默认该表单主表首个相同字段名单选 = "<I18N#默认该表单主表首个相同字段名单选>";
+			var 侧边栏宽度不允许为空 = "<I18N#侧边栏宽度不允许为空>";
+			var 侧边栏宽度必须为数字 = "<I18N#侧边栏宽度必须为数字>";
+			var 侧边栏宽度必须大于 = "<I18N#侧边栏宽度必须大于>";
+			var 关联字段不允许为空 = "<I18N#关联字段不允许为空>";
+			var 地址不允许为空 = "<I18N#地址不允许为空>";
+			var 表单模型不允许为空 = "<I18N#表单模型不允许为空>";
+			var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+		</script>
+		<style>
+			.awsui-select2-dropdown-height-formModelSel .select2-results > .select2-results__options {
+				height: 60px !important;
+				max-height: 60px !important;
+				overflow-y: auto;
+			}
+
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options {
+				max-height: 170px !important;
+			}
+		</style>
+<table style="width: 98%;border: 0px" id="urlSettingTable">
+	<tr >
+		<td width="90"><I18N#链接选项></td>
+		<td>
+			<input class="awsui-radio" name="hrefRadio" id="nothing" type="radio" checked>
+			<label class="awsui-radio-label" for="nothing"><I18N#无></label>
+			<input class="awsui-radio" name="hrefRadio" id="mainForm" type="radio" >
+			<label class="awsui-radio-label" for="mainForm"><I18N#主表单></label>
+			<input class="awsui-radio" name="hrefRadio" id="subForm" type="radio">
+			<label class="awsui-radio-label" for="subForm"><I18N#子表记录></label>
+			<input class="awsui-radio" name="hrefRadio" id="setUrl" type="radio">
+			<label class="awsui-radio-label" for="setUrl"><I18N#自定义>URL</label>
+		</td>
+	</tr>
+	<tr id="URLTr" style="display: none">
+		<td>URL<I18N#地址></td>
+		<td><span class="required"><input placeholder="<I18N#支持>@<I18N#公式>" type="text" class="awsui-input" id="URLValue" style="width: 98%"></span></td>
+	</tr>
+
+	<tr class="commontr">
+		<td><I18N#取值字段></td>
+		<td>
+			<span class="">
+				<div class="awsui-form-input" style="width: 102%;border: 0px;padding: 0px;">
+				<input style="width: 100%;" id="sourceField"  type="text" placeholder="<I18N#默认当前>$[<I18N#字段名>]，<I18N#支持>@<I18N#公式>"  class="awsui-input">
+			</div>
+			</span>
+		</td>
+	</tr>
+	<tr class="commontr">
+		<td><I18N#表单模型></td>
+		<td><span class="required"><select style="width: 102%;" id="formModelSel"></select></span></td>
+	</tr>
+	<tr class="commontr">
+		<td><I18N#关联字段></td>
+		<td><span class="required"><select style="width: 102%;" id="relateField" title="<I18N#默认该表单主表相同字段名单选>"></select></span></td>
+	</tr>
+	<tr class="commontr">
+		<td><I18N#表单状态></td>
+		<td>
+			<input class="awsui-radio" name="stateRadio" id="commonState" type="radio" checked>
+			<label class="awsui-radio-label" for="commonState"><I18N#常规></label>
+			<input class="awsui-radio" name="stateRadio" id="readState" type="radio">
+			<label class="awsui-radio-label" for="readState"><I18N#只读></label>
+			<input class="awsui-radio" name="stateRadio" id="editState" type="radio">
+			<label class="awsui-radio-label" for="editState"><I18N#可编辑></label>
+		</td>
+	</tr>
+	<tr class="windowpos">
+		<td><I18N#窗口位置></td>
+		<td>
+			<input class="awsui-radio" name="positionRadio" id="newWin" type="radio" checked>
+			<label class="awsui-radio-label" for="newWin"><I18N#新窗口></label>
+			<input class="awsui-radio" name="positionRadio" id="sideBarWin" type="radio">
+			<label class="awsui-radio-label" for="sideBarWin"><I18N#侧边栏></label>
+
+		</td>
+	</tr>
+	<tr id="sideBarParam" class="commontr">
+		<td><I18N#侧边栏标题></td>
+		<td>
+			<input style="width: 54%;" id="sideBarTitle" type="text" class="awsui-input">
+			<span class="required" style="display:inline-block;width:90px;float: right;"><input style="width: 100%;" id="sideBarWidth" maxlength="4" value="100%" title="<I18N#支持>100px；90%<I18N#格式>" type="text" class="awsui-input"></span>
+			<span style="float:right;display: inline-block;margin-top: 5px;width: 40px"><I18N#宽度></span>
+		</td>
+	</tr>
+</table>
+<script></script>
+<script  type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.common.url.setting.js"></script>
+		<style>
+			.awsui-form-input .CodeMirror-scroll {
+				overflow: scroll !important;
+				margin-bottom: -50px;
+				margin-right: -50px;
+				padding-bottom: 50px;
+				height: 100%;
+				outline: none;
+				position: relative;
+			}
+		</style>

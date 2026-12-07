@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>系统通知列表</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script src="../commons/js/awsui.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/systemnotification/console.common.addons.systemnotification.home.css">
+		<script src="../apps/_bpm.platform/js/systemnotification/console.common.addons.systemnotification.home.js"></script>
+		<script>
+			var 许可证过期提醒 = "<I18N#许可证过期提醒>";
+			var 请选择一个通知列表 = "<I18N#请选择一个通知列表>";
+			var 取消向 = "<I18N#取消向>";
+			var 通知列表发送许可证过期系统通知提醒 = "<I18N#通知列表发送许可证过期系统通知提醒>";
+			var 许可证过期将会向 = "<I18N#许可证过期将会向>";
+			var 通知列表人员发送系统通知提醒 = "<I18N#通知列表人员发送系统通知提醒>";
+			var 新建通知列表 = "<I18N#新建通知列表>";
+			var 已刷新 = "<I18N#已刷新>";
+			var 收起 = "<I18N#收起>";
+			var 请选择要删除的数据 = "<I18N#请选择要删除的数据>";
+			var 删除 = "<I18N#删除>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 关闭 = "<I18N#关闭>";
+		</script>
+	</head>
+	<body id="sysnotice_body">
+		<div class="sysnotice_title">
+			<div class="sysnotice_btns">
+				<div class="awsui-btn-group">
+					<button id="sysnotice_refresh" type="button" class="awsui-btn awsui-btn-icon">
+						<i class="awsui-iconfont">&#58999;</i>
+					</button>
+				</div>
+				<div class="awsui-btn-group">
+					<button id="sysnotice_create" type="button" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+						<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;<I18N#新建>
+					</button>
+					<button id="sysnotice_delete" type="button" class="awsui-btn awsui-btn-danger" style="display: none;">
+						<i class="awsui-iconfont" style="font-size: 13px;"><I18N#删除></i>
+					</button>
+				</div>
+			</div>
+			<div class="sysnotice_license">
+				<div><I18N#许可证过期提醒>
+					<select id="sysnotice_select_license"></select>
+				</div>
+			</div>
+			<div class="sysnotice_search">
+				<span class="awsui-input-wrapper">
+					<input id="sysnotice_searchText" type="text" class="awsui-input" placeholder="<I18N#按名称模糊搜索>" value=""/>
+					<!--<span class="awsui-input-suffix">
+						<i class="awsui-iconfont">&#59113;</i>
+					</span>-->
+				</span>
+			</div>
+		</div>
+		<div class="sysnotice_list">
+			<table id="sysnotice_list_table" class="awsui-table awsui-table-striped">
+				<thead>
+				<tr>
+					<th style="width:15px;">
+						<input class="awsui-checkbox" id="checkboxAll" value="" type="checkbox"/>
+					</th>
+					<th><I18N#名称></th>
+					<th><I18N#手机号码></th>
+					<th><I18N#邮件地址></th>
+					<th><I18N#企业微信></th>
+					<th><I18N#钉钉></th>
+					<th><I18N#飞书></th>
+					<!--<th>Webhook</th>-->
+					<th style="width: 130px;"><I18N#创建时间></th>
+				</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+			<table id="sysnotice_nocontent_table" class="awsui-table awsui-table-striped" style="display: none;width:100%;height:90%;">
+				<thead>
+				<tr>
+					<th style="width:15px;">
+						<input class="awsui-checkbox" id="checkboxAll1" value="" type="checkbox"/>
+					</th>
+					<th><I18N#名称></th>
+					<th><I18N#手机号码></th>
+					<th><I18N#邮件地址></th>
+					<th><I18N#企业微信></th>
+					<th><I18N#钉钉></th>
+					<th><I18N#飞书></th>
+					<!--<th>Webhook</th>-->
+					<th style="width: 130px;"><I18N#创建时间></th>
+				</tr>
+				</thead>
+				<tbody>
+					<tr style="height:100%;">
+						<td colspan="7" style="height:100%;border:0;">
+							<div id="nocontent" class="awsui-message-page" >
+								<div class="content">
+									<span class="icon" message-type="no_content"></span>
+									<span class="title"><I18N#无数据></span>
+								</div>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+		</div>
+		<input id="sid" type="hidden" value = "<#sid>"/>
+		<div id="dataJson" style="display: none;"><#jsonStr></div>
+		<div id="dataForlicense" style="display: none;"><#dataForlicense></div>
+	</body>
+</html>

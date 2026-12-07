@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>分配角色岗位</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.securityrole.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		<script type="text/javascript">
+		var pageLimit=2;
+		var countNum=<#countNumber>;
+		var pageNum=<#pageNumber>;
+		</script>
+	</head>
+	<body>
+		<form action="./w" method="post" name="frmMain">
+			<div class="awsui-toolbar fixed">
+				<div class="align-right" style="padding-right: 30px;">
+					<input type="text" id="roleName" name="roleName" class="txt" autocomplete="off" value='<#roleName>' placeholder="<I18N#输入角色岗位关键字按回车查询>">
+					<select id="roleGroupName" name="roleGroupName" class="awsui-select txt" style="width: 180px; height: 22px;">
+						<#options>
+					</select>
+				</div>
+			</div>
+			<div>
+				<table class="awsui-ux" width='100%'>
+					<tr>
+						<td>
+						<table class="table table-bordered" style="table-layout:fixed;">
+							<thead>
+								<tr>
+									<th style="width:7%;min-width:40px;max-width:40px"></th>
+									<th style="width:7%;min-width:40px;max-width:40px">
+									<input class="awsui-checkbox check-all" group="all1" id="all1" type="checkbox">
+									</th>
+									<th style="width:56%;min-width:30px;max-width:100px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"><I18N#角色岗位名称></th>
+									<th align="center" style="width:30%;min-width:30px;max-width:150px"><I18N#分类></th>
+								</tr>
+							</thead>
+							<tbody>
+								<#list>
+							</tbody>
+						</table></td>
+					</tr>
+				</table>
+			</div>
+			<div class="rolelist_pagination awsui-toolbar">
+				<div id="pagination"></div>
+			</div>
+			<br/>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=securityList>
+			<input type=hidden name=roleId>
+			<input type=hidden name=role_id>
+			<input type=hidden name=groupId value='<#groupId>'>
+		</form>
+	</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>数据集成中心</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<script type="text/javascript">
+	var sid = "<#sid>";
+	var AJAX_OK = "<#AJAX_OK>";
+	var isAdmin = <#isAdmin>;
+</script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.di.home.js"></script>
+<style type="text/css">
+h1 {
+	font-weight: bold;
+	font-size: 19px;
+	background-color: #ffffff;
+	font-family: Arial, Helvetica, Geneva, sans-serif;
+	color: #336699;
+}
+</style>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post name=frmMain id = frmMain>
+<div id="westPanel">
+    <div class="awsui-toolbar">
+        <a class="awsui-linkbutton awsui-qtip" id="refresh" awsui-qtip="text:'刷新'" onclick="refresh();"><img src="../apps/_bpm.platform/img/iae/refresh2.gif"/></a><a class="awsui-linkbutton awsui-qtip" id="add" awsui-qtip="text:'新建XBus集成库'" onclick="add();"><img src="../apps/_bpm.platform/img/model/add.gif"/></a><a class="awsui-linkbutton awsui-qtip" id="delete" awsui-qtip="text:'删除集成库、数据流程文件'" onclick="del();"><img src="../apps/_bpm.platform/img/model/Delete.gif"/></a><span class="separator"></span>
+        <a class="awsui-linkbutton awsui-qtip" style="padding:1px" id="sec" awsui-qtip="text:'授权XBus集成库的读写权限'" onclick="acSecurity();"><img src="../apps/_bpm.platform/img/iae/security.group.gif" /></a>
+    </div>
+	<ul id="xbus_tree"></ul>
+</div>
+	<div id="simple-layout-separater"></div>
+	<div id="tabList">
+		<div id="awsui-tabs"></div>
+		<div id="awsui-tabs-content" class="awsui-tabs-panel">
+			<div id = "welcome" index="welcome" class="awsui-layout-iframe">
+				<table   width = "96%" style = "margin-left:12px;margin-right:12px;margin-top:12px;" align = "center" cellpadding="0" cellspacing="0">
+					<tr><td><em><h1>欢迎使用XBus Web Console</h1></em><hr/></td></tr>
+				    <tr>
+				    	<td valign="top">
+						    <table border=0>
+							    <tr>
+							    	<td valign = "top">
+							    		<div style = "line-height: 1.5;">XBus为企业统一数据访问、转换提供可视化的工具，对确保准确的信息在企业内畅通无阻，可通过XBus Studio进行可视化数据集成建模，实现抽取、转换、过滤、合幵、装载、质量等常规数据加工。XBus Web Console是XBus的Web管理端，您可以利用这个Web工具对已发布的数据集成视图进行模拟运行，将数据集成视图发布成时时的Web Service</div>
+							    	</td>
+							    	<td align = "center" width = "50%"><img width = "385px" src='../apps/_bpm.platform/img/integration/xbus_welcome.png'></td>
+								</tr>
+						    </table>
+						    <br><hr/>
+				    	<td>
+				    </tr>
+			    </table>
+			</div>
+		</div>
+	</div>
+	<input type=hidden name=sid id = sid value="<#sid>"/>
+	<input type=hidden name=cmd id = cmd value=""/>
+	<ul id="contextMenu1" class="awsui-contextmenu"></ul>
+    <div id="new-lib" title="新建库" style="width:280px;height:180px;display:none;" id="dialog-normal" class="awsui-dialog ui-draggable">
+		<div id="content"  class="dlg-content  awsui-ux" style="height:75px;">
+			<div style="margin: 10px;">集成库名称：<input type="text" id="libName" onkeypress='if(event.keyCode==13){return false}' class='txt' style='width:60px;'></div>
+		</div>
+		<div class="dialog-button-wrap" style="text-align:right">
+			<div class="dlg-button">
+				<button type="button" onclick="ok();" class="button blue">确定</button>
+				<button type="button" class="button " onclick="quit();">取消</button>
+			</div>
+		</div>
+    </div>
+	<div id="new-ac" title="XBUS授权" style="width:600px;height:400px;display:none;">
+	 <iframe name="content" id="content"  frameborder=0 style="width:100%;height:90%;"   src=''></iframe>
+    </div>
+</form>
+</body>
+</html>

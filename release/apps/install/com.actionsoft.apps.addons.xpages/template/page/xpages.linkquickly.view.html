@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>xpages</title>
+    <script>
+
+    </script>
+    <!-- JQuery -->
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+    <!-- AWS UI -->
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.sortable.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.addons.xpages/css/xpages.linkquickly.css">
+    <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.xpages/lib/ellipsis/jquery.ellipsis.js"></script>
+    <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.xpages/js/xpages.linkquickly.view.js"></script>
+
+
+    <script type="text/javascript">
+        var sid = "<#sid>";
+        var groupKey = "<#groupKey>";
+        var viewtype = "<#viewType>";
+        var isAllowAdd = "<#isAllowAdd>";
+        var isAdmin = "<#isAdmin>";
+        var navData = <#navData>;
+        var linkquicklys = <#datas>;
+    </script>
+	<script>
+		var 添加链接="<I18N#添加链接>";
+		var 链接名称="<I18N#链接名称>";
+		var 链接地址="<I18N#链接地址>";
+		var 不允许为空="<I18N#不允许为空>";
+		var 名称不能超过200个字符="<I18N#名称不能超过200个字符>";
+
+	</script>
+</head>
+<body>
+<div id = "fullsearch-result" style='width:100%;margin: 0 auto;'>
+    <div class="apps_group">
+        <div class="app_item">
+            <div class="awsui-iconfont" style="position: absolute;top:10px;font-size:16px;color:#E8574E">&#xe61c;</div>
+            <div class="app_icon">
+                <img src="../apps/com.actionsoft.apps.taskmgt/img/icon64.png"/>
+            </div>
+            <div class="app_name">任务任务1</div>
+        </div>
+        <div class="setting">
+            <div id="settingbtn" class="settingicon awsui-iconfont" style="position: absolute;top:10px;font-size:15px;color:#E8574E">&#xe726;</div>
+        </div>
+    </div>
+    <div class="link-list">
+        <dl class="link-dl">
+            <dd class="link-item">
+                <span class="link-span">
+                    <a>11111111</a>
+                </span>
+            </dd>
+        </dl>
+
+    </div>
+    <div class="link-add-span" style="display: none;">
+        <div id = "orderLinkCard" class="awsui-iconfont" onclick="openOrderLinkCard()"  awsui-qtip="<I18N#编辑>" style="cursor:pointer;position: fixed;bottom:-4px;right:45px;z-index:10; font-size:21px;color:#cccccc">&#58934</div>
+        <div id="settingbtn2" class="settingicon awsui-iconfont"  awsui-qtip="<I18N#添加>" style="line-height: 38px;font-size:19px;color:#cccccc">&#xe726;</div>
+        <div id = "closeOrderLinkCard" class="awsui-iconfont" onclick="closeOrderLinkCard()"  awsui-qtip="<I18N#关闭编辑>" style="display:none;background-color:#ffffff;cursor:pointer;position: fixed;bottom:-5px;right:10px;z-index:10; font-size:19px;color:#cccccc">&#58927;</div>
+    </div>
+  <!--  <div class="no-taskinstance" style="position: absolute;top: 50%;left: 50%; transform: translate(-50%,-50%);text-align: center;"><br>
+        <img class="apps-no-record-img" src="../apps/com.actionsoft.apps.addons.xpages/img/xpages-no-config.png" width="100" height="100">
+        <div class="apps-no-record-txt">&nbsp;暂未配置内容</div>
+    </div>-->
+    <div class="no-taskinstance awsui-message-page">
+        <div class="content">
+            <span class="icon" message-type="no_content"></span>
+            <span class="title"><I18N#暂无数据></span>
+        </div>
+    </div>
+</div>
+<div id="userConfigPanel" style="display: none;">
+    <div class="uploadDlgContent">
+        <table class="awsui-ux" style=" border-collapse:   separate;   border-spacing:   10px; ">
+            <tr>
+                <td class='awsui-ux-title'>链接名称</td>
+                <td class="required"><select id="linkName"></select></td>
+            </tr>
+            <tr>
+                <td class='awsui-ux-title'>链接地址</td>
+                <td class="required"><input id="linkUrl" class="awsui-textbox" value='' style="width: 250px;"/></td>
+            </tr>
+            <tr>
+                <td class='awsui-ux-title'>打开方式</td>
+                <td><select id="linkTarget"></select></td>
+            </tr>
+            <tr id="linkQuicklyACtr" style="display: none;">
+                <td class='awsui-ux-title'>授权</td>
+                <td><div id="mylinkAC" class="awsui-iconfont" style="font-size:14px;color:#E8574E;cursor:pointer;">&#59212;</div></td>
+            </tr>
+            <tr>
+                <td class='awsui-ux-title'>链接图标</td>
+                <td><input id="linkIconUrl" class="awsui-textbox" value='' style="width: 250px;"/></td>
+            </tr>
+        </table>
+        <input type="hidden" id="linkType" value=""/>
+        <input type="hidden" id="link_id" value=""/>
+    </div>
+    <div id="homeSettingBtn" style="display: inline-block; position: absolute;width: 220px; right: 7px; bottom: 5px; text-align: center; ">
+        <span id="homeSetting_ok" class="button blue"><I18N#确定></span>
+        <span id="homeSetting_cancle" class="button"><I18N#取消></span>
+    </div>
+</div>
+
+</body>
+</html>

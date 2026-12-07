@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件团队</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						var sid = '<#sid>'//全局变量
+						var comteamArr = <#comteamArr>;
+						var preteamArr = <#preteamArr>;
+						var boItemName = '<#boItemName>';
+						var config = <#config>;
+						var boItemValue = '<#boItemValue>';
+			            var isMobile = '<#isMobile>';
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<!--目前使用MUI框架-->
+		<link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>
+		<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css' />
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/team/css/console.m.ui.design.dict.team.css">
+		<!--配色方案-->
+		<link rel='stylesheet' id='schemeCss' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css?v=1470728339258'  name='schemeCss'/>
+	    <link type='text/css' rel='stylesheet' id='themeCss' href='../apps/_bpm.platform/css/theme/theme_m.css?v=1470728339086' name='themeCss'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/team/js/console.m.ui.design.dict.teamdialog.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/mui/js/mui.all.min.js"></script>
+		<style>
+			table>td {
+				padding: 12px 8px 8px 8px !important;
+			}
+		body{
+		  font-size:15px;
+		 
+		}
+		 .title{
+			height:30px;
+			line-height:30px;
+			background:#e6e6e6;
+			width:100%;
+			padding-left:16px;
+		}
+		.mobile-team-show .title>td{
+			padding-left:12px;
+			padding-right:5px;
+		}
+		.mobile-team-show .col_chk{
+		  float:right;
+		}
+		
+		.mui-team-a{
+		  margin:-11px 20px -11px -15px !important;
+		}
+		.mui-team-chk{
+		  right:11px !important;
+		}
+		.mui-team-empcont{
+		 margin:0 0 0 -27px !important;
+		 display:block !important;
+		}
+		.common-mui-ul>li{
+		  padding:0px 15px !important;
+		}
+	
+		.mui-team-empcont>li span{
+		   display:inline-block;
+		   margin-right:20px;
+		   max-width: 80%;
+           overflow: hidden;
+           text-overflow: ellipsis;
+           white-space: nowrap;
+		}
+		
+		#content .mui-scroll-wrapper{
+		  position:absolute !important;
+		}
+		.mui-team-list>.mui-table-view-cell:after{
+		   height:0px !important;
+		}
+		.mui-team-list .mui-table-view-cell.mui-active{
+		  background-color:#fff;
+		}
+		.mui-team-rad{
+		  right:11px !important;
+		}
+		.mui-team-a.mui-active,.mui-team-list.mui-active {
+		  background-color:#fff !important;
+		}
+		</style>
+		<script>
+		$(document).ready(function() {
+		   //滚动定位
+		    var winhei = $(window).height()-42;
+		   $('.mui-scroll-wrapper').css('height', winhei+'px');
+            var gsoptions = {
+	    		 scrollY: true, //是否竖向滚动
+	    		 scrollX: false, //是否横向滚动
+	    		 startX: 0, //初始化时滚动至x
+	    		 startY: 0, //初始化时滚动至y
+	    		 indicators: false, //是否显示滚动条
+	    		 deceleration:0.0006, //阻尼系数,系数越小滑动越灵敏
+	    		 bounce: true, //是否启用回弹
+    		}
+            mui('.mui-scroll-wrapper').scroll(gsoptions);
+		});
+		</script>
+	</head>
+	<body style="overflow:auto;" id='content'>
+	 <input type="hidden" value="<#sid>" id="sid" name='sid'/>
+	 <div class='mui-scroll-wrapper'>
+	 <div class='mui-scroll'>
+	 <div style='position:relative;' id='commonTable' >
+	    <div class='title'><span>公共群组</span></div>
+	    <ul class="mui-table-view common-mui-ul ">
+          <#comMobilehtml>
+           </ul>
+	 </div>
+	 <div  style='position:relative;' id='personTable'>
+	    <div class='title'><span>私人群组</span></div>
+	    <ul class="mui-table-view common-mui-ul">
+	    	 <#preMobilehtml>
+	    </ul>
+	    </div>
+	  </div>
+     </div>
+	</body>
+</html>
+

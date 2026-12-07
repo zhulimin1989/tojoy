@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 已存在 = "<I18N#已存在>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 表单名称不能为空 = "<I18N#表单名称不能为空>";
+			var 已经存在配置 = "<I18N#已经存在配置>";
+			var Excel模板名称 = "<I18N#Excel模板名称>";
+			var Excel模板名称不能为空 = "<I18N#Excel模板名称不能为空>";
+			var 新增导入 = "<I18N#新增导入>";
+			var 更新导入 = "<I18N#更新导入>";
+			var 最大行数 = "<I18N#最大行数>";
+			var 最大行数不能为空 = "<I18N#最大行数不能为空>";
+			var 必须导入 = "<I18N#必须导入>";
+			var 初始流程状态 = "<I18N#初始流程状态>";
+			var 首节点待办 = "<I18N#首节点待办>";
+			var 归档结束 = "<I18N#归档结束>";
+			var 仅导入数据 = "<I18N#仅导入数据>";
+			var 可维护管理 = "<I18N#可维护管理>";
+			var 是否允许更新结束流程的数据 = "<I18N#是否允许更新结束流程的数据>";
+			var Java事件 = "<I18N#Java事件>";
+			var Java类名 = "<I18N#Java类名>";
+			var 事件类型 = "<I18N#事件类型>";
+			var 注册 = "<I18N#注册>";
+			var 校验事件 = "<I18N#校验事件>";
+			var 导入前事件 = "<I18N#导入前事件>";
+			var 导入后事件 = "<I18N#导入后事件>";
+			var Java类名不允许为空 = "<I18N#Java类名不允许为空>";
+			var Java类名格式不正确 = "<I18N#Java类名格式不正确>";
+			var 事件类型不允许为空 = "<I18N#事件类型不允许为空>";
+			var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 请选择要删除的行 = "<I18N#请选择要删除的行>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+			var 关键字段 = "<I18N#关键字段>";
+			var 列名 = "<I18N#列名>";
+			var 模板列名称 = "<I18N#模板列名称>";
+			var 已经存在 = "<I18N#已经存在>";
+			var 最大行数必须在 = "<I18N#最大行数必须在>";
+			var 范围内 = "<I18N#范围内>";
+			var 最大行数必须是数字 = "<I18N#最大行数必须是数字>";
+			var 关键字段不能为空 = "<I18N#关键字段不能为空>";
+			var Excel模板列名称 = "<I18N#Excel模板列名称>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Design Toolbar</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script src="../commons/js/jquery/scripts/jQueryUI/jquery-ui.min.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.import.config.js"></script>
+		<script type="text/javascript">
+            var formListData = <#formListData>;
+			var processGroupName = '<#processGroupName>';
+			var processGroupId = '<#processGroupId>';
+			var appId = '<#appId>';
+			var config = <#config>;
+			var engineType = <#engineType>;
+			var processDefData = <#processDefData>;
+			var processDefId = '<#processDefId>';
+			var btnName = '<#btnName>';
+		</script>
+		<style>
+           .main{
+			   padding:10px ;
+		   }
+			#addform{
+				margin-left:10px;
+				cursor:pointer;
+			}
+			.formconfiggroup{
+			    border: 1px solid #dddddd;
+			    margin: 10px 0px 5px 0px;
+			    margin-top: 10px;
+			    position: relative;
+			    min-height: 110px;
+				padding:4px;
+			}
+			.formname{
+                font-weight:bold;
+				font-size:14px;
+			}
+			.excelshowname{
+				width:150px;
+			}
+			.label{
+				display:inline-block;
+				height:28px;
+				line-height:28px;
+				margin-right:20px;
+			}
+			.labelmarginleft{
+				margin-left:20px;
+			}
+			.baseitem{
+				float:left;
+				margin:5px 5px;
+				height:28px;
+			}
+			.maxrow{
+				width:60px;
+			}
+		    .formbase:after{
+			    content:".";
+			    clear:both;
+			    display:block;
+			    height:0;
+			    overflow:hidden;
+			    visibility:hidden;
+		    }
+			.formjavaevent{
+				padding:10px;
+			}
+			.javaeventclass{
+				width:90%;
+			}
+		    .eventlist{
+				width:100%;
+		    }
+		</style>
+	</head>
+	<body>
+	    <div class = 'main'>
+			<div style="height:30px;">
+			<span class="label" style="margin-right:16px;"><I18N#按钮名称></span><span class="required"></span> <input style="width:190px;" value = "<#btnName>"tip="按钮名称不能为空" class="txt btnname configinput" value="">
+			</div>
+			<span id = "processListspan" style="display:none;"><span class="label"><I18N#流程名称></span><select id="processList" ></select></span><span class="labelmarginleft label"><I18N#表单名称></span><select id="formlist"></select><img id="addform" src="../commons/img/add1_16.png">
+			<div class="formconfigmain">
+
+			</div>
+		</div>
+		<input type="hidden" id="sid" name="sid" value='<#sid>'/>
+		<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+		<div title="<I18N#选择BO表>" style="width:300px;display:none;" id="selectbo">
+			<span class="label"<I18N#BO表></span><select id="bolist"></select>
+		</div>
+		<div id="addItem_Dialog" style="width:430px;display:none;" title='<I18N#添加字段>'>
+			<table class="awsui-ux" >
+				<tbody>
+				<tr>
+					<td>
+						<table class="table table-thin table-hover">
+							<thead>
+							<tr>
+								<th class="selectall" style="padding: 6px;width:7%">
+									<input name="all" id="allc"  type="checkbox" class="awsui-checkboxtr"/>
+								</th>
+								<th style="padding: 6px 6px 6px 3px;text-align: left;"><I18N#列名></th>
+								<th style="padding: 6px 6px 6px 3px;text-align: left;"><I18N#显示名称></th>
+							</tr>
+							</thead>
+							<tbody id="addItemTb"></tbody>
+						</table></td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+		<div title="说明示例" style="display:none;z-index:999999" id="showUseInfo">
+			<div id='content' style='overflow:auto;padding: 11px'>
+				<div id="ideValidateImportEvent" example="true"  align="left" class="java">
+					<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+						<tr>
+							<!-- start source code -->
+							<td nowrap="nowrap" valign="top" align="left">
+								<code>
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.util.Map;</font>
+									<br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowValidateImport;</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#3f5fbf">/**</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#导入前校验事件></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">bo <I18N#导入的一行数据></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">boName&nbsp;<I18N#导入的表></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">errorMsg&nbsp;<I18N#错误信息存放，key 错误字段 value 错误信息></font>
+									<br />
+									<font color="#ffffff"> </font><font color="#3f5fbf">* </font><font color="#7f9fbf">@param </font><font color="#3f5fbf">type <I18N#导入类型，add 新增 update 更新></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf">修改好的bo&nbsp;<I18N#返回null 代表忽略该条数据>&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须继承类>&nbsp;com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowValidateImport&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+									<br />
+									<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowValidateEvent&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">DataWindowValidateImport&nbsp;</font><font color="#000000">{</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">BO&nbsp;excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;BO bo, String boName, Map<String, String> errorMsg,String type,Map<String,Object> extendParams</font><font color="#000000">)&nbsp;{</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">!</font><font color="#2a00ff">&#34;admin&#34;</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#000000">bo.getString(<font color="#2a00ff">&#34;uid&#34;</font>)</font><font color="#000000">))&nbsp;{</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">map.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;uid&#34;</font><font color="#000000">,&nbsp;<font color="#2a00ff">&#34;uid必须是admin&#34;</font>)</font><font color="#000000">;</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">bo.set("username","管理员");//可以直接修改bo的值</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">bo;</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#000000">}</font>
+								</code></td>
+						</tr>
+					</table>
+				</div>
+				<div id="ideBeforeImportEvent" example="true"  align="left" class="java">
+					<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+						<tr>
+							<!-- start source code -->
+							<td nowrap="nowrap" valign="top" align="left">
+								<code>
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowBeforeImport;</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#3f5fbf">/**</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#导入前事件></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">processDefId <I18N#流程定义id></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">formDefId&nbsp;<I18N#表单定义id></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">importModels&nbsp;<I18N#导入的数据></font>
+									<br />
+									<font color="#ffffff"> </font><font color="#3f5fbf">* </font><font color="#7f9fbf">@param </font><font color="#3f5fbf">type <I18N#导入类型，add 新增 update 更新></font>
+									<br />
+									<font color="#ffffff"> </font><font color="#3f5fbf">* </font><font color="#7f9fbf">@param </font><font color="#3f5fbf">extendParams <I18N#预留扩展参数></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf">true/false&nbsp;<I18N#返回false 阻止导入>&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须继承类>&nbsp;com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowBeforeImport&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+									<br />
+									<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowImportBeforeEvent&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">DataWindowBeforeImport&nbsp;</font><font color="#000000">{</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">boolean&nbsp;excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;String processDefId, String formDefId, List<ImportModel> importModels,String type,Map<String,Object> extendParams</font><font color="#000000">)&nbsp;{</font>
+									<br />
+
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">true;</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#000000">}</font>
+								</code></td>
+						</tr>
+					</table>
+				</div>
+				<div id="ideAfterImportEvent" example="true"  align="left" class="java">
+					<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+						<tr>
+							<!-- start source code -->
+							<td nowrap="nowrap" valign="top" align="left">
+								<code>
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowAfterImport;</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#3f5fbf">/**</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#导入后事件></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">processDefId <I18N#流程定义id></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">formDefId&nbsp;<I18N#表单定义id></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">importModels&nbsp;<I18N#导入的数据></font>
+									<br />
+									<font color="#ffffff"> </font><font color="#3f5fbf">* </font><font color="#7f9fbf">@param </font><font color="#3f5fbf">type <I18N#导入类型，add 新增 update 更新></font>
+									<br />
+									<font color="#ffffff"> </font><font color="#3f5fbf">* </font><font color="#7f9fbf">@param </font><font color="#3f5fbf">extendParams <I18N#预留扩展参数></font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须继承类>&nbsp;com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowAfterImport&nbsp;</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*</font>
+									<br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+									<br />
+									<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowImportAfterEvent&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">DataWindowAfterImport&nbsp;</font><font color="#000000">{</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">void&nbsp;excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;String processDefId, String formDefId, List<ImportModel> importModels,String type,Map<String,Object> extendParams</font><font color="#000000">)&nbsp;{</font>
+									<br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+									<br />
+									<font color="#ffffff"></font>
+									<br />
+									<font color="#000000">}</font>
+								</code></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

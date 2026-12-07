@@ -1,0 +1,200 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<script type="text/javascript">
+		var 收起条件区 = "<I18N#收起条件区>";
+		var 展开条件区 = "<I18N#展开条件区>";
+		var 正在查询 = "<I18N#正在查询>";
+		var 认领人 = "<I18N#认领人>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 分配成功 = "<I18N#分配成功>";
+		var 分配任务 = "<I18N#分配任务>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 流程跟踪 = "<I18N#流程跟踪>";
+		var 点击查看流程图 = "<I18N#点击查看流程图>";
+		var nodata = '<I18N#无数据>';
+	</script>
+	<meta http-equiv= "Content-Type" content= "text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+	<link rel="stylesheet" href="../commons/css/instance-runtime-icons.css">
+		<script type="text/javascript">
+		$(function(){
+			$('#content_container').height($(window).height() - $('#content_container').offset().top - 40);
+			$("#innerTableNoData").height($("#content_container").height() - $("#claimInstListTable").outerHeight(true));
+		});
+	</script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link rel="stylesheet" href="../commons/css/instance-worklist-icons.css">
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.list.util.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/datepicker/aws.datepicker-zh-CN.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.userclaimtask.inst.list.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.list.css'/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/fixedHeader/jquery.fixedheadertable.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/js/jquery/scripts/fixedHeader/defaultTheme.css'/>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+
+	<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+	<script src="../apps/_bpm.platform/js/prm/console.prm.list.pagination.js"></script>
+	<script>
+		var iobd = '<#iobd>';
+		var ioc = '<#ioc>';
+		var ior = '<#ior>';
+		var ios = '<#ios>';
+		var isIOBD = '<#isIOBD>';
+		var isIOR = '<#isIOR>';
+		var isIOS = '<#isIOS>';
+		var isIOC = '<#isIOC>';
+	</script>
+</head>
+<body onresize="resizeWin()" style="overflow-x:auto;overflow-y: hidden">
+<form id="frmMain" name="frmMain" method="post" action="./w" >
+	<div style="width: 100%;">
+		<table width="100%">
+			<tr>
+				<td style="padding-left: 8px;">
+					<input id="barTitle" type="text" class="txt" placeholder="<I18N#请输入标题>..." style="width:45%;"/>
+				</td><td>
+			</tr>
+		</table>
+	</div>
+	<div id="searchDiv">
+		<table id="claimInstSearchConTable" class="awsui-ux searchTable" style="width: 805px;padding: 10px 37px 10px 1px;">
+			<tr>
+				<td class="awsui-ux-title"><I18N#流程实例></td>
+				<td>
+					<input type='text' name='processInstId'  id="processInstId" class="awsui-textbox">
+				</td>
+				<td class="awsui-ux-title"><I18N#任务标题></td>
+				<td>
+					<input type='text' name='title'  id="title" class="awsui-textbox">
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#任务实例状态></td>
+				<td><label for="controlState">
+					<select name="controlState" id="controlState"  class="awsui-select" style="width: 269px;">
+						<option value=""><I18N#全部></option>
+						<option value="active"><I18N#活动></option>
+						<option value="suspend"><I18N#挂起></option>
+						<option value="error"><I18N#出错></option>
+					</select> </label>
+				</td>
+				<td class="awsui-ux-title"><I18N#任务发起者></td>
+				<td>
+					<input type='text' name='owner'  id="owner"  class="awsui-textbox">
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iobdN></td>
+				<td>
+					<select name="iobd" id="iobd" class="awsui-select" style="width: 269px;">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><#iocN></td>
+				<td >
+					<select name="ioc" id="ioc" class="awsui-select" style="width: 269px;">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iorN></td>
+				<td>
+					<select name="ior" id="ior" class="awsui-select" style="width: 269px;">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><#iosN></td>
+				<td >
+					<select name="ios" id="ios" class="awsui-select" style="width: 269px;">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#开始日期></td>
+				<td><div id='datePicker'></div>
+					<input type="hidden" name="dateInterval" id="dateInterval"/>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="4" style="text-align:right">
+					<button type="button" class="button blue" onclick="search();return false;" >
+						<I18N#确定>
+					</button>
+					<button type="button" class="button" onclick="resetCondition()" style="margin-right: -8px">
+						<I18N#重置>
+					</button></td>
+			</tr>
+		</table>
+	</div>
+	<#sid>
+	<input type="hidden" id="treeNodeId" />
+	<input type="hidden" id="groupstylevalue" name="groupstylevalue"  value="">
+	<input type="hidden" name="groupstyle" value=0>
+	<input type="hidden" id="mail_target" name="mail_target"  value="">
+	<input type="hidden" id="cmd" name="cmd"  value=""/>
+	<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+</form>
+<div id="main_list" class="radius3" style="border: 0px solid #EBEBEB;" >
+	<div id="treePath" class="radius3" style="overflow: auto;border: 1px none gray;margin-bottom: 1px; font-size: 15px;color: gray;background-color: #ebebeb;padding: 2px 5px;">
+		<I18N#流程库>
+	</div>
+	<div id="content_container" style="overflow: auto">
+		<table id="claimInstListTable" width="100%" border="0" cellspacing="0" cellpadding="0" class="content_layout item_list" style="table-layout: fixed">
+			<col >
+			<col width="200">
+			<col width="320">
+			<thead>
+			<tr class="header" height="28">
+				<td class="title"><I18N#标题></td>
+				<td class="createTime"><I18N#创建时间></td>
+				<td class="operate" style="white-space:nowrap"><I18N#操作></td>
+			</tr>
+			<tr id='tr1'><td colspan='3'>
+					<div class="awsui-message-page"  id="innerTableNoData">
+						    <div class="content">
+						        <span class="icon" message-type="no_content"></span>
+						        <div class="title" style='width:100%;padding-left:0px;' id='titleDIV'><I18N#未查询></div>
+						    </div>
+					</div>
+			</td></tr>
+			</thead>
+			<tbody></tbody>
+			<tfoot></tfoot>
+		</table>
+	</div>
+	<div id="table-bottom">
+		<div id="Pagination"></div>
+	</div>
+</div>
+<!--分配窗口-->
+<div id="taskClaimDialog" style="width:350px;display:none" title='<I18N#分配任务>'>
+	<table id="processReactiveTable" class="awsui-ux" >
+		<tr>
+			<td class="awsui-ux-title"><I18N#分配给></td>
+			<td>
+					 <span id="claimUserSapn" class="required">
+						<input type="text" id="claimUser" name="claimUser" class="awsui-input" />
+					 </span>
+					 <span id="claimUserMultipleSapn" class="required" style="display: none;">
+						<input type="text" id="claimUserMultiple" name="claimUserMultiple" class="awsui-input"/>
+					 </span>
+			</td>
+		</tr>
+	</table>
+</div>
+<!-- 跟踪窗口 -->
+<div id="trackDialog" style="width:90%;height:90%;display:none;" title='<I18N#流程跟踪>'>
+	<iframe id="trackFrame" frameborder="0" width="100%" height="90%"></iframe>
+</div>
+<div id="popbox" class="awsui-popbox" style="overflow-y: auto">
+	<div style="margin:20px"></div>
+</div>
+</body>
+</html>

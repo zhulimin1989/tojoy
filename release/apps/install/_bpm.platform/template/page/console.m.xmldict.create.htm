@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>创建一个新的XML模型...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.create.page.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var appId = "<#appId>";
+</script>
+</head>
+<body>
+<form action="../r/w" method=post id="frmMain" name=frmMain>
+	<div id="northPanel">
+		<div class="modelTitle"><table><tr><td>
+			<img style="<#imgDisplay>" class="titleImg" src="<#appIcon>"/>
+			<div style="<#iconDisplay>background: <#iconColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+				<i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconCode></i>
+			</div>
+		</td><td><span class="titleText" title="<#appName>"><#newAppName></span></td></tr></table></div>
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title"><I18N#标题名称></td>
+				<td><span class='required'><input name="xmlName" maxlength="100" placeholder="<I18N#如>：<I18N#供应商选择>" type="text" class="awsui-input" id="xmlName" style='width:100%;' ></span></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#模型分类></td>
+				 <td><select name=groupName   id='groupName' style="width:300px"><#selectGroupName></select></td>
+			</tr>
+			<tr style="display:none">
+				<td class="awsui-ux-title"><I18N#字典分类></td>
+				 <td ><select id='createType' name='createType' style='width:318px;'><#type></select></td>
+			</tr>
+		</table>
+	</div>
+	<input type="hidden" name="sid" value="<#sessionId>"/>
+	<input type="hidden" name="cmd" />
+	<input type="hidden" name="data" value=""/>
+	<input type="hidden" name="appId" value="<#appId>"/>
+</form>
+</body>
+</html>

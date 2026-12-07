@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/sla/sla.css'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain-original.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.trend.js"></script>
+		<script type="text/javascript">
+			var LEVEL_INFO = 0;
+			var LEVEL_WARN =1 ;
+			var LEVEL_ERR =2 ;
+			var NAV_NOW = "Trend";
+			var metricJson = <#metricJson>;
+		</script>
+		<style type="text/css">
+			body{background-color: #2f343b;font-size: 13px;color:white;}
+		    #infolist::-webkit-scrollbar-corner{
+                background-color: #2f343b;
+            }
+            .button{padding:3px 10px;margin-right:3px;line-height:18px;}
+        	.td-fre{border-bottom: 2px solid #727D8E;padding:2px 6px 6px 6px;cursor: pointer;}
+			.evt-current{border-bottom-color: #75d0ff!important;}
+		</style>
+</head>
+	<body>
+		<table style='width:100%;'>
+			<tr>
+				<td><#navtree></td>
+				<td style="width:100%;vertical-align: top;padding-left:37px;padding-top:20px;padding-right:20px;">
+					<table style="width:100%;">
+						<tr style='height:50px;'>
+							<td>
+								<div>
+									<div><span class="icon icon-throughput"></span></div>
+									<div style="float:left;"><span class="title-main">指标趋势</span><br><span class="font-style title-sub">自助分析当前节点收集的各类指标数据</span></div>
+									<div style='float:right;'>
+											<table>
+												<tr>
+													<td style="padding-right:6px;">
+														<table id='fresel'><tr><td class="td-fre evt-current" data="1">24小时</td><td class="td-fre" data="2">15天</td><td class="td-fre" data="3">1年</td></table>
+													</td>
+													<td style="padding-right:3px;">
+														<select id='sunit' class='sla-select'>
+															<option value='1' SELECTED>数值指标</option>
+															<option value='2'>次数指标</option>
+														</select>
+													</td>
+													<td style="padding-right:6px;">
+														<span id="sp1">
+															<input class="awsui-radio" name="metricval" id="rd3" value="3" type="radio">
+															<label class="awsui-radio-label" for="rd3">最小值</label>
+															<input class="awsui-radio" checked="checked" name="metricval" id="rd1" value="1" type="radio">
+															<label class="awsui-radio-label" for="rd1">平均值</label>
+															<input class="awsui-radio" name="metricval" id="rd2" value="2" type="radio">
+															<label class="awsui-radio-label" for="rd2">最大值</label>
+														</span>
+														<span id="sp2" style="display:none">
+															<input class="awsui-radio" name="metricval" id="rd4" value="4" type="radio">
+															<label class="awsui-radio-label" for="rd4">合计值</label>
+														</span>
+													</td>
+													<td style="padding-right:6px;">
+														<button id='metricsDlg'  type="button" class="button green">选择指标</button>
+													</td>
+													<td>	<#clusterNodes></td>
+												</tr>
+											</table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+							</td>
+						</tr>
+					 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+								<div id="chart_trend"></div>
+				 			</td>
+					 	</tr>
+					</table>
+		</td></tr></table>
+		<div id = 'metric_trend_div'></div>
+	<#sid>
+	<input type=hidden name=cmd>
+	</body>
+</html>

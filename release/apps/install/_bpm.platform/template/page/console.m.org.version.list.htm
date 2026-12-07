@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type="text/javascript">
+</script>
+<title>版本管理列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.version.list.js"></script>
+<script type="text/javascript">
+	var datas = <#datas>;
+</script>
+<style>
+	.description{
+		color: red;
+		font-size: 13px;
+		padding: 5px;
+	}
+	.contentDiv{
+		overflow: auto;
+		padding: 0px 10px 0px;
+		margin-top: 6px;
+	}
+	.cls_state{
+		display: inline-block;
+		font-size: 23px;
+		color: #9a9a9a;
+		padding-right: 12px;
+		vertical-align: text-bottom;
+	}
+	.cls_state.release{
+		color:#5FB878;
+	}
+	.cls_state.design{
+		color:#FFB800;
+	}
+	.cls_no{
+		display: inline-block;
+		vertical-align: text-bottom;
+		margin-bottom: 2px;
+		color: #9a9a9a;
+	}
+	.cls_date{
+
+	}
+	.cls_date_title{
+		font-size: 14px;
+		color: #bbbbbb;
+		padding-bottom: 1px;
+	}
+	.cls_date_time{
+		font-size: 14px;
+	}
+	.awsui-table-hover tr:hover .cls_opt i{
+		display: block;
+	}
+	.cls_opt i{
+		font-size: 20px;
+		display: none;
+	}
+</style>
+</head>
+<body style="overflow:hidden;">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar" style="padding-top:11px">
+		<button type="button" style="display:<#isDesign>" class="awsui-btn awsui-btn-blue" onclick="orgVersionListPage.createDesign()">创建设计版</button>
+		<button type="button" id="releaseBtn" style="display:<#isRelease>"  class="awsui-btn awsui-btn-green" onclick="orgVersionListPage.release()">发布设计版</button>
+	</div>
+	<div class="contentDiv">
+		<table class="awsui-table awsui-table-thin awsui-table-hover">
+			<tbody id="content">
+			</tbody>
+		</table>
+	</div>
+	<div class="description"></div>
+</form>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 类名 = "<I18N#类名>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 类名中不允许包含空格 = "<I18N#类名中不允许包含空格>";
+			var 不能出现 = "<I18N#不能出现>";
+			var 等字符 = "<I18N#等字符>";
+			var 类名不符合规范 = "<I18N#类名不符合规范>";
+			var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+			var 确认要卸载这个类吗 = "<I18N#确认要卸载这个类吗>";
+			var 没有选择服务节点 = "<I18N#没有选择服务节点>";
+			var 请选择服务节点 = "<I18N#请选择服务节点>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<!--页面元素样式及插件-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+<link type= 'text/css' rel= 'stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+<!--jQuery及JSON-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link href="../commons/css/awsui.css" rel="stylesheet">
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/schema.js?1374663265'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+<!--属性页公共样式-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+<!--公共插件-->
+	<script type="text/javascript">
+		var 取消关注 = "<I18N#取消关注>";
+		var 关注中 = "<I18N#关注中>";
+		var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+		var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+		var 检测用户时 = "<I18N#检测用户时>";
+		var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+		var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+		var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+		var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+		var 设置引擎调度模式时默认同步进行 = "<I18N#设置引擎调度模式时默认同步进行>";
+		var 设置引擎调度模式时默认同步进行 = "<I18N#设置引擎调度模式时默认同步进行>";
+		var 异步 = "<I18N#异步>";
+		var 同步 = "<I18N#同步>";
+	</script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+<!--其余业务相关 /*isAsync是否是流程服务*/ -->
+<script type="text/javascript">
+	var serviceConfig = <#serviceConfig>;
+	var isAsync = <#isAsync>;
+	var extendParamJson = "<#extendParamJson>";
+</script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+		var 按历史路径回退至上一节点 = "<I18N#按历史路径回退至上一节点>";
+		var 按历史路径回退至上一人工节点 = "<I18N#按历史路径回退至上一人工节点>";
+		var 继续 = "<I18N#继续>";
+		var 运维人员处理 = "<I18N#运维人员处理>";
+		var 回退至指定节点 = "<I18N#回退至指定节点>";
+		var 流程服务 = "<I18N#流程服务>";
+		var 普通服务 = "<I18N#普通服务>";
+		var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+
+	</script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.autoTask.properties.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.serviceTask.properties.js"></script>
+<!--sql放大-->
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+<!--AWSUI组件/表单样式/表单业务逻辑通用方法-->
+<script type='text/javascript' src='../apps/_bpm.portal/js/ui/client.ui.js'></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/model/aws-form-ux.css' />
+<title></title>
+	<style>
+		.server_title{
+			font-size: 12px;
+			color: #999;
+		}
+		#info_area_left{
+			float: left;
+			padding-left: 10px;
+			padding-top: 10px;
+		}
+		#inf_area_right{
+			float: right;
+			padding-top: 10px;
+			padding-right: 10px;
+		}
+		#info_area_tr{
+			height: 60px;
+			width: 100%;
+			background-color: #F7F7F7;
+		}
+		.area_text{
+			font-size: 12px;
+			color: #999999;
+		}
+		#config_area_tr{
+			border-top: 1px solid #FAFAFA;
+		}
+		legend{
+			font-size: 13px;
+		}
+		.config_area_tr .awsui-ux-title{
+			text-align:left;
+			padding-left:0px !important;
+			color:#000000;
+		}
+	</style>
+</head>
+<body>
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;font-size:13px;">
+	<tr>
+		<td><div class="toolbar-tab-box" style="line-height: 32px;">
+				<ul class="toolbar-tabs">
+					<li name="toolbartab" toolbarId="toolbar-appConfig" class="tab-active" active="true"><I18N#基本属性></li>
+					<li name="toolbartab" toolbarId="toolbar-mapping" class="tab-normal" style="display:none;"><I18N#服务映射></li>
+					<li name="toolbartab" toolbarId="toolbar-advancedConfig" class="tab-normal"><I18N#异常></li>
+					<li name="toolbartab" toolbarId="toolbar-event" class="tab-normal"><I18N#事件触发器></li>
+                    <!--<li name="toolbartab" toolbarId="toolbar-gateway" class="tab-normal"><I18N#隐形网关></li>-->
+					<li name="toolbartab" toolbarId="toolbar-extendAttr" class="tab-normal"><I18N#扩展属性></li>
+					<!--<li name="toolbartab" toolbarId="toolbar-manageFactoryProperties" class="tab-normal" style="<#manageFactoryPropertiesStyle>;" id='li11'>
+						<I18N#管理要素>
+					</li>-->
+				</ul>
+			</div></td>
+	</tr>
+	<tr>
+		<td><div id="toolbar-area" style="background:#FFFFFF;overflow:hidden;" >
+				<div id="toolbar-appConfig" class="toolbar-items-container" style="display: block">
+					<form id="frmMain" name="frmMain" action="./w">
+						<div id="commonCofing">
+							<fieldset>
+								<legend><I18N#服务类型></legend>
+
+								<div>
+									<select id="type_delegate"  name='type_delegate_r'  onchange="getTypeDelegate(this.value)"></select>
+								</div>
+							</fieldset>
+							<!--引擎调动-->
+							<fieldset>
+								<div id="isAsyncMode" style="padding:0;border: none;border-bottom: 1px solid #FAFAFA;" class="console-content">
+									<div class="console-item" itemname="isAsync" propsTag="isAsync" checkboxid="isAsync" style="min-height: 29px;" >
+										<div class="console-main" style="padding: 0px">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2" style="text-align: left" id="div11">
+                                            <span class="console-opt-title" >
+                                                <I18N#执行条件>
+                                            </span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="left: 10px;">
+                                                <span class="console-type">
+                                                        <I18N#设置引擎调度模式时默认同步进行>
+                                                </span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div id="async"   class="console-menu"></div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1 console-switchbutton" >
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isAsync" id="isAsync">
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</fieldset>
+							<!--服务实现-->
+							<fieldset id="">
+								<legend><I18N#服务实现></legend>
+								<div id="processServicePanel" style="height:350px;overflow: scroll;">
+									<div id ='td_cc_service'>
+										<input type="text" style="width:100%;" id="service_cc_name" class="awsui-input" placeholder="<I18N#公共服务组件库>" readonly/>
+									</div>
+									<div id = 'td_task_service' style='display:none'>
+										<input type="text" style="width:100%;" id="service_class" class="awsui-input" placeholder="<I18N#普通服务继承>：<#service_class>" />
+									</div>
+									
+									<fieldset id="info_area" style="display:none;">
+										<div id='info_area_tr'>
+										</div>
+									</fieldset>
+									<div id="config_area_tr" class="config_area_tr" style="display: none;padding:10px;">
+									</div>
+								</div>
+							</fieldset>
+						</div>
+					  <#sid>
+					  <input type=hidden id="optSetting" name="optSetting"/>
+		              <!--触发器hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+					  <input id="executionListeners" name="executionListeners" value="[]" type="hidden"/>
+					  <!-- 应用配置 -->
+					  <input id="inMappingConfig" name="inMapping" value="<#inMapping>" type="hidden"/>
+					  <input id="outMappingConfig" name="outMapping" value="<#outMapping>" type="hidden"/>
+					  <input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+					  <input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+					  <input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+					  <input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+					  <input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+					  <input id="errorStrategyModel" name="errorStrategyModel" type="hidden" value="<#errorStrategyModel>"/>
+					  <input id="extendProperty" name="extendProperty" type="hidden" value="<#extendProperty>"/>
+					  <input type='hidden' name='incomingGatewayType' id='incomingGatewayType' value='<#incomingGatewayType>'>
+					  <input type='hidden' name='branchGatewayType' id='branchGatewayType' value='<#branchGatewayType>'>
+						<input type="hidden" name="IOBD" id="IOBD" value="<#IOBD>"/>
+						<input type="hidden" name="IOR" id="IOR" value="<#IOR>"/>
+						<input type="hidden" name="IOS" id="IOS" value="<#IOS>"/>
+						<input type="hidden" name="IOC" id="IOC" value="<#IOC>"/>
+					</form>
+				</div>
+				<div id="toolbar-mapping" class="toolbar-items-container" style="display:none;">
+					<iframe id="mappingFrame" name="mappingFrame" width="100%" height="100%"  scrolling="no"  frameborder="0" src=''></iframe>
+				</div>
+
+            <#errorStrategy>
+
+                <#toolbar-event>
+				<div id="toolbar-gateway" class="toolbar-items-container" style="display:none; overflow:hidden">
+				<#toolbar-gateway>
+				</div>
+				<#toolbar-extendAttr>
+			    <!--<#toolbar-manageFactoryProperties>-->
+			</div>
+		</td>
+	</tr>
+</table>
+
+<div title="<I18N#选择流程服务>" style="width:550px;display:none;" id="dlg_title">
+    <div id="dlg_content" style="height:280px;" class="dlg-content">
+        <ul id="tree"></ul>
+    </div>
+</div>
+<form name="mappingForm" action='./w' method="post">
+	  <#sid>
+	  <input name="cmd" type="hidden" value="CONSOLE_M_PROCESS_SERVICETASK_MAPPING_PAGE"/>
+	  <input name="options" type="hidden"/>
+</form>
+</body>
+</html>

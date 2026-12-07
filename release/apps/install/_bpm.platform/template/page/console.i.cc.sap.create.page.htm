@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<title>SAPService连接配置</title>
+<script type="text/javascript">
+// 校验方法
+function isValid(){
+	var ps = ["name","user", "password", "client","lang","ashost","sysnr","poolsize"];
+	var psTip = ["名称","用户", "口令", "Logon Client","Logon Language","Application Server","SAP System Number","池大小"];
+	var valid = true;
+	for(var i=0;i<ps.length;i++){
+			var id = ps[i];
+			var datas = $("#" + id).val();
+			if (datas.length == 0) {
+				$.simpleAlert("[" + psTip[i] + "]" + "不能为空");
+				valid = false;
+				return false;
+			}
+		}
+
+		if (!valid) {
+			return false;
+		}
+		var init = $("#poolsize").val();
+		if (!parent.positive(init)) {
+			$.simpleAlert("请确定【池大小】为正数");
+			return false;
+		}
+
+		return true;
+	}
+	$(function() {
+		if ("<#id>".trim().length != 0) {
+			initToolbar();
+		}
+		buildGrid("diyGrid", <#diyData>);
+	});
+	// 获得当前配置信息
+	function getProfile() {
+		var profile = {};
+		var ps = [ "user", "password", "client", "lang", "ashost", "sysnr",
+				"poolsize" ];
+		for (var i = 0; i < ps.length; i++) {
+			profile[ps[i]] = $("#" + ps[i]).val();
+		}
+		profile["diyData"] = getDiyData();
+		return awsui.encode(profile);
+	}
+	function initToolbar() {
+		var tb = new Ext.Toolbar([ {
+			id : "tab_save",
+			iconCls : "iconSave",
+			text : "保存",
+			handler : saveStore
+		}, {
+			id : "tab_testconnection",
+			text : "测试连接",
+			iconCls : "ping",
+			handler : testConnect
+		} ]);
+		tb.render('toolbar');
+	}
+</script>
+</head>
+<body>
+<form action="./w" method=post id = frmMain name=frmMain>
+<div id="toolbar"></div>
+	<div width = "100%" id = "content">
+ <fieldset>
+	  	<legend>基本信息</legend>
+	  <table width="98%" border="0">
+	    <tr>
+	      <td><div align="right">名称</div></td>
+	      <td colspan = "5"><input type="text" name="name" id="name" class="incls" value = "<#name>"/></td>
+	    </tr>
+	    <tr>
+	      <td><div align="right">用户</div></td>
+	      <td><input type="text" name="user" id="user" class="incls" value = "<#user>"/></td>
+	      <td align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	      <td><div align="right">口令</div></td>
+	      <td><input type="password" name="password" id="password" class="incls" value = "<#password>" autocomplete="nope"/></td>
+	      <td align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	    </tr>
+	    <tr>
+	      <td width="15%"><div align="right">客户端</div></td>
+	      <td width="30%"><input type="text" name="client" id="client" class="incls" value = "<#client>" maxlength = "3"/></td>
+	      <td width="5%" align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	      <td width="15%"><div align="right">语言</div></td>
+	      <td width="30%"><input type="text" name="lang" id="lang" class="incls" value = "<#lang>"/></td>
+	      <td width="5%" align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	    </tr>
+	    <tr>
+	      <td><div align="right">服务器IP</div></td>
+	      <td><input type="text" name="ashost" id="ashost" class="incls" value = "<#ashost>"/></td>
+	      <td align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	      <td><div align="right">系统编号</div></td>
+	      <td><input type="text" name="sysnr" id="sysnr" class="incls" value = "<#sysnr>"/></td>
+	      <td align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	    </tr>
+	    <tr>
+	    	<td><div align="right">扩展属性</div></td>
+	    	<td colspan="3" align = "left"><div id = "diyGrid"></td>
+	    	<td width="5%" colspan = "2" align = "left">&nbsp;</td>
+	    </tr>
+	  </table>
+	  </fieldset>
+ <fieldset>
+	  	<legend>运行</legend>
+	  <table width="98%" border="0">
+	    <tr>
+	      <td width="20%"><div align="right">池大小</div></td>
+	      <td width="30%" align="left"><input type="text" name="poolsize" id="poolsize" class="incls" value = "<#poolsize>"/></td>
+	      <td align = "left"><img src=../apps/_bpm.platform/img/iae/notNull.gif alt=必须填写></td>
+	    </tr>
+	    <tr>
+	      <td width="20%"><div align="right">出站日志</div></td>
+	      <td width="30%" align="left"><#debug></td>
+	      <td>&nbsp;</td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	</div>  
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+</form>
+</body>
+</html>

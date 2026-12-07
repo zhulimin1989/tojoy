@@ -1,0 +1,258 @@
+<input type=hidden id="mappingSource" value="<#mappingSource>"/>
+<script type="text/javascript">
+	var 常量值 = "<I18N#常量值>";
+	var 请选择 = "<I18N#请选择>";
+	var 流程实例ID = "<I18N#流程实例ID>";
+	var 请先选择模型分类 = "<I18N#请先选择模型分类>";
+	var 请先选择DW名称 = "<I18N#请先选择DW名称>";
+	var 下级字段名 = "<I18N#下级字段名>";
+	var 值 = "<I18N#值>";
+	var 模型分类不允许为空 = "<I18N#模型分类不允许为空>";
+	var DW名称不允许为空 = "<I18N#DW名称不允许为空>";
+	var 请至少配置一组完整的映射字段 = "<I18N#请至少配置一组完整的映射字段>";
+	var 如果不指定流程实例的话则表名和记录为必填 = "<I18N#如果不指定流程实例的话则表名和记录为必填>";
+	var 清除成功 = "<I18N#清除成功>";
+	var 配置列行为 = "<I18N#配置列行为>";
+	var 图形报表不可用 = "<I18N#图形报表不可用>";
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.action.js"></script>
+<style>
+	.dlg-content {
+		padding-top: 10px;
+		overflow-y: auto;
+	}
+
+	#actionDialog .txt {
+		width: 91%;
+	}
+
+	#actionDialog td {
+		height: 32px;
+	}
+
+	#actionDialog .awsui-ux {
+		padding: 0px 20px;
+	}
+
+	.require_delete, .require_add {
+		cursor: pointer;
+	}
+
+	.label {
+		padding-left: 15px;
+	}
+
+	.t50 {
+		width: 550px;
+		table-layout: fixed;
+	}
+
+	.mainDiv {
+		display: none;
+		height: 200px;
+		overflow-y: visible;
+	}
+
+	.tdcol1 {
+		width: 19%;
+	}
+
+	.tdcol2 {
+		width: 31%;
+	}
+
+	.tdcol3 {
+		width: 15%;
+	}
+
+	.tdcol4 {
+		width: 35%;
+	}
+
+	.tdcol5 {
+		width: 8%;
+	}
+
+	#actionDialog .bDiv {
+		height: 220px;
+		overflow: auto;
+	}
+</style>
+<div id="actionDialog" style="display: none;">
+	<div class="aDiv">
+		<table class="t50">
+			<colgroup>
+				<col class="tdcol1">
+				<col class="tdcol2">
+				<col class="tdcol3">
+				<col class="tdcol4">
+			</colgroup>
+			<tr>
+				<td class="label"><I18N#类型></td>
+				<td colspan="3">
+					<input class="awsui-radio" name="type" id="report" value="report" type="radio">
+					<label class="awsui-radio-label" for="report"><I18N#钻取DW></label>
+					<input class="awsui-radio" name="type" id="form" value="form" type="radio">
+					<label class="awsui-radio-label" for="form"><I18N#钻取表单></label>
+					<input class="awsui-radio" name="type" id="url" value="url" type="radio">
+					<label class="awsui-radio-label" for="url"><I18N#钻取URL></label>
+					<input class="awsui-radio" name="type" id="event" value="event" type="radio">
+					<label class="awsui-radio-label" for="event"><I18N#自定义事件></label>
+				</td>
+			</tr>
+			<tr id="tr_title">
+				<td class="label"><I18N#鼠标链接提示></td>
+				<td>
+					<input class="txt awsui-textbox" type="text" id="title" style="width:158px;"/>
+				</td>
+				<td class="label"><I18N#目标></td>
+				<td>
+					<select id="targetWindow" style="width: 170px;" class="awsui-select">
+						<option value="self"><I18N#当前窗口></option>
+						<option value="new"><I18N#新窗口></option>
+					</select>
+				</td>
+			</tr>
+
+		</table>
+		<div id="div_report" class="mainDiv">
+			<table class="t50">
+				<colgroup>
+					<col class="tdcol1">
+					<col class="tdcol2">
+					<col class="tdcol3">
+					<col class="tdcol4">
+				</colgroup>
+				<tr>
+					<td class="label"><I18N#模型分类></td>
+					<td>
+		                <span class="required">
+			                <select id="category" style="width: 170px;" class="awsui-select">
+			                    <#categoryOption>
+			                </select>
+		                </span>
+					</td>
+					<td class="label">DW<I18N#名称></td>
+					<td>
+		                <span class="required">
+			                <select id="dataView" onchange="columnDrill.changeTarget(this);" class="awsui-select" style="width: 170px;">
+			                    <option value=""><I18N#请选择></option>
+			                </select>
+		                </span>
+					</td>
+				</tr>
+			</table>
+			<fieldset>
+				<legend style="margin: 15px 10px;width: 97%;">
+					<I18N#映射>
+					<img src="../commons/img/help_16.png" style="cursor: help;" awsui-qtip="<I18N#映射字段的值具体包括常量配置格式为值支持公式查询条件值当前报表字段值>">
+					<span class='require_add'><img onclick="columnDrill.addTr();" style="margin-bottom: 3px;" src='../commons/img/add1_16.png'></span>
+				</legend>
+				<div class="bdiv">
+					<table class="t50">
+						<colgroup>
+							<col style="width: 19%;">
+							<col style="width: 35%;">
+							<col style="width: 2%;">
+							<col style="width: 8%;">
+							<col style="width: 32%;">
+							<col style="width: 8%;">
+						</colgroup>
+						<tbody id="mapping">
+						</tbody>
+					</table>
+				</div>
+			</fieldset>
+		</div>
+		<div id="div_form" class="mainDiv">
+			<table class="t50">
+				<colgroup>
+					<col class="tdcol1">
+					<col class="tdcol2">
+					<col class="tdcol3">
+					<col class="tdcol4">
+				</colgroup>
+				<tr>
+					<td class="label"><I18N#流程实例></td>
+					<td>
+						<input id="bindId" type="text" class="awsui-combobox"/>
+						<img src="../commons/img/help_16.png" style="cursor: help;" awsui-qtip="<I18N#选择字段如果是普通BO报表则可以选择bindId指定了流程实例之后BO表名和BO记录ID无效>">
+					</td>
+					<td class="label"><I18N#任务实例></td>
+					<td>
+						<input id="taskInstId" type="text" class="awsui-combobox"/>
+					</td>
+				</tr>
+				<tr id="boTr">
+					<td class="label"><I18N#BO表名></td>
+					<td>
+						<select id="boName">
+							<#boSource>
+						</select>
+					</td>
+					<td class="label"><I18N#BO记录ID></td>
+					<td>
+						<input id="boId" type="text" class="awsui-combobox"/>
+						<img src="../commons/img/help_16.png" style="cursor: help;" awsui-qtip="<I18N#如果没有指定流程实例则流程实例会根据BO表名和BO记录ID计算出来>">
+					</td>
+				</tr>
+				<tr>
+					<td class="label"><I18N#表单></td>
+					<td>
+						<select id="formDefId" style="width: 170px;" class="awsui-select">
+							<#formSource>
+						</select>
+					</td>
+					<td class="label"><I18N#动作></td>
+					<td>
+						<span class="required">
+							<select id="action" style="width: 170px;" class="awsui-select">
+								<option value="T"><I18N#常规></option>
+								<option value="R"><I18N#只读></option>
+								<option value="M"><I18N#修改></option>
+							</select>
+						</span>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id="div_url" class="mainDiv">
+			<table class="t50">
+				<colgroup>
+					<col class="tdcol1">
+					<col>
+				</colgroup>
+				<tr>
+					<td class="label">URL</td>
+					<td>
+						<input id="urlValue" class="awsui-input" type="text" style="width: 93.5%;"/>
+					</td>
+				</tr>
+				<tr class="urlParamInfo">
+					<td class="label"><I18N#参数说明></td>
+					<td>
+						<font color="green"><I18N#表名字段名点击单元格所在行的某个字段值></font><br>
+						<font color="green">$[bindid]：BINDID，<I18N#仅限普通报表></font><br>
+						<font color="green">$[boid]：BOID，<I18N#仅限普通报表></font><br>
+						<font color="green"><I18N#其他公式支持的值></font><br>
+						<font color="green"><I18N#示例>：</font><br>
+					</td>
+				</tr>
+				<tr class="urlParamInfo">
+					<td colspan="2" class="label">
+						<font id="urlDemo"></font>
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id="div_event" class="mainDiv" style="margin: 0 15px;">
+			<#behavior>
+			<span style="margin-left:10px">
+	            <button class="button green" type="button" title="<I18N#新增自定义行为>" style="margin-right: 2px;" onclick="addBehaviour();return false;"><I18N#新增></button>
+	            <button class="button" type="button" title="<I18N#修改列表中已选中的自定义行为>" style="margin-right: 2px;" onclick="modifyBehaviour();return false;"><I18N#修改></button>
+	            <button class="button red" type="button" title="<I18N#删除列表中已选中的自定义行为>" style="margin-right: 2px;" onclick="deleteBehaviour();return false;"><I18N#删除></button>
+			</span>
+				<br>
+		</div>
+	</div>
+</div>

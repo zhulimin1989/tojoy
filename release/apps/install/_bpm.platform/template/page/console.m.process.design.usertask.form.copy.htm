@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 提示 = "<I18N#提示>";
+		var 确认删除绑定的这个表单吗 = "<I18N#确认删除绑定的这个表单吗>";
+		var 授权 = "<I18N#授权>";
+		var 添加 = "<I18N#添加>";
+		var 关闭 = "<I18N#关闭>";
+	</script>
+	<title><I18N#表单复制></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<!--jQuery及JSON-->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/json.js'></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.tools.js"></script>
+	<link href="../commons/css/awsui.css" rel="stylesheet">
+	<!--属性页公共样式-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+	<!--页面元素样式及插件-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+	<!--公共插件-->
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var total = <#total>;
+		var copyOrHistoryType = "<#copyOrHistoryType>";
+	</script>
+	<style>
+		.fixtmp{
+			width: 33%;
+			margin-left: 28px;
+			padding-top: 6px;
+		}
+		#SecurityTable tr td:first-child{
+			border-left:0px solid red;
+		}
+		#SecurityTable tr td:last-child{
+			border-right:0px solid red;
+		}
+		#SecurityTable tr th:first-child{
+			border-left:0px solid red;
+		}
+		#SecurityTable tr th:last-child{
+			border-right:0px solid red;
+		}
+		#SecurityTable{
+			border-left:0px solid red;
+			border-right:0px solid red;
+		}
+		#SecurityTable .history_item{
+			color:rgb(245, 189, 94) !important;
+		}
+	</style>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.form.copy.js"></script>
+</head>
+<body>
+<form action="./w" method="post" name="frmMain">
+
+	<table class="awsui-ux" style="padding: 0px" cellpadding="0" cellspacing="0">
+		<tbody>
+		<tr>
+			<td id="console-item-td">
+				<!--<table class="table table-bordered formCopyTable" style="margin-bottom: 5px;">
+					<colgroup>
+						<col style="width:15%">
+						<col style="width:85%">
+					</colgroup>
+					<tbody>
+					<tr>
+						<td><I18N#从模板复制></td>
+						<td>
+							<input class="awsui-checkbox" id="isAllowCopy" checked="checked" value="true" type="checkbox">
+							<label class="awsui-checkbox-label" for="isAllowCopy"><I18N#允许></label>
+
+						</td>
+					</tr>
+
+					</tbody>
+				</table>
+
+				<table class="table table-bordered formCopyTable" style="margin-bottom: 5px;">
+					<tbody>
+					<tr>
+						<td>
+							<input class="awsui-radio" name="temtype" id="singleTmp" checked value="singleTmp" type="radio" >
+							<label class="awsui-radio-label" style="cursor: pointer;" for="singleTmp">个人模板
+								<i class="awsui-iconfont" style="cursor: help;" awsui-qtip='使用个人历史任务的数据作为模板填写表单'>&#58921;</i>
+							</label>
+
+							<div onclick="selectFixTmp()">
+								<input class="awsui-radio" name="temtype" id="fixCopyTmp" value="fixCopyTmp" type="radio">
+								<label class="awsui-radio-label" style="cursor: pointer;" for="fixCopyTmp">固定模板
+									<i class="awsui-iconfont" style="cursor: help;" awsui-qtip='由管理员设定历史表单作为模板'>&#58921;</i>
+								</label>
+
+							</div>
+							<div id="selectTmpForm">
+
+							</div>
+						</td>
+					</tr>
+					<tr id="fixtmpcontent" >
+
+						<td id="fixbackcontent">
+						</td>
+
+					</tr>
+					</tbody>
+				</table>-->
+				<div class="console-item formCopyTable"  checkboxid="isAllowCopy" >
+					<div class="console-main">
+						<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+										<span class="console-opt-title">
+										  <I18N#从模板复制>
+										</span>
+						</div>
+						<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+							<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+								<span style="font-size:12px;color: #999;">设定历史表单作为模板提高用户填单效率</span>
+							</div>
+						</div>
+						<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1 console-switchbutton">
+							<span class="console-opt-title console-active console-switchbutton">
+								<input type="checkbox" id="isAllowCopy"/>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div class="console-item formCopyTable"  checkboxid="singleTmp"  >
+					<div class="console-main">
+						<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+										<span class="console-opt-title">
+										  <I18N#模板类型>
+										</span>
+						</div>
+						<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+							<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+								<span style="font-size:12px;color: #999;" id="copyTmpTip">使用个人历史任务的数据作为模板填写表单</span>
+							</div>
+							<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+								<div class="console-menu" id="fixCopyTmpSelectDown" >
+								</div>
+								<div class="console-menu" id="singleTmpSelectDown" >
+								</div>
+							</div>
+						</div>
+						<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1 console-switchbutton">
+							<span class="console-opt-title console-active console-switchbutton">
+								<input type="checkbox" id="singleTmp"/>
+							</span>
+						</div>
+						<div style="display:none">
+							<select style='width:100%;' name='action' id='action' class=actionsoftSelect>
+								<#action>
+							</select>
+							<select style='width:100%;' name='dataType' id='dataType' class=dataType>
+								<#dataType>
+							</select>
+						</div>
+					</div>
+				</div>
+				<div style="clear:both"></div>
+				<div id="fixtmpcontent">
+
+					<div id="fixbackcontent" style="padding: 0 10px;">
+					</div>
+
+				</div>
+				<table class="table table-bordered" id="SecurityTable" cellpadding="0" cellspacing="0">
+					<colgroup>
+						<col style="width:60%">
+						<col style="width:13%">
+					</colgroup>
+					<thead class="copy_head">
+					<tr>
+						<th align="center"><I18N#表单字段></th>
+						<th align="center" class="formCopyTable"><I18N#复制></th>
+						<th align="center" class="historycls" style="display: none"></th>
+					</tr>
+					</thead>
+					<tbody>
+					<#formAccessList>
+					</tbody>
+				</table>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+
+	<input type="hidden" name='sid' id='sid' value='<#sid>'>
+	<input type="hidden" name='cmd' id='cmd'>
+	<input type="hidden" name='formDefId' id='formDefId' value="<#formDefId>">
+	<input type="hidden" name='userTaskModelVersionId' id='userTaskModelVersionId' value="<#userTaskModelVersionId>">
+	<input type="hidden" name='userTaskProcessActivityId' id='userTaskProcessActivityId' value="<#userTaskProcessActivityId>">
+	<input type="hidden" name='consoleType' id='consoleType' value="<#consoleType>">
+	<input type="hidden" name='isCopyConfig' id='isCopyConfig' value='<#isCopyConfig>'>
+	<input type="hidden" name='copyConfig' id='copyConfig' value='<#copyConfig>'>
+	<input type="hidden" name='historyConfig' id='historyConfig' value='<#historyConfig>'>
+	<input type="hidden" name='isMobile' id='isMobile' value='<#isMobile>'>
+</form>
+</body>
+</html>

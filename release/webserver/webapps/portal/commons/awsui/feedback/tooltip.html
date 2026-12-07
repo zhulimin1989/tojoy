@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="基于AWSUI-MessagePage的主流前端响应式框架">
+    <meta name="keywords" content="文字提示 - AWSUI">
+    <title>Tooltip</title>
+    <link rel="stylesheet" href="../../css/awsui.css">
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/uidoc.css?v=1">
+    <link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+</head>
+<body>
+<div class="awsui-wrapper">
+    <div class="col-sm-12 col-md-12 col-xs-12 awsui-border-bottom">
+        <div class="awsui-markdown">
+            <h1>文字提示</h1>
+            <p class="awsui-margin-bottom-14">鼠标停留在元素上面时触发文字提示框，通过给标签加<code>awsui-qtip=""</code>属性来实现。</p>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="awsui-markdown">
+            <div class="awsui-code-title">
+                API
+            </div>
+            <ul>
+                <li>$(el).tooltip(config)</li>
+            </ul>
+            <p>config 参数如下：</p>
+        </div>
+        <table class="awsui-table awsui-margin-bottom-24">
+            <thead>
+                <tr>
+                    <th width="40%">参数</th>
+                    <th width="60%">说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>id</td>
+                    <td>唯一标识，如果不配置，默认为<code>awsui_tooltip</code></td>
+                </tr>
+                <tr>
+                    <td>text</td>
+                    <td>提示框文字内容</td>
+                </tr>
+                <tr>
+                    <td>position</td>
+                    <td>提示框显示位置</td>
+                </tr>
+                <tr>
+                    <td>bordercolor</td>
+                    <td>边框颜色</td>
+                </tr>
+                <tr>
+                    <td>bgcolor</td>
+                    <td>背景颜色</td>
+                </tr>
+                <tr>
+                    <td>color</td>
+                    <td>文字颜色</td>
+                </tr>
+                <tr>
+                    <td>close</td>
+                    <td>是否出现关闭图标</td>
+                </tr>
+                <tr>
+                    <td>delay</td>
+                    <td>自动延迟时间关闭</td>
+                </tr>
+                <tr>
+                    <td>height</td>
+                    <td>设置最大宽度</td>
+                </tr>
+                <tr>
+                    <td>hBordercolor</td>
+                    <td>设置鼠标滑过tooltip内容时，边框显示效果; 默认值：transparent(透明); 现提供的可选值：#108ee9(蓝色)，#38ab75(绿色)，#dc4f39(红色)，#ff9421(橙色)；根据需求自行修改色值。</td>
+                </tr>
+                <tr>
+                    <td>relativeTop</td>
+                    <td>设置定位后再向上或向下位移数值，默认为<code>0</code></td>
+                </tr>
+                <tr>
+                    <td>relativeLeft</td>
+                    <td>设置定位后再向左或向右位移数值，默认为<code>0</code></td>
+                </tr>
+            </tbody>
+        </table>
+        <p>方法如下：</p>
+        <table class="awsui-table awsui-margin-bottom-24">
+            <thead>
+            <tr>
+                <th width="40%">方法名</th>
+                <th width="60%">说明</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>closeAll()</td>
+                <td>删除所有tooltip提示</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="awsui-code-title">
+            提示框位置
+        </div>
+        <div class="awsui-code-demo">
+            <button type="button" id="bt1" awsui-qtip="text:'<span style=color:red;>Metro主题风格</span>',position:'top'" class="awsui-btn">top</button>
+            <button type="button" id="bt2" awsui-qtip="height:'60',hBordercolor:'#38ab75',text:'右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框',position:'right'" class="awsui-btn">right</button>
+            <button type="button" id="bt3" awsui-qtip="height:'120',hBordercolor:'#108ee9',text:'下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框',position:'bottom'" class="awsui-btn">bottom</button>
+            <button type="button" id="bt4" awsui-qtip="text:'左面提示框',position:'left'" class="awsui-btn">left</button>
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+        <div class="awsui-code-info">
+                  <pre><code class="language-html">&lt;button type="button" id="bt1" awsui-qtip="上面提示框', position:'top'" class="awsui-btn awsui-btn-normal"&gt;top&lt;/button&gt;
+&lt;button type="button" id="bt2" awsui-qtip="height:'60',hBordercolor:'#38ab75',text:'右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框面提示框右面提示框右面提示框右面提示框右面提示框',position:'right'" class="awsui-btn"&gt;right&lt;/button&gt;
+&lt;button type="button" id="bt3" awsui-qtip="height:'120',hBordercolor:'#108ee9',text:'下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框下面提示框',position:'bottom'" class="awsui-btn"&gt;bottom&lt;/button&gt;
+&lt;button type="button" id="bt4" awsui-qtip="text:'左面提示框',position:'left'" class="awsui-btn awsui-btn-normal"&gt;left&lt;/button&gt;
+</code></pre>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="awsui-code-title">
+            改变风格
+        </div>
+        <div class="awsui-code-demo">
+            <p class="awsui-margin-top-5" style="padding:0;">click</p>
+            <div>
+                <button type="button" class="awsui-btn style">blue</button>
+                <button type="button" class="awsui-btn style">black</button>
+                <button type="button" class="awsui-btn style">orange</button>
+                <button type="button" class="awsui-btn style">red</button>
+            </div>
+            <!--<p class="awsui-margin-top-5" style="padding:0;">hover</p>
+            <div class="awsui-margin-top-10">
+                <button type="button" class="awsui-btn style1">blue</button>
+                <button type="button" class="awsui-btn style1">black</button>
+                <button type="button" class="awsui-btn style1">orange</button>
+                <button type="button" class="awsui-btn style1">red</button>
+            </div>-->
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+        <div class="awsui-code-info">
+                  <pre><code class="language-html">&lt;button type="button" class="awsui-btn style"&gt;blue&lt;/button&gt;
+&lt;button type="button" class="awsui-btn style"&gt;black&lt;/button&gt;
+&lt;button type="button" class="awsui-btn style"&gt;orange&lt;/button&gt;
+&lt;button type="button" class="awsui-btn style"&gt;red&lt;/button&gt;
+</code></pre>
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+        <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    $('.style').on('click', function() {
+      var temp = $(this);
+      var options = {
+        position: 'bottom',
+        text: '风格已经改变' + temp.text(),
+        close: true
+      };
+      if (temp.text() == 'blue') {
+        options.id = 'blue';
+        options.bordercolor = 'blue';
+        options.color = 'blue';
+        options.position = 'top';
+        // options.relativeTop = -10;
+        // options.relativeLeft = -10;
+      }
+      if (temp.text() == 'black') {
+        options.id = 'black';
+        options.bordercolor = '#000';
+        options.hBordercolor = '#ff9421';
+        options.color = '#fff';
+        options.bgcolor = 'red';
+        options.height= 120;
+        options.maxWidth = 200;
+        options.text="black风格已经改变风格已经改变风格已经改变风格black风格已经改变风格已经改变风格已经改变风格black风格已经改变风格已经改变风格已经改变风格black风格已经改变风格已经改变风格已经改变风格black风格已经改变风格已经改变风格已经改变风格"
+      }
+      if (temp.text() == 'orange') {
+        options.id = 'orange';
+        options.bordercolor = '#FBEED5';
+        options.color = '#fff';
+        options.bgcolor = 'orange';
+        options.position = 'top';
+      }
+      if (temp.text() == 'red') {
+        options.id = 'red';
+        options.bordercolor = '#ff0000';
+        options.color = '#ff0000';
+        options.position = 'right';
+      }
+      temp.tooltip(options);
+    });
+});
+</code></pre>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="awsui-code-title">
+            删除所有tooltip
+        </div>
+        <div class="awsui-code-demo">
+            <p>
+                <button type="button" class="awsui-btn awsui-btn-blue" id="delTooltip">del tooltip</button>
+            </p>
+            <button type="button" class="awsui-btn delete">blue</button>
+            <button type="button" class="awsui-btn delete">black</button>
+            <button type="button" class="awsui-btn delete">orange</button>
+            <button type="button" class="awsui-btn delete">red</button>
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+        <div class="awsui-code-info">
+                  <pre><code class="language-html">&lt;p&gt;
+        &lt;button type="button" class="awsui-btn awsui-btn-blue" id="delTooltip"&gt;del tooltip&lt;/button&gt;
+&lt;/p&gt;
+&lt;button type="button" class="awsui-btn delete"&gt;blue&lt;/button&gt;
+&lt;button type="button" class="awsui-btn delete"&gt;black&lt;/button&gt;
+&lt;button type="button" class="awsui-btn delete"&gt;orange&lt;/button&gt;
+&lt;button type="button" class="awsui-btn delete"&gt;red&lt;/button&gt;
+</code></pre>
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+        <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+      $('.delete').on('click', function() {
+        var temp = $(this);
+        var options = {
+          position: 'bottom',
+          text: '风格已经改变' + temp.text(),
+          close: true
+        };
+        if (temp.text() == 'blue') {
+          options.id = 'blueDel';
+          options.bordercolor = 'blue';
+          options.color = 'blue';
+          options.position = 'top';
+        }
+        if (temp.text() == 'black') {
+          options.id = 'blackDel';
+          options.bordercolor = '#000';
+          options.color = '#fff';
+          options.bgcolor = 'red';
+        }
+        if (temp.text() == 'orange') {
+          options.id = 'orangeDel';
+          options.bordercolor = '#FBEED5';
+          options.color = '#fff';
+          options.bgcolor = 'orange';
+          options.position = 'top';
+        }
+        if (temp.text() == 'red') {
+          options.id = 'redDel';
+          options.bordercolor = '#ff0000';
+          options.color = '#ff0000';
+          options.position = 'right';
+        }
+        temp.tooltip(options);
+      });
+      $('#delTooltip').on('click', function() {
+        var tooltip = $('.delete').tooltip();
+        tooltip.closeAll();
+      });
+    });
+});
+</code></pre>
+        </div>
+    </div>
+</div>
+<script src="../../js/jquery/scripts/jquery.js"></script>
+<script src="../../js/awsui.js"></script>
+<script src="../prism/prism.js"></script>
+<script src="../js/public.js?v=1"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $('.style').on('click', function() {
+            var temp = $(this);
+            handleTooltip(temp)
+        });
+        $('.style1').hover(function(){
+            var temp = $(this);
+            handleTooltip(temp)
+        });
+        $('.delete').on('click', function() {
+            var temp = $(this);
+            var options = {
+                position: 'bottom',
+                text: '风格已经改变' + temp.text(),
+                close: true
+            };
+            if (temp.text() == 'blue') {
+                options.id = 'blueDel';
+                options.bordercolor = 'blue';
+                options.color = 'blue';
+                options.position = 'top';
+            }
+            if (temp.text() == 'black') {
+                options.id = 'blackDel';
+                options.bordercolor = '#000';
+                options.color = '#fff';
+                options.bgcolor = 'red';
+            }
+            if (temp.text() == 'orange') {
+                options.id = 'orangeDel';
+                options.bordercolor = '#FBEED5';
+                options.color = '#fff';
+                options.bgcolor = 'orange';
+                options.position = 'top';
+            }
+            if (temp.text() == 'red') {
+                options.id = 'redDel';
+                options.bordercolor = '#ff0000';
+                options.color = '#ff0000';
+                options.position = 'right';
+            }
+            temp.tooltip(options);
+        });
+        $('#delTooltip').on('click', function() {
+            var tooltip = $('.delete').tooltip();
+            tooltip.closeAll();
+        });
+        function handleTooltip(temp){
+            var options = {
+                position: 'bottom',
+                text: '风格已经改变' + temp.text(),
+                close: true
+            };
+            if (temp.text() == 'blue') {
+                options.id = 'blue';
+                options.bordercolor = 'blue';
+                options.color = 'blue';
+                options.position = 'top';
+                // options.relativeTop = -10;
+                // options.relativeLeft = -10;
+            }
+            if (temp.text() == 'black') {
+                options.id = 'black';
+                options.bordercolor = '#000';
+                options.hBordercolor = '#ff9421';
+                options.color = '#fff';
+                options.bgcolor = 'red';
+                options.height= 120;
+                options.maxWidth = 200;
+                options.text="black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变black风格已经改变风格已经改风格已经改变风格变"
+            }
+            if (temp.text() == 'orange') {
+                options.id = 'orange';
+                options.bordercolor = '#FBEED5';
+                options.color = '#fff';
+                options.bgcolor = 'orange';
+                options.position = 'top';
+            }
+            if (temp.text() == 'red') {
+                options.id = 'red';
+                options.bordercolor = '#ff0000';
+                options.color = '#ff0000';
+                options.position = 'right';
+            }
+            temp.tooltip(options);
+        }
+    });
+</script>
+</body>
+</html>

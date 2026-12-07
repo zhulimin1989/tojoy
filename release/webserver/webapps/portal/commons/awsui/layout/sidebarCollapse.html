@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="content" content="基于AWSUI-sidebarCollapse的主流前端响应式框架">
+        <meta name="keywords" content="sidebarCollapse - AWSUI">
+        <title>sidebarCollapse</title>
+        <link rel="stylesheet" href="../css/bootstrap.css">
+        <link rel="stylesheet" href="../../css/awsui.css">
+        <link rel="stylesheet" href="../css/uidoc.css?v=1">
+        <link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+        <style type="text/css">
+            .collapse-content{
+                background: #f8f8f8;
+                height: 100%;
+                position: relative;
+                width: 100%;
+                overflow: hidden;
+            }
+            .collapse-table{
+                position: absolute;
+                right: 0;
+                left:205px;
+                top:0;
+                overflow: auto;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="awsui-wrapper">
+            <div class="col-sm-12 col-md-12 col-xs-12 col-lg-12 awsui-border-bottom">
+                <div class="awsui-markdown">
+                    <h1 class="title2" id="sidebarCollapse">侧边栏折叠</h1>
+                    <p class="awsui-margin-bottom-14">和隐藏侧边栏实现基本上相同，折叠后（只显示图标的时候）使用css控制栏目显示和隐藏。</p>
+                    <ul>
+                        <li>通过折叠侧边栏收纳内容区域，保持页面的整洁。</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-markdown">
+                    <div class="awsui-code-title">
+                        API
+                    </div>
+                    <ul>
+                        <li>$(el).sidebarCollapse(config)</li>
+                    </ul>
+                    <p>config 参数如下：</p>
+                </div>
+                <table class="awsui-table awsui-margin-bottom-24">
+                    <thead>
+                        <tr>
+                            <th width="20%">参数</th>
+                            <th width="30%">说明</th>
+                            <th width="20%">类型</th>
+                            <th>默认值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>width</td>
+                            <td>侧边栏宽度</td>
+                            <td>string</td>
+                            <td>200</td>
+                        </tr>
+                        <tr>
+                            <td>height</td>
+                            <td>侧边栏高度</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>cssStyle</td>
+                            <td>改变侧边栏的展现风格，这里按自己的需求来增加css样式</td>
+                            <td>object</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>isExpand</td>
+                            <td>侧边栏是否展开</td>
+                            <td>boolean</td>
+                            <td>true</td>
+                        </tr>
+                        <tr>
+                            <td>content</td>
+                            <td>侧边栏内容文本，接受任何布局或组件</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>initComponent</td>
+                            <td>页面上引用其它组件时，初始化当前组件的方法</td>
+                            <td>function</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>callback</td>
+                            <td>点击事件的回调函数</td>
+                            <td>function</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>speed</td>
+                            <td>收起/展开速度</td>
+                            <td>number</td>
+                            <td>0 <code>单位是ms</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>方法如下：</p>
+                <table class="awsui-table awsui-margin-bottom-24">
+                    <thead>
+                        <tr>
+                            <th width="40%">方法名</th>
+                            <th width="40%">说明</th>
+                            <th width="20%">类型</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>expand()</td>
+                            <td>侧边栏展开</td>
+                            <td>function</td>
+                        </tr>
+                        <tr>
+                            <td>collapse()</td>
+                            <td>侧边栏收起</td>
+                            <td>function</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title title2" id="event1">
+                    基础
+                </div>
+                <p class="awsui-margin-top-5">基本的侧边栏折叠。</p>
+                <div class="awsui-code-demo">
+                    <div class="collapse-content">
+                        <div id="sidebarCollapseBasic"></div>
+                        <div id="basicTable" class="collapse-table">
+                            <table class="awsui-table" style="width:500px;">
+                                <thead>
+                                    <tr>
+                                        <th>姓名</th>
+                                        <th>职业</th>
+                                        <th>性别</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="height: 300px; overflow-y:scroll;">
+                                    <tr>
+                                        <td>苏轼</td>
+                                        <td>文学家</td>
+                                        <td>男</td>
+                                    </tr>
+                                    <tr>
+                                        <td>纳兰容若</td>
+                                        <td>词人</td>
+                                        <td>男</td>
+                                    </tr>
+                                    <tr>
+                                        <td>李清照</td>
+                                        <td>词人</td>
+                                        <td>女</td>
+                                    </tr>
+                                    <tr>
+                                        <td>朱元璋</td>
+                                        <td>皇帝</td>
+                                        <td>男</td>
+                                    </tr>
+                                    <tr>
+                                        <td>苏轼</td>
+                                        <td>文学家</td>
+                                        <td>男</td>
+                                    </tr>
+                                    <tr>
+                                        <td>纳兰容若</td>
+                                        <td>词人</td>
+                                        <td>男</td>
+                                    </tr>
+                                    <tr>
+                                        <td>李清照</td>
+                                        <td>词人</td>
+                                        <td>女</td>
+                                    </tr>
+                                    <tr>
+                                        <td>朱元璋</td>
+                                        <td>皇帝</td>
+                                        <td>男</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-html">&lt;div class="collapse-content"&gt;
+    &lt;div id="sidebarCollapseBasic"&gt;&lt;/div&gt;
+    &lt;div id="basicTable" class="collapse-table"&gt;
+        &lt;table class="awsui-table" style="width:500px;"&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;姓名&lt;/th&gt;
+                    &lt;th&gt;职业&lt;/th&gt;
+                    &lt;th&gt;性别&lt;/th&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody style="height: 300px; overflow-y:scroll;"&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;苏轼&lt;/td&gt;
+                    &lt;td&gt;文学家&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;纳兰容若&lt;/td&gt;
+                    &lt;td&gt;词人&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;李清照&lt;/td&gt;
+                    &lt;td&gt;词人&lt;/td&gt;
+                    &lt;td&gt;女&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;朱元璋&lt;/td&gt;
+                    &lt;td&gt;皇帝&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;苏轼&lt;/td&gt;
+                    &lt;td&gt;文学家&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;纳兰容若&lt;/td&gt;
+                    &lt;td&gt;词人&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;李清照&lt;/td&gt;
+                    &lt;td&gt;词人&lt;/td&gt;
+                    &lt;td&gt;女&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;朱元璋&lt;/td&gt;
+                    &lt;td&gt;皇帝&lt;/td&gt;
+                    &lt;td&gt;男&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    var data =[
+        { id:1, name:'蜀国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:11, pid:1, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:111, pid:11,name:'刘备', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:12, pid:1, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:121, pid:12,name:'关羽', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:122, pid:12,name:'张飞', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:123, pid:12,name:'赵云', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:2,  name:'魏国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:21, pid:2, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:211, pid:21,name:'曹操', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:22, pid:2, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:221, pid:22,name:'夏侯惇', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:222, pid:22,name:'许诸', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:223, pid:22,name:'典韦', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:3,  name:'吴国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:31, pid:3, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:311, pid:31,name:'孙权', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:32, pid:3, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:321, pid:32,name:'周瑜', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:322, pid:32,name:'太史慈', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:323, pid:32,name:'黄盖', iconFont:{code:'&#59009;',color:'#bbb'}}
+    ];
+    var settingShowIcon = { //不显示图标
+        showIcon:false,
+        dataModel:{
+            data:data
+        }
+    };
+    var treeInit = function(){
+        awsui.tree.init($('#treeHideIcon'), settingShowIcon);
+    };
+    $('#sidebarCollapseBasic').sidebarCollapse({
+        width: '200',//侧边栏宽度
+        height: '300',//侧边栏高度
+        cssStyle:{ //改变侧边栏的展现风格，这里按自己的需求来增加css样式
+            border:"1px solid #e9e9e9",
+            background:"#fff"
+        },
+        //content: 'accordion内容接受任何布局或组件'
+        content: '&lt;ul id="treeHideIcon"  style="padding:10px;"&gt;&lt;/ul&gt;',
+        initComponent: treeInit, //页面上要引用其它组件时，初始化其它组件的方法
+        callback: function(item) { //点击事件的回调函数
+            console.log(item);
+            if (item.attr('data-expand') == 'true') {
+                $('#basicTable').css('left',parseInt(item.outerWidth())+3+'px');
+            } else {
+                $('#basicTable').css('left','3px');
+            }
+        }
+    });
+});
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title title2" id="event1-1">
+                    侧边栏悬浮
+                </div>
+                <p class="awsui-margin-top-5">基本的侧边栏悬浮。</p>
+                <div class="awsui-code-demo">
+                    <div class="collapse-content">
+                        <div id="sidebarCollapseBasic1"></div>
+                        <table class="awsui-table">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>职业</th>
+                                    <th>性别</th>
+
+                                </tr>
+                            </thead>
+                            <tbody style="height: 300px; overflow-y:scroll;">
+                                <tr>
+                                    <td>苏轼</td>
+                                    <td>文学家</td>
+                                    <td>男</td>
+                                </tr>
+                                <tr>
+                                    <td>纳兰容若</td>
+                                    <td>词人</td>
+                                    <td>男</td>
+                                </tr>
+                                <tr>
+                                    <td>李清照</td>
+                                    <td>词人</td>
+                                    <td>女</td>
+                                </tr>
+                                <tr>
+                                    <td>朱元璋</td>
+                                    <td>皇帝</td>
+                                    <td>男</td>
+                                </tr><tr>
+                                <td>苏轼</td>
+                                <td>文学家</td>
+                                <td>男</td>
+                            </tr>
+                                <tr>
+                                    <td>纳兰容若</td>
+                                    <td>词人</td>
+                                    <td>男</td>
+                                </tr>
+                                <tr>
+                                    <td>李清照</td>
+                                    <td>词人</td>
+                                    <td>女</td>
+                                </tr>
+                                <tr>
+                                    <td>朱元璋</td>
+                                    <td>皇帝</td>
+                                    <td>男</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-html">&lt;div class="collapse-content"&gt;
+    &lt;div id="sidebarCollapseBasic1"&gt;&lt;/div&gt;
+    &lt;table class="awsui-table"&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;姓名&lt;/th&gt;
+                &lt;th&gt;职业&lt;/th&gt;
+                &lt;th&gt;性别&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody style="height: 300px; overflow-y:scroll;"&gt;
+            &lt;tr&gt;
+                &lt;td&gt;苏轼&lt;/td&gt;
+                &lt;td&gt;文学家&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;纳兰容若&lt;/td&gt;
+                &lt;td&gt;词人&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;李清照&lt;/td&gt;
+                &lt;td&gt;词人&lt;/td&gt;
+                &lt;td&gt;女&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;朱元璋&lt;/td&gt;
+                &lt;td&gt;皇帝&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;苏轼&lt;/td&gt;
+                &lt;td&gt;文学家&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;纳兰容若&lt;/td&gt;
+                &lt;td&gt;词人&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;李清照&lt;/td&gt;
+                &lt;td&gt;词人&lt;/td&gt;
+                &lt;td&gt;女&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;朱元璋&lt;/td&gt;
+                &lt;td&gt;皇帝&lt;/td&gt;
+                &lt;td&gt;男&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;
+</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    var data =[
+        { id:1, name:'蜀国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:11, pid:1, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:111, pid:11,name:'刘备', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:12, pid:1, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:121, pid:12,name:'关羽', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:122, pid:12,name:'张飞', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:123, pid:12,name:'赵云', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:2,  name:'魏国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:21, pid:2, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:211, pid:21,name:'曹操', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:22, pid:2, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:221, pid:22,name:'夏侯惇', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:222, pid:22,name:'许诸', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:223, pid:22,name:'典韦', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:3,  name:'吴国',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:true},
+        { id:31, pid:3, name:'Boss',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:311, pid:31,name:'孙权', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:32, pid:3, name:'Programmers',iconFont:{code:'&#58995;',color:'#f5bf46'}, open:false},
+        { id:321, pid:32,name:'周瑜', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:322, pid:32,name:'太史慈', iconFont:{code:'&#59009;',color:'#bbb'}},
+        { id:323, pid:32,name:'黄盖', iconFont:{code:'&#59009;',color:'#bbb'}}
+    ];
+    var settingShowIcon = { //不显示图标
+        showIcon:false,
+        dataModel:{
+            data:data
+        }
+    };
+    var treeInit1 = function(){
+        awsui.tree.init($('#treeHideIcon1'), settingShowIcon);
+    };
+    $('#sidebarCollapseBasic1').sidebarCollapse({
+        width: '200',//侧边栏宽度
+        height: '300',//侧边栏高度
+        cssStyle:{ //改变侧边栏的展现风格，这里按自己的需求来增加css样式
+            border:'1px solid #e9e9e9',
+            background:'#fff',
+            position: 'absolute',
+            'z-index': 200
+        },
+        //content: 'accordion内容接受任何布局或组件'
+        content: '&lt;ul id="treeHideIcon1" style="padding:10px;"&gt;&lt;/ul&gt;',
+        initComponent: treeInit1, //页面上要引用其它组件时，初始化其它组件的方法
+        callback: function(item) { //点击事件的回调函数
+            console.log(item);
+        }
+    });
+});
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title title2" id="event2">
+                    收起状态
+                </div>
+                <p class="awsui-margin-top-5">设置<code>isExpand为false</code>字段来控制收起状态，默认为true（展开状态）。</p>
+                <div class="awsui-code-demo">
+                    <div id="sidebarCollapseState" style="height: 280px;"></div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-html">&lt;div id="sidebarCollapseState" style="height: 280px;"&gt;&lt;/div&gt;</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    var treedata = function(){
+        var dataFont =[
+            { id:1, cls:"style5",name:"明朝那些事", open:true},
+            { id:11, pid:1, cls:"style1", name:"朱元璋"},
+            { id:12, pid:1, cls:"style2",name:"朱允炆、朱棣"},
+            { id:13, pid:1, cls:"style3",name:"朱高炽、朱瞻基"}
+        ];
+        var settingFont= { //自定义字体
+            dataModel:{
+                data:dataFont
+            }
+        };
+        awsui.tree.init($("#treeFont"), settingFont);
+    };
+    $('#sidebarCollapseState').sidebarCollapse({
+        width: '200',
+        isExpand: false, //是否展开
+        speed:500,
+        content:'&lt;ul id="treeFont"&gt;&lt;/ul&gt;',
+        initComponent:treedata, //页面上要引用其它组件时，初始化其它组件的方法
+        callback:function(item) { //点击事件的回调函数
+            console.log(item);
+        }
+    });
+});
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title title2" id="event3">
+                    收起/展开速度
+                </div>
+                <p class="awsui-margin-top-5">设置<code>speed</code>字段来控制速度。</p>
+                <div class="awsui-code-demo">
+                    <div id="sidebarCollapseSpeed" style="height: 400px;"></div>
+                    <div id="panel" class="awsui-public-border awsui-public-radius awsui-background" style="display: none;">
+                        <div class="awsui-panel awsui-panel-docked">
+                            <div class="awsui-panel-body" style="padding: 0; border:1px solid #e9e9e9;">
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                                接受任何布局或组件<br/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-html">   &lt;div id="sidebarCollapseSpeed" style="height: 400px;"&gt;&lt;/div&gt;
+    &lt;div id="panel" class="awsui-public-border awsui-public-radius awsui-background" style="display: none;"&gt;
+        &lt;div class="awsui-panel awsui-panel-docked"&gt;
+            &lt;div class="awsui-panel-body" style="padding: 0; border:1px solid #e9e9e9;"&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+                接受任何布局或组件&lt;br/&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    var collapse1 = $('#sidebarCollapseSpeed').sidebarCollapse({
+        width: '200',
+        speed:500,
+        content:$("#panel").html(),
+        callback:function(item) { //点击事件的回调函数
+            console.log(item);
+        }
+    });
+    collapse1.collapse(); //侧边栏收起方法
+});
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title title2" id="event4">
+                    调用收起/展开方法
+                </div>
+                <p class="awsui-margin-top-5">设置<code>speed</code>字段来控制速度。</p>
+                <div class="awsui-code-demo" style="overflow: hidden;">
+                    <div id="sidebarCollapseFun"></div>
+                    <div id="collapseHtml" style="display: none;">
+                        <div style="border:1px solid #e9e9e9; height: calc(100% - 22px); padding:10px;">
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                            接受任何布局或组件<br/>
+                        </div>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-html">   &lt;div id="sidebarCollapseFun"&gt;&lt;/div&gt;
+    &lt;div id="collapseHtml" style="display: none;"&gt;
+        &lt;div style="border:1px solid #e9e9e9; height: calc(100% - 22px); padding:10px;"&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+            接受任何布局或组件&lt;br/&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    var collapse1 = $('#sidebarCollapseFun').sidebarCollapse({
+        width: '160',
+        height:"200",
+        speed: 500,
+        content: $("#collapseHtml").html(),
+        callback: function(item) { //点击事件的回调函数
+            console.log(item);
+        }
+    });
+    collapse1.collapse(); //侧边栏收起方法
+    //collapse1.expand(); //侧边栏展开方法
+});
+</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="section_right">
+            <div class="nav">
+                &lt;!&ndash; 右侧导航 &ndash;&gt;
+            </div>
+        </div>
+        <div class="navTop">
+            <img src="../img/top.png" alt=""/>
+        </div>
+        <script src="../../js/jquery/scripts/jquery.js"></script>
+        <script src="../../js/awsui.js"></script>
+        <script src="../prism/prism.js"></script>
+        <script src="../js/public.js?v=1"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+                var data = [
+                    {id: 1, name: '蜀国', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: true},
+                    {id: 11, pid: 1, name: 'Boss', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: true},
+                    {id: 111, pid: 11, name: '刘备', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 12, pid: 1, name: 'Programmers', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: true},
+                    {id: 121, pid: 12, name: '关羽', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 122, pid: 12, name: '张飞', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 123, pid: 12, name: '赵云', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 2, name: '魏国', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: true},
+                    {id: 21, pid: 2, name: 'Boss', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: false},
+                    {id: 211, pid: 21, name: '曹操', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 22, pid: 2, name: 'Programmers', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: false},
+                    {id: 221, pid: 22, name: '夏侯惇', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 222, pid: 22, name: '许诸', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 223, pid: 22, name: '典韦', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 3, name: '吴国', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: true},
+                    {id: 31, pid: 3, name: 'Boss', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: false},
+                    {id: 311, pid: 31, name: '孙权', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 32, pid: 3, name: 'Programmers', iconFont: {code: '&#58995;', color: '#f5bf46'}, open: false},
+                    {id: 321, pid: 32, name: '周瑜', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 322, pid: 32, name: '太史慈', iconFont: {code: '&#59009;', color: '#bbb'}},
+                    {id: 323, pid: 32, name: '黄盖', iconFont: {code: '&#59009;', color: '#bbb'}}
+                ];
+                var settingShowIcon = { //不显示图标
+                    showIcon: false,
+                    dataModel: {
+                        data: data
+                    }
+                };
+                var treeInit = function() {
+                    awsui.tree.init($('#treeHideIcon'), settingShowIcon);
+                };
+                var treeInit1 = function() {
+                    awsui.tree.init($('#treeHideIcon1'), settingShowIcon);
+                };
+                $('#sidebarCollapseBasic').sidebarCollapse({
+                    width: '200',//侧边栏宽度
+                    height: '300',//侧边栏高度
+                    cssStyle:{ //改变侧边栏的展现风格，这里按自己的需求来增加css样式
+                        border:'1px solid #e9e9e9',
+                        background:'#fff'
+                    },
+                    //content: 'accordion内容接受任何布局或组件'
+                    content: '<ul id="treeHideIcon" style="padding:10px;"></ul>',
+                    initComponent: treeInit, //页面上要引用其它组件时，初始化其它组件的方法
+                    callback: function(item) { //点击事件的回调函数
+                        console.log(item);
+                        if (item.attr('data-expand') == 'true') {
+                            $('#basicTable').css('left',parseInt(item.outerWidth())+3+'px');
+                        } else {
+                            $('#basicTable').css('left','3px');
+                        }
+                    }
+                });
+                $('#sidebarCollapseBasic1').sidebarCollapse({
+                    width: '200',//侧边栏宽度
+                    height: '300',//侧边栏高度
+                    cssStyle:{ //改变侧边栏的展现风格，这里按自己的需求来增加css样式
+                        border:'1px solid #e9e9e9',
+                        background:'#fff',
+                        position: 'absolute',
+                        'z-index': 200
+                    },
+                    //content: 'accordion内容接受任何布局或组件'
+                    content: '<ul id="treeHideIcon1" style="padding:10px;"></ul>',
+                    initComponent: treeInit1, //页面上要引用其它组件时，初始化其它组件的方法
+                    callback: function(item) { //点击事件的回调函数
+                        console.log(item);
+                    }
+                });
+                var treedata = function(){
+                    var dataFont =[
+                        { id:1, cls:'style5',name:'明朝那些事', open:true},
+                        { id:11, pid:1, cls:'style1', name:'朱元璋'},
+                        { id:12, pid:1, cls:'style2',name:'朱允炆、朱棣'},
+                        { id:13, pid:1, cls:'style3',name:'朱高炽、朱瞻基'}
+                    ];
+                    var settingFont= { //自定义字体
+                        dataModel:{
+                            data:dataFont
+                        }
+                    };
+                    awsui.tree.init($('#treeFont'), settingFont);
+                };
+                $('#sidebarCollapseState').sidebarCollapse({
+                    width: '200',
+                    isExpand: false, //是否展开
+                    speed:500,
+                    content:'<ul id="treeFont"></ul>',
+                    initComponent:treedata, //页面上要引用其它组件时，初始化其它组件的方法
+                    callback:function(item) { //点击事件的回调函数
+                        console.log(item);
+                    }
+                });
+                $('#sidebarCollapseSpeed').sidebarCollapse({
+                    width: '200',
+                    speed: 500,
+                    content: $('#panel').html(),
+                    callback: function(item) { //点击事件的回调函数
+                        console.log(item);
+                    }
+                });
+                var collapse1 = $('#sidebarCollapseFun').sidebarCollapse({
+                    width: '160',
+                    height:'200',
+                    speed: 500,
+                    content: $('#collapseHtml').html(),
+                    callback: function(item) { //点击事件的回调函数
+                        console.log(item);
+                    }
+                });
+                collapse1.collapse(); //侧边栏收起方法
+                //collapse1.expand(); //侧边栏展开方法
+            });
+        </script>
+       &lt;!&ndash; <script src="../../js/jquery/scripts/jQueryUI/jquery-ui.js"></script>&ndash;&gt;
+    </body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#选择身份></I18N></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script>
+			parent.enableAll();
+			var isMobile = parent.$("#isMobile").val();
+			if (isMobile == 'false') {
+				parent.$.simpleAlert("close");
+				parent.$.mask();
+				parent.$("#dialog_toolbar_action").show();
+				parent.$("#BTN_Default_Action").text("<I18N#下一步>");
+			}else{
+				document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.min.css'/>");
+				document.write("<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>");
+				parent.$.mask();
+				parent.$(".window-mask").css("height",screen.height+"px");
+				parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(0);
+			}
+			$(function() {
+				parent.enableAll();
+				if(parent.$("#isMobile").val() == 'true'){
+					$("#pc-div").remove();
+					parent.$("#send_nav").show();
+					var btn = $("#send-button").off("tap").on("tap", function(){
+						send();
+					});
+					parent.$.simpleAlert("close");
+					parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(250);
+					var height = screen.height-250;
+					parent.$(".window-mask").css("height",height+"px");
+				}else{
+					$("#mobile-div").remove();
+				}
+			});
+			function send() {
+				parent.disableAll();
+				disableAll();
+				frmMain.cmd.value = 'CLIENT_BPM_TASK_GOTO_EXEC_PAGE';
+				$("#selectRole").val($("#from").val());
+				frmMain.submit();
+				return false;
+			}
+			function cancelExecute(){
+				parent.$("#form_nav").show();
+				parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").attr("src", "");
+				parent.$("#send_nav").hide();
+				parent.$.mask("close");
+				parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(0);
+			}
+		</script>
+		<style>
+			.mui-icon-span {
+			    padding-top: 0px;
+			}
+			.mui-icon-div select{
+				padding-right:25px;
+			}
+		</style>
+	</head>
+	<body>
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<div style='width:100%;' id='pc-div'>
+				<div class="awsui-toolbar">
+					<span class="toolbarText" style="font-size: 18px;"><I18N#身份确认></span>
+				</div>
+				<table class="awsui-ux">
+					<tr id="humanPerformerTR">
+						<td width="120" height="28"><I18N#身份></td>
+						<td class="awsui-ux-content"><#from></td>
+					</tr>
+				</table>
+			</div>
+			<div id='mobile-div' style='height:250px;width:100%;background: #FFFFFF;'>
+				<div class="mui-content" id='sendDiv'>
+					<div style='float:right;' align='right'><span class="mui-icon mui-icon-cancel" onclick='cancelExecute()'></span></div>
+					<div class="mui-content-padded" style='margin:0px 12px;'>
+						<div class="mui-input-row" style='padding-top:10px;'>
+							<div style='float:left;'><I18N#身份确认></div> 
+						</div>
+						<div class="mui-input-row" style='line-height:40px;height:40px;width:100%;'>
+							<span><#mobileMessage></span>
+						</div>
+						<div class="mui-input-row" style='line-height:40px;height:40px;width:100%;'>
+							<div class="mui-icon-div">
+								<#from>
+								<span class="mui-icon-span"><span class="mui-icon mui-icon-select"></span></span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="mui-input-row" style='position: absolute;bottom:0px;width: 100%;padding: 0px 12px;'>
+					<div class='mui-tab-item' style='padding-right:0px;padding-bottom: 12px;'>
+					 	<button type="button" id='send-button' onclick="return send(); return false;" class="mui-btn-primary mui-btn-execute mobile-button"><I18N#下一步></button>
+					 </div>
+				</div>
+			</div>
+			<input type="hidden" id="sid" name="sid" value='<#sid>'>
+			<input type="hidden" id="cmd" name="cmd">
+			<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+			<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+			<input type="hidden" id="selectRole" name="selectRole" value=''>
+		</form>
+	</body>
+</html>

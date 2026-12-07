@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/jcc.css" />
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<title>数据库连接配置</title>
+<script type="text/javascript">
+$(function(){
+	var debugOpt ={
+		swheight:20
+	};
+
+	var onsw=$(".js-switch-on").switchButton(debugOpt);
+	onsw.changeStatus(<#debug>);
+	var contextData = {};
+	contextData.data = ["*"];
+	contextData.appId =$("#appId").val();
+	var option = {
+		sid: parent.sid,
+		inDialog: true,
+		defaultValue: $("#wsdlURL").val(),
+		contextData: contextData,
+		targetWindow: parent,
+		id: "wsdlURL"
+	}
+	$("#wsdlURL").awsFormula(option);
+	var selectopt = {
+		width: $(".svtypetd").width()
+	}
+	$("#svType").select2(selectopt);
+
+});
+
+function isValid(){
+	if($("#name").val()==""){
+		$.simpleAlert("[名称]不允许为空","info");
+		return false;
+	}
+	
+	if($("#svType").val()==""){
+		$.simpleAlert("[服务类型]不允许为空","info");
+		return false;
+	}
+	if($("#svType").val()=="wsdl" && $("#wsdlURL").val()==""){
+		$.simpleAlert("[WSDL地址]不允许为空","info");
+		return false;
+	}
+	var isok = false;
+    awsui.ajax.request({
+        type: "POST",
+        url: "./jd",
+        async : false,
+        data: {
+			cmd:'CONSOLE_I_CC_DESIGN_WS_CHECKWSDL',
+			sid: parent.sid,
+			wsdl:$("#wsdlURL").val()
+		},
+        success: function(r){
+        	isok = awsui.ajax.ok(r);
+        }
+    });
+    return isok;
+}
+function getProfile(){
+	var o = {
+			svType:$("#svType").val(),
+			wsdlUrl:$("#wsdlURL").val()
+	};
+	return awsui.encode(o);
+}
+function svChange(type){
+	if(type=='wsdl'){
+		$("#wsdl_tr").show();
+	}else{
+		$("#wsdl_tr").hide();
+	}	
+}
+</script>
+</head>
+<body>
+<form action="./message.wf" method=post id = frmMain name=frmMain>
+ <table class="awsui-ux">
+    <tr><td>
+	<fieldset>
+	<legend> 基本信息</legend>
+		<table class="awsui-ux">
+		   <tr>
+		      <td class="awsui-ux-title" >名称</td>
+		      <td ><span class="required">
+				  <input type="text" name="name" id="name" class="awsui-input" value = ""/></span>
+			  </td>
+		    </tr>
+		    <tr>
+		      <td class="awsui-ux-title">服务类型</td>
+		      <td class="svtypetd"><span class="required">
+		      	<select id='svType' name = 'svType' value ='' onchange = "svChange(this.value);">
+		      		<option value = ''>请选择...</option>
+		      		<option value = 'wsdl'>服务WSDL</option>
+		      	</select></span>
+		      </td>
+		    </tr>
+		    <tr id = 'wsdl_tr' style = 'display:none'>
+		      <td class="awsui-ux-title">WSDL地址</td>
+		      <td ><span class="required"><input name = 'wsdlURL' id = 'wsdlURL' class="awsui-at awsui-input" ></span></td>
+		    </tr>
+		 </table>
+	 </fieldset>
+	</td></tr>
+    <tr><td>
+	   	<fieldset>
+	  		<legend>运行</legend>
+			  <table class="awsui-ux">
+				  <tr>
+						<td class='awsui-ux-title'>出站日志</td>
+						<td align="left" colspan='3'><input id='debug' type="checkbox" class="js-switch-on" checked="checked"></td>
+					</tr>
+			  </table>
+	  	</fieldset>
+	</td></tr>
+</table>
+</div>  
+<input type="hidden" name="id" id="id" value = "<#id>"/>
+<input type="hidden" name="type" id="type" value = "<#type>"/>
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</body>
+</html>

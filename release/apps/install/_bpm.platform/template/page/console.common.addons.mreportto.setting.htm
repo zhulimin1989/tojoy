@@ -1,0 +1,36 @@
+<script>
+	putCustomParams('com.actionsoft.bpms.commons.performer.impl.user.MReportTo',{
+		show: ['MReportTo'],
+		init: function(value) {
+			var opt = {
+				width : "100%",
+				placeholder:"请选择",
+				data :<#select2Data>
+		};
+			$("#reportSelectSearch").select2(opt);
+			var v = getValueByName("reportSelectSearch");
+			$("#reportSelectSearch").val(v).trigger("change");
+		},
+		validateCall: function() {
+			var v = $('#reportSelectSearch').val();
+			if (v == ''||v==null) {
+				$.simpleAlert('[业务线]不允许为空', 'info', 2000);
+				return true;
+			}
+		},
+		returnJson: function(p) {
+			p['reportSelectSearch'] = $('#reportSelectSearch').val();
+		}
+	});
+</script>
+<tbody  id="MReportTo-custommenu" style="display: none;">
+	<tr>
+		<td class="routeParamsTitle">业务线</td>
+	</tr>
+	<tr>
+		<td align="left" class="routeParamsProp">
+			<span class="required"></span>
+			<select id="reportSelectSearch" style="width: 100%;"></select>
+		</td>
+	</tr>
+</tbody>

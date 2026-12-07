@@ -1,0 +1,58 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+        <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+        <link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>
+        <link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/ui/dict/flatdictionary/css/console.m.ui.design.dict.flatdictionary.mobile.css'/>
+		<style>
+			.ulArea{
+				overflow:auto;
+			}
+		</style>
+    </head>
+    <body>
+        <form action="./login.wf" method="post" name="frmMain" >
+            <header class="mui-bar mui-bar-nav">
+                <a class="mui-action-back mui-icon mui-icon-left-nav mui-pull-left" onclick="closePage()"></a>
+                <h1 class="mui-title"></h1>
+                <button onclick="clearData()" type="button" class="mui-btn mui-btn-blue mui-btn-link mui-pull-right"><I18N#清空></button>
+            </header>
+
+            <div class="mui-content">
+                <div id="aws-form-wrapper1" class="ulArea">
+                    <div class="firstcol">
+                        <ul class="firstul"></ul>
+                    </div>
+                </div>
+                <div id="aws-form-wrapper2" class="ulArea">
+                    <div class="secondcol">
+                        <ul class="secondul"></ul>
+                    </div>
+                </div>
+                <div id="aws-form-wrapper3" class="ulArea">
+                    <div class="thirdcol">
+                        <ul class="thirdul"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <#sid>
+            <input type="hidden" name="cmd" value=""/>
+            <input type="hidden" id="boItemValue" name="boItemValue" value="<#boItemValue>" />
+            <input type="hidden" name="processInstanceId" value="<#processInstanceId>" />
+            <input type="hidden" name="taskInstanceId" value="<#taskInstanceId>" />
+            <input type="hidden" name="extendParams" value="<#extendParams>" />
+            <input type="hidden" id="targetBoItemName" name="targetBoItemName" value="<#targetBoItemName>"/>
+            <input type="hidden" name="grid" value="<#grid>"/>
+        </form>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/ui/dict/flatdictionary/js/console.m.run.design.dict.flatdictionary.mobile.js"></script>
+        <script type="text/javascript">
+            			var layernum = "<#layernum>";
+            var config = <#config>;
+            var fuzzySearch = "<#fuzzySearch>";
+            var list = <#list>;
+        </script>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>服务中心概览</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+	var sid = "<#sid>";
+	function openTab(id,url,title) {
+		var setting = {
+			item : {
+				index : id,
+				title : title
+			},
+			contextMenu : true,
+			contextMenuTarget : "contextMenu1",
+			close : id!="main_index"
+		};
+		navtab = parent.navtab;
+		if (navtab.existsTab(id)) {
+			navtab.focusTab(id);
+		} else {
+			var html = $("<iframe frameborder='0' index='" + id + "' height='100%' width='100%' class='awsui-layout-iframe' src='" + url + "'></iframe>").appendTo(navtab.tabContentPanel);
+			navtab.addTab(setting);
+		}
+	}
+</script>
+</head>
+<body style='background-color:#FFF;overflow-x:hidden;'>
+<div style="margin:25px;">
+<h1 style='font-family:sans-serif;font-size: 18px'>现在，我们支持如下类型的服务注册：</h1>
+<table class='table table-thin' width="80%">
+	<tr><td><li style='list-style-type: disc;list-style-position: inside;'>RESTful API(JAX-RS)。<a style='font-style: italic' href="javascript:void(0);" onclick="openTab('jaxrsapi','./w?sid=<#sid>&cmd=CONSOLE_I_CC_SOAP_API_LIST&type=rest','RESTful API')">接口详情</a></li></td></tr>
+	<tr><td><li style='list-style-type: disc;list-style-position: inside;'>Web API。<a style='font-style: italic' href="javascript:void(0);" onclick="openTab('webapi','./w?sid=<#sid>&cmd=CONSOLE_I_CC_SOAP_API_LIST&type=webapi','Web API')">接口详情</a></li></td></tr>
+	<tr><td><li style='list-style-type: disc;list-style-position: inside;'>Web Service(JAX-WS)。<a style='font-style: italic' href="javascript:void(0);" onclick="openTab('jaxwsapi','./w?sid=<#sid>&cmd=CONSOLE_I_CC_SOAP_API_LIST','Web Service')">接口详情</a></li></td></tr>
+</table>
+<p style='font-family:sans-serif;font-size:15px;margin-top:24px;'>更多文档：</p>
+<p style='font-weight: bold;color: #28a3ef;'><a href="https://docs.awspaas.com/reference-guide/aws-paas-api-guide/" target="_blank">https://docs.awspaas.com/reference-guide/aws-paas-api-guide/</a></p>
+</div>
+</body>
+</html>

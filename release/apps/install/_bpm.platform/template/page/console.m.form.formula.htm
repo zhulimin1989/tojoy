@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html style="height:100%">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>
+		<#title>
+	</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+	<!--CodeMirror-->
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+	<link rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css">
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/scroll/simplescrollbars.js"></script>
+	<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/scroll/simplescrollbars.css"/>
+	<script src="../commons/plug-in/CodeMirror/addon/mode/overlay.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+    <style>
+		.CodeMirror {border: 1px solid silver;margin-bottom: 1em;}
+		.cm-field{
+			color:#910C79;
+			font-weight: bold;
+			font-family:Consolas;
+		}
+		.cm-function{
+			color: rgb(0, 136, 0);
+			font-weight: bold;
+			font-family:Consolas;
+		}
+		.cm-token{
+			color:black;
+		}
+		.cm-invalid{
+			color:red;
+		}
+		.cm-valid{
+			color:black;
+		}
+		.cm-aggrfunction{
+			color: #0064ff;
+			font-weight: bold;
+			font-family:Consolas;
+		}
+		.treeBMBO {
+			background-image: url(../commons/img/model/biz/bo16.png) !important;
+			background-size: 16px !important;
+		}
+	</style>
+	<script type="text/javascript">
+		var fieldTree;
+		var functionTree;
+        var fieldData = <#fieldData>;
+		var atExpressionData = <#atExpressionData>;
+		var editor ;
+		var sortFieldData = [] ;
+		var sortAtExpressionData = [];
+		var sortAggrFunction = ['SUM(*boName.fieldName)','COUNT(*boName)','AVG(*boName.fieldName)','MAX(*boName.fieldName)','MIN(*boName.fieldName)'];
+        $(function(){
+            if(fieldData){
+				for (var i = 0; i < fieldData.length; i++) {
+					sortFieldData.push(fieldData[i].id);
+				}
+				sort(sortFieldData);
+			}
+			if(atExpressionData){
+				for (var i = 0; i < atExpressionData.length; i++) {
+					if (atExpressionData[i].type !== undefined && atExpressionData[i].type != "") {
+						if(atExpressionData[i].name.indexOf("SUM(")==-1&&atExpressionData[i].name.indexOf("COUNT(")==-1&&atExpressionData[i].name.indexOf("AVG(")==-1&&atExpressionData[i].name.indexOf("MAX(")==-1&&atExpressionData[i].name.indexOf("MIN(")==-1)
+						sortAtExpressionData.push(atExpressionData[i].name);
+					}
+				}
+				sort(sortAtExpressionData);
+			}
+			CodeMirror.defineMode("formula", function(config, parserConfig) {
+				var mustacheOverlay = {
+					token: function(stream, state) {
+						var pos = stream.pos;
+						var str = stream.string;
+						var result = matchField(pos,str);
+						if(result!=null){
+							stream.pos = result.pos;
+							return "field";
+						}
+						result = matchAggrFunction(pos,str);
+						if(result!=null){
+							stream.pos = result.pos;
+							return "aggrfunction";
+						}
+						result = matchFunction(pos,str);
+						if(result!=null){
+							stream.pos = result.pos;
+							return "function";
+						}
+
+						var ch = stream.next();
+						if (ch.match(/^\d/)){
+							return "valid"
+						}else if(ch.match(/[+\/\-*(),]/g)){
+							return "valid"
+						}
+						return "invalid";
+					}
+				};
+				return CodeMirror.overlayMode(CodeMirror.getMode(config, parserConfig.backdrop || "text/html"), mustacheOverlay);
+			});
+			editor = CodeMirror.fromTextArea(document.getElementById("formula"), {
+				scrollbarStyle: "simple",
+				lineWrapping: true,
+			    mode: "formula"
+			});
+			var editorSize = $(window).width()-20;
+			editor.setSize(editorSize, 70);
+        	$("#formulaoptioncontainer").height($(window).height()-130);
+			initFieldTree();
+			initFunctionTree();
+			$("#field_tree_searcherInput").buttonedit({
+			});
+			$("#function_tree_searcherInput").buttonedit({
+			});
+			$(".awsui-buttonedit-search").on("click",function(){
+				var type = "field";
+				var id = $(this).prev().attr("id");
+				if(id == "function_tree_searcherInput"){
+					type = "function";
+				}
+				seacher($("#"+id).val(),type);
+			});
+			$('#field_tree_searcherInput').keydown(function (event) {
+				if (event.keyCode != "13") { //keyCode=13是回车键
+					event.stopPropagation();
+				} else {
+					seacher($("#field_tree_searcherInput").val(),"field");
+				}
+			});
+			$('#function_tree_searcherInput').keydown(function (event) {
+				if (event.keyCode != "13") { //keyCode=13是回车键
+					event.stopPropagation();
+				} else {
+					seacher($("#function_tree_searcherInput").val(),"function");
+				}
+			});
+	    });
+		function initFieldTree(){
+			var settingEvent = {
+				onClick : fildMouseDown
+			};
+			var setting = { //标准
+				showIcon:true,
+				event:settingEvent,
+				dataModel:{
+					data:fieldData
+				}
+
+			};
+			fieldTree = awsui.tree.init($("#fieldTree"), setting);
+		}
+		function initFunctionTree(){
+			var settingEvent = {
+				onClick : mouseDown
+			};
+			var setting = { //标准
+				showIcon:true,
+				event:settingEvent,
+				dataModel:{
+					data:atExpressionData
+				}
+
+			};
+			functionTree = awsui.tree.init($("#functionTree"), setting);
+			$("#functionTree").find("ul li a").each(function() {
+				//mouseover时显示描述信息
+				addTipOfTreeNode(functionTree, $(this));
+			});
+		}
+		//给树节点增加tip
+		function addTipOfTreeNode(treeObj, node) {
+			var nodeObj = treeObj.getNodeById(node.attr("tbindex"));
+			if (nodeObj.desc !== undefined && nodeObj.desc != "") {
+				var curNode = node.find("span:last");
+				var text = "";
+				if (curNode.position().left + curNode.width() > node.width()) {
+					text = nodeObj.name + "</br>";
+				}
+				text += nodeObj.desc;
+				curNode.attr("awsui-qtip", "text:'" + text + "'");
+			}
+		}
+		function mouseDown(nodeObj){
+        	var type = nodeObj.type;
+			if (type !== undefined && type != "") {
+                //$("#formula").val($("#formula").val()+nodeObj.name);
+				//editor.setValue($("#formula").val());
+				editor.replaceSelection(nodeObj.key);
+			}
+		}
+		function fildMouseDown(nodeObj){
+			var type = nodeObj.type;
+			if (type !== undefined && type != "") {
+				/*$("#formula").val($("#formula").val()+nodeObj.id);
+				editor.setValue($("#formula").val());*/
+				editor.replaceSelection(nodeObj.id);
+			}
+		}
+		function seacher(val,type){
+        	var tree ;
+        	var allData ;
+        	var showAllData ;
+        	if(type == "function"){
+				tree = functionTree;
+				allData = $.extend(true, [],atExpressionData);
+			}else if(type == "field"){
+        		tree = fieldTree;
+				allData = $.extend(true, [],fieldData);
+			}
+			if(val == ""){
+				//重新渲染tree
+				tree.refresh({data:allData});
+				return ;
+			}
+			var datas = allData,queryDatas = [],queryDatasCache = [];
+			var pushFindResult = function(cache){
+				var savePNode = {}; // 需要保留的pid
+				// 倒序追溯 寻找需要保留的父节点
+				for (var i =   cache.length - 1; i > -1; i--) {
+					var data = cache[i].data,isRight =cache[i].isRight,extendP =cache[i].extendP ;
+					if(extendP){ //父节点继承的不用追溯
+						continue;
+					}
+					if(isRight){
+						savePNode[data.pid] = true;
+					}else{
+						if(savePNode[data.id]){ //如果是父节点需要保留
+							savePNode[data.pid] = true; //父节点的父节点也需要保留
+							cache[i].isRight = true;
+						}
+					}
+				}
+			}
+			var savePNode = {}; // 需要保留的pid
+			for (var i  in datas) {
+				var data = datas[i],value = data.value,name = data.name,id = data.id,pid = data.pid,obj = {data:data};
+				if(id!=undefined) {
+					if (savePNode[data.pid]) { //如果findParentCascadeSub
+						obj.isRight = true;
+						obj.extendP = true; //标识是通过父节点继承的
+						//记录id，能够对子节点进行判定
+						savePNode[data.id] = true;
+						if (data.name.toLowerCase().indexOf(val.toLowerCase()) > -1) {
+							var index = data.name.toLowerCase().indexOf(val.toLowerCase());
+							var  len = val.length;
+							obj.data.name = obj.data.name.substring(0, index) + "<span class='awsui-search-highlight'>" + obj.data.name.substring(index, len + index) + "</span>" + obj.data.name.substring(len + index, obj.data.name.length);
+						}
+					} else {
+						if (data.name.toLowerCase().indexOf(val.toLowerCase()) > -1) {
+							var index = data.name.toLowerCase().indexOf(val.toLowerCase());
+							var  len = val.length;
+							obj.isRight = true;
+							//记录id，能够对子节点进行判定
+							savePNode[data.id] = true;
+							obj.data.name = obj.data.name.substring(0, index) + "<span class='awsui-search-highlight'>" + obj.data.name.substring(index, len + index) + "</span>" + obj.data.name.substring(len + index, obj.data.name.length);
+						} else {
+							obj.isRight = false;
+						}
+					}
+					queryDatasCache.push(obj);
+				}
+			}
+			pushFindResult(queryDatasCache);
+			var firstChild;
+			var findFirst = false;
+			for (var i  in queryDatasCache) {
+				var data = queryDatasCache[i].data,isRight =queryDatasCache[i].isRight;
+				if(isRight){
+					if(firstChild){
+						if(!findFirst){
+							if(data.pid == firstChild.id){
+								//如果是子节点
+								firstChild = data;
+							}else{
+								findFirst = true;
+							}
+						}
+					}else{
+						firstChild = data;
+					}
+					queryDatas.push(data);
+				}
+			}
+			//重新渲染tree
+			tree.refresh({data:queryDatas});
+			//展开第一个节点
+			if(firstChild){
+				tree.expandNodes(tree.getNodeDomById(firstChild.id),true,true,true);
+			}
+		}
+		function matchField(pos,str){
+			for(var i = 0;i< sortFieldData.length;i++){
+				if (str.indexOf(sortFieldData[i], pos) == pos) {
+					return {"field": sortFieldData[i], "pos": pos + sortFieldData[i].length}
+				}
+			}
+			return null;
+		}
+		function matchFunction(pos,str){
+			for(var i = 0;i< sortAtExpressionData.length;i++){
+				var func = sortAtExpressionData[i];
+				var funcPre = func.substring(0,func.indexOf("(")+1);
+				if(func.indexOf("@")>-1){
+					funcPre = func.indexOf("(")>-1?func.substring(0,func.indexOf("(")+1):func;
+				}
+				if (str.indexOf(funcPre, pos) == pos) {
+					var endPos = pos+funcPre.length;
+					if(func.indexOf("@")>-1){
+						if(str.charAt(pos+funcPre.length-1)=="("){
+							if(str.indexOf(")", pos + funcPre.length) == -1){
+								endPos = str.length;
+							}else{
+								var tempPos = pos+funcPre.length;
+								var subStr =  str.substring(tempPos,str.indexOf(")", tempPos)+1);
+								while(true){
+									if(subStr.indexOf("(")>-1){
+										tempPos= str.indexOf(")", tempPos)+1;
+										if(tempPos!=0){
+											subStr =  str.substring(tempPos,str.indexOf(")", tempPos));
+										}else{
+											endPos = str.length;
+											break;
+										}
+
+									}else{
+										endPos = str.indexOf(")", tempPos)+1;
+										if(str.indexOf(")", tempPos)==-1){
+											endPos = str.length;
+										}
+										break;
+									}
+								}
+							}
+
+							//endPos = str.indexOf(")", pos + funcPre.length)== -1?str.length:(str.indexOf(")", pos + funcPre.length)+1);
+						}
+					}else {
+						var endPos = str.indexOf(")", pos + funcPre.length) == -1?str.length:(str.indexOf(")", pos + funcPre.length)+1);
+					}
+					return {"field": func, "pos": endPos}
+				}
+			}
+			return null;
+		}
+		function matchAggrFunction(pos,str){
+			for(var i = 0;i< sortAggrFunction.length;i++){
+				var func = sortAggrFunction[i];
+				var funcPre = func.substring(0,func.indexOf("(")+1);
+				if(func.indexOf("@")>-1){
+					funcPre = func.indexOf("(")>-1?func.substring(0,func.indexOf("(")+1):func;
+				}
+				if (str.indexOf(funcPre, pos) == pos) {
+					var endPos = pos+funcPre.length;
+					if(func.indexOf("@")>-1){
+						if(str.charAt(pos+funcPre.length-1)=="("){
+							endPos = str.indexOf(")", pos + funcPre.length)== -1?str.length:(str.indexOf(")", pos + funcPre.length)+1);
+						}
+					}else {
+						var endPos = str.indexOf(")", pos + funcPre.length) == -1?str.length:(str.indexOf(")", pos + funcPre.length)+1);
+					}
+					return {"field": func, "pos": endPos}
+				}
+			}
+			return null;
+		}
+		function sort(array) {
+			for (var j = 0; j < array.length - 1; j++) {
+				//两两比较，如果前一个比后一个大，则交换位置。
+				for (var i = 0; i < array.length - 1 - j; i++) {
+					if (array[i].length < array[i + 1].length) {
+						var temp = array[i];
+						array[i] = array[i + 1];
+						array[i + 1] = temp;
+					}
+				}
+			}
+		}
+	</script>
+	<style>
+		.fieldinfo{
+			margin-bottom:10px;
+		}
+		#formulacontainer{
+			 padding:10px;
+			 overflow:hidden;
+		}
+		#formula{
+			width:99.5%;
+			height:100px;
+		}
+		#formulaoptioncontainer{
+			width:100%;
+			position: relative;
+		}
+		#option_field{
+			position: absolute;
+			width: 350px;
+			height:100%;
+			padding:10px;
+			box-sizing:border-box;
+		}
+		#option_function{
+			box-sizing:border-box;
+			margin-left:352px;
+			height:100%;
+			padding:10px;
+		}
+        .treecontainer{
+			height:100%;
+			padding-top:10px;
+			box-sizing:border-box;
+		}
+	</style>
+</head>
+
+<body style="height:100%;overflow:hidden">
+	<div  width="100%" id='formulacontainer'>
+		<div class="fieldinfo">
+			<span><#calTargetTitle></span>
+			<span>=</span>
+			<span class="hidden"><#calTargetName></span>
+		</div>
+        <textarea id = "formula" ><#formula></textarea>
+		<div id="formulaoptioncontainer" >
+			<div id="option_field">
+				<div><I18N#字段></div>
+				<div class="treecontainer">
+					<input type="text" placeholder = "<I18N#搜索>" style="height:25px;width:100%" id="field_tree_searcherInput" class="awsui-buttonedit">
+					<ul id="fieldTree" style="height:100%"></ul>
+				</div>
+			</div>
+			<div id="option_separater" class="awsui-layout-separater" style="border-left:0px solid red;width: 1px;left: 350px;height: 100%;"></div>
+			<div id="option_function">
+				<div><I18N#函数></div>
+				<div class="treecontainer">
+					<input type="text" placeholder = "<I18N#搜索>" style="height:25px;width:100%" id="function_tree_searcherInput" class="awsui-buttonedit">
+					<ul id="functionTree"></ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

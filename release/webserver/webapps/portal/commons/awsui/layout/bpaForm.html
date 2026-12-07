@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="基于AWSUI-bpaForm的主流前端响应式框架">
+		<meta name="keywords" content="表单 - AWSUI">
+		<title>bpaForm</title>
+        <link rel="stylesheet" href="../css/uidoc.css?v=1">
+        <link rel="stylesheet" href="../../css/awsui.css">
+	</head>
+	<body>
+        <div class="awsui-ux" style="margin-bottom:40px;">
+            <fieldset class="awsui-form-fieldset">
+                <legend>基本信息</legend>
+                <div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10">
+                    <div class="awsui-container-fluid">
+                        <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                            <span class="awsui-required-right">名称</span>
+                        </div>
+                        <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                            <input type="text" class="awsui-input"  id="inputBPAName" placeholder="请输入"/>
+                        </div>
+                    </div>
+                    <div class="awsui-container-fluid">
+                        <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                            <span>描述</span>
+                        </div>
+                        <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                            <textarea type="text" placeholder="请输入文本..." rows="2" class="awsui-input" style="height: 28px;"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2" style="height: 110px;">
+                    <div class="awsui-message-page">
+                        <div class="content">
+                            <i class="awsui-iconfont awsui-cursor" style="font-size:66px; color:#3383da;">&#xe858;</i>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="awsui-form-fieldset">
+                <legend>分析范围</legend>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span>流程范围</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <select id="demoBPA"></select>
+                    </div>
+                </div>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span>组织范围</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <select id="demoBPA1"></select>
+                    </div>
+                </div>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span>时间范围</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <div class="awsui-col-xs-7 awsui-col-sm-7 awsui-col-md-7 awsui-col-lg-7">
+                            <div class="awsui-btn-group" id="timeRange">
+                                <button type="button" class="awsui-btn awsui-btn-blue">
+                                    今年
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    近两年
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    本季度
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    本月
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    近七天
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    今天
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    自定义
+                                </button>
+                            </div>
+                        </div>
+                        <div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5 awsui-hide" id="customTime">
+                            <div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5">
+                                <div class="awsui-datepicker">
+                                    <span class="awsui-input-wrapper">
+                                        <input type="text" placeholder="请选择日期" id="datepickerStart" value="" class="awsui-datepicker awsui-input"/>
+                                        <span class="awsui-input-suffix">
+                                            <i class="awsui-iconfont">&#xe6a7;</i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2">
+                                <div class="awsui-datepicker">
+                                    <span class="awsui-text">至</span>
+                                </div>
+                            </div>
+                            <div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5">
+                                <div class="awsui-datepicker">
+                                    <span class="awsui-input-wrapper">
+                                        <input type="text" placeholder="请选择日期" id="datepickerEnd" value="" class="awsui-datepicker awsui-input"/>
+                                        <span class="awsui-input-suffix">
+                                            <i class="awsui-iconfont">&#xe6a7;</i>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span class="awsui-required-right">KPI对象</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <div class="awsui-col-xs-7 awsui-col-sm-7 awsui-col-md-7 awsui-col-lg-7" id="KPIObject">
+                            <div class="awsui-btn-group">
+                                <button type="button" class="awsui-btn awsui-btn-blue">
+                                    单KPI
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    多KPI
+                                </button>
+                            </div>
+                            <div class="awsui-btn-group">
+                                <button type="button" class="awsui-btn">
+                                    流程类
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    任务类
+                                </button>
+                            </div>
+                            <div class="awsui-btn-group">
+                                <button type="button" class="awsui-btn">
+                                    数量
+                                </button>
+                                <button type="button" class="awsui-btn">
+                                    时间
+                                </button>
+                            </div>
+                        </div>
+                        <div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5">
+                            <select id="demoBPA2"></select>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="awsui-form-fieldset">
+                <legend>图表配置</legend>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span class="awsui-required-right">横轴坐标</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <select id="demoBPA3"></select>
+                    </div>
+                </div>
+                <div class="awsui-container-fluid">
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">
+                        <span class="awsui-required-right">横轴颗粒度</span>
+                    </div>
+                    <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-form-parent">
+                        <select id="demoBPA4"></select>
+                    </div>
+                    <div id="console-content">
+                        <div class="console-item">
+                            <div class="console-main">
+                                <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                    <span class="console-opt-title">
+                                        系列分析
+                                    </span>
+                                </div>
+                                <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                    <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                        <div class="console-menu">
+                                            <div class="console-active">
+                                                <select id="demoBPA5"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"></div>
+                                    <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                        <div class="console-menu">
+                                            <div class="console-active">
+                                                <select id="demoBPA6"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                    <span class="console-switchbutton">
+                                        <input type="checkbox" id="switchBtnBPA"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="console-item">
+                            <div class="console-main">
+                                <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                    <span class="console-opt-title">
+                                        下钻分析
+                                    </span>
+                                </div>
+                                <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+
+                                </div>
+                                <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                    <span class="console-switchbutton">
+                                        <input type="checkbox" id="switchBtnBPA1"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="awsui-text-align-right awsui-footer">
+            <div class="awsui-ux">
+                <button type="button" class="awsui-btn awsui-btn-blue">保存</button>
+                <button type="button" class="awsui-btn">取消</button>
+            </div>
+        </div>
+        <script src="../../js/jquery/scripts/jquery.js"></script>
+		<script src="../../js/awsui.js"></script>
+		<script src="../js/public.js?v=1"></script>
+		<script type="text/javascript">
+            $(document).ready(function() {
+                var opt = {
+                    width: '100%',
+                    data: [
+                      {id: 'lb', text: '刘备'},
+                      {id: 'gy', text: '关羽'},
+                      {id: 'zf', text: '张飞'}
+                    ]
+                };
+                var optBPA = {
+                    width: '100%',
+                    data : [
+                        {id:'lb',text:'刘备'},
+                        {id:'gy',text:'关羽'},
+                        {id:'zf',text:'张飞'},
+                        {id:'cc',text:'曹操'}
+                    ],
+                    multiple:true
+                };
+                var opt1 = {
+                    width: '100%',
+                    data: [
+                        {id: 'lb', text: '系列对象'},
+                        {id: 'gy', text: '系列对象111'},
+                        {id: 'zf', text: '系列对象222'}
+                    ]
+                };
+                var opt2 = {
+                    width: '100%',
+                    data: [
+                        {id: 'lb', text: '系列颗粒度'},
+                        {id: 'gy', text: '系列颗粒度111'},
+                        {id: 'zf', text: '系列颗粒度222'}
+                    ]
+                };
+                $('#demoBPA').select2(optBPA);
+                $('#demoBPA1').select2(optBPA);
+                $('#demoBPA2').select2(opt);
+                $('#demoBPA22').select2(opt);
+                $('#demoBPA3').select2($.extend({}, opt, {minimumResultsForSearch:-1}));
+                $('#demoBPA4').select2($.extend({}, opt, {minimumResultsForSearch:-1}));
+                $('#demoBPA5').select2($.extend({}, opt1, {minimumResultsForSearch:-1}));
+                $('#demoBPA6').select2($.extend({}, opt2, {minimumResultsForSearch:-1}));
+                $('#console-content').consolePropertiesList({
+                    defaultCheckeds:[ //默认打开开关，id为开关按钮的唯一标识
+                        {
+                            id:'switchBtnBPA'
+                        },
+                        {
+                            id:'switchBtnBPA1'
+                        }
+                    ],
+                    callback:function(item){
+
+                    }
+                });
+                $('#inputBPAName').focus(function() {
+                    $(this).css('background-color', '#FFFFCC');
+                });
+                $('#inputBPAName').blur(function() {
+                    var inputVal = $(this).val();
+                    var id = $(this).attr('id');
+                    if (inputVal == '') {
+                        var options = {
+                            id:'tool_BPA',
+                            position: 'top',
+                            text:'不允许为空，请重新输入',
+                            bgcolor: '#f9f9f9',
+                            color: 'red',
+                            borderColor: 'red',
+                            close: true
+                        };
+                        $(this).tooltip(options);
+                    }
+                });
+                $('#datepickerStart').datepicker({
+                    dateFmt:'yyyy-MM-dd',
+                    readOnly:true,
+                    maxDate: '#F{$dp.$D(\'datepickerEnd\')||\'%y-%M-%d\'}'
+                });
+                $('#datepickerEnd').datepicker({
+                    dateFmt:'yyyy-MM-dd',
+                    readOnly:true,
+                    minDate: '#F{$dp.$D(\'datepickerStart\')}',
+                    maxDate: '#F{$dp.$D(\'datepickerStart\',{d:+31})}'
+                });
+                var awsuiBtnArr = $('#timeRange').find('.awsui-btn');
+                var awsuiKPIBtnArr = $('#KPIObject').find('.awsui-btn');
+                $.each(awsuiBtnArr,function(index,el) {
+                    $(el).on('click',function() {
+                        $(this).addClass('awsui-btn-blue').siblings('.awsui-btn').removeClass('awsui-btn-blue');
+                        $("#customTime").hide();
+                        if ($(this).text().trim() == '自定义') {
+                            $("#customTime").show();
+                        }
+                    });
+                });
+                $.each(awsuiKPIBtnArr,function(index,el) {
+                    $(el).on('click',function() {
+                        $(this).addClass('awsui-btn-blue').siblings('.awsui-btn').removeClass('awsui-btn-blue');
+                    });
+                });
+            });
+		</script>
+	</body>
+</html>

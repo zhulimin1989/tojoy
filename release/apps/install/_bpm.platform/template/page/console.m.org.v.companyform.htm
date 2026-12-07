@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 部门 = "<I18N#部门>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 名称不允许为空 = "<I18N#名称不允许为空>";
+			var 名称不允许包含特殊符号 = "<I18N#名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 分类不允许为空 = "<I18N#分类不允许为空>";
+			var 分类不允许包含特殊符号 = "<I18N#分类不允许包含特殊符号>";
+			var 正在保存 = "<I18N#正在保存>";
+		</script>
+		<title><I18N#组织单元信息></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.v.companyform.js"></script>
+		<script type="text/javascript">
+			$(document).ready(function() {
+				if (frmMain.companyId.value.length == 0) {
+					$(".awsui-toolbar").css({
+						display : "none"
+					});
+					// 隐藏fix的
+					$(".awsui-toolbar").next().hide();
+					//$("#deparment").hide();
+				}
+
+				$("#rDeptName").buttonedit({
+					onClick : function() {
+						openDepartmentTree(frmMain, '', 'rDeptId', 'rDeptName', false, '');
+						return false;
+					}
+				});
+
+			});
+		</script>
+	</head>
+	<body>
+		<form action="./w" method=post id="frmMain" name="frmMain">
+				<div class="awsui-toolbar fixed"  style='position:fixed;'>
+				<span class="awsui-btn" id="add" onclick="saveVoCompany();" ><I18N#保存></span>
+			</div>
+			<table class="awsui-ux">
+				<tbody>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#常规属性>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title'><I18N#名称></td>
+									<td  ><span class="required"><#companyName></span></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#分类></td>
+									<td ><span class="required"><#companyGroup></span></td>
+								</tr>
+								<tr style="display:none">
+									<td ><I18N#二级管理员></td>
+									<td ><#master> </td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#介绍></td>
+									<td ><#companyDesc></td>
+								</tr>
+								<tr id="deparment">
+									<td><I18N#实体部门></td>
+									<td><#rDeptId></td>
+								</tr>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#扩展属性>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title'><I18N#扩展属性>1</td>
+									<td  ><#ext1></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#扩展属性>2</td>
+									<td ><#ext2></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#扩展属性>3</td>
+									<td ><#ext3></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#扩展属性>4</td>
+									<td ><#ext4></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#扩展属性>5</td>
+									<td ><#ext5></td>
+								</tr>
+				</tbody>
+			</table>
+			</fieldset>
+			</td></tr>
+			</tbody></table>
+			<#status>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=companyId value='<#companyId>'>
+			<input type=hidden name=valueType id=valueType>
+			<input type=hidden name=idField id=idField>
+			<input type=hidden name=nameField id=nameField>
+			</div>
+			</div>
+
+		</form>
+	</body>
+</html>

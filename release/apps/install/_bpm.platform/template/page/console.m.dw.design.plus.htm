@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        #a-b-c-skeleton {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 500;
+            display:none;
+        }
+
+        .a-b-c-skeleton-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #f1f4f6;
+        }
+
+        .dw-skeleton-header {
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+        }
+
+        .dw-skeleton-content {
+            flex: 1;
+            width: 100%;
+            padding: 0 10px;
+            box-sizing: border-box;
+            margin-top: 8px;
+            background-color: #fff;
+        }
+
+        .dw-table-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        #a-b-left-tree {
+            width: 240px;
+            height: 100%;
+            display: none;
+        }
+
+        #a-b-calendar {
+            width: 500px;
+            height: 100%;
+            display: none;
+        }
+
+        #a-b-table {
+            display: none;
+        }
+        #a-b-time-axis{
+            display: none;
+        }
+        .container-size{
+            flex:1;
+            height:100%;
+            display:none;
+        }
+
+        .a-b-skeleton-item {
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, #f0f2f5 25%, #e6e8eb 37%, #f0f2f5 63%);
+            background-size: 400% 100%;
+            border-radius: 2px;
+            display: inline-block;
+            animation: a-b-skeleton-loading 1.4s ease infinite;
+        }
+
+        .a-b-skeleton-text {
+            height: 24px;
+            margin: 6px 0
+        }
+        .a-b-skeleton-p{
+            height:16px;
+            margin:10px 0;
+        }
+        .a-b-skeleton-item-block{
+            display:block
+        }
+        .ganttSkeleton{
+            width:100%;
+            height:100%;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            }
+        .ganttItemSkeleton{
+            border-radius: 4px;
+            height:32px;
+            margin-bottom:10px;
+        }
+        @keyframes a-b-skeleton-loading {
+            0% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0 50%;
+            }
+        }
+
+
+    </style>
+
+    <script>
+        if (window.navigator.userAgent.indexOf('MSIE') > -1 || window.navigator.userAgent.indexOf('Trident') > -1) {
+            window.location.replace("../not_support_vue.htm");
+        }
+    </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>数据视图</title>
+    <script>
+        if (typeof globalThis === "undefined") {
+            window.globalThis = window;
+        }
+        document.title = '<#DWTITLE>';
+        var settingParam = <#settingParam>;
+        var axiosBaseUrl = "./";
+        const production = true;
+        const devUserInfo = {};
+    </script>
+	
+</head>
+<body style="margin:0;">
+<div id="a-b-c-skeleton">
+    <div class="a-b-c-skeleton-content">
+        <div id="dw-skeleton-header" class="dw-skeleton-header">
+            <div style="width:153px;height:100%;padding-left:32px;display:flex;align-items: center">
+                <div class="a-b-skeleton-item" style="width: 80%;height:25px"></div>
+            </div>
+            <div style="flex: 1;height:100%;display: flex;align-items: center">
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+            </div>
+            <div style="width:30%;height:100%;display:flex;align-items: center;justify-content: space-around">
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+                <div class="a-b-skeleton-item" style="width: 10%;height:25px"></div>
+            </div>
+        </div>
+        <div class="dw-skeleton-content">
+            <div class="dw-table-container">
+                <div id="a-b-left-tree">
+                    <div style="height: 26px; width: 100%; display: flex; align-items: center;">
+                        <div class="a-b-skeleton-item" style="width: 90%;height:16px"><!--v-if--></div>
+                    </div>
+                    <div style="margin-top: 20px; margin-left: 20px;">
+                        <div>
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px;margin-left: 20px;"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px;margin-left: 20px;"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px;margin-left: 20px;"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 60%;height:13px"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px;margin-left: 20px;"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 50%;height:13px;margin-left: 20px;"></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <div class="a-b-skeleton-item" style="width: 60%;height:13px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="a-b-calendar">
+                    <div style="margin-top:27px;width:476px;">
+                        <div class="calendar-title"
+                             style="height: 36px;width:100%;display:flex;align-items: center;justify-content: space-between">
+                            <div class="a-b-skeleton-item" style="width:45%;height:20px"></div>
+                            <div class="a-b-skeleton-item" style="width:166px;height:24px"></div>
+                        </div>
+                        <div style="margin-top:10px">
+                            <div style="width:100%;border:1px solid rgb(232,234,236)">
+                                <div style="width:100%;height:36px;border-bottom:1px solid rgb(232,234,236);display:flex;align-items: center;justify-content: space-around">
+                                    <div class="a-b-skeleton-item" style="width:50px;height:20px"></div>
+                                    <div class="a-b-skeleton-item" style="width:50px;height:20px"></div>
+                                    <div class="a-b-skeleton-item" style="width:50px;height:20px"></div>
+                                    <div class="a-b-skeleton-item" style="width:50px;height:20px"></div>
+                                </div>
+                                <div style="width:100%;background-color:rgb(232,234,236);display:flex;flex-wrap:wrap">
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                    <div style="width:68px;height:71px">
+                                        <div style="width:67px;height:70px;background-color:#fff;padding:10px 0 0 10px;box-sizing:border-box">
+                                            <div class="a-b-skeleton-item" style="width:30%;height:20px;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="a-b-form" class="container-size">
+                    <!--表单骨架屏-->
+                    <div style="height:100%;width:80%;margin: 0 auto">
+                        <div style="width:100%;height:100px;display:flex;align-items: center;justify-content: center">
+                            <div class="a-b-skeleton-item" style="width: 30%;height:24px"></div>
+                        </div>
+                        <div style="width:100%;">
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width:20%;height:16px;"></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="height:16px;margin-top:15px"></div>
+                        </div>
+                        <div style="width:100%;margin-top:40px">
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width:20%;height:16px;"></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="height:16px;margin-top:15px"></div>
+                        </div>
+                        <div style="width:100%;margin-top:40px">
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width:20%;height:16px;"></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="height:16px;margin-top:15px"></div>
+                        </div>
+                        <div style="width:100%;margin-top:40px">
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width:20%;height:16px;"></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="height:16px;margin-top:15px"></div>
+                        </div>
+                        <div style="width:100%;margin-top:40px">
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width:20%;height:16px;"></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-item-block" style="height:16px;margin-top:15px"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="a-b-table" class="container-size">
+                    <div class="searcher-skeleton">
+                        <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 30%;"><!--v-if--></div>
+                    </div>
+                    <div class="group-skeleton">
+                        <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 50%;"><!--v-if--></div>
+                        <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; float: right;">
+                            <!--v-if--></div>
+                        <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; float: right;">
+                            <!--v-if--></div>
+                    </div>
+                    <div class="table-skeleton">
+                        <div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; margin-right: 25%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; margin-right: 17%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; margin-right: 17%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 3%; margin-right: 17%;">
+                                <!--v-if--></div>
+                        </div>
+                        <div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 28%; margin-right: 0%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                        </div>
+                        <div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 28%; margin-right: 0%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                        </div>
+                        <div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 28%; margin-right: 0%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                        </div>
+                        <div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 28%; margin-right: 0%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 15%; margin-right: 5%;">
+                                <!--v-if--></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="a-b-time-axis" class="container-size">
+                    <div style="width:100%;height:100%;display:flex;flex-direction: column">
+                        <div style="width:100%;height:80px;padding-top:20px;">
+                            <div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width:20%;"></div>
+                            </div>
+                            <div>
+                                <div class="a-b-skeleton-item" style="width:50%;height:16px"></div>
+                            </div>
+                        </div>
+                        <div style="width:100%;height:133px;margin: 3px 0;border-bottom:1px solid rgb(232,234,236)">
+                            <div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width:30%"></div>
+                            </div>
+                            <div>
+                                <div class="a-b-skeleton-item a-b-skeleton-p" style="width:30%;margin-left:30px"></div>
+                            </div>
+                            <div>
+                                <div class="a-b-skeleton-item a-b-skeleton-p" style="width:80%;margin-left:30px"></div>
+                            </div>
+                        </div>
+                        <div style="width:100%;flex:1;display:flex;padding:20px;box-sizing: border-box">
+                            <div style="width:4px;height:100%;background-color:rgb(232,234,236)"></div>
+                            <div style="flex:1;height:100%;padding-left: 20px;box-sizing: border-box">
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+                                <div style="margin-top:30px">
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 50%;height:20px"></div>
+                                    <div class="a-b-skeleton-item a-b-skeleton-item-block" style="width: 70%;height:20px;margin-left:20px;margin-top:20px"></div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- 看板 -->
+                <div id="a-b-bulletin-board" class="container-size">
+                    <div class="board-photo-skeleton" style="display: flex; margin-top: 16px; height: 100%; width: 100%;">
+                        <div class="drag-skeleton" style="display: flex; justify-content: space-between; width: calc(100% - 268px);">
+                            <div style="flex: 1 1 0%; margin-left: 1%;margin-right: 30px;"><div class="a-b-skeleton-item a-b-skeleton-text" style="width: 58%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 78%;">
+                                    <!--v-if-->
+                                </div>
+                            </div>
+                            <div style="flex: 1 1 0%; padding-top: 3%;">
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 78%;">
+                                    <!--v-if-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="config-skeleton" style="width: 240px;margin-left: 30px;">
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 38%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 76%;">
+                                <!--v-if-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 甘特图-->
+                <div id="a-b-gannt" class="container-size">
+                    <div class="ganttSkeleton">
+                        <div class="ganttItemSkeleton" style="width: 30%; height: 100%; padding-right: 5px;">
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 20%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 85%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);"><!--v-if--></div><div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 85%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 85%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 85%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                        </div>
+                        <div class="line" style="display: inline-block; background: whitesmoke; width: 2px; height: 1000px; position: relative; float: left;">
+                        </div>
+                        <div class="ganttItemSkeleton" style="width: 70%; height: 100%; left: 5px;">
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 30%; margin-left: 2%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 30%; margin-left: 25%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 60%; margin-left: 10%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 60%; margin-left: 25%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 40%; margin-left: 15%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text ganttItemSkeleton" style="width: 65%; margin-left: 5%; background: linear-gradient(to left, rgb(255, 255, 255) 0%, rgb(244, 244, 244) 99%, rgb(244, 244, 244) 99%);">
+                                <!--v-if-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--   相册-->
+                <div id="a-b-album" class="container-size">
+                    <div class="board-photo-skeleton" style="display: flex; margin-top: 16px; height: 100%; width: 100%;">
+                        <div class="drag-skeleton" style="display: flex; justify-content: space-between; width: calc(100% - 268px);">
+                            <div style="flex: 1 1 0%; margin-left: 1%;margin-right: 30px;"><div class="a-b-skeleton-item a-b-skeleton-text" style="width: 58%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 78%;">
+                                    <!--v-if-->
+                                </div>
+                            </div>
+                            <div style="flex: 1 1 0%; padding-top: 3%;">
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 3%;">
+                                    <!--v-if-->
+                                </div>
+                                <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 78%;">
+                                    <!--v-if-->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="config-skeleton" style="width: 240px;margin-left: 30px;">
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 38%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 100%; margin-bottom: 5%;">
+                                <!--v-if-->
+                            </div>
+                            <div class="a-b-skeleton-item a-b-skeleton-text" style="width: 76%;">
+                                <!--v-if-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div id="app" style="height:100%;width:100%;"></div>
+<script type="text/javascript">
+	const sh = function (id, f, t = "block") {
+		document.getElementById(id).style.display = f !== false ? t : 'none'
+	}
+	sh('a-b-c-skeleton')
+	if (settingParam.isDesign) {
+		sh('dw-skeleton-header', true, "flex");
+	}
+	if (settingParam.isTree) {
+		sh('a-b-left-tree')
+	}
+	if (settingParam.isCalendar) {
+		sh('a-b-calendar')
+	}
+	switch(settingParam.viewType){
+		case "single":sh('a-b-form');break;
+		case "kanban":sh('a-b-bulletin-board');break;
+		case "gantt":sh('a-b-gannt');break;
+		case "timer":sh('a-b-time-axis');break;
+		case "photo":sh('a-b-album');break;
+		default:sh('a-b-table');
+	}
+</script>
+
+
+
+    <link type='text/css' rel='stylesheet' href='../commons/css/font/iconfont.css'/>
+<script type='text/javascript' src='../commons/js/vue/polyfills/polyfills-modern.js'></script>
+<script type='text/javascript' src='../commons/js/util/Base64.js'></script>
+<script type='text/javascript' src='../commons/awsui/js/icon.array.js'></script>
+<script type='text/javascript' src='../apps/_bpm.platform/dw/designer-plus/const/codeHelpConst.js'></script>
+<script type='text/javascript' src='../apps/_bpm.portal/dw/exec/api/DWApi.js'></script>
+<script type='text/javascript' src='../commons/js/nps/nps-common.js'></script>
+  <script type="module" crossorigin src="../apps/_bpm.platform/dw/designer-plus/main/js/entry-index-e572c905.js"></script>
+  <link rel="stylesheet" href="../apps/_bpm.platform/dw/designer-plus/main/assets/asset-style-9a5f3467.css">
+
+</body>
+</html>

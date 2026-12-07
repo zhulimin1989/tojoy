@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../commons/css/introjs.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/intro.js"></script>
+		<script type="text/javascript">
+			var 提示 = "<I18N#提示>";
+			var 确认要移走这个权限吗 = "<I18N#确认要移走这个权限吗>";
+			var aws_portal_请填写检索信息 = "<I18N#请填写检索信息>";
+			var aws_portal_请首先在目录树中勾选要授权的对象再点击此按钮 = "<I18N#请首先在目录树中勾选要授权的对象再点击此按钮>";
+			var aws_portal_请选择角色 = "<I18N#请选择角色>";
+			var sid = "<#sid>";
+			var settingParam = {"sessionId":"<#sid>"};
+			var datas = <#treeList>;
+			var assignmentType = <#assignmentType>;
+			var isRead = <#isRead>;
+			var accessMode = "<#accessMode>";
+			var resourceId = "<#resourceId>";
+			var resourceType = "<#resourceType>";
+			var permissionType = "<#permissionType>";
+			var invoke = "<#invoke>";
+			var assignmentTypesList = "<#assignmentTypesList>";
+			var companyId = "<#companyId>";
+			var ACAddress = <#ACAddress>;
+			var lang = "<#lang>";
+			var showPosition = "<#showPosition>";
+			var showRole = "<#showRole>";
+			var showTeam = "<#showTeam>";
+			var limitUserCount = <#limitUserCount>;
+			var 请选择要授权对象 = "<I18N#请选择要授权对象>";
+			var 请选择授权类型 = "<I18N#请选择授权类型>";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/client.common.ac.js"></script>
+
+		<#yijingWechatJS>
+
+		<title></title>
+		<style type="text/css">
+			body {
+				overflow: hidden;
+			}
+			#nav_tab{
+				border-bottom: none;
+			}
+			#searchBtn{
+			    position: absolute;
+			    top: 7px;
+				right: 8px;
+				font-size:24px;
+				cursor: pointer;
+			}
+			#searchBtn:hover{
+				color: #2196F3;
+			}
+			#backToTab{
+				z-index: 2;
+				position: absolute;
+				font-size:24px;
+				top: 8px;
+				right: 12px;
+				cursor: pointer;
+			}
+			#backToTab:hover{
+				color: #2196F3;
+			}
+			.select2-container{
+				margin-top: 5px;
+			}
+			.select2-selection{
+				border: none !important;
+			}
+			.select2-selection__arrow{
+				display: none !important;
+			}
+			ul.select2-results__options{
+				border-top:1px solid #D9D9D9;
+			}
+			.select2-container--focus {
+				height : 30px;
+			}
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options{
+				height: 136px;
+				max-height: 136px;
+				overflow-y: auto;
+			}
+			.select2-results__message{
+				display: none;
+			}
+			.aws-form-ux-tab-item {
+				height: 100%;
+			    padding: 2px;
+			}
+			.root-file,.root-doc{
+				background: transparent !important;
+			}
+			#acType{
+				border: 1px solid #DEDEDE;
+				position: absolute;
+				padding: 5px;
+				box-shadow: 0 3px 9px 1px #DEDEDE;
+				top: 0px;
+				right: -1px;
+				display: none;
+				background-color: #FFFFFF;
+			}
+			#acType li{
+				line-height: 25px;
+				overflow: hidden;
+			}
+			#acDiv .typeTitle{
+				font-weight: bolder;
+				margin-top: 8px;
+			}
+			#acDiv ul:last-child{
+				padding-bottom: 5px;
+			}
+			#acDiv li{
+				margin: 5px 5px 5px 0;
+				padding: 3px;
+				background-color: #FFFFD5;
+			}
+			#acDiv .awsui-iconfont{
+				display: inline-block;
+				float: left;
+			}
+			#acDiv .text{
+				display: inline-block;
+				overflow: hidden;
+				width: 80%;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+			}
+			#acDiv .del{
+				cursor: pointer;
+				float: right;
+				margin-right: 1px;
+			}
+			#acDiv .del:hover{
+				color: #2196f3;
+			}
+			.animate-pulse{
+				position: relative;
+				margin: 3px;
+				width: calc(100% - 8px);
+			}
+			.animate-pulse22{
+				width: auto;
+				display: inline-block;
+				float: right;
+				margin: 3px;
+				padding: 3px;
+			}
+			.intro-step23-tooltip{
+				margin-left: -3px!important;
+				margin-top: 70px!important;
+			}
+		</style>
+	</head>
+	<body>
+		<table style="width:100%;table-layout:fixed;">
+			<tr>
+				<td style="width:60%;">
+					<div id="mainDiv" style="border:1px solid #D9D9D9;overflow-x: hidden;">
+						<div id="nav_tab" class="aws-form-ux-tab" scrollAble="false" contentid="main_content" cookie="false" style="display:inline-block;">
+							<a tit="org" value='0' id='orgGroup'><i18n#组织></a>
+							<a tit="position" value='3' id="positionGroup"><i18n#岗位></a>
+							<a tit="role" value='1' id="roleGroup"><i18n#角色></a>
+							<a tit="team" value='2' id="teamGroup"><i18n#群组></a>
+							<input type="text" id="searchMore" class="awsui-input" style="<#searchMoreDisplay>;width: 200px;margin-left: 50px;top: 6px;" placeholder="搜索更多单位"/>
+							<div id="searchBtn" onclick="openSearch();" title="<i18n#搜索>" class="awsui-iconfont">&#xe6e9;</div>
+						</div>
+						<div id="searchDiv" style="margin-left:300px;position:relative;height:40px;display:none;">
+							<select id="search" style="margin-top:10px;"></select>
+							<div id="emptyResult" style="width:120px;margin:50px auto;display: none;">
+								<img style="width:120px;" src="../commons/js/jquery/themes/default/ui/images/noResult.png"/>
+								<div style="font-size: 13px;color: #ACACAC;text-align: center;white-space: nowrap;"><i18n#没有查询到>"<span id="keyWord"></span>"</div>
+							</div>
+							<div id="backToTab" onclick="backToTab();" title="<i18n#返回>" class="awsui-iconfont">&#59130;</div>
+						</div>
+						<div id="main_content" class="aws-form-ux-tab-content" style="width:99.5%;height:100%;overflow-y:auto;padding:2px 0px 1px 2px;border-top: 1px solid #D9D9D9;">
+							<ul id="addressTree" groupType="org" style="overflow-y: hidden;"></ul>
+						</div>
+					</div>
+				</td>
+				<td style="width:40%;">
+					<div id="rangeDiv" style="width:100%;border:1px solid #D9D9D9;">
+						<div style="font-size: 14px;padding: 5px 0 5px 10px;line-height:30px;height:30px;">
+							<span id="rangeTitle"><i18n#访问范围></span>
+							<span id="rangeSelect" style="display: none;">
+								<span style="margin-right: 10px;" class="awsui-iconfont">&#58915;</span>
+								<i18n#添加左侧选中的范围>
+							</span>
+						</div>
+						<div style="padding:2px 0px 1px 2px;border-top: 1px solid #D9D9D9;position: relative;">
+							<div id="acType">
+								<ul><#acTypeList></ul>
+								<div style="margin: 15px 0 15px 5px;height:25px;">
+									<span style="color: #A0A0A0;"><i18n#请勾选上面的权限></span>
+									<span id="intro-addAC" style="float:right; margin-right: 5px;">
+										<button class="button blue" onclick="saveAC();" style="margin:0;"><i18n#添加></button>
+									</span>
+								</div>
+							</div>
+							<div id="acDiv" style="margin-left:5px;overflow-y: auto;"><#acList></div>
+							<div id="emptyAC" style="width:120px;margin:50px auto;display: none;">
+								<img style="width:120px;" src="../commons/js/jquery/themes/default/ui/images/noResult.png"/>
+								<div style="font-size: 13px;color: #ACACAC;text-align: center;"><i18n#还没有设置访问范围></div>
+							</div>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</body>
+	<script>
+		window.onload = function() {
+			if (parent.parent.openDeploy9521===undefined) {
+				if (parent.parent.parent.guide) {
+					setTimeout(() => {
+						introJs().exit();
+						introJs().refresh().setOptions({
+							hidePrev: true,
+							exitOnEsc: false,/* 是否使用键盘Esc退出 */
+							exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+							showStepNumbers: false,/* 是否显示说明的数据步骤*/
+							keyboardNavigation: false,/* 是否允许键盘来操作 */
+							showBullets:false,
+							showProgress: false,
+							steps: [
+								{
+									title: '勾选组织',
+									element: '.' + $('#addressTree li:first').find('.tree-items:first').attr('class'),
+									//element: '#addressTree',$($("#divId").children("div").get(0))
+									intro: '<div class="introjs-stepnumber" style="margin-top:-10px;">第21步（共37步）</div>',
+									tooltipClass: 'intro-default-tooltip intro-no-tooltext',
+									highlightClass: 'intro-dialog-default-highlight',
+									position: 'bottom-middle-aligned'
+								}
+							]
+						}).onbeforechange((targetElement) => {
+							$('#addressTree li:first').find('.tree-items:first').addClass('animate-pulse');
+						}).onbeforeexit(()=>{
+							$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+							let toolTip = document.querySelector(".introjs-tooltip");
+							let defaultHighlight = document.querySelector(".intro-dialog-default-highlight");
+							if (toolTip) {
+								toolTip.style.display = 'none';
+							}
+							if (defaultHighlight) {
+								defaultHighlight.style.display = 'none';
+							}
+							if (window.parent.parent.parent['closeIntro']) {
+								window.parent.parent.parent['closeIntro'](function (){
+									$('#addressTree li:first').find('.tree-items:first').addClass('animate-pulse');
+									toolTip.style.display='block';
+									defaultHighlight.style.display='block';
+								},function(){
+									$('.introjs-overlay').css('display','none');
+									$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+								});
+							}
+							return false;
+						}).start();
+
+						$('#addressTree li:first .tree-items:first,#addressTree li:first .tree-items:first input:first').on('click',function(e){
+							e.stopPropagation();
+							if (parent.parent.parent.guide) {
+								introJs().exit();
+								introJs().refresh().setOptions({
+									hidePrev: true,
+									exitOnEsc: false,/* 是否使用键盘Esc退出 */
+									exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+									showStepNumbers: false,/* 是否显示说明的数据步骤*/
+									keyboardNavigation: false,/* 是否允许键盘来操作 */
+									showBullets: false,
+									showProgress: false,
+									steps: [
+										{
+											title: '点击添加',
+											element: '#intro-addAC',
+											intro: '<div class="introjs-stepnumber" style="margin-top:-10px;">第22步（共37步）</div>',
+											tooltipClass: 'intro-default-tooltip intro-no-tooltext',
+											highlightClass: 'intro-dialog-default-highlight',
+											position: 'bottom-middle-aligned'
+										}
+									]
+								}).onbeforechange((targetElement) => {
+									$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+									$('#intro-addAC').addClass('animate-pulse animate-pulse22');
+								}).onbeforeexit(() => {
+									$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+									$('#intro-addAC').removeClass('animate-pulse animate-pulse22');
+									let toolTip = document.querySelector(".introjs-tooltip");
+									let defaultHighlight = document.querySelector(".intro-dialog-default-highlight");
+									if (toolTip) {
+										toolTip.style.display = 'none';
+									}
+									if (defaultHighlight) {
+										defaultHighlight.style.display = 'none';
+									}
+									if (window.parent.parent.parent['closeIntro']) {
+										window.parent.parent.parent['closeIntro'](function () {
+											$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+											$('#intro-addAC').addClass('animate-pulse animate-pulse22');
+											toolTip.style.display = 'block';
+											defaultHighlight.style.display = 'block';
+										}, function () {
+											$('.introjs-overlay').css('display', 'none');
+											$('#addressTree li:first').find('.tree-items:first').removeClass('animate-pulse');
+											$('#intro-addAC').removeClass('animate-pulse animate-pulse22');
+										});
+									}
+									return false;
+								}).start();
+							}
+						});
+					}, 0);
+					$('#intro-addAC').on('click',function(){
+						$('.introjs-tooltip').css('display', 'none');
+						if (parent.parent.parent.guide) {
+							setTimeout(() => {
+								introJs().exit();
+								introJs().refresh().setOptions({
+									hidePrev: true,
+									exitOnEsc: false,/* 是否使用键盘Esc退出 */
+									exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+									showStepNumbers: false,/* 是否显示说明的数据步骤*/
+									keyboardNavigation: false,/* 是否允许键盘来操作 */
+									showBullets: false,
+									showProgress: false,
+									steps: [
+										{
+											title: '点击关闭',
+											element: '.' + $(parent.document).find('#id-awsui-win-frm-2013btnEmpowerOrg').find('.dlg-button').attr('class'),
+											intro: '<div class="introjs-stepnumber" style="margin-top:-10px;">第23步（共37步）</div>',
+											tooltipClass: 'intro-default-tooltip intro-no-tooltext intro-step23-tooltip',
+											highlightClass: 'intro-dialog-default-highlight',
+											position: 'top'
+										}
+									]
+								}).onbeforechange((targetElement) => {
+									$('#intro-addAC').removeClass('animate-pulse animate-pulse22');
+									$(parent.document).find('#id-awsui-win-frm-2013btnEmpowerOrg').find('.dlg-button').addClass('animate-pulse animate-pulse23');
+								}).onbeforeexit(() => {
+									$(parent.document).find('#id-awsui-win-frm-2013btnEmpowerOrg').find('.dlg-button').removeClass('animate-pulse animate-pulse23');
+									$("#btnEmpowerOrg").removeClass('animate-pulse');
+									let toolTip = document.querySelector(".introjs-tooltip");
+									let defaultHighlight = document.querySelector(".intro-dialog-default-highlight");
+									if (toolTip) {
+										toolTip.style.display = 'none';
+									}
+									if (defaultHighlight) {
+										defaultHighlight.style.display = 'none';
+									}
+									if (window.parent.parent.parent['closeIntro']) {
+										window.parent.parent.parent['closeIntro'](function () {
+											$(parent.document).find('#id-awsui-win-frm-2013btnEmpowerOrg').find('.dlg-button').addClass('animate-pulse animate-pulse23');
+											toolTip.style.display = 'block';
+											defaultHighlight.style.display = 'block';
+										}, function () {
+											$('.introjs-overlay').css('display', 'none');
+											$(parent.document).find('#id-awsui-win-frm-2013btnEmpowerOrg').find('.dlg-button').removeClass('animate-pulse animate-pulse23');
+										});
+									}
+									return false;
+								}).start();
+							}, 200);
+						}
+					});
+				}
+				$('body').click(function (e) {
+					let intro = $('.animate-pulse.introjs-showElement');
+					if (e.target.className === 'introjs-overlay') {
+						if (intro !== null) {
+							intro.addClass("animate-shake-horizontal");
+							setTimeout(() => {
+								intro.removeClass('animate-shake-horizontal');
+							}, 1000);
+						}
+					}
+				});
+			}
+		}
+	</script>
+</html>

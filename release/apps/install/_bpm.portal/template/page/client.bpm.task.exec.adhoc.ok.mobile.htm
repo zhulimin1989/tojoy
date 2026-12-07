@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>完毕</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	    <link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+	    <script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'></script>
+	    <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+	<style>
+		#AWS_OPINION_MSG_Files td{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			cursor: pointer;
+		}
+	</style>
+	<script type="text/javascript">
+		function send(){
+			return adhocOkTask(frmMain,'CLIENT_BPM_TASK_ADHOC_TASK_OK');
+		}
+	</script>
+	</head>
+	<body >
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+				<div border="0" class="awsui-toolbar" style="padding-left:12px">
+					<table width="100%">
+						<tbody><tr style="font-size: 16px;">
+							<td width="13%" align="left" valign="middle" nowrap="" style="display:">完毕</td>
+							<td width="50%" align="center" valign="middle" nowrap=""></td>
+						</tr>
+					</tbody></table>
+				</div>
+				<table    border="0" cellpadding="0" cellspacing="0" width="100%"  class="awsui-ux table-striped">
+					<tbody>
+						<tr>
+							<td class="aws-form-ux-content" >
+								<span class="mui-input-row">
+									<textarea  name=msg class='mui-input-clear' placeholder='<I18N#留言>' style="height:120px;width:100%;padding:12px;" id='msg'><#msg></textarea>
+								</span>
+							</td>
+						</tr>
+						<tr style=" display:none;">
+							<td>&nbsp;</td><td><span id='commentFiles' class='button green' style='margin-right:0px;margin-top: 5px;' title='添加'>添加</span></td>
+						</tr>
+						<tr style=" overflow-y: auto;display:none;">
+							<td >
+								<div id="DOM_AWS_OPINION_MSG_Files"  style=" overflow-y: auto;">
+								    <#ArchivesHTML>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			
+			<#hiddenValue>
+		</form>
+	</body>
+</html>

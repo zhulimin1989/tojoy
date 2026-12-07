@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<title>VFS资源概览</title>
+<script type="text/javascript">
+	function openDetail(params){
+		params["sid"] = parent.parent.sid;
+		Ext.get("content").load("./w",params,params.callback,params.discardUrl);
+	}
+</script>
+</head>
+<body>
+<form action="./w" method=post id = frmMain name=frmMain>
+	<div id = "content" style = "margin-left:20px;margin-left:20px;margin-top:10px;margin-bottom:10px"><#content></div>
+</form>
+</body>
+</html>

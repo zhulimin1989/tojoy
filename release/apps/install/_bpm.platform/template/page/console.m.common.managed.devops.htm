@@ -1,0 +1,264 @@
+<style>
+	.rencentOp td{
+	   text-align:center;
+	}
+	.rencentOp tr{
+	 height:17px;
+	}
+	legend {
+    margin-bottom: 10px !important;
+    }
+	.appId{
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		max-width: calc(100% - 228px);
+	}
+	.teamNameText{
+		cursor:pointer;
+		display:inline-block;
+		width:auto;
+		float:left;
+		height: 25px;
+		line-height: 25px;
+		padding-left: 5px;
+		width:100%;
+		text-align: left;
+	}
+
+
+	.teamPermText{
+ 		display:inline-block;
+		width:auto;
+		float:right;
+	}
+	.member-table{
+		width:100%;
+	}
+
+	.member-table td{
+		border:none;
+	}
+
+	.member-table td{
+		height:30px;
+		line-height:30px;
+		padding-left:0px;
+	}
+
+	.td1{
+		width:80%;
+	}
+
+	.td2{
+		width:25%;
+	}
+
+	.td3{
+		width:20%;
+	}
+	.td1text{
+		width:100%;
+		padding-left: 20px;
+	}
+
+	.td2text{
+		width:100px;
+	}
+
+	.td3text{
+		width: 85%;
+		text-align: right;
+		font-size: 12px;
+	}
+
+	.rolenametext{
+		width:420px;
+		padding-left: 20px;
+	}
+	.ellipsistext{
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		display: block;
+	}
+	.show-members-popbox{
+		padding:15px;
+		overflow-y:auto;
+	}
+
+    .headertext{
+        font-weight:bold;
+
+    }
+	.teamListPanel{
+		border:none;
+	}
+
+	.teamListPanel td{
+		border:none !important;
+	}
+
+	.teamicon{
+		display: inline-block;
+		float: left;
+		font-size: 18px;
+	}
+
+	.each-memeber-row td{
+		border-bottom:1px solid #f5f5f5;
+		font-size: 12px;
+		color: #707070;
+	}
+
+	.awsui-collapse-icon{
+		float:right;
+		height: 30px;
+		line-height: 30px;
+	}
+	.awsui-collapse-text{
+		height: 30px;
+		line-height: 30px;
+		padding-left: 10px;
+	}
+	.awsui-collapse-item{
+		height: 30px;
+		background: #fbfbfb !important;
+		position: relative;
+	}
+
+</style>
+<table class="awsui-ux rencentOp table table-bordered" style="line-height: 20px;">
+	<colgroup>
+		<col style="width:70%">
+		<col style="width:30%">
+	</colgroup>
+	<tbody>
+		<tr style='background-color:#f9f9f9;display:none;'>
+			<td class="awsui-ux-title" style="width:70%">小组</td>
+			<td class="awsui-ux-title" style="width:30%">权限</td>
+		</tr>
+	</tbody>
+	<tbody id="appTeamAccordionPanel" class="teamListPanel" style="border:none;">
+		<ul class="awsui-collapse" id="appTeamAccordion" style="margin:10px;width: 98%;border: 1px solid #fbfbfb;">
+		</ul>
+	</tbody>
+</table>
+<div id="show-members-popbox" class="awsui-popbox show-members-popbox"></div>
+<script type="text/javascript">
+
+	var development ="<I18N#JOB_开发>"
+	var maintain ="<I18N#JOB_维护>";
+	var modelType = '<#modelType>';
+	var defId = '<#defId>';
+	var appTeamList =[<#appTeamList>];
+
+
+	$(function () {
+		initDevopsPage();
+		setTimeout(function(){
+			if (window.isYijingWechat) {
+				var querySelector = document.querySelectorAll('ww-open-data');
+				try {
+					if (self.frameElement && self.frameElement.tagName == "IFRAME") {
+						top.window.WWOpenData.bindAll(querySelector);
+					} else {
+						window.WWOpenData.bindAll(querySelector);
+					}
+				} catch (e) {
+					console.log("WWOpenData.bind不存在");
+				}
+			}
+		},100);
+	});
+
+	function initDevopsPage(){
+		renderAppTeamAccordion();
+	}
+
+	function renderAppTeamAccordion(){
+		$("#appTeamAccordion").empty();
+		var dataArr = [];
+		var dataList = appTeamList[0];
+		for (var i = 0;i < dataList.length;i++) {
+			var appTeamInfo = dataList[i];
+			var teamName = appTeamInfo["teamName"];
+			var permType = appTeamInfo["permType"];
+			var nameHtml = '<div class="awsui-iconfont teamicon">&#58979;</div>&nbsp;'+teamName;
+			var permTxt = "";
+			if(permType.indexOf("A")!=-1){
+				permTxt+= development+" ";
+			}
+			if(permType.indexOf("B")!=-1){
+				permTxt+= maintain + " ";
+			}
+            if(permType.indexOf("C")!=-1){
+                permTxt+='只读 ';
+            }
+			var permHtml = '<div style="display: inline-block;position: absolute;right:30px;">'+permTxt+'</div>';
+			var titleHtml = '<div style="color:#909090;font-size: 12px;">'+nameHtml+permHtml+'</div>';
+			var dataJson = {};
+			dataJson.title=titleHtml;
+			dataJson.content=renderMemberList(i);
+			dataArr.push(dataJson);
+		}
+		$("#appTeamAccordion").accordions({
+			list:dataArr
+		});
+	}
+
+	function renderMemberList(index){
+        var memberList = appTeamList[0][index]["members"];
+        var roleList = appTeamList[0][index]["roles"];
+        $("#show-members-popbox").empty();
+        var listHtml="";
+        if(memberList.length>0){
+            listHtml+='<table class="member-table member-table-m" width="420" border="0" cellspacing="0" cellpadding="0">';
+			listHtml+='<tr class="each-memeber-row" style="">';
+			listHtml+='<td align="left" class="headertext">成员</td>';
+			listHtml+='</tr>';
+            for (var i = 0;i < memberList.length;i++){
+                var memberInfo =  memberList[i];
+                var name = memberInfo["name"];
+				if(window.isYijingWechat){
+					name = "<ww-open-data type=\"userName\" openid=\"" +name+ "\"></ww-open-data>";
+				}
+                var uid = memberInfo["uid"];
+                name = name+"/"+uid;
+                var deptName = memberInfo["deptName"];
+				if(window.isYijingWechat){
+					deptName = "<ww-open-data type=\"departmentName\" openid=\"" +deptName+ "\"></ww-open-data>";
+				}
+                listHtml+='<tr class="each-memeber-row">';
+                listHtml+='<td class="td1" align="left"><div class="ellipsistext td1text">'+name+'</div></td>';
+                listHtml+='<td class="td3" align="left"><div class="ellipsistext td3text">'+deptName+'</div></td>';
+                listHtml+='</tr>';
+            }
+            listHtml+='</table>';
+		}
+
+        if(roleList.length>0){
+            listHtml+='<table class="member-table member-table-r" width="100%" border="0" cellspacing="0" cellpadding="0">';
+            listHtml+='<tr class="each-memeber-row" style="">';
+            listHtml+='<td align="left" class="headertext">角色/岗位</td>';
+            listHtml+='</tr>';
+            for (var i = 0;i < roleList.length;i++){
+                var roleInfo =  roleList[i];
+                var name = roleInfo["name"];
+                var uid = roleInfo["uid"];
+                var deptName = roleInfo["deptName"];
+				//name = name+"/"+uid;
+                listHtml+='<tr class="each-memeber-row">';
+                listHtml+='<td align="left"><div class="ellipsistext rolenametext">'+name+'</div></td>';
+                listHtml+='</tr>';
+            }
+            listHtml+='</table>';
+
+        }
+
+       return listHtml;
+
+	}
+
+
+</script>

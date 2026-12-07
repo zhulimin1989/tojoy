@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html >
+<head>
+	<title>图片标识上传</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<style>
+		.wpsfiles_group {
+			margin: 5px 0px 10px 10px;
+			font-weight: bold;
+		}
+
+		.file-path {
+			height: 30px;
+			line-height: 30px;
+			border-bottom: 1px solid #ddd;
+			padding-left: 10px;
+		}
+
+	</style>
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script src="../commons/js/awsui.js"></script>
+	<script type="text/javascript">
+		var cloudId = "<#cloudId>";
+		var cloudAppId = "<#cloudAppId>";
+		var appId = "<#appId>";
+		var boItemName = "<#boItemName>";
+		var boId = "<#boId>";
+		var processInstId = "<#processInstId>";
+		var taskInstId = "<#taskInstId>";
+		var boDefId = "<#boDefId>";
+		var boName = "<#boName>";
+		var groupValue = '<#groupValue>';
+		var fileValue = "<#fileValue>";
+		var repositoryName = "<#repositoryName>";
+		$(function () {
+			options = {
+				left: {
+					target: "#wpsfiles_left",
+					closable: false
+				},
+				separater: {
+					target: "#wpsfiles_separater"
+				},
+				right: {
+					target: "#wpsfiles_right"
+				}
+			};
+			$("#wpsfiles").layout(options);
+		});
+
+	</script>
+</head>
+<body style="background:#FFF;overflow-x:hidden;height:390px">
+<input type="hidden" id='sid' name="sid" value="<#sid>"/>
+<form action="./w" method="post" name="frmMain">
+	<div style="margin: 5px;">
+		<#fileHtml>
+	</div>
+
+
+</form>
+</body>
+</html>

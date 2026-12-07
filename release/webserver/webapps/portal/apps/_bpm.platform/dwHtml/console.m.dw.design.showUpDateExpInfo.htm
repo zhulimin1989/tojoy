@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    </head>
+    <body>
+        <div align="left" class="java">
+            <div align="left" class="java">
+                <table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+                    <tr>
+                        <!-- start source code -->
+                        <td nowrap="nowrap" valign="top" align="left">
+                        <code>
+                            <font color="#ffffff"></font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.sql.Connection;</font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.sql.SQLException;</font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.sql.Statement;</font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.util.Map;</font>
+                            <br />
+                            <font color="#ffffff"></font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">net.sf.json.JSONObject;</font>
+                            <br />
+                            <font color="#ffffff"></font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.AbstractDataWindowQuickChangedBeforeEvent;</font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font>
+                            <br />
+                            <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.util.DBSql;</font>
+                            <br />
+                            <font color="#ffffff"></font>
+                            <br />
+                            <font color="#3f5fbf">/**</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;示例说明（java类必须继承&nbsp;AbstractDataWindowQuickChangedBeforeEvent）</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+                            <br />
+                            <font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowQuickChangedBeforeEvent&nbsp;</font><font color="#7f0055"><b>extends&nbsp;</b></font><font color="#000000">AbstractDataWindowQuickChangedBeforeEvent&nbsp;</font><font color="#000000">{</font>
+                            <br />
+                            <font color="#ffffff"></font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">/**</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;必须实现&nbsp;updateBeforeEvent方法</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;当前上下文对象</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">cellName&nbsp;修改单元格名称</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">dataSource&nbsp;数据源</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">changedBeforeCellRow&nbsp;修改前行的json数据对象(可获得整行数据)</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">changedAfterCellMap&nbsp;修改后行的值（如果需要返回自定义的值，需要重新Put）</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf">//&nbsp;返回&nbsp;1：表示成功&nbsp;0：表示失败&nbsp;true：表示校验通过(针对BO数据源)&nbsp;false：表示校验失败(针对BO数据源)&nbsp;字符串消息：表示向前台返回提示信息</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">String&nbsp;updateBeforeEvent</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;String&nbsp;cellName,&nbsp;String&nbsp;dataSource,&nbsp;JSONObject&nbsp;changedBeforeCellRow,&nbsp;Map&nbsp;changedAfterCellMap</font><font color="#000000">)&nbsp;{</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;获取数据库连接</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Connection&nbsp;conn&nbsp;=&nbsp;getSqlConn</font><font color="#000000">(</font><font color="#000000">dataSource</font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;获取数据表名称</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;tableName&nbsp;=&nbsp;getTableName</font><font color="#000000">(</font><font color="#000000">dataSource</font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;identifier&nbsp;=&nbsp;changedBeforeCellRow.getString</font><font color="#000000">(</font><font color="#2a00ff">&#34;DV_IDENTIFIER&#34;</font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;changedAfterCellValue&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">String</font><font color="#000000">)&nbsp;</font><font color="#000000">changedAfterCellMap.get</font><font color="#000000">(</font><font color="#000000">cellName</font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;写自己的业务方法</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;sql&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;update&nbsp;&#34;&nbsp;</font><font color="#000000">+&nbsp;tableName&nbsp;+&nbsp;</font><font color="#2a00ff">&#34;&nbsp;set&nbsp;&#34;&nbsp;</font><font color="#000000">+&nbsp;cellName&nbsp;+&nbsp;</font><font color="#2a00ff">&#34;='&#34;&nbsp;</font><font color="#000000">+&nbsp;changedAfterCellValue&nbsp;+&nbsp;</font><font color="#2a00ff">&#34;'&nbsp;where&nbsp;ID&nbsp;&nbsp;='&#34;&nbsp;</font><font color="#000000">+&nbsp;changedBeforeCellRow.getString</font><font color="#000000">(</font><font color="#000000">identifier</font><font color="#000000">)&nbsp;</font><font color="#000000">+&nbsp;</font><font color="#2a00ff">&#34;'&#34;</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Statement&nbsp;st&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>try&nbsp;</b></font><font color="#000000">{</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">st&nbsp;=&nbsp;conn.createStatement</font><font color="#000000">()</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">st.executeUpdate</font><font color="#000000">(</font><font color="#000000">sql</font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}&nbsp;</font><font color="#7f0055"><b>catch&nbsp;</b></font><font color="#000000">(</font><font color="#000000">SQLException&nbsp;e</font><font color="#000000">)&nbsp;{</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">e.printStackTrace</font><font color="#000000">()</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}&nbsp;</font><font color="#7f0055"><b>finally&nbsp;</b></font><font color="#000000">{</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">DBSql.close</font><font color="#000000">(</font><font color="#000000">conn,&nbsp;st,&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">)</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;changedAfterCellMap.put(cellName,&nbsp;changedAfterCellValue);&nbsp;//如果需要改变值&nbsp;需要执行此行代码</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#2a00ff">&#34;true&#34;</font><font color="#000000">;</font>
+                            <br />
+                            <font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+                            <br />
+                            <font color="#000000">}</font>
+                        </code></td>
+                        <!-- end source code -->
+                    </tr>
+                </table>
+
+            </div>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!--Ext-->
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../aws_plus/flex/swfobject/swfobject.js"></script>
+<style>
+body { margin: 0px; overflow:hidden }
+</style>
+<script language="JavaScript" type="text/javascript">
+<!--
+// -----------------------------------------------------------------------------
+// Globals
+// Major version of Flash required
+var requiredMajorVersion = 9;
+// Minor version of Flash required
+var requiredMinorVersion = 0;
+// Minor version of Flash required
+var requiredRevision = 124;
+// -----------------------------------------------------------------------------
+// -->
+function getServerURL() {
+	var url = document.URL;
+	var ret = "upfile.wf";
+	if(url && url.indexOf("/workflow/")!=-1){
+		ret = url.substring(0,url.indexOf("/workflow/"));
+	}
+	return ret;
+}
+var flashvars = {
+	sid : "<#sid>"
+};
+var params = {
+	"wmode" : "opaque"
+};
+//params.menu = "false";
+var attributes = {};
+//attributes.id = "myDynamicContent";
+//attributes.name = "myDynamicContent";
+//页面完成调用生成swf对象
+//页面完成调用生成swf对象
+Ext.onReady(function(){
+	document.getElementById("FlexProcessDesigner").style.display = "";
+	swfobject.embedSWF("<#url>", "FlexProcessDesigner", "100%", "100%", "9.0.124", "../aws_plus/flex/swfobject/expressinstall.swf", flashvars, params, attributes);
+})
+</script>
+</head>
+<body scroll="no">
+<div id="FlexProcessDesigner" style="display:none; text-align:center;">
+该页面要求Adobe Flash 9 或以上版本播放器，<a href="http://www.adobe.com/go/getflash/" target="_blank">请点击这里下载安装。</a>
+<br/>
+This content requires Adobe Flash Player version 9 or above. <a href="http://www.adobe.com/go/getflash/" target="_blank">Click here to install Flash Player.</a>
+</div>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

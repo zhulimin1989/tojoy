@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>URL注册中心-列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/urlmanager.css"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../aws_js/org_ExtWindow.js"></script>
+ 
+<script type="text/javascript"> 
+var sessionId = "<#sessionId>";
+var gridTitle = "<#gridTitle>";
+var treeFullId = "<#treeFullId>";//AWS_NODE_OC_ID_56
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.url.list.js"></script>
+</head>
+ 
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div id="center"></div>
+	<#sid>
+	<input type=hidden name=cmd value=""/>
+	<input type=hidden name=groupUUID id=groupUUID value="<#groupUUID>"/>
+    <input type=hidden name=parentId id=parentId value="<#parentId>"/>
+    <input type=hidden name=uuid id=uuid/>
+</form>
+<div id="addModel-dialog" title="" style="width:700px;height:470px;">
+					<div style="height:390px;">
+  					 <iframe name="addModelIframe" id="addModelIframe"  frameborder=0 style="width:100%;height:90%;"   src=''></iframe>
+					 </div>
+</div>
+<div id="AWS_ORG_Operate_Div"></div>
+<script type="text/javascript">
+	expandTree(treeFullId);
+	parent.SetCwinHeight();
+</script>
+<script type="text/javascript" src="../aws_js/util/boxover.js"></script>
+</body>
+</html>

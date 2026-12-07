@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件团队</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						var sid = '<#sid>'//全局变量
+						var comteamArr = <#comteamArr>;
+						var preteamArr = <#preteamArr>;
+						var boItemName = '<#boItemName>';
+						var config = <#config>;
+						var boItemValue = '<#boItemValue>';
+						var isMobile = <#isMobile>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/team/css/console.m.ui.design.dict.team.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/team/js/console.m.ui.design.dict.teamdialog.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			table>td {
+				padding: 12px 8px 8px 8px !important;
+			}
+		
+		</style>
+		<script>
+		</script>
+	</head>
+	<body style="overflow: hidden;">
+	 <input type="hidden" value="<#sid>" id="sid" name='sid'/>
+	<div class='team-pc-panel'>
+			<div style="padding:0px 10px;" class="awsui-simple-tab" contentid="content" id="content_tab"  onchange="onchange"  >
+	             <a tit="tab1" class="active"><I18N#公共群组></a>
+	             <a tit="tab2" id='personId'><I18N#私有群组></a>
+	             <a id="manager" style="display:none;position: absolute;right: 20px;"><I18N#管理></a>
+	        </div>
+	       <div id="content" class='pc-content' style="height:80px;border-top:0px;">
+		       <div id="commonTable" tit="tab1" class="active" >
+		          <table class="table table-thin table-hover table-striped">
+		             <#commhtml>
+		          </table>
+		       </div>
+		      <div id="personTable" tit="tab2" style="display:none;">
+		           <table class="table table-thin table-hover table-striped">
+		            <#prehtml>
+		        </table>
+		      </div>
+	      </div>
+	 </div>
+	
+	</body>
+</html>
+

@@ -1,0 +1,131 @@
+<!DOCTYPE>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>Home</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript">
+	var sid = "<#sid>";
+	function openTab(id,url,title) {
+		var setting = {
+			item : {
+				index : id,
+				title : title
+			},
+			contextMenu : true,
+			contextMenuTarget : "contextMenu1",
+			close : id!="main_index"
+		};
+		navtab = parent.navtab;
+		if (navtab.existsTab(id)) {
+			navtab.focusTab(id);
+		} else {
+			var html = $("<iframe frameborder='0' index='" + id + "' height='100%' width='100%' class='awsui-layout-iframe' src='" + url + "'></iframe>").appendTo(navtab.tabContentPanel);
+			navtab.addTab(setting);
+		}
+	}
+
+	</script>
+	<style type="text/css">
+		h1 {
+			font-size: 18px;
+			line-height: normal;
+			padding: 2px;
+			margin: 27px 0px 4px 0px;
+		}
+
+		.hx {
+			font-size: 18px;
+			line-height: normal;
+			font-weight: bold;
+			padding: 2px;
+			margin: 0 0px 4px 0px;
+		}
+
+		.rubric {
+			font-size: 16px;
+			margin-top: 40px;
+			border-bottom: 1px solid #eee;
+			line-height: 2em;
+		}
+
+		.param_in {
+			color: green;
+		}
+
+		.param_out {
+			color: red;
+		}
+
+		.must {
+			color: red;
+			font-weight: bold;
+		}
+
+		.ui-accordion-title.current {
+			background: #1e90ff;
+			color: white;
+		}
+
+		#updateul {
+			margin: 12px 0;
+		}
+
+		#updateul .day {
+			color: red;
+			margin-right: 6px;
+			font-size: 16px;
+		}
+
+		#updateul .outline {
+			font-size: 14px;
+		}
+
+		li {
+			padding: 1px 0
+		}
+	</style>
+</head>
+<body>
+<div style="margin:0 25px;">
+	<h1>更新</h1>
+	<table class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<table class="table table-bordered">
+					<tr>
+						<th width="120px">日期</th>
+						<th>说明</th>
+					</tr>
+					<tr>
+						<td width="120px" align="center">2018-10-18</td>
+						<td>调整json序列化为fastjson。请更新aws-api-client.jar、更换jackson类库为fastjson。fastjson您可使用：bin/lib/json/fastjson-1.2.51.jar</td>
+					</tr>
+					<tr>
+						<td width="120px" align="center">2015-08-13</td>
+						<td>HTTP API V1.0发布，该客户端依赖：
+							<ul style='font-size: 11px;'>
+								<li style='list-style-type: disc;list-style-position: inside;'>webserver/webapps/portal/WEB-INF/lib/jackson-core-2.4.1.jar</li>
+								<li style='list-style-type: disc;list-style-position: inside;'>webserver/webapps/portal/WEB-INF/lib/jackson-databind-2.4.1.jar</li>
+								<li style='list-style-type: disc;list-style-position: inside;'>webserver/webapps/portal/WEB-INF/lib/jackson-module-jaxb-annotations-2.5.2.jar</li>
+								<li style='list-style-type: disc;list-style-position: inside;'>webserver/webapps/portal/WEB-INF/lib/jackson-annotations-2.4.0.jar</li>
+							</ul>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<p style='font-family:sans-serif;font-size:13px;'>
+	<p class="hx">接口</p></p>
+	<div style='padding-left:20px;'><#apilist></div>
+	<p style='font-family:sans-serif;font-size:13px;padding-top:10px;' class='hx'>相关链接</p>
+	<p style='font-weight: bold;color: #28a3ef;padding-left:20px;'><a href="./aws-api-client.jar">HTTP API Java客户端</a>&nbsp;|&nbsp;<a href="./aws-api-client-sources.jar">HTTP API Java客户端源代码</a>
+	</p>
+</div>
+</body>
+</html>

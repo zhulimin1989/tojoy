@@ -1,0 +1,36 @@
+<div class="alarmArea sla-alarm-box">
+	<div>
+ 			<div class="rule-title-left"><p style="margin-left:3px;"><#name></p></div>
+ 			<div class="rule-title-right svstyle"><input type="checkbox" class="switch" <#isService>></div>
+	</div>
+	<div style="clear: both;"></div>
+	<div>
+ 		<table> 
+ 			<tr class="rule-item"><td>当</td><td>时段</td><td style="width:45px;">连续</td><td>取</td><td>比较</td><td>值</td><td>告警级别</td><td></td></tr>
+ 			<tr>
+	 			<td>
+					<#metric>
+	 			</td>
+	 			<td>
+					<#happen>
+	 			</td>
+	 			<td><input type="text" class="awsui-input" value="<#continuous>"></td>
+	 			<td>
+					<#scope>
+	 			</td>
+	 			<td>
+					<#condition>
+	 			</td>
+	 			<td><input type="text" class="awsui-input vcls" value="<#value>"></td>
+	 			<td><#level></td>
+				<td style="display:none;"><input type="text" placeholder="告警人员邮箱" class="awsui-input email" value="<#email>"></td>
+				<td>
+					<a class="setNotificationBtn" style="cursor: pointer;">设置通知列表</a>
+					<input type="hidden" name="notificationlist" class="notificationlist" value="<#notificationlist>">
+					<input type="hidden" name="notificationtpl" class="notificationtpl" value="<#notificationtpl>">
+				</td>
+	 			<td><#ops></td>
+ 			</tr>
+ 		</table>
+	</div>
+</div>

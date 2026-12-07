@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>数据集成中心-服务发布</title>
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/cc.css" />
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"> </script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.di.xmt.js"> </script>
+        <style type="text/css">
+        </style>
+        <script>
+            var xmtfile = "<#xmtfile>";
+            var sid = "<#sid>";
+            var xmtImgSrc = "<#xmtImgSrc>";
+        </script>
+    </head>
+    <html>
+        <div class="awsui-toolbar">
+            <a class="awsui-linkbutton" id="localrun" ><span class="icon icon-test"></span><span class="title">本地模拟</span></a>
+            <span class="separator"></span>
+            <a class="awsui-linkbutton" id="wsrun" ><span class="icon icon-wsrun"></span><span class="title">服务模拟</span></a>
+            <span class="separator"></span>
+            <a class="awsui-linkbutton" id="refresh"><span class="icon icon-refresh"></span><span class="title">刷新图片</span></a>
+        </div>
+        <div id = "content">
+            <div style ="text-align:left;margin-top:12px;margin-bottom:12px;margin-left:6px">
+                流程文件路径：<b><#xmtfile></b>
+            </div>
+            <div id = "xmtImg" align = "center">
+                <img src = "<#xmtImgSrc>">
+            </div>
+        </div>
+        <div id="addModel-dialog" title="" style="width:500px;height:260px;">
+		<div id="content" style="height:160px;" class="dlg-content awsui-ux">
+            <iframe name="addModelIframe" id="addModelIframe" frameborder=0 style="width:100%;" src=''>
+            </iframe>
+			 </div>
+        </div>
+        <input type=hidden name=sid id = "sid" value='<#sid>'>
+    </html>

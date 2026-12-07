@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'/>
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title>模板预览</title>
+	<link rel="stylesheet" href="../../../commons/css/awsui.css">
+	<link rel="stylesheet" href="../../_bpm.portal/css/dataWindow/client.dw.main.mobile.css">
+	<style id="customStyle"></style>
+	<script src="../../../commons/js/jquery/scripts/jquery.js"></script>
+	<style>
+		[dataIndx] {
+			cursor: pointer;
+		}
+
+		[dataIndx].colFocus, [dataIndx]:hover {
+			background-color: #0BB2ED55 !important;
+		}
+	</style>
+	<script type="text/javascript">
+		var template = {
+			showPreFix: "<dwcol indx=:indx>:indx</dwcol>", //字段位置
+			clsPrefix: "DW-CU-",
+			baseHtmlDom: null, //dom模板改进原型
+			init: function () {
+				var that = this;
+				window.urlParams = this.tool.getParams();
+				var templateVal = parent.datagridNewConfig.tempDoms[window.urlParams.type].dom.value
+				var ptarray = window.urlParams.type.split("_"), p = ptarray[0], type = ptarray[1];
+				var style = parent.templateSetting.style[ptarray[0]][ptarray[1]];
+				this.refreshCustomStyle(style);
+				this.refreshTemplate(templateVal, p, type);
+				this.resize(type);
+				$(window).resize(function () {
+					that.resize(type);
+				})
+			},
+			refreshBaseTemplateDom: function (html) {
+				this.baseHtmlDom = $("<div id='rootWangdm'>" + html + "</div>");
+				this.baseHtmlDom.find("[dataIndx]").each(function (i, k) {
+					$(this).attr("dataIndxId", $(this).attr("dataIndx") + "_" + i);
+				});
+				return this.baseHtmlDom.html();
+			},
+			refreshTemplate: function (val, platform, type) {
+				//定位模板位置
+				val = this.refreshBaseTemplateDom(val);
+				var html = "";
+				if (type == "card") {
+					html += "<div class='card'>";
+					$(".awsui-grid-list").addClass("cards");
+				}
+				if (type == "timer") {
+					$(".awsui-grid-list").addClass("timer");
+				}
+				html += this.repalceTemplateVal(val);
+				if (type == "card") {
+					html += "</div>";
+				}
+				for (var i = 0, size_i = 2; i < size_i; i++) {
+					html += html;
+				}
+				$(".awsui-grid-list").html(html);
+				if (type == "card") {
+					$(".awsui-grid-data").width($(window).width() - 47);
+				}
+				this.bind();
+			},
+			repalceTemplateVal: function (template) {
+				var cols = template.match(/\[#.+?\]/g);
+				var html = template;
+				if (cols != null) {
+					for (var i = 0, size_i = cols.length; i < size_i; i++) {
+						var x = cols[i], dataIndx = x.replace(/(\[#)|\]/g, "");
+						var r = new RegExp(x.replace("[", "\\[").replace("]", "\\]"));
+						var value = this.showPreFix.replace(new RegExp("indx=:indx", "g"), "indx=" + dataIndx + "_" + i).replace(":indx", this.tool.findLabelByIndx(dataIndx));
+						if(dataIndx == "AWS_DW_UNSET"){
+							value = "";
+						}
+						html = html.replace(r, value);
+					}
+				}
+				return html;
+			},
+			bind: function () {
+				var that = this;
+				$("[dataIndx]").on("click", function () {
+					var dataIndx = $(this).attr("dataIndx");
+					var customCls;
+					var cls = $(this).prop("className");
+					if (cls != null) {
+						var clsarray = cls.split(" ");
+						for (var i = 0, size_i = clsarray.length; i < size_i; i++) {
+							var x = clsarray[i];
+							if (x.indexOf(that.clsPrefix) == 0) {
+								customCls = x;
+							}
+						}
+					}
+					parent.templateSetting.openSetting({
+						win: window,
+						type: window.urlParams.type,
+						dataIndx: dataIndx,
+						dom: $(this),
+						styleName: customCls,
+						styleAllName: "." + cls.replace(/ /g, "."),
+						style: $("#customStyle").html()
+					});
+				});
+			},
+			refreshCustomStyle: function (style, cls, focus,del) {
+				if (style == null) {
+					return;
+				}
+				$("#customStyle").html(style);
+				if (cls == null) {
+					return;
+				}
+				$(".colFocus").removeClass("colFocus");
+				//添加样式 如果有样式变动 返回html
+				if(del){ //如果删除
+					if (focus.hasClass(cls)) {
+						focus.removeClass(cls);
+						this.baseHtmlDom.find("[dataIndxId=" + focus.attr("dataIndxId") + "]").removeClass(cls);
+						return  this.tool.generatingHtmlByDom(this.baseHtmlDom);
+					}
+				}else{
+					if (!focus.hasClass(cls)) {
+						focus.addClass(cls);
+						this.baseHtmlDom.find("[dataIndxId=" + focus.attr("dataIndxId") + "]").addClass(cls);
+						return  this.tool.generatingHtmlByDom(this.baseHtmlDom);
+					}
+				}
+
+			},
+			resize: function (type) {
+				$("#dw_centerGrid").height($(window).height());
+				if (type == "card") {
+					$(".awsui-grid-data").width($(window).width() - 47);
+				}
+			},
+			focusHover: function (type, obj, state) {
+				var doms = $("[dataIndxId=" + obj.attr("dataIndxId") + "]");
+				if (state == "over") {
+					doms.addClass("colFocus");
+				} else {
+					doms.removeClass("colFocus");
+				}
+			},
+			changeColumn: function (type, obj, dataIndx) {
+				//采取硬更换方式（非重新生成）
+				var label = this.tool.findLabelByIndx(dataIndx);
+				var dataIndxId =  obj.attr("dataIndxId");
+				var that = this;
+				//取得obj得索引，用于重新生成dom后，obj会销毁，重新定位找到新obj
+				var indx = 0;
+				$(".awsui-grid-data").each(function(i){
+					if($(this).find(obj).length > 0){
+						indx = i;
+						return false;
+					}
+				});
+				var changeDom = function(dom){
+					$(dom).find("[dataIndxId=" + dataIndxId + "]").each(function () {
+						$(this).attr("dataIndx", dataIndx);
+						var dataIndxId = $(this).attr("dataIndxId");
+						var arr = that.tool.findDataIndxIDNO(dataIndxId);
+						$(this).attr("dataIndxId", dataIndx + "_" + arr[arr.length - 1]);
+						//更换text
+						var thisHtml = $(this).html();
+						var r = new RegExp("\\[#"+arr[0]+"\\]","g");
+						thisHtml = thisHtml.replace(r,"[#"+dataIndx+"]");
+						$(this).html(thisHtml);
+						// $(this).find("dwcol[indx^=" + arr[0] + "]").each(function () {
+						// 	var indx = $(this).attr("indx");
+						// 	$(this).text(label);
+						// 	var arr = that.tool.findDataIndxIDNO(dataIndxId);
+						// 	$(this).attr("indx", dataIndx + "_" + arr[arr.length - 1]);
+						// });
+					});
+				}
+				//更换显示dom
+				//changeDom($("#dw_centerGrid"));
+				//更换模板dom
+				changeDom(this.baseHtmlDom);
+				//刷新父codemirror
+				var codeHtml = this.tool.generatingHtmlByDom(this.baseHtmlDom);
+				parent.datagridNewConfig.tempDoms[type].editor.setValue(codeHtml);
+				var arr = that.tool.findDataIndxIDNO(dataIndxId);
+				return $(".awsui-grid-data").eq(indx).find("[dataindxid="+dataIndx+"_"+arr[1]+"]");
+			},
+			tool: {
+				generatingHtmlByDom : function(templateDom){
+					var copyDom = $("<div id='rootWangxm'>" + templateDom.html() + "</div>");
+					copyDom.find("[dataIndxId]").removeAttr("dataIndxId");
+					// copyDom.find("dwcol").each(function () {
+					// 	var dataIndx = $(this).attr("indx");
+					// 	$(this).insertAfter(dataIndx);
+					// 	$(this).remove();
+					// });
+					return copyDom.html();
+				},
+				findLabelByIndx: function (dataIndx) {
+					var label = parent.templateSetting.tool.findDataIndxLabel(dataIndx);
+					return label.indexOf("<span") > -1 ? dataIndx : label;
+				},
+				findDataIndxIDNO: function (id) {
+					return id.split(/_(?=\d*$)/);
+				},
+				getParams: function () {
+					var params = {};
+					try {
+						var ps = window.location.href.split("?")[1].split("&");
+						for (var i = 0, size_i = ps.length; i < size_i; i++) {
+							var paramStr = ps[i];
+							var map = paramStr.split("=");
+							if (map.length == 2) {
+								params[map[0]] = map[1];
+							}
+						}
+					} catch (e) {
+					}
+					return params;
+				}
+			}
+		}
+		$(function () {
+			template.init();
+		});
+	</script>
+</head>
+<body style="overflow:hidden;">
+<div id="DW_Mode_Data_Div">
+	<div id="dw_centerGrid" class="centerGrid">
+		<div class="awsui-grid-list">
+			<div class="awsui-grid-data">
+				<div class="awsui-grid-content" rowBehavior=true>
+					<div class="awsui-grid-column">
+						<div class="awsui-grid-left awsui-grid-title" dataIndx="NAME">[#NAME]</div>
+						<div class="awsui-grid-right awsui-grid-subsidiary1" dataIndx="_CREATEDATE">[#_CREATEDATE]</div>
+					</div>
+					<div class="awsui-grid-column" dataIndx="TYPE">[#TYPE]</div>
+					<div class="awsui-grid-column awsui-grid-bottom">
+						<div class="awsui-grid-subsidiary2" dataIndx="NUM">[#NUM]</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<svg style="display: none;">
+	<symbol id="icon-more" viewBox="0 0 15 15" width="100%" height="100%" preserveAspectRatio="xMaxYMax meet">
+		<title>more</title>
+		<path d="M8 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344zM12 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344zM4 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344z"></path>
+	</symbol>
+	<symbol id="icon-filter" viewBox="0 0 1024 1024" width="20" height="20">
+		<path d="M859.02 234.524l0.808-0.756 0.749-0.813c27.047-29.356 33.876-70.34 17.823-106.957-15.942-36.366-50.416-58.957-89.968-58.957H163.604c-38.83 0-73.043 22.012-89.29 57.444-16.361 35.683-10.632 76.301 14.949 106.004l0.97 1.126 280.311 266.85 2.032 312.074c0.107 16.502 13.517 29.805 29.995 29.805l0.2-0.001c16.568-0.107 29.912-13.626 29.804-30.194l-2.198-337.564-296.478-282.241c-9.526-11.758-11.426-26.933-5.044-40.851 6.446-14.059 19.437-22.452 34.75-22.452h624.828c15.6 0 28.69 8.616 35.017 23.047 6.31 14.391 3.924 29.831-6.354 41.497l-304.13 284.832 1.302 458.63c0.047 16.54 13.469 29.916 29.998 29.915h0.087c16.568-0.047 29.962-13.517 29.915-30.085L573.04 502.36l285.98-267.836z"/>
+		<path d="M657.265 595.287c0 16.498 13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.498 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997H687.262c-16.498 0-29.997 13.499-29.997 29.997zM931.159 734.169H687.262c-16.498 0-29.997 13.499-29.997 29.997s13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.499 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997zM931.159 903.047H687.262c-16.498 0-29.997 13.499-29.997 29.997s13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.499 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997z"/>
+	</symbol>
+	<symbol id="icon-point" viewBox="0 240 1024 1024" width="5" height="5">
+		<title>point</title>
+		<path d="M512 512m-512 0a14 14 0 1 0 1024 0 14 14 0 1 0-1024 0Z"></path>
+	</symbol>
+</svg>
+</body>
+</html>

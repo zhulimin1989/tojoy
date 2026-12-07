@@ -1,0 +1,611 @@
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<!--<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>-->
+	<style>
+	.showURLInfo ,.showURLTr{
+		color: #1976D2;
+		cursor: pointer;
+		font-size: 13px;
+		margin-left: 2px;
+		margin-right: 2px;
+		font-weight: 800;
+	}
+	.app-box-select {
+		margin-top: 2px;
+		width: 234px;
+		height: 40px;
+	}
+
+	.app-img-select {
+		float: left;
+	}
+
+	.app-img-select img {
+		width: 35px;
+	}
+
+	.app-info-select {
+		width: 190px;
+		height: 38px;
+		float: right;
+	}
+
+	.app-name-select {
+		font-size: 13px;
+		font-weight: bold;
+		word-break: normal;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.app-id-select {
+		word-break: normal;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	td{
+		min-height: 40px;
+	}
+	body{
+		overflow-x: hidden;
+		height: initial;
+	}
+		#backBtn{
+			position: fixed;
+			top: 0px;
+			width: 100%;
+			text-align: left;
+			background: #fff;
+			display: none;
+		}
+		#showURLcondition{
+			margin-top: 28px;
+		}
+		input.checkcls{
+			cursor: pointer;
+		}
+</style>
+	<script>
+		var 隐藏高级选项 = "<I18N#隐藏高级选项>";
+		var 高级选项 = "<I18N#高级选项>";
+		var 模型未找到请重新配置 = "<I18N#模型未找到请重新配置>";
+	</script>
+<script name="xpagejsContext">
+	var sid = "<#sid>";
+	var flag = false;//是否初始化
+	var isStart = true;
+	var dwDatas=[];
+	try{
+		if(parent.isReadOnlyAppAuth){
+			document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+		}
+	}catch(e){}
+	function formatState(data) {
+		if (!data.id) {
+			return "";
+		}
+		var option = "<div class=\"app-box-select\">";
+		option += "<div class=\"app-img-select\">";
+		option += "<img src=\"" + data.img + "\">";
+		option += "</div>";
+		option += "<div class=\"app-info-select\">";
+		option += "<div class=\"app-name-select\" title=\"" + data.text + "\">" + data.text + "</div>";
+		option += "<div class=\"app-id-select\" title='" + data.id + "'>" + data.id + "</div>";
+		option += "</div></div>";
+		return $(option);
+	}
+	var urltool = {
+		xpageInit: function () {
+			$("#xpageDWtable .awsui-checkbox").check();
+			this.initSelect3();
+
+		},
+		initSelect3 : function(){
+			var that = this;
+			var currenturlFrame = parent.currenturlFrame;
+			var appAllVal='';
+			if(currenturlFrame){
+				appAllVal = currenturlFrame.attr('appid');
+			}
+			var appId = "0";
+			var categoryVal ='0';
+			var dataViewVal = '0';
+
+			if(appAllVal!=undefined&&appAllVal!='') {
+				if (appAllVal.indexOf("{") < 0) {
+					appId = appAllVal;
+				} else {
+					var jsonVal = eval('(' + appAllVal + ')');
+					categoryVal = jsonVal.category;
+					dataViewVal = jsonVal.dataView;
+					appId = jsonVal.appid;
+				}
+			}
+			$("#appSel").change(function(){
+				var val = $(this).val();
+				for (var i = 0, size_i = that.selectList.length; i < size_i; i++) {
+					var data = that.selectList[i];
+					if(val==null||data.id == val){
+						var selectData = data.categoryList;
+						var sel = $("#category");
+						try {
+							sel.find("option").remove();
+						}catch(e){
+
+						}
+						sel.select2({
+							data: selectData,
+							allowClear: false
+						});
+						if(val==null){
+							sel.val('').trigger("change");
+						}else{
+							if(!flag&&categoryVal!='0'){
+								var hasCategory = false;
+								for(var m=0;m<selectData.length;m++){
+									if(selectData[m].id==categoryVal){
+										hasCategory = true;
+										break;
+									}
+								}
+								if(!hasCategory)categoryVal='';
+								sel.val(categoryVal).trigger("change");
+							}else{
+								sel.trigger("change");
+							}
+
+						}
+						break;
+					}
+
+				}
+			});
+			$("#category").change(function(){
+				var val = $(this).val();
+				for (var i = 0, size_i = that.selectList.length; i < size_i; i++) {
+					var data = that.selectList[i];
+					if($("#appSel").val()==null){
+						flag = true;
+						var sel = $("#dataView");
+						sel.select2({
+							data: [],
+							allowClear: false
+						});
+						sel.trigger("change");
+						break;
+					}else if(data.id == $("#appSel").val()){
+						for (var j = 0, size_j = data.categoryList.length; j < size_j; j++) {
+							var datum = data.categoryList[j];
+							if(val==null||datum.id == val){
+								var datumData = datum.viewList;
+								if(val==null){
+									datumData=[];
+								}
+								dwDatas = datumData;
+								var sel = $("#dataView");
+								try {
+									sel.find("optgroup").remove();
+									sel.find("option").remove();
+								}catch(e){
+								}
+								sel.select2({
+									data: datumData,
+									allowClear: false
+								});
+								if(!flag){
+									flag = true;
+									if(dataViewVal!='0'){
+										var hsaDat = false;
+										for(var n=0;n<datumData.length;n++){
+											var  childArr = datumData[n].children;
+											for(var k=0;k<childArr.length;k++){
+												if(childArr[k].id==dataViewVal){
+													hsaDat = true;
+													break;
+												}
+											}
+											if(hsaDat)break;
+
+										}
+										if(!hsaDat)dataViewVal='';
+										sel.val(dataViewVal).trigger("change");
+									}else{
+										sel.trigger("change");
+									}
+
+								}else{
+									sel.trigger("change");
+								}
+								break;
+							}
+						}
+						break;
+					}
+				}
+			});
+			$("#dataView").change(function () {
+				var val = $("#dataView").val();
+				for(var m=0;m<dwDatas.length;m++){
+					var child = dwDatas[m]['children'];
+					var flag = false;
+					for(var n=0;n<child.length;n++){
+						if(val==child[n]['id']){
+							$("#dataView").attr("dwId",dwDatas[m]['dwId']);
+							flag = true;
+							break;
+						}
+					}
+					if(flag){
+						break;
+					}
+				}
+					that.refreshUrl();
+			});
+			that.getDataViewSel({
+				callback:function(list){
+					that.selectList = list;
+					$("#appSel").select2({
+						data: list,
+						templateResult: formatState,
+						matcher: function (params, data) {
+							if (params.term) {
+								var val = params.term.toUpperCase()
+								if (data.id.toUpperCase().indexOf(val) > -1 ||  data.text.toUpperCase().indexOf(val) > -1) {
+									return data;
+								}
+								return null;
+							}
+							return data;
+						},
+						allowClear: false
+					});
+
+					if(appId!='0'){
+						var hasApp = false;
+						for(var i=0;i<list.length;i++){
+							if(appId==list[i].id){
+								hasApp = true;
+								break;
+							}
+						}
+						if(!hasApp)appId='';
+						$("#appSel").val(appId).trigger("change");
+					}else{
+						$("#appSel").trigger("change");
+					}
+				}
+			});
+
+			$(".showURLTr").off('click').on('click',function () {
+				if($('.url_tr').css('display')=='none'){
+					$('.url_tr').show();
+					$('.showURLTr').html(隐藏高级选项);
+				}else{
+					$('.url_tr').hide();
+					$('.showURLTr').html(高级选项);
+
+				}
+			});
+		},
+		refreshUrl: function () {
+			if($("#dataView").select2("data").length>0){
+				var data =  $("#dataView").select2("data")[0];
+				var params = "";
+				var currenturlFrame = parent.currenturlFrame;
+				var urlSource = undefined;
+				if(currenturlFrame){
+					var framesrc  = currenturlFrame.attr('framesrc');
+					if(framesrc!=undefined){
+						var indx = framesrc.indexOf("&condition=[{")
+						if(indx>-1){
+							params = framesrc.substring(indx,framesrc.indexOf("}]")+2);
+						}
+						if(isStart){
+							urlSource = framesrc;
+							if(urlSource.indexOf("hideSearcher")<0){
+								$("#includeSearcher").check("uncheck");
+							}
+							if( urlSource.indexOf("hideToolbar")<0){
+								$("#includeToolbar").check("uncheck");
+							}
+							if(urlSource.indexOf("hideTitle")<0){
+								$("#hideTitle").check("uncheck");
+							}
+							if( urlSource.indexOf("hideTab")<0){
+								$("#hideTab").check("uncheck");
+							}
+							isStart = false;
+						}
+					}else{
+						isStart = false;
+					}
+				}
+				if(urlSource!=undefined){
+					this.url =urlSource;
+					urlSource= undefined;
+				}else{
+					this.url ="&cmd=CLIENT_DW_PORTAL&processGroupId=" + data.processGroupId + "&appId=" + $("#appSel").val() + "&dwViewId=" + data.id+params;
+				}
+				this.setText(true);
+			}else{
+			   $("#urlText").attr("placeholder",'DW'+模型未找到请重新配置);
+			}
+		},
+		init: function (opt) {
+			this.xpageInit();
+			this.relativeHead = "./w";
+			var that = this;
+			$("#frameWidth").val(parent.getFrameWidth());
+			$("#frameHeight").val(parent.getFrameHeight());
+			$("#includeSearcher").on("ifChanged", function () {
+				if(!isStart){
+					that.setText();
+				}
+			});
+			$("#includeToolbar").on("ifChanged", function () {
+				if(!isStart){
+					that.setText();
+				}
+			});
+			$("#hideTitle").on("ifChanged", function () {
+				if(!isStart){
+					that.setText();
+				}
+			});
+			$("#hideTab").on("ifChanged", function () {
+				if(!isStart){
+					that.setText();
+				}
+			});
+			$(".showURLInfo").click(function () {
+				that.showInfo();
+			});
+				},
+		showInfo: function () {
+			$("#xpageDWtable").hide();
+			$('#showURLcondition,#backBtn').show();
+		},
+		setText: function (reset) {
+			var str =this.relativeHead;
+			if (reset || $.trim($("#urlText").val()) == "") {
+				if(this.url.indexOf("./w?sid=@sid")>-1){
+					str =this.url;
+				}else{
+					str = str + ("?sid=@sid");
+					str += this.url;
+				}
+				if( this.url.indexOf("hideSearcher")<0){
+					str += $("#includeSearcher").prop("checked") ? "&hideSearcher=true" : "";
+				}
+				if( this.url.indexOf("hideToolbar")<0){
+					str += $("#includeToolbar").prop("checked") ? "&hideToolbar=true" : "";
+				}
+				if( this.url.indexOf("hideTitle")<0){
+					str += $("#hideTitle").prop("checked") ? "&hideTitle=true" : "";
+				}
+				if( this.url.indexOf("hideTab")<0){
+					str += $("#hideTab").prop("checked") ? "&hideTab=true" : "";
+				}
+			} else {
+				var params = this.getParams($("#urlText").val());
+				params.sid ="@sid";
+				if ($("#includeSearcher").prop("checked")) {
+					params.hideSearcher = true;
+				} else if (params.hideSearcher) {
+					delete params.hideSearcher;
+				}
+				if ($("#includeToolbar").prop("checked")) {
+					params.hideToolbar = true;
+				} else if (params.hideToolbar) {
+					delete params.hideToolbar;
+				}
+				if ($("#hideTitle").prop("checked")) {
+					params.hideTitle = true;
+				} else if (params.hideTitle) {
+					delete params.hideTitle;
+				}
+				if ($("#hideTab").prop("checked")) {
+					params.hideTab = true;
+				} else if (params.hideTab) {
+					delete params.hideTab;
+				}
+				params.sid = "@sid";
+				str += "?";
+				var i = 0;
+				for (var k in params) {
+					if (i != 0) {
+						str += "&";
+					}
+					str += k + "=" + params[k];
+					i++;
+				}
+			}
+			$("#urlText").val(str);
+			$(".xpagesContent").val(str);
+		},
+		getParams: function (url) {
+			var params = {};
+			try {
+				var ps = url.split("?")[1].split("&");
+				for (var i = 0, size_i = ps.length; i < size_i; i++) {
+					var paramStr = ps[i];
+					var map = paramStr.split("=");
+					if (map.length == 2) {
+						params[map[0]] = map[1];
+					}
+				}
+			} catch (e) {
+			}
+			return params;
+		},
+		getDataViewSel: function (opt) {
+			var value = opt.value;
+			if (value == "")
+				return;
+			var send = {
+				"appId":parent.appId
+			}
+			var param = {
+				url: './jd',
+				type: 'POST',
+				dataType: "json",
+				data: {
+					cmd: "CONSOLE_M_DW_DESIGN_DWVIEWLIST",
+					sid: sid,
+					option: JSON.stringify(send),
+				},
+				alert: false,
+				success: function (ro) {
+					if (ro.result == "ok") {
+						urltool.overallHead = ro.data.urlHead+ "/r/w";
+						if(opt.callback){
+							allData = ro.data.list;
+							opt.callback(ro.data.list);
+						}
+					}
+				}
+			}
+			awsui.ajax.request(param);
+		}
+	};
+</script>
+</head>
+<textarea style="display: none;" class="xpagesContent"></textarea>
+<table id="xpageDWtable" style="font-size:13px;width:100%;margin-left: 25px;margin-top: 20px;">
+	<colgroup>
+		<col width="24%"/>
+		<col width="76%"/>
+	</colgroup>
+	<tr>
+		<td><I18N#宽度></td>
+		<td>
+			<span class="required"><input id="frameWidth" style="width: 290px;" class="awsui-input" type="text" title="<I18N#支持>px,<I18N#百分比格式>"/></span>
+		</td>
+	</tr>
+	<tr>
+		<td><I18N#高度></td>
+		<td>
+			<span class="required"><input id="frameHeight" style="width: 290px;" class="awsui-input" type="text" title="<I18N#支持>px,<I18N#百分比格式>"/></span>
+		</td>
+	</tr>
+	<tr>
+		<td><I18N#应用>ID</td>
+		<td>
+			<select id="appSel" style="width: 290px;" class="awsui-checkbox"></select>
+		</td>
+	</tr>
+	<tr>
+		<td><I18N#模型分类></td>
+		<td>
+			<select id="category"  style="width:290px;" class="awsui-checkbox"></select>
+		</td>
+	</tr>
+	<tr>
+		<td><I18N#视图名称></td>
+		<td>
+			<select id="dataView"  style="width:290px;" class="awsui-checkbox"></select>
+		</td>
+	</tr>
+	<tr style="display: none;" class="url_tr">
+		<td>URL<I18N#地址></td>
+		<td><textarea id="urlText" type="text" class="txt awsui-textbox" style="height:100px;resize: none;width:290px;" spellcheck="false"></textarea></td>
+	</tr>
+	<tr>
+		<td style="padding-top:3px;"><I18N#选项></td>
+		<td style="padding-top:3px;">
+			<table style="width:100%;">
+				<tr>
+					<td>
+						<input type="checkbox" class="awsui-checkbox" id="includeSearcher" <#includeSearcher> checked>
+						<label for="includeSearcher" style="font-size: 13px;">隐藏查询条件区</label>
+					</td>
+					<td>
+						<input type="checkbox" class="awsui-checkbox" id="includeToolbar" <#includeToolbar> checked>
+						<label for="includeToolbar" style="font-size: 13px;">隐藏工具条</label>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="checkbox" class="awsui-checkbox" id="hideTitle" <#hideTitle> checked>
+						<label for="hideTitle" style="font-size: 13px;">隐藏标题栏</label>
+					</td>
+					<td>
+						<div style="display: none">
+						<input type="checkbox" class="awsui-checkbox" id="hideTab" <#hideTab> checked>
+						<label for="hideTab" style="font-size: 13px;">隐藏视图导航</label>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2" style="line-height: 18px;  padding-top:8px;">
+			URL<I18N#支持查询条件传参请点击><span class="showURLInfo"><I18N#此处></span><I18N#查看参数规则>。
+		</td>
+	</tr>
+	<tr>
+		<td colspan="2" style="line-height: 18px;  padding-top:8px;">
+			<span class="showURLTr" ><I18N#高级选项></span>
+		</td>
+	</tr>
+</table>
+		<table id="showURLcondition" class="table table-bordered " style="display: none;font-size: 13px" width="100%">
+			<colgroup>
+				<col width="11%"/>
+				<col width="27%"/>
+				<col width="63%"/>
+			</colgroup>
+			<tr>
+				<td colspan="3">
+					<I18N#数据窗口参数配置说明><br>
+					<I18N#例如>：
+					<I18N#单个条件时>：<br>
+					condition=[{cp:'like',fd:'NAMEOBJ_FAF1569E1992444BA4B351C702E747CC',cv:'1'}]<br>
+					<I18N#多个条件时>：<br>
+					condition=[<br>
+					&nbsp;&nbsp;{tp:'num',cp:'<',fd:'NUMOBJ_FAF1569E1992444BA4B351C702E737CC',cv:'100'},<br>
+					&nbsp;&nbsp;{tp:'num',cp:'>=',fd:'NUMOBJ_FAF1569E1992444BA4B351C702E737CC',cv:'50'},<br>
+					]<br>
+					注意：自6.3.3版本后需对url中的JSON进行encodeURIComponent编码
+				</td>
+			</tr>
+			<tr>
+				<th><I18N#参数></th>
+				<th><I18N#描述></th>
+				<th><I18N#说明></th>
+			</tr>
+			<tr>
+				<td align="center">tp</td>
+				<td><I18N#数据类型>，<I18N#选填></td>
+				<td><I18N#可填写> str、num、date，<I18N#默认>str</td>
+			</tr>
+			<tr>
+				<td align="center">cp</td>
+				<td><I18N#比较运算符>，<I18N#必填></td>
+				<td><I18N#可填写> =、!=、<、>、<=、>=、like、not like</td>
+			</tr>
+			<tr>
+				<td align="center">fd</td>
+				<td><I18N#字段名称>，<I18N#必填></td>
+				<td><I18N#要求大写支持2种格式><br>
+					1.<I18N#大写字段名>。<br>
+					2.<I18N#大写字段名>+<I18N#查询器条件查询组件标识>ID。<br>
+					<I18N#格式二页面条件查询器>
+				</td>
+			</tr>
+			<tr>
+				<td align="center">cv</td>
+				<td><I18N#值>，<I18N#必填></td>
+				<td><I18N#字段的值></td>
+			</tr>
+		</table>
+<div id="backBtn"><button type="button" class="button" onclick="$('#xpageDWtable').show();$('#showURLcondition,#backBtn').hide();"><I18N#返回></button></div>
+<script>
+	$(function(){
+		urltool.init();
+	});
+</script>

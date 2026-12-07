@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title></title>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <!--公共插件-->
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <script>
+        var dmnDefId = '<#dmnDefId>';
+        var sid = '<#sid>';
+        var appId = '<#appId>';
+        $(document).ready(function() {
+            awsui.ajax.request({
+                type: "POST",
+                url: "./jd?sid=" + sid + "&cmd=CONSOLE_M_DMN_VERSION_MANAGER_DATA_JSON",
+                data: "dmnDefId=" + dmnDefId + "&appId=" + appId,
+                dataType: "json",
+                loadingText: 正在加载,
+                alert: false,
+                beforeSend: function () {
+                },
+                success: function (r) {
+                    var contentHtml = "";
+                    $.each(r,function(index,item){
+                        var dmnData = JSON.parse(item);
+                        contentHtml +="<tr><td><div>.</div><div>V"+dmnData.versionNo+"</div><div>设计版</div><div>"+dmnData.createTime+"</div><div>由"+dmnData.createUser+"创建</div></td></tr>";
+                    });
+                    $("#dmnVersionTable").html(contentHtml);
+                }
+            });
+        })
+    </script>
+</head>
+<body>
+<table id="dmnVersionTable">
+</table>
+</body>
+</html>

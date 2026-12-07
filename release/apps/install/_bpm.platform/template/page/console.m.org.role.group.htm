@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 分类 = "<I18N#分类>";
+			var 数量 = "<I18N#数量>";
+			var 操作 = "<I18N#操作>";
+			var 数据已刷新 = "<I18N#数据已刷新>";
+			var 授权 = "<I18N#授权>";
+			var 添加 = "<I18N#添加>";
+			var 关闭 = "<I18N#关闭>";
+			var 新分类名称长度不能超过个字节 = "<I18N#新分类名称长度不能超过个字节>";
+			var 新分类名称不允许为空 = "<I18N#新分类名称不允许为空>";
+			var 新分类名称不允许包含特殊符号 = "<I18N#新分类名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 至少选定个要合并的分类名 = "<I18N#至少选定个要合并的分类名>";
+			var 请选择要合并的分类 = "<I18N#请选择要合并的分类>";
+			var AC授权 = "<I18N#AC授权>";
+			var 二级管理员 = "<I18N#二级管理员>";
+			var resourceType = '<#resourceType>';
+		</script>
+		<title><I18N#角色分类列表></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.role.grouplist.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.batchaddac.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	   <style>
+		.awsui-toolbar{
+			box-shadow:none !important;
+			border-bottom:0px !important;
+			height: 36px !important;
+		    padding-top: 13px !important;
+		}
+		div.aws-grid{
+		  box-shadow:none !important;
+		}
+		.awsui-toolbar>a{
+		   margin-left:10px;
+		 }
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+		</style>
+	 
+	</head>
+	<body class="awsui-layout">
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div class="awsui-toolbar">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+				<span id="merge" onClick="mergeCatagroy();" type='button' class='awsui-btn' style='display:<#manageRole>;margin-right:0px'><I18N#合并分类></span>
+				<span id="batchAC" onClick="openBatchAc();" type='button' class='awsui-btn' style='display:none;margin-right:0px;'><I18N#权限批量重设></span>
+			</div>
+			<div id="center"></div>
+			<#sid>
+			<input type=hidden name=cmd>
+			<input type=hidden name=id>
+			<input type=hidden name=resourceId>
+			<input type=hidden name=resourceType>
+			<input type=hidden name=groupName>
+			<input type=hidden name=newGroupName>
+			<input type=hidden id=actype>
+			<div id="new_ac" title="<I18N#管理设置>" style="width:600px;height:380px;display:none">
+				<iframe name="ac_win" id="ac_win"  frameborder=0 style="width:100%;height:350px;"   src=''></iframe>
+			</div>
+
+			<div id="new_modify" title="<I18N#修改>" class="ui-draggable awsui-dialog" style="display:none;width:400px;" >
+				<div id="content" style="height:80px;" class="dlg-content  awsui-ux">
+					<table class="awsui-ux">
+						<tr>
+							<td class="awsui-ux-title"> <I18N#新分类名称></td>
+							<td><span class="required">
+								<input type="text" class='txt' style="width: 150px;" id="group" name="group">
+							</span></td>
+						</tr>
+					</table>
+				</div>
+				<div class="dialog-button-wrap" style="text-align:right">
+					<div class="dlg-button">
+						<button type="button" onclick="Ok();" class="button blue">
+							<I18N#确定>
+						</button>
+						<button type="button" class="button " onclick="Cancle();">
+							<I18N#关闭>
+						</button>
+					</div>
+				</div>
+			</div>
+			<div id="mergeCatagroy" title="<I18N#合并>" class="ui-draggable awsui-dialog" style="display:none;width:400px;" >
+				<div id="content" style="height:80px" class="dlg-content  awsui-ux">
+					<table class="awsui-ux">
+						<tr>
+							<td class="awsui-ux-title"> <I18N#新分类名称></td>
+							<td><span class="required">
+								<input type="text" class='txt'  id="newgroup" name="newgroup" >
+							</span></td>
+						</tr>
+					</table>
+
+				</div>
+				<div class="dialog-button-wrap" style="text-align:right">
+					<div class="dlg-button">
+						<button type="button" onclick="mergeCatagroyOk();" class="button blue">
+							<I18N#确定>
+						</button>
+						<button type="button" class="button " onclick="mergeCatagroyCancel();">
+							<I18N#关闭>
+						</button>
+					</div>
+				</div>
+			</div>
+		</form>
+	</body>
+</html>

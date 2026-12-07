@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 取消关注 = "<I18N#取消关注>";
+			var 关注中 = "<I18N#关注中>";
+			var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+			var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+			var 检测用户时 = "<I18N#检测用户时>";
+			var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+			var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+			var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+			var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+
+			var startEventText = "<I18N#开始事件>";
+			var messageStartEventText = "<I18N#消息开始事件>";
+			var timerStartEventText = "<I18N#时间开始事件>";
+			var signalStartEventText = "<I18N#信号开始事件>";
+			var endEventText = "<I18N#结束事件>";
+			var terminateEndEventText = "<I18N#终止事件>";
+			var messageEndEventText = "<I18N#消息结束事件>";
+			var signalEndEventText = "<I18N#信号结束事件>";
+			var errorEndEventText = "<I18N#错误结束事件>";
+			var cancelEndEventText = "<I18N#结束取消事件>";
+			var compensateEndEventText = "<I18N#结束补偿事件>";
+			var taskText = "<I18N#任务>";
+			var userTaskText = "<I18N#人工任务>";
+			var serviceTaskText = "<I18N#系统任务>";
+			var scriptTaskText = "<I18N#脚本任务>";
+			var manualTaskText = "<I18N#手工任务>";
+			var businessRuleTaskText = "<I18N#业务规则任务>";
+			var sendTaskText = "<I18N#发送任务>";
+			var receiveTaskText = "<I18N#接收任务>";
+			var gatewayText = "<I18N#网关>";
+			var parallelGatewayText = "<I18N#并行网关>";
+			var inclusiveGatewayText = "<I18N#包容网关>";
+			var exclusiveGatewayText = "<I18N#排他网关>";
+			var eventBasedGatewayText = "<I18N#事件网关>";
+			var complexGatewayText = "<I18N#复杂网关>";
+			var intermediateCatchEventText = "<I18N#捕获中间事件>";
+			var timerIntermediateCatchEventText = "<I18N#捕获时间事件>";
+			var messageIntermediateCatchEventText = "<I18N#捕获消息事件>";
+			var signalIntermediateCatchEventText = "<I18N#捕获信号事件>";
+			var intermediateThrowingEventText = "<I18N#抛出中间事件>";
+			var messageIntermediateThrowingEventText = "<I18N#抛出消息事件>";
+			var signalIntermediateThrowingEventText = "<I18N#抛出信号事件>";
+			var compensateIntermediateThrowingEventText = "<I18N#抛出补偿事件>";
+			var boundaryinterrputingeventText = "<I18N#边界事件>";
+			var cancelBoundaryInterrputingEventText = "<I18N#边界取消事件>";
+			var compensateBoundaryInterrputingEventText = "<I18N#边界补偿事件>";
+			var errorBoundaryInterrputingEventText = "<I18N#边界错误事件>";
+			var messageBoundaryInterrputingEventText = "<I18N#边界消息事件>";
+			var signalBoundaryInterrputingEventText = "<I18N#边界信号事件>";
+			var timerBoundaryInterrputingEventText = "<I18N#边界时间事件>";
+			var callActivityCallingProcessText = "<I18N#调用子流程>";
+			var subProcessText = "<I18N#子流程>";
+			var transactionText = "<I18N#事务块>";
+			var textAnnotationText = "<I18N#注释>";
+			var groupText = "<I18N#组>";
+			var horizontalPoolText = "<I18N#泳池>";
+			var horizontalLaneText = "<I18N#泳道>";
+			var verticalPoolText = "<I18N#泳池>";
+			var verticalLaneText = "<I18N#泳道>";
+
+			var 流程定义为空 = "<I18N#流程定义为空>";
+			var 没有解锁权限 = "<I18N#没有解锁权限>";
+			var 没有历史 = "<I18N#没有历史>";
+			var 持续 = "<I18N#持续>";
+			var 保存 = "<I18N#保存>";
+			var 取消 = "<I18N#取消>";
+			var 管理要素 ="<I18N#管理要素>"
+			var 确认将选中的历史记录恢复为新的流程版本吗 = "<I18N#确认将选中的历史记录恢复为新的流程版本吗>";
+			var 新版本创建成功 = "<I18N#新版本创建成功>";
+			var 当前为全屏状态不能进入演示请退出全屏状态后重试 = "<I18N#当前为全屏状态不能进入演示请退出全屏状态后重试>";
+			var 当前已为全屏状态 = "<I18N#当前已为全屏状态>";
+			var 由于您的浏览器限制无法进入演示视图 = "<I18N#由于您的浏览器限制无法进入演示视图>";
+			var 由于您的浏览器限制无法进入全屏视图 = "<I18N#由于您的浏览器限制无法进入全屏视图>";
+			var 全屏模式下不支持该操作 = "<I18N#全屏模式下不支持该操作>";
+			var 打开测试用例列表 = "<I18N#打开测试用例列表>";
+			var 关闭测试用例列表 = "<I18N#关闭测试用例列表>";
+			var 请选择一个图形 = "<I18N#请选择一个图形>";
+			var 流程 = "<I18N#流程>";
+			var 无属性 = "<I18N#无属性>";
+			var 连线条件 = "<I18N#连线条件>";
+			var 属性 = "<I18N#属性>";
+			var 没有其他人工节点 = "<I18N#没有其他人工节点>";
+			var 复用当前表单配置到 = "<I18N#复用当前表单配置到>";
+			var 复用当前审核菜单配置到 = "<I18N#复用当前审核菜单配置到>";
+			var 复用当前事件触发器配置到 = "<I18N#复用当前事件触发器配置到>";
+			var 否 = "<I18N#否>";
+			var 是 = "<I18N#是>";
+			var 节点名称 = "<I18N#节点名称>";
+			var 已绑定表单 = "<I18N#已绑定表单>";
+			var 已存在审核菜单 = "<I18N#已存在审核菜单>";
+			var 已存在事件触发器 = "<I18N#已存在事件触发器>";
+			var 确定 = "<I18N#确定>";
+			var 复用表单成功 = "<I18N#复用表单成功>";
+			var 复用审核菜单成功 = "<I18N#复用审核菜单成功>";
+			var 复用事件触发器成功 = "<I18N#复用事件触发器成功>";
+			var 正在保存 = "<I18N#正在保存>";
+			var 流程定义文件不存在或已经被删除 = "<I18N#流程定义文件不存在或已经被删除>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 文件校验失败请查看右侧校验信息列表 = "<I18N#文件校验失败请查看右侧校验信息列表>";
+			var 当前设计窗口不支持该操作 = "<I18N#当前设计窗口不支持该操作>";
+			var 流程版本管理 = "<I18N#流程版本管理>";
+			var 正在加载文件请稍候 = "<I18N#正在加载文件请稍候>";
+			var BPMN文件 = "<I18N#BPMN文件>";
+			var 流程文档 = "<I18N#流程文档>";
+			var 正在使用该历史版本创建新版本 = "<I18N#正在使用该历史版本创建新版本>";
+			var 开始校验 = "<I18N#开始校验>";
+			var 获取设计器数据定义时出现异常请关闭后打开重试 = "<I18N#获取设计器数据定义时出现异常请关闭后打开重试>";
+			var AWS_DESIGNER_错误个数 = "<I18N#AWS_DESIGNER_错误个数>";
+			var 流程名称不能包含 = "<I18N#流程名称不能包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 流程名不能过长 = "<I18N#流程名不能过长>";
+			var 停用 = "<I18N#停用>";
+			var 设计 = "<I18N#设计>";
+			var 运行 = "<I18N#运行>";
+			var 开始下载 = "<I18N#开始下载>";
+			var 下载成功 = "<I18N#下载成功>";
+			var 节点批量设置 = "<I18N#节点批量设置>";
+			var 提示拖动排序确定后请保存设计器 = "<I18N#提示拖动排序确定后请保存设计器>";
+			var 无名称 = "<I18N#无名称>";
+			var 名称 = "<I18N#名称>";
+			var 节点号 = "<I18N#节点号>";
+			var 发送一次请求 = "<I18N#发送一次请求>";
+			var 文件被 = "<I18N#文件被>";
+			var 强行检出 = "<I18N#强行检出>";
+			var 未设置子流程信息 = "<I18N#未设置子流程信息>";
+			var 引用模版 = "<I18N#引用模版>";
+			var 查看 = "<I18N#查看>";
+			var 注释 = "<I18N#注释>";
+		</script>
+	<title><#processName></title>
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="Cache-Control" content="no-store, must-revalidate">
+	<meta http-equiv="expires" content="0">
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css'/>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagrams/style.css'/>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../commons/js/jquery/themes/default/public.css">
+	<link rel="stylesheet" type="text/css" href="../commons/css/introjs.css">
+	<!--引入nps 组件库 css文件 开始-->
+	<link rel="stylesheet" type="text/css" href="../commons/js/vue/awsui/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../commons/js/nps/nps.css">
+	<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+	<!--引入nps 组件库 css文件 结束-->
+
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!--语法高亮-->
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/xml/xml.js"></script>
+	<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+	<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/rubyblue.css"/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/designer.css'/>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/ui.css'/>
+
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/intro.js"></script>
+	<!--扩展设计器的样式-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+
+	<!--针对设计器进行颜色扩展，以及文字扩充-->
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.userdefine.js'></script>
+
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/schema.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/categories/bpmn.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/categories/lane.js'></script>
+
+	<script type="text/javascript">
+		//是否需要保存提示
+		var isSave=true;
+
+		var isNeedPutMessage=false;
+
+		//设计器的基本信息
+		var sessionId = "<#sessionId>";
+		var editable = <#editable>;
+		//角色类型，owner-编辑，viewer-只读
+		var role = editable == 1 ? "owner" : "viewer";
+		<#isRunning>
+		var operateType = "<#operateType>";
+
+		var process = {processDefId: '<#processDefId>',title: '<#processName>',version:'<#processVersion>',versionStatus:'<#versionStatus>'};
+
+		var processGroupId = "<#processGroupId>";
+		var processGroupName = "<#processGroupName>";
+		var categoryName = "<#categoryName>";
+		var processDefVersionId = "<#processDefVersionId>";
+		var processVersion = "<#processVersion>";
+
+		//设计器ID值
+		var ProcessDessignerId = "ProcessDesigner<#processDefId>";
+		var extend = <#extend>;
+
+		<#bpmnElementConst>
+
+		var chartId = "<#processDefId>";
+		var definition =<#definition>;
+
+		var userId = "";
+		var userName = "";
+		var time = "";
+		var checkoutstate="<#checkoutstate>";
+		var checkoutuser="<#checkoutuser>";
+		var user="<#user>";
+		var currentUserName="<#currentUserName>";
+
+		var devTeam="<#devTeam>";
+
+		var BPMNSupport = "<#BPMNSupport>";
+		var processVersionID = "<#processVersionID>";
+		var BPMNLevel0 = "<#BPMNLevel0>";
+		var BPMNLevel1 = "<#BPMNLevel1>";
+		var BPMNLevel2 = "<#BPMNLevel2>";
+		//流程自动化测试
+		var isPatUsable =<#isPatUsable>;
+		var isSetProcessParamDefault  = <#isSetProcessParamDefault>;
+		var processDesignerOpenByTab = "<#processDesignerOpenByTab>";
+		var hasActiveBPA = <#hasActiveBPA>;
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		var PALProcessLockState = <#PALProcessLockState>;
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+		try{
+			if(isReadOnlyAppAuth||PALProcessLockState){
+				role ="viewer";
+			}
+		}catch(e){}
+		var isManageProperties = <#isManageProperties>;
+	</script>
+	<!--工具js-->
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/map.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/uuid.js'></script>
+
+	<!--Grid-->
+	<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+	<!--HTML5设计器核心js-->
+
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/collaboration.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.plugs.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.core.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.methods.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.events.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.ui.js'></script>
+	<!--针对HTML5设计器核心js进行的扩展-->
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.core.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.methods.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.events.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.ui.js'></script>
+	<!--AWS.BPMN设计器ui的js-->
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/bpmn.designer.ui.js'></script>
+	<!--AWS.BPMN设计器业务逻辑相关-->
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/bpmn.designer.biz.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/bpmn.designer.template.js'></script>
+	<!--属性页工具方法-->
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+	</script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+	<#processdeftpl_js>
+	<script>
+		$(function(){
+			if(hasActiveBPA){
+				$("#designer_tab .tab3").show();
+			}
+			if(window.isYijingWechat) {
+				var userName = $("#checkoutusername").html();
+				$("#checkoutusername").html("<ww-open-data type=\"userName\" style=\"display:inline-block;\" openid=\"" + userName + "\"></ww-open-data>")
+				bindAllWWOpenData();
+		    }
+		});
+	</script>
+	<style>
+		#validate_container td {
+			word-break: break-word;
+		}
+		#validate_container td {
+			word-break: break-word;
+		}
+		.panel_title .ico_accordion {
+			top: 12px;
+		}
+		#designer_tab span{
+			margin: 0px 4px;
+		}
+		#designer_tab span.tab2,span.tab3{
+			display: inline-block;
+			height: 45px;
+			font-size: 16px;
+			padding: 0px 5px;
+			color: #666;
+			cursor: pointer;
+
+		}
+		#designer_tab span.tab1{
+			display: inline-block;
+			border-bottom: 3px solid #1c76c6;
+			color: #1c76c6;
+			height: 42px;
+			font-size: 16px;
+			padding: 0px 5px;
+
+			cursor: pointer;
+		}
+		.dock_header_readonly{
+			padding: 0px 10px;
+			position: relative;
+			height: 35px;
+			line-height: 35px;
+			border-bottom: 1px solid #c4c4c4;
+		}
+		.dock_view_history_right{
+			right:45px;
+		}
+		#navigation_view{
+			height:264px !important ;
+			box-shadow: unset !important;
+			border: 0px !important;
+		}
+		.animate-pulse24{
+			margin-right: 16px;
+			position: relative;
+			display: inline-block;
+			padding: 5px;
+		}
+		.animate-pulse24 .button{
+			margin:0;
+		}
+	</style>
+</head>
+<body>
+<canvas id="support_canvas" style="display: none;"></canvas>
+<h1 style="display: none;"></h1>
+
+<div id="designer_header" style="margin-top: 45px;">
+	<!--a class="btn_back" href="/diagraming/back?id=" title='<I18N#返回>'><span class="ico ico_goback"></span></a-->
+	<!--<div class="row row1">
+		<div id="title_container">
+
+			<span id="title_field" class="diagram_title" ><#processName></span>&nbsp;<span class="title2" >v</span><span id="processVersion_field" class="title2"><#processVersion>.0(<#versionStatus>)</span>
+
+		    <span id="save_tip"></span>
+		</div>
+	</div>-->
+	<div class="row row2 menubar" style="display: none;">
+		<ul id="menu_bar">
+			<li id="menu_bar_file" menu="bar_list_file"><I18N#文件></li>
+			<li id="menu_bar_edit" menu="bar_list_edit"><I18N#编辑></li>
+			<li id="menu_bar_view" menu="bar_list_view"><I18N#视图></li>
+			<li id="menu_bar_insert" menu="bar_list_insert"><I18N#插入></li>
+			<li id="menu_bar_page" menu="bar_list_page"><I18N#页面></li>
+			<li id="menu_bar_arrange" menu="bar_list_arrange"><I18N#排列></li>
+			<li id="menu_bar_help" menu="bar_list_help"><I18N#帮助></li>
+		</ul>
+		<div id="saving_tip"></div>
+	</div>
+	<!-- 工具栏 -->
+	<div class="toolbar">
+		<div style="<#styleStr>" id="bar_save" title='<I18N#保存>' class="toolbar_button" ><div class="ico_aws save"></div></div>
+		<div style="<#palstyleStr><#styleStr>">
+		<!-- Clipboard -->
+		<div id="bar_undo" class="toolbar_button" title='<I18N#撤销> (Ctrl+Z)'><div class="ico undo"></div></div>
+		<div id="bar_redo" class="toolbar_button" title='<I18N#恢复> (Ctrl+Y)'><div class="ico redo"></div></div>
+		<div id="bar_brush" class="toolbar_button" title='<I18N#格式刷> (Ctrl+Shift+B)'><div class="ico brush"></div></div>
+		<div class="toolbar_devider"></div>
+
+		<!-- Font -->
+		<div id="bar_font_family" title='<I18N#字体>' class="toolbar_button" style="width: 60px;"><div class="text_content">Arial</div><div class="ico ico_dropdown"></div></div>
+		<div class="toolbar_small_devider"></div>
+		<div id="bar_font_size" title='<I18N#字号>' class="spinner" style="width: 50px;"></div>
+		<div class="toolbar_small_devider"></div>
+		<div id="bar_font_bold" title='<I18N#粗体> (Ctrl+B)' class="toolbar_button"><div class="ico bold"></div></div>
+		<div id="bar_font_italic" title='<I18N#斜体> (Ctrl+I)' class="toolbar_button"><div class="ico italic"></div></div>
+		<div id="bar_font_underline" title='<I18N#下划线> (Ctrl+U)' class="toolbar_button"><div class="ico underline"></div></div>
+		<div id="bar_font_color" title='<I18N#文本颜色>' class="toolbar_button drop_button">
+			<div class="ico fontcolor"></div>
+			<div class="btn_color" style="background-color: rgb(50,50,50)"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div id="bar_font_align" title='<I18N#对齐>' class="toolbar_button drop_button">
+			<div class="ico alignleft"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div class="toolbar_devider"></div>
+
+		<!-- Style -->
+		<div id="bar_fill" title='<I18N#填充样式>' class="toolbar_button drop_button">
+			<div class="ico fillcolor"></div>
+			<div class="btn_color" style="background-color: rgb(255,255,255)"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div id="bar_line_color" title='<I18N#线条颜色>' class="toolbar_button drop_button">
+			<div class="ico linecolor"></div>
+			<div class="btn_color" style="background-color: rgb(50,50,50)"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+
+		<div class="toolbar_devider"></div>
+		<div id="bar_line_width" title='<I18N#线宽>' class="toolbar_button drop_button">
+			<div class="ico linewidth"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div id="bar_line_style" title='<I18N#线条样式>' class="toolbar_button drop_button">
+			<div class="ico linedash"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+
+		<!-- Linker Style -->
+		<div id="bar_linkertype" title='<I18N#连线类型>' class="toolbar_button drop_button">
+			<div class="ico linkertype_broken"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<!--
+		<div id="bar_beginarrow" title='<I18N#起点>' class="toolbar_button drop_button">
+			<div class="ico ico_arrow larrow_none"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div id="bar_endarrow" title='<I18N#终点>' class="toolbar_button drop_button">
+			<div class="ico ico_arrow rarrow_none"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		-->
+		<div class="toolbar_devider"></div>
+		<!--<div id="bar_front" title='<I18N#置于顶层> (Ctrl+] )' class="toolbar_button"><div class="ico ico_front"></div></div>
+		<div id="bar_back" title='<I18N#置于底层> (Ctrl+[ )' class="toolbar_button"><div class="ico ico_back"></div></div>
+		<!--div class="toolbar_devider"></div>
+		<div id="bar_lock" title='<I18N#锁定> (Ctrl+L)' class="toolbar_button"><div class="ico ico_lock"></div></div>
+		<div id="bar_unlock" title='<I18N#解锁> (Ctrl+Shift+L)' class="toolbar_button"><div class="ico ico_unlock"></div></div>
+		<div class="toolbar_small_devider"></div>
+		<div id="bar_link" title='<I18N#插入链接>' class="toolbar_button"><div class="ico ico_link"></div></div-->
+		</div>
+		<div style="<#palstyleStr><#styleStr>" id="bar_arrange" title='<I18N#排列>' class="toolbar_button drop_button">
+			<div class="ico ico_front"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<div style="<#palstyleStr><#styleStr>" id="bar_view" title='<I18N#视图>' class="toolbar_button drop_button">
+			<div class="ico_aws view"></div>
+			<div class="ico ico_dropdown"></div>
+		</div>
+		<!--div id="bar_insert" title='<I18N#插入>' class="toolbar_button drop_button">
+			<div class="ico_aws insert"></div>
+			<div class="ico ico_dropdown"></div>
+		</div-->
+		<div style="<#styleStr>" class="toolbar_devider"></div>
+		<div id="toolbar-data-attr" title='<I18N#形状属性>' class="toolbar_button">
+			<div class="ico_aws node_properties"></div>
+		</div>
+
+		<div id="toolbar-globalproperties" title='<I18N#流程属性>' class="toolbar_button">
+			<div class="ico_aws proces_properties"></div>
+		</div>
+		<div class="toolbar_devider"></div>
+
+		<div id="toolbar-wfdoc" title='<I18N#编写流程文档>' style="<#styleStr>" class="toolbar_button">
+			<div class="ico_aws doc"></div>
+		</div>
+
+		<div id="bar_advmenu" title='<I18N#高级>' class="toolbar_button" style="width: 42px;"><div class="text_content"><I18N#高级></div><div class="ico ico_dropdown"></div></div>
+
+		<!-- <div id="toolbar-viewbpmn" title='<I18N#查看BPMN文件>' class="toolbar_button">
+			<div class="ico_aws bpmn"></div>
+		</div>
+		<div id="toolbar-exp" title='<I18N#导出图片>' class="toolbar_button">
+			<div class="ico_aws expimg"></div>
+		</div>
+		<div id="toolbar-import" title='<I18N#导入外部BPMN文件>' class="toolbar_button">
+            <div class="ico_aws insert"></div>
+        </div>
+        <#impTpl> -->
+		<div class="toolbar_devider" style="display: none;"></div>
+		<div id="toolbar-testCaseMgr" title='<I18N#打开测试用例列表>' class="toolbar_button" style="display: none;<#styleStr>">
+			<div class="ico_aws test"></div>
+		</div>
+		<!--测试用例列表先注释掉，此功能的实用性存疑-->
+		<!--<div id="toolbar-testCaseList" title='常用测试用例' class="toolbar_button" style="width: 66px;display: none">-->
+		<!--<div class="text_content">测试用例</div>-->
+		<!--<div class="ico ico_dropdown"></div>-->
+		<!--</div>-->
+		<div class="toolbar_devider"></div>
+		<div id="toolbar-run" title='<I18N#运行>' class="toolbar_button">
+			<div class="ico_aws run"><i class="awsui-iconfont">&#59526;</i></div>
+		</div>
+
+		<div id="toolbar_wfversion_info" class="toolbar_info">
+			<div id="toolbar_wfversion_info_no" class="versioninfo version" title='<I18N#版本管理>-<#versionName>'>V<#processVersion></div>
+			<div id="toolbar_wfversion_info_status" class="versioninfo version<#versionStatus>" title="<I18N#版本管理>-<#versionName>"><#versionName></div>
+		</div>
+		<div id="pal_bpmn_toolbar" class="toolbar_info" style="display: none;cursor: unset">
+			<div class="versioninfo" style="background:#c5ecfb;cursor: unset">PAL</div>
+		</div>
+	</div>
+</div>
+
+<div id="designer_tab" style="position: absolute;top: 0px;height: 45px;width: 100%;box-shadow: 0px 2px 3px #aaa;line-height: 45px;text-align: center">
+		<span class="tab1"><I18N#设计2></span>
+		<span class="tab2" onclick="changeTab(2);return false;"><I18N#监控></span>
+		<span class="tab3" style="display: none;" onclick="changeTab(3);return false;"><I18N#分析></span>
+
+</div>
+<div id="designer">
+	<div id="shape_panel" class="layout">
+	</div>
+	<div id="designer_viewport">
+		<div id="designer_layout" class="layout">
+			<div id="canvas_container">
+				<div id="designer_canvas">
+					<canvas id="designer_grids"></canvas>
+					<!-- 右键菜单 -->
+					<ul id="designer_contextmenu" class="menu list options_menu">
+						<li ac="attribute" menu="aws"><div class="ico_aws node_properties"></div><I18N#形状属性><div class="extend">Shift+P</div></li>
+						<li ac="subProcess" menu="aws"  class="pal_hide"><div class=""></div><I18N#设计><div class="extend"></div></li>
+						<li ac="copyFormToAll" class="readonlyAuth_hide" menu="aws"><div class=""></div><I18N#复用当前表单配置到>...<div class="extend"></div></li>
+						<li ac="copyCommentsToAll" class="readonlyAuth_hide" menu="aws"><div class=""></div><I18N#复用当前审核菜单配置到>...<div class="extend"></div></li>
+						<li ac="copyEventTriggerToAll" class="readonlyAuth_hide" menu="aws"><div class=""></div><I18N#复用当前事件触发器到>...<div class="extend"></div></li>
+						<li ac="processAttribute" menu="aws"><div class="ico_aws proces_properties"></div><I18N#流程属性><div class="extend">Shift+P</div></li>
+							<li class="devider devi_propertiestpl pal_hide"></li>
+						<li ac="exportPropertiesToTpl" class="pal_hide"><div class=""></div><I18N#导出配置到模板库>...<div class="extend"></div></li>
+						<li ac="refencePropertiesTpl" class="pal_hide"><div class=""></div><I18N#引用模板配置>...<div class="extend"></div></li>
+						<li class="devider devi_selectall " ></li>
+						<li ac="cut" class="pal_hide"><div class="ico cut"></div><I18N#剪切><div class="extend">Ctrl+X</div></li>
+						<li ac="copy" class="pal_hide"><div class="ico copy"></div><I18N#复制><div class="extend">Ctrl+C</div></li>
+						<li ac="paste" class="pal_hide"><div class="ico paste"></div><I18N#粘贴><div class="extend">Ctrl+V</div></li>
+						<li ac="duplicate" class="pal_hide"><I18N#复用><div class="extend">Ctrl+D</div></li>
+						<li class="devider devi_clip pal_hide"></li>
+						<li ac="front" class="pal_hide"><div class="ico ico_front"></div><I18N#置于顶层><div class="extend">Ctrl+]</div></li>
+						<li ac="back" class="pal_hide"><div class="ico ico_back"></div><I18N#置于底层><div class="extend">Ctrl+[</div></li>
+						<li ac="lock" class="pal_hide"><div class="ico ico_lock"></div><I18N#锁定><div class="extend">Ctrl+L</div></li>
+						<li ac="unlock" class="pal_hide"><div class="ico ico_unlock"></div><I18N#解锁><div class="extend">Ctrl+Shift+L</div></li>
+						<!--li ac="group"><I18N#组合><div class="extend">Ctrl+G</div></li>
+						<li ac="ungroup"><I18N#取消组合><div class="extend">Ctrl+Shift+G</div></li-->
+						<li id="ctxmenu_align" class="pal_hide">
+							<I18N#图形对齐><div class="extend ex_arrow">►</div>
+							<ul class="menu list options_menu extend_menu">
+								<li ac="align_shape" al="left"><I18N#左对齐></li>
+								<li ac="align_shape" al="center"><I18N#居中对齐></li>
+								<li ac="align_shape" al="right"><I18N#右对齐></li>
+								<li class="devider"></li>
+								<li ac="align_shape" al="top"><I18N#顶端对齐></li>
+								<li ac="align_shape" al="middle"><I18N#垂直居中对齐></li>
+								<li ac="align_shape" al="bottom"><I18N#底端对齐></li>
+							</ul>
+						</li>
+						<li class="devider devi_shape pal_hide"></li>
+						<li ac="changelink" class="pal_hide"><div class="ico ico_link"></div><I18N#修改链接></li>
+						<li ac="edit" class="pal_hide"><div class="ico edittext"></div><I18N#编辑文本><div class="extend"><I18N#空格></div></li>
+						<li ac="delete" class="pal_hide"><div class="ico remove"></div><I18N#删除><div class="extend">Delete/Backspace</div></li>
+						<li class="devider devi_del pal_hide"></li>
+						<li ac="selectall" class="pal_hide"><I18N#全选><div class="extend">Ctrl+A</div></li>
+						<li class="devider devi_selectall pal_hide"></li>
+						<li ac="drawline" class="pal_hide"><div class="ico linkertype_normal"></div><I18N#创建连线><div class="extend">L</div></li>
+					</ul>
+				</div>
+			</div>
+			<div id="shape_img_container"></div>
+			<div id="layout_block"></div>
+		</div>
+		<div id='designer_op_help' style="display:none;"></div>
+		<div id="shape_thumb" class="menu"><canvas width="160px"></canvas><div></div></div>
+		<div id="dock">
+			<div class="dock_header"></div>
+			<div class="dock_buttons">
+				<div id="dock_btn_validate" class="toolbar_button" onclick="Dock.showView('validate')" title="<I18N#校验>"><div class="ico_aws validate"></div></div>
+				<!--div id="dock_btn_navigator" class="toolbar_button selected" onclick="Dock.showView('navigator')"><div class="ico ico_dock_nav"></div></div>
+				<div id="dock_btn_graphic" class="toolbar_button" onclick="Dock.showView('graphic')"><div class="ico ico_dock_styles"></div></div>
+				<div id="dock_btn_metric" class="toolbar_button" onclick="Dock.showView('metric')"><div class="ico ico_dock_metric"></div></div>
+				<div id="dock_btn_page" class="toolbar_button" onclick="Dock.showView('page')"><div class="ico ico_dock_page"></div></div-->
+				<!-- <div id="dock_btn_attribute" class="toolbar_button" onclick="Dock.showView('attribute')"><div class="ico ico_dock_attribute"></div></div> -->
+				<div id="dock_btn_history" class="toolbar_button" onclick="Dock.showView('history')" title="<I18N#历史操作>"><div class="ico ico_history"></div></div>
+			</div>
+		</div>
+		<div id="navigation_view" class="dock_view dock_view_navigator">
+			<div class=" dock_header_readonly">
+				<I18N#导航>
+				<!--div class="ico ico_dock_collapse"></div-->
+			</div>
+			<div class="navigation_bounding">
+				<div class="navigation_view_container">
+					<canvas id="navigation_canvas" style="width: 120px;height: 160px;"></canvas>
+					<div id="navigation_eye"></div>
+				</div>
+			</div>
+			<div class="dock_devider" style="margin: 0px 10px"></div>
+			<div class="navigation_view_bar">
+				<div id="dock_zoom" class="spinner active"></div>
+				<div id="dock_btn_fullscreen" class="toolbar_button active" onclick="Dock.enterFullScreen()" title='<I18N#全屏视图>' title_pos="top"><div class="ico ico_fullscreen"></div></div>
+				<div id="dock_btn_presentation" class="toolbar_button active" onclick="Dock.enterPresentation()" title='<I18N#演示视图>' title_pos="top"><div class="ico ico_presentation"></div> </div>
+			</div>
+			<div id="fullscreen_tip" class="alert error">
+				<div class="ico dlg_close" onclick="$('#fullscreen_tip').hide();"></div>
+				<div class="t"></div>
+				<div class="full_suggest">
+					<span style="float: left;"><I18N#我们推荐使用以下浏览器>：</span>
+					<span style="float: left;">
+						<a href="http://www.google.com/chrome" target="_blank"><span class="ico chrome"></span></a>
+						<a href="http://www.firefox.com" target="_blank"><span class="ico firefox"></span></a>
+					</span>
+				</div>
+			</div>
+		</div>
+		<!-- Graphic Dock Window -->
+		<div class="dock_view dock_view_graphic">
+			<div class="dock_view_header">
+				<I18N#图形>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content">
+				<div class="dock_content_title"><I18N#连线></div>
+				<div id="dock_line_color" class="picker_btn btn_inline"></div>
+				<div id="dock_line_style" class="toolbar_button drop_button active btn_inline" style="margin: 0px 0px 0px 10px">
+					<div class="ico linestyle linesolid"></div>
+					<div class="ico ico_dropdown"></div>
+				</div>
+				<div id="dock_line_width" class="spinner active btn_inline" style="width: 82px; margin-left: 10px;"></div>
+				<div style="clear: both"></div>
+				<div class="dock_devider"></div>
+				<div class="dock_content_title"><I18N#填充样式></div>
+				<div id="dock_fill_type" class="toolbar_button active"><div class="text_content"></div><div class="ico ico_dropdown"></div></div>
+				<div class="fill_detail fill_detail_solid">
+					<div id="fill_solid_btn" class="picker_btn"></div>
+				</div>
+				<div class="fill_detail fill_detail_gradient">
+					<div id="fill_gradient_begin" c="255,255,255" class="picker_btn btn_inline"></div>
+					<div id="gradient_swap" class="toolbar_button btn_normal btn_inline">
+						<div class="ico gradient_swap"></div>
+					</div>
+					<div id="fill_gradient_end" c="255,255,255" class="picker_btn btn_inline"></div>
+					<div id="gradient_type" class="toolbar_button active btn_normal btn_inline" style="width: 100px;margin: 0px 0px 0px 10px;">
+						<div class="text_content"></div><div class="ico ico_dropdown"></div>
+					</div>
+					<div style="clear: both"></div>
+					<div id="gradient_type_linear" class="gradient_details">
+						<I18N#角度>：
+						<div id="gradient_angle" class="spinner active" style="width: 100px; display: inline-block;"></div>
+					</div>
+					<div id="gradient_type_radial" class="gradient_details">
+						<I18N#半径>：
+						<div id="gradient_radius" class="spinner active" style="width: 100px; display: inline-block;"></div>
+					</div>
+					<div style="clear: both"></div>
+				</div>
+				<div class="fill_detail fill_detail_image">
+					<!--div id="fill_change_img" class="toolbar_button active" style="width: 95px;"><I18N#更改图片></div-->
+					<div style="height: 10px;"></div>
+					<I18N#显示方式>：
+					<div id="fill_img_display" class="toolbar_button active" style="width: 100px; display: inline-block;">
+						<div class="text_content"></div><div class="ico ico_dropdown"></div>
+					</div>
+				</div>
+				<div class="dock_devider"></div>
+				<div class="dock_content_title"><I18N#透明度></div>
+				<div id="spinner_opacity" class="spinner active" style="width: 90px;"></div>
+			</div>
+		</div>
+		<div class="dock_view dock_view_metric">
+			<div class="dock_view_header">
+				<I18N#度量>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content">
+				<div class="dock_content_title"><I18N#位置和大小></div>
+				<div class="dock_label">X:</div>
+				<div id="dock_metric_x" class="spinner active btn_inline" style="width: 65px;"></div>
+				<div class="dock_label"><I18N#宽>:</div>
+				<div id="dock_metric_w" class="spinner active btn_inline" style="width: 65px;"></div>
+				<div style="clear: both; height: 10px;"></div>
+				<div class="dock_label">Y:</div>
+				<div id="dock_metric_y" class="spinner active btn_inline" style="width: 65px;"></div>
+				<div class="dock_label"><I18N#高>:</div>
+				<div id="dock_metric_h" class="spinner active btn_inline" style="width: 65px;"></div>
+				<div style="clear: both"></div>
+				<div class="dock_devider"></div>
+				<div class="dock_content_title"><I18N#旋转方向></div>
+				<div id="dock_metric_angle" class="spinner active" style="width: 95px; display: inline-block;"></div>
+			</div>
+		</div>
+		<div class="dock_view dock_view_page">
+			<div class="dock_view_header">
+				<I18N#页面设置>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content">
+				<div class="dock_content_title"><I18N#页面></div>
+				<div class="dock_label" style="width: 80px;"><I18N#页面大小>:</div>
+				<div id="dock_page_size" class="toolbar_button active btn_inline" style="width: 110px;display: inline-block;"><div class="text_content"></div><div class="ico ico_dropdown"></div></div>
+				<div style="height: 10px; clear: both"></div>
+				<div class="dock_label" style="width: 80px;"><I18N#内边距>:</div>
+				<div id="dock_page_padding" class="toolbar_button active btn_inline" style="width: 110px;display: inline-block;"><div class="text_content"></div><div class="ico ico_dropdown"></div></div>
+				<div style="height: 10px; clear: both"></div>
+				<div class="dock_label" style="width: 80px;"><I18N#背景颜色>:</div>
+				<div id="dock_page_color" class="picker_btn btn_inline"></div>
+				<div style="clear: both"></div>
+				<div class="dock_devider"></div>
+				<div class="dock_content_title"><I18N#网格></div>
+				<input id="dock_page_showgrid" type="checkbox"/><label for="dock_page_showgrid"><I18N#显示网格></label>
+				<div id="dock_gridsize_box" style="margin-top: 10px;">
+					<div class="dock_label"><I18N#网格大小>:</div>
+					<div id="dock_page_gridsize" class="toolbar_button active btn_inline" style="width: 110px;display: inline-block;"><div class="text_content"></div><div class="ico ico_dropdown"></div></div>
+					<div style="clear: both"></div>
+				</div>
+			</div>
+		</div>
+		<div class="dock_view dock_view_attribute" style="width: 350px">
+			<div class="dock_view_header">
+				<I18N#数据属性>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content" style="padding: 5px 0px 5px;">
+				<div class="attr_add">
+					<div id="attr_add_btn" class="toolbar_button active" style="width: 120px;display: inline-block;" onclick="Dock.showAttrAdd()"><I18N#添加数据属性></div>
+					<div class="attr_add_items">
+						<div class="dock_label" style="width: 50px;"><I18N#名字>:</div>
+						<input id="attr_add_name" type="text" class="input_text" style="float: left; width: 260px;"/>
+						<div style="height: 5px; clear: both"></div>
+						<div class="dock_label" style="width: 50px;"><I18N#类型>:</div>
+						<select id="attr_add_type" class="input_select" style="float: left; width: 120px;">
+							<option value="string"><I18N#文本></option>
+							<option value="link"><I18N#链接></option>
+							<option value="number"><I18N#数值></option>
+							<option value="date"><I18N#日期></option>
+							<option value="boolean"><I18N#布尔></option>
+							<option value="list" style="display:none;"><I18N#列表></option>
+						</select>
+						<div style="height: 5px; clear: both"></div>
+						<div class="dock_label" style="width: 50px;"><I18N#值>:</div>
+						<div id="attr_add_value_arera" style="float: left;"></div>
+						<div style="height: 5px; clear: both"></div>
+						<div class="toolbar_button active" style="width: 70px;display: inline-block;" onclick="Dock.saveAttrAdd()"><I18N#确定></div>
+						<div class="toolbar_button active" style="width: 70px;display: inline-block;" onclick="Dock.cancelAttrAdd()"><I18N#取消></div>
+					</div>
+					<div class="dock_devider"></div>
+				</div>
+				<ul class="attr_list">
+				</ul>
+			</div>
+		</div>
+		<div class="dock_view dock_view_history">
+			<div class="dock_view_header">
+				<I18N#历史操作>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content" style="padding: 0px;">
+				<div id="history_container" style="min-height: 120px;"></div>
+				<div class="history_bar">
+					<div id="btn_history_restore" class="toolbar_button active disabled" title='<I18N#使用历史记录恢复为流程版本>'><div class="ico ico_restore"></div></div>
+					<div id="spinner_play_speed" class="spinner active disabled" style="width: 50px;"></div>
+					<div id="btn_history_play" class="toolbar_button active disabled" title='<I18N#从此版本播放>'><div class="ico ico_play"></div></div>
+				</div>
+			</div>
+		</div>
+		<div class="dock_view dock_view_validate">
+			<div class="dock_view_header">
+				<I18N#校验信息><span id="validate_count"></span>
+				<div class="ico ico_dock_collapse"></div>
+			</div>
+			<div class="dock_content" style="padding: 0px;">
+				<div id="validate_container" style="min-height: 200px;margin-bottom: 5px;"><I18N#正在校验>...</div>
+				<div style="float: right"><a id="" href="#" class="button default small" onclick="BPMNBiz.validateBPMN(false);return false;" style="margin: 0 5px 5px 0;"><I18N#再次检查></a></div>
+			</div>
+		</div>
+	</div>
+	<div id="testCaseContainer" class="testCaseContainer resizable">
+		<div class="testCaseDrag ui-resizable-handle ui-resizable-n"></div>
+		<iframe id="designerPatIframe" name="designerPatIframe" frameBorder="0" style="width: 100%; height: 100%; border: 0;"></iframe>
+	</div>
+</div>
+<div id="ui_container">
+	<div id='color_picker' class="menu color_picker" style="display: none;">
+		<div class="color_items"><div style="background-color:rgb(255,255,255);"></div><div style="background-color:rgb(229,229,229);"></div><div style="background-color:rgb(207,207,207);"></div><div style="background-color:rgb(184,184,184);"></div><div style="background-color:rgb(161,161,161);"></div><div style="background-color:rgb(138,138,138);"></div><div style="background-color:rgb(115,115,115);"></div><div style="background-color:rgb(92,92,92);"></div><div style="background-color:rgb(69,69,69);"></div><div style="background-color:rgb(46,46,46);"></div><div style="background-color:rgb(23,23,23);"></div><div style="background-color:rgb(0,0,0);"></div><div class="clear"></div></div>
+		<div class="color_items"><div style="background-color:rgb(255,204,204);"></div><div style="background-color:rgb(255,230,204);"></div><div style="background-color:rgb(255,255,204);"></div><div style="background-color:rgb(230,255,204);"></div><div style="background-color:rgb(204,255,204);"></div><div style="background-color:rgb(204,255,230);"></div><div style="background-color:rgb(204,255,255);"></div><div style="background-color:rgb(204,229,255);"></div><div style="background-color:rgb(204,204,255);"></div><div style="background-color:rgb(229,204,255);"></div><div style="background-color:rgb(255,204,255);"></div><div style="background-color:rgb(255,204,230);"></div><div style="background-color:rgb(255,153,153);"></div><div style="background-color:rgb(255,204,153);"></div><div style="background-color:rgb(255,255,153);"></div><div style="background-color:rgb(204,255,153);"></div><div style="background-color:rgb(153,255,153);"></div><div style="background-color:rgb(153,255,204);"></div><div style="background-color:rgb(153,255,255);"></div><div style="background-color:rgb(153,204,255);"></div><div style="background-color:rgb(153,153,255);"></div><div style="background-color:rgb(204,153,255);"></div><div style="background-color:rgb(255,153,255);"></div><div style="background-color:rgb(255,153,204);"></div><div style="background-color:rgb(255,102,102);"></div><div style="background-color:rgb(255,179,102);"></div><div style="background-color:rgb(255,255,102);"></div><div style="background-color:rgb(179,255,102);"></div><div style="background-color:rgb(102,255,102);"></div><div style="background-color:rgb(102,255,179);"></div><div style="background-color:rgb(102,255,255);"></div><div style="background-color:rgb(102,178,255);"></div><div style="background-color:rgb(102,102,255);"></div><div style="background-color:rgb(178,102,255);"></div><div style="background-color:rgb(255,102,255);"></div><div style="background-color:rgb(255,102,179);"></div><div style="background-color:rgb(255,51,51);"></div><div style="background-color:rgb(255,153,51);"></div><div style="background-color:rgb(255,255,51);"></div><div style="background-color:rgb(153,255,51);"></div><div style="background-color:rgb(51,255,51);"></div><div style="background-color:rgb(51,255,153);"></div><div style="background-color:rgb(51,255,255);"></div><div style="background-color:rgb(51,153,255);"></div><div style="background-color:rgb(51,51,255);"></div><div style="background-color:rgb(153,51,255);"></div><div style="background-color:rgb(255,51,255);"></div><div style="background-color:rgb(255,51,153);"></div><div style="background-color:rgb(255,0,0);"></div><div style="background-color:rgb(255,128,0);"></div><div style="background-color:rgb(255,255,0);"></div><div style="background-color:rgb(128,255,0);"></div><div style="background-color:rgb(0,255,0);"></div><div style="background-color:rgb(0,255,128);"></div><div style="background-color:rgb(0,255,255);"></div><div style="background-color:rgb(0,127,255);"></div><div style="background-color:rgb(0,0,255);"></div><div style="background-color:rgb(127,0,255);"></div><div style="background-color:rgb(255,0,255);"></div><div style="background-color:rgb(255,0,128);"></div><div style="background-color:rgb(204,0,0);"></div><div style="background-color:rgb(204,102,0);"></div><div style="background-color:rgb(204,204,0);"></div><div style="background-color:rgb(102,204,0);"></div><div style="background-color:rgb(0,204,0);"></div><div style="background-color:rgb(0,204,102);"></div><div style="background-color:rgb(0,204,204);"></div><div style="background-color:rgb(0,102,204);"></div><div style="background-color:rgb(0,0,204);"></div><div style="background-color:rgb(102,0,204);"></div><div style="background-color:rgb(204,0,204);"></div><div style="background-color:rgb(204,0,102);"></div><div style="background-color:rgb(153,0,0);"></div><div style="background-color:rgb(153,76,0);"></div><div style="background-color:rgb(153,153,0);"></div><div style="background-color:rgb(77,153,0);"></div><div style="background-color:rgb(0,153,0);"></div><div style="background-color:rgb(0,153,77);"></div><div style="background-color:rgb(0,153,153);"></div><div style="background-color:rgb(0,76,153);"></div><div class="swatch selected" style="background-color:rgb(0,0,153);"></div><div style="background-color:rgb(76,0,153);"></div><div style="background-color:rgb(153,0,153);"></div><div style="background-color:rgb(153,0,77);"></div><div style="background-color:rgb(102,0,0);"></div><div style="background-color:rgb(102,51,0);"></div><div style="background-color:rgb(102,102,0);"></div><div style="background-color:rgb(51,102,0);"></div><div style="background-color:rgb(0,102,0);"></div><div style="background-color:rgb(0,102,51);"></div><div style="background-color:rgb(0,102,102);"></div><div style="background-color:rgb(0,51,102);"></div><div style="background-color:rgb(0,0,102);"></div><div style="background-color:rgb(51,0,102);"></div><div style="background-color:rgb(102,0,102);"></div><div style="background-color:rgb(102,0,51);"></div><div style="background-color:rgb(51,0,0);"></div><div style="background-color:rgb(51,26,0);"></div><div style="background-color:rgb(51,51,0);"></div><div style="background-color:rgb(26,51,0);"></div><div style="background-color:rgb(0,51,0);"></div><div style="background-color:rgb(0,51,26);"></div><div style="background-color:rgb(0,51,51);"></div><div style="background-color:rgb(0,25,51);"></div><div style="background-color:rgb(0,0,51);"></div><div style="background-color:rgb(25,0,51);"></div><div style="background-color:rgb(51,0,51);"></div><div style="background-color:rgb(51,0,26);"></div><div class="clear"></div></div>
+	</div>
+	<ul id="bar_list_file" class="menu list options_menu noico">
+		<li ac="rename"><I18N#重命名文件></li>
+		<li class="devider"></li>
+		<!-- 		<li ac="saveAs"><I18N#另存>...</li> -->
+		<li ac="export"><I18N#下载为>...</li>
+		<li class="devider"></li>
+		<li ac="close"><I18N#关闭></li>
+	</ul>
+	<ul id="bar_list_edit" class="menu list options_menu">
+		<li ac="undo"><div class="ico undo"></div><I18N#撤销><div class="extend">Ctrl+Z</div></li>
+		<li ac="redo"><div class="ico redo"></div><I18N#恢复><div class="extend">Ctrl+Y</div></li>
+		<li class="devider"></li>
+		<li ac="cut"><div class="ico cut"></div><I18N#剪切><div class="extend">Ctrl+X</div></li>
+		<li ac="copy"><div class="ico copy"></div><I18N#复制><div class="extend">Ctrl+C</div></li>
+		<li ac="paste"><div class="ico paste"></div><I18N#粘贴><div class="extend">Ctrl+V</div></li>
+		<li ac="duplicate"><I18N#复用><div class="extend">Ctrl+D</div></li>
+		<li ac="brush"><div class="ico brush"></div><I18N#格式刷><div class="extend">Ctrl+Shift+B</div></li>
+		<li class="devider"></li>
+		<li ac="selectall"><I18N#全选><div class="extend">Ctrl+A</div></li>
+		<li ac="delete"><div class="ico remove"></div><I18N#删除><div class="extend">Delete/Backspace</div></li>
+	</ul>
+	<ul id="bar_list_view" class="menu list options_menu">
+		<li ac="set_page_showgrid"><div class="ico ico_selected"></div><I18N#显示网格></li>
+		<li class="devider"></li>
+		<li ac="zoom" zoom="in"><div class="ico zoomin"></div><I18N#放大><div class="extend">Ctrl+(&gt;)</div></li>
+		<li ac="zoom" zoom="out"><div class="ico zoomout"></div><I18N#缩小><div class="extend">Ctrl+(&lt;)</div></li>
+		<li class="devider"></li>
+		<li ac="zoom" zoom="0.5" class="static">50%</li>
+		<li ac="zoom" zoom="0.75" class="static">75%</li>
+		<li ac="zoom" zoom="1" class="static">100%</li>
+		<li ac="zoom" zoom="1.5" class="static">150%</li>
+		<li ac="zoom" zoom="2" class="static">200%</li>
+		<li class="devider"></li>
+		<li ac="zoom" zoom="1"><I18N#重置缩放></li>
+	</ul>
+	<ul id="bar_list_insert" class="menu list options_menu">
+		<li ac="insert" in="text"><div class="ico text"></div><I18N#文本><div class="extend">T</div></li>
+		<li ac="insert" in="image"><div class="ico ico_img"></div><I18N#图片><div class="extend">I</div></li>
+		<li ac="insert" in="line"><div class="ico linkertype_normal"></div><I18N#连线><div class="extend">L</div></li>
+	</ul>
+	<ul id="bar_list_page" class="menu list options_menu">
+		<li id="bar_page_color">
+			<div class="ico fillcolor"></div>
+			<I18N#背景颜色><div class="extend ex_arrow">►</div>
+		</li>
+		<li>
+			<div class="ico padding"></div>
+			<I18N#内边距><div class="extend ex_arrow">►</div>
+			<ul id="bar_list_padding" class="menu list extend_menu menu_ico">
+				<li ac="set_page_padding" p="0">0px</li>
+				<li ac="set_page_padding" p="20">20px</li>
+				<li ac="set_page_padding" p="40">40px</li>
+				<li ac="set_page_padding" p="60">60px</li>
+				<li ac="set_page_padding" p="80">80px</li>
+				<li ac="set_page_padding" p="100">100px</li>
+			</ul>
+		</li>
+		<li class="devider"></li>
+		<li ac="set_page_showgrid"><div class="ico ico_selected"></div><I18N#显示网格></li>
+		<li>
+			<div class="ico gridsize"></div>
+			<I18N#网格大小><div class="extend ex_arrow">►</div>
+			<ul id="bar_list_gridsize" class="menu list extend_menu menu_ico">
+				<li ac="set_page_gridsize" s="10"><I18N#AWS_DESINGER小></li>
+				<li ac="set_page_gridsize" s="15"><I18N#正常></li>
+				<li ac="set_page_gridsize" s="20"><I18N#AWS_DESINGER大></li>
+				<li ac="set_page_gridsize" s="30"><I18N#AWS_DESINGER很大></li>
+			</ul>
+		</li>
+	</ul>
+	<ul id="bar_list_arrange" class="menu list options_menu">
+		<li ac="front"><div class="ico ico_front"></div><I18N#置于顶层><div class="extend">Ctrl+]</div></li>
+		<li ac="back"><div class="ico ico_back"></div><I18N#置于底层><div class="extend">Ctrl+[</div></li>
+		<li ac="forward"><I18N#上移一层><div class="extend">Ctrl+Shift+]</div></li>
+		<li ac="backward"><I18N#下移一层><div class="extend">Ctrl+Shift+[</div></li>
+		<li class="devider"></li>
+		<li id="bar_arrange_align">
+			<I18N#图形对齐><div class="extend ex_arrow">►</div>
+			<ul class="menu list extend_menu">
+				<li ac="align_shape" al="left"><I18N#左对齐></li>
+				<li ac="align_shape" al="center"><I18N#居中对齐></li>
+				<li ac="align_shape" al="right"><I18N#右对齐></li>
+				<li class="devider"></li>
+				<li ac="align_shape" al="top"><I18N#顶端对齐></li>
+				<li ac="align_shape" al="middle"><I18N#垂直居中对齐></li>
+				<li ac="align_shape" al="bottom"><I18N#底端对齐></li>
+			</ul>
+		</li>
+		<li id="bar_arrange_dist">
+			<I18N#图形分布><div class="extend ex_arrow">►</div>
+			<ul class="menu list extend_menu">
+				<li ac="distribute_shape" dis="h"><I18N#水平平均分布></li>
+				<li ac="distribute_shape" dis="v"><I18N#垂直平均分布></li>
+			</ul>
+		</li>
+		<li id="bar_arrange_match">
+			<I18N#匹配大小><div class="extend ex_arrow">►</div>
+			<ul class="menu list extend_menu">
+				<li ac="match_size" w="auto" h=""><I18N#宽度></li>
+				<li ac="match_size" w="" h="auto"><I18N#高度></li>
+				<li ac="match_size" w="auto" h="auto"><I18N#宽度和高度></li>
+				<!--li ac="match_size" custom="true"><I18N#自定义></li-->
+			</ul>
+		</li>
+		<li class="devider"></li>
+		<li ac="lock"><div class="ico ico_lock"></div><I18N#锁定><div class="extend">Ctrl+L</div></li>
+		<li ac="unlock"><div class="ico ico_unlock"></div><I18N#解锁><div class="extend">Ctrl+Shift+L</div></li>
+		<!--li class="devider"></li>
+		<li ac="group"><I18N#组合><div class="extend">Ctrl+G</div></li>
+		<li ac="ungroup"><I18N#取消组合><div class="extend">Ctrl+Shift+G</div></li-->
+	</ul>
+	<ul id="bar_list_help" class="menu list options_menu noico">
+		<li ac="hotkey"><I18N#快捷键列表></li>
+		<li ac="getting_started"><I18N#开始向导></li>
+		<li ac="feedback"><I18N#发送反馈></li>
+	</ul>
+	<ul id="font_list" class="menu list menu_ico" style="display: none;">
+		<li style="font-family: Arial">Arial</li>
+		<li style="font-family: Verdana">Verdana</li>
+		<li style="font-family: Georgia">Georgia</li>
+		<li style="font-family: Times New Roman">Times New Roman</li>
+		<li style="font-family: Courier New">Courier New</li>
+		<li style="font-family: Impact">Impact</li>
+		<li style="font-family: Comic Sans MS">Comic Sans MS</li>
+		<li style="font-family: Tahoma">Tahoma</li>
+		<li style="font-family: Garamond">Garamond</li>
+		<li style="font-family: Lucida Console">Lucida Console</li>
+
+		<li class="devider"></li>
+		<li style="font-family: <I18N#宋体>"><I18N#宋体></li>
+		<li style="font-family: 微软雅黑"><I18N#微软雅黑></li>
+		<li style="font-family: 楷体"><I18N#楷体></li>
+		<li style="font-family: 黑体"><I18N#黑体></li>
+
+	</ul>
+	<ul id="font_size_list" class="menu list" style="display: none;">
+		<li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>14</li><li>18</li><li>24</li><li>30</li><li>36</li><li>48</li><li>60</li><li>72</li>
+	</ul>
+	<ul id="font_align_list" class="menu list" style="display: none;">
+		<li cate="textAlign" al="left"><div class="ico alignleft"></div></li>
+		<li cate="textAlign" al="center"><div class="ico aligncenter"></div></li>
+		<li cate="textAlign" al="right"><div class="ico alignright"></div></li>
+		<li cate="vAlign" al="top"><div class="ico aligntop"></div></li>
+		<li cate="vAlign" al="middle"><div class="ico alignmiddle"></div></li>
+		<li cate="vAlign" al="bottom"><div class="ico alignbottom"></div></li>
+	</ul>
+	<ul id="line_width_list" class="menu list menu_ico" style="display: none;">
+		<li>0px</li>
+		<li>1px</li>
+		<li>2px</li>
+		<li>3px</li>
+		<li>4px</li>
+		<li>5px</li>
+		<li>6px</li>
+		<li>8px</li>
+		<li>10px</li>
+	</ul>
+	<ul id="line_style_list" class="menu list menu_ico" style="display: none;">
+		<li line="solid"><div class="ico linestyle linesolid"></div></li>
+		<li line="dashed"><div class="ico linestyle linedashed"></div></li>
+		<li line="dot"><div class="ico linestyle linedot"></div></li>
+		<li line="dashdot"><div class="ico linestyle linedashdot"></div></li>
+	</ul>
+	<ul id="line_type_list" class="menu list" style="display: none;">
+		<li tp="broken"><div class="ico linkertype_broken"></div></li>
+		<li tp="curve"><div class="ico linkertype_curve"></div></li>
+		<li tp="normal"><div class="ico linkertype_normal"></div></li>
+	</ul>
+	<ul id="beginarrow_list" class="menu list menu_ico" style="display: none;">
+		<li arrow="none"><div class="ico ico_arrow larrow_none"></div></li>
+		<li arrow="solidArrow"><div class="ico ico_arrow larrow_solidarrow"></div></li>
+		<li arrow="dashedArrow"><div class="ico ico_arrow larrow_dashedarrow"></div></li>
+		<li arrow="normal"><div class="ico ico_arrow larrow_normal"></div></li>
+		<li arrow="solidDiamond"><div class="ico ico_arrow larrow_soliddiamond"></div></li>
+		<li arrow="dashedDiamond"><div class="ico ico_arrow larrow_dasheddiamond"></div></li>
+		<li arrow="solidCircle"><div class="ico ico_arrow larrow_solidcircle"></div></li>
+		<li arrow="dashedCircle"><div class="ico ico_arrow larrow_dashedcircle"></div></li>
+		<li arrow="cross"><div class="ico ico_arrow larrow_cross"></div></li>
+	</ul>
+	<ul id="endarrow_list" class="menu list" style="display: none;">
+		<li arrow="none"><div class="ico ico_arrow rarrow_none"></div></li>
+		<li arrow="solidArrow"><div class="ico ico_arrow rarrow_solidarrow"></div></li>
+		<li arrow="dashedArrow"><div class="ico ico_arrow rarrow_dashedarrow"></div></li>
+		<li arrow="normal"><div class="ico ico_arrow rarrow_normal"></div></li>
+		<li arrow="solidDiamond"><div class="ico ico_arrow rarrow_soliddiamond"></div></li>
+		<li arrow="dashedDiamond"><div class="ico ico_arrow rarrow_dasheddiamond"></div></li>
+		<li arrow="solidCircle"><div class="ico ico_arrow rarrow_solidcircle"></div></li>
+		<li arrow="dashedCircle"><div class="ico ico_arrow rarrow_dashedcircle"></div></li>
+		<li arrow="cross"><div class="ico ico_arrow rarrow_cross"></div></li>
+	</ul>
+	<ul id="aws_advemnu_list" class="menu list options_menu" style="display: none;">
+		<li class="list_pagesize" style="<#styleStr>">
+			<I18N#页面大小><div class="extend ex_arrow">►</div>
+			<ul id="bar_list_pagesize" class="menu list extend_menu menu_ico">
+				<!--<li ac="set_page_size" w="1500" h="2100">A3(1500x2100)</li>-->
+				<!--<li ac="set_page_size" w="1050" h="1500">A4(1050x1500)</li>-->
+				<!--<li ac="set_page_size" w="750" h="1050">A5(750x1050)</li>-->
+				<!--<li class="devider"></li>-->
+				<!--<li class="menu_text" id="page_size_custom">自定义</li>-->
+				<li class="menu_text" style="line-height: 30px;"><span class='lbl'>W:</span><div id="page_size_w" class="spinner active" style="width: 75px;"></div></li>
+				<li class="menu_text" style="line-height: 30px;"><span class='lbl'>H:</span><div id="page_size_h" class="spinner active" style="width: 75px;"></div></li>
+			</ul>
+		</li>
+		<!--<li>-->
+			<!--<I18N#页面方向><div class="extend ex_arrow">►</div>-->
+			<!--<ul id="bar_list_orientation" class="menu list extend_menu menu_ico">-->
+				<!--<li ac="set_page_orientation" ori="portrait">竖向</li>-->
+				<!--<li ac="set_page_orientation" ori="landscape">横向</li>-->
+			<!--</ul>-->
+		<!--</li>-->
+		<li class="devider list_pagesize" style="<#styleStr>"></li>
+		<li id="toolbar-viewbpmn"><div class="ico_aws bpmn"></div><I18N#查看BPMN文件></li>
+		<div style="<#styleStr>">
+		<li id="toolbar-exp"><div class="ico_aws expimg"></div><I18N#导出图片></li>
+		<li id="toolbar-import"><div class="ico_aws insert"></div><I18N#导入外部BPMN文件></li>
+		<li id="toolbar-activityNo"><div class="ico_aws activityNo"></div><I18N#节点批量设置></li>
+		</div>
+		<span style="<#palstyleStr><#styleStr>"><#impTpl></span>
+
+		<!-- <div id="toolbar-viewbpmn" title='<I18N#查看BPMN文件>' class="toolbar_button">
+			<div class="ico_aws bpmn"></div>
+		</div>
+		<div id="toolbar-exp" title='<I18N#导出图片>' class="toolbar_button">
+			<div class="ico_aws expimg"></div>
+		</div>
+		<div id="toolbar-import" title='<I18N#导入外部BPMN文件>' class="toolbar_button">
+            <div class="ico_aws insert"></div>
+        </div>
+        <#impTpl>
+        -->
+
+
+	</ul>
+	<!-- 快捷键列表清单 -->
+	<div id='hotkey_list' class='dialog'>
+		<div class='dialog_header'><I18N#快捷键列表></div>
+		<div class='dialog_content'>
+			<div class="hotkey_content">
+				<span class="hotkey_line hotkey_group"><I18N#通用> </span>
+				<span class="hotkey_line">
+					<span class="hotkey">Alt</span><span class="hotkey_desc"><I18N#按住Alt通过鼠标可以对页面进行拖动> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl</span><span class="hotkey_desc"><I18N#按住Ctrl点击一个图形将其添加到选择图形中或者从中移除> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + &lt; , Ctrl + &gt;</span><span class="hotkey_desc"><I18N#放大>，<I18N#缩小> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + A</span><span class="hotkey_desc"><I18N#全部选中> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Esc</span><span class="hotkey_desc"><I18N#取消选中并取消当先操作> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">T</span><span class="hotkey_desc"><I18N#插入文本> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">I</span><span class="hotkey_desc"><I18N#插入图片> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">L</span><span class="hotkey_desc"><I18N#插入连线> </span>
+				</span>
+				<span class="hotkey_line null_line">&nbsp;</span>
+				<span class="hotkey_line hotkey_group"><I18N#图形被选中时> </span>
+				<span class="hotkey_line">
+					<span class="hotkey"><I18N#箭头> (←↑↓→) </span><span class="hotkey_desc"><I18N#将选中图形向左向上向下向右移动> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + <I18N#箭头> (←↑↓→) </span><span class="hotkey_desc"><I18N#每次微移一个像素> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + <I18N#调整大小> </span><span class="hotkey_desc"><I18N#调整图形大小并且约束比例> </span>
+				</span>
+				<span class="hotkey_line">&nbsp;</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Z</span><span class="hotkey_desc"><I18N#撤销> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Y</span><span class="hotkey_desc"><I18N#恢复> </span>
+				</span>
+				<span class="hotkey_line">&nbsp;</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + X</span><span class="hotkey_desc"><I18N#剪切> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + C</span><span class="hotkey_desc"><I18N#复制> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + V</span><span class="hotkey_desc"><I18N#粘贴> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + D</span><span class="hotkey_desc"><I18N#复用> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Shift + B</span><span class="hotkey_desc"><I18N#格式刷> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Delete, Backspace</span><span class="hotkey_desc"><I18N#删除> </span>
+				</span>
+				<span class="hotkey_line">&nbsp;</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + ]</span><span class="hotkey_desc"><I18N#将选中的图形置于顶层> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + [</span><span class="hotkey_desc"><I18N#将选中的图形置于底层> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Shift + ]</span><span class="hotkey_desc"><I18N#将选中的图形上移一层> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Shift + [</span><span class="hotkey_desc"><I18N#将选中的图形下移一层> </span>
+				</span>
+				<span class="hotkey_line">&nbsp;</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + L</span><span class="hotkey_desc"><I18N#锁定选中的图形> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Shift + L</span><span class="hotkey_desc"><I18N#将选中的图形解锁> </span>
+				</span>
+				<span class="hotkey_line">&nbsp;</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + G</span><span class="hotkey_desc"><I18N#组合选中的图形> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Shift + G</span><span class="hotkey_desc"><I18N#将选中的图形取消组合> </span>
+				</span>
+				<span class="hotkey_line null_line">&nbsp;</span>
+				<span class="hotkey_line hotkey_group"><I18N#编辑文本> </span>
+				<span class="hotkey_line">
+					<span class="hotkey"><I18N#空格> </span><span class="hotkey_desc"><I18N#编辑文本> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + B</span><span class="hotkey_desc"><I18N#粗体> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + I</span><span class="hotkey_desc"><I18N#斜体> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + U</span><span class="hotkey_desc"><I18N#下划线> </span>
+				</span>
+				<span class="hotkey_line">
+					<span class="hotkey">Ctrl + Enter</span><span class="hotkey_desc"><I18N#保存文本编辑> </span>
+				</span>
+			</div>
+		</div>
+		<div class="designer_button normal hotkey_ok" onclick="$('#hotkey_list').dlg('close')"><I18N#确定> </div>
+	</div>
+	<!-- Feedback -->
+	<div id='send_feedback' class='dialog'>
+		<div class='dialog_header'><I18N#发送反馈></div>
+		<div class='dialog_content' style="padding: 20px 40px">
+			<p style="margin-top: 0px;">
+				您可以把使用中遇到的问题功能的建议评论等发送给我们我们迫切希望得到您有价值的反馈有您的反馈我们会做的更好！<br/><br/><I18N#请写下您的邮箱和反馈描述>：
+			</p>
+			<span class="feedback_lebal" style="height: 33px;line-height: 33px;">
+				<span><I18N#邮箱>：</span>
+				<span class="feedback_error_email_format"><I18N#邮箱不正确请填写一个您常用的邮箱></span>
+			</span>
+			<input id='feedback_email' type="text" value="" class='txt' style='width:490px;height:24px;'/>
+			<span class="feedback_lebal" style="height: 33px;line-height: 33px;">
+				<span><I18N#反馈>：</span>
+				<span class="feedback_error_msg"><I18N#请填写您的反馈信息></span>
+			</span>
+			<textarea id='feedback_message' class='txt' style='width:490px;height:93px;'></textarea>
+		</div>
+		<div class="dialog_buttons" style="padding: 0px 40px 20px;">
+			<span class='send_btn designer_button' onclick='UI.sendFeedBack(this)'><I18N#发送></span>
+		</div>
+	</div>
+
+	<div id="link_dialog" class="dialog" style="min-width: 500px;">
+		<div class="dialog_header"><I18N#插入链接></div>
+		<div class="dialog_content" style="padding: 30px 20px; text-align: center;">
+			<b><I18N#链接到>：</b><input id="linkto_addr" type="text" class="input_text" style="width: 350px;"/>
+		</div>
+		<div class="dialog_buttons">
+			<div class="designer_button" onclick="UI.setLink()"><I18N#确定></div>&nbsp;
+			<div class="designer_button normal" onclick="$('#link_dialog').dlg('close');"><I18N#取消></div>
+		</div>
+	</div>
+
+	<div id="export_dialog" class="dialog" style="min-width: 450px;">
+		<div class="dialog_header"><I18N#下载格式></div>
+		<div class="dialog_content">
+			<form id="export_form" action="/diagram_export" method="post">
+				<ul class="export-list">
+					<li class="first"	>
+						<input id="export_png" type="radio" name="type" value="image" checked="checked" style="float: left;margin-right: 5px;">
+						<label for="export_png" class="export-menu" style="float:left;line-height: 18px;">
+							<I18N#图片文件><span class="suffix"> (*.png)</span>
+							<span class="export_des"><I18N#将文件导出成图片></span>
+						</label>
+						<div style="clear: both;"></div>
+					</li>
+					<li class="first">
+						<input id="export_pdf" type="radio" name="type" value="pdf" style="float: left;margin-right: 5px;">
+						<label for="export_pdf" class="export-menu" style="float:left;line-height: 18px;">
+							PDF<I18N#文件><span class="suffix"> (*.pdf)</span>
+							<span class="export_des"><I18N#由图片保存成的PDF文件></span>
+						</label>
+						<div style="clear: both;"></div>
+					</li>
+					<li class="first">
+						<input id="export_pos" type="radio" name="type" value="pos" style="float: left;margin-right: 5px;">
+						<label for="export_pos" class="export-menu" style="float:left;line-height: 18px;">
+							<I18N#POS文件><span class="suffix"> (*.pos)</span>
+							<span class="export_des"><I18N#包含图片与图形结构定义></span>
+						</label>
+						<div style="clear: both;"></div>
+					</li>
+				</ul>
+				<input id="export_definition" type="hidden" name="definition"/>
+				<input id="export_title" type="hidden" name="title"/>
+				<input type="hidden" name="chartId" value=""/>
+				<input type="hidden" name="ignore" value="definition"/>
+			</form>
+		</div>
+		<div class="dialog_buttons">
+			<div class="designer_button" onclick="UI.doExport()"><I18N#确定></div>&nbsp;
+			<div class="designer_button normal" onclick="$('#export_dialog').dlg('close');"><I18N#取消></div>
+		</div>
+	</div>
+
+	<!-- Getting Started-->
+	<!--<div class="menu mark_content mark1_content">-->
+		<!--<div class="dialog_header"><I18N#开始></div>-->
+		<!--<div class="ico dlg_close" onclick="UI.closeGettingStart()"></div>-->
+		<!--<div class="_content"><I18N#把您想使用的图形拖到右侧画布上创建图形就是如此简单></div>-->
+		<!--<div class="arr-icon left"><div class="arr-border"></div><div class="inner-arr"></div></div>-->
+		<!--<div class="mark_next"><span class="designer_button normal" onclick="UI.showStartStep(2)"><I18N#下一步></span></div>-->
+	<!--</div>-->
+	<!--<div class="menu mark_content mark2_content">-->
+		<!--<div class="dialog_header"><I18N#菜单栏></div>-->
+		<!--<div class="ico dlg_close" onclick="UI.closeGettingStart()"></div>-->
+		<!--<div class="_content"><I18N#通过这些菜单您可以调整和设置图形的属性样式也可以管理您的文件></div>-->
+		<!--<div class="arr-icon top"><div class="arr-border"></div><div class="inner-arr"></div></div>-->
+		<!--<div class="mark_next"><span class="designer_button normal" onclick="UI.showStartStep(3)"><I18N#下一步></span></div>-->
+	<!--</div>-->
+	<!--<div class="menu mark_content mark3_content">-->
+		<!--<div class="dialog_header"><I18N#属性工具栏></div>-->
+		<!--<div class="ico dlg_close" onclick="UI.closeGettingStart()"></div>-->
+		<!--<div class="_content"><I18N#对选中的文本图形连线进行个性化设置让他们看起来更漂亮></div>-->
+		<!--<div class="arr-icon top"><div class="arr-border"></div><div class="inner-arr"></div></div>-->
+		<!--<div class="mark_next"><span class="designer_button normal" onclick="UI.showStartStep(4)"><I18N#下一步></span></div>-->
+	<!--</div>-->
+	<!--<div class="menu mark_content mark4_content">-->
+		<!--<div class="dialog_header"><I18N#属性面板></div>-->
+		<!--<div class="ico dlg_close" onclick="UI.closeGettingStart()"></div>-->
+		<!--<div class="_content"><I18N#这些面板让您的绘制过程更方便简单使用之后您一定会喜欢></div>-->
+		<!--<div class="arr-icon right"><div class="arr-border"></div><div class="inner-arr"></div></div>-->
+		<!--<div class="mark_next"><span class="designer_button normal" onclick="UI.closeGettingStart()"><I18N#关闭></span></div>-->
+	<!--</div>-->
+	<!--<div class="menu mark_content markcreated_content">-->
+		<!--<div class="dialog_header"><I18N#编辑图形></div>-->
+		<!--<div class="ico dlg_close" onclick="UI.closeGettingStart()"></div>-->
+		<!--<div class="_content">-->
+			<!--<p><I18N#在图形边缘的任何地方点击并拖动等等提示></p>-->
+		<!--</div>-->
+		<!--<div class="arr-icon left"><div class="arr-border"></div><div class="inner-arr"></div></div>-->
+		<!--<div class="mark_next"><span class="designer_button normal" onclick="UI.closeGettingStart()"><I18N#关闭></span></div>-->
+	<!--</div>-->
+
+	<!-- Dock Drops -->
+	<ul id="dock_fill_list" class="menu list menu_ico" style="display: none; width: 198px;">
+		<li ty="none"><I18N#无></li>
+		<li ty="solid"><I18N#颜色></li>
+		<li ty="gradient"><I18N#渐变></li>
+		<li ty="image"><I18N#图片></li>
+	</ul>
+	<ul id="gradient_type_list" class="menu list menu_ico" style="display: none; z-index: 1;">
+		<li ty="linear" style="width: 60px"><I18N#线性渐变></li>
+		<li ty="radial" style="width: 60px"><I18N#径向渐变></li>
+	</ul>
+	<ul id="img_display_list" class="menu list" style="display: none;">
+		<li ty="fill"><I18N#填充></li>
+		<li ty="fit"><I18N#自适应></li>
+		<li ty="stretch"><I18N#按图形伸展></li>
+		<li ty="original"><I18N#原始尺寸></li>
+		<li ty="tile"><I18N#平铺></li>
+	</ul>
+	<ul id="page_size_list" class="menu list dock_page_menu menu_ico" style="display: none;">
+		<li ac="set_page_size" w="1485" h="2100">A3(29.7x42)</li>
+		<li ac="set_page_size" w="1050" h="1485">A4(21x29.7)</li>
+		<li ac="set_page_size" w="740" h="1050">A5(14.8x21)</li>
+		<li ac="set_page_size" w="1080" h="1395"><I18N#信件>(21.6x27.9)</li>
+		<li ac="set_page_size" w="1080" h="1780"><I18N#法律>(21.6x35.6)</li>
+		<li ac="set_page_size" w="920" h="1335"><I18N#行政>(18.4x26.7)</li>
+		<li ac="set_page_size" w="1395" h="2160"><I18N#小报>(27.9x43.2)</li>
+		<li ac="set_page_size" w="1080" h="1650"><I18N#开本>(21.6x33)</li>
+		<li ac="set_page_size" w="700" h="1080"><I18N#声明>(14x21.6)</li>
+	</ul>
+	<ul id="page_padding_list" class="menu list dock_page_menu menu_ico" style="display: none;">
+		<li p="0">0px</li>
+		<li p="20">20px</li>
+		<li p="40">40px</li>
+		<li p="60">60px</li>
+		<li p="80">80px</li>
+		<li p="100">100px</li>
+	</ul>
+	<ul id="page_gridsize_list" class="menu list dock_page_menu menu_ico" style="display: none;">
+		<li s="10"><I18N#AWS_DESINGER小></li>
+		<li s="15"><I18N#正常></li>
+		<li s="20"><I18N#AWS_DESINGER大></li>
+		<li s="30"><I18N#AWS_DESINGER很大></li>
+	</ul>
+	<ul id="attr_display_list" class="menu list dock_page_menu menu_ico" style="display: none;">
+		<li ty="none"><I18N#无></li>
+		<li ty="text"><I18N#文本></li>
+		<li ty="icon"><I18N#图标></li>
+	</ul>
+	<ul id="attr_icon_list" class="menu list dock_page_menu" style="display: none;">
+		<li></li>
+	</ul>
+	<ul id="attr_location_h_list" class="menu list attr_location_menu dock_page_menu" style="display: none;">
+		<li loc="mostleft"><div><span style="left: -5px"></span></div><I18N#最左边></li>
+		<li loc="leftedge"><div><span style="left: -3px"></span></div><I18N#左边缘></li>
+		<li loc="left"><div><span style="left: 0px"></span></div><I18N#左边></li>
+		<li loc="center"><div><span style="left: 3px"></span></div><I18N#中间></li>
+		<li loc="right"><div><span style="left: 6px"></span></div><I18N#右边></li>
+		<li loc="rightedge"><div><span style="left: 9px"></span></div><I18N#右边缘></li>
+		<li loc="mostright"><div><span style="left: 11px"></span></div><I18N#最右边></li>
+	</ul>
+	<ul id="attr_location_v_list" class="menu list attr_location_menu dock_page_menu" style="display: none;">
+		<li loc="mosttop"><div><span style="top: -5px"></span></div><I18N#最上边></li>
+		<li loc="topedge"><div><span style="top: -3px"></span></div><I18N#上边缘></li>
+		<li loc="top"><div><span style="top: 0px"></span></div><I18N#顶部></li>
+		<li loc="middle"><div><span style="top: 3px"></span></div><I18N#中间></li>
+		<li loc="bottom"><div><span style="top: 6px"></span></div><I18N#底部></li>
+		<li loc="bottomedge"><div><span style="top: 9px"></span></div><I18N#下边缘></li>
+		<li loc="mostbottom"><div><span style="top: 11px"></span></div><I18N#最下边></li>
+	</ul>
+	<!-- 协作分享 -->
+
+	<div id='confirm_dlg'>
+		<div class="confirm_header"><I18N#提示>： </div>
+		<div class="confirm_content">
+			<p><I18N#请从列表中选择一个用户></p>
+			<div class='designer_button' onclick="$('#confirm_dlg').hide();"><I18N#确定> </div>
+			<div style="clear: both;"></div>
+		</div>
+	</div>
+
+
+	<div id="image_dialog" class="dialog">
+		<div class="dialog_header"><I18N#选择图片></div>
+		<div class="dialog_content" style="padding: 0px;">
+			<ul class="image_sources">
+				<li ty="upload" class="active"><I18N#我的图片></li>
+				<li ty="url"><I18N#网络图片></li>
+				<li ty="search"><I18N#搜索图片></li>
+			</ul>
+			<div class="image_content">
+				<div id="image_select_upload" class="image_list">
+					<form id="frm_upload_image" action="/user_image/upload" method=post enctype="multipart/form-data">
+						<div id="btn_img_upload" class="toolbar_button active">
+							<div class="ico"></div><I18N#上传图片>
+							<input id="input_upload_image" name="image" type="file"/>
+						</div>
+						<span id="upload_img_res"></span>
+						<div style="clear: both;"></div>
+					</form>
+					<div id="user_image_items" class="image_items"></div>
+				</div>
+				<div id="image_select_url" class="image_list" style="display: none">
+					<I18N#粘贴一个图片地址>：<input id="input_img_url" type="text" class="input_text" style="width: 380px;"/>
+					<div id="img_url_area"></div>
+				</div>
+				<div id="image_select_search" class="image_list" style="display: none">
+					<input id="input_img_search" type="text" class="input_text" style="width: 380px;"/>
+					<div id="btn_img_search" class="toolbar_button active" style="display: inline-block;width: 70px;"><I18N#搜索></div>
+					<div style="padding: 15px 0px 0px;"><I18N#在上面输入搜索关键字通过Google来搜索图片></div>
+					<div id="google_image_items" class="image_items"></div>
+				</div>
+				<div class="image_btns">
+					<div id="set_image_submit" class='designer_button'><I18N#确定></div>
+					<div id="set_image_cancel" class='designer_button normal'><I18N#取消></div>
+					<span id="set_image_text"></span>
+				</div>
+			</div>
+			<div style="clear: both;"></div>
+		</div>
+	</div>
+</div>
+
+<div class="share_container">
+</div>
+
+<!--<I18N#属性对话框>-->
+<div id="dialog_properties" style="width:525px;display:none">
+	<div id="dialog_properties_area" style="height:260px;" class="dlg-content">
+		<iframe id="properties_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<div class="dlg-info"><span style='font-family: Consolas;font-size:16px;'>ID:<#processDefId></span></div>
+			<button id="setproperties_manager" class="button green" >管理要素</button> <!--onclick="BPMNBiz.showManageProperties();return false;"-->
+			<span id="setproperties_submit_intro">
+				<button id="setproperties_submit" class="button blue" onclick="BPMNBiz.saveAWSProperties();return false;"><I18N#确定></button>
+			</span>
+			<button class="button" onclick="$('#dialog_properties').dialog('close');return false;"><I18N#取消></button>
+		</div>
+	</div>
+</div>
+
+<!--BPMN<I18N#对话框>-->
+<div id="dialog_bpmn" style="width:800px;  display:none">
+	<div id="dialog_bpmn_area" style="height:450px;" class="dlg-content awsui-ux">
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button class="button" onclick="$('#dialog_bpmn').dialog('close');return false;"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+<!--<I18N#管理要素对话框>-->
+<div id="dialog_manger_properties" style="width:525px;display:none">
+	<div id="dialog_manger_properties_area" style="height:260px;" class="dlg-content">
+		<iframe id="dialog_manger_properties_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<div class="dlg-info"><span style='font-family: Consolas;font-size:16px;'>ID:<#processDefId></span></div>
+			<button class="button" onclick="$('#dialog_manger_properties').dialog('close');$('#dialog_manger_properties_frame').attr('src', '');return false;"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+
+
+<!--WFDoc<I18N#对话框>-->
+<div id="dialog_wf_doc" style="width:885px; display:none">
+	<div id="dialog_properties_area_doc" style="height:480px;" class="dlg-content awsui-ux">
+		<iframe id="wf_doc_frame" src="" frameborder="0" width="100%"  height="100%" scrolling="no"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button class="button blue" onclick="BPMNBiz.saveProcessDocument();return false;"><I18N#确定></button>
+			<button class="button" onclick="$('#dialog_wf_doc').dialog('close');return false;"><I18N#取消></button>
+		</div>
+	</div>
+</div>
+
+<!--WFVersion对话框-->
+<div id="dialog_wf_version" style="width:900px; display:none;">
+	<div id="dialog_wf_version_area" style="height:261px;" class="dlg-content">
+		<iframe id="wf_version_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<div class="dlg-info"><span class='IDSpan'>Version ID:<input type='text' class='IDInput' readonly='readonly' onclick='$(this).select();' value='<#processDefVersionId>' /></span></div>
+			<button class="button" onclick="$('#dialog_wf_version').dialog('close');return false;"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+
+<!-- window左上角提示 -->
+<div id="window_tip" class="window-tip radius3">
+	<span class="tip-icon"></span>
+	<span class="msg"></span>
+</div>
+
+<!--导入流程文件-->
+<div id="importProcessDialog" style="width:500px; height:300px; display:none;" title="<I18N#导入流程文件>">
+	<div id="importProcessDialog_area" style="height:220px;" class="dlg-content">
+		<table id="table_container" class="awsui-ux table-striped" width="100%" cellspacing="3" cellpadding="0" style="border-collapse:separate; border-spacing:0px 40px;">
+			<colgroup>
+				<col class="awsui-ux-title">
+				<col style="width: 100%;">
+			</colgroup>
+			<tbody>
+			<tr>
+				<td><I18N#流程类型></td>
+				<td>
+					<select id="importedProcessType" class="awsui-select" style="width:339px;">
+						<!--<option value="Yaoqiang">Yaoqiang(耀强) BPMN Editor4.1</option>-->
+						<#BPMNImpAppList>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2" align="center" ><span id="upProcessFile" class="button blue" onclick="return false;"><I18N#上传本地流程文件></span></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button class="button" onclick="$('#importProcessDialog').dialog('close');return false;"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+
+<input id='processDefId' value="<#processDefId>" type="hidden" />
+<input id="sid" value="<#sessionId>" type="hidden" />
+<input id="operateType" value="<#operateType>" type="hidden" />
+<iframe id='downloadImgIframe' src="" bordercolor="0" height="0" width="0"> </iframe>
+
+<div id="checkoutTip">
+	<div style="width: 36px; float: left;"><img src="../apps/_bpm.platform/js/designer/extend/images/lock.png"/></div>
+	<div  style="width: 340px; float: left;">
+		<div style="display: inline-block"><I18N#已由> <b id="checkoutusername"><#checkoutusername></b> <I18N#编辑该流程时锁定最后一次保存日期></div>
+		<div style="display: inline-block"><font color="green"><b><#checkouttime></b></font>,<I18N#点击><a style="text-decoration: none;" href="#" onclick="BPMNBiz.getCheckoutRight();return false;"><I18N#强行获取权限></a></div>
+		<div style="display: inline-block"><div onclick="BPMNBiz.runProcess();return false;" class="ico_aws run" style="margin: 0;opacity: 1;cursor: pointer;"></div></div>
+	</div>
+</div>
+<div id="exportpropertiestpl" style="display:none;width:250px">
+	<table style="width:85%;margin:20px auto">
+		<tr>
+			<td>
+				<span class="required"><input type="text" id="propertiestpltitle" value="" placeholder="请填写模板名称" class="awsui-input"></span>
+			</td>
+		</tr>
+		<tr>
+			<td><input class="awsui-radio" id="currentapp" name="exportposition" value="1" type="radio" checked/>
+				<label class="awsui-radio-label" for="currentapp">本应用内</label>
+				<input class="awsui-radio" id="publictpl" name="exportposition" value="2" type="radio"/>
+				<label class="awsui-radio-label" for="publictpl">公共模板</label>
+			</td>
+		</tr>
+	</table>
+</div>
+<div id="refencepropertiestpl" style="display:none;width:600px">
+	<div id="refencepropertiestplcontainer" style="font-size:13px;overflow:hidden;border: 1px solid #e9e9e9;">
+		<div style="width:445px;display:inline-block;overflow-y:auto;height:100%;border-right:1px solid rgb(234, 234, 234);overflow-x:hidden">
+			<div style="height:35px;border-bottom:1px solid #e9e9e9;margin-top:10px;">
+				<input type="text" id="propertiesSearchText" placeholder="输入模板名称" class="awsui-input" style="display:inline-block;border:0px solid red;margin-left:15px;width:480px;">
+			</div>
+		<div id="publictplcontainer" style="margin-top:10px;">
+			<h3 style="font-size:13px;margin-bottom:0px;padding-left:15px;padding-right:15px;" id="publictpllisttitle" onclick="PropertiesTpl.openOrCloseTpl(this,'publictpllist')">
+				<span><i class="awsui-iconfont" style="font-size:12px;color:#616161">&#58886;</i></span>
+				<span>公共模板</span>
+			</h3>
+			<div id="publictpllist" >
+
+			</div>
+		</div>
+		<div id="currenttplcontainer" style="">
+			<h3 style="font-size:13px;margin-bottom:0px;margin-top:5px;padding-left:15px;padding-right:15px;" id="currenttpllisttitle" onclick="PropertiesTpl.openOrCloseTpl(this,'currenttpllist')">
+				<span><i class="awsui-iconfont" style="font-size:12px;color:#616161">&#58886;</i></span>
+				<span>本应用内</span>
+			</h3>
+			<div id="currenttpllist" ></div>
+		</div>
+		</div>
+		<div id="scopeofapplication" style="height:100%;display:inline-block;float:right;padding-left:10px;padding-right:10px;">
+			<h3 style="font-size:13px;margin-bottom:10px;margin-top:10px" id="scopelisttitle">
+				<span>复制选项</span>
+			</h3>
+			<div id="scopelist"></div>
+		</div>
+
+	</div>
+</div>
+<div id="renamepropertiestpl" style="display:none;width:250px;">
+	<table style="width:85%;margin:20px auto;">
+		<tr>
+			<td>
+				<span class="required"><input type="text" id="newpropertiestpltitle" value="" placeholder="请填写模板名称" class="awsui-input"></span>
+			</td>
+		</tr>
+	</table>
+</div>
+<input type="hidden" name ="appId" id="appId" value="<#appId>"/>
+<!-- 流程模版相关 -->
+<input type="hidden" name="isTpl" id="isTpl" value="<#isTpl>"/>
+<input type="hidden" name="hasDerive" id="hasDerive" value="<#hasDerive>"/>
+<input type="hidden" name="tplSource" id="tplSource" value="<#tplSource>"/>
+<!--<div class="awsui-code-demo" id="close_demo" style="position: absolute;top:0px;width:400px;height:30px;"></div>-->
+<!--<script>-->
+<!--	$("#close_demo").scopedNotifications({-->
+<!--		content:'是否显示关闭按钮',-->
+<!--		description:'是否显示关闭按钮的辅助性文字介绍。',-->
+<!--		isShowClose:true-->
+<!--	});-->
+<!--</script>-->
+<script>
+	var isStartPermission = <#isStartPermission>;
+	var hasSelfStartPermission = <#hasSelfStartPermission>;
+	$(function(){
+		if (isStartPermission && processDefVersionId != "" && !isReadOnlyAppAuth && role != "viewer"){
+			$("#not_start_permission_tip").show();
+		}
+		if(hasSelfStartPermission){
+			$("#not_start_permission_tip").show();
+			$("#start_permission_tip_context").html("当前流程启动仅自己可见，点击设置更多授权")
+		}
+		if(!$("#designer_tab").is(":visible")){
+			$("#not_start_permission_tip").css("top","41px");
+		}
+	});
+
+	window.onload = function() {
+		/*if (window.parent['guide']) {*/
+		if (parent.guide!==undefined && parent.guide) {
+			$("body").attr('id','intro-guide');
+			$("#designer").css('z-index','2100');
+			$("#shape_panel").addClass('intro-pointer-events-none');
+			$('#designer_layout')[0].style.width = ($('#designer_layout').width() - 10)+'px!important';
+			$('#designer_layout')[0].style.height = ($('#designer_layout').height() - 50)+'px!important';
+			setTimeout(function(){
+				var introguide = introJs();
+				introguide.exit();
+				introguide.setOptions({
+					prevLabel: '上一步',
+					nextLabel: '下一步',
+					//skipLabel: '<i class="awsui-iconfont">&#xe6fe;</i>',
+					doneLabel: '结束',
+					hidePrev:true,
+					highlightClass:'animate-pulse',
+					exitOnEsc: false,/* 是否使用键盘Esc退出 */
+					exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+					showStepNumbers: false,/* 是否显示说明的数据步骤*/
+					keyboardNavigation: false,/* 是否允许键盘来操作 */
+					showBullets:false,
+					showProgress: false,
+					// steps步骤，可以写个工具类保存起来
+					steps: [
+						{
+							title: '拖拽开始节点到画布上',
+							element: '#dom_startEvent',
+							intro: '<div class="introjs-stepnumber" style="margin-top:-10px;">第14步（共37步）</div>',
+							tooltipClass: 'intro-default-tooltip intro-no-tooltext',
+							highlightClass: 'intro-dialog-default-highlight',
+							position: 'bottom'
+						}
+					]
+				}).onchange(function (targetElement) {
+					// 每次change时触发，我的id样式是“guide-step<id>”
+				}).onafterchange((targetElement) => {
+					console.log(0);
+					//animate-pulse
+				}).onbeforechange((targetElement) => {
+					if(targetElement.id === 'dom_startEvent') {
+						$("#dom_startEvent").addClass('animate-pulse intro-pointer-events');
+					} else if(targetElement.id === 'bar_save') {
+						$("#bar_save").addClass('animate-pulse');
+					}
+				}).oncomplete(() => {
+					// 需要注意的是，这里用了箭头函数
+					// 点击结束按钮后执行的事件
+				}).onbeforeexit(()=>{
+					let animatePulse = document.querySelector(".animate-pulse"),
+							toolTip = document.querySelector(".introjs-tooltip");
+					if (animatePulse) {
+						animatePulse.style.display = 'none';
+					}
+					if (toolTip) {
+						toolTip.style.display = 'none';
+					}
+					if (window.parent['closeIntro']) {
+						window.parent['closeIntro'](function (){
+							animatePulse.style.display='';
+							toolTip.style.display='block';
+						},function(){
+							$('.introjs-overlay').css('display','none');
+							$("#shape_panel").removeClass('intro-pointer-events-none');
+							$.each($("#panel_bpmn").find('.panel_box'),function(i,obj){
+								$(obj).css('display','inline-block');
+								$(obj).removeClass('animate-pulse intro-pointer-events introjs-showElement');
+							});
+							$("#designer_layout").css('display','block');
+							$("#designer_layout").removeClass('animate-pulse intro-pointer-events');
+							$("#bar_save").css('display','inline-block');
+							$("#bar_save").removeClass('animate-pulse');
+							$("#not_start_permission_tip").removeClass('animate-pulse');
+							$("#btnEmpowerOrg").removeClass('animate-pulse');
+						});
+					}
+					return false;
+				}).start();
+			},10);
+		}
+		$('body').click(function(e){
+			let intro = $('.animate-pulse.introjs-showElement');
+			if(e.target.className==='introjs-overlay'){
+				if (intro!==null) {
+					intro.addClass("animate-shake-horizontal");
+					setTimeout(()=>{
+						intro.removeClass('animate-shake-horizontal');
+					},1000);
+				}
+			}
+		});
+	}
+</script>
+<div onclick="BPMNBiz.showPropertiesDialog(true, undefined, 'toolbar-startup');return false;" id="not_start_permission_tip" style="display:none;cursor:pointer;position: absolute;top:95px;left:calc((100% - 400px)/2);width:400px;height:46px;text-align: center;opacity: 0.8;">
+	<div class="awsui-scoped-notifications awsui-scoped-notifications-info">
+		<div class="main" style="width: 400px;min-height: 28px;background: transparent;box-shadow: none;margin-top: 0px;">
+			<span id="start_permission_tip_context" class="content" style="line-height: 28px;">未设置启动权限，暂时不能提交申请</span>
+			<span class="awsui-iconfont awsui-public-box-close">&#58931;</span>
+		</div>
+	</div>
+</div>
+<!--nps组件 -->
+<div id="npsappId">
+</div>
+<#wpsNpsPage>
+<script type="text/x-template" id="npsTemplate">
+	<NPS :npsCode="npsCode"></NPS>
+</script>
+<script type="module">
+    const apps = {
+        template: "#npsTemplate",
+        data() {
+            return {
+                npsCode: ""
+            }
+        },
+        methods: {}
+    }
+    import {createApp} from "../commons/js/vue/vue@3.2.23/vue.esm-browser.js";
+    import awsui from "../commons/js/vue/awsui/awsui.es.js";
+    import nps from "../commons/js/nps/nps.es.js";
+
+    const app = createApp(apps);
+    app.use(awsui);
+    app.use(nps);
+    const mountApp = () => {
+        var processNpsInstance = app.mount('#npsappId');
+        //npsFlag 0和1为显示nps弹框
+        processNpsInstance.npsCode = 'NPS20212';
+        window.processNpsInstance = processNpsInstance;
+    }
+    const getSid = awsui.getSid;
+    if (app.config.globalProperties.AWSPageContext.production) {
+        console.log(app.config.globalProperties.AWSPageContext)
+        mountApp();
+    } else {
+        getSid.exec(app).then(() => {
+            mountApp();
+        });
+    }
+</script>
+</body>
+</html>

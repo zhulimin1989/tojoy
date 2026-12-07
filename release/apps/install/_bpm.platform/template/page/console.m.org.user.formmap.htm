@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 部门 = "<I18N#部门>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 角色 = "<I18N#角色>";
+			var 兼任部门不允许为空 = "<I18N#兼任部门不允许为空>";
+			var 兼任角色岗位不允许为空 = "<I18N#兼任角色岗位不允许为空>";
+			var 请选择要删除的的兼任职位 = "<I18N#请选择要删除的的兼任职位>";
+			var 提示 = "<I18N#提示>";
+			var 确认删除选中的兼任职位吗 = "<I18N#确认删除选中的兼任职位吗>";
+			var 批量添加兼任 = "<I18N#批量添加兼任>";
+		</script>
+		<title><I18N#兼任职位></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.user.map.js"></script>
+		<script type="text/javascript">
+			var roleJSArray='<#roleJSArray>';
+			var deptJSArray='<#deptJSArray>';
+		</script>
+		<style type="text/css">
+			td.bar {
+				background-color: #ffffff;
+				font-family: "Arial", "Arial", "Helvetica", "sans-serif";
+				font-size: 12px;
+				line-height: normal;
+				height: 34px;
+				padding-right: 10px;
+				text-align: left;
+			}
+
+			td.reportTitle {
+				color: #000000;
+				font-family: "Arial", "Arial", "Helvetica", "sans-serif";
+				background-color: #f9f9f9;
+				font-size: 12px;
+				line-height: normal;
+				height: 20px;
+				padding-left: 5px;
+				text-align: center;
+				white-space: nowrap;
+				border: 1px solid #ededed;
+				border-left: 0.1px solid #ededed;
+				border-top: 0.1px solid #ededed;
+			}
+			a:link {
+				text-decoration: none;
+			}
+			.content .icon,.content .title{
+				width: 100% !important;
+				text-align: center;
+				margin: auto;
+				display: block;
+			}
+			.content .title{
+				font-size: 14px !important;
+			}
+			.awsui-message-page .icon{
+				height: 100px !important;
+			}
+			.awsui-message-page .icon img{
+				height: 100px !important;
+				width: 100px !important;
+			}
+			.refreshbtn{
+				display: inline-block;
+				font-size: 16px;
+				cursor: pointer;
+				color: #333333;
+				width: 34px;
+				height: 26px;
+				line-height: 26px;
+				border: 1px solid #e8e8e8;
+				margin: 0px 5px 0px 0px;
+				text-align: center;
+				border-radius: 2px;
+				outline: none !important;
+			}
+		</style>
+	</head>
+	<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div id="ptoolbar" class='awsui-toolbar fixed' style="position:fixed;">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="execMyCommand(frmMain,'');">&#58999;</span>
+				<span id="batchNew" onClick="execMyCommand(frmMain,'CONSOLE_M_ORG_USER_MAP_BATCH');" type='button' class='awsui-btn awsui-btn-blue' style='margin-right:0px;padding:0px 14px'>+&nbsp;&nbsp;<I18N#新建></span>
+				<button id="del" onClick="execMyCommand(frmMain,'CONSOLE_M_ORG_USER_MAP_REMOVE');" type="button" style='display:none' class="awsui-btn awsui-btn-danger"><I18N#删除></button>
+			</div>
+			<table class="awsui-ux" style="padding:5px 0px;">
+				<tr>
+					<td>
+						<table id="userMapList" class="table table-bordered" >
+							<tr>
+								<td ></td>
+								<td  style="display: <#isManagerDisplay>">
+									<div align="center">
+										<input class="awsui-checkbox check-all" group="all1" id="all1" type="checkbox">
+									</div></td>
+								<th> <I18N#单位名称> </th>
+								<th> <I18N#部门名称> </th>
+								<th> <I18N#角色岗位> </th>
+								<th> <I18N#是否管理者> </th>
+								<th> <I18N#是否显示> </th>
+							</tr>
+							<#list>
+						</table></td>
+				</tr>
+			</table>
+			<#nullListHtml>
+			<#sid>
+			<div id="displayArea" style="display:none;"></div>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=companyId value="<#companyId>">
+			<input type=hidden name=mapId>
+			<input type=hidden name=user_id value='<#user_id>'>
+			<input type=hidden name=uid value='<#uid>'>
+			<input type=hidden name=departmentIds>
+			<input type=hidden name=roleId>
+		</form>
+	</body>
+</html>

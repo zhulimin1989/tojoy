@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>基本数据</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.service.loginbridge.basedata.js"></script>
+<script type="text/javascript">
+var name = "<#name>";
+var raw = "<#raw>";
+var sid = "<#sid>";
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+ <div class="awsui-toolbar" style="display: none;">
+			<a class="awsui-linkbutton" id="save" onclick="save();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+			<span class="separator"></span> 
+			<a class="awsui-linkbutton" id="deploy" onclick="deploy();"><span class="icon icon-deploy"></span><span class="title">部署</span></a>
+		</div>
+ <table class="awsui-ux">
+    <tbody><tr><td>  
+ <fieldset>
+	  	<legend>基本信息</legend>
+	  	 <table class="awsui-ux">
+	  <tr>
+	      <td class="awsui-ux-title"><div align="right">连接桥名称</div></td>
+	      <td width="30%"><span class="required"><#title></span></td>
+	    </tr>
+          
+       <tr>
+	      <td class="awsui-ux-title">身份登录URL</td>
+	      <td ><span class="required"><#formAction></span></td>
+	    </tr>
+          
+      <tr>
+	      <td class="awsui-ux-title"><div align="right">登录动作</div></td>
+	      <td ><#formMethod></td>
+	    </tr>
+	     </table>
+   </fieldset>
+   </td></tr>
+</tbody></table>
+  <input type=hidden name=sid value="<#sid>">
+  <input type=hidden name=cmd value="">
+  <input type=hidden name=loginBridgeId value='<#loginBridgeId>'> 
+</form>
+</body>
+</html>

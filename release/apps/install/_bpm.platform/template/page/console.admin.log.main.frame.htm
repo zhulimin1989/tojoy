@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>日志查询中心</title>
+
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.log.main.frame.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<style type="text/css">
+<!--
+#modelTree {
+	float:left;
+	margin:0px;
+	border:0px solid #c3daf9;
+	width:100%;
+	height:100%;
+}
+.logadmins {
+	background-image:url(../aws_img/audit/log.admins.gif) !important;
+}
+.logcc {
+	background-image:url(../aws_img/audit/log.cc.gif) !important;
+}
+.logccin {
+	background-image:url(../aws_img/audit/log.cc2.gif) !important;
+}
+.logfiles {
+	background-image:url(../aws_img/audit/log.files.gif) !important;
+}
+.loglogin {
+	background-image:url(../aws_img/audit/log.login.gif) !important;
+}
+.logroot {
+	background-image:url(../aws_img/audit/log.root.gif) !important;
+}
+.logupgrade {
+	background-image:url(../aws_img/audit/log.upgrade.gif) !important;
+}
+.logusers {
+	background-image:url(../aws_img/audit/log.user.gif) !important;
+}
+.logwarn {
+	background-image:url(../aws_img/audit/log.warg.gif) !important;
+}
+-->
+</style>
+</head>
+<body>
+	
+<form action="./w" method='post' name='frmMain' id='frmMain1' >
+	<table  align="center">
+		<tr >
+			<td width="100%">	<div id="configCenter" ></div></td>	
+		</tr>	
+	</table>
+	
+	<div id="modelTree" ></div>
+	
+	<table id = "activeOverviewPanel" width = "96%" style = "margin-left:12px;margin-right:12px;margin-top:12px;" align = "center" cellpadding="0" cellspacing="0">
+	<tr><td><em><h1>欢迎使用AWS系统日志中心</h1></em><hr/></td></tr>
+    <tr>
+    	<td valign="top">
+		    <table border=0 width = 100%>
+			    <tr>
+			    	<td valign = "top">
+			    		<div style = "line-height: 1.5;">AWS平台为诊断问题、客户端访问、后台模型更改和多方集成提供了日志查询统一入口，管理员可在这里对日志信息进行浏览、查询</div>
+			    	</td>
+			    	<td width = "50%"><br><br><br><br><br><br><br><br><img src='../aws_img/system_auditlog_center.png'></td>
+				</tr>
+		    </table>
+</td></tr></table>
+ <#sid>
+<script type="text/javascript">
+ <#SID_THREAD>
+ var hostName='<#BPMHostName>';
+ var isCluster=<#isCluster>;
+</script>
+	<input type="hidden" name="BPMHostName" value="<#BPMHostName>" />
+	<input type=hidden name='cmd' id='cmd' />
+	<input type=hidden name='sql' />
+	<input type=hidden name='conditionTitle' />  
+	<input type=hidden name='pageNow' value ='1' />
+	<input type=hidden name='RTClass'  />  
+	<input type=hidden name='xmlFile' />        
+	<input type=hidden name='dbFilter' />                     
+	<input type=hidden name='openstate' />  
+	<input type=hidden name='refFullName' />  
+	<input type=hidden name='displayFields' />  
+	<input type=hidden name=task_id value=0 />  
+	<input type=hidden name=id value=0 />  
+	<input type=hidden name=reportDefId value='' /> 
+  </form>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>BYOD移动设备-推送提醒</title>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css"/>
+<script src="../commons/js/awsui.js"></script>
+<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.public.css" />
+<script src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.pushnotification.js"></script>
+<script>
+    var sid="<#sid>";
+</script>
+<style>
+	textarea{resize:none;}
+</style>
+</head>
+<body id="_body" style="min-height: 557px;">
+    <div id="pushdiv" style="margin-top:10px; margin-left:100px;">
+    	<div style="text-align: center;width:300px;position: relative;">
+    		<div style="display: inline-block;position: absolute;top: 12px;left: 9px;">选择推送人员</div>
+    		<div style="display: inline-block;position: absolute;left: 109px;top: 30px;">
+    			<span class="required"><textarea name='text' id='text' type="text" style="width: 500px;height: 100px;" ></textarea> </span>
+    			<input name='ids' id='ids' type="hidden" class='txt' />
+    			<input name='orgtype' id='orgtype' type="hidden" class='txt' />
+    		</div>
+    	</div>
+    	<div style="text-align: center;position: relative;">
+			<div style="display: inline-block;position: absolute;left: 10px;top: 160px;">请输入推送内容（不超过60字）</div>
+			<div style="margin-top: 20px;display: inline-block;position: absolute;left: 109px;top: 160px;">
+				<span class="required"><textarea id="pushmessage" style="width: 500px;height: 160px"></textarea></span>
+			</div>
+		</div>
+		<div style="position: absolute;top: 340px;left: 213px;">
+			<button id="push" type="button" class="button blue" style="width:80px;margin-top: 60px;margin-left: 420px;">推送</button>
+		</div>
+	</div>  
+</body>
+</html>

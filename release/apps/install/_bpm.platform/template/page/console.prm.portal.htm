@@ -1,0 +1,39 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta http-equiv= "Content-Type" content= "text/html; charset=UTF-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+		<script type= "text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.portal.js"></script>
+        <script type="text/javascript">
+            var isProcessListShowDW = <#isProcessListShowDW>;
+			var openType='<#openType>';
+			var processDefVersionId='<#processDefId>';
+			var processDefId='<#processDefId>';
+			var processGroupId='<#processGroupId>';
+			var processGroupName='<#processGroupName>';
+			var categoryName='<#categoryName>';
+			var appId='<#appId>';
+			var processData = {};
+			processData.processGroupId = processGroupId;
+			processData.processGroupName = processGroupName;
+			processData.processDefVersionId = '<#processDefId>';
+			processData.categoryName = categoryName;
+			processData.processDefId = processDefId;
+        </script>
+	</head>
+	<body>
+		<div id="leftDiv" >
+		    <div style="height:3px"></div>
+			<ul id="navTree" ></ul>
+		</div>
+		<div id="rightDiv">
+			<iframe id="mainFrame" name="mainFrame" class="awsui-layout-iframe" scrolling="no"></iframe>
+		</div>
+		<div id="separaterDiv"></div>
+		<#sid>
+	</body>
+</html>

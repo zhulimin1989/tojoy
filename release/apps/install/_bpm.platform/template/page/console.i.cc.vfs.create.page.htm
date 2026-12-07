@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<title>VFS连接配置</title>
+<script type="text/javascript">
+var localfile = "<#localfile>";
+var fType = "<#fType>"; 
+$(document).ready(function(){
+	$("#utr").css("display" ,"");
+    $("#idcheck_1").on("click", function(){
+		 $("#utr").css("display" ,"");
+    })
+    $("#idcheck_0").on("click", function(){
+        $("#utr").css("display" ,"none");
+    })
+	
+	initLogStat();
+	if("<#id>".trim().length > 1){
+	    $(".awsui-toolbar").css("display","");
+	}else{
+		// 隐藏fix的
+		$(".awsui-toolbar").next().hide();
+	}
+	var options=$("#fType").options
+	$(options).each(function(index,option){
+		if($("#fType").val()==""){
+			return false;
+		}
+		
+		if(option.value==fType){
+			option.selected=true;
+			return false;
+		}
+	});	
+	initLogStat();
+	buildGrid("diyGrid",<#diyData>);
+	initGroupEditor();
+	changeChk();
+	$("input[name='idcheck']").check().on("ifChecked", function(){
+		changeChk();
+	});
+})
+function  changeChk(){
+	if($("#idcheck_0").prop("checked")){
+		$("#utr").show();
+	}else{
+		$("#utr").hide();
+	}
+}
+function initGroupEditor(){
+	awsui.ajax.request({
+            url: './w',
+            method: 'POST',
+            data: {
+                cmd: "CONSOLE_I_CC_DESIGN_GROUP",
+                sid: parent.sid,
+                type :'<#type>'
+            },
+            success: function(source){
+				source=awsui.decode(source);
+				$("#group").combobox({
+                    width: 320,
+                    multiple: false,
+                    listHeight: 120,
+                   editable: true,
+                    source: source
+                });
+            }
+        })
+}
+function $$(arg){
+    return document.getElementById(arg) ? document.getElementById(arg) : document.getElementsByName(arg)[0];
+}
+function guide(){
+	$$("tr-Format").style.display = "";
+	$$("tr-Example").style.display = "";
+	var ft = $$("fType").value;
+		var file2tip = {
+		"LocalFiles":["[file://]<i>absolute-path</i>","/home/someuser/somedir<br>c:/program files/some dir",""],
+		"http":["http://[ username [: password ]@] hostname [: port ][ absolute-path ]","http://somehost:8080/downloads/somefile.jar<br>http://myusername@somehost/index.html","http:"],
+		"https":["https://[ username [: password ]@] hostname [: port ][ absolute-path ]","https://somehost:8080/downloads/somefile.jar<br>https://myusername@somehost/index.html","https:"],
+		"ftp":["ftp://[ username [: password ]@] hostname [: port ][ absolute-path ]","ftp://myusername:mypassword@somehost/pub/downloads/somefile.tgz","ftp:"],
+		"sftp":["sftp://[ username [: password ]@] hostname [: port ][ absolute-path ]","sftp://myusername:mypassword@somehost/pub/downloads/somefile.tgz","sftp:"],
+		"zip":["zip:// arch-file-uri [! absolute-path ] ","zip:http://somehost/downloads/somefile.zip","zip:"],
+		"jar":["jar:// arch-file-uri [! absolute-path ] ","jar:/user/lib/classes.jar!/META-INF/manifest.mf","jar:"],
+		"tar":["tar:// arch-file-uri [! absolute-path ] ","tar:gz:http://anyhost/dir/mytar.tar.gz!/mytar.tar!/path/in/tar/README.txt","tar:"],
+		"tgz":["tgz:// arch-file-uri [! absolute-path ] ","tgz:file://anyhost/dir/mytar.tgz!/somepath/somefile","tgz:"],
+		"gz":["gz:// compressed-file-uri ","gz:/my/gz/file.gz","gz:"],
+		"bz2":["bz2:// compressed-file-uri ","bz2:/my/gz/file.bz2","bz2:"]
+	};
+	$("#td-Format").html(file2tip[ft][0]);
+	$("#td-Example").html(file2tip[ft][1]);
+	if(ft=="LocalFiles"){
+		$("#filetd").html(localfile);
+	}else{
+		var s = '<input type="text" name="vfsUrl" id="vfsUrl" class="awsui-input"  value = "'+file2tip[ft][2]+'"/>'
+		$("#filetd").html(s);
+	}
+}
+function trim(str){
+    return str.replace(/(^\s*)|(\s*$)/g, "");
+}
+
+function getVal(r){
+    var value = $("#" + r).val();
+    return trim(value);
+}
+
+// 校验方法
+function isValid(){
+	var valid = true;
+	if($("#idcheck_1").checked){
+		var ps = ["user","password"];
+		var psTip = ["用户","口令"];
+		var valid = true;
+		for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+			$.simpleAlert("[" + psTip[i] + "]" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	}
+	
+		if(!valid){
+			return false;
+		}
+	}
+	var ps = ["vfsUrl"];
+	var psTip = ["文件路径"];
+	for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+			$.simpleAlert("【" + psTip[i] + "】" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	}
+	if(!valid){
+		return false;
+	}
+	
+	return true;
+}
+// 获得当前配置信息
+function getProfile(){
+	var profile = {};
+	var ps = ["user", "password", "vfsUrl" ,"fType","group"];
+	for(var i=0;i<ps.length;i++){
+		profile[ps[i]] = $("#"+ps[i]).val();
+	}
+	profile["idcheck"] = $("#idcheck_1").prop("checked")?"1":"0";
+	profile["diyData"] = getDiyData();
+	return awsui.encode(profile);
+}
+function initLoad(){
+	var url = "./w?cmd=CONSOLE_I_CC_DESIGN_DETAIL_VFS_INIT&sid=" + parent.sid + "&uuid=" + $("#uuid").html();
+	FrmDialog.open({title:'资源', height:350, url:url});
+}
+</script>
+</head>
+<body>
+<form action="./w" method=post id = frmMain name=frmMain>
+<div class="awsui-toolbar fixed" style="display: none;">
+			<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+			<span class="separator"></span> 
+			<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+			<span class="separator"></span> 
+			<a class="awsui-linkbutton" id="look" onclick="initLoad();"><span class="icon icon-run"></span><span class="title">资源浏览</span></a>
+		</div>
+	<table class="awsui-ux">
+    <tbody><tr><td>  
+		<fieldset>
+	  	 	<legend>基本信息</legend>
+	  <table class="awsui-ux">
+	  	 <colgroup>
+        <col class="awsui-ux-title">
+        <col style="width:50%">
+        <col class="awsui-ux-title">
+        <col style="width:50%">
+    </colgroup>
+	    <tr>
+	      <td class="awsui-ux-title">名称</td>
+	      <td ><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></td>
+          <td class="awsui-ux-title">验证身份</td>
+	      <td  ><#idcheck></td>
+	    </tr>
+	    <tr id = "utr">
+	      <td class="awsui-ux-title">用户</div></td>
+	      <td ><input type="text" name="user" id="user" class="awsui-input" value = "<#user>"/></td>
+	      <td class="awsui-ux-title">口令</td>
+	      <td><input type="password" name="password" id="password" class="awsui-input" value = "<#password>" autocomplete="nope"/></td>
+	    </tr>
+	    
+	    <tr>
+	      <td class="awsui-ux-title">类型提示</td>
+	      <td colspan="4">
+				<select name="fType" id="fType" class="awsui-select" onchange = "guide();">
+					<optgroup label="Localhost(读写)"/>
+		      	  	<option value ='LocalFiles'>Local Files</option>
+		      	  	<optgroup label="网络文件(读写)"/>
+		      	  	<option value ='http'>HTTP</option>
+		      	  	<option value ='https'>HTTPS</option>
+		      	  	<option value ='ftp'>FTP</option>
+		      	  	<option value ='sftp'>SFTP</option>
+		      	  	<optgroup label="Zip/Jar/Tar(只读)"/>
+		      	  	<option value ='zip'>Zip</option>
+		      	  	<option value ='jar'>Jar</option>
+		      	  	<option value ='tar'>Tar</option>
+		      	  	<optgroup label="gzip/bzip2(只读)"/>
+		      	  	<option value ='gz'>gzip</option>
+		      	  	<option value ='bz2'>bzip2</option>
+		      	</select>
+	      </td>
+	    </tr>
+	    <tr id = "tr-Format" style = "display:none">
+	      <td class="awsui-ux-title">类型格式</td>
+	      <td  id = "td-Format" ></td>
+	    </tr>
+	    <tr id = "tr-Example" style = "display:none">
+	      <td class="awsui-ux-title">类型示例</td>
+	      <td colspan="4" id = "td-Example" ></td>
+	    </tr>
+	    <tr>
+	      <td class="awsui-ux-title">文件路径</td>
+	      <td colspan="4" id = "filetd">
+		    <span class='required'> <#vfsUrl></span>
+	      </td>
+	    </tr>
+	    <tr>
+	    	<td class="awsui-ux-title">扩展属性</td>
+	    	<td colspan="3" align = "left"><div class="awsui-toolbar" style="width:100%;">
+										<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a> 
+										<span class="separator"></span> 
+										<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									</div><div id = "diyGrid"></div></td>
+	    </tr>
+	    <tr style="display:none;">
+	      <td class="awsui-ux-title">分组</td>
+	      <td colspan=3><input type="text" name="group" id="group" class="awsui-input" value = "<#group>" /></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	   </td></tr>
+    <tr><td>
+	 <fieldset>
+	  	<legend>运行</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	      <td class='awsui-ux-title'>出站日志</td>
+							<td align="left" colspan='3'><#debug></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	  </td></tr>
+</tbody></table>
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+	<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</body>
+</html>

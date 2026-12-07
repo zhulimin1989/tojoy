@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BYOD移动应用-设备清单</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		
+	<script>
+		var sid="<#sid>";
+		var appId="<#appId>";
+		var appofdevicecount="<#appofdevicecount>";
+		
+	</script>
+	</head>
+	<body>
+<div  id="mainDiv_" style="margin-left:10px;margin-top:0px;">
+	<div style="overflow: hidden">
+		<table style="border-bottom:solid 1px #333333;line-height: 40px;width: 100%;min-width: 500px;" cellpadding="0" cellspacing="0">
+			<tr><th style="width:20%;">安装时间</th><th style="width:20%;">安装版本</th><th style="width:15%;">设备型号</th><th style="width:15%;">使用人</th>
+				<th style="width:15%;">部门</th><th>操作</th></tr>
+		</table>
+	</div>
+	<div id="listDiv_" style="margin-top:1px;overflow: auto;">
+		<table style="line-height: 40px;width: 100%;min-width: 500px;" id='innerTable' name="appofdevice" cellpadding="0" cellspacing="0">
+			<#htmlList>
+		</table>
+	</div>
+	<div style='float:left;margin-top: 15px;display:block;border:0px ; height:25px;' id="Pagination"></div>	
+</div>
+<div title="提示" style="width:272px; height:106px;display:none;z-index: 9999;" id="confirmDialogForDeviceList">
+	<div id='content' style='margin:10px;height:20px;'>
+		  <div class="msg">
+		  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+		  </div>
+	</div>
+</div>
+</body>	
+<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.devicelist.js"></script>	
+</html>	

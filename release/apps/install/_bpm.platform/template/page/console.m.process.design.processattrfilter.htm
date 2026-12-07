@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<title>属性过滤</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css"/>
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var sessionId = "<#sid>";
+		var filterScheme = <#filterScheme>;
+		var renderDom = {
+			baseDatas: { //后台加属性需要维护
+				"processTabs": {
+					"name": "流程属性标签",
+					"props": [
+						//{"key":"toolbar-start","name":"常规设置"},
+						{"key": "toolbar-startup", "name": "启动设置"}, {"key": "toolbar-data", "name": "流程变量"}, {"key": "toolbar-signal", "name": "信号"}, {"key": "toolbar-message", "name": "消息"}, {"key": "toolbar-dataview", "name": "数据触发器"}, {"key": "toolbar-view", "name": "事件触发器"}, {"key": "toolbar-extendAttr", "name": "扩展属性"}, {"key": "toolbar-template", "name": "模版"}]
+				},
+				"processProps": {
+					"name": "流程属性",
+					"props": [
+						//{"key": "processName", "name": "流程名称"},
+						//{"key": "versionNo", "name": "版本号"},
+						{"key": "categoryName", "name": "模型分类"}, {"key": "processLevelType", "name": "流程级别"}, {"key": "isSecurityLayer", "name": "启用保密级别"}, {"key": "accessSecurityType", "name": "加固表单访问"},
+						//{"key": "processAdministrator", "name": "流程管理员"},
+						{"key": "isDraftRemove", "name": "作废"}, {"key": "isCancelTask", "name": "收回"},
+						//{"key": "isWorklistPopMini", "name": "显示迷你窗口"},
+						//{"key": "shortMessageNotifyTemplate", "name": "短信催办模板"},
+						{"key": "isTransferPriority", "name": "传递"}, {"key": "isCancelProcess", "name": "撤销"},
+						//{"key": "cancelProcessExclusiveActivitiesInput", "name": "不允许撤销节点"},
+						//{"key": "isResetLostHistory", "name": "撤销历史审批记录"},
+						{"key": "trackTag", "name": "跟踪"}, {"key": "isTrackForm", "name": "跟踪图查看表单"}, {"key": "trackDiagramType", "name": "跟踪图风格样式"}, {"key": "mailNotifyTemplate", "name": "催办"}, {"key": "taskOpenType", "name": "链接"}, {"key": "processPerformance", "name": "流程期限"}, {"key": "appInfo", "name": "应用信息"}, {"key": "devOpsInfoField", "name": "DevOps"}, {"key": "historyField", "name": "最近修改"}
+						, {"key": "mobileStart", "name": "手机启动"}
+					]
+				},
+				"userTaskTabs": {
+					"name": "人工任务标签",
+					"props": [
+						//{"key":"toolbar-start","name":"基本属性"},
+						{"key": "toolbar-view","r":true, "name": "参与者"}, {"key": "toolbar-data", "name": "表单应用"}, {"key": "toolbar-event", "name": "事件触发器"}, {"key": "toolbar-monitoring", "name": "时限"}, {"key": "toolbar-notifyPolicy", "name": "通知"}, {"key": "toolbar-extendAttr", "name": "扩展属性"}]
+				},
+				"userTaskProps": {
+					"name": "人工任务属性",
+					"props": [
+						//{"key": "name", "name": "节点名称"},
+						{"key": "no", "name": "序号"}, {"key": "toolbar-button", "name": "自定义按钮"}, {"key": "isTraceOpinion", "name": "显示审批记录"},
+						//{"key": "completeButtonLabel", "name": "办理按钮名称"},
+						{"key": "customUniqueId", "name": "自定义ID"},
+						//{"key": "isCCTask", "name": "允许传阅"},
+						{"key": "ccTaskButtonLabel", "name": "传阅按钮名称"},
+						//{"key": "isBatchComplete", "name": "允许批量办理任务"}, {"key": "isDelegateTask", "name": "允许任务转办"},
+						{"key": "delegateTaskButtonLabel", "name": "转办按钮名称"},
+						//{"key": "isSupplyUnusualTransfer", "name": "允许特事特批"},
+						{"key": "emailNotifyType", "name": "任务通知"},
+						//{"key": "emailNotifyTemplate", "name": "邮件通知模板"},
+						//{"key": "isShortMessageNotify", "name": "任务到达短信提醒"},
+						// {"key": "notifyMessageTpl", "name": "通知内容模版"},
+						{"key": "isPrintForm", "name": "打印"}, {"key": "printFormMaxTimes", "name": "打印次数限制"}, {"key": "printConfigSel", "name": "指定打印模板"}, {"key": "printPageSize", "name": "打印页面宽度"}, {"key": "printCommentControl", "name": "审批记录控制"}, {"key": "commentAll", "name": "审核菜单"},
+						//{"key":"isSupplyComment","name":"提供人工审核菜单"},{"key":"commentPosition","name":"审核菜单显示位置"},{"key":"opinionOption","name":"审批留言"},
+						// {"key":"isDynamicTask","name":"动态活动节点"},,{"key":"dynamicControlTable","name":"动态控制"},{"key":"sequentials","name":"多例控制"},
+						{"key": "dynamicBehaviorType1", "name": "会签"}, {"key": "dynamicBehaviorType2", "name": "加签"}, {"key": "dynamicBehaviorType0", "name": "阅办"}, {"key": "dynamicBehaviorType3", "name": "协同"},
+						{"key": "isCommentsLib", "name": "启用常用审批意见"}, {"key": "commentsLibFilterCombox", "name": "可选范围"}, {"key": "commentsCycleCoverRule", "name": "意见往复覆盖规则"}, {"key": "isDynamicJump", "name": "可自由跳转至"}, {"key": "activityPerformance", "name": "任务期限"}, {"key": "KMSAppDiv", "name": "表单归档"}]
+				}
+			},
+			readonlyBaseDatas: { //后台加属性需要维护
+				// "userTaskTabs": {
+				// 	"name": "人工任务标签",
+				// 	"props": [
+				// 		//{"key":"toolbar-start","name":"基本属性"},
+				// 		{"key": "toolbar-view", "name": "参与者"}
+				// 		]
+				// },
+				"userTaskProps": {
+					"name": "人工任务属性-参与者",
+					"props": [
+						//{"key": "name", "name": "节点名称"},
+						{"key": "routeScheme", "name": "路由方案"}
+					]
+				}
+			},
+			init: function () {
+				this.refreshTable();
+			},
+			refreshTable: function () {
+				this.filterScheme = filterScheme;
+				$("#filterScheme-container-body").html("");
+				this.buildSchemeTbody();
+			},
+			buildSchemeTbody: function () {
+				var html = [];
+				html.push("\t\t<table class=\"table awsui-table-striped table-container awsui-table-hover\" style=\"width: 100%;\">\n");
+				html.push("\t\t\t<colgroup>\n");
+				html.push("\t\t\t\t<col style=\"width: 80px;\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: calc(55% - 180px);\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: 25%\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: 100px\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: 20%\"/>\n");
+				html.push("\t\t\t</colgroup>\n");
+				html.push("\t\t\t<tbody>\n");
+				var i = 0;
+				for (var s in this.filterScheme) {
+					var fs = this.filterScheme[s];
+					html.push("\t\t\t\t<tr id='" + fs.id + "_schemeTr_id'>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\">" + (i + 1) + "</td>\n");
+					html.push("\t\t\t\t\t<td><span style='cursor: pointer; color: #2196F3;' onclick=\"renderDom.createrOrEdit({'id':'" + fs.id + "','type':'" + fs.type + "'})\">" + fs.name + "</span></td>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\">" + fs.id + "</td>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\">", fs.type == "readonly" ? "只读策略" : "隐藏策略", "</td>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\"><i class=\"awsui-iconfont\" style='color:red;font-size: 16px;' onclick=\"renderDom.remove('" + fs.id + "')\">&#xe61c;</i></td>\n");
+					html.push("\t\t\t\t</tr>\n");
+					i++;
+				}
+				html.push("\t\t\t</tbody>\n");
+				html.push("\t\t</table>");
+				$("#filterScheme-container-body").append(html.join(""));
+			},
+			createrOrEdit: function (obj) {
+				var type = "hide";
+				if(typeof obj  == "string"){
+					type = obj;
+					obj = null;
+				}
+				obj = obj ? filterScheme[obj.id] : {"id": "", "name": "", "type":type, "datas": []};
+				this.initProps(obj);
+				this.open(obj);
+			},
+			initProps: function (obj) {
+				$("#filter-container-body").html("")
+				this.initSchemeInput(obj);
+				var bData = obj.type == "readonly" ? this.readonlyBaseDatas : this.baseDatas;
+				for (var s in bData) {
+					this.buildTbody(s, obj,bData[s]);
+				}
+				this.bindEvent();
+			},
+			open: function (obj) {
+				var ww = $(window).width();
+				var wh = $(window).height();
+				var that = this;
+				$('#showProp').dialog({
+					width: ww * 0.9,
+					height: wh * 0.8,
+					title: obj.name + "方案",
+					buttons: [{
+						text: "保存",
+						cls: 'green',
+						handler: function () {
+							that.save();
+						}
+					}],
+					onClose: function () {
+						$("body").css("overflow", "auto");
+					}
+				});
+				$("body").css("overflow", "hidden");
+				$("#filter-container-body").height($(".awsui-dialog .dlg-content").height() - $("#filter-container-head").outerHeight() - 16);
+			},
+			initSchemeInput: function (obj) {
+				$("#id").val(obj.id);
+				$("#schemeName").val(obj.name);
+				$("#schemeTypeName").text(obj.type  == "readonly" ? "只读策略" : "隐藏策略");
+				$("#schemeType").val(obj.type);
+				if (obj.id != "") {
+					$("#id").attr("disabled", true);
+				} else {
+					$("#id").attr("disabled", false);
+				}
+			},
+			buildTbody: function (s, obj,data) {
+				var props = data.props;
+				var html = [];
+				html.push("\t\t<div class=\"fl\">" + data.name + "</div>\n");
+				html.push("\t\t<table class=\"table awsui-table-striped table-container awsui-table-hover\" style=\"width: 100%;\">\n");
+				html.push("\t\t\t<colgroup>\n");
+				html.push("\t\t\t\t<col style=\"width: 80px;\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: calc(80% - 80px);\"/>\n");
+				html.push("\t\t\t\t<col style=\"width: 20%\"/>\n");
+				html.push("\t\t\t</colgroup>\n");
+				html.push("\t\t\t<tbody  name=\"tbodyClick\">\n");
+				for (var i = 0, size_i = props.length; i < size_i; i++) {
+					var prop = props[i];
+					html.push("\t\t\t\t<tr>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\">" + (i + 1) + "</td>\n");
+					html.push("\t\t\t\t\t<td>" + prop.name + "</td>\n");
+					html.push("\t\t\t\t\t<td style=\"text-align:center;\"><input name=\"switch\" bigType='" + s + "' key=\"" + prop.key + "\" " + this.isCheck(prop.key, s, obj) + " type=\"checkbox\"/></td>\n");
+					html.push("\t\t\t\t</tr>\n");
+				}
+				html.push("\t\t\t</tbody>\n");
+				html.push("\t\t</table>");
+				$("#filter-container-body").append(html.join(""));
+			},
+			isCheck: function (baseKey, bigType, obj) {
+				if (obj != null) {
+					var hideProps = obj.datas[bigType];
+					return hideProps != null && $.inArray(baseKey, hideProps) > -1 ? "" : "checked";
+				}
+				return true;
+			},
+			bindEvent: function () {
+				var type = $("#schemeType").val();
+				$("input[name=switch]").each(function () {
+					var btn = $(this).switchButton({
+						showtextflag: true,//显示文字
+						color: '#5FB878',//开背景色
+						secondaryColor: '#f5f5f5',//关背景色
+						jackColor: '#FFFFFF',//按钮色
+						onColor: '#fff', //开字体颜色
+						offColor: '#000',//关字体颜色
+						ontext: type  == "readonly" ? "编辑" : "显示",//开显示文字
+						offtext: type  == "readonly" ? "只读"  : "隐藏",//关显示文字
+						swwidth: 70,//宽度
+						swheight: 22,//高度
+						fontSize: 13//字体大小
+					});
+					$(this).data("btn", btn);
+				});
+				$("tbody[name=tbodyClick] tr").click(function (evt) {
+					if ($(evt.target).is(".switchery") || $(evt.target).parent().is(".switchery")) {
+						return;
+					}
+					var input = $(this).find("input[name=switch]");
+					var btn = $(this).find("input[name=switch]").data("btn");
+					btn.changeStatus(!input.prop("checked"));
+				});
+			},
+			save: function () {
+				var schemeDatas = this.getData();
+				if (schemeDatas == false) {
+					return;
+				}
+				this.postData(schemeDatas, function () {
+					setTimeout(function () {
+						$.simpleAlert("保存成功", "ok", 2000);
+					}, 1);
+					$('#showProp').dialog('close');
+				})
+			},
+			remove: function (id) {
+				var that = this;
+				$.confirm({
+					title: "提示",
+					content: "确定要删除此方案吗？",
+					model: true,
+					onConfirm: function () {
+						delete filterScheme[id];
+						that.postData(filterScheme, function () {
+							$.simpleAlert("删除成功", "ok", 2000);
+							$("#_schemeTr_id").remove();
+						});
+					}
+				});
+			},
+			postData: function (datas, callback) {
+				var params = {
+					cmd: "CONSOLE_M_PROCESS_ATTRIBUTE_FILTER_DATA_SAVE",
+					sid: sessionId,
+					data: JSON.stringify(datas)
+				}
+				var that = this;
+				var p = {
+					type: "POST",
+					url: "./jd",
+					data: params,
+					dataType: "json",
+					alert: false,
+					success: function (r) {
+						if (r.result == "ok") {
+							filterScheme = datas;
+							if (callback) {
+								callback();
+							}
+							that.refreshTable();
+						}
+					}
+				}
+				awsui.ajax.request(p);
+			},
+			getData: function () {
+				var datas = {};
+				$("input[name=switch]").each(function () {
+					if ($(this).prop("checked")) {
+						return true;
+					}
+					var bigType = $(this).attr("bigType");
+					var key = $(this).attr("key");
+					if (datas[bigType]) {
+						datas[bigType].push(key);
+					} else {
+						datas[bigType] = [key];
+					}
+				});
+				var id = $("#id").val(), name = $("#schemeName").val();
+				if ($.trim(id) == "") {
+					$.simpleAlert("唯一标识不允许为空", "info", 2000);
+					return false;
+				}
+				if (!$("#id").prop("disabled") && filterScheme[id] != null) {
+					$.simpleAlert("唯一标识不允许重复", "info", 2000);
+					return false;
+				}
+				if ($.trim(name) == "") {
+					$.simpleAlert("方案名称不允许为空", "info", 2000);
+					return false;
+				}
+				var newScheme = $.extend({}, filterScheme, true);
+				newScheme[id] = {
+					id: id,
+					name: name,
+					type : $("#schemeType").val(),
+					datas: datas
+				}
+				return newScheme;
+			}
+		}
+		$(document).ready(function () {
+			renderDom.init();
+		});
+	</script>
+</head>
+<body>
+<div id="toolbar" style="display:flex;">
+	<button type="button" class="awsui-btn" onclick="renderDom.createrOrEdit()">添加隐藏方案</button>
+	<button type="button" class="awsui-btn" onclick="renderDom.createrOrEdit('readonly')">添加只读方案</button>
+	<i class="awsui-iconfont" style="align-self: center;cursor: default;" title="隐藏方案优先级大于只读方案" style='font-size: 16px;'>&#xe619;</i>
+</div>
+<div id="filterScheme-container">
+	<div id="filterScheme-container-head">
+		<table class="table table-thin table-container">
+			<colgroup>
+				<col style="width: 80px;"/>
+				<col style="text-align:left;width: calc(55% - 180px);"/>
+				<col style="width: 25%"/>
+				<col style="width: 100px"/>
+				<col style="width: 20%"/>
+			</colgroup>
+			<tbody>
+			<tr>
+				<th>序号</th>
+				<th style="text-align:left;">名称</th>
+				<th>唯一标识</th>
+				<th >策略类型</th>
+				<th>操作</th>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="filterScheme-container-body"></div>
+</div>
+
+<div id="showProp" style="display:none;">
+	<div id="filter-container">
+		<div id="filter-container-head">
+			<div class="awsui-container-fluid" style="margin-top: 10px;">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">唯一标识</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<span class="required"><input type="text" class="awsui-input" id="id" placeholder="请确保唯一性"></span>
+					</div>
+				</div>
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">方案名称</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<span class="required"><input type="text" class="awsui-input" id="schemeName"></span>
+					</div>
+				</div>
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">策略类型</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<span id="schemeTypeName">schemeTypeName</span>
+						<input type="hidden"  id="schemeType">
+					</div>
+				</div>
+			</div>
+			<table id="table-head" class="table table-thin table-container">
+				<colgroup>
+					<col style="width: 90px;"/>
+					<col style="text-align:left;width: calc(80% - 90px);"/>
+					<col style="width: 20%"/>
+				</colgroup>
+				<tbody id="containerthead">
+				<tr>
+					<th>序号</th>
+					<th style="text-align:left;">名称</th>
+					<th>操作</th>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+		<div id="filter-container-body" style="overflow: auto;"></div>
+	</div>
+</div>
+<style>
+	.fl {
+		padding: 6px 0px 6px 13px;
+		font-size: 15px;
+		font-weight: 500;
+		color: #2196F3;
+	}
+
+	.awsui-table-hover > tbody > tr:hover > td, .awsui-table-hover > tbody > tr:hover > th {
+		background-color: #daedfe;
+		cursor: pointer;
+	}
+
+	#toolbar {
+		padding: 7px;
+		position: fixed;
+		background-color: white;
+		width: 100%;
+	}
+
+	#filterScheme-container {
+		padding-top: 43px;
+	}
+
+	.awsui-dialog .dlg-content {
+		overflow: auto;
+	}
+</style>
+</body>
+
+</html>

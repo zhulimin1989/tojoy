@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 正在执行统计 = "<I18N#正在执行统计>";
+		var 流程实例 = "<I18N#流程实例>";
+		var 不包含DW数据 = "<I18N#不包含DW数据>";
+		var 流程实例数 = "<I18N#流程实例数>";
+		var 活动 = "<I18N#活动>";
+		var 挂起 = "<I18N#挂起>";
+		var 结束 = "<I18N#结束>";
+		var 终止 = "<I18N#终止>";
+		var 取消 = "<I18N#取消>";
+		var 出错 = "<I18N#出错>";
+		var 完成 = "<I18N#完成>";
+		var 补偿 = "<I18N#补偿>";
+		var 删除 = "<I18N#删除>";
+		var 无执行人 = "<I18N#无执行人>";
+		var 任务实例数 = "<I18N#任务实例数>";
+		var 不显示DW = "<I18N#不显示DW>";
+	</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/aws.chart.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/prm/console.prm.home.js'></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.home.css'/>
+	<script type="text/javascript">
+		var isStatShowDW = <#isStatShowDW>;
+	</script>
+</head>
+<body onresize="resizeWin()">
+<div id="activeOverviewPanel" style="min-width: 650px">
+	<div id="panel-processinfo" class="panel p-radius p-shadow" >
+		<table width="100%" border="0" cellpadding="0" cellspacing="5" >
+			<!-- <tr>
+				<td colspan="2" style="text-align: center"><span id="processBarTitle" style="font-size: 15px;"><I18N#流程库></span></td>
+			</tr> -->
+			<tr>
+				<td width="38%"﻿ style="padding: 0px 0px 0px 0px;">
+					<table id="processInstTable" cellspacing="0" class="p-radius" style="table-layout: fixed">
+						<col width="81"/>
+						<col />
+						<tr>
+							<th height="16" colspan="2" scope="col" id="processInstTH"><I18N#流程实例></th>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#活动></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#挂起></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#结束></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#终止></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#取消></td>
+							<td class="row countS"></td>
+						</tr>
+					</table></td>
+				<td>
+					<div id="processInstBar" class="awsui-chart" style="min-height:130px; border: 1px solid rgb(221, 221, 221);">
+						<div class="awsui-chart-main"></div>
+					</div></td>
+			</tr>
+		</table>
+	</div>
+	<div id="panel-taskinfo" class="panel p-radius p-shadow" >
+		<table width="100%" border="0" cellpadding="0" cellspacing="5">
+			<!-- <tr>
+				<td colspan="2" style="text-align: center"><span id="taskBarTitle" style="font-size: 15px;"><I18N#流程库></span></td>
+			</tr> -->
+			<tr>
+				<td width="38%" style="padding: 0px 0px 0px 0px;">
+					<table id="taskInstTable" cellspacing="0" class="p-radius" style="table-layout: fixed">
+						<colgroup>
+							<col width="88" >
+							<col style="width:50%">
+							<col width="82" >
+							<col style="width:50%">
+						</colgroup>
+						<tr>
+							<th height="16" colspan="4" scope="col"><I18N#任务实例> </th>
+						</tr>
+						<tr>
+							<td height="16" class="row" style="min-width: 68px"><I18N#活动></td>
+							<td class="row countS"></td>
+							<td height="16" class="row" style="min-width: 68px"><I18N#取消></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#挂起></td>
+							<td class="row countS"></td>
+							<td height="16" class="row"><I18N#补偿></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#出错></td>
+							<td class="row countS"></td>
+							<td height="16" class="row"><I18N#删除></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row"><I18N#完成></td>
+							<td class="row countS"></td>
+							<td height="16" class="row"><I18N#终止></td>
+							<td class="row countS"></td>
+						</tr>
+						<tr>
+							<td height="16" class="row" style="color:red;" ><I18N#无执行人></td>
+							<td class="row countS" colspan="3" style="color:red;"></td>
+						</tr>
+					</table></td>
+				<td >
+					<div id="taskInstBar" class="awsui-chart" style="min-height:130px;border: 1px solid rgb(221, 221, 221);">
+						<div class="awsui-chart-main"></div>
+					</div></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<#sid>
+<input type="hidden" id="treeNodeId" value=""/>
+<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+</body>
+</html>

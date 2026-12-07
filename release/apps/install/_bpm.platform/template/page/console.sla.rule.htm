@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/sla/sla.css'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.rule.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.rule.notification.js"></script>
+
+		<script>
+			var NAV_NOW = "AlarmConf";
+		</script>
+		<style type="text/css">
+		    body{background-color: #2f343b;}
+			table {border-spacing: 3px;border-collapse: separate;}
+			td {padding: 3px;}
+			.alarmArea{background-color: #DBDFDF;padding-left:10px;	}
+			.alarmArea:not(:first-child) {margin-top:6px;}
+			.sla-title-left{font-size: 15px;float:left;}
+			.sla-title-right{font-size: 15px;float:right;}
+			.rule-title-left{font-size: 13px;float:left;}
+			.rule-title-right{font-size: 13px;float:right;}
+			.rule-item td{font-weight: bold;}
+			.svstyle{margin-right:10px;margin-top:10px;}
+			.email{width:180px;}
+			.vcls{width:75px;}
+		</style>
+</head>
+	<body style="overflow:hidden;">
+		<table style='width:100%;'>
+			<tr>
+				<td><#navtree></td>
+				<td style="width:100%;vertical-align: top;padding-left:37px;padding-top:28px;padding-right:34px;">
+					<table style="width:100%;">
+					 	<tr>
+					 		<td>
+					 		<div class="sla-header-panel" style="height:40px;">
+					 			<div class="sla-title-left" style="color:#ffffff">规则设置</div>
+					 			<div class="sla-title-right svstyle" style="color:#ffffff">SLA服务总开关&nbsp;&nbsp;<input id='slaservice' type="checkbox" class="switch" <#isSLA>></div>
+					 		</div>
+					 		<div style="clear: both;"></div>
+							<hr style="display:none;" />
+								<div class="sla-content-panel" style="overflow-y:auto;">
+									<#list>
+								</div>
+					 		</td>
+					 	</tr>
+					</table>
+		</td></tr></table>
+
+		<div title="SLA通知列表"   id="sla-notification-dlg" style="display:none;z-index:151;">
+			<div id="sla-notification-dlg-content" style="padding-top: 10px; height: 300px; overflow:hidden;">
+				<form id="notificationForm"  method="post" name="notificationForm">
+
+
+					<table class="awsui-ux">
+						<tbody>
+						<!--<tr class="eventshowcls">
+							<td colspan="2" class="awsui-ux-title" align="left">通知模板</td>
+						</tr>-->
+						 <tr class="eventshowcls">
+							<td    align="left">
+								<select id="notificationListSel">
+								</select>
+
+							</td>
+						</tr>
+						</tbody>
+						<tbody style="height:250px;overflow-y:auto;">
+						<tr class="eventshowcls">
+							<td class="" cellspacing="0" cellpadding="0">
+								<div class="sla-template-panel" style="height:245px;overflow-y:auto;">
+									<div class="mailTplPanel jobNoticeTemplatePanel"> </div>
+									<div class="smsTplPanel jobNoticeTemplatePanel"> </div>
+									<div class="wechatTplPanel jobNoticeTemplatePanel"> </div>
+									<div class="dingTplPanel jobNoticeTemplatePanel"> </div>
+									<div class="feishuTplPanel jobNoticeTemplatePanel"> </div>
+									<div class="job-notice-template-desc">以上模板根据系统通知列表支持的类型自动给出</div>
+								</div>
+							</td>
+
+						</tr>
+						</tbody>
+					</table>
+					<input type="hidden"  name="notificationList" id="notificationList" value=""/>
+					<input type="hidden"  name="notificationTemplate"  id="notificationTemplate" value=""/>
+				</form>
+			</div>
+		</div>
+
+	<#sid>
+	<input type=hidden name=cmd>
+	</body>
+</html>

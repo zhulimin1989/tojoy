@@ -1,0 +1,1 @@
+(function(a){a.getRelativePos=function(d,c,e){var b=e.offset();if(b==null){b={left:0,top:0}}return{x:d-b.left+e.scrollLeft(),y:c-b.top+e.scrollTop()}}})(jQuery);Number.prototype.toScale=function(){return this*Designer.config.scale};Number.prototype.restoreScale=function(){return this/Designer.config.scale};

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0, user-scalable=no, width=device-width">
+		<title>批量办理任务</title>
+        <link rel="stylesheet" href="../commons/css/font/iconfont.css"/>
+        <link rel="stylesheet" href="../commons/css/awsui.css"/>
+		<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/mui.min.css">
+		<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/iconfont.css">
+		<!-- AWS UI -->
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.mobile.list.css">
+		<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.mobile.h5.list.css">
+		<script type='text/javascript' src='../commons/js/aws.mobile.api.js'></script>
+		<script>
+            var formRuntimeParam = <#formRuntimeParam>;
+            var isMobile = <#isMobile>;
+            var 文件名 = "<I18N#文件名>";
+            var 大小 = "<I18N#大小>";
+            var 上传人 = "<I18N#上传人>";
+            var 上传时间 = "<I18N#上传时间>";
+            var 操作 = "<I18N#操作>";
+            var 提示 = "<I18N#提示>";
+            var 确定要删除吗 = "<I18N#确定要删除吗>";
+            var 对不起无可批量办理的任务 = "<I18N#对不起无可批量办理的任务>";
+            var 正在办理 = "<I18N#正在办理>";
+            var 办理成功 = "<I18N#办理成功>";
+            var 办理完成 = "<I18N#办理完成>";
+            var 批量处理完成 = "<I18N#批量处理完成>";
+            var 请选择审核菜单 = "<I18N#请选择审核菜单>";
+            var 意见留言 = "<I18N#意见留言>";
+            var 不允许为空 = "<I18N#不允许为空>";
+            var 意见留言不允许超过 = "<I18N#意见留言不允许超过>";
+            var 字 = "<I18N#字>";
+            var 请为审核意见上传附件 = "<I18N#请为审核意见上传附件>";
+            var 请选择审批意见 = "<I18N#请选择审批意见>";
+            var 输入关键词模糊搜索 = "<I18N#输入关键词模糊搜索>";
+            var 关闭 = "<I18N#关闭>";
+		</script>
+         <style>
+			 .mui-table-view-cell:after{
+				 background-color: #e6e6e6 !important;
+				 right:11px;
+			 }
+			 span.icon-yiban-changtai.iconfont.mui-icon{
+				 font-size: 30px !important;
+				 left:-4px;
+				 top: 2px;
+			 }
+			 .mui-bar.mui-bar-tab{
+				 height:54px !important;
+			 }
+			 .mui-bar-tab .mui-tab-item .mui-icon~.mui-tab-label{
+				 font-size: 10px !important;
+			 }
+			 .mui-table-view:before{
+				 background-color: #fff;
+			 }
+			 a{
+				 color:#8a8a8a !important;
+			 }
+            .taskDiv{
+                border: 1px solid #E2E2E2;
+                margin-bottom: 10px;
+                margin-left: 10px;
+                margin-top: 10px;
+                margin-right: 10px;
+            }
+             .batch_title{
+                 font-size: 15px;
+                 line-height: 40px;
+                 padding-left: 12px;
+                 padding-top: 5px;
+                 text-align: left;
+             }
+             .batch_msg_but{
+                 height: 35px;
+             }
+             .batch_msg{
+                 border: 1px solid #E2E2E2;
+                 margin-left: 10px;
+                 margin-right: 10px;
+             }
+             .batch_msg_but >button{
+                 color: #0a8cd2;
+             }
+             .bact_check_menu{
+                 margin-top: -10px;
+             }
+            .close_form{
+               cursor:pointer;
+            }
+			 .required:before {
+				 margin-top: 5px;
+			 }
+		 </style>
+	</head>
+	<body>
+
+		<div class='headDiv'>
+			<div  class='homeIconDiv'>
+				<img id='home-icon' src='../apps/com.actionsoft.apps.workbench/img/index/homeicon.png' class='work-list-home'>
+			</div>
+			<div id="rightBtn" style="align-self: center;margin-left: auto;white-space: nowrap;">
+				<div id='batchComplete'>办理</div>
+			</div>
+		</div>
+        <div id="open_form_div"  style="position: absolute; bottom: 0px;  left: 0px;  display: none; width: 100%; height: 100%; z-index: 777;">
+            <div>
+                <div style="height: 42px; background-color: #fff;" ><span class="close_form"><i class="awsui-iconfont">&#59134;</i></span></div>
+            </div>
+            <iframe id="open_form_div_frame" name="open_form_div_frame" src="../commons/wait.htm" frameborder="0" width="100%" height="100%"></iframe>
+        </div>
+
+		<div id="transact_div" class="transact-container" style="position: absolute; bottom: 0px;  left: 0px;  display: none; width: 100%; height: 248px; z-index: 777;background: white;">
+			<div class="transactTitle" style="background-color: #fff;padding: 6px 9px;display: flex;">
+				<div class="batch_content" style="width: calc(100% - 26px);display: inline-block;overflow: hidden; text-overflow: ellipsis;white-space: nowrap;"><span><I18N#正在办理></span></div>
+				<div style="display: inline-block;margin-left: auto;background-color: #fff;" ><span class="close_form" onclick='cancelExecute()'><i class="awsui-iconfont">&#59134;</i></span></div>
+			</div>
+			<iframe id="dialog_toolbar_extend_btn_action_page_frame_mobile" name="dialog_toolbar_extend_btn_action_page_frame_mobile" src="../commons/wait.htm" frameborder="0" width="100%" ></iframe>
+		</div>
+        <div id="boItemNameSearch_div" class="mui-search-div"></div>
+		<div class="mui-content">
+			<div id="dataList" class="mui-content mui-scroll-wrapper" style="bottom:4px">
+				<div class="nodata" style="text-align: center;height: 100%;width: 100%;padding-top:80px;display: none">
+					<span style="display: inline-block;width: 100%;text-align: center;margin-bottom: 10px;"><img src="../apps/com.actionsoft.apps.workbench/img/nodata.svg"></span>
+					<span style="display: inline-block;width: 100%;text-align: center;color: #999"><I18N#暂无数据></span>
+				</div>
+				<div class="mui-scroll">
+					<!--数据列表-->
+					<ul class="mui-table-view mui-table-view-chevron batch-content" style="padding-bottom: 5px;">
+						<#listHtml>
+					</ul>
+				</div>
+			</div>
+		</div>
+
+
+		<input type="hidden" id="sid" name="sid" value='<#sid>'>
+        <input type="hidden" id="isMobile" name="isMobile" value='true'>
+		<input type="hidden" id="listType" name="listType" value='<#listType>'>
+		<input type="hidden" id="deviceType" name="deviceType" value='<#deviceType>'>
+	</body>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/mui/js/mui.min.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.mobile.h5.batch.js"></script>
+	<script>
+		mui.init({
+			swipeBack:true //启用右滑关闭功能
+		});
+
+	</script>
+</html>

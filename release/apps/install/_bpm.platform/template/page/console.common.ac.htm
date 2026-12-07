@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+ var 提示 = "<I18N#提示>";
+ var 确认要移走这个权限吗 = "<I18N#确定要移走这个权限吗？>";
+ var aws_portal_请填写检索信息 = "<I18N#请填写检索信息>";
+ var aws_portal_请首先在目录树中勾选要授权的对象再点击此按钮 = "<I18N#请首先在目录树中勾选要授权的对象再点击此按钮>";
+ var aws_portal_请选择角色 = "<I18N#请选择角色>";
+ var datas = <#treeList>;
+ var roleDatas = <#roleTreeDatas>;
+ var assignmentType = <#assignmentType>;
+ var isRead = <#isRead>;
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.common.ac.js"></script>
+<style type="text/css">
+.x-tree-node-department{background:transparent url(../apps/_bpm.platform/img/model/org-1.gif) no-repeat!important;}
+.x-tree-node-user{background:transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat!important;}
+.x-tree-node-manager{background:transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat!important;}	
+.x-tree-node-root{background:transparent url(../apps/_bpm.platform/img/model/homepage.gif) no-repeat!important;}
+.x-tree-node-role{background:transparent url(../apps/_bpm.platform/img/model/mans.gif) no-repeat!important;}
+.x-tree-node-roleGroup{background:transparent url(../apps/_bpm.platform/img/model/folder.gif) no-repeat!important;}
+.x-tree-node-team{background:transparent url(../apps/_bpm.platform/img/model/mans.gif) no-repeat!important;}
+.x-tree-node-not{background:transparent url(../apps/_bpm.platform/img/model/bullet2.gif) no-repeat!important;}
+.root-file.roleGroup{background:transparent url(../apps/_bpm.platform/img/model/folder.gif) no-repeat!important;}
+.x-tree-node-company{background:transparent url(../apps/_bpm.platform/img/model/org.company.gif) no-repeat!important;}
+.active {	background-color: #eaecee;color: #005a9e;font-weight: bold;}
+.groupStyle:hover { background-color: #DCDCDC;}
+.groupStyle {  text-align: center;height: 40px;line-height: 40px;  padding-top: 5px;cursor: pointer; color: #666666;border-bottom-width: 1px;border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204);}
+.group{border-left-width: 1px;border-left-style: solid; border-left-color: rgb(204, 204, 204);border-right-width: 1px;border-right-style: solid; border-right-color: rgb(204, 204, 204)}
+</style>
+<title>权限</title></head>
+<body style="background:#FFF;overflow-x:hidden;">
+<form action="./w" method="post" name="frmMain">
+<table width="100%" border="0" cellpadding=3 cellspacing=0 style='padding-left:12px;padding-right:12px;'>
+     <tr>
+       <td id="securityType" colspan="3">
+	       <table width="100%" border="0" cellpadding=0 cellspacing=0>
+	         <tr>
+	       		<td width="80">
+	        	  <I18N#授权类型>
+	       	   </td>
+	       		<td id="acTypetd">
+			 	  <#acTypeList>
+	       	   </td>
+	       	 </tr>
+	       </table>
+	   </td>
+     </tr>
+	 
+     <tr>
+       <td id="securityList" colspan="3">         
+			<table class="table table-bordered table-condensed" border="1">   
+				<thead>
+				<tr>
+				  <th width="18%"><I18N#分配类型></th>
+				  <th width="49%"><I18N#名称></th>
+				  <th width="24%"><I18N#权限></th>  
+				  <th width="9%"><I18N#移走></th>
+				</tr>
+				</thead>
+				<tbody>
+					<#securityView>
+				</tbody>
+			</table>
+       </td>
+     </tr> 
+	          
+     <tr>
+       <td id="securityOpt" height="25" colspan="3">
+       	    <table border="0" cellpadding=0 cellspacing=0 width="100%">
+       	    	<tr>
+       	    		<td style='white-space: nowrap;width: 100%;'><input type="text" class="awsui-input" onkeypress="if(event.keyCode==13){return false;}" style='width:290px;height:16px;' name="search" id="buttonedit" placeholder='<I18N#模糊检索>' value='<#search>'></td>
+					<td style='white-space: nowrap;width: 100%;'> <#companyList></td>
+					<!--<td style='white-space: nowrap;'>&nbsp;<I18N#请选择授权方式>：</td>
+					<td style='white-space: nowrap;'><input id="rd1" class='awsui-radio' type=radio name=orgType value=0><label class="awsui-radio-label" for="rd1"><I18N#按组织结构></label></td>
+					<td style='white-space: nowrap;'><input id="rd2" class='awsui-radio' type=radio name=orgType value=1><label class="awsui-radio-label" for="rd2"><I18N#按角色></label></td>
+       	    	    <td style='white-space: nowrap;'><input id="rd3" class='awsui-radio' type=radio name=orgType value=2><label class="awsui-radio-label" for="rd3"><I18N#按群组></label></td>-->
+				</tr>
+       	    </table>       		
+       </td>	   
+     </tr>
+	 
+     <tr>
+     	<td style="width:80px;vertical-align: top;">
+     		<div class="group">
+     		    <div class='groupStyle' value='0' id='fisrtGroup' style="border-top-style: solid;border-top-width: 1px;border-top-color: rgb(204, 204, 204);"><I18N#组织></div>
+     		    <div class='groupStyle' value='1' style="<#roleDisplay>"><I18N#角色></div>	
+     		    <div class='groupStyle' value='2' style="border-bottom-style: solid;border-bottom-width: 1px;border-bottom-color: rgb(204, 204, 204);<#teamDisplay>"><I18N#群组></div>
+     		    <!-- <div class='groupStyle' value='3' style="border-bottom-style: solid;border-bottom-width: 1px;border-bottom-color: rgb(204, 204, 204);"><I18N#组织角色></div>  -->
+     		</div>
+     	</td>
+		<td height="100%;">
+			<ul id="AWSAddressTreeDiv" style='height:200px; width:500px;'></ul>
+		</td>
+		<td width="0">
+			<ul id="ROLETree"></ul>
+		</td>
+	</tr>	
+</table>
+
+<input type=hidden name=cmd value=""> 
+<#sid>
+<input type=hidden name=accessMode value='<#type>'> 
+<input type=hidden name=acOrgId value=''>
+<input type=hidden name=orgType value='<#assignmentType>'>
+<input type=hidden name=id>
+<input type=hidden name=type value='<#type>'>
+<#hiddenValue>
+
+</form>
+</body>
+</html>

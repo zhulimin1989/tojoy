@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 仅显示当前用户所在的开发小组中的用户 = "<I18N#仅显示当前用户所在的开发小组中的用户>";
+		var 请选择数据窗口模型 = "<I18N#请选择数据窗口模型>";
+		var 提示 = "<I18N#提示>";
+		var 确认要移交权限吗 = "<I18N#确认要移交权限吗>";
+		var 受管 = "<I18N#受管>";
+		var 不受管 = "<I18N#不受管>";
+		var 请选中要下载的模型 = "<I18N#请选中要下载的模型>";
+		var 下载模型文件 = "<I18N#下载模型文件>";
+		var 正在加载模型 = "<I18N#正在加载模型>";
+		var 正在上传数据窗口模型文件 = "<I18N#正在上传数据窗口模型文件>";
+		var 请选中要删除的数据窗口模型 = "<I18N#请选中要删除的数据窗口模型>";
+		var 确认要删除选中的数据窗口模型吗 = "<I18N#确认要删除选中的数据窗口模型吗>";
+		var 正在删除选中数据窗口模型请稍候 = "<I18N#正在删除选中数据窗口模型请稍候>";
+		var 上传模型错误请上传正确的模型 = "<I18N#上传模型错误请上传正确的模型>";
+		var 请选择或输入一个应用分类 = "<I18N#请选择或输入一个应用分类>";
+		var 另存 = "<I18N#另存>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 应用分类 = "<I18N#应用分类>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 不允许包含 = "<I18N#不允许包含>";
+		var 等字符 = "<I18N#等字符>";
+		var 数据窗口名称 = "<I18N#数据窗口名称>";
+		var 已存在 = "<I18N#已存在>";
+		var 正在保存 = "<I18N#正在保存>";
+		var 保存成功 = "<I18N#保存成功>";
+		var 删除成功 = "<I18N#删除成功>";
+		var 添加 = "<I18N#添加>";
+		var 关闭 = "<I18N#关闭>";
+		var 启动权限 = "<I18N#启动权限>";
+		var 增删权限 = "<I18N#增删权限>";
+	</script>
+	<title><I18N#数据报表设计></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.list.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<script type= "text/javascript">
+		var addtoolbar = "<#addtoolbar>";
+		var sid = "<#sid>";
+		var categoryName = "<#categoryName>";
+
+	</script>
+	<style type="text/css">
+		a {
+			text-decoration: none;
+		}
+		body {
+			margin: 0px;
+			padding: 0px;
+			overflow-x: hidden;
+		}
+		.show_menu{
+			display: inline-block;width: 100%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;
+		}
+		.aws_i18n_setting_holder_readonly{
+			background-color: #fff !important;
+		}
+	</style>
+	<style scoped>
+		#app {
+			height: 100%;
+		}
+
+		.el-message-box {
+			margin: 0 auto;
+		}
+	</style>
+	<script src="../commons/js/vue/vue@3.2.31/vue.global.prod.js"></script>
+	<script>
+		const settingParam = {
+			sessionId: "<#sessionId>",
+			appId: "<#appId>",
+			appName: "<#appName>",
+			categoryName: "<#categoryName>"
+		};
+		const axiosBaseUrl = "./";
+	</script>
+	<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+	<link rel="stylesheet" href="../commons/js/vue/element-plus/index.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.css"></link>
+</head>
+<body >
+<div id="app">
+</div>
+<script type="text/x-template" id="tempApp">
+	<model-list ref="ModelList" :modelTypes="modelTypes"
+				:buttonLists="buttonLists"
+				:buttonListsBottom="buttonListsBottom"
+				:tableInfos="tableInfos"
+				:detailsList="detailsList"
+				:detailTitle="detailTitle"
+				:menuList="menuList"
+				:modelId="modelId"
+				:axiosParams="axiosParams"
+				@methodsWords="methodsWords"
+				@getCheckData="getCheckData"
+				@getListObj="getListObj"
+				@updataDetailList="updataDetailList"
+				@menuItemClick="menuItemClick"
+				@updateTitleName="updateTitleName"
+				@getTableData="getTableData"
+				@categoryNameClick="categoryNameClick"
+				@groupClick="groupClick"
+				@popMenu="popMenu"
+				@imgClick="imgClick"
+				@setItemSec="setItemSec"
+				@groupNameEdit="groupNameEdit">
+	</model-list>
+</script>
+<!-- 引入组件库 -->
+<script src="../commons/js/vue/element-plus/ele.js"></script>
+<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+<script src="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.umd.min.js"></script>
+<script lang="ts">
+	const apps = {
+		template: "#tempApp",
+		data() {
+			return {
+				modelTypes: "BMDWCategory",
+				buttonLists: [ // 头部按钮组合
+					{name: "新建", type: "primary", methods: "addBtn"}
+				],
+				buttonListsBottom: [//底部按钮组合
+					{name: "删除", type: "danger", methods: "deleteBtn",groups:false},
+					{name: "另存为...", methods: "saveAsBut",groups:false,single:true}
+				],
+				tableInfos: [],
+				detailsList: {},
+				detailTitle: {},
+				checkData: [],
+				checkObj:[],
+				menuList: [
+					{
+						id: 2,
+						children: [
+							{
+								id: "saveBMDSItem",
+								label: "另存为...",
+								methods: 'saveAsItem'
+							}
+						]
+					},
+					{
+						id: 4,
+						children: [
+							{
+								id: "deleteBNDSItem",
+								label: "删除",
+								icon: "&#xe626;",
+								color:"#dc4f39",
+								methods: 'deleteModelItem'
+							}
+						]
+					}
+				],
+				menuItem: {},
+			};
+		},
+		methods: {
+			getListObj(obj){
+				this.checkObj = obj;
+			},
+			setItemSec(item){
+				if(item.dwType == 0) {
+					openStart(item.processDefId,item.dwType);
+				}else if(item.dwType == 1){
+					openStart(item.processDefId,item.dwType);
+				}
+			},
+			saveAsBut(){
+				saveAsBut(this.checkObj);
+			},
+			saveAsItem(){
+				saveAsBut([this.menuItem]);
+				this.$refs.ModelList.closeMenu();
+			},
+			getTableData(tableItem) {
+				this.detailsList = tableItem;
+				this.createDetail();
+			},
+			methodsWords(val) {
+				this[val.methods]();
+			},
+			getCheckData(val) {
+				this.checkData = val;
+			},
+			addBtn() {
+				parent.processCreateModel("BMDWCategory",  settingParam.categoryName, settingParam.appId);
+			},
+			deleteBtn() {
+				handerRemove(this.checkData);
+			},
+			deleteModelItem(){
+				var checkDatas = [this.menuItem.id]
+				handerRemove(checkDatas);
+				this.$refs.ModelList.closeMenu();
+			},
+			updataDetailList(data) {
+				this.detailsList = data;
+				this.createDetail();
+			},
+			//构建详细信息的list  示例：[{name: "组件数", infos: 123}]
+			createDetail() {
+				this.detailTitle = [{name: "模型ID", infos: this.detailsList.id}];
+				if(this.detailsList.dwType == 0){
+					this.detailTitle.push({name: "流程组ID", infos: this.detailsList.processGroupId});
+				}else if(this.detailsList.dwType == 1){
+					this.detailTitle.push({name: "数据方案ID", infos: this.detailsList.processDefId});
+				}
+			},
+			//按钮点击事件
+			menuItemClick(item) {
+				this.menuItem = item;
+			},
+			//menu触发的方法
+			doThings() {
+				console.log("点击了在新标签打开按钮", this.menuItem);
+			},
+			updateTitleName(titleName) {
+				updateDWTitleName(titleName,this.detailsList.id,settingParam.appId,this.detailsList.processGroupId)
+			},
+			//列表name点击事件
+			categoryNameClick(item) {
+				console.log(item)
+				createDataWindow(frmMain, item.processDefId, settingParam.categoryName, item.processGroupId, item.title);
+			},
+			//分组列表 运行点击事件
+			groupClick(item) {
+				console.log(item);
+			},
+			//触发popMenu自定义按钮自定义的方法
+			popMenu(methodsWords, data){
+				this[methodsWords]();
+			},
+			refreshCurrentList(){
+				this.$refs.ModelList.refreshBtn();
+			}
+		}
+	};
+	var dwApp = Vue.createApp(apps).use(ModelList).mount("#app");
+
+
+</script>
+<form action="./w" method="post" name="frmMain" id = "frmMain">
+	<div class="awsui-toolbar" style="width:99%">
+		<div class="awsui-btn-group">
+			<#addButton>
+			<#delButton>
+		</div>
+		<div class="awsui-btn-group">
+			<#saveAsButton>
+			<button id="openTest"  type="button" class="awsui-btn" onclick="openNewDataWindow();return false;" style="margin-right: 10px; display: none;">打开旧版界面（测试结束会删除）</button>
+
+			<!--<button id="saveAs" type="button" class="awsui-btn" onclick="saveAsBut();return false;" style="margin-right:10px;display: none;"><I18N#另存为></button>-->
+		</div>
+		<!--
+				<div style="float:right">
+					<input id="betaTest" type="checkbox" class="awsui-checkbox" name="fff"/> <label for="betaTest" style="color:red">新建时使用旧版（测试结束会删除）</label>
+				</div>
+				<button id="batchLicense" type="button" class="button" style=";margin-right:10px;"><I18N#批量授权></button>-->
+		<!--<button id="transfer" type="button" class="button"><I18N#授权移交></button>-->
+		<!--<span style='display: none;'><input type='text' class='addr' id='licenseAddr'/></span>-->
+		<!--<span style='display: none;'><input class='addr' type='text' id='transferAddr'/></span>-->
+	</div>
+	<table class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<table id="list" class="table table-bordered">
+					<tr>
+						<th width="3%"><I18N#序号></th>
+						<th width="3%"><input class="awsui-checkbox check-group" value="" type="checkbox" /></th>
+						<th width="64%" nowrap="nowrap"><I18N#数据窗口模型></th>
+						<th width="30%" nowrap="nowrap"><I18N#唯一标识></th>
+					</tr>
+					<#list>
+				</table></td>
+		</tr>
+		</tbody>
+	</table>
+
+	<div style="width:565px;display:none;" id="dialogSaveAs">
+		<div style="width: 503px;min-height: 200px;border: 1px solid #ccc;padding: 20px 30px;max-height: 330px;overflow: hidden;overflow-y: auto;">
+			<table>
+
+				<tr height="46">
+					<td width="100"><I18N#应用名称></td>
+					<td class="required"><select id="saveAsAppId"></select></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#模型分类></td>
+					<td class="required"><select id="saveAsCatogeryName"></select></td>
+				</tr>
+				<tr height="46">
+					<td width="100" ><I18N#数据窗口名称></td>
+					<td class="required">
+						<input name="saveAsDwTitle" type="text" class="awsui-textbox" id="saveAsDwTitle" placeholder="<I18N#数据窗口名称>"  style="box-sizing:border-box;height: 28px;width:370px;position: relative;"/></input></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#是否受管></td>
+					<td><input type="checkbox" name="ifManaged" id="ifManaged"></td>
+				</tr>
+			</table>
+			<div style="height: 30px;font-size: 15px;font-weight: 600;margin-top: 10px;"><I18N#关联菜单></div>
+			<table class="table table-bordered" id="navList">
+				<thead>
+				<tr>
+					<th style="width: 80%"><I18N#菜单名称></th>
+					<th><I18N#是否替换></th>
+				</tr>
+				</thead>
+				<tbody>
+				</tbody>
+
+			</table>
+
+		</div>
+	</div>
+	<div id="moduleACDialog" style="width:610px;height:435px;display:none" title='<I18N#增删权限>'>
+		<iframe id="startupFrame" style="width:100%;height:350px;border:0;"></iframe>
+	</div>
+	<input type="hidden" name="sid" id="sid" value="<#sid>">
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=title id="title" value="">
+	<input type=hidden name=reportDefId >
+	<input type=hidden name=processDefId  id=processDefId value='<#processDefId>'>
+	<input type=hidden name=processName>
+	<input type=hidden name=flowGroupNameTmp value=''>
+	<input type=hidden name=reportName >
+	<input type=hidden name=reportType>
+	<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+</form>
+</body>
+</html>

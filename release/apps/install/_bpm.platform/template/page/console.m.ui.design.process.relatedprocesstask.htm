@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件关联流程任务</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var dictList=<#dictList>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/process/relatedprocesstask/js/console.m.ui.design.process.relatedprocesstask.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+	</head>
+	<body style="overflow: hidden">
+		<form id='frmMain' name='frmMain'>
+			<table width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%">配置参数</td>
+						<td>
+							<textarea type="text" placeholder="可以填写流程版本Id，多个以逗号分割，不填默认显示当前用户有权限查看的所有关联流程任务" title="可以填写流程版本Id，多个以逗号分割，不填默认显示当前用户有权限查看的所有关联流程任务" id="versionId" name="versionId" class="awsui-textarea" style='width:97.7%;height:80px;'  value="">
+							</textarea>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%">包含任务</td>
+						<td>
+							<input class="awsui-checkbox" type="checkbox" id='ccTask' name="ccTask">
+							<label class="awsui-checkbox-label" for="ccTask">传阅</label>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%">
+							关联字典
+							<img style="top:-1px;position: relative;" src="../commons/img/help_16.png" style="cursor: help;" title="关联一个关系映射数据包含bindid，且作为模糊查询条件的网格字典，表单运行时选择一条关联流程任务，可以将该任务的BO数据依照网格字典的映射关系回填到当前表单，仅PC端有效"/>
+						</td>
+						<td>
+							<select id="dict"></select>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 100%;' colspan="2">
+							选择任务之后回调事件，开发人员可以在表单里实现如下JS函数
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 100%;' colspan="2">
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* 选中事件</font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boName BO表名</font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName 字段名</font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {JSONArray} jsonArrayVal 选择任务的JSON数组结构数据</font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onTaskSelectedEvent</span>(<span style="font-style: italic;">boName, boItemName, jsonArrayVal</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//事件处理代码</font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

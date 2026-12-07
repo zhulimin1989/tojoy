@@ -1,0 +1,912 @@
+<style>
+	.routeParamsTitle{
+		margin-top: 6px;
+		font-size: 12px;
+		color: #555555;
+	}
+	.routeParamsProp{
+		padding-top: 5px;
+	}
+	.actionsofttable input.txt{
+		box-sizing: border-box;
+	}
+</style>
+<div id="toolbar-view" class="toolbar-items-container" style="display: none;">
+	<form action="./w"  method="post" name="frmMain2" id="frmMain2">
+		<div class="console-warpper">
+			<div class="console-classify" propsTag="routeScheme">
+				<div class="console-type"><I18N#路由方案></div>
+				<div class="console-content" style="padding: 11px 16px;box-sizing: border-box;">
+					<div id="routeGroups" class="awsui-btn-group" style="margin-bottom: 5px;"><#routeTypeSelect></div>
+					<select id='routeTypetemp' style='width: 100%;' class='' name='routeTypetemp' onchange='showByValue(this.value)'> </select>
+					<div id="routeErrorMsg" style="display:none;font-size: 13px;margin-top: 3px;">路由[<span></span>]不存在，请检查配置。</div>
+					<div style="padding-top: 5px;color:#c6c6c6;font-size: 12px;">
+						<label id='description'></label>
+					</div>
+					<div class='actionsofttable' id='mainTable'>
+						<div id='taskId-publicmenu'>
+							<div class="routeParamsTitle"><I18N#任务>ID</div>
+							<div  class="routeParamsProp">
+								<span class="required">
+									<input type="text" class="txt awsui-at" style="width: 100%;" id="taskId-public" value="" />
+								</span>
+							</div>
+						</div>
+						<!-- user begin -->
+						<div id='dynamicUsers-usermenu'>
+							<div id="dynamicUsers-console-item" class="console-content" style="margin:0; padding: 0;margin-top: 7px;">
+								<div class="console-item" >
+									<div class="console-main">
+										<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+											<span class="console-opt-title">参与者选项</span>
+										</div>
+										<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+											<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+												<span class="console-type"></span>
+											</div>
+											<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+												<div class="console-menu" style="display: block;"  id="dynamicUsersSetMenuDiv">
+													<div class="console-menu-btn console-menu-btn-active" ><I18N#地址簿选项></div>
+												</div>
+											</div>
+										</div>
+										<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+											<span class="console-switchbutton">
+												<input type="checkbox" id="addressOpt"/>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="addressOptTr" style="display:none;width:700px;">
+							<input type=hidden id="addressSetting" value="<#addressSetting>">
+							<div style="padding-left: 14px">
+								<input class="awsui-radio" name="addrOptRadio" id="addrOptDefaultRdo" value="1" type="radio" style="flex: 1" checked>
+								<label class="awsui-radio-label" for="addrOptDefaultRdo">
+									<I18N#常规>
+								</label>
+								<input class="awsui-radio" name="addrOptRadio" id="addrOptDataSourceRdo" value="2" type="radio" style="flex: 1">
+								<label class="awsui-radio-label" for="addrOptDataSourceRdo">
+									<I18N#数据源过滤>
+								</label>
+							</div>
+							<div class="console-warpper" style="height: 90%;overflow: hidden;overflow: auto;">
+								<div id="addrOptDefaultSetting">
+								<div class="console-classify">
+									<div id="userAdvancedRange">
+										<div class="console-type"><I18N#分类方式></div>
+										<div class="console-content" style="padding:0;">
+											<div class="console-item"  checkboxid="performerdepartment">
+												<div class="console-main">
+													<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+														<span type="text" class="console-opt-title"><I18N#组织></span>
+													</div>
+													<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+														<span class="console-switchbutton">
+															<input type="checkbox" name="performerdepartment" id="performerdepartment" value="department"/>
+														</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="console-item"  checkboxid="performerposition">
+												<div class="console-main">
+													<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+														<span type="text" class="console-opt-title"><I18N#岗位></span>
+													</div>
+													<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+														<span class="console-switchbutton">
+															<input type="checkbox" name="performerposition" id="performerposition" value="position"/>
+														</span>
+													</div>
+												</div>
+											</div>
+
+											<div class="console-item"  checkboxid="performerrole">
+												<div class="console-main">
+													<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+														<span type="text" class="console-opt-title"><I18N#角色></span>
+													</div>
+													<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+														<span class="console-switchbutton">
+															<input type="checkbox" name="performerrole" id="performerrole" value="role"/>
+														</span>
+													</div>
+												</div>
+											</div>
+
+
+											<div class="console-item"  checkboxid="performerteam">
+												<div class="console-main">
+													<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+														<span type="text" class="console-opt-title"><I18N#群组></span>
+													</div>
+													<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+														<span class="console-switchbutton">
+															<input type="checkbox" name="performerteam" id="performerteam" value="team"/>
+														</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="console-content" style="padding:0;">
+										<div class="console-item" checkboxid="performerreadonly">
+											<div class="console-main">
+												<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+													<span type="text" class="console-opt-title"><I18N#键盘输入></span>
+												</div>
+												<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="performerreadonly" id="performerreadonly"/>
+												</span>
+												</div>
+											</div>
+										</div>
+										<div  id="userAdvancedMap" >
+											<div class="console-item" checkboxid="performerisDisplayMap">
+												<div class="console-main">
+													<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+														<span type="text" class="console-opt-title"><I18N#显示兼任></span>
+													</div>
+													<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">
+														<span class="console-switchbutton">
+															<input type="checkbox" name="performerisDisplayMap" id="performerisDisplayMap" value="true"/>
+														</span>
+													</div>
+												</div>
+											</div>
+											<!--<div class="console-item" checkboxid="performerisDisplayOtherMap">-->
+												<!--<div class="console-main">-->
+													<!--<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">-->
+														<!--<span type="text" class="console-opt-title"><I18N#显示其他单位兼职></span>-->
+													<!--</div>-->
+													<!--<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right;">-->
+														<!--<span class="console-switchbutton">-->
+															<!--<input type="checkbox" name="performerisDisplayOtherMap" id="performerisDisplayOtherMap" value="true"/>-->
+														<!--</span>-->
+													<!--</div>-->
+												<!--</div>-->
+											<!--</div>-->
+										</div>
+									</div>
+								</div>
+								<div class="console-classify">
+									<div class="console-type"><I18N#过滤范围></div>
+									<div class="console-content" style="border: 0px;padding: 0;">
+										<table cellpadding="0" cellspacing="0" style="width: 100%;">
+											<tr>
+												<td style="width:74%;padding-right: 15px;">
+													<input type="text" class='awsui-input' name="performerrootDetpId" title='<I18N#只显示指定的根部门及下级部门多个根部门用>' placeholder='<I18N#只显示指定的根部门及下级部门多个根部门用>' id="performerrootDetpId" style="">
+												</td>
+												<td style="width:11%">
+													<input type="text" class='awsui-input' placeholder="<I18N#开始层级>" style="width:100%" name="performerlayerFrom" id="performerlayerFrom">
+												</td>
+												<td style="width:4%">
+													<div class="" style="margin: 0px 15px;float: right;line-height: 30px"><I18N#到></div>
+												</td>
+												<td style="width:11%">
+													<input type="text" class='awsui-input' placeholder="<I18N#结束层级>"  style="width:100%" name="performerlayerTo" style="" id="performerlayerTo">
+												</td>
+											</tr>
+										</table>
+									</div>
+								</div>
+								<div class="console-classify">
+									<div id="userAdvancedEvent">
+										<div class="console-type"><I18N#过滤事件></div>
+										<div class="console-content" style="border: 0px;padding: 0;">
+											<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+												<span class="awsui-input-wrapper">
+													<input type="text" class="awsui-input" name="performerfilterClass" id="performerfilterClass" title='<I18N#自定义>Java<I18N#自定义程序控制树节点的显示需实现接口>'>
+												</span>
+											</div>
+										</div>
+									</div>
+									<div id="performerCompanyDiv">
+										<div class="console-type"><I18N#单位列表></div>
+										<div class="console-content" style="border: 0px;padding: 0;">
+											<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+											<span class="awsui-input-wrapper">
+												<select name="performercompanyList" id="performercompanyList" style="width:100%;"></select>
+											</span>
+											</div>
+										</div>
+									</div>
+								</div>
+								</div>
+								<div id="optDataSourceSetting">
+									<div class="console-classify">
+										<div class="console-type">
+											<I18N#数据源接口>
+										</div>
+										<div class="console-content" style="border: 0px;padding: 0;">
+											<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12"
+												 style="margin-right:20px;">
+												<span class="awsui-input-wrapper">
+													<input id="optSourceDataClass" type="text" class="awsui-input" name="optSourceDataClass" title='<I18N#自定义数据源控制树节点的显示>'>
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id='uids-usermenu'>
+							<div class="routeParamsTitle"><I18N#固定参与者></div>
+							<div class="routeParamsProp required ">
+								<div id="uids-user_div" style="width:100%"></div>
+							</div>
+						</div>
+						<div id='option-usermenu'>
+							<div id="option-label" class="routeParamsTitle"><I18N#上个任务的></div>
+							<div class="routeParamsProp">
+								<select id="option-user" style="width: 100%;" onchange="setMgrZone(this)">
+									<option value="target"><I18N#办理者></option>
+									<option value="manager1"><I18N#办理者的部门主管></option>
+									<option value="manager2"><I18N#办理者的上级部门主管></option>
+								</select>
+							</div>
+						</div>
+						<div id='option2-usermenu'>
+							<div id="option2-label" class="routeParamsTitle"><I18N#寻找></div>
+							<div class="routeParamsProp">
+								<select id="option2-user" style="width: 100%;" onchange="setMgrZone(this)">
+									<option value="target"><I18N#流程申请人></option>
+									<!--<option value="manager1"><I18N#上个任务的办理者的部门主管></option>-->
+									<!--<option value="manager2"><I18N#上个任务的办理者的上级部门主管></option>-->
+									<option value="manager3"><I18N#流程申请人的部门主管></option>
+									<option value="manager4"><I18N#流程申请人的上级部门主管></option>
+								</select>
+							</div>
+						</div>
+						<div id='isUp-usermenu' style="display: none;">
+							<div class="routeParamsProp" style="padding-top: 3px;">
+								<table border='0' cellpadding='0' cellspacing='0'   >
+									<tr>
+										<td>
+											<label for="isUp-user" style="color: #555555;"><I18N#该部门无主管是否继续向上找></label>
+										</td>
+										<td style="padding-left: 3px;">
+											<input type="checkbox" checked="checked" id="isUp-user" class="awsui-checkbox" />
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div id='activityId-usermenu'>
+							<div class="routeParamsTitle"><I18N#节点>ID</div>
+							<div class="routeParamsProp">
+								<span class="required">
+									<select name='activityId' id="activityId-user" class=actionsoftSelect style='width: 100%;'>
+										<#refStepId>
+									</select>
+								</span>
+							</div>
+						</div>
+						<!-- user end -->
+						<!-- role begin-->
+						<div id='roleIds-rolemenu' class="required">
+							<div class="awsui-container boxsizing" id="roleSelcontainer" style="margin-top: 7px;">
+								<input type='text'   class='awsui-container-fxAt' placeholder="<I18N#可直接输角色ID或@公式，多个值用英文逗号隔开>">
+								<div class="awsui-container-menu">
+									<i class="awsui-iconfont awsui-container-menu-btn" val="sel" title="<I18N#选择角色岗位>" onclick="nodeHelper.selectRole(this)">&#58940;</i>
+									<i class="awsui-iconfont awsui-container-menu-btn spe" val="at" title="<I18N#输入公式>" onclick="nodeHelper.selectAtFx(this)">&#xe78f;</i>
+								</div>
+								<input type='text'  id='roleIds-role' style="display:none;" name='roleIds-role' >
+								<input type='text' id='roleIdsName' name='roleIdsName' readonly style="display:none;">
+							</div>
+						</div>
+						<div id='fromatroletb-custommenu' style='display:none'>
+							<div class="routeParamsTitle"><I18N#公式></div>
+							<div  class="routeParamsProp">
+									<span class='required'>
+										<input type='text' id='fromAtRole' name='fromAtRole' class='txt' style='width:100%;' value='' />
+									</span>
+							</div>
+						</div>
+						<div id='formformroletb-custommenu' style='display:none'>
+							<div  class="routeParamsTitle"><I18N#字段名称></div>
+							<div  class="routeParamsProp">
+								<span class='required'>
+									<select style='width:100%;'   id='formFormSetRole' name='formFormSetRole' ></select>
+								</span>
+							</div>
+						</div>
+						<div id='formprocessvarsroletb-custommenu' style='display:none'>
+							<div  class="routeParamsTitle"><I18N#流程变量></div>
+							<div  class="routeParamsProp">
+								<span class='required'><select style='width:100%;'   id='formProcessVarsRole' name='formProcessVarsRole' ></select></span>
+							</div>
+						</div>
+						<div id='filterRangeIds-rolemenu' name='filterRangeTr'>
+							<div  class="routeParamsProp">
+								<div class="selectRange"></div>
+							</div>
+						</div>
+						<div id='filterRangeIdsAt-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='filterRangeIdsForm-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='filterRangeIdsVars-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='filterRangeType-rolemenu'>
+							<div  class="routeParamsTitle"><I18N#匹配范围></div>
+							<div  class="routeParamsProp">
+								<select id="filterRangeType-role" style="width: 100%;" onchange="changefilterRangeType()">
+									<option value="all"><I18N#全部></option>
+									<option value="company"><I18N#实体单位></option>
+									<option value="department"><I18N#实体部门></option>
+									<option value="vcompany"><I18N#虚拟单位></option>
+									<option value="vdepartment"><I18N#虚拟部门></option>
+								</select>
+							</div>
+						</div>
+						<div id='filterRangeIdsAt-rolemenu'>
+							<div  class="routeParamsTitle"><I18N#匹配范围>ID</div>
+							<div  class="routeParamsProp required">
+								<div id="filterRangeIdsAt_selectRangeIds_div"> </div>
+							</div>
+						</div>
+						<div id='roleIdsAt-rolemenu'>
+							<div  class="routeParamsProp required">
+								<div class="awsui-container boxsizing" id="roleSelcontainer2" style="padding-top: 7px;">
+									<input type='text'   class='awsui-container-fxAt' placeholder="<I18N#可直接输角色ID或@公式，多个值用英文逗号隔开>">
+									<div class="awsui-container-menu">
+										<i class="awsui-iconfont awsui-container-menu-btn" val="sel" title="<I18N#选择角色岗位>" onclick="nodeHelper.selectRole(this)">&#58940;</i>
+										<i class="awsui-iconfont awsui-container-menu-btn spe" val="at" title="<I18N#输入公式>" onclick="nodeHelper.selectAtFx(this)">&#xe78f;</i>
+									</div>
+									<input type="text" class="txt awsui-at" style="display:none;" id="roleIdsAt-role" name="roleIdsAt-role" />
+									<input type='text' id='roleIdsAt-role-name' name='roleIdsAt-role-name'  style="display:none;">
+								</div>
+							</div>
+						</div>
+						<div id='roleId1-rolemenu'>
+							<div  class="routeParamsTitle"><I18N#优先角色></div>
+							<div  class="routeParamsProp required">
+								<div class="awsui-container boxsizing" id="roleSelcontainerFirst" style="padding-top: 7px;">
+									<input type='text'   class='awsui-container-fxAt' placeholder="<I18N#可直接输角色ID或@公式，多个值用英文逗号隔开>">
+									<div class="awsui-container-menu">
+										<i class="awsui-iconfont awsui-container-menu-btn" val="sel" title="<I18N#选择角色岗位>" onclick="nodeHelper.selectRole(this)">&#58940;</i>
+										<i class="awsui-iconfont awsui-container-menu-btn spe" val="at" title="<I18N#输入公式>" onclick="nodeHelper.selectAtFx(this)">&#xe78f;</i>
+									</div>
+									<input type="text" class="txt awsui-at" style="display:none;" id="roleId1-role" name="roleId1-role" />
+									<input type='text' id='roleId1Name' name='roleId1Name'  style="display:none;">
+								</div>
+							</div>
+						</div>
+						<div id='roleId2-rolemenu'>
+							<div  class="routeParamsTitle"><I18N#候选角色></div>
+							<div  class="routeParamsProp">
+								<div class="awsui-container boxsizing" id="roleSelcontainerCandidate" style="padding-top: 7px;">
+									<input type='text'   class='awsui-container-fxAt' placeholder="<I18N#可直接输角色ID或@公式，多个值用英文逗号隔开>">
+									<div class="awsui-container-menu">
+										<i class="awsui-iconfont awsui-container-menu-btn" val="sel" title="<I18N#选择角色岗位>" onclick="nodeHelper.selectRole(this)">&#58940;</i>
+										<i class="awsui-iconfont awsui-container-menu-btn spe" val="at" title="<I18N#输入公式>" onclick="nodeHelper.selectAtFx(this)">&#xe78f;</i>
+									</div>
+									<input type="text" class="txt awsui-at" style="display:none;" id="roleId2-role" name="roleId2-role" />
+									<input type='text' id='roleId2Name' name='roleId2Name'  style="display:none;">
+								</div>
+							</div>
+						</div>
+						<div id='roadType-rolemenu'>
+							<div  class="routeParamsTitle"><I18N#路线算法></div>
+							<div  class="routeParamsProp">
+								<select id="roadType-role" style="width: 100%;">
+									<option value="0" selected><I18N#直线向上金字塔路线></option>
+									<option value="1"><I18N#平行递归矩阵路线></option>
+								</select>
+							</div>
+						</div>
+						<!-- role end -->
+						<!-- department begin-->
+						<div id='departmentIds-departmentmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='departmentIdsAt-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='departmentIdsForm-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='departmentIdsVar-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='departmentType-departmentmenu'>
+							<div  class="routeParamsTitle"><I18N#部门类型></div>
+							<div  class="routeParamsProp">
+								<select id="departmentType-department" class="aselects" style="width: 100%;" onchange="isSupportMapAll(true)">
+									<option value="department"><I18N#实体部门></option>
+									<option value="vdepartment"><I18N#虚拟部门></option>
+								</select>
+							</div>
+						</div>
+						<div id='departmentIdsAt-departmentmenu'>
+							<div  class="routeParamsTitle"><I18N#部门>ID</div>
+							<div  class="routeParamsProp required">
+								<div id="departmentIdsAt-departmentDiv"></div>
+							</div>
+						</div>
+						<div id='isSupportSub-departmentmenu'>
+							<div  class="routeParamsTitle"></div>
+							<div  class="routeParamsProp">
+								<label for="isSupportSub-department"><I18N#含子部门></label>&nbsp;<input type="checkbox" id="isSupportSub-department" class="awsui-checkbox" />
+							</div>
+						</div>
+						<!-- department end -->
+						<!-- company begin-->
+						<div id='companyIds-companymenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='companyIdsAt-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='companyIdsForm-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='companyIdsVar-publicmenu' name='filterRangeTr'>
+							<div  class="routeParamsProp"><div class="selectRange"></div></div>
+						</div>
+						<div id='companyType-companymenu'>
+							<div  class="routeParamsTitle"><I18N#单位类型></div>
+							<div  class="routeParamsProp">
+								<select id="companyType-company" class="aselects" style="width: 100%;" onchange="isSupportMapAll(true)">
+									<option value="company"><I18N#实体单位></option>
+									<option value="vcompany"><I18N#虚拟单位></option>
+								</select>
+							</div>
+						</div>
+						<div id='companyIdsAt-companymenu'>
+							<div  class="routeParamsTitle"><I18N#单位>ID</div>
+							<div  class="routeParamsProp">
+									<span class="required">
+										<input type="text" class="txt awsui-at" style="width: 100%;" id="companyIdsAt-company" value="" />
+									</span>
+							</div>
+						</div>
+						<!-- company end -->
+						<!-- team begin-->
+						<div id='teamIds-teammenu'>
+							<div  class="routeParamsTitle"><I18N#群组></div>
+							<div  class="routeParamsProp required"  style="position: relative;" >
+								<script> var teamId = <#teamId>; </script>
+								<select   id="teamNames-team" style="width:100%"></select>
+							</div>
+						</div>
+						<div id='teamIdsAt-teammenu'>
+							<div  class="routeParamsTitle"><I18N#群组>ID</div>
+							<div  class="routeParamsProp required">
+									<input type="text" class="txt awsui-at" style="width: 100%;" id="teamIdsAt-team" value="" />
+							</div>
+						</div>
+						<!-- team end -->
+						<!-- manager begin-->
+						<div id='roadType-managermenu'>
+							<div  class="routeParamsTitle"><I18N#路线方向></div>
+							<div class="routeParamsProp">
+								<select id="roadType-manager" class="aselects" style="width: 100%;">
+									<option value="up2down" selected><I18N#自上而下></option>
+									<option value="down2up"><I18N#自下而上></option>
+								</select>
+							</div>
+						</div>
+						<div id='layer-managermenu'>
+							<div  class="routeParamsTitle"><I18N#部门级次></div>
+							<div  class="routeParamsProp">
+								<select name='layer' id="layer-manager" class=actionsoftSelect style='width: 100%;'>
+									<#dLayer>
+								</select>
+							</div>
+						</div>
+						<div id='abort-managermenu'>
+							<div  class="routeParamsTitle"><I18N#终止条件></div>
+							<div  class="routeParamsProp">
+								<select id="abort-manager" class="aselects" style="width: 100%;">
+									<option value="find" selected><I18N#主管找到时></option>
+									<option value="all"><I18N#全部主管></option>
+								</select>
+							</div>
+						</div>
+						<!-- manager end -->
+						<!-- service begin-->
+						<div id='serviceId-servicemenu'>
+							<div class="routeParamsTitle"><I18N#服务></div>
+							<div class="routeParamsProp">
+								<select id="serviceId-service" class="aselects" style="width: 100%;">
+									<#serviceIdsoap>
+								</select>
+							</div>
+						</div>
+						<div id='serviceIdAt-servicemenu'>
+							<div class="routeParamsTitle"><I18N#服务></div>
+							<div class="routeParamsProp">
+								<select id="serviceIdAt-service" class="aselects" style="width: 100%;">
+									<#serviceIdrest>
+								</select>
+							</div>
+						</div>
+						<div id='serviceParams-servicemenu'>
+							<div class="routeParamsTitle"><I18N#参数></div>
+							<div class="routeParamsProp">
+									<span class="required">
+										<input type="text" class="awsui-input" style="width: 100%;" id="serviceParams-service" placeholder="<I18N#示例>：&param1=1&param2=a2" value="" />
+									</span>
+							</div>
+						</div>
+						<!-- service end -->
+						<!-- other begin-->
+						<div id='clazzName-othermenu'>
+							<div class="routeParamsTitle"><I18N#类名称></div>
+							<div class="routeParamsProp">
+									<span class="required">
+										<input type="text" class="awsui-input" style="box-sizing:border-box;width: 100%;" id="clazzName-other" value="" placeholder="<I18N#实现>com.actionsoft.bpms.bpmn.engine.performer.HumanPerformerInterface<I18N#接口>" />
+									</span>
+							</div>
+						</div>
+						<!-- other end -->
+						<!-- user-custom -->
+						<table class='actionsofttable' border='0' cellpadding='0' cellspacing='0' width='100%' style="margin-top: 7px;">
+							<#customR>
+						</table>
+						<!-- user custom end -->
+					</div>
+				</div>
+			</div>
+			<div class="console-classify">
+				<div class="console-type">路由参数</div>
+				<div id="routeTxtParams" style="padding:0;" class="console-content">
+					<!-- <I18N#当前设置>：<#potentialOwnerDisplay> -->
+
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">串/并签</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="width:260px">
+									<span class="console-type">多人时，任务控制模式</span>
+								</div>
+								<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3" style="width:140px">
+									<span id="addmoveAdrBut" style="text-decoration: underline;color: #3383da;position: relative;left: 70px;"><I18N#地址簿选项></span>
+								</div>
+								<div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="width:calc(100% - 400px)">
+									<div class="console-menu" style="display: block;"  id="sequentials-console-menuDiv">
+									</div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="hidden" id="userOrderPolicy"/>
+								<input type="checkbox" id="sequentialsCheck"/>
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item" style="padding: 4px 0px 4px;">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2" style="padding: 4px 0px 4px;">
+								<span class="console-opt-title">候选人</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="padding: 4px 0px 4px;width:47%;">
+									<span class="console-type">路由方案找不到人时发送给该账户</span>
+								</div>
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="padding: 2px 0px 1px;width:50%;float: right;">
+									<div id = "stepTogetherUserDiv" style="width:315px;float:right;"></div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="padding: 4px 0px 4px;">
+								<span class="console-switchbutton">
+									<input type="checkbox" id="stepTogetherUserCheck"/>
+								</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">历史优先</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+									<span class="console-type">再次进入该节点时，参与人是该节点的已办人员</span>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id='isHistoryRoute'  name='isHistoryRoute' checked="<#isHistoryRoute>" />
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">账户排序</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="width:230px">
+									<span class="console-type">多人时，指定账户显示和处理顺序</span>
+								</div>
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="width:calc(100% - 230px)">
+									<div class="console-menu" style="display: block;"  id="userOrderPolicyBtn-console-menuDiv"></div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id="userOrderPolicyCheck"/>
+							</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">限制范围</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+									<span class="console-type">任务参与人必须在限制的角色/岗位范围之内</span>
+								</div>
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+									<div class="console-menu" style="display: block;">
+										<div id="taskOpenTypeBtn" class="console-menu-btn console-menu-btn-active" onclick="openSettingRouteRef1(this)" style="position: relative; display:none;">
+											<span class="console-menu-btn-txt" style="padding:0;"><I18N#角色岗位范围></span>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id="transferRestrictionTypeCheck"/>
+								<input type="hidden" id="transferRestrictionType1" value="<#transferRestrictionType>"/>
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">包含自己</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+									<span class="console-type">参与者允许包含自己</span>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id='includeSelf'  name='includeSelf' checked="<#includeSelf>" />
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item"  id='isSupportMap-publicmenu'>
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">包含兼任</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+									<span class="console-type">查找人员的范围包括兼任</span>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id="isSupportMap-public" name="isSupportMap-public"/>
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item" id="multiSelectDiv">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">账户选中</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="width:82%;">
+									<span class="console-type">多人时，自动勾选所有参与人；当参与者有多人但仅限一人办理时，该选项会被禁用</span>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox" id='multiSelect' name='multiSelect' checked="<#multiSelect>" />
+							</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item" id="multiSelectDisabledCheckBoxDiv">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">账户禁选</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="width:82%;">
+									<span class="console-type">不允许勾选操作，参与者有多人但仅限一人办理时，该选项会被禁用</span>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+							<span class="console-switchbutton">
+								<input type="checkbox"  id='multiSelectDisabledCheckBox' name='multiSelectDisabledCheckBox' <#multiSelectDisabledCheckBox>/>
+							</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="console-classify">
+				<div class="console-type">跳过选项</div>
+				<div id="routeTxtSkipParams"  style="padding:0;" class="console-content">
+					<div class="console-item">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">如果</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="width:230px">
+									<span class="console-type">规则匹配可以自动跳过当前节点</span>
+								</div>
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="width:calc(100% - 230px)">
+									<div class="console-menu" style="display: block;"  id="skip_if-console-menuDiv"></div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+									<span class="console-switchbutton">
+										<input type="checkbox" id="skip_ifCheck"/>
+									</span>
+							</div>
+						</div>
+					</div>
+					<div class="console-item" style="border-bottom: 0;cursor:default;">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">那么</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1 console-switchbutton">
+									<div class="console-menu-btn" style="background-color: #FFB800;color:#634700;cursor: default;">忽略且跳过</div>
+									<input type="hidden" id="ignoreOptionVal" value="auto">
+							</div>
+						</div>
+					</div>
+					<script>
+						var ignoreOptionHelp = "";
+						ignoreOptionHelp += "<b><I18N#匹配顺序></b><br/>";
+						ignoreOptionHelp += "<b><I18N#注意匹配以下规则结束></b><br/>";
+						ignoreOptionHelp += "1.<I18N#找不到办理者时><br/>";
+						ignoreOptionHelp += "2.<I18N#与上个任务参与者相同时><br/>";
+						ignoreOptionHelp += "3.<I18N#与下一节点路由方案参与者相同><br/>";
+						ignoreOptionHelp += "4.<I18N#自定义策略><br/>";
+						ignoreOptionHelp += "5.<I18N#与节点任务参与者相同时><br/>";
+						ignoreOptionHelp += "6.<I18N#与节点的路由方案参与者相同时><br/>";
+						ignoreOptionHelp += "<font style=font-weight:bold;color:#35ca3a><I18N#有效场景></font>：<br/>";
+						ignoreOptionHelp += "1.<I18N#其后继对象直接是人工节点><br/>";
+						ignoreOptionHelp += "2.<I18N#其后继对象是排他网关且指向的仍然是人工节点><br/>";
+						ignoreOptionHelp += "3.<I18N#选择节点任务参与者相同当前有效><br/>";
+						ignoreOptionHelp += "4.<I18N#结束节点前的人工任务节点><br/>";
+						ignoreOptionHelp += "<font style=font-weight:bold;color:#ee1e1e><I18N#不适用场景></font>：<br/>";
+						// ignoreOptionHelp += "1.选择“与‘XXX’节点任务参与者相同”的选项时，节点未运行过或者通过“跳过选项”没有产生任何任务<br/>";
+						// ignoreOptionHelp += "2.选择“与‘XXX’节点路由方案参与者相同”的选项时，如果路由方案依赖表的数据且没有数据时，导致不能正确获取到办理人的场景<br/>";
+						// ignoreOptionHelp += "3.“与‘XXX’节点路由方案参与者相同”不会列出设置为“任意指定”以及三类共享任务的节点<br/>";
+						ignoreOptionHelp += "1.<I18N#启动首节点不能跳过><br/>";
+						ignoreOptionHelp += "2.<I18N#有系统任务的节点不能跳过><br/>";
+						ignoreOptionHelp += "3.<I18N#并行网关后紧邻的人工任务节点><br/><br/>";
+						// ignoreOptionHelp += "6.<I18N#有复杂合并拆分结构的节点不能跳过><br/>";
+						ignoreOptionHelp += "<I18N#不适合的场景如流程启动者等使用说明><br/>";
+						ignoreOptionHelp += "<b><I18N#节点跳过后该节点将不会产生任务></b>";
+						var ignoreOptionTip = "<I18N#点击右侧黄色图标查看适用场景>"
+						setTimeout('$("#ignoreOptions_Tip").attr("awsui-qtip",ignoreOptionTip)',1000);
+						function showIgnoreOptionHelp(e) {
+							$.simpleAlert(ignoreOptionHelp,'info','no');
+							e.stopPropagation();
+							e.preventDefault();
+							return false;
+						}
+					</script>
+				</div>
+			</div>
+		</div>
+		<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden name=processDefId id='processDefId' value='<#processDefId>'>
+		<input type="hidden" name='routeType' id='routeType'>
+		<input type=hidden name=groupstylevalue value="">
+		<input type=hidden name=mail_target value="">
+		<input type=hidden name=mail_user value="">
+		<input type=hidden name=groupstyle value=0>
+		<input type=hidden name=routText value='<#routText>'>
+		<input type="hidden" name="index" />
+		<input type="hidden" name="tempRouteRef" id="tempRouteRef" value="<#routeRef>" />
+		<input id="elementId" name="elementId" type="hidden" value="<#elementId>" />
+		<input id="participantsAddrSetting"  type="hidden"/> <!--参与者地址簿配置 -->
+		<input id="addmoveAddrSetting"  type="hidden"/> <!--增减人员地址簿配置 -->
+	</form>
+</div>
+<!-- 设置角色对话框开始 -->
+<div id="selectRoleDialog" title="<I18N#选择角色>" style="display: none;">
+	<div id="selectRoleDialogContent" class="dlg-content" style="width: 500px; height: 260px;">
+		<iframe id="selectRoleIframe" src='../commons/wait.htm' marginheight="0" marginwidth="0" frameborder="0" align="center" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align: right">
+		<div class="dlg-button" style="text-align: right">
+			<button class="button blue" style="position: right" onclick="selectRole();return false;"><I18N#确定></button>
+			<button class="button" style="position: right" onclick="$('#selectRoleDialog').dialog('close')"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+<!-- 设置角色对话框结束-->
+<!-- 角色限制对话框开始 -->
+<div id="SettingRouteRefDialog" title="<I18N#角色范围>" style="display: none;">
+	<div id="SettingRouteRefDialogContent" class="dlg-content" style="width: 500px; height: 260px;">
+		<iframe id="SettingRouteRef" name="SettingRouteRef" src='../commons/wait.htm' marginheight="0" marginwidth="0" frameborder="0" align="center" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align: right">
+		<div class="dlg-button" style="text-align: right">
+			<button class="button blue" style="position: right" onclick="SettingRouteRef.addRoleFuction();return false;"><I18N#保存></button>
+			<button class="button" style="position: right" onclick="$('#SettingRouteRefDialog').dialog('close')"><I18N#关闭></button>
+		</div>
+	</div>
+</div>
+<!-- 角色限制对话框结束-->
+<div id="sequential_asyncContent" style="display:none;width:220px;">
+	<label for="completionCondition2" style="line-height: 31px; margin-right: 6px;"><I18N#任务完成率>(XOR)</label>
+	<input id="completionCondition2" name="completionCondition2" value="<#completionCondition>" class="txt" type="text" style="width:90px;" title="<I18N#范围00110之间>">
+	<br>
+	<input name="isShareOpinion2" id="isShareOpinion2" type="checkbox" class="awsui-checkbox" />
+	<label class="awsui-checkbox-label" for="isShareOpinion2"><I18N#共享审核记录></label>
+	<input name="isClaimTask2" id="isClaimTask2" class="awsui-checkbox" type="checkbox"  />
+	<label class="awsui-checkbox-label" for="isClaimTask2"><I18N#个人抢先接收></label>
+</div>
+<div id="if_skinContent" style="display:none; max-height: 340px;max-width: 650px">
+	<table style="width:100%;">
+		<tr>
+			<td>
+				<input id="if_samePrevTaskUser" params value="samePrevTaskUser" type="checkbox" class="awsui-checkbox"/>
+				<label class="awsui-checkbox-label" for="if_samePrevTaskUser"><I18N#与上个任务参与者相同时></label>
+			</td>
+			<td>
+				<input id="if_sameNextTaskRouteParticipant" params value="sameNextTaskRouteParticipant" type="checkbox" class="awsui-checkbox"/>
+				<label class="awsui-checkbox-label" for="if_sameNextTaskRouteParticipant"><I18N#与下一节点路由方案参与者相同></label>
+			</td>
+			<td>
+				<input id="if_notFindUser"  params value="notFindUser" type="checkbox" class="awsui-checkbox"/>
+				<label class="awsui-checkbox-label" for="if_notFindUser"><I18N#找不到办理者时></label>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3" style="padding-bottom: 12px;">
+				<input id="if_customRule" type="checkbox" params value="customRule" class="awsui-checkbox"/>
+				<label class="awsui-checkbox-label" for="if_customRule"><I18N#自定义策略></label>
+				<input type="text" placeholder="<I18N#自定义规则>" class="awsui-input" id="if_customRuleText" style=" display:none;width: calc(100% - 101px);"/>
+			</td>
+		</tr>
+		<tr id="routePublicuserSameTr1">
+			<td colspan="3" style="border-top: 1px solid #ececec;padding-top: 10px;">
+				与以下节点参与者相同时<span class="if_skin_all_check" onclick="routePublic.userSameCheckAll()">反选</span>
+			</td>
+		</tr>
+		<tr id="routePublicuserSameTr2">
+			<td colspan="3" id="if_users_same_td" style="padding-bottom: 12px;"></td>
+		</tr>
+		<tr id="routePublicrouteSameTr1">
+			<td colspan="3" style="border-top: 1px solid #ececec; padding-top: 10px;">
+				与以下节点路由方案相同时<span class="if_skin_all_check" onclick="routePublic.routeSameCheckAll()">反选</span>
+			</td>
+		</tr>
+		<tr id="routePublicrouteSameTr2">
+			<td colspan="3" id="if_route_same_td"></td>
+		</tr>
+	</table>
+</div>
+<div id="addOrDelUserContent" style="display:none;width: 85px">
+	<input id="addOrRemoveBtn_add" params value="add" type="checkbox" class="awsui-checkbox"/>
+	<label class="awsui-checkbox-label" for="addOrRemoveBtn_add"><I18N#添加人员></label>
+	<input id="addOrRemoveBtnBtn_remove" params value="add" type="checkbox" class="awsui-checkbox"/>
+	<label class="awsui-checkbox-label" for="addOrRemoveBtnBtn_remove"><I18N#删除人员></label>
+</div>

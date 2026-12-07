@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>Map</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<link rel="stylesheet" type="text/css" href="../aws_css/jcc.css" />
+<link rel=Stylesheet type='text/css' media=all href='../aws_css/public.css'/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.service.loginbridge.map.js"></script>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+var name = "<#name>";
+var raw = "<#raw>";
+var sid = "<#sid>";
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+  <div id="toolbar" class="fixedToolbar"></div>
+  <div align = "center" width = "100%" id = "content">
+		<fieldset>
+	  	<legend>接口定义</legend>
+  <table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+        <tr>
+	      <td width="15%"><div align="right">字段名称（区分大小写）</div></td>
+	      <td width="30%"><input name="fieldName" type="text" class=incls size="15" maxlength="100"></td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	      <td width="15%">&nbsp;</td>
+	      <td width="30%">&nbsp;</td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	    </tr>
+          
+               <tr>
+	      <td width="15%"><div align="right">字段标题</div></td>
+	      <td width="30%"><input name="fieldTitle" type="text" class=incls id="fieldTitle" size="15" maxlength="100"></td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	      <td width="15%">&nbsp;</td>
+	      <td width="30%">&nbsp;</td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	    </tr>
+	    
+	         <tr>
+	      <td width="15%"><div align="right">字段默认值</div></td>
+	      <td width="30%"><input name="defaultValue" type="text" class=incls id="defaultValue" size="30" maxlength="500"></td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	      <td width="15%">&nbsp;</td>
+	      <td width="30%">&nbsp;</td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	    </tr>
+          
+            <tr>
+	      <td width="15%"><div align="right">字段类型</div></td>
+	      <td width="30%"><select name="fieldType" id="fieldType" class=incls>
+                <option value="_INPUT" selected>文本输入框</option>
+                <option value="_PWD">口令输入框</option>
+                <option value="_HIDDEN">隐藏值</option>
+              </select></td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	      <td width="15%">&nbsp;</td>
+	      <td width="30%">&nbsp;</td>
+	      <td align = "left" width="5%">&nbsp;</td>
+	    </tr>
+          <tr> 
+            <td colspan="6" align = "right"><#button1> <#button2></td>
+          </tr>
+        </table>
+  </fieldset>
+  <fieldset>
+	  	<legend>接口列表</legend>
+  			<table width="98%" border="1" cellspacing="0" cellpadding="3" align="center" bordercolor="#CCCCCC" style="border-collapse:collapse;margin-top:6px">
+	            <tr> 
+	              <td width="6%"  class="actionsoftReportTitleNumberer"></td>
+	              <td width="6%"  class="actionsoftReportTitleChecker"><a href="" onclick="AutoSelectList(frmMain);return false;"><font color="#FF0000" B> 
+	                <div align="center"><b>√</b></div></font></a>
+	              </td>
+	              <td width="31%"  class="actionsoftReportTitleBM"><div align="center">字段名称</div></td>
+	              <td width="29%"  class="actionsoftReportTitleBM"><div align="center">字段标题</div></td>
+	              <td width="23%"  class="actionsoftReportTitleBM"><div align="center">默认值</div></td>
+	              <td width="15%"  class="actionsoftReportTitleBM"><div align="center">字段类型</div></td>
+	            </tr>
+            	<#list> 
+          </table>
+    </fieldset>
+	</div>  
+  <input type=hidden name=sid value="<#sid>">
+  <input type=hidden name=cmd value="">
+  <input type=hidden name=mapId value="">
+  <input type=hidden name=loginBridgeId value='<#loginBridgeId>'> 
+</form>
+</body>
+</html>

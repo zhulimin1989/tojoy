@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>完毕</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+</head>
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+<link rel='stylesheet' href='../apps/_bpm.portal/css/client.bpm.form.page.comment.css'/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+<script type="text/javascript">
+	var ifOpenComments = <#ifOpenComments>;
+	$(document).ready(function(){
+		AWSFormComment.init("commentFiles");
+		if(ifOpenComments){
+			$("#commentLibTr").show();
+			$("button[name=commentsLibBtn]").off('click').on('click', function () {
+				parent.getCommentsLib($('#taskInstId').val(), 'commentsLibInformCB');
+			});
+		}
+
+	});
+	function send(){
+		parent.disableAll();
+		return adhocOkTask(frmMain,'CLIENT_BPM_TASK_ADHOC_TASK_OK');
+	}
+</script>
+<body >
+<form action="./w" method="post" name="frmMain" id="frmMain">
+	<div id="performerContent">
+		<div id="autoSendProcess" name="autoSendProcess">
+			<div id="showProcessTitle" name="showProcessTitle"></div>
+		</div>
+		<div class="send-main-form-process"></div>
+		<table class="awsui-ux" >
+			<tbody>
+			<tr id="commentLibTr" style="display: none">
+				<td>
+					<span id="commentList" style="display: none"></span>
+					<button type="button" name="commentsLibBtn" class="button green">选择意见</button>
+				</td>
+			</tr>
+			<tr>
+				<td><textarea name='msg' id='msg' class="awsui-input awsui-textarea" placeholder="<I18N#留言>" style="height:100px;"><#msg></textarea></td>
+			</tr>
+			<tr>
+				<td><span id='commentFiles' style='margin-right:0px;margin-top: 5px;'><i class='awsui-iconfont' style='font-size:13px;margin-right:3px;'>&#xe623;</i><I18N#添加></span></td>
+			</tr>
+			<tr>
+				<td>
+					<div id="DOM_AWS_OPINION_MSG_Files">
+						<#ArchivesHTML>
+					</div>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<#hiddenValue>
+</form>
+</body>
+</html>

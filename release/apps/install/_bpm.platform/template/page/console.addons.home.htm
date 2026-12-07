@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh">
+		<script>
+			var addOnsArrays ="<#addOnsArrays>";
+			var isSuperMaster =<#isSuperMaster>;
+		</script>
+		<head>
+		<meta charset="UTF-8">
+		<title>工具附加首页</title>
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/addons/contentpane.css">
+		<script src="../commons/js/awsui.js"></script>
+		<script src="../apps/_bpm.platform/js/console.addons.home.js"></script>
+	</head>
+
+	<body style="height: initial;" id="addonsHomeBody">
+		<div id="toolbar" class="toolbar">
+			<span id="toolbarText" style="font-size: 18px;margin-left: 2px; color: #222; float:left">已安装的AddOns工具</span>
+			<span id="addonName" style="font-size: 18px;margin-right: 5px; color: #222; float:left"></span>
+			<span id="returnButton" class="button" onclick="goBack();return false;" style="display: none;">
+				<span style="width: 16px;height: 16px;margin-right: -3px;margin-top: -3px;padding-right:5px; display: inline-block;vertical-align: middle;background: url(../commons/img/back.png) no-repeat !important;"></span>返回
+			</span>
+		</div>
+		<div id="ReturnZone" style="left:15px; line-height: 33px; vertical-align: middle; display: none;">
+		</div>
+		<div id="addonsList" class="main">
+			<ul class="layout-tile"  style="display: none;" id="layoutContent">
+				<#pane>
+			</ul>
+		</div>
+		<div id="no-content" style="display: none;position: relative;text-align: center;">
+			<span class="icon" message-type="no_data"  style="display: block">
+				<img style="height: 100px;width: 100px"  src="../commons/js/jquery/themes/default/ui/images/messagePage/no_data.png" alt=""></span>
+			<span class="title"></span>
+			<span class="description">暂无数据</span>
+		</div>
+		<div style="display:none;margin-top:0px;margin-left: 20px;margin-right: 20px;" id="addonsMain">
+			<iframe width="100%" id="addonsMainFrame" name="addonsMainFrame" frameBorder="0" style="width: 100%; height: 100%;"  allowfullscreen="true" webkitallowfullscreen="true"  src="../commons/wait.htm"></iframe>
+		</div>
+		<input type="hidden" value="<#sid>" name="sid" id="sid" >
+		<input type="hidden" value="<#isSuperMaster>" name="isSuperMaster" id="isSuperMaster" >
+		<div  id="addOnsPopBox" class='awsui-popbox show-members-popbox'></div>
+	</body>
+
+</html>

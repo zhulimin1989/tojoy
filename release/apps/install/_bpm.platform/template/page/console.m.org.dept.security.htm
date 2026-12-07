@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>分级授权列表</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript">
+		var defaultPower = '<#defaultPower>';
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dept.security.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<script type="text/javascript" src="../commons/js/./jquery/scripts/ui/livesearch.js"></script>
+
+	<style type="text/css">
+		body,form {
+			margin-left: 0px;
+			margin-top: 0px;
+			margin-right: 0px;
+			margin-bottom: 0px;
+			padding-bottom: 46px;
+		}
+		.user-security-master{
+			font-size: 16px;
+			height: 35px;
+			line-height: 35px;
+			padding-left: 10px;
+		}
+		.user-security {
+			border-bottom: 1px #E2E2E2 solid;
+		}
+		.user-security-item{
+			height: 40px;
+			line-height: 40px;
+			width: 100%;
+			display: inline-block;
+			padding-left: 5px;
+			box-sizing: border-box;
+		}
+		.user-security-item .username{
+			font-size: 16px;
+		}
+		.user-security-item .userdept{
+			padding-left: 3px;
+			font-size: 12px;
+			color: #C2C2C2;
+		}
+		.user-security-op{
+			display: inline-block;
+		}
+		.user-security-remove{
+			display: none;
+			float: right;
+			margin-right: 10px;
+		}
+		.td-border{
+			border-bottom: 1px #EEEEEE solid;
+		}
+		.lightyellow a{
+			display: inline-block;
+			margin-top: 5px;
+		}
+	</style>
+	<script>
+		var isBatch = '<#isBatch>';
+		var modify = <#modify>;
+		var departmentFullName = "<#departmentFullName>";
+	</script>
+</head>
+<body style="overflow: hidden;">
+<form action="./w" method=post name=frmMain>
+	<!--<button id="updateButton" style="float:right;margin: 0px;" type="button" class="button blue" onclick="createMaster(true);">更新</button>-->
+	<table width="100%" cellpadding="0" cellspacing="0" style="border-bottom: 1px #E2E2E2 solid;">
+		<tr>
+			<td><div class="user-security-master"><#superDepartmentMaster></div></td>
+			<td align="right" style="padding-right: 10px;cursor: pointer;"><a onclick="addMaster();return false;"><i class="awsui-iconfont"style="font-size: 12px;">&#58915;</i> 添加</a></td>
+		</tr>
+	</table>
+	<div style="overflow: auto;height: 230px;">
+	<table width="100%" cellpadding="0" cellspacing="0" style="padding: 0 20px;">
+		<#subDepartmentMaster>
+	</table>
+	</div>
+	<div class="awsui-scoped-notifications awsui-scoped-notifications-info" style="position: fixed;bottom: 0px;width: 100%;margin:0px;box-sizing: border-box;">
+		<div class="main"><span class="content" style="line-height: 28px;">注意：列表中不可编辑的管理员是系统管理员以及从上级部门继承的权限</span></div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=departmentId value="<#departmentId>">
+	<input type=hidden name=type value="<#type>">
+	<input type=hidden name=isBatch value="<#isBatch>">
+	<div style="display:none;">
+		<input type='text' autocomplete='off' name='departmentMaster'  id='departmentMaster' style="width:280px;" class='awsui-input' />
+	</div>
+</form>
+</body>
+</html>

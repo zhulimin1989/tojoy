@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>权限组分类列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.root.list.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.batchaddac.js"></script>
+<style>
+		.awsui-toolbar{
+			box-shadow:none !important;
+			border-bottom:0px !important;
+			height: 34px !important;
+		    padding-top: 10px !important;
+		}
+		div.aws-grid{
+		  box-shadow:none !important;
+		}
+		 .awsui-toolbar>a{
+		   margin-left:10px;
+		 }
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+		</style>
+</head>
+<script>
+	var 数据已刷新 = "<I18N#数据已刷新>";
+	var resourceType = '<#resourceType>';
+</script>
+<body >
+<form action="./w" method=post id="frmMain" name="frmMain">
+			<div class="awsui-toolbar">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+				<#btn>
+			</div>
+	<div id="secGroupGrid"></div>
+	<#sid>
+	<input type="hidden" name="cmd"/>
+	<input type="hidden" name="id"/>
+	<input type="hidden" name="resourceId"/>
+	<input type="hidden" name="resourceType"/>
+	<input type="hidden" name="categoryName"/>
+	<input type="hidden" name="newCategoryName" id=newCategoryName/>
+	<input type=hidden id=actype>
+	<table style="display:none;" id="newCategory"><tr><td>新分类名称:</td></tr><tr><td><span class='required'><input id='secName' class='txt' type='text'/></span></td></tr></table>
+</form>
+<div title="新建分类" style="width:600px;display:none;" id="cat_dialog">
+	<div id="content" style="height:100px;" class="dlg-content  awsui-ux">
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title">分类名称</td>
+				<td><span class='required'><input id ="cat" class="awsui-input" type="text"/></span></td>
+			</tr>
+		</table>
+	</div>
+</div>
+
+<div title="修改" style="width:600px;display:none;" id="newcat_dialog">
+	<div id="content" style="height:100px;" class="dlg-content  awsui-ux">
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title">新分类名称</td>
+				<td><span class='required'><input id ="newSecName" class="awsui-input" type="text"/></span></td>
+			</tr>
+		</table>
+	</div>
+</div>
+
+<div title="新建权限组" style="width:600px;display:none;" id="per_dialog">
+	<div id="content" style="height:150px;" class="dlg-content  awsui-ux">
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title">权限组分类名称</td>
+				<td><span class='required'><input id ="catName" class="awsui-input" type="text"/><span></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title">权限组名称</td>
+				<td><span class='required'><input id = "perminssionName" class="awsui-input" type="text"/></span></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title">说明</td>
+				<td><input id = "perminssionDesc" name="perminssionDesc" class="awsui-input" type="text"/></td>
+			</tr>
+		</table>
+	</div>
+</div>
+</body>
+</html>

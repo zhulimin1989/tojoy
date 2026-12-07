@@ -1,0 +1,4 @@
+
+CREATE TABLE APP_ACT_NOTIFICATION_CFG(ID char(36) NOT NULL COMMENT '主键 : 主键',ISCLOSE char(1) COMMENT '是否关闭通知服务 : 默认开启。0-开启；1-关闭',ISSTORE char(1) COMMENT '是否存储 : 默认不存储。0-不存储；1-存储',PRIMARY KEY (ID)) COMMENT = '通知策略表';
+
+CREATE TABLE APP_ACT_NOTIFICATION_MSG(ID char(36) NOT NULL COMMENT '主键 : 主键',REGISTERID varchar(128) COMMENT '注册ID : 该应用注册到通知中心的Id',APPID varchar(64) COMMENT '应用ID : 消息来自该应用c',OWNERID varchar(36) COMMENT '发送人 : 消息创建人，通常是个登录账户名',TARGETID varchar(36) COMMENT '接收人 : 消息接收人账户名',NOTIFYCONTENT text COMMENT '消息内容 : 一个信息串或者被开发者自定义的格式',NOTIFYLEVEL char(1) COMMENT '通知级别 : 通知级别，i/w/e',ISCLOSE char(1) COMMENT '是否关闭通知服务 : 默认开启。0-开启；1-关闭',CREATETIME datetime COMMENT '创建时间 : 创建时间',ISSTORE char(1) COMMENT '是否存储 : 默认不存储。0-不存储；1-存储',READTIME datetime COMMENT '读取时间 : 读取时间',READED char(1) COMMENT '是否已读 : 是否已读，0-未读，1-已读',PRIMARY KEY (ID)) COMMENT = '通知信息表';

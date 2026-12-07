@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/log/console.log.main.js"></script>
+		<script type="text/javascript">
+			var sid = '<#sessionId>';
+			var isVisible = <#isVisible>;
+			var isHighSecurity = <#isHighSecurity>;
+		</script>
+		<style type="text/css">
+				h2 {
+				  font: 400 27px/1.5 Helvetica, Verdana, sans-serif;
+				  margin: 0;
+				  padding: 0;
+				}
+				
+				ul {
+				  margin: 0;
+				  padding: 0;
+				}
+				
+				li {
+				  font: 200 14px/1.5 Helvetica, Verdana, sans-serif;
+			  	  list-style-type: square;
+			  	  cursor: pointer;
+				}
+				
+				li:last-child {
+				  border: none;
+				}
+				
+				li:hover{
+				    font-weight:bold;
+				}
+		</style>
+	</head>
+	<body>
+		<div id="left" style='width:180px;'>
+			<div style='padding:20px'>
+			  <h2>运行日志</h2>
+			  <ul style='padding:10px 10px 10px 20px'>
+			  	<#rtLogTypes>
+			  </ul>
+			</div>
+		</div>
+		<div id="separater"></div>
+		<div id="right">
+			<div class="awsui-simple-tab" id="content_tab"> 
+			</div> 
+			<div id="content"> 
+			</div>
+		</div>
+		<#sid>
+		<input type=hidden name=cmd>
+	</body>
+</html>

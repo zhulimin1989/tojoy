@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>附件上传-对话框</title>
+<script type="text/javascript" src="../commons/js/swfobject/swfobject.js"></script>
+<style>
+body { margin: 0px; overflow:hidden }
+</style>
+<script language="JavaScript" type="text/javascript">
+// Globals
+// Major version of Flash required
+var requiredMajorVersion = 9;
+// Minor version of Flash required
+var requiredMinorVersion = 0;
+// Minor version of Flash required
+var requiredRevision = 0;
+var maxFileSize = <#maxFileSize>;
+var filesToFilter = <#filesToFilter>;
+var maxUpLength = <#maxUpLength>;
+function getParam(id){
+	return document.getElementById(id).value;
+}
+function getVar(p){
+	return eval(p);
+}
+function getUploadDestination(){
+	var url = document.URL;
+	var ret = "upfile.wf";
+	if(url && url.indexOf("/workflow/")!=-1){
+		ret = url.substring(0,url.indexOf("/workflow/")) + "/workflow/upfile.wf";
+	}
+	var uuu= ret+"?appId=<#appId>&";
+	return uuu;
+}
+/**
+* 单个文件上传前回调
+* 如果返回false，取消改附件上传
+* name：文件名称
+* type：类型,如.jpg
+* creator：
+* creationDate：创建时间
+* modificationDate：修改时间
+* toUploadLength：有效上传个数
+* index：当前附件在有效附件中位置
+*/
+function beforeFileUpload(name,type,creator,creationDate,modificationDate,toUploadLength,index){
+	var next = true;
+	if(typeof(parent.fileClientFrame)=='function'){
+		var win = eval(parent.fileClientFrame());
+		if(typeof(win.beforeUploadCallback)=='function'){
+			next = win.beforeUploadCallback(name,type,creator,creationDate,modificationDate,toUploadLength,index);
+		}
+	}
+	if(!next){
+		next = true;
+	}
+	return next;
+}
+/**
+* 单个文件上传完毕后回调
+* 如果返回false，取消后续上传
+*/
+function fileUpload(name,type,creator,creationDate,modificationDate,toUploadLength,index){
+	var next = true;
+	if(typeof(parent.fileClientFrame)=='function'){//流程表单上传回调
+		var win = eval(parent.fileClientFrame());
+		if(typeof(win.uploadCallback)=='function'){
+			next = win.uploadCallback(name,type,creator,creationDate,modificationDate,toUploadLength,index);
+		}
+	}else if(typeof(parent.fck)!='undefined'){
+		if(typeof(parent.fck.uploadCallback)=='function'){
+			next = parent.fck.uploadCallback(name,type,creator,creationDate,modificationDate,toUploadLength,index);
+		}
+	}else if(typeof(eval('parent.EmailNewMailTab'))!='undefined'){
+		if(typeof(eval('parent.EmailNewMailTab').uploadCallback=='function')){
+			next = eval('parent.EmailNewMailTab').uploadCallback(name,type,creator,creationDate,modificationDate,toUploadLength,index);
+		}
+	}else if(typeof(parent.uploadCallback)=='function'){
+			next = parent.uploadCallback(name,type,creator,creationDate,modificationDate,toUploadLength,index);
+	}
+	if(!next){
+		next = true;
+	}
+	return next;
+}
+/**
+ * 附件上传完毕后回调
+ */
+function uploadComplete(){
+	// try{
+		// parent.Ext.MessageBox.alert("提示","上传成功！");
+	// }catch(e){}
+	//alert("提示，上传成功！");
+	
+	
+	
+	var rootDir = getParam("rootDir");
+	var flag1 = getParam("flag1");
+	var flag2 = getParam("flag2");	
+	var httpHead = getParam("httpUrl");
+	if("Document"==rootDir){
+		try{
+				var pageFrame =window.parent.window.document.getElementsByName('nameOfNewCardIframe')[0].value;
+				var frameName = window.parent.window.document.frames[pageFrame];
+				var frame = frameName.KMCARD_FILE_LIST;
+				frame.refreshList();
+			}catch(e){
+				try{
+					var pageFrame = parent.document.getElementById('KMNEWCARDTAB_'+flag2).contentWindow.document.getElementById('KMCARD_FILE_LIST');	
+				}catch(e){
+					pageFrame = parent.document.getElementById('workflowKmCardFrame').contentWindow.document.getElementById('KMCARD_FILE_LIST')
+				}
+				pageFrame.src = './w?sid='+document.getElementById('sid').value+'&cmd=Document_EnterpriseAdmin_ModifyFiles&docgroup_id='+flag1+'&doc_id='+flag2+'&a='+Math.random();	
+		}
+	}else if("workflowEditor"==rootDir){
+		var pageFrame =window.parent.window.document.getElementsByName('pageFrame')[0].contentWindow;
+		pageFrame.insertAttachToHtmlEdit(pageFrame.frmMain,flag1,flag2,rootDir,httpHead);
+	}else if("formHtmlEditor"==rootDir){
+		parent.fck.insertAttachToHtmlEdit(parent.frmMain,flag1,flag2,rootDir,httpHead);
+	}else if("emailHtmlEditor"==rootDir){
+		parent.insertAttachToHtmlEdit(parent.frmMain,flag1,flag2,rootDir,httpHead);
+	}else if("MessageFile"==rootDir){
+		try{parent.execMyCommand(parent.frmMain,'WorkFlow_Execute_Worklist_Attach_Open');}catch(e){}
+	}else if("FormFile"==rootDir){
+		try{parent.execMyCommand(parent.frmMain,'WorkFlow_Execute_Worklist_Form_Attach_Open');}catch(e){} 
+	}else if("Email"==rootDir){
+		//parent.AWSEMAIL_ATTACH.execMyCommand(parent.AWSEMAIL_ATTACH.frmMain,'Email_Mail_Attach_Open');
+		var iframe = parent.document.getElementsByName('AWSEMAIL_ATTACH')[0].contentWindow;
+		iframe.execMyCommand(iframe.document.frmMain,'Email_Mail_Attach_Open');
+	}else if("WorkManager"==rootDir){
+		var frame = eval('parent.AWSWORKMANAGER_ATTACH');
+		try{frame.execMyCommand(frame.frmMain,'WM_Attach_Open');}catch(e){} 
+	}else if("cachet"==rootDir){
+		try{parent.parent.message2.execMyCommand(parent.parent.message2.frmMain,'CLIENT_UI_ELECTRONCACHET_ATTACH_OPEN');}catch(e){} 
+	}else if("QuickMessage"==rootDir){
+		try{parent.parent.message2.execMyCommand(parent.parent.message2.frmMain,'QuickMessage_Form_Attach_Open');}catch(e){} 
+	}else if("persionDoc"==rootDir){
+		parent.updateArchive(flag2);
+	}else if("TransferFile"==rootDir){
+		//try{parent.opener.execMyCommand3(parent.opener.frmMain,'CONSOLE_IAE_IMPORT_MAIN_WEB_OPEN_NEW');}catch(e){}
+		try{parent.execMyCommand3('CONSOLE_IAE_IMPORT_MAIN_WEB_OPEN_NEW');}catch(e){}
+	}else if("MessageBoard"==rootDir){
+		try{parent.refreshList();}catch(e){} 
+	}else if("Editor"==rootDir){
+		try{parent.insertDataFile(parent.frmMain,'" + flag1 + "','" + flag2 + "','" + fieldName + "','" + rootDir + "');}catch(e){alert(e)} 
+	}else if("tmp"==rootDir && "ImportSheetData"==flag1){
+		try{parent.importSheetData(parent.frmMain,'CONSOLE_M_FORM_IMPORT_FORMSHEEDATA','" + flag2 + "','" + fieldName + "');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "ImportFormData"==flag1){
+		try{parent.importFormData(parent.frmMain,'CONSOLE_M_FORM_EXCEL_IMPORT_FORMDATA','" + flag2 + "','" + fieldName + "');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Address"==flag1){
+		try{parent.execMyCommand(parent.frmMain,'Address_Outer_ImpExp1');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Model"==flag1 &&"BO" ==flag2){
+		try{parent.importAction(parent.frmMain,'MetaData_Design_UploadXMLImport');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Model"==flag1 &&"Form" ==flag2){
+		try{parent.importAction(parent.frmMain,'CONSOLE_M_FORM_DESIGN_UPLOADXML_IMPORT');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Model"==flag1 &&"Workflow" ==flag2){
+		try{parent.importAction(parent.frmMain,'CONSOLE_M_PROCESS_UPLOADXML_SAVE');}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Model"==flag1 &&"Digger" ==flag2){
+		try{parent.importAction(parent.frmMain,'CONSOLE_M_REPORT_DESIGN_UPLOADXMLIMPORT');}catch(e){alert(e)}
+	}else if("CoWorkData"==rootDir || "CoWorkReData"== rootDir){
+		parent.refreshDataFile2(parent.AWS_WORK_ZONE_FRAME.frmMain);
+	}else if("FormModel"==rootDir && "eform"==flag1 && "html"==flag2){
+		parent.upLoadedTemplate(parent.frmMain);
+	}else if("FormModel"==rootDir && "eform"==flag1 && "excel"==flag2){
+		parent.execMyCommand(parent.frmMain,'WorkFlow_Design_Form_Model_Excel_CopyFormModel');
+	}else if("tmp"==rootDir && "Url"==flag1 &&"Url" ==flag2){
+		try{parent.importAction(parent.frmMain,'CONSOLE_I_URL_UPLOADXML');}catch(e){alert(e)}
+	}else if("tmp"==rootDir&&"Photo"==flag1){
+		try{
+			var form=parent.AWS_PHOTO_WINDOW.document.getElementById('frmMain');
+			parent.AWS_PHOTO_WINDOW.ExtractUpLoadImge(form,'CLIENT_ORG_USER_PHOTO_UPLOAD');
+		}catch(e){
+			parent.ExtractUpLoadImge(parent.FrmDialog.id('frmMain'),'CLIENT_ORG_USER_PHOTO_UPLOAD_V2');	
+		}
+	}
+	//此行为xml文件上传
+	else if("tmp"==rootDir && "DWXML"==flag1){
+	    try{parent.importXMLAction(parent.frmMain,'DW_XML_Upload',flag2);}catch(e){alert(e)}
+	}else if("tmp"==rootDir && "Tablet"==flag1 &&"BgImage" ==flag2){//平板电脑首页配置项,上传图片
+		 try{}catch(e){}
+	}
+	//应用安装上传app 后调用
+	else if("installApp" ==flag2){
+		try{
+			parent.AppIntall.ref(false);
+		}catch(e){}
+	}
+	//应用升级上传app后调用
+	else if("upgradeApp" ==flag2){
+		try{
+			parent.AppUpgrade.refGrid(false);
+		}catch(e){}
+	}
+	if(typeof(parent.upfileCallBack)=='function'){
+		parent.upfileCallBack(flag1,flag2);
+	}
+	//关闭窗口
+	parent.FlexWindow.hide();
+}
+
+function evtProgress(fn,now,total){
+	console.log(fn);
+	console.log(now);
+	console.log(total);
+}
+
+function evtCompleteData(fn,size,response){
+	console.log(fn);
+	console.log(size);
+	console.log(response);
+}
+</script>
+</head>
+<body style='height:100%'>
+<script language="JavaScript" type="text/javascript">
+swfobject.embedSWF("../commons/js/jquery/scripts/ui/upfile/FileUpload.swf", "FlexFileUpload", "100%", "100%", "11.0.0", "../commons/js/swfobject/expressinstall.swf", {}, {}, {});
+</script>
+<div id="FlexFileUpload" style="display:none; text-align:center;">
+<br/><br/><br/><br/><br/><I18N#该页面要求Adobe Flash Player 11.0 或以上版本播放器>，<a href="http://www.adobe.com/go/getflash/" target="_blank"><I18N#请点击这里下载安装>。</a>
+<br/>
+This content requires Adobe Flash Player version 11.0 or above. <a href="http://www.adobe.com/go/getflash/" target="_blank">Click here to install Flash Player.</a>
+</div>
+<input type="hidden" name="sid" id="sid" value="<#sid>">
+<input type="hidden" name="flag1" id="flag1" value="<#flag1>">
+<input type="hidden" name="flag2" id="flag2" value="<#flag2>">
+<input type="hidden" name="rootDir" id="rootDir" value="<#rootDir>">
+<input type="hidden" name="httpUrl" id="httpUrl" value="<#httpUrl>">
+</body>
+</html>

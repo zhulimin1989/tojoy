@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.identity.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>集成身份</title>
+<script type="text/javascript">
+var id= '<#id>';
+var rules = <#rules>;
+var properties = <#properties>;
+var rtype =  [[ "Y", "允许" ], [ "N", "不允许" ]];
+var resType = [ {
+		value : "appId",
+		text : "应用Id"
+	}, {
+		value : "processGroupId",
+		text : "流程GroupId"
+	}, {
+		value : "prcessDefId",
+		text : "流程定义Id"
+	}, {
+		value : "processVersionId",
+		text : "流程版本Id"
+} ];
+</script>
+	<style>
+		.cc-info-main-panel .awsui-ux td {
+			padding: 0px 8px;
+		}
+	</style>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post name=frmMain id = "frmMain">
+<!--<div id="tool" class="awsui-toolbar fixed">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+</div>-->
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				<table class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title' colspan='2'><span class="ccrequired">名称</span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="txt"  value="<#name>">
+						</td>
+					</tr>
+					<!--<tr>
+				      <td class="awsui-ux-title">名称</td>
+				      <td><span class="required"><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></span></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>类型</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input class="awsui-radio" type='radio' id='sr1' name='radio' /><label class='awsui-radio-label' for='sr1'>HTTP</label>
+							<input class="awsui-radio" type='radio' id='sr2' name='radio' /><label class='awsui-radio-label' for='sr2'>SOAP</label>
+						</td>
+					</tr>
+				   <!-- <tr>
+				    	<td class="awsui-ux-title">类型</td>
+				      	<td style='padding-top: 12px;padding-bottom: 6px;'>
+				      		<input class="awsui-radio" type='radio' id='sr1' name='radio' /><label class='awsui-radio-label' for='sr1'>HTTP</label>
+							<input class="awsui-radio" type='radio' id='sr2' name='radio' /><label class='awsui-radio-label' for='sr2'>SOAP</label>
+						</td>
+				    </tr>-->
+
+					<tr>
+						<td class='awsui-ux-title'><span class="ccrequired umust1" id="st1">用户</span></td>
+						<td class='awsui-ux-title'><span class="ccrequired umust2" id="st2">口令</span></td>
+					</tr>
+					<tr>
+						<td>
+							<input type="text" id="ut" class ="txt page_password">
+						</td>
+						<td>
+							<input type="text" id="ut_pwd" class ="txt page_password">
+						</td>
+					</tr>
+
+				   <!--
+				   <tr>
+				    	<td></td>
+				        <td>
+				            <fieldset style='margin-left: 0;'>
+					            <legend style='margin-left: 0;'></legend>
+					            <table class="" style='width:100%;'>
+					                <tbody><tr>
+							     		<td id='st1' style='width:180px;'>用户名</td>
+				      					<td><span class="required" id='umust1'><input type="text" id="ut" class ="txt page_password"></span></td>
+					                </tr>
+					                <tr>
+					                  	<td id='st2'>密码</td>
+				     					<td><span class="required" id='umust2'><input type="text" id="ut_pwd" class ="txt page_password"></span></td>
+					                </tr>
+					            </tbody></table>      
+					        </fieldset>
+				    	</td>
+				    </tr>
+				    -->
+
+					<tr class="ts1">
+						<td class='awsui-ux-title'>私钥别名</td>
+						<td class='awsui-ux-title'>密码</td>
+					</tr>
+					<tr class="ts1">
+						<td>
+							<input type="text" id="alias" class ="txt page_password">
+						</td>
+						<td>
+							<input type="text" id="keypass" class ="txt page_password">
+						</td>
+					</tr>
+
+					<!-- <tr id='ts1'>
+							<td></td>
+						 <td>
+								 <fieldset style='margin-left: 0;'>
+								 <legend style='margin-left: 0;'></legend>
+								 <table style='width:100%;'>
+									 <tbody><tr>
+										  <td style='width:120px;'>私钥别名</td>
+										  <td><input type="text" id="alias" class ="txt page_password"></td>
+									 </tr>
+									 <tr>
+											<td>密码</td>
+										   <td><input type="text" id="keypass" class ="txt page_password"></td>
+									 </tr>
+								 </tbody></table>
+							 </fieldset>
+						 </td>
+					 </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" class ="txt desc_css"><#desc></textarea>
+						</td>
+					</tr>
+				   <!-- <tr>
+				      <td class="awsui-ux-title">描述</td>
+				      <td>
+			      			<textarea type="text"  id="desc" class ="txt desc_css"><#desc></textarea>
+				      </td>
+				    </tr>-->
+				    <tr style='display:none'>
+				      <td class="awsui-ux-title">组织关联</td>
+				      <td title = '可以使用和维护身份' ><input type="text" id="idAdministrator" class ="txt"></td>
+				    </tr>
+			    </table>
+			  </fieldset>
+	      </td>
+	</tr>
+<tr style='display:none'>
+  <td style='padding-left:30px;'>
+	  		<span style="font: initial;margin-left: -5px;"> <img id="img4" src="../apps/_bpm.platform/img/integration/cc_show.png" style="margin-left: -20px" >  资源权限</span>
+	  		<div style="margin:12px 0px;">
+					<table class="awsui-ux">
+				    	<tr>
+					     	<td class="awsui-ux-title">资源类型</td>
+					        <td>
+				        	        <span class="required"><input type="text" id="restype" class="awsui-combobox"></span>
+					        </td>
+					        <td class="awsui-ux-title">访问规则</td>
+					        <td>
+						        <span class="required"><select id='rule' class='awsui-select awsui-select-nofit'>
+										<option value=''>请选择</option>
+										<option value='Y'>允许</option>
+										<option value='N'>不允许</option>
+									</select>
+								</span>
+					        </td>
+				    	</tr>
+				    	<tr>
+					        <td class="awsui-ux-title">资源Id</td>
+					        <td colspan = '3'><span class="required"><textarea id='resId' class="awsui-textbox" type="text" style="height:32px;"></textarea></span></td>
+				    	</tr>
+				    	<tr>
+					        <td class="awsui-ux-title" colspan='4'><span id='btn_add' class="button green">添加</span></td>
+				    	</tr>
+				    	<tr>
+							<td colspan="4"><hr style="color:#C1DAD7;"></td>
+						</tr>
+					</table>
+					
+					<table class="awsui-ux">
+						<tr>
+							<td>
+									<table id='list_tb' class="table table-bordered">
+											<tr>
+												<th style='width:125px;'>资源类型</th>
+												<th style='width:75px;'>访问规则</th>
+												<th>资源Id</th>
+												<th style='width:45px;'></th>
+											</tr>
+									</table>
+							</td>
+						</tr>
+					</table>
+			</div>
+		</td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+<input type="hidden" name="profile" id="profile" value="" />
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+ 	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<meta http-equiv= "Content-Type" content= "text/html; charset=UTF-8">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <link rel="stylesheet" href="../commons/css/instance-runtime-icons.css">
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.list.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.subprocess.js"></script>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.list.css'/>
+		<script>
+			var 点击查看流程图 = "<I18N#点击查看流程图>";
+			var 实例控制 = "<I18N#实例控制>";
+			var 确认补发该流程实例吗 = "<I18N#确认补发该流程实例吗>";
+			var 补发分支 = "<I18N#选择分支>";
+		</script>
+        <style type="text/css">
+            html,body{
+                width:100%;
+                height:100%;
+                margin:0;
+                padding:0;
+            }
+            #processInstListTable .operate a:visited {
+                color: white;
+            }
+            #processInstListTable .operate a:hover {
+                color: white;
+            }
+            #processInstListTable .operate a:link {
+                color: white;
+            }
+            #taskInstListTable .operate a:visited {
+                color: white;
+            }
+            #taskInstListTable .operate a:hover {
+                color: white;
+            }
+            #taskInstListTable .operate a:link {
+                color: white;
+            }
+            .nav-tab-box {
+                width: 100%;
+                border: 0px;
+                height: 30px;
+                border-bottom: 1px solid #CCC;
+            }
+            .nav-tabs {
+                padding-left: 10px;
+                list-style: none;
+                float: left;
+                -moz-user-select: none;
+                -khtml-user-select: none;
+                -webkit-user-select: none;
+                -ms-user-select: none;
+                -o-user-select: none;
+                user-select: none;
+            }
+            .nav-tabs li {
+                float: left;
+                cursor: pointer;
+                height: 22px;
+                line-height: 22px;
+                text-align: center;
+                border-right: 1px solid #C3C3C3;
+                border-left: 1px solid #E5E5E5;
+                border-top: 1px solid #C3C3C3;
+            }
+            .tab-active {
+                background: #FFFFFF;
+                color: #23272C;
+                padding: 4px 19px 4px 19px;
+            }
+            .tab-normal {
+                color: #444;
+                padding: 4px 19px 3px 19px;
+                background: #D7D7D7;
+            }
+            .tab-normal:hover {
+                background: #CCC;
+            }
+            .nav-items-container {
+                width: 100%;
+                height:calc(100% - 2px);
+            }
+            .tab-border-radius {
+                -moz-border-radius: 6px 6px 0px 0px;
+                -webkit-border-radius: 6px 6px 0px 0px;
+                border-radius: 6px 6px 0px 0px;
+            }
+        </style>
+	</head>
+	<body>
+		<form id="frmMain" name="frmMain" method="post" action="./w" >
+			<table id="maintable" width="100%" style="font-size:12px;border-spacing: 0px;">
+				<tr>
+					<td height="29px"><span id="subProcessPathSpan" style="margin-left: 10px;"><#subProcessPath></span></td>
+				</tr>
+				<tr>
+					<td height="29px">
+					<div id="nav-tab" class="nav-tab-box">
+						<ul class="nav-tabs">
+							<li name="navtab" navtabId="nav-tab-process_inst" class="tab-active tab-border-radius" active="true">
+								子流程实例
+							</li>
+							<li name="navtab" navtabId="nav-tab-task_inst" class="tab-normal tab-border-radius">
+								子任务实例
+							</li>
+						</ul>
+					</div></td>
+				</tr>
+				<tr>
+					<td style="border-bottom: 1px solid #C3C3C3; border-left: 1px solid #C3C3C3; border-right: 1px solid #C3C3C3;">
+					<div id="nav-area" style="width:100%;height:100%; overflow:auto;">
+						<div id="nav-tab-process_inst" class="nav-items-container">
+							<div id="content_container_process" style="overflow: auto">
+								<table id="processInstListTable" width="100%" border="0" cellspacing="0" cellpadding="0" class="content_layout item_list">
+									<thead>
+										<tr class="header" height="28">
+											<td class="title">标题</td>
+                                            <th class="createTime" align="center">创建时间</th>
+                                            <td class="operate" style="width: calc(50% - 200px);">操作</td>
+										</tr>
+									</thead>
+									<tbody>
+										<#processHtml>
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div id="nav-tab-task_inst" class="nav-items-container" style="display:none;overflow:hidden">
+							<div id="content_container_task" style="overflow: auto">
+								<table id="taskInstListTable" width="100%" border="0" cellspacing="0" cellpadding="0" class="content_layout item_list">
+									<thead>
+										<tr class="header" height="28">
+											<td class="title">标题</td>
+                                            <th class="createTime" align="center">创建时间</th>
+                                            <td class="operate">操作</td>
+										</tr>
+									</thead>
+									<tbody>
+										<#taskHtml>
+									</tbody>
+								</table>
+							</div>
+
+						</div>
+						<#sid>
+						<input type="hidden" id="processInstId" name="processInstId"  value="">
+						<input type="hidden" id="parentProcessInstId" value="<#processInstId>"/>
+						<input type="hidden" id="cmd" name="cmd"  value=""/>
+						<input type="hidden" id="subProcessPath" value="<#subProcessPath>"/>
+						<input type="hidden" id="groupstylevalue" name="groupstylevalue"  value="">
+						<input type="hidden" name="groupstyle" value=0>
+						<input type="hidden" id="mail_target" name="mail_target"  value="">
+						<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+					</div></td>
+				</tr>
+			</table>
+			<!--重置窗口-->
+			<div id="processResetDialog" style="width:385px;display:none" title='重置原因'>
+				<table class="awsui-ux">
+                    <tr>
+                        <td class="awsui-ux-title" style="width:90px;height: 36px;">流程撤销属性</td>
+                        <td><input id="isCancelProcessSettingSB" type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td class="awsui-ux-title" style="width:90px;">原因</td>
+                        <td><span class="required"> <textarea id="processResetReason" class="awsui-textarea" style="height: 55px"></textarea></span></td>
+                    </tr>
+				</table>
+			</div>
+			</div>
+			<!--复活窗口-->
+			<div id="processReactiveDialog" style="width:600px;display:none" title='复活流程'>
+				<table id="processReactiveTable" class="awsui-ux"></table>
+			</div>
+
+			<!--认领窗口-->
+			<div id="taskClaimDialog" style="width:300px;display:none" title='认领任务'>
+				<table id="taskClaimTable" class="awsui-ux">
+					<tr>
+						<td class="awsui-ux-title">认领给</td>
+						<td>
+						<input type="text" id="claimUser"  class="awsui-textbox"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<!--跳转窗口-->
+			<div id="taskJumpDialog" style="width:600px;display:none" title='任务跳转'>
+					<iframe id="taskJumpFrame" width="100%" height="100%" scrolling="auto" frameborder="0" ></iframe>
+			</div>
+			<!-- 流程图窗口 -->
+			<div id="processBigImgDialog" style="width:600px;display:none" title='流程图'>
+					<div style="width:100%;height:295px;overflow: auto;"><img id='bigimg'/>
+					</div>
+			</div>
+			<!--取消窗口-->
+			<div id="taskCancelDialog" style="width:435px;display:none" title='取消任务'>
+					<table class="awsui-ux">
+						<tr>
+							<td class="awsui-ux-title">原因</td>
+							<td align="left">							<span class="required"><textarea style='height:45px' id="taskCancelReason" class="awsui-textarea"></textarea><span></span></td>
+						</tr>
+					</table>
+			</div>
+		</form>
+        <!--移交窗口-->
+        <div id="taskTransferDialog" style="width:600px;display:none" title='移交任务'>
+            <table class="awsui-ux">
+                <tbody>
+                    <tr>
+                        <td class="awsui-ux-title">移交给</td>
+                        <td><span class="required"><input type="text" name="participant" id="participant" class='txt' readonly></span></td>
+                    </tr>
+                    <tr>
+                        <td class="awsui-ux-title">原因</td>
+                        <td><span class="required"><textarea name="opinion" id="opinion" class="awsui-textarea" style="height: 60px"></textarea></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!--跳转窗口-->
+        <div id="dialog_toolbar_action" style="width:800px;display:none" title='任务跳转'>
+            <div id="dialog_toolbar_action_area" style="height:260px;" class="dlg-content">
+                <iframe id="dialog_toolbar_action_page_frame" name="dialog_toolbar_action_page_frame" width="100%" height="100%" scrolling="auto" frameborder="0" ></iframe>
+            </div>
+            <div class="dialog-button-wrap" style="text-align:right">
+                <div class="dlg-button" style="text-align:right;">
+                    <button id="BTN_Default_Action" class="button blue" onclick="window.frames['dialog_toolbar_action_page_frame'].send();return false;"><I18N#下一步></button>
+                    <button id="BTN_Cancle" class="button" onclick="$('#dialog_toolbar_action').dialog('close');return false;"><I18N#取消></button>
+                </div>
+            </div>
+        </div>
+        <div id="controlDialog" style="width:530px;display:none" title='<I18N#实例控制>'>
+				<table class="awsui-ux">
+					<tr>
+						<td class="awsui-ux-title" style="width:75px;"><I18N#操作></td>
+						<td><input class="awsui-radio"  name="targetcontrol" checked id="addtarget" value="add" type="radio">
+							<label class="awsui-radio-label" for="addtarget">添加实例</label>
+							<input class="awsui-radio" name="targetcontrol" id="deletetarget" value="delete" type="radio">
+							<label class="awsui-radio-label" for="deletetarget">删除实例</label></td>
+					</tr>
+					<tr style="display:none">
+						<td class="awsui-ux-title" >分割规则</td>
+						<td>
+							<select id='seperator' class='awsui-select awsui-select-nofit'>
+								<option value=''><I18N#请选择>...</option>
+								<option value=' '><I18N#字符串>，<I18N#空格分割></option>
+								<option value=','><I18N#字符串>，<I18N#逗号分割></option>
+								<option value=';'><I18N#字符串>，<I18N#分号分割></option>
+								<option value='json'>JSON<I18N#数组></option>
+							</select>
+						</td>
+					</tr>
+					<tr id="targetaddresstr" style="display:none" >
+						<td class="awsui-ux-title" nowrap>实例控制</td>
+						<td><input type="text" id="loopArray" class="awsui-input" placeholder=""></td>
+					</tr>
+					<tr id="targetaddresstr" class="add" >
+						<td class="awsui-ux-title">实例</td>
+						<td><div style="max-height:60px;overflow-y:auto;overflow-x:hidden"><input type="text" id="targetaddress" style="width:350px" class="awsui-input"></div></td>
+					</tr>
+					<tr class="delete" style="display:none">
+						<td></td>
+						<td style="white-space: normal;">删除未生成的串行实例；注意最终至少保留一个实例</td>
+					</tr>
+					<tr id="targetcheckboxtr" class="delete" style="display:none;color: #666;">
+						<td class="awsui-ux-title">实例控制</td>
+						<td><div id="targetcheckboxtd" style="max-height:60px;overflow-x:hidden;overflow-y:auto"></div ></td>
+					</tr>
+				</table>
+		</div>
+		<div id="popbox" class="awsui-popbox" style="overflow-y: auto">
+			<div style="margin:20px"></div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>门户设置</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	    <link rel="stylesheet" href="../commons/css/awsui.css">
+		
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.mobileportalsetting_new.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.mobileportalsetting_new.css" type="text/css"/>
+	</head>
+	<script>
+	    var sid = "<#sid>";
+		var backGround = '<#backGround>';
+		var enabled = <#enabled>;
+		var padBackGround = '<#padBackGround>';
+		var resourceId = '<#resourceId>';
+		var resourceType = '<#resourceType>';
+		
+		var countAndroid = '<#countAndroid>';
+	    var countiOS = "<#countiOS>";
+    	var countH5 = '<#countH5>';
+    	var countH5Plus = "<#countH5Plus>";
+    	
+	</script>
+	<body style="background-color: rgb(241, 244, 246);">
+		<div class="outermostlayer_first">
+			<div class="byodappgeneral_left">
+				<div class="byodappgeneral_title" style="margin-bottom: 9px;">移动应用概览</div>
+				<div class="transverse"> </div>
+				<table style="width: 100%">
+					<tr>
+						<td style="width: 50%; text-align:right; padding:8px; vertical-align:bottom"> 移动应用数量 </td>
+						<td style="width: 50%; font-size: 30px; text-align:left;"> <#appNum></td>
+					</tr>
+					<tr>
+						<td style="width: 50%; text-align:right;padding:8px; vertical-align:bottom"> 累计安装次数 </td>
+						<td style="width: 50%; font-size: 30px; text-align:left;"> <#installNum></td>
+					</tr>
+				</table>
+				<div class="byodappgeneral_3">
+					<div id='main_ostype' class="awsui-chart statisticalChart" style="width: 100%; height: 90%; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; background-color: rgba(0, 0, 0, 0);" > </div>
+				</div>
+			</div>
+			<div class="byodappgeneral_right">
+				<div class="byodappgeneral_title">移动门户设置
+				     <span style="font-style: normal;font-size: 12px;margin-left: 5px;">允许移动门户访问
+						<span class="optuse"><input id="enabled" type="checkbox" class="switch-change"/></span>
+						设置访问权限
+						<span id="acdiv">
+							<a href="" onclick="openAc(resourceId,resourceType);return false;">
+								<img src="../apps/_bpm.platform/img/model/primaryKey.gif" border="0" awsui-qtip="管理权限">
+							</a>
+						</span>		
+					</span>
+				</div>
+				<div class="transverse"> </div>
+					<div class="byodappgeneral_right_pad">
+						<div class="byodappgeneral_right_title">平板门户启动图</div>
+						<div class="byodappgeneral_right_img_pad">
+							<img class="img" alt="" style="width: 325px;height: 400px; cursor: auto;" src="../apps/_bpm.platform/img/byod/mam/pad.png">
+							<div id="pad-overlay">
+					            <img id="ipad-bg-img" class="" style="cursor: auto;" alt="" src="">
+					        </div>
+						</div>
+					</div>
+					<div class="byodappgeneral_right_phone">
+						<div class="byodappgeneral_right_title">手机门户启动图</div>
+						<div class="byodappgeneral_right_img_phone">
+							<img class="img" alt="" style="width: 235px;height: 400px; cursor: auto;" src="../apps/_bpm.platform/img/byod/mam/phone.png">
+							<div id="iphone-overlay">
+					            <img id="iphone-bg-img" class=""  style="cursor: auto;" alt="" src="">
+					        </div>
+						</div>
+					</div>
+			</div>
+		</div>
+		<div class="return-to-top" id="return-to-top" style="display:none;">&nbsp;</div>
+		<div class="outermostlayer_second">
+			<!--
+			<div class="devicetype">
+				<div  class="devicetype_phone" id="iphone">
+				<img class="devicetype_phoneimg" src="../apps/_bpm.platform/img/byod/mam/mobile.png" />
+					手机
+				</div>
+				<div  class="devicetype_pad" id="ipad">
+				<img class="devicetype_padimg" src="../apps/_bpm.platform/img/byod/mam/pad_little.png" />
+					平板
+				</div>
+			</div>
+			-->
+			<div class="mainchart">
+				<div class="awsui-simple-tab">
+					<a tit="h5app" class="active">
+						<span style="margin-right: 5px;">
+							<img class="title_icon_img" style="width: 16px;height: 16px;float: left;padding: 3px 0px;" src="../commons/img/mobile-h5.png"/>
+						</span>
+						H5应用
+					</a>
+<!-- 					<a tit="h5plusapp"> -->
+<!-- 						<span style="margin-right: 5px;"> -->
+<!-- 							<img class="title_icon_img" style="width: 16px;height: 16px;float: left;padding: 3px 0px;" src="../commons/img/mobile-h5plus.png"/> -->
+<!-- 						</span> -->
+<!-- 						H5+应用 -->
+<!-- 					</a> -->
+					<a tit="androidapp">
+						<span style="margin-right: 5px;">
+							<img class="title_icon_img"  style="width: 16px;height: 16px;float: left;padding: 3px 0px;" src="../commons/img/mobile-android.png"/>
+						</span>
+						Android原生
+					</a>
+					<a tit="iosapp">
+						<span style="margin-right: 5px;">
+							<img class="title_icon_img" style="width: 16px;height: 16px;float: left;padding: 3px 0px;" src="../commons/img/mobile-ios.png"/>
+						</span>
+						iOS原生
+					</a>
+				</div>
+				<div id="content" class="content_chart">
+				
+					<div tit="h5app" style="padding: 15px 0px 0px 3px; display: none;">
+						<div id="h5downloading" class="downloading">
+							<div class="byodappgeneral_title">应用安装量<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-h5.png "/></span></div>
+							<div class="transverse"> </div>
+							<div id='maindownloading_h5' style="width:100%;height:330px;">
+							</div>
+						</div>
+						<div id="h5liveness" class="liveness">
+							<div class="byodappgeneral_title">应用活跃度<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-h5.png "/></span></div>
+							<div class="transverse"> </div>
+							<div id='mainliveness_h5' style="width:100%;height:330px;">
+							</div>
+						</div>
+					</div>
+					
+<!-- 					<div tit="h5plusapp" style="padding: 15px 0px 0px 3px; display: none;"> -->
+<!-- 						<div id="h5plusdownloading" class="downloading"> -->
+<!-- 							<div class="byodappgeneral_title">应用安装量<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-h5plus.png "/></span></div> -->
+<!-- 							<div class="transverse"> </div> -->
+<!-- 							<div id='maindownloading_h5plus' style="width:100%;height:330px;"> -->
+<!-- 							</div> -->
+<!-- 						</div> -->
+<!-- 						<div id="h5plusliveness" class="liveness"> -->
+<!-- 							<div class="byodappgeneral_title">应用活跃度<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-h5plus.png "/></span></div> -->
+<!-- 							<div class="transverse"> </div> -->
+<!-- 							<div id='mainliveness_h5plus' style="width:100%;height:330px;"> -->
+<!-- 							</div> -->
+<!-- 						</div> -->
+<!-- 					</div> -->
+					
+					<div tit="androidapp" style="padding: 15px 0px 0px 3px; display: none;">
+						<div id="androiddownloading" class="downloading">
+							<div class="byodappgeneral_title">应用安装量<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-android.png "/></span></div>
+							<div class="transverse"> </div>
+							<div id='maindownloading_android' style="width:100%;height:330px;">
+							</div>
+						</div>
+						<div id="androidliveness" class="liveness">
+							<div class="byodappgeneral_title">应用活跃度<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-android.png "/></span></div>
+							<div class="transverse"> </div>
+							<div id='mainliveness_android' style="width:100%;height:330px;">
+							</div>
+						</div>
+					</div>
+					<div tit="iosapp" style="padding: 15px 0px 0px 3px;display: none;">
+						<div id="downloading" class="downloading">
+							<div class="byodappgeneral_title">应用安装量<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-ios.png"/></span></div>
+							<div class="transverse"> </div>
+							<div id='maindownloading_ios' style="width:100%;height:330px;">
+							</div>
+						</div>
+						<div class="liveness">
+							<div class="byodappgeneral_title">应用活跃度<span class="title_icon"><img class="title_icon_img" src="../commons/img/mobile-ios.png"/></span></div>
+							<div class="transverse"> </div>
+							<div id='mainliveness_ios' style="width:100%;height:330px;">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="changeBackGroundDialog" class="awsui-dialog" style="width: 660px; height: 420px; border: 1px solid #DDDDDD; display: none; ">
+				<div id="backimg" style="height: 330px;	line-height: 162px;	padding-left: 5px; overflow: auto">
+				</div>
+				<div style="padding: 10px 20px 20px; text-align: right;">
+					<span id="deleteUploadFile" class="button red" onclick='deleteUploadFile();'>删除</span>
+					<span id="upFile" class="button blue">上传</span>
+					<span id="doSave" class="button green" onclick='saveUploadFile();'>保存</span>
+					<span id="closeUploadFile" class="button" onclick='closeUploadFile();'>关闭</span>
+				</div>
+				<!--<div style="margin-top: 12px;float: left;"><button type="button" class="button blue">删除</button></div>-->
+		</div>
+	</body>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+</html>

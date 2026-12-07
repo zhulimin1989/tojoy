@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<title>查看AWS服务器线程池状态</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.monitor.runtimemanager.thread.js"></script>
+</head>
+<body >
+<form action="./w" method=post name=frmMain>
+<table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+    <tr> 
+      <td colspan="2"> 
+        <table width="100%" border="1" cellspacing="0" cellpadding="3" align="center" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF">
+          <tr> 
+            <td class=actionsoftReportTitle width=5%>序号</td>
+            <td class=actionsoftReportTitle width=10%>线程组</td>
+            <td class=actionsoftReportTitle width=65%>线程名</td>     
+            <td class=actionsoftReportTitle width=15%>标记</td>      
+            <td class=actionsoftReportTitle width=15%>状态</td>
+          </tr>
+          <#list>
+        </table>
+      </td>
+    </tr>
+  </table>       
+  <br>
+  <fieldset align=center style="padding:5px;width:98%;border:1px solid gray; line-height:2.0;">
+<legend style='padding:8px;background-color:ffffff;color:000000'>
+线程状态说明：</legend>
+<b>RUNNABLE</b>
+正在 Java 虚拟机中执行的线程处于这种状态。 
+<b>BLOCKED</b>
+受阻塞并等待某个监视器锁的线程处于这种状态。 
+<b>WAITING</b>
+无限期地等待另一个线程来执行某一特定操作的线程处于这种状态。 
+<b>TIMED_WAITING</b>
+等待另一个线程来执行取决于指定等待时间的操作的线程处于这种状态。 
+<b>TERMINATED</b>
+已退出的线程处于这种状态。
+</fieldset>  
+  <#sid> 
+  <input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

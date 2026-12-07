@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title><I18N#业务线></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.user.mreporter.js"></script>
+	<script type="text/javascript">
+		var userId = "<#userId>";
+	</script>
+	<style>
+		.anomalous{
+			color: #c35d5d;
+		}
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+
+	</style>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar">
+		<span class="awsui-iconfont refreshbtn" id="refresh" onclick="refreshReport();">&#58999;</span>
+		<div class="awsui-btn-group">
+			<span id="add" onclick="editReport();" style='margin-right:0px;'  type='button' class='awsui-btn awsui-btn-blue'>+&nbsp;&nbsp;<I18N#新建></span>
+			<span id="remove" onclick="delReport();" style='margin-right:0px;display: none;'  type='button' class='awsui-btn awsui-btn-danger'><I18N#删除></span>
+		</div>
+
+		<span id="reportToMe" onclick="reportToMe();" style='margin-right:6px;'  type='button' class='awsui-btn'><I18N#查看向我汇报的></span>
+	</div>
+	<input id="sid" type="hidden" value = "<#sid>"/>
+	<div id="reporter_list_div" class="reporter_list">
+		<!--我汇报的汇报线table start-->
+		<table id="reporter_list_table" class="awsui-table awsui-table-striped">
+			<thead>
+			<tr>
+				<th style="width:15px;">
+					<input class="awsui-checkbox" id="checkboxAll" value="" type="checkbox"/>
+				</th>
+				<th style="width: 130px;"><I18N#业务线名称></th>
+				<th><I18N#被汇报人></th>
+				<th style="width: 20%;"><I18N#备注></th>
+				<th style="width: 55px;"><I18N#修改人></th>
+				<th style="width: 130px;"><I18N#最后修改时间></th>
+			</tr>
+			</thead>
+			<tbody></tbody>
+		</table>
+		<!--我汇报的汇报线table end-->
+		<!--我汇报的汇报线无数据时 start-->
+		<table id="reporter_nocontent_table" class="awsui-table awsui-table-striped" style="display: none;width:100%;height:90%;">
+			<thead>
+			<tr>
+				<th style="width:15px;">
+					<input class="awsui-checkbox" id="checkboxAll1" value="" type="checkbox"/>
+				</th>
+				<th><I18N#业务线名称></th>
+				<th><I18N#被汇报人></th>
+				<th style=""><I18N#备注></th>
+				<th style="width: 130px;"><I18N#修改人></th>
+				<th style="width: 130px;"><I18N#最后修改时间></th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr style="height:100%;">
+				<td colspan="6" style="height:100%;border:0;">
+					<div id="nocontent" class="awsui-message-page" >
+						<div class="content">
+							<span class="icon" message-type="no_content"></span>
+							<span class="title"><I18N#无数据></span>
+						</div>
+					</div>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+		<!--我汇报的汇报线无数据时 end-->
+	</div>
+
+	<!--新建/编辑dialog start-->
+	<div title="新建" class="awsui-size-large awsui-hide" id="editReportDlg">
+		<div style="height:100%;overflow:hidden;" id="editReportDlgContent">
+			<div class="awsui-code-content awsui-public-radius" style="margin-top: 10px;">
+				<div class="awsui-container-fluid">
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" >业务线</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<select id="reportName"></select>
+						</div>
+					</div>
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text">被汇报人</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<input id="reportUser" type="text" class="awsui-input" placeholder="选择被汇报人" style="width:550px">
+						</div>
+					</div>
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-textar">备注</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<textarea id="reportRemark" type="text" placeholder="请输入..." rows="4" class="awsui-input"></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--新建/编辑dialog end-->
+
+
+	<!--向我汇报的汇报线dialog start-->
+	<div title="向我汇报的" class="awsui-size-medium awsui-hide" id="reportToMeDlg">
+		<div style="height:100%;overflow:auto;" id="reportToMeDlgContent">
+			<ul class="awsui-collapse" id="report2me_accordion" style="width: 99%;"></ul>
+		</div>
+		<div id="dlg_nocontent" class="awsui-message-page" style="display: none;" >
+			<div class="content">
+				<span class="icon" message-type="no_content"></span>
+				<span class="title"><I18N#无数据></span>
+			</div>
+		</div>
+	</div>
+	<!--向我汇报的汇报线dialog end-->
+	<div id="mreporter_data" style="display: none;"><#data></div>
+	<div id="select2Data" style="display: none;"><#select2Data></div>
+</form>
+</body>
+</html>

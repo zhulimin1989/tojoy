@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 请选择树节点 = "<I18N#请选择树节点>";
+			var 搜索用户模型 = "<I18N#搜索用户模型>";
+			var 账户 = "<I18N#账户>";
+			var 姓名 = "<I18N#姓名>";
+			var 部门名称 = "<I18N#部门名称>";
+			var 角色 = "<I18N#角色>";
+			var 公司名称 = "<I18N#公司名称>";
+			var 公司ID = "<I18N#公司ID>";
+			var 部门ID = "<I18N#部门ID>";
+			var 部门编码 = "<I18N#部门编码>";
+			var 用户帐号 = "<I18N#用户帐号>";
+			var 角色ID = "<I18N#角色ID>";
+			var 员工代码 = "<I18N#员工代码>";
+			var 部门全路径 = "<I18N#部门全路径>";
+			var 团队ID = "<I18N#团队ID>";
+			var 团队名称 = "<I18N#团队名称>";
+			var 第一页 = "<I18N#第一页>";
+			var 上一页 = "<I18N#上一页>";
+			var 下一页 = "<I18N#下一页>";
+			var 尾页 = "<I18N#尾页>";
+			var 刷新 = "<I18N#刷新>";
+			var 每页记录 = "<I18N#每页记录>";
+			var 共 = "<I18N#共>";
+			var 条 = "<I18N#条>";
+			var 关闭 = "<I18N#关闭>";
+			var 确定 = "<I18N#确定>";
+			var 已加载超过条数据 = "<I18N#已加载超过条数据>";
+			var 兼职 = "<I18N#兼职>";
+			var 我的群组 = "<I18N#我的群组>";
+			var 删除目标不允许为空 = "<I18N#删除目标不允许为空>";
+			var 请选择要删除的记录 = "<i18n#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 共享群组 = "<I18N#共享群组>";
+			var 添加 = "<I18N#添加>";
+		</script>
+		<title><I18N#团队群组操作></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sid='<#sid>';
+			var teamList = '<#teamList>';
+			var isAdvMode = false;
+			var leafType = 'team';
+			var addressType = '';
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/team/css/console.m.ui.design.dict.team.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.addressbook.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			.colcxt {
+				padding: 2px 0px;
+				width: 70px;
+			    max-width: 70px;
+			    text-overflow: ellipsis;
+			    white-space: nowrap;
+			    overflow: hidden;
+			}
+			.content .icon,.content .title{
+				width: 100%;
+				text-align: center;
+				margin: auto;
+				display: block;
+			}
+		</style>
+	</head>
+	<body>
+		<div>
+		  <div class='add_remove'>
+			  <button type="button" id="add" onClick='createTeam();return false;' class="button blue"><I18N#新建></button>
+			  <button type="button" id="remove" onClick='teamRemove();return false;' class="button red"><I18N#删除></button>
+
+		  </div>
+		  <table class='team_manager table table-striped table-hover table-bordered '>
+		     <tr>
+		        <th class='t_index'></th>
+		        <th class='t_checkall'><input class="awsui-checkbox" id="checkAll" type="checkbox" ></th>
+		        <th class='t_name'><I18N#群组名称></th>
+		        <th class='t_progress'><I18N#操作></th>
+		     </tr>
+		     <#html>
+		  </table>
+			<#nullHtm>
+	    </div>
+	</body>
+</html>
+

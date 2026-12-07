@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>LMA</title>
+	<meta name="decorator" content="none"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/lma/lma.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css"/>
+	<link rel="stylesheet" type="text/css" href="../commons/js/jquery/themes/default/public.css"/>
+	<script type="text/javascript">
+		var sid = "<#sid>";
+	</script>
+</head>
+
+<body>
+<div style="padding:0px 10px;" class="awsui-simple-tab" contentid="content" id="content_tab">
+	<a tit="tab1" class="active">平台</a>
+	<a tit="tab2">应用</a>
+</div>
+<div id="content" class="aws-simple-tab-content" style="height:80px;border-top:0px;">
+	<div tit="tab1" class="active" style="padding:20px;">
+		<div class="awsui-box" style="padding:20px;height:180px">
+			<h2>帮助说明</h2>
+			1.DEV类平台许可 - 10并发 【用于开发团队，有效期受限】（全功能）<br/>
+			2.QAS类平台许可 - 30并发【用于测试服务器，有效期受限】（全功能）<br/>
+			3.TEST类平台许可 - 1,000,000注册用户【用于临时性能压测，有效期2周】（全功能）<br/>
+			4.如果逾期后延期申请，向供应商提供"许可证编号"即可<br/>
+			5.申请平台许可步骤1：在%AWS-HOME%/bin/目录下执行licenseKey.sh/bat，输入AWS App实例内网固定IP（如集群多节点，需在对应实例该目录下分别执行采集命令）<br/>
+			6.申请应用许可步骤2：将输出的机器码发送给供应商（如果开发团队多人及集群多节点，将采集的机器码用半角逗号隔开，一个文件可授权多个AWS）<br/>
+			7.申请应用许可步骤3：将供应商提供的license.dat文件拷贝至%AWS-HOME%/bin/目录下<br/>
+		</div>
+		<table class="table table-thin table-striped table-hover">
+			<thead>
+			<tr>
+				<th style="width:5%;"></th>
+				<th style="width:30%;">项目</th>
+				<th style="width:65%;">许可</th>
+			</tr>
+			</thead>
+			<tbody>
+			<#platform-list>
+			</tbody>
+		</table>
+	</div>
+	<div tit="tab2" style="padding:20px;display:none;">
+
+		<div class="awsui-box" style="padding:20px;height:160px">
+			<h2>帮助说明</h2>
+			1.非PRD类的AWS平台环境，无需申请应用许可<br/>
+			2.license.dat文件授权的应用可以在正式生产环境(PRD)中运行。如果您尚未获得平台的PRD主许可文件，请与您的供应商联系<br/>
+			3.授权应用支持按年租用和一次购买两种方式，其中开发者自行开发的应用和应用商店免费应用不收取授权费用<br/>
+			4.申请应用授权步骤1：<a href='#' onclick='downloadLMA();return false;'><span style='color:blue'>下载当前AWS平台的应用清单文件(lma_apps.json)</span></a><br/>
+			5.申请应用授权步骤2：使用单位备案的企业账户<a href='http://console.awspaas.com/' target='_blank'><span style='color:blue'>登录http://console.awspaas.com/</span></a>，选择PaaS私有安装—管理控制台，点击<b>PRD许可证</b>并上传lma_apps.json，自助完成授权<br/>
+			6.申请应用授权步骤3：将步骤2获得的license.dat文件拷贝至PRD服务器的%AWS-HOME%/bin/目录下<br/>
+		</div>
+
+		<table class="table table-thin table-striped table-hover">
+			<thead>
+			<tr>
+				<th style="width:5%;"></th>
+				<th style="width:25%;">应用名称</th>
+				<th style="width:30%;">应用Id</th>
+				<th style="width:25%;">开发商</th>
+				<th style="width:15%;">许可</th>
+			</tr>
+			</thead>
+			<tbody>
+			<#app-list>
+			</tbody>
+		</table>
+	</div>
+</div>
+<iframe id="downfileFrame" name="downfileFrame" style='display:none' width=0 height=0></iframe>
+</body>
+</html>

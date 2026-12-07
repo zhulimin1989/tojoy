@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html style = "height:100%">
+
+<head>
+		<script type="text/javascript">
+			var 标题 = "<I18N#标题>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 单位 = "<I18N#单位>";
+			var 字段 = "<I18N#字段>";
+			var 统计类型 = "<I18N#统计类型>";
+			var 显示规则 = "<I18N#显示规则>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 单引号 = "<I18N#单引号>";
+			var 或 = "<I18N#或>";
+			var 双引号 = "<I18N#双引号>";
+			var 确定 = "<I18N#确定>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 关闭 = "<I18N#关闭>";
+			var 数据有效性 = "<I18N#数据有效性>";
+			var 编辑公式 = "<I18N#编辑公式>";
+			var 改变后自动计算 = "<I18N#改变后自动计算>";
+			var 值初始化时自动计算 = "<I18N#值初始化时自动计算>";
+			var 请点击编辑按钮添加公式 = "<I18N#请点击编辑按钮添加公式>";
+			var 如果 = "<I18N#如果>";
+			var 那么 = "<I18N#那么>";
+			var 格式 = "<I18N#格式>";
+			var 请输入条件不能换行 = "<I18N#请输入条件不能换行>";
+			var 如果判断空请输入空 = "<I18N#如果判断空请输入空>";
+			var 隐藏 = "<I18N#隐藏>";
+			var 显示 = "<I18N#显示>";
+			var 更改标题内容 = "<I18N#更改标题内容>";
+			var 区域 = "<I18N#区域>";
+			var 子表 = "<I18N#子表>";
+			var 标题内容 = "<I18N#标题内容>";
+			var 必填 = "<I18N#必填>";
+			var 非必填 = "<I18N#非必填>";
+			var 请选择 = "<I18N#请选择>";
+			var 必填业务提示 = "<I18N#必填业务提示>";
+			var 只读 = "<I18N#只读>";
+			var 禁用 = "<I18N#禁用>";
+			var 自定义条件 = "<I18N#自定义条件>";
+			var 等于 = "<I18N#等于>";
+			var 大于 = "<I18N#大于>";
+			var 小于 = "<I18N#小于>";
+			var 大于等于 = "<I18N#大于等于>";
+			var 小于等于 = "<I18N#小于等于>";
+			var 不等于 = "<I18N#不等于>";
+			var 包含 = "<I18N#包含>";
+			var 不包含 = "<I18N#不包含>";
+			var 判断和值 = "<I18N#判断和值>";
+			var 表单规则必填项不能为空 = "<I18N#表单规则必填项不能为空>";
+			var 必填项不能为空 = "<I18N#必填项不能为空>";
+			var 请输入字段 = "<I18N#请输入字段>";
+			var 取消 = "<I18N#取消>";
+			var 触发动态显示规则后的补偿事件 = "<I18N#触发动态显示规则后的补偿事件>";
+			var 当前触发的显示规则数组 = "<I18N#当前触发的显示规则数组>";
+			var 触发的规则条件是否满足 = "<I18N#触发的规则条件是否满足>";
+			var 扩展处理代码 = "<I18N#扩展处理代码>";
+			var 显示类型 = "<I18N#显示类型>";
+			var 显示或隐藏 = "<I18N#显示或隐藏>";
+			var 显示或隐藏的字段 = "<I18N#显示或隐藏的字段>";
+			var 刷新DW窗口 = '<I18N#刷新DW窗口>';
+		</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>
+		<#title>
+	</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+	<!--CodeMirror-->
+	<script>
+		var formulaLabelMap = parent.formulaLabelMap?parent.formulaLabelMap:parent.parent.formulaLabelMap;
+		var boExpressKeywords = parent.boExpressKeywords?parent.boExpressKeywords:parent.parent.boExpressKeywords;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<!--CodeMirror-->
+
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.headcontrol.js"></script>
+	<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.form.headcontrol.css" />
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.iColorPicker.js"></script>
+
+	<script type="text/javascript">
+		var gridControl = '<#gridControl>';
+		var sheetHtml = '<#sheetHtml>';
+		var ruleControl = <#ruleControl>;
+		var fields = <#fields>;
+		var dynamicFields = <#dynamicFields>;
+		var editFields = <#editFields>;
+		var requiredFields = <#requiredFields>;
+		var calcFields = <#calcFields>;
+		var grids = <#grids>;
+		var isGrid = <#isGrid>;
+		var formType = parent.formType?parent.formType:parent.parent.formType;
+	</script>
+	<style>
+		div.no-rule {
+			color: #aaaaaa;
+			text-align: center;
+			font-size: 14px !important;
+			width: 100%;
+			height: 200px;
+			line-height: 120px !important;
+			background: url(../commons/img/norule.png);
+			background-repeat: no-repeat;
+			background-position: center;
+			-moz-user-select: none;
+			-webkit-user-select: none;
+			-ms-user-select: none;
+			-khtml-user-select: none;
+			cursor: default;
+		}
+		div.no-rule .title {
+			font-size: 16px;
+			line-height: 30px !important;
+			position: relative;
+			top: 30px;
+		}
+		.CodeMirror-hints{
+			width: 70%;
+		}
+	</style>
+</head>
+
+<body style = "height:100%">
+	<div align="center" width="100%" id='contenter'>
+		<div class="top-wrap">
+			<div indx = "validaterule" class="top-item"  style="display: block;"><span class="top-item-word"><I18N#校验规则></span> <span class="top-item-line" ></span></div>
+			<div indx = "displayrule" class="top-item"  style="display: block;"><span class="top-item-word "><I18N#显示规则></span> <span class="top-item-line " ></span></div>
+			<div indx = "requiredrule" class="top-item"  style="display: block;"><span class="top-item-word "><I18N#必填规则></span> <span class="top-item-line " ></span></div>
+			<div indx = "modifyrule" class="top-item"  style="display: block;"><span class="top-item-word "><I18N#修改规则></span> <span class="top-item-line " ></span></div>
+			<div indx = "calcrule" class="top-item"  style="display: block;"><span class="top-item-word "><I18N#计算规则></span> <span class="top-item-line " ></span></div>
+		</div>
+		<div class="content-wrap">
+			<div class="content-item" indx="validaterule">
+				<div id = "validaterule">
+					<table width="95%" cellpadding="0" cellspacing="0" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF" style="margin-top:6px; table-layout:fixed;" >
+						<tr>
+							<td>
+								<fieldset class="commonConfig">
+									<table width="100%" cellspacing="5" cellpadding="0" class="table table-thin table-striped table-hover">
+										<tr>
+											<th align="center" width="8%"><I18N#序号></th>
+											<th style="text-align:left" width="37%"><I18N#字段></th>
+											<th style="text-align:left" width="30%"><I18N#标题></th>
+											<th align="center" width="25%"><I18N#值校验></th>
+										</tr>
+										<#fieldHtml>
+									</table>
+								</fieldset>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div class="content-item" indx="displayrule">
+				<div id = "displayRule" style="text-align:left;padding-top:5px;">
+					<input class="button green" type="button" value="<I18N#新增>" style="margin-left:10px;position: absolute;top: 9px;" onclick="addConditionGroup('displayRule');return false;">
+					<span class="descspan" style="display: inline-block;width: 650px;margin-left: -5px;position: absolute;right: 24px;top: 11px;"><I18N#提示>: <span style="<#isHidden>">Ajax<I18N#子表:不支持配置显示规则>,不</span><I18N#支持扩展事件>displayRuleExtEvent(displayRules, expressionResult) <img onclick = 'exampleFun()' src = '../commons/js/jquery/themes/default/ui/images/help_dw.png'></span>
+				<div class="rulecondition" style="top: 89px;">
+						<div class="no-rule no-displayrule" style="display: none;"><br>
+							<div class="title">&nbsp;<I18N#暂无规则></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="content-item" indx="requiredrule">
+				<div id = "requiredRule" style="text-align:left;padding-top:5px;">
+					<input class="button green" type="button" value="<I18N#新增>" style="margin-left:10px;" onclick="addConditionGroup('requiredRule');return false;">
+					<span style="<#isHidden>"><I18N#提示>: Ajax<I18N#子表不支持配置必填规则></span>
+					<div class="rulecondition">
+						<div class="no-rule no-requiredrule" style="display: none;"><br>
+							<div class="title">&nbsp;<I18N#暂无规则></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="content-item" indx="modifyrule">
+				<div id = "modifyRule" style="text-align:left;">
+					<input class="button green" type="button" value="<I18N#新增>" style="margin-left:10px;margin-top:5px;" onclick="addConditionGroup('modifyRule');return false;">
+					<div class="rulecondition">
+						<div class="no-rule no-modifyrule" style="display: none;"><br>
+							<div class="title">&nbsp;<I18N#暂无规则></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="content-item" indx="calcrule">
+				<div id = "calcRule" style="text-align:left;">
+				    <div>
+				      <input class="button green" type="button" value="<I18N#新增>" style="margin-left:10px;margin-top:5px;" onclick="addConditionGroup('calcRule')">
+					  <div style="margin-left:10px"><span>提示：如果规则中包含+-*/符号，但并不是作为运算符使用，例如 @strAdd(123,/)、@dateAdd(day,-100,2014-05-06)，里面的/和-都不是运算符，需要转义，写成@strAdd(123,\/)、@dateAdd(day,\-100,2014\-05\-06)</span></div>
+			        </div>
+					<div class="rulecondition" style="top:110px">
+						<div class="no-rule no-calcrule" style="display: none;"><br>
+							<div class="title">&nbsp;<I18N#暂无规则></div>
+						</div>
+					</div>
+			    </div>
+		    </div>
+		</div>
+	    </div>
+        <input type="hidden" name="formItemDefId" id="formItemDefId" value="<#formItemDefId>"/>
+        <input type="hidden" name="sid" id="sid" value="<#sid>"/>
+        <input type="hidden" name="boDefId" id="boDefId" value="<#boDefId>"/>
+        <input type="hidden" name="formDefId" id="formDefId" value="<#formDefId>"/>
+		<div title="映射" style="display:none" id="dialog-mapping">
+			<span class="addResultBtn" style="cursor:pointer;position:absolute;top:21px;left:60px" onclick="addMappingItem(this)"><img src="../commons/img/add1_16.png"></span>
+			<div class="conditiontitle" style="display:none"><div class=" conditioncomparediv" style="display:inline-block;width:145px;margin-left:20px;">表单字段</div><div style="display:inline-block;width:150px;margin-left:20px;" class=" conditioncomparediv">DW查询条件</div><div style="display:inline-block;width:145px;margin-left:20px;" class=" conditioncomparediv">比较运算符</div></div>
+			<div class="awsui-message-page nomapping" style="display:none">
+				<div class="content">
+					<span class="icon" message-type="no_content"></span>
+					<span class="title">暂时没有映射</span>
+				</div>
+			</div>
+			<div class="mapping_list" style="height:200px;overflow:auto">
+			</div>
+
+		</div>
+</body>
+
+</html>

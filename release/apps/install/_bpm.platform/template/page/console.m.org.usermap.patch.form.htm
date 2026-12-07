@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 否 = "<I18N#否>";
+			var 是 = "<I18N#是>";
+			var 角色名称 = "<I18N#名称>";
+			var 所属分类 = "<I18N#所属分类>";
+			var 角色代码 = "<I18N#角色代码>";
+			var 角色描述 = "<I18N#角色描述>";
+			var 扩展标记 = "<I18N#扩展标记>";
+			var 效果类型 = "<I18N#效果类型>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 角色名称不允许包含特殊符号 = "<I18N#角色名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 用户名称不允许为空 = "<I18N#用户名称不允许为空>";
+			var 兼任部门不允许为空 = "<I18N#兼任部门不允许为空>";
+			var 兼任角色岗位不允许为空 = "<I18N#兼任角色岗位不允许为空>";
+			var 是否管理者不允许为空 = "<I18N#是否管理者不允许为空>";
+			var 是否显示不允许为空 = "<I18N#是否显示不允许为空>";
+			var 请填写内容 = "<I18N#请填写内容>";
+	        var 用户名称 = "<I18N#用户名称>";
+	        var 兼任部门 = "<I18N#兼任部门>";
+			var 兼任角色 = "<I18N#兼任角色>";
+			var 兼任岗位 = "<I18N#兼任岗位>";
+			var 兼任角色岗位 = "<I18N#兼任角色岗位>";
+			var 角色岗位 = "<I18N#角色岗位>";
+	        var 是否管理者 = "<I18N#是否管理者>";
+	        var 是否显示 = "<I18N#是否显示>";
+	        var 角色 = "<I18N#角色>";
+		</script>
+<title><I18N#批量注册></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.usermap.batch.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var batchType = "<#batchType>";
+var initRoleId = "<#roleId>";
+var initRoleName = "<#roleName>";
+var initUserName = "<#userName>";
+var initUserId = "<#userId>";
+var initDepartmentName = "<#departmentName>";
+var initDepartmentId = "<#departmentId>";
+var roleType = "<#roleType>";
+</script>
+	<style>
+		.pq-cell-selected-border-edit{
+			overflow-y: hidden;
+		}
+		.awsui-address .awsui-item{
+			margin-top: 0px;
+		}
+		.awsui-buttonedit-wrap{
+			overflow:hidden;
+		}
+	</style>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed"  style='position:fixed;'>
+                    <span type="button" class="button" id="add" onclick="addRecords('bottom');"><I18N#添加></span>
+					<span type="button" class="button red" id="remove" onclick="delRecords();" ><I18N#删除></span>
+	</div>
+	<div id="editor-grid" ></div>
+	<div id="tip" style="width:100%;margin-bottom:0;position: absolute;bottom: 0;z-index: 3;" class="awsui-scoped-notifications awsui-scoped-notifications-info">
+		<div class="main">
+			<span class="content" style="line-height: 28px;">“是否显示”：控制兼任信息在地址簿中是否显示</span>
+		</div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

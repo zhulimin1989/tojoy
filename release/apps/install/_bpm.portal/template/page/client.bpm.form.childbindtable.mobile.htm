@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>[#title]</title>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+		<meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+		<!--公共的js和css start-->
+		[#AWSImport]
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/theme/theme_m.css' name='themeCss'/>
+		<style>
+		.mui-bar-tab {
+			height: 74px;
+		}
+		</style>
+	</head>
+	<body>
+		[#AWSImportJS]
+		[#AWSUIImport]
+		<script>
+			$(function(){
+				//by 王石宝 列表UI选中后会进入back()，按照海峰的指导注释掉此块代码
+				// if(window.dd || window.dingtalk){
+				// 	//钉钉返回按钮
+				// 	var date =  new Date().getTime();
+				// 	let key = "child-" +date;
+				// 	history.pushState(key , null ,"");
+				// 	window.addEventListener("popstate",function(e){
+				// 			parent.history.go(-1);
+				// 			AWSCommonGrid.back();
+				// 	});
+				// }
+				var toolbarHeigth = 0;
+				if($.trim($("#AWSRowPageToolbar").html()) == ""){
+					$("#AWSRowPageToolbar").remove();
+				}else{
+					toolbarHeigth = $("#AWSRowPageToolbar").outerHeight();
+				}
+				$("#aws-form-container").height($(window).height() - toolbarHeigth -$("#subFormSaveButtons").outerHeight());
+			});
+		</script>
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<!-- 这个toolbar全局使用 -->
+			<header class="mui-bar mui-bar-nav" id="AWSRowPageToolbar">
+				[#ToolBar]
+			</header>
+			<input type="hidden" name='isMobile' id='isMobile' value='true'>
+			<div id="aws-form-wrapper">
+				<div id='aws-form-container' class='mui-scroll-wrapper' style='top:0px;overflow: auto;'>
+					[#list]
+					[#Actionsoft]
+				</div>
+			</div>
+			[#operateButtons]
+		</form>
+		<div id='boItemNameSearch_div' class='mui-search-div' style="display:none"> </div>
+	</body>
+</html>

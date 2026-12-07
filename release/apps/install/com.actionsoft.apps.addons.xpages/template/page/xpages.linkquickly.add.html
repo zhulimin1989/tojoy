@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>xpages</title>
+    <script>
+
+    </script>
+    <!-- JQuery -->
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+    <!-- AWS UI -->
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+
+    <link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.addons.xpages/css/xpages.linkquickly.css">
+    <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.xpages/lib/ellipsis/jquery.ellipsis.js"></script>
+    <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.xpages/lib/math.uuid.js"></script>
+    <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.xpages/js/xpages.linkquickly.add.js"></script>
+
+
+    <script type="text/javascript">
+        var sid = "<#sid>";
+        var groupKey = "<#groupKey>";
+        var isAdmin = "<#isAdmin>";
+        var navData = <#navData>;
+        var linkInfo = <#linkInfo>;
+    </script>
+    <style>
+        #userConfigPanel tr{
+            height: 36px;
+        }
+    </style>
+	<script>
+
+		var 新窗口="<I18N#新窗口>";
+		var 主窗口="<I18N#主窗口>";
+
+
+	</script>
+</head>
+<body>
+<div id="userConfigPanel">
+    <div class="uploadDlgContent">
+        <table class="awsui-ux" style=" border-collapse:   separate;   border-spacing:   5px; ">
+            <tr>
+                <td class='awsui-ux-title'><I18N#链接名称></td>
+                <td class="required"><select id="linkName"></select></td>
+            </tr>
+            <tr id="linkUrlTr">
+                <td class='awsui-ux-title'><I18N#链接地址></td>
+                <td class="required"><input id="linkUrl" class="awsui-textbox" value=''/></td>
+            </tr>
+            <tr>
+                <td class='awsui-ux-title'><I18N#打开方式></td>
+                <td><select id="linkTarget"></select></td>
+            </tr>
+            <tr id="linkQuicklyACtr" style="display: none;">
+                <td class='awsui-ux-title'><I18N#授权></td>
+                <td><div id="mylinkAC" class="awsui-iconfont" style="font-size:14px;color:#E8574E;cursor:pointer;">&#59212;</div></td>
+            </tr>
+            <tr>
+                <td class='awsui-ux-title'><I18N#链接图标></td>
+                <td><input id="linkIconUrl" class="awsui-textbox" value=''/></td>
+            </tr>
+        </table>
+        <input type="hidden" id="linkType" value=""/>
+        <input type="hidden" id="link_id" value=""/>
+        <input type="hidden" id="navId" value=""/>
+        <input type="hidden" id="link_isCustom" value=""/>
+    </div>
+    <!--<div id="homeSettingBtn" style="display: inline-block; position: absolute;width: 220px; right: 7px; bottom: 5px; text-align: center; ">
+        <span id="homeSetting_ok" class="button blue"><I18N#确定></span>
+        <span id="homeSetting_cancle" class="button"><I18N#取消></span>
+    </div>-->
+</div>
+
+</body>
+</html>

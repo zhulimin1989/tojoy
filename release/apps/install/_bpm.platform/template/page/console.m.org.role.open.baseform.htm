@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 所属分类不允许为空 = "<I18N#所属分类不允许为空>";
+			var 所属分类不允许包含特殊符号 = "<I18N#所属分类不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 角色名称不允许包含特殊符号 = "<I18N#角色名称不允许包含特殊符号>";
+			var 角色名称不允许为空 = "<I18N#角色名称不允许为空>";
+			var 可选择 = "<I18N#可选择>";
+			var 未分类 = "<I18N#未分类>";
+			var 选择角色 = "<I18N#选择角色>";
+			var 扩展属性 = "<I18N#扩展属性>";
+			var 管理扩展属性 = "<I18N#管理扩展属性>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择 = "<I18N#请选择>";
+			var 不允许为空 = "<I18N#不允许为空>";
+		</script>
+		<title><I18N#角色信息></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.role.form.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+		<script type="text/javascript">
+			var readonly = <#readonly>;
+			var memberRoleList = <#memberRoleList>;
+			var roleType = "<#roleType>";
+			var orgExtendParamsForPosition = "<#orgExtendParamsForPosition>";
+			var orgExtendParamsForRole = "<#orgExtendParams>";
+			var showPositionFlag = true;
+			$(document).ready(function() {
+				if(readonly){
+					$(".awsui-toolbar").hide();
+					$(".awsui-toolbar").next().hide();
+					$("#relateRole").hide();
+					$("#orgExtend").hide();
+				}
+				$("#accordion").accordion({
+					active : 0,
+					multiple : true
+				});
+				if (frmMain.role_id.value.length == 0) {
+					$(".awsui-toolbar").css({
+						display : "none"
+					})
+					// 隐藏fix的
+					$(".awsui-toolbar").next().hide();
+					$(".createNoShow").hide();
+				}
+
+				if(showPositionFlag){
+					$(".showPositionCls").show();
+			     }else{
+				    $(".showPositionCls").hide();
+			     }
+				//角色类型
+				initRoleType();
+				renderRelationRoleEle(memberRoleList);
+			});
+		</script>
+	</head>
+	<body style="overflow-x:hidden;">
+		<form action="./w" method=post id="frmMain" name="frmMain">
+
+			<div class="awsui-toolbar fixed"  style='position:fixed;'>
+				<span id="save" onclick="saveRole();return false;" type="button" class="awsui-btn" style="display:<#readonly_display>;margin-right:0px"><I18N#保存></span>
+			</div>
+			<table class="awsui-ux">
+				<tbody>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#常规信息>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class="awsui-ux-title"><I18N#所属分类></td>
+									<td><span class="required"><#groupName></span></td>
+									<td class="awsui-ux-title"><I18N#请选择></td>
+									<td><#categroy></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#名称></td>
+									<td colspan=3><span class="required"><#roleName></span></td>
+								</tr>
+								<tr class="showPositionCls">
+									<td class='awsui-ux-title'><I18N#类型></td>
+									<td colspan=3 class="required">
+										<select  name='roleType' id='roleType' value="<#roleType>" class="">
+											<option  value="0" selected><I18N#角色></option>
+											<option  value="1"><I18N#岗位></option>
+										</select>
+									</td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#代码></td>
+									<td colspan=3><#roleNo></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#描述></td>
+									<td colspan=3><#roleDesc></td>
+								</tr>
+								<tr class="createNoShow">
+									<td class='awsui-ux-title'><I18N#创建日期></td>
+									<td><input id="CreateDate" name="CreateDate" readonly="readonly" class="txt awsui-datepicker" value="<#CreateDate>"/></td>
+									<td class='awsui-ux-title'><I18N#更新日期></td>
+									<td><input id="UpdateDate" name="UpdateDate" readonly="readonly" class="txt awsui-datepicker" value="<#UpdateDate>"/></td>
+								</tr>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr class="positionShowCls" style="display:none;">
+						<td>
+							<fieldset style="position: relative;">
+								<legend><I18N#关联角色>
+								</legend>
+								<div id="relateRole" style="position: absolute; top: -23px; right: 1px; font-size: 14px; cursor: pointer; color: rgb(33, 150, 243);">
+									添加角色
+								</div>
+								<div class="relationRolesPanel" style="display:inline-block;width:100%;">
+
+								</div>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<fieldset>
+								<legend><I18N#标记>
+								<div id="orgExtend"></div>
+								</legend>
+								<table class="awsui-ux">
+									<tr>
+										<td class='awsui-ux-title'><#extend1Label></td>
+										<td ><#extend1></td>
+										<td class='awsui-ux-title'><#extend2Label></td>
+										<td ><#extend2></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title'><#extend3Label></td>
+										<td ><#extend3></td>
+										<td class='awsui-ux-title'><#extend4Label></td>
+										<td ><#extend4></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title'><#extend5Label></td>
+										<td ><#extend5></td>
+										<td class='awsui-ux-title'></td>
+										<td ></td>
+									</tr>
+								</table>
+							</fieldset>
+							<script>orgExtendParams.init({
+								target: $("#orgExtend"),
+								params : "<#orgExtendParams>"
+							})</script>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<a tit="" style="display:none;"><I18N#门户外观效果></a>
+			<div style="display:none;">
+				<table class="awsui-ux" >
+					<tr>
+						<td width="20%" class='awsui-ux-title'><I18N#效果类型></td>
+						<td width="80%"><#lookAndFeel></td>
+					</tr>
+					<tr>
+						<td></td>
+						<td>(<font color='red'><I18N#如果不设置此角色的门户外观效果>，<I18N#系统会自动继承用户所在组织单元的门户外观效果></font>)</td>
+					</tr>
+
+					<tr>
+						<td></td>
+						<td></td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title'>(top-menu)<I18N#菜单生成由></td>
+						<td ><#topMenu></td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title'>(nav-tree)<I18N#导航生成由></td>
+						<td><#navTree></td>
+					</tr>
+				</table>
+			</div>
+			<div id="displayArea"></div>
+			<#preview>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=t1 value="">
+			<input type=hidden name=t2 value="">
+			<input type=hidden name=t3 value="">
+			<input type=hidden name=role_id value='<#role_id>'>
+			<input type=hidden name=openstyle value='<#openstyle>'>
+			<input type=hidden name=members value='<#members>'>
+
+			<script>
+				if (frmMain.role_id.value == '') {
+					try{
+						ext1.style.display = 'none';
+						e1.style.display = 'none';
+						e2.style.display = 'none';
+						ext2.style.display = 'none';
+					}catch(e){
+
+					}
+				}
+			</script>
+			</tbody>
+
+			</table>
+		</form>
+	</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>集群服务器监控</title>
+
+<style type="text/css">
+<!--
+td {
+	line-height: 18px;
+	font-size: 12px;
+	color: #666666;
+}
+.padding {
+	margin-top: 5px;
+}
+.title {
+	color: #000000;
+}
+body {
+	font-size: 12px;
+	line-height: 23px;
+}
+.title_bg {
+	height: 40px;
+	line-height: 40px;
+	font-size: 14px;
+	text-align: center;
+	background-color: #F5F5F5;
+	font-weight: bold;
+}
+.title_bg2 {
+	height: 40px;
+	line-height: 40px;
+	font-size: 14px;
+	text-align: center;
+	background-color: #F5F5F5;
+	font-weight: bold;
+}
+.online_man {
+	background: url(../aws_img/online_man.jpg) no-repeat center top;
+	height: 48px;
+	text-align: center;
+	padding-left: 18px;
+	padding-top: 15px;
+}
+.data {
+	background: url(../aws_img/license_data.jpg) no-repeat center top;
+	text-align: center;
+}
+.jincheng_xiancheng {
+	background: url(../aws_img/thread_process.jpg) no-repeat center top;
+	text-align: center;
+	height: 42px;
+	line-height: 42px;
+	padding-top: 10px;
+	padding-left: 20px;
+}
+.warn {
+	border: 1px solid #999999;
+	background-color: #F5F5F5;
+}
+.warn_main {
+	width: 247px;
+	margin-left: 2px;
+	margin-top: 0px;
+}
+.warn_title {
+	font-size: 12px;
+	color: #FF0000;
+	font-weight: normal;
+	background: url(../aws_img/performance_warn.gif) no-repeat left 2px;
+	height: 22px;
+	line-height: 22px;
+	padding-left: 20px;
+	margin-top: 5px;
+	margin-left: 2px;
+}
+.warn_main li {
+	line-height: 22px;
+	height: 22px;
+	margin-left: 2px;
+}
+.warn_main span {
+	float: right;
+	margin-right: 2px;
+	color: #999999;
+}
+-->
+</style>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script language="JavaScript" src="../aws_js/charts/FusionCharts.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.monitor.common.js"></script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain >
+<div id='activeDlg'></div>
+<table width="99%" border="1" align="center" cellpadding="3" cellspacing="0" bordercolor="#999999" style="border-collapse:collapse" >
+  <tr>
+    <td width="27%" align="center" bgcolor="#DBDBDB" class="title" valign="middle" title="本软件授权[<#licenseCompanyTitle>]使用">本软件授权[<#licenseCompany>]使用</td>
+    <td width="73%" rowspan="2" ><div id="sessionUsageCharthost_1" style="width:100%;height:260px;"></div></td>
+  </tr>
+  <tr>
+    <td height="260" valign="top">
+    	<#licenseInfo>
+    </td>
+  </tr>
+</table>
+<table width="99%" border="1" align="center" cellpadding="3" cellspacing="0" bordercolor="#999999" class="padding" style="border-collapse:collapse">
+  <tr>
+    <td colspan="3" align="center" bgcolor="#DBDBDB" class="title">主机管理与监控</td>
+  </tr>
+  
+ <#performanceList>
+</table>
+		<br>
+<#sid>
+<script type="text/javascript">
+	<#SID_THREAD>
+	var div=document.getElementById('sessionUsageCharthost_1');
+	div.style.border=0;
+	div.style.padding=0;
+	div.style.margin=0;
+		var sessionCharthost_1 = new FusionCharts("../aws_charts/FCF_MSLine.swf", "sessionUsageChartIdhost_1", div.clientWidth, div.clientHeight, "0", "0");
+		Ext.Ajax.request({
+					url: '../ajax',
+					method: 'POST',
+					params: {
+						sid : threadSID,
+						cmd : 'CONSOLE_ADMIN_MONITOR_DATA_SESSION'
+					},
+					failure:function(response,options){
+						Ext.MessageBox.alert('ERROR!',response.responseText);
+					},
+					success:function(response,options){
+						sessionCharthost_1.setDataXML(response.responseText);
+						sessionCharthost_1.render("sessionUsageCharthost_1");
+					}
+		});
+		<#chartJS>
+		startIntervalProcess(<#start>);
+		function updateCharData(){
+		Ext.Ajax.request({
+					url: '../ajax',
+					method: 'POST',
+					params: {
+						sid : threadSID,
+						cmd : 'CONSOLE_ADMIN_MONITOR_DATA_SESSION'
+					},
+					failure:function(response,options){
+						Ext.MessageBox.alert('ERROR!',response.responseText);
+					},
+					success:function(response,options){
+						updateChartXML('sessionUsageChartIdhost_1',response.responseText);
+					}
+		});
+				<#updateChartJS>
+	}
+   </script>
+  <input type="hidden" name="BPMHostName" value="" />
+   </form>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.kafka.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>服务策略</title>
+<script type="text/javascript">
+	var id = '<#id>';
+	var properties = <#properties>;
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+
+<form action="./w" method=post name=frmMain id = "frmMain">
+<!--<div class="awsui-toolbar fixed" style="display: none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+		<span class="separator"></span>
+		<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+</div>-->
+	<table class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<fieldset>
+					<legend>基本信息</legend>
+					<table style='width:100%' class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>名称</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="name" id="name" class="txt" value="<#name>">
+							</td>
+						</tr>
+						<!--<tr>
+						  <td class="awsui-ux-title">名称</td>
+						  <td><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>bootstrap.servers</span></td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<input type="text" name="bootstrap.servers" id="bootstrap.servers" class="txt" value="<#bootstrap.servers>" placeholder="格式：host1:port1,host2:port2">
+							</td>
+						</tr>
+
+						<!--<tr>
+					   <td class="awsui-ux-title">bootstrap.servers</td>
+					   <td class="required"><input type="text"  name="bootstrap.servers" id="bootstrap.servers" class ="txt"  value="<#bootstrap.servers>" placeholder="格式：host1:port1,host2:port2"></td>
+					 </tr>-->
+						<!--<tr>
+							<td class='awsui-ux-title' colspan='2'>发送属性</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<div class="awsui-toolbar" style="width:100%;">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord('sGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+									<span class="separator"></span>
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('sGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+								</div>
+								<div id="sGrid"  style="width:100%;"></div>
+							</td>
+						</tr>-->
+
+						<!--<tr>
+							 <td class='awsui-ux-title'>发送属性</td>
+							 <td colspan="3">
+									 <div class="awsui-toolbar" style="width:100%;">
+										 <a class="awsui-linkbutton" id="addRecord" onclick="addRecord('sGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+										 <span class="separator"></span>
+										 <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('sGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									 </div>
+									 <div id="sGrid"  style="width:100%;"></div>
+							 </td>
+					  </tr>-->
+						<!--<tr>
+							<td class='awsui-ux-title' colspan='2'>接收属性</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<div class="awsui-toolbar" style="width:100%;">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord('rGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+									<span class="separator"></span>
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('rGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+								</div>
+								<div id="rGrid"  style="width:100%;"></div>
+							</td>
+						</tr>-->
+						<!--<tr>
+							   <td class='awsui-ux-title'>接收属性</td>
+							   <td colspan="3">
+									   <div class="awsui-toolbar" style="width:100%;">
+										   <a class="awsui-linkbutton" id="addRecord" onclick="addRecord('rGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+										   <span class="separator"></span>
+										   <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('rGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									   </div>
+									   <div id="rGrid"  style="width:100%;"></div>
+							   </td>
+						</tr>-->
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>描述</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<textarea type="text" id="desc" name="desc" class="txt" style='height:48px;'><#desc></textarea>
+							</td>
+						</tr>
+						<!-- <tr>
+						   <td class="awsui-ux-title">描述</td>
+						   <td><textarea type="text"  id="desc" name="desc" class ="txt" style='height:48px;'><#desc></textarea></td>
+						 </tr>-->
+					</table>
+				</fieldset>
+
+				<fieldset>
+					<legend>扩展属性</legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>发送属性</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<!--<div class="awsui-toolbar" style="width:100%;">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord('sGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+									<span class="separator"></span>
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('sGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+								</div>-->
+								<div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+									<a type="button" id="addRecord" onclick="addRecord('sGrid');" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+										<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+									</a>
+									<a type="button" id="deleteRecord" onclick="deleteRecord('sGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+										<i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+									</a>
+								</div>
+								<div id="sGrid" style="width:100%;"></div>
+							</td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title' colspan='2'>接收属性</td>
+						</tr>
+						<tr>
+							<td colspan='2'>
+								<!--<div class="awsui-toolbar" style="width:100%;">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord('rGrid');"><span class="icon icon-add"></span><span class="title">添加</span></a>
+									<span class="separator"></span>
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord('rGrid');"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+								</div>-->
+								<div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+									<a type="button" id="addRecord" onclick="addRecord('rGrid');" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+										<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+									</a>
+									<a type="button" id="deleteRecord" onclick="deleteRecord('rGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+										<i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+									</a>
+								</div>
+								<div id="rGrid" style="width:100%;"></div>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+		<tr class="managedInfoUx">
+			<td>
+				<#managedInfo>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

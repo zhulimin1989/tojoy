@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 上传时间 = "<I18N#上传时间>";
+			var 上传人 = "<I18N#上传人>";
+			var 左上 = "<I18N#左上>";
+			var 右上 = "<I18N#右上>";
+			var 左下 = "<I18N#左下>";
+			var 右下 = "<I18N#右下>";
+			var 白色 = "<I18N#白色>";
+			var 灰色 = "<I18N#灰色>";
+			var 黑色 = "<I18N#黑色>";
+			var 红色 = "<I18N#红色>";
+			var 橙色 = "<I18N#橙色>";
+			var 黄色 = "<I18N#黄色>";
+			var 蓝色 = "<I18N#蓝色>";
+			var 水印文字大小必须是数字类型 = "<I18N#水印文字大小必须是数字类型>";
+			var 最大上传个数必须是数字类型 = "<I18N#最大上传个数必须是数字类型>";
+			var 单个文件大小必须是数字类型 = "<I18N#单个文件大小必须是数字类型>";
+			var 上传人宽度必须是数字类型 = "<I18N#上传人宽度必须是数字类型>";
+			var 上传时间宽度必须是数字类型 = "<I18N#上传时间宽度必须是数字类型>";
+			var 文件大小宽度必须是数字类型 = "<I18N#文件大小宽度必须是数字类型>";
+			var 大小 = "<I18N#大小>";
+			var 授权 = "<I18N#授权>";
+			var 水印 = "<I18N#水印>";
+			var 压缩 = "<I18N#压缩>";
+			var 预览 = "<I18N#预览>";
+			var 时长限制必须是数字类型 = "<I18N#时长限制必须是数字类型FILE>";
+			var 支持预览FILE = "<I18N#支持预览FILE>";
+			var 不支持预览FILE = "<I18N#不支持预览FILE>";
+			var 支持在线编辑FILE = "<I18N#支持在线编辑FILE>";
+			var 不支持在线编辑FILE = "<I18N#不支持在线编辑FILE>";
+			var 支持复制FILE = "<I18N#支持复制FILE>";
+			var 不支持复制FILE = "<I18N#不支持复制FILE>";
+			var 支持打印FILE = "<I18N#支持打印FILE>";
+			var 不支持打印FILE = "<I18N#不支持打印FILE>";
+			var 支持本地保存FILE = "<I18N#支持本地保存FILE>";
+			var 不支持本地保存FILE = "<I18N#不支持本地保存FILE>";
+			var 不允许包括特殊字符= '<I18N#不允许包括特殊字符>';
+			var 文件分类= '<I18N#文件分类>';
+			var 否 = "<I18N#否>";
+			var 开启压缩水印 = "<I18N#开启压缩水印>";
+			var 开启水印 = "<I18N#开启水印>";
+		</script>
+		<title><I18N#UI组件附件></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			//全局变量
+			var sessionId = '<#sid>';
+			var isActiveWPS = <#isActiveWPS>;
+			var componentSetting=<#componentSetting>;
+			var canUseOfficePreviewFlag=<#canUseOfficePreviewFlag>;
+			var formulaLabelMap = <#formulaLabelMap>;
+			var boExpressKeywords = <#boExpressKeywords>;
+
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/file/js/console.m.ui.design.common.file.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+	</head>
+	<body style="overflow: hidden">
+		<form id='frmMain' name='frmMain' style="width:100%;">
+			<table style='width:100%' border="0" cellpadding="0" cellspacing="0">
+				<tr class="dictInfo" style="display: none;">
+					<td style="width: 18%;"><I18N#存储方案></td>
+					<td colspan="3">
+						<select id="cloudDC" style="width:97.7%;" class="awsui-select">
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:18%"><I18N#文件方案></td>
+					<td colspan="3">
+						<input type="radio" class='awsui-radio' onclick="UIConfig.isSetCascade('album');" name="uiType" id = "uiTypeAlbum" value="album"/>
+						<label for="uiTypeAlbum" class='awsui-radio-label'><I18N#相册></label>
+						<input type="radio" name="uiType" onclick="UIConfig.isSetCascade('list');" class='awsui-radio'  id="uiTypeList" value="list" />
+						<label for="uiTypeList" class='awsui-radio-label'>Office<I18N#文档></label>
+						<input type="radio" name="uiType" onclick="UIConfig.isSetCascade('anyFile');" class='awsui-radio'  id="anyFile" checked="checked" value="anyFile" />
+						<label for="anyFile" class='awsui-radio-label'><I18N#任意文件> </label>
+						<input type="radio" name="uiType" onclick="UIConfig.isSetCascade('camera');" class='awsui-radio'  id="camera" value="camera" />
+						<label for="camera" class='awsui-radio-label'><I18N#手机拍照> </label>
+						
+						<span style="float:right;">
+							<input id="isEncrypt" name="isEncrypt" type="checkbox" class="awsui-checkbox" checked="checked"/>
+							<label for="isEncrypt" class="awsui-radio-label"><I18N#加密存储></label>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<td style=""><I18N#最大上传个数></td>
+					<td nowrap colspan=3>
+					<input type="text" class='txt' style="width: 97.6%;" name="fileCount" id="fileCount" value="0" title="0：<I18N#不限制>"/>
+					</td>
+				</tr>
+				<tr>
+					<td nowrap style=""><I18N#单个文件大小></td>
+					<td nowrap colspan=3>
+					<input type="text" class='txt' style="width: 97.6%;" name = "fileMaxSize" onchange="checkNumValue('upSize',this);return false;" id = "fileMaxSize" value='' title="<I18N#单位MB最大不能超过>：<#fileMaxSize>MB"/>
+					</td>
+				</tr>
+				<tr>
+					<td style="width:18%"><I18N#手动排序></td>
+					<td colspan="3">
+						<input id="manualSort" name="manualSort" type="checkbox" class="awsui-checkbox"/>
+ 					</td>
+				</tr>
+				<tr class="UnManualSortCls">
+					<td style="width:18%"><I18N#排序字段></td>
+					<td colspan="3">
+						<input type="radio" class='awsui-radio' name="sortField" id = "CREATEDATE" value="CREATEDATE" checked="checked"/>
+						<label for="CREATEDATE" class='awsui-radio-label'><I18N#上传时间></label>
+						<input type="radio" class='awsui-radio' name="sortField" id = "FILENAME" value="FILENAME"/>
+						<label for="FILENAME" class='awsui-radio-label'><I18N#文件名></label>
+					</td>
+				</tr>
+				<tr class="UnManualSortCls">
+					<td style="width:18%"><I18N#排序方式></td>
+					<td colspan="3">
+						<input type="radio" class='awsui-radio' name="sortType" id = "asc" value="asc" checked="checked"/>
+						<label for="asc" class='awsui-radio-label'><I18N#正序></label>
+						<input type="radio" class='awsui-radio' name="sortType" id = "desc" value="desc"/>
+						<label for="desc" class='awsui-radio-label'><I18N#倒序></label>
+					</td>
+				</tr>
+				<tr id='albumExt' style="display:none">
+					<td width="18%" nowrap style=""><I18N#图片类型></td>
+					<td colspan="3" style="width:82%;">
+					<input class="awsui-input" name = "albumExtList" id = "albumExtList" >
+					</td>
+				</tr>
+				<tr id='albumExt3' style="display:none">
+					<td width="18%" nowrap style=""><I18N#开启压缩水印></td>
+					<td colspan="3" style="width:82%;">
+						<input id="isCompressMark" name="isCompressMark" type="checkbox" class="awsui-checkbox" />
+						<label for="isCompressMark" class="awsui-radio-label"><I18N#开启></label>
+					</td>
+				</tr>
+				<tr id='albumExt7' style="display:none">
+					<td width="18%" nowrap style=""><I18N#原图是否水印></td>
+					<td colspan="3" style="width:82%;">
+						<input id="ifWaterOriginalDc" name="ifWaterOriginalDc" type="checkbox"  class="awsui-checkbox" />
+						<label for="ifWaterOriginalDc" class="awsui-radio-label" ><I18N#开启></label>
+					</td>
+				</tr>
+				<tr id='albumExt1' style="display:none">
+					<td width="18%" nowrap style=""><I18N#水印图>/<I18N#文></td>
+					<td colspan="3" style="width:82%;">
+						<input type="text"  class="txt awsui-at"  style="width: 97.7%;" name = "waterMarkFlag" id = "waterMarkFlag" >
+					</td>
+				</tr>
+				<tr id='albumExt4' style="display:none">
+					<td width="18%" nowrap style=""><I18N#水印位置></td>
+					<td colspan="3" style="width:82%;">
+						<input type="text"  class="txt "  style="width: 97.7%;" name = "waterMarkPosition" id = "waterMarkPosition" >
+					</td>
+				</tr>
+				<tr id='albumExt5' style="display:none">
+					<td width="18%" nowrap style=""><I18N#水印文字大小></td>
+					<td colspan="3" style="width:82%;">
+						<input type="text"  class="txt " placeholder='<I18N#字体大小格式例>:10'  style="width: 97.7%;" name = "waterMarkFontSize" id = "waterMarkFontSize" >
+					</td>
+				</tr>
+				<tr id='albumExt6' style="display:none">
+					<td width="18%" nowrap style=""><I18N#水印文字颜色></td>
+					<td colspan="3" style="width:82%;">
+						<input type="text"  class="txt "  style="width: 97.7%;" name = "waterMarkFontColor" id = "waterMarkFontColor" >
+					</td>
+				</tr>
+				<tr id='albumExt2' style="display:none">
+					<td width="18%" nowrap style=""><I18N#默认压缩宽度></td>
+					<td colspan="3" style="width:82%;">
+						<input type="text"  class="awsui-input"  style="width: 97.7%;" placeholder='<I18N#数据格式例>:100(<I18N#默认单位>px)、60%' name = "compressFlag" id = "compressFlag" >
+					</td>
+				</tr>
+				<tr id="officeExt" style="display:none;">
+					<td width="18%" nowrap style=""><I18N#扩展名></td>
+					<td colspan="3" style="width:82%;">
+					<input type=text  class="awsui-input" name = "officeExtList" id = "officeExtList" value=""/>
+					</td>
+				</tr>
+				<tr class="anyfile" style="display:none;">
+					<td width="18%" nowrap style=""><I18N#文件类型></td>
+					<td colspan="3" style="width:82%;">
+					<input type='text' style="width: 97.6%;" class='txt' id='anyFileExtList' name='anyFileExtList' value="" title="<I18N#过滤上传文件类型提示>"/>
+					</td>
+				</tr>
+				<tr class="fileClassification" style="">
+					<td width="18%" nowrap style=""><I18N#文件分类></td>
+					<td colspan="3" style="width:82%;">
+						<input type='text' style="width: 97.6%;" class='txt' id='fileClassificationList' name='fileClassificationList' value=""  placeholder='<I18N#多个以竖线分隔>'  />
+					</td>
+				</tr>
+				<!--//2021-03-12WPS预览水印-->
+				<tr class="fileWatermark" style="">
+					<td width="18%" nowrap style=""><I18N#WPS预览水印></td>
+					<td colspan="3" style="width:82%;">
+						<input type='text' style="width: 97.6%;" class='txt' id='fileWatermark' name='fileWatermark' value=""/>
+					</td>
+				</tr>
+				<tr class="fileWatermarkFont" style="">
+					<td width="18%" nowrap style=""><I18N#WPS预览水印字体></td>
+					<td colspan="3" style="width:82%;">
+						<input type='text' style="width: 97.6%;" class='txt' id='fileWatermarkFont' name='fileWatermarkFont' value=""  placeholder='<I18N#示例bold 20px Serif>'/>
+					</td>
+				</tr>
+				<tr class="fileWatermarkFontColor" style="">
+					<td width="18%" nowrap style=""><I18N#WPS预览水印颜色></td>
+					<td colspan="3" style="width:82%;">
+						<input type='text' style="width: 97.6%;" class='txt' id='fileWatermarkFontColor' name='fileWatermarkFontColor' value=""  placeholder='<I18N#示例rgba( 192, 192, 192, 0.6)。最后数字表示透明度>' />
+					</td>
+				</tr>
+				<tr class="" style="">
+					<td width="18%" nowrap style=""><I18N#支持预览></td>
+					<td colspan="3" style="width:82%;">
+					<input type='checkbox' class='js-switch' id='canPreviewOfficeFlag' name='canPreviewOfficeFlag' checked value='0' />
+					</td>
+				</tr>
+				<tr class="officeExtCls previewInfo" style="display:none;">
+					<td width="18%" nowrap style=""><I18N#在线编辑></td>
+					<td   style="width:32%;">
+					<input type='checkbox' class='js-switch' id='canEditFlag' name='canEditFlag'  value='1' />
+					</td>
+					<td width="18%" nowrap style=""><I18N#复制></td>
+					<td   style="width:32%;" class="copyflagtdcls">
+					<input type='checkbox' class='js-switch' id='canCopyFlag' name='canCopyFlag'  value='1' />
+					</td>
+				</tr>
+				<tr class="officeExtCls previewInfo" style="display:none;">
+					<td width="18%" nowrap style=""><I18N#打印></td>
+					<td   style="width:32%;" class="printflagtdcls">
+					<input type='checkbox' class='js-switch' id='canPrintFlag' name='canPrintFlag'  value='1' />
+					</td>
+					<td width="18%" nowrap style=""><I18N#本地保存></td>
+					<td   style="width:32%;" class="saveflagtdcls">
+					<input type='checkbox' class='js-switch' id='canSaveFlag' name='canSaveFlag'  value='1' />
+					</td>
+				</tr>
+				<tr style="display: none" id="timeLimitTr">
+					<td width="18%" nowrap style=""><I18N#时长限制></td>
+					<td><input name="timeLimit" id="timeLimit" type="text"  class="txt " placeholder='<I18N#上传指定时间内的照片>' style="width: 90%"><label style="float: right;padding-top: 5px;"><I18N#小时></label></td>
+				</tr>
+				<tr style="display: none" id="timeWaterFlagTr">
+					<td width="18%" nowrap style=""><I18N#添加时间水印></td>
+					<td><input type='checkbox' class='awsui-checkbox' id='timeWaterFlag' name='timeWaterFlag' value="0"/><label style="position: relative;top: 2px;">（<I18N#移动端上传时>）</label></td>
+				</tr>
+				<tr id="uploadDetail" >
+					<td style=""><I18N#上传详细信息> </td>
+					<td colspan="3"><!--<input type="text"  class='txt'  name="uploadField"  id = "uploadField" />
+					["<I18N#上传时间>|CREATEDATE","|CREATEUSER"]
+					-->
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<thead>
+							<tr>
+								<td><I18N#名称></td>
+								<td><I18N#是否显示></td>
+								<!--<td><I18N#宽度>(<font color='red'><I18N#仅支持>px</font>)</td>-->
+							</tr>
+						</thead>
+						<tr>
+							<td><I18N#上传人></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="CREATEUSER" id = "createuser" />
+							</td>
+							<!--<td>-->
+							<!--<input type="text"  class="awsui-input" name = "CREATEUSER_WIDTH" id = "createuser_width" value=""/>-->
+							<!--</td>-->
+						</tr>
+						<tr>
+							<td><I18N#上传时间></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="CREATEDATE" id = "createdate" />
+							</td>
+							<!--<td>-->
+							<!--<input type="text"  class="awsui-input" name = "CREATEDATE_WIDTH" id = "createdate_width" value=""/>-->
+							<!--</td>-->
+						</tr>
+						<tr>
+							<td><I18N#文件大小></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="FILESIZE" id = "filesize" />
+							</td>
+							<!--<td>-->
+							<!--<input type="text"  class="awsui-input" name = "FILESIZE_WIDTH" id = "filesize_width" value=""/>-->
+							<!--</td>-->
+						</tr>
+						<!--
+						<tr class="pictureShowExt">
+							<td><I18N#文件水印></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="WATERMARK" id = "watermark" />
+							</td>
+							<td>
+							<input type="text"  class="awsui-input" name = "WATERMARK_WIDTH" id = "watermark_width" value=""/>
+							</td>
+						</tr>
+						<tr class="pictureShowExt">
+							<td><I18N#文件压缩></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="COMPRESS" id = "compress" />
+							</td>
+							<td>
+							<input type="text"  class="awsui-input" name = "COMPRESS_WIDTH" id = "compress_width" value=""/>
+							</td>
+						</tr>
+						-->
+						<tr class="pictureShowExt">
+							<td><I18N#图片预览></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="PREVIEW" id = "preview" />
+							</td>
+							<!--<td>-->
+							<!--<input type="text"  class="awsui-input" name = "PREVIEW_WIDTH" id = "preview_width" value=""/>-->
+							<!--</td>-->
+						</tr>
+						<tr>
+							<td><I18N#授权></td>
+							<td>
+							<input type="checkbox" class='awsui-checkbox' name="AUTHORIZATION" id = "authorization" />
+							</td>
+							<!--<td>-->
+							<!--<input type="text"  class="awsui-input" name = "AUTHORIZATION_WIDTH" id = "authorization_width" value=""/>-->
+							<!--</td>-->
+						</tr>
+					</table></td>
+				</tr>
+				<!--    <tr id='sendNextStepTr' style='display:none;'>
+				<td width="18%" nowrap style=""><I18N#下载校验> </td>
+				<td colspan="3" nowrap>
+				<input type=checkbox  class='awsui-checkbox' id=downFileCheck name=downFileCheck><label for="sendNextStep" style="padding:0 5px;"><I18N#流程执行前要求必须下载附件></label>
+				</td>
+				</tr>
+				<tr id="officeText" style="display:none;">
+				<td>
+				&nbsp;
+				</td>
+				<td colspan="2">
+				<table width="100%">
+				<tr>
+				<td nowrap width="10%"><I18N#可在线编辑></td>
+				<td width="90%">
+				<input type="radio" class='awsui-radio' name="isOnlineEdit" id = "isOnlineEdit" value="<I18N#是>"/><I18N#是>
+				<input type="radio"  class='awsui-radio'  name="isOnlineEdit" checked id = "isOnlineEdit0" value="<I18N#否>" /><I18N#否>
+				</td>
+				</tr>
+				<tr>
+				<td width="10%"><I18N#只读可下载> </td>
+				<td width="90%">
+				<input type="radio"  class='awsui-radio' name="isReadOnlyDownloadable"  id = "isReadOnlyDownloadable" value="<I18N#是>"/><I18N#是>
+				<input type="radio"  class='awsui-radio' name="isReadOnlyDownloadable" checked id = "isReadOnlyDownloadable0" value="<I18N#否>"/><I18N#否>
+				</td>
+				</tr>
+				<tr>
+				<td width="10%"><I18N#是否可打印></td>
+				<td width="90%">
+				<input type="radio"  class='awsui-radio' name="isPrint" id = "isPrint" value="<I18N#是>" /><I18N#是>
+				<input type="radio" name="isPrint"  class='awsui-radio' checked id = "isPrint0" value="<I18N#否>"/><I18N#否> </td>
+				</tr>
+				</table>
+				</tr>-->
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

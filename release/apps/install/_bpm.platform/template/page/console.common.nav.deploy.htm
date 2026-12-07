@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 部署 = "<I18N#部署>";
+			var 确定 = "<I18N#确定>";
+			var 新建子系统 = "<I18N#新建子系统>";
+			var 确定 = "<I18N#确定>";
+			var 名称 = "<I18N#名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 不允许两端包含空格 = "<I18N#不允许两端包含空格>";
+			var 请选择子系统 = "<I18N#请选择子系统>";
+			var 新建目录 = "<I18N#新建目录>";
+			var 功能名称 = "<I18N#功能名称>";
+			var 子系统 = "<I18N#子系统>";
+			var 目录 = "<I18N#目录>";
+			var 请选择 = "<I18N#请选择>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><I18N#快速部署到导航菜单></title>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../commons/css/introjs.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/intro.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/portal/console.common.nav.deploy.js"></script>
+	<script>
+		var isManager = <#isManager>;
+		var isReadOnlyAppAuthFlag = <#isReadOnlyAppAuth>;
+		var isNewSystem = <#isNewSystem>;
+		var isNewDirectory = <#isNewDirectory>;
+		var newSystemId = "<#newSystemId>";
+		var newDirectoryId = "<#newDirectoryId>";
+		var isReadOnlyAppAuth = false;
+		var appIcon = "<#appIcon>";
+		var appIcon64 = "<#appIcon64>";
+		var appIcon96 = "<#appIcon96>";
+		var appIcon96 = "<#appIcon96>";
+		var deployLayer = <#deployLayer>;
+		try {
+			if (parent.isReadOnlyAppAuth || isReadOnlyAppAuthFlag) {
+				document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+				isReadOnlyAppAuth = true;
+			}
+		} catch (e) {
+		}
+	</script>
+<style type="text/css">
+	/*默认的链接样式*/
+	A:LINK{color:#53709A}
+	A:VISITED{color:#53709A; TEXT-DECORATION: none;}
+	A:HOVER{color:#53709A}
+	a{TEXT-DECORATION:none}
+	select{width:130px;}
+	body{padding-left:5px;}
+	.add-cls{float:right;padding-left:10px;}
+	#menuname{width:192px !important;}
+	#sysname{width:192px !important;}
+	.awsui-linkbutton{line-height:30px;}
+	.animate-pulse23{
+		position: relative;
+		display: inline-block;
+		padding: 5px;
+	}
+</style>
+</head>
+<body style="overflow:hidden;">
+<form action="./w" method=post name=frmMain id=frmMain>
+	<input type='hidden' id="appId" name="appId" value="<#appId>" />
+	<input type='hidden' id="workTarget" name="workTarget" value="mainFrame" />
+  			<table id="deployFunction" style ="padding:10px 20px 5px 20px;width:100%;" class="awsui-ux">
+				<tr>
+					<td width="20%"></td>
+					<td width="30%"></td>
+					<td width="20%"></td>
+					<td width="30%"></td>
+				</tr>
+				<tr>
+					<td width="20%" ><I18N#菜单名称></td>
+					<td width="80%" colspan="3"><input <#nameReadonly> type="text" class = "txt"  name ="name" id ="name" value = "<#name>"/></td>
+	  			</tr>
+	  			<tr style="<#hasFunction>" id="systemtr">
+	    			<td width="20%"><I18N#子系统></td>
+	    			<td width="30%">
+		    			<span class="required"><#sysList></span>
+		    			 <a id="add_sys" class="awsui-linkbutton" style='vertical-align: baseline;padding:3px;border:0px' title='<I18N#快速新建一个子系统>'>
+					       <!-- <span class="icon icon-add"></span>-->
+							 <i class="awsui-iconfont add-cls">&#xe846;</i>
+ 					    </a>
+	    			</td>
+	    			<td width="20%" style="padding-left:20px;">&nbsp;&nbsp;<I18N#目录></td>
+	    			<td width="30%">
+	    				<span class="required"><#menuList></span>
+	    				<a id="add_dir" class="awsui-linkbutton" style='vertical-align: baseline;padding:3px;border:0px' title='<I18N#快速新建一个目录>'>
+					        <!--<span class="icon icon-add"></span>-->
+							<i class="awsui-iconfont add-cls">&#xe846;</i>
+ 					    </a>
+	    			</td>
+	  			</tr>
+  		</table>
+  		<div id="dlg" title="<I18N#这是一个标准的>Dialog" style="width:410px;display:none;">
+		    <table class="awsui-ux">
+		    	<tr>
+					<td class='awsui-ux-title'><I18N#名称></td>
+					<td><span class="required"><input class="awsui-textbox" id="t_name" type='text' style="width:172px;"/></span></td>
+				</tr>
+				<!--
+				<tr id ="sys_id_tr">
+					<td class='awsui-ux-title'><I18N#菜单系统></td>
+					<td><span class='required'><select name="t_sys"  id="t_sys" style="width:182px;" class ="awsui-select"></select></span></td>
+				</tr>
+				 -->
+			</table>
+		</div>
+  		<iframe src="" id="security" name="security" width="99%" height="216px" style="border:1px solid #D9D9D9" marginheight="0" marginwidth="0" scrolling="no" frameborder="0"></iframe>
+		<#hidden>
+</form>
+</body>
+</html>

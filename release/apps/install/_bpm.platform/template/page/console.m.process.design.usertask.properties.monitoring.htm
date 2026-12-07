@@ -1,0 +1,458 @@
+<!-- 时限 -->
+<style>
+	.datas_list_btn_del{
+		color:red
+	}
+</style>
+<div id="toolbar-monitoring" class="toolbar-items-container" style="display:none; overflow:auto;">
+	<form action="./w" method=post name="frmMain7" id="frmMain7">
+        <div id = "monitoring-content">
+			<div style="height:43px;line-height:43px;padding-left:17px;padding-right:20px;">
+			   <div  class="datas_list_title_btn" style="color:#2196F3;cursor:pointer" onclick="monitoringRender.openAdd('添加')" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+				<div id="taskTimeoutAppDiv" style="float: right;margin:auto;text-align:center;margin-left:10px">
+					<i class="awsui-iconfont" style="font-size:13px;color:red">&#58941;</i>
+					<span><I18N#任务超时监控未启用></span>
+				</div>
+				<div id="mailAppDiv" style="float: right;margin:auto;text-align:center;">
+					<i class="awsui-iconfont" style="font-size:13px;color:red">&#58941;</i>
+					<span><I18N#邮件通知未启用></span>
+				</div>
+			</div>
+			<table id="constTable" class="awsui-table awsui-table-thin" style="width:100%">
+				<tbody>
+				<#list>
+
+				</tbody>
+			</table>
+		</div>
+		<div class="awsui-message-page" id = "no-monitoring-data" style="height:400px">
+			<div class="content">
+				<span class="icon" message-type="no_data"></span>
+				<span class="description">暂无内容，点击&nbsp;<span style="color:#2196F3;cursor:pointer" onclick="monitoringRender.openAdd('添加')" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</span></span>
+			</div>
+		</div>
+		<div id="monitoring-detail-dialog" style="display:none;width:705px;">
+			<div style="height:99%;overflow:auto;">
+				<div class="console-main" style="height:70px;margin-top:10px">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" id="t_calcType" style="margin-right:2%;">
+						<span class="console-title">
+							<I18N#计时方案>
+						</span>
+						<select id="calcType" name="calcType" onChange="calcTypeOnChange(this);" style='width:100%;'>
+							<#calcType>
+						</select>
+					</div>
+					<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6" id="t_bizTime" style="display:none;width:56.33333333%">
+						<span class="console-title" style="height:24px">
+						</span>
+						<input  type='text'  name='bizTime' id='bizTime' placeholder="<I18N#格式日期或者一个时钟滴答值>" class ='awsui-input' >
+					</div>
+				</div>
+				<div class="console-main" id='t_costTime' name='t_costTime' style="height:70px">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" id='t_s_costTime' style="margin-right:2%;">
+						<span class="console-title">
+							<I18N#执行时间>
+						</span>
+						<select onchange="changeCostList(this);return false;" name="costList" id="costList" style='width:100%;'>
+							<option value='-100'><I18N#超过合理时限时></option>
+							<option value='-101'><I18N#超过宽延时限时></option>
+							<option value=''><I18N#自定义>...</option>
+						</select>
+					</div>
+					<div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" id="t_constZone" style="display:none;width:39.66666667%;">
+						<span class="console-title" style="height:24px">
+						</span>
+						<span id='costZone' name='constZone' style='display:none'>
+						   <input type='text' name='cost' id='cost'  class ='awsui-input awsui-at' style='' placeholder="<I18N#单位小时支持公式>"/>
+						</span>
+					</div>
+				</div>
+				<div class="console-main" id='t_costTrigger' name='t_costTrigger' style="height:70px;display:none">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#执行频率>
+						</span>
+						<input type="radio" name="type_Trigger" id="type_Trigger1" checked="checked" class="awsui-radio" value="0" />
+						<label class="awsui-radio-label" for="type_Trigger1"><I18N#每天></label>
+						<input type="radio" name="type_Trigger" id="type_Trigger2" class="awsui-radio" value="1" />
+						<label class="awsui-radio-label" for="type_Trigger2"><I18N#每周></label>
+						<input type="radio" name="type_Trigger" id="type_Trigger3" class="awsui-radio" value="2" />
+						<label class="awsui-radio-label" for="type_Trigger3"><I18N#每月></label>
+						<input type="radio" name="type_Trigger" id="type_Trigger4" class="awsui-radio" value="3" />
+						<label class="awsui-radio-label" for="type_Trigger4"><I18N#每季></label>
+						<input type="radio" name="type_Trigger" id="type_Trigger5" class="awsui-radio" value="4" />
+						<label class="awsui-radio-label" for="type_Trigger5"><I18N#每年> </label>
+					<div style="display:inline-block;vertical-align: middle;margin-left:10px">
+						<table cellpadding="0" cellspacing="0">
+							<tr>
+								<td><span id="dayDiv"></span></td>
+								<td id="weekDiv" style="display: none">
+									<table cellpadding="0" cellspacing="0">
+										<tr>
+											<td width="100%"><I18N#第>
+												<input name="daysOfWeek" id="daysOfWeek" type="text" size="15"  class='awsui-input' style="width:50px;vertical-align: middle;" awsui-qtip="<I18N#小写数字从周日到周六分割>" title_pos="top">
+												<I18N#日>，</td>
+										<tr>
+									</table></td>
+								<td id="monthDiv" style="display: none" >
+									<table cellpadding="0" cellspacing="0">
+										<tr>
+											<td><I18N#第>
+												<input type="text" name="daysOfMonth" id="daysOfMonth" size="15" class='awsui-input' style="width:50px;vertical-align: middle;" awsui-qtip="<I18N#小写数字分割例如>">
+												<I18N#号>，</td>
+										</tr>
+									</table></td>
+								<td id="quarterDiv" style="display: none" >
+									<table cellpadding="0" cellspacing="0">
+										<tr>
+											<td nowrap="nowrap"><I18N#第>
+												<select name="monthOfSession" id = "monthOfSession" style="width:60px;">
+													<option value="1" selected="selected">1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+												</select> <I18N#月><I18N#第>
+												<select name="dayOfSession" id = "dayOfSession" style="width:60px;">
+													<option value="1" selected="selected">1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+													<option value="4">4</option>
+													<option value="5">5</option>
+													<option value="6">6</option>
+													<option value="7">7</option>
+													<option value="8">8</option>
+													<option value="9">9</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12">12</option>
+													<option value="13">13</option>
+													<option value="14">14</option>
+													<option value="15">15</option>
+													<option value="16">16</option>
+													<option value="17">17</option>
+													<option value="18">18</option>
+													<option value="19">19</option>
+													<option value="20">20</option>
+													<option value="21">21</option>
+													<option value="22">22</option>
+													<option value="23">23</option>
+													<option value="24">24</option>
+													<option value="25">25</option>
+													<option value="26">26</option>
+													<option value="27">27</option>
+													<option value="28">28</option>
+													<option value="29">29</option>
+													<option value="30">30</option>
+													<option value="31">31</option>
+												</select> <I18N#天></td>
+										</tr>
+									</table></td>
+								<td id="yearDiv" style="display: none" >
+									<table cellpadding="0" cellspacing="0">
+										<tr>
+											<td  nowrap="nowrap"><I18N#第>
+												<select name="monthOfYear" id = "monthOfYear" style="width:60px;">
+													<option value="1" selected="selected">1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+													<option value="4">4</option>
+													<option value="5">5</option>
+													<option value="6">6</option>
+													<option value="7">7</option>
+													<option value="8">8</option>
+													<option value="9">9</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12">12</option>
+												</select> <I18N#月><I18N#第>
+												<select name="dayOfYear" id = "dayOfYear" style="width:60px;">
+													<option value="1" selected="selected">1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+													<option value="4">4</option>
+													<option value="5">5</option>
+													<option value="6">6</option>
+													<option value="7">7</option>
+													<option value="8">8</option>
+													<option value="9">9</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12">12</option>
+													<option value="13">13</option>
+													<option value="14">14</option>
+													<option value="15">15</option>
+													<option value="16">16</option>
+													<option value="17">17</option>
+													<option value="18">18</option>
+													<option value="19">19</option>
+													<option value="20">20</option>
+													<option value="21">21</option>
+													<option value="22">22</option>
+													<option value="23">23</option>
+													<option value="24">24</option>
+													<option value="25">25</option>
+													<option value="26">26</option>
+													<option value="27">27</option>
+													<option value="28">28</option>
+													<option value="29">29</option>
+													<option value="30">30</option>
+													<option value="31">31</option>
+												</select> <I18N#天></td>
+										</tr>
+									</table></td>
+								<td id = "hhmmssDiv" colspan = "8">
+									<table cellpadding="0" cellspacing="0">
+										<tr>
+											<td  nowrap="nowrap">
+												<select name="hour" id = "hour" style="width:60px;">
+													<option value="0">0</option>
+													<option value="1" >1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+													<option value="4">4</option>
+													<option value="5">5</option>
+													<option value="6">6</option>
+													<option value="7">7</option>
+													<option value="8">8</option>
+													<option value="9">9</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12" selected="selected">12</option>
+													<option value="13">13</option>
+													<option value="14">14</option>
+													<option value="15">15</option>
+													<option value="16">16</option>
+													<option value="17">17</option>
+													<option value="18">18</option>
+													<option value="19">19</option>
+													<option value="20">20</option>
+													<option value="21">21</option>
+													<option value="22">22</option>
+													<option value="23">23</option>
+												</select> <I18N#时>
+												<select name="minute" id = "minute" style="width:60px;">
+													<option value="0">0</option>
+													<option value="1" >1</option>
+													<option value="2">2</option>
+													<option value="3">3</option>
+													<option value="4">4</option>
+													<option value="5">5</option>
+													<option value="6">6</option>
+													<option value="7">7</option>
+													<option value="8">8</option>
+													<option value="9">9</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12">12</option>
+													<option value="13">13</option>
+													<option value="14">14</option>
+													<option value="15">15</option>
+													<option value="16">16</option>
+													<option value="17">17</option>
+													<option value="18">18</option>
+													<option value="19">19</option>
+													<option value="20">20</option>
+													<option value="21">21</option>
+													<option value="22">22</option>
+													<option value="23">23</option>
+													<option value="24">24</option>
+													<option value="25">25</option>
+													<option value="26">26</option>
+													<option value="27">27</option>
+													<option value="28">28</option>
+													<option value="29">29</option>
+													<option value="30" selected="selected">30</option>
+													<option value="31">31</option>
+													<option value="32">32</option>
+													<option value="33">33</option>
+													<option value="34">34</option>
+													<option value="35">35</option>
+													<option value="36">36</option>
+													<option value="37">37</option>
+													<option value="38">38</option>
+													<option value="39">39</option>
+													<option value="40">40</option>
+													<option value="41">41</option>
+													<option value="42">42</option>
+													<option value="43">43</option>
+													<option value="44">44</option>
+													<option value="45">45</option>
+													<option value="46">46</option>
+													<option value="47">47</option>
+													<option value="48">48</option>
+													<option value="49">49</option>
+													<option value="50">50</option>
+													<option value="51">51</option>
+													<option value="52">52</option>
+													<option value="53">53</option>
+													<option value="54">54</option>
+													<option value="55">55</option>
+													<option value="56">56</option>
+													<option value="57">57</option>
+													<option value="58">58</option>
+													<option value="59">59</option>
+												</select> <I18N#分>
+												<input type="hidden" name="second" id = "second" value="0">
+											</td>
+										</tr>
+									</table></td>
+							</tr>
+						</table>
+					</div>
+					</div>
+				</div>
+				<div class="console-main"  style="height:70px">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#业务条件>
+						</span>
+						<input type='text' name='bizRule' id='bizRule'  placeholder="<I18N#结果返回说明提示>" class ='awsui-input'/>
+					</div>
+				</div>
+				<div  style="height:35px;position:relative" id="t_costPolicy">
+				     	<span class="required" style="position: absolute;top: 0px;left: 15px;"></span><div style="display:inline-block;float:left;margin-left:15px"><I18N#执行动作></div>
+						<div id="console-content" style="display:inline-block;float:right;margin-right:10px"></div>
+						<span class='required' style="display:none">
+							<select class=actionsoftSelect id="costPolicy"
+									onchange="
+							if(this.value=='-100'){
+							$('#bizClazzZone').show();
+							$('#mailZone').hide();
+							$('#taskNodesTr').hide();
+							$('#taskNodesTr2').hide();
+							$('#excuteSqlTr').hide();
+							$('#t_costPolicy').css('height', '90px');
+							}else if(this.value=='-6'){
+							$('#bizClazzZone').hide();
+							$('#taskNodesTr').hide();
+							$('#taskNodesTr2').hide();
+							$('#excuteSqlTr').hide();
+							$('#t_costPolicy').css('height', '35px');
+							}else if(this.value=='-10'){
+							$('#bizClazzZone').hide();
+							$('#mailZone').hide();
+							$('#taskNodesTr2').show();
+							$('#excuteSqlTr').hide();
+							$('#t_costPolicy').css('height', '90px');
+							}else if(this.value=='-20'){
+							$('#bizClazzZone').hide();
+							$('#mailZone').hide();
+							$('#taskNodesTr').hide();
+							$('#taskNodesTr2').hide();
+							$('#excuteSqlTr').show();
+							$('#t_costPolicy').css('height', '90px');
+							}else{
+							$('#bizClazzZone').hide();
+							$('#mailZone').hide();
+							$('#taskNodesTr').hide();
+							$('#taskNodesTr2').hide();
+							$('#excuteSqlTr').hide();
+							$('#t_costPolicy').css('height', '35px');
+							}"
+									name="costPolicy" style='width:100%;'>
+								<#costPolicy>
+							</select>
+						</span>
+					<div id="taskTimeout-notifyPanel" style="display: none;width:485px;">
+						<div >
+							<span style="<#messageTypeDisplayNone>">
+								<input class="awsui-checkbox" id="taskTimeout_notifyMail" name="taskTimeout-messageType" value="mail"  type="checkbox" <#messageType_disableMail>>
+								<label class="awsui-checkbox-label" for="taskTimeout_notifyMail" <#messageType_disableTitleMail>><I18N#邮件></label>
+								<input class="awsui-checkbox" name="taskTimeout-messageType" id="taskTimeout_notifysms" value="message" type="checkbox" <#messageType_disableSMS>>
+								<label class="awsui-checkbox-label" for="taskTimeout_notifysms" <#messageType_disableTitleSMS>><I18N#短信></label>
+								<input class="awsui-checkbox" name="taskTimeout-messageType" id="taskTimeout_notifyWechat" value="enterpriseWechat" type="checkbox" <#messageType_disableWechat>>
+								<label class="awsui-checkbox-label" for="taskTimeout_notifyWechat" <#messageType_disableTitleWechat>><I18N#企业微信></label>
+								<input class="awsui-checkbox" name="taskTimeout-messageType" id="taskTimeout_notifydingTalk" value="dingTalk" type="checkbox" <#messageType_disableDingDing>>
+								<label class="awsui-checkbox-label" for="taskTimeout_notifydingTalk" <#messageType_disableTitleDingDing>><I18N#阿里钉钉></label>
+								<input class="awsui-checkbox" name="taskTimeout-messageType" id="taskTimeout_notifyFeishu" value="feishu" type="checkbox" <#messageType_disableFeishu>>
+								<label class="awsui-checkbox-label" for="taskTimeout_notifyFeishu" <#messageType_disableTitleFeishu>><I18N#飞书></label>
+							</span>
+							<input class="awsui-checkbox" name="taskTimeout-messageType" id="taskTimeout_systemNotice" value="systemNotice" type="checkbox" >
+							<label class="awsui-checkbox-label" for="taskTimeout_systemNotice" ><I18N#系统通知></label>
+							<div id="taskTimeout-notifyTpl" style="max-height:200px;overflow:auto">
+								<#taskTimeout-notifyTplHtml>
+							</div>
+						</div>
+					</div>
+					<div  id='taskNodesTr2' style="height:70px;display:none;padding:0 15px">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+							<span style="display:inline-block;margin-bottom:10px">
+							<I18N#指定参与者>
+						    </span>
+							<div style="position:relative">
+							<span class="required" style="display: inline-block;bottom: 25px;position: absolute; left: 0;"></span><div name = "taskTargetDiv"></div>
+							</div>
+						<!--	<input type="text "name='taskTarget' id='taskTarget'  placeholder="<I18N#多个用空格隔开>" class="awsui-input" style="width:calc(100% - 24px)"/>-->
+						</div>
+					</div>
+					<div class="console-main" id='excuteSqlTr' style="height:70px;display:none">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#SQL语句>
+						</span>
+							<div style="position:relative"><span class="required" style="position:absolute;bottom:25px;left:0px"></span><input type='text' name='excuteSql' id='excuteSql'   class ='awsui-input' size='70'></div>
+						</div>
+					</div>
+					<div class="console-main" id='bizClazzZone' name='bizClazzZone' style="height:70px;display:none">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							BizEvent
+						</span>
+							<div style="position:relative"><span class="required" style="position:absolute;bottom:25px;left:0px"></span><input type='text' name='bizClazz' id='bizClazz' placeholder="<I18N#继承>com.actionsoft.bpms.bpmn.engine.listener.ValueListener"  class ='awsui-input' size='70'></div>
+						</div>
+					</div>
+					<div style="position:absolute;bottom:0px;border-bottom:1px solid #ddd;margin-left: 15px;width:96%"></div>
+				</div>
+				<div class="console-main" id='taskNodesTr' style="height:70px;display:none">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#节点>
+						</span>
+						<select class=actionsoftSelect id="taskNodeId"  style='width:100%;'>
+							<#taskNodes>
+						</select>
+					</div>
+				</div>
+
+				<div class="console-main" id='mailZone' name='mailZone' style="height:70px;display:none">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#邮件模板>
+						</span>
+						<table cellpadding="0" cellspacing="0" width="100%">
+							<tr>
+								<td width="200"></td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<div class="console-main" style="height:60px;margin-top:10px">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#扣绩效分>
+						</span>
+						<input type='text' name='costPoint' id='costPoint'  class ='awsui-input' size='70' placeholder="<I18N#扣除当前任务执行人的流程绩效>" onblur='isNumber(this,"<I18N#扣绩效分>")'>
+					</div>
+				</div>
+			</div>
+		</div>
+		<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden name=idList value="">
+		<input type=hidden name=processDefId value='<#processDefId>'>
+		<input type=hidden name=elementId value='<#elementId>'>
+
+		<input type=hidden name=emailTemplateNo value=''>
+		<input type=hidden name=costText value='' id="costText">
+	</form>
+</div>
+<style>
+	.monitoring_editBtn{
+		color: #2196F3;
+		cursor: pointer;
+	}
+</style>
+<script>
+$(":input[name='type_Trigger']").on("ifClicked",function(){
+	showCycleDiv(this.value);
+});
+</script>

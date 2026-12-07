@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 已刷新 = "<I18N#已刷新>";
+		</script>
+	<title><I18N#操作模块></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+	</style>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.appmodel2.js"></script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+		<div class='awsui-toolbar fixed' style="position:fixed;">
+			<div class="awsui-btn-group">
+				<span class="awsui-iconfont refreshbtn" id="btnRefresh" >&#58999;</span>
+			</div>	
+	</div>
+	<div class="navPanel"></div>
+	<div class="awsui-message-page" style="display:none;height:130px;position: absolute;top:50%;margin-top: -65px;" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content"></span>
+			<span class="title" style="font-size: 12px">无数据</span>
+		</div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=securityList>
+	<input type=hidden name=userId value='<#uid>'>
+</form>
+<div style="display: none;" id="navArr" name="navArr" ><#navArr></div>
+</body>
+</html>

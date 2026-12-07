@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>SOAP Connector</name>  
+  <version>3.0</version>  
+  <buildNo>8</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" tablePrefix="ACT" url="http://www.actionsoft.com.cn">北京炎黄盈动科技发展有限责任公司</developer>  
+  <categoryVisible>false</categoryVisible>  
+  <description><![CDATA[连接Web Service服务]]></description>  
+  <details><![CDATA[本应用是AWS CC的官方连接适配器，为上层应用场景提供统一的Web Service服务访问和管理。
+
+主要功能
+- 支持符合SOAP 1.1/1.2规范的Web Service服务调用
+- 提供CCAPI封装，方便开发者使用
+- 支持秘钥身份和CC环境变量，发布的API服务支持流控策略、访控策略
+- 支持SLA服务质量监控和告警通知，提供全局requestId
+- 提供访问日志开关
+- 提供结果日志开关
+- 支持数据服务（DS）的可视化建模和调用
+
+特别说明
+- 使用该应用要求AWS PaaS平台许可支持CC服务
+- 使用该应用要求AWS PaaS平台版本不低于6.4.1
+]]></details>  
+  <installListener/>  
+  <startListener>com.actionsoft.apps.cc.connector.soap.AppStart</startListener>  
+  <stopListener>com.actionsoft.apps.cc.connector.soap.AppStop</stopListener>  
+  <pluginListener>com.actionsoft.apps.cc.connector.soap.Plugins</pluginListener>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <reloadable>true</reloadable>  
+  <requires/>  
+  <properties> 
+    <property action="edit" group="默认" name="removeResponseMethodWrapper" title="删除Response内容中的methodName+Response节点，默认否" type="combox" isSystem="false" desc="某些注册中心对格式有特定要求：不允许包含方法名+Response的wrapper&lt;br&gt;示例：&lt;br&gt;&amp;amp;amp;lt;soap:Envelope xmlns:soap=&amp;amp;amp;quot;http://schemas.xmlsoap.org/soap/envelope/&amp;amp;amp;quot;&amp;amp;amp;gt;&lt;br&gt;    &amp;amp;amp;lt;soap:Body&amp;amp;amp;gt;&lt;br&gt;        &amp;amp;amp;lt;ns2:getUserNameResponse xmlns:ns2=&amp;amp;amp;quot;http://soap.testapp1.apps.actionsoft.com/&amp;amp;amp;quot;&amp;amp;amp;gt;//此行被删除&lt;br&gt;            &amp;amp;amp;lt;userNameResult&amp;amp;amp;gt;&lt;br&gt;                &amp;amp;amp;lt;data&amp;amp;amp;gt;uid：admin，username：管理员&amp;amp;amp;lt;/data&amp;amp;amp;gt;&lt;br&gt;            &amp;amp;amp;lt;/userNameResult&amp;amp;amp;gt;&lt;br&gt;        &amp;amp;amp;lt;/ns2:getUserNameResponse&amp;amp;amp;gt;//此行被删除&lt;br&gt;    &amp;amp;amp;lt;/soap:Body&amp;amp;amp;gt;&lt;br&gt;&amp;amp;amp;lt;/soap:Envelope&amp;amp;amp;gt;" ref="是:true|否:false">false</property> 
+  </properties>  
+  <allowStartup>true</allowStartup>  
+  <allowUpgradeByStore>true</allowUpgradeByStore>  
+  <depend versions="6.4" env="6.4.GA">_bpm.platform</depend>  
+  <modelAdministrator/>  
+  <installDate>2018-01-09 08:45:35</installDate>  
+  <productId/>  
+  <icon code="" color="#3383da"/> 
+</app>

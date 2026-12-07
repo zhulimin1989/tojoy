@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0, user-scalable=no, width=device-width">
+		<title>
+			更新委托设置
+		</title>
+		<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/mui.min.css">
+		<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/mui.picker.all.css">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.mobile.h5.delegation.save.css">
+		<link type="text/css" rel="stylesheet" href="../commons/js/jquery/themes/default/public.css?v=1505890814000">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css?v=1510640412000">
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/model/aws-form-ux.css?v=1509080256000">
+		<link rel="stylesheet" href="../apps/_bpm.portal/css/client.bpm.form.page.common.css?v=1484629584000">
+		<link rel="stylesheet" id="schemeCss" href="../apps/_bpm.platform/css/colorschemes/scheme_aws.css?v=1413358540000" name="schemeCss">
+		<link type="text/css" rel="stylesheet" id="themeCss" href="../apps/_bpm.platform/css/theme/theme_m.css?v=1499672258000" name="themeCss">
+		<script>
+			var applicantuser = "<#applicantuser>";
+			var delefationModel = <#delefationModel>;
+			var delegateName = "<#delegateName>";
+		</script>
+		<script>
+			var 输入值不正确 = "输入值不正确";
+			var 正在提交请求请稍候 = "正在提交请求，请稍候...";
+			var 参数不正确要求 = "ajax参数不正确，要求";
+			var 请求出错 = "请求出错--";
+			var 未正确返回的服务端异常 = "未正确返回的服务端异常";
+			var 用户会话已超时 = "用户会话已超时";
+			
+			//aws.address.js
+			var 确定 = "确定";
+			var 地址簿 = "地址簿";
+			var 请输入查询条件 = "请输入查询条件";
+			var 取消 = "取消";
+			var 快速搜索 = "快速搜索";
+			
+			//aws.userprofile.js
+			var 详细 = "详细";
+			var 显示 = "显示";
+			var 隐藏 = "隐藏";
+			var 对不起未找到此人信息 = "对不起，未找到此人信息";
+			var 展开 = "展开";
+			var 离线 = "离线";
+			var 页面无法读取参数 = "页面无法读取SID参数";
+			var 在线 = "在线";
+			
+			//aws.datepicker.range.js
+			var 使用 = "使用";
+			var 上个季度 = "上个季度";
+			var 上一年 = "上一年";
+			var 前半年 = "前半年";
+			var 今年 = "今年";
+			var 上个月 = "上个月";
+			var 开始日期格式不正确 = "开始日期格式不正确";
+			var 前两年 = "前两年";
+			var 本季度 = "本季度";
+			var 结束日期格式不正确 = "结束日期格式不正确";
+			var 开始日期不能大于结束日期 = "开始日期不能大于结束日期";
+			var 快捷选项 = "快捷选项";
+			var 清空 = "清空";
+			var 前三年 = "前三年";
+			
+			//slider.js
+			var 请输入 = "请输入";
+			
+			//aws.util.js
+			var 清空数据 = "清空数据";
+			var 确定 = "确定";
+			var 提示 = "提示";
+			var 试图同时创建相同的 = "试图同时创建相同ID的FrmDialog";
+			var 印章密码 = "印章密码";
+			var 当前对象拥有多个实例请对特定实例操作 = "当前window对象拥有多个FrmDialog实例，请对特定实例操作";
+			var 是确定 = "是，确定";
+			var 保存 = "保存";
+			var 返回 = "返回";
+			var 取消 = "取消";
+			
+			//aws.upfile.js
+			var 备注不能为空 = "[备注]不能为空";
+			var 确定 = "确定";
+			var 上传文件总数不允许超过 = "上传文件总数不允许超过：";
+			var 标题大小 = "标题大小";
+			var 上传成功 = "上传成功";
+			var 提示 = "提示";
+			var 图片压缩成功 = "图片压缩成功";
+			var 文件大小不允许超过 = "文件大小不允许超过：";
+			var 正在上传请稍候 = "正在上传，请稍候";
+			var 进度 = "进度";
+			var 确定要删除吗文件名 = "确定要删除吗?<br/>文件名:";
+			var 确定要删除吗 = "确定要删除吗?";
+			var 文件名 = "文件名";
+			var 空文件不能上传 = "空文件不能上传";
+			var 文件类型不正确 = "文件类型不正确";
+			var 标题 = "标题";
+			var 备注 = "备注";
+			var 水印添加成功 = "水印添加成功";
+			var 备注不能超过个字符 = "[备注]不能超过225个字符";
+			var 上传状态 = "上传状态";
+			var 取消 = "取消";
+			var 大小 = "大小";
+			
+			//aws.tabs.js
+			var 关闭全部 = "关闭全部";
+			var 关闭其他 = "关闭其他";
+			var 关闭 = "关闭";
+			
+			//aws.photocut.js
+			var 加载中 = "加载中...";
+			
+			//aws.combobox.js
+			var 请选择或输入 = "请选择或输入...";
+			var 无数据 = "无数据";
+			var 请选择 = "请选择...";
+			var 空格 = "空格";
+			var 作为分隔符 = "作为分隔符";
+			var 可填多个值以空格作为分隔符 = "可填多个值,以空格作为分隔符";
+			var 空 = "空";
+			
+			//awsui.pagination.js
+			var 无数据 = "无数据";
+			var 下一页 = "下一页";
+			var 上一页 = "上一页";
+			var 显示0到1条共2条 = "显示 {0} 到 {1} 条,共 {2} 条";
+</script>
+		<style>
+			.awsui-ux .required:before{
+				margin-top: 12px;
+				margin-left: -18px;
+			}
+			span.mui-icon-person:before{
+				content: url(../apps/com.actionsoft.apps.workbench/img/index/wodesvg.svg) !important;
+			}
+			span.mui-icon-person{
+				position: relative;
+				left:3px;
+			}
+			.mui-tab-item{
+				padding-left: 12px;
+			}
+			td.awsui-ux-label {
+				color: #595959 !important;
+			}
+			.mui-icon-span {
+				top:8px;
+			}
+			tr{
+				border-bottom:1px solid #f1f1f1;
+			}
+			td.aws-form-ux-content input{
+				margin-top:6px;
+			}
+			td.aws-form-ux-content #awsui-address-delegateUserName{
+				margin-top:15px;
+			}
+			body{
+				background:#ffffff;
+			}
+		</style>
+	</head>
+	<body>
+	
+	<div id="boItemNameSearch_div" class="mui-search-div">
+    </div>
+	
+	<table id="table_container" class="awsui-ux table-striped" style="padding: 20px;" width="100%" cellspacing="0" cellpadding="0">
+		<tbody>
+            <tr>
+                <td class="awsui-ux-label"><label  for="applicant">申请人身份</label></td>
+                <td class="aws-form-ux-content required" style="padding-right: 20px">
+                    <input type="hidden" id="applicantId"  value=''>
+                    <input type="text" class="mui-input-clear" id="applicant" placeholder="请选择申请人身份" name = "applicant" />
+
+                </td>
+            </tr>
+			<tr>
+			<td class="awsui-ux-label"><label id="HEIGHTLabel" for="delegateuser">代理人</label></td>
+			<td class="aws-form-ux-content required" style="padding-right: 20px">
+				<input type="hidden" id="delegateuser" name="delegateuser"  value=''>
+				<input type="text" class="" id="delegateUserName" placeholder="请选择代理人" type="search" name = "delegateUserName" style="border:0;cursor: pointer;width:100%;font-size: 15px;" readonly = "readonly"/>
+                <input id="delegateuserIdentity"  class="txt" type="hidden" value="" name="delegateuserIdentity">
+			</td>
+			</tr>
+			<tr>
+			<td class="awsui-ux-label"><label id="WEIGHTLabel" for="WEIGHT">生效时间</label></td>
+			<td class="aws-form-ux-content required" style="padding-right: 20px">
+				<div class="mui-icon-div">
+					<input type="text" class="mui-input-clear" placeholder="请选择生效时间" id="startTime" name = "startTime" value="" style="color:#999;" readonly = "readonly"/>
+					
+					<span class="mui-icon-span" style="cursor: pointer;"><span class="mui-icon">
+					<img alt="生效时间" src="../apps/com.actionsoft.apps.workbench/img/index/date.png" id="startTimeIcon" class="form-icon-right"/>
+					</span></span>
+    			</div>
+			</td>
+			</tr>
+			<tr>
+			<td class="awsui-ux-label "><label id="NAMELabel" for="NAME">失效时间</label></td>
+			<td class="aws-form-ux-content required" style="padding-right: 20px">
+				<div class="mui-icon-div">
+					<input type="text" class="mui-input-clear" id="endTime" placeholder="请选择失效时间" name = "endTime" value="" readonly = "readonly"/>
+					<span class="mui-icon-span" style="cursor: pointer;"><span class="mui-icon">
+    				<img alt="失效时间" src="../apps/com.actionsoft.apps.workbench/img/index/date.png" id="endTimeIcon"  class="form-icon-right"/>
+    				</span></span>
+    			</div>
+			</td>
+			</tr>
+			<tr>
+			<td class="awsui-ux-label"><label id="AGELabel" for="AGE">委托说明</label></td>
+			<td class="aws-form-ux-content required" style="padding-right: 20px;color: #999">
+				<input type="text" class="mui-input-clear" id="reason" placeholder="请输入委托说明" name = "reason" value="" readonly = "readonly"/>
+			</td>
+			</tr>
+			
+		</tbody>
+	</table>
+<!-- 		<header id="mobile-header" class="mui-bar mui-bar-nav" style="display:;z-index: 100;text-align: center;line-height: 46px;font-size: 16px;"> -->
+<!--         		<a class="mui-icon mui-icon-left-nav mui-pull-left" href="javascript:void(0);" id="returnMobileButton"><font size="4">返回</font></a> -->
+<!--         		添加委托 -->
+<!--     		</header> -->
+	<nav id="form_nav" class="mui-bar mui-bar-tab" style="z-index: 100;height: 74px;">
+		<div class="mui-tab-item">
+			<button type="button" class="mui-btn-primary mui-btn-execute mobile-button" id="saveDelegationBtn" name="saveDelegationBtn">确认委托</button>
+		</div>
+
+	</nav>
+		<input type="hidden" id="sid" name="sid" value='<#sid>'>
+		<input type="hidden" id="applicantuser" name="applicantuser" value='<#applicantuser>'>
+		<input type="hidden" id="isTablet" name="isTablet" value='false'>
+		<input type="hidden" id="isMobile" name="isMobile" value='true'>
+		<input type="hidden" id="lang" name="lang" value="cn">
+		<input type="hidden" id="delegationId" name="lang" value="<#delegationId>">
+		<input type="hidden" id="deviceType" name="deviceType" value='mobile'>
+		<input type="hidden" id="appId" name="appId" value="com.actionsoft.apps.workbench">
+	<input type="hidden" id="isMainForm" name="appId" value="true">
+	</body>
+	
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/ui/client.ui.js?v=1510640394000"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js?v=1493210114000"></script>
+	<script type="text/javascript" src="../commons/plug-in/mui/js/mui.min.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/mui/js/mui.picker.all.js"></script>
+	<script type="text/javascript" src="../commons/js/aws.mobile.all.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.mobile.h5.delegation.update.js"></script>
+	
+	
+
+</html>

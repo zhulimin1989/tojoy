@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html >
+    <head>
+		<script type="text/javascript">
+			var 字段列表 = "<I18N#字段列表>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 比较方式 = "<I18N#比较方式>";
+			var 字段类型 = "<I18N#字段类型>";
+			var 取值字段 = "<I18N#取值字段>";
+			var 语句 = "<I18N#语句>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title><I18N#业务条件规则></title>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.sqlrules.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+
+        <script type="text/javascript">
+            var ty = "<#ct>";
+            	var conditionArray = <#conditions>;
+            var istree = <#istree>;
+        </script>
+    </head>
+    <body >
+        <div class="awsui-toolbar fixed">
+            <button id="saveBtn" class="button green" type="button" onclick="saveSql();"><I18N#保存></button>
+        </div>
+        <table class="awsui-ux" style="padding: 10px 9px 0px 0px;">
+            <tbody>
+                <tr>
+                    <td>
+                    <fieldset>
+                        <legend>
+                            <I18N#字段信息>
+                        </legend>
+                        <table class="awsui-ux" >
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#字段列表></td>
+                                <td><span class="required"><#columnname></span></td>
+                                <td class="awsui-ux-title">&nbsp;&nbsp;&nbsp;<I18N#比较方式></td>
+                                <td><span class="required">
+                                    <select name="comtype" id='comtype' class="awsui-select" style='width:135px' >
+                                        <option value='0'><I18N#请选择>...</option>
+                                        <option value='='><I18N#等于></option>
+                                        <option value='<'><I18N#小于></option>
+                                        <option value='>'><I18N#大于></option>
+                                        <option value='<='><I18N#小于等于></option>
+                                        <option value='>='><I18N#大于等于></option>
+                                        <option value='!='><I18N#不等于></option>
+                                        <option value='like'><I18N#包含></option>
+                                        <option value='not like'><I18N#不包含></option>
+                                    </select></span></td>
+                            </tr>
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#字段类型></td>
+                                <td><span class="required">
+                                    <select name="type" id='type' class="awsui-select" style="width:135px">
+                                        <#types>
+                                    </select></span></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </fieldset></td>
+                </tr>
+                <tr>
+                    <td>
+                    <fieldset>
+                        <legend>
+                            <I18N#数据源>
+                        </legend>
+                        <table class="awsui-ux"  >
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#显示字段></td>
+								<td>
+                                    <input  type="text" id='showField' name="showField" class="awsui-textbox awsui-at" value="<#showField>"/>
+                                </td>
+                                <td class="awsui-ux-title">&nbsp;&nbsp;&nbsp;<I18N#取值字段></td>
+                                <td>
+                                	<span class="required">
+                                		<input type="text" id="getField" name="getField" class="awsui-textbox" value="<#getField>"/>
+                                	</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="awsui-ux-title">sql<I18N#语句></td>
+                                <td colspan="3"><span class="required"></span><textarea name="sql" class="awsui-textarea awsui-at" id='sql' style="height:190px;width:400px" ><#sql></textarea></td>
+                            </tr>
+                        </table>
+                    </fieldset></td>
+                </tr>
+                <tr id="treeiconconfig"  style="display:none;">
+                    <td>
+                    <fieldset>
+                        <legend>
+                                <I18N#导航树样式配置>
+                        </legend>
+                        <table class="awsui-ux"  >
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#节点图标></td>
+                                <td>
+                                <input name="iconCls" id = "iconCls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                                <td class="awsui-ux-title"><I18N#节点文本样式></td>
+                                <td>
+                                <input name="cls" id = "cls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#节点展开图标></td>
+                                <td>
+                                <input name="iconOpenCls" id = "iconOpenCls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                                <td class="awsui-ux-title"><I18N#节点关闭图标></td>
+                                <td>
+                                <input name="iconCloseCls" id = "iconCloseCls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#子节点图标></td>
+                                <td>
+                                <input name="iconChildCls" id = "iconChildCls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                                <td class="awsui-ux-title"><I18N#子节点文本样式></td>
+                                <td>
+                                <input name="childrencls" id = "childrencls" type="text" value="" class ='awsui-textbox'/>
+                                </td>
+                            </tr>
+                        </table>
+                    </fieldset></td>
+                </tr>
+            </tbody>
+        </table>
+        <input type="hidden" id="sid" name="sid" value='<#sid>'/>
+        <input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+        <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+        <input type=hidden name=scope id=scope value='<#scope>'/>
+        <input type=hidden name=conditions id=conditions value=''/>
+        <input type=hidden name=cid id=cid value='<#ccid>'/>
+        <input type=hidden name=ordex id=ordex value='<#orderindex>'/>
+        <input type=hidden name=sqlDataSourceType id = 'sqlDataSourceType' value="awsdf"/>
+        <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+    </body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>BYOD设备列表</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-slide.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-drop.js"></script>
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/reference/jquery-ui.css">
+		
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/console.admin.byod.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.equipmentlist.js"></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.public.css" />
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.equipmentlist.css"/>
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.skins.metro/css/metro.css">
+		<style>
+			.icon-edit {
+				background: url(../commons/img/back.png) no-repeat !important;
+			}
+			.icon {
+				width: 16px;
+				height: 16px;
+				margin-right: -3px;
+				margin-top: -3px;
+				display: inline-block;
+				vertical-align: middle;
+			}
+			.input-icon {
+			padding-right:0px; 
+			background:url("../commons/img/popup.png") no-repeat scroll right top transparent;
+			}
+		</style>
+		<script>
+			var sid="<#sid>";
+			var equipmentcount = "<#equipmentcount>";
+			var policycombobox;
+			var array = <#array>;
+		</script>
+	</head>
+	<body>
+			<div id="mainDiv" class="mainDiv">
+				<div class="listToolbar">
+					<input type="text" id="select_user" placeholder="按使用者搜索" style="width:27%;"  class="txt" value=""/>
+					<div id="advancedselectDiv" class="awsui-box" style="position: absolute; width: 290px; height: 250px; padding: 5px; border: 1px solid #ccc; border-radius: 5px; background: white; z-index: 1; display: none; ">
+						<div style="margin-top: 5px;text-align: center;">
+							<span style="padding-right: 35px;line-height: 27px;">设备类型</span>
+							<select id="select_devicetype" style="width:175px;height: 25px;" class="awsui-select">
+								<option id="op_alldevicetype" value="-1">全部</option>
+							    <option id="op_phone" value="1">手机</option>
+							    <option id="op_pad" value="2">平板</option>
+							</select>
+						</div>
+						<div style="margin-top: 3px;text-align: center;">
+							<span style="padding-right: 35px;">操作系统</span>
+							<select id="select_ostype" style="width:175px;height: 25px;" class="awsui-select">
+								<option id="op_allostype" value="-1">全部</option>
+							    <option id="op_ios" value="1">iOS</option>
+							    <option id="op_android" value="2">Android</option>
+							</select>
+						</div>
+						<div style="margin-top: 3px;text-align: center;">
+							<span style="padding-right: 35px;line-height: 27px;">设备型号</span>
+							<input type="text" id="select_devicemodel"  class="awsui-input" value="" style="  line-height: 17px;max-width: 173px;min-width: 173px;"/>
+						</div>
+						<div style="margin-top: 3px;text-align: center;">
+							<span style="padding-right: 35px;">设备状态</span>
+							<select id="select_devicestatus" style="width:175px;height: 25px;" class="awsui-select">
+								<option id="op_all" value="-1">全部</option>
+							    <option id="op_start" value="1">启用</option>
+							    <option id="op_forbidden" value="0">禁用</option>
+							</select>
+						</div>
+						<div style="margin-top: 3px;text-align: center;">
+							<span style="padding-right: 35px;">注销状态</span>
+							<select id="select_unregstatus" style="width:175px;height: 25px;" class="awsui-select">
+							 	<option id="op_forbidden" value="0">未注销</option>
+								<option id="op_all" value="-1">全部</option>
+							    <option id="op_start" value="1">已注销</option>
+							</select>
+						</div>
+						<div style="margin-top: 3px;text-align: center;">
+							<span style="margin: 0px 0px 0px 8px;float:left;line-height: 27px;">
+								<input type="checkbox" class="userorpolicyswitch">&nbsp;&nbsp;&nbsp; 
+							</span>
+							<div id="org" style="margin-bottom: 25px;float:left;margin-left: 15px;">
+								<input type="text" id="organization" class="txt" value="" style="line-height: 18px;max-width: 150px;min-width: 140px;"/>
+								<input type="hidden" id="organizationId" class="awsui-input" value=""/>
+							</div>
+							<div id="policy" style=" margin-bottom: 25px;display: none;">
+								<input type="text" id="policycombobox" class="awsui-combobox" style="width:171px;height: 25px;">
+							</div>
+						</div>
+						<div style="text-align: center;margin-top: 16px;margin-left: 105px;">
+							<button id="searchOk" type="button" class="button blue" style="display: inline-block;margin-right: 29px;">确定</button>
+							<button id="searchReset" type="button" class="button" style="display: inline-block;">重置</button>
+						</div>
+					</div>
+					<button id="isCLosedUserDevice" type="button" class="awsui-btn" state="0" style="float: right">检查离职人员设备</button>
+				</div>
+				<div id="listDiv" class="listDiv">
+					<div>
+						<table id="listTable" class="listTable">
+							<tbody>
+								<tr>
+									<th style="width: 17%;">设备型号</th>
+									<th>设备状态</th>
+									<th>注册时间</th>
+									<th>资产类型</th>
+									<th>使用者</th>
+									<th>所在部门</th>
+									<th style="width: 12%;">操作</th>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div id='tableDiv'>
+						<table width=100% height=100% cellspacing=0 cellpadding=0 id='innerTable'>
+						</table>
+					</div>
+				</div>
+				<div style='float:left;padding:3px;display:block;border:0px ; height:25px;' id="Pagination"></div>		
+			</div>
+			<div id="equip_detailDiv" style="display: none;">
+				<div class="wiz-buttons" style="margin-left:-4px;">
+					<a id="right" class="button"  onclick="Equipment.showList();return false;" style="float: left;margin: 0px 2px 2px 15px;background-color: #eaeaea;">
+						<span class="icon icon-edit"></span>
+						<span >返回</span>
+					</a>
+				</div>
+				<div style="margin-left:10px;" class="titleHead">
+					&nbsp;设备列表&nbsp;><span style="margin: 0px;" class="titleHead" id="tit"></span>
+				</div>
+				<div style="margin-left:10px;margin-top:10px;">
+					<input type="text" id="searchText2" placeholder="搜索设备" style="width:350px;" class="awsui-input"/>
+				</div>
+				<table id="maintable" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;font-size:12px;margin-left:10px;">
+					<tr>
+						<td>
+						<div id="toolbar-tab" class="toolbar-tab-box">
+							<ul class="toolbar-tabs">
+								<li name="toolbartab" toolbarId="toolbar-basicinfo" id='toolbarOverview' class="tab-normal" active="true">
+									设备信息
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-applist" class="tab-normal">
+									应用列表
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-historyevent" id='toolbarInfo' style='height: 100%;' class="tab-active">
+									历史事件<span id='mes'></span>
+								</li>
+								<li name="toolbartab" toolbarId="toolbar-policy" class="tab-normal">
+									策略配置
+								</li>
+							</ul>
+						</div></td>
+					</tr>
+					<tr>
+						<td>
+						<div id="toolbar-area" style="width:100%;background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+							<div id="toolbar-basicinfo" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-applist" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-historyevent" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+							<div id="toolbar-policy" class="toolbar-items-container" style="display:none;overflow:hidden">
+							</div>
+						</div></td>
+					</tr>
+				</table>
+			</div>
+		<form id="frmMain" name="frmMain">
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+			<input type="hidden" id="appId" name="appId" value="" />
+			<input type="hidden" id="isShowDetial" name="isShowDetial" value="" />
+			<input type="hidden" id="tz" name="tz" value=<#param> />
+			<input type="hidden" id="equipmentpagenow" name="equipmentpagenow" value="" />
+		</form>
+		
+	</body>
+</html>

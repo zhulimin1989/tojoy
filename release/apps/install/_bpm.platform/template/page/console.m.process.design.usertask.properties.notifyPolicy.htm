@@ -1,0 +1,205 @@
+<style>
+	.datas_list {
+	}
+
+	.datas_list_title {
+		padding: 12px 17px 0px;
+		padding-bottom: 12px;
+		border-bottom: 1px solid #ebebeb;
+	}
+
+	.datas_list_title_btn {
+		color: #2196F3;
+		cursor: pointer;
+		user-select: none;
+		display: inline-block;
+	}
+
+	.datas_list_text {
+		font-size: 14px;
+	}
+
+	.datas_list_title_btn i {
+		font-size: 11px;
+		margin-right: 4px;
+	}
+
+	.datas_list_title_right {
+		display: inline-block;
+		float: right;
+		margin-right: 8px;
+	}
+
+	.datas_list_content {
+		height: calc(100% - 24px);
+		overflow: auto;
+	}
+	.datas_list_content_row{
+		padding: 0px 16px;
+	}
+	.datas_list_content_row:hover{
+		background-color: #F8FCFF;
+	}
+	.datas_list_table {
+
+	}
+	.datas_list_tr td{
+		padding: 6px 0px;
+		border-bottom: 1px solid #ebebeb;
+	}
+	.datas_list_center_text {
+		font-size: 12px;
+		line-height: 19px;
+		color: #999999;
+	}
+	.datas_list_content_row:hover .datas_list_btn_edit,.datas_list_content_row:hover .datas_list_btn_del{
+		display: inline;
+	}
+	.datas_list_btn_edit {
+		cursor: pointer;
+		display:none;
+		margin-right:8px;
+		user-select: none;
+	}
+
+	.datas_list_btn_del {
+		display:none;
+		margin-left: 5px;
+		cursor: pointer;
+		user-select: none;
+	}
+	.messageType_radios{
+		display: inline-block;
+	}
+</style>
+<script>
+	var notify_appOpenState = <#notify_appOpenState>;
+	var messageType_disableMail = '<#messageType_disableMail>';
+	var messageType_disableSMS = '<#messageType_disableSMS>';
+	var messageType_disableWechat = '<#messageType_disableWechat>';
+	var messageType_disableDingDing = '<#messageType_disableDingDing>';
+	var messageType_disableFeishu = '<#messageType_disableFeishu>';
+	var 修改 = "<I18N#修改>";
+	var 确定 = "<I18N#确定>";
+	var 取消 = "<I18N#取消>";
+</script>
+<!-- 通知 -->
+<div id="toolbar-notifyPolicy" class="toolbar-items-container" style="display:none;">
+	<form action="./w" name="frmMessage" id="frmMessage">
+		
+		<div id="notifyPolicy_list" class="datas_list">
+			<div class="datas_list_title">
+				<div class="datas_list_title_btn" onclick="notifyPolicyRender.openAdd('添加')"><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+			</div>
+			<div class="datas_list_content" id="listMessageTable">
+				<#listMessage>
+		 	</div>
+		</div>
+		<div class="awsui-message-page" id = "no-notify-data" style="height:400px;">
+			<div class="content">
+				<span class="icon" message-type="no_data"></span>
+				<span class="description">暂无内容，点击&nbsp;<span style="color:#2196F3;cursor:pointer" onclick="notifyPolicyRender.openAdd('添加')" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</span></span>
+			</div>
+		</div>
+		<div id="notifyPolicy-detail-dialog" style="display:none;width:650px;">
+			<div style="height:99%;overflow:auto;">
+				<div class="console-main" style="height:70px;margin-top:10px">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#触发规则>
+						</span>
+						<select name=auditMenuName id=auditMenuName style='width:100%;' onchange="changeAuditMenuName(this)">
+							<#auditMenuName>
+						</select>
+					</div>
+				</div>
+				<div class="console-main" style="height:70px;">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#消息类型>
+						</span>
+						<input class="awsui-radio" name="messageType" id="notice" value="" checked type="radio" >
+						<label class="awsui-radio-label" for="notice" ><I18N#通知类任务></label>
+						<span style="<#messageTypeDisplayNone> ">
+						<input class="awsui-radio" name="messageType" id="mail" value="mail" type="radio" <#messageType_disableMail>>
+						<label class="awsui-radio-label" for="mail" <#messageType_disableTitleMail>><I18N#邮件></label>
+						</span>
+						<span style="<#messageTypeDisplayNone> ">
+						<input class="awsui-radio" name="messageType" id="message" value="message" type="radio" <#messageType_disableSMS>>
+						<label class="awsui-radio-label" for="message" <#messageType_disableTitleSMS>><I18N#短信></label>
+						</span>
+						<span style="<#messageTypeDisplayNone> ">
+						<input class="awsui-radio" name="messageType" id="enterpriseWechat" value="enterpriseWechat" type="radio" <#messageType_disableWechat>>
+						<label class="awsui-radio-label" for="enterpriseWechat" <#messageType_disableTitleWechat>><I18N#企业微信></label>
+						</span>
+						<span style="<#messageTypeDisplayNone> ">
+						<input class="awsui-radio" name="messageType" id="dingTalk" value="dingTalk" type="radio" <#messageType_disableDingDing>>
+						<label class="awsui-radio-label" for="dingTalk" <#messageType_disableTitleDingDing>><I18N#阿里钉钉></label>
+						</span>
+						<span style="<#messageTypeDisplayNone> ">
+						<input class="awsui-radio" name="messageType" id="feishu" value="feishu" type="radio" <#messageType_disableFeishu>>
+						<label class="awsui-radio-label" for="feishu" <#messageType_disableTitleFeishu>><I18N#飞书></label>
+						</span>
+					</div>
+				</div>
+				<div id="notify-notifyTpl">
+				<#notifyTplHtml>
+				</div>
+				<div style="display:none">
+					<input name="mailNo" id="notifyPolicy_mailNo"/>
+					<input name="notify_msgTemplate" id="notify_msgTemplate"/>
+				</div>
+				<div class="console-main" style="height:70px;" id="t_taskTitle">
+					<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+						<span class="console-title">
+							<I18N#通知标题>
+						</span>
+						<input type='text' name='taskTitle' id='taskTitle' class ='awsui-input'  value='<#taskTitle>'>
+					</div>
+				</div>
+				<div  style="height:35px;position:relative;margin-top:10px" id="t_costPolicy">
+					<span class="required" style="position:absolute;left:15px" ></span>
+					<div style="display:inline-block;float:left;margin-left:15px"><I18N#通知范围></div>
+					<div id="messagePolicySelectDown" style="display:inline-block;float:right;margin-right:10px"></div>
+					<span class="required" style="display:none"><select name=messagePolicy id="messagePolicy" onChange="changeMessageAction(frmMessage);" style='width:100%;'>
+					<#messagePolicy>
+				    </select></span>
+					<span class="required" style="display:none"><select id="userTasksInput"  name="userTasksInput"  style="width:100%"></select></span>
+					<div  style="height:70px;display:none;padding:0 15px" id="menu12">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+						<span style="display:inline-block;margin-bottom:10px">
+							<I18N#发送至>
+						</span>
+							<div name = "messageUserDiv"></div>
+							<div style="display:none">
+							<input type="text "name='messageUser' id='messageUser'  placeholder="<I18N#多个用空格隔开>"  class="awsui-input" style="width:calc(100% - 24px)"/>
+							</div>
+						</div>
+					</div>
+					<div class="console-main" style="height:70px;display:none" id="menu13">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+						<span class="console-title" style="position:relative;z-index:100">
+							<I18N#Java类名>
+							<i2 class="awsui-iconfont" style="cursor: help" awsui-qtip='<I18N#继承>：com.actionsoft.bpms.bpmn.engine.listener.ValueListener<br><I18N#返回指定账户的UID多个用空格隔开>'>&#58921;</i2>
+						</span>
+							<div style="position:relative"><span class="required" style="position: absolute;bottom: 25px;left: 2px;"></span><input type='text' name='notify_className' style="" placeholder="<I18N#请填写类名全路径>" id='notify_className' class="awsui-input"/></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<#sid>
+		<input type="hidden" name="userTaskList"/>
+		<input type="hidden" name="listMessageMaxNum" id="listMessageMaxNum" value="<#listMessageMaxNum>"/>
+		<input type="hidden" name="elementId" value="<#elementId>"/>
+		<input type="hidden" name="cmd" />
+		<input type="hidden" name=processDefId value='<#processDefId>'>
+		<input type="hidden" name=idList value="">
+		<input type="hidden" name=stepList value="">
+		<input type="hidden" name=groupstyle value=0>
+		<input type="hidden" name=groupstylevalue value="">
+		<input type="hidden" name=mail_target value="">
+		<input type="hidden" name=mail_user value="">
+		<input type="hidden" name=emailTemplateNo value=''>
+	</form>
+</div>

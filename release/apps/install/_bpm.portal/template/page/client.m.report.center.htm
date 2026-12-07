@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Report Center</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<#aws:css>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/AWSAjaxTools.js"></script>
+<script type="text/javascript" src="../apps/_bpm.portal/js/client.m.report.center.js"></script>
+</head>
+<body >
+<form action="./w" method=post name=frmMain>
+<!-- 初始化Ajax环境 -->
+<script>iniAjaxHtml();</script>
+<!-- Ajax热区 -->
+<script>setAjaxPoint();</script>
+  <script>
+	var aws_oa_report_请输入报表名称 = "<I18N#aws.oa.report_请输入报表名称>";
+	var aws_oa_report_分类列出报表 = "<I18N#aws.oa.report_分类列出报表>";
+	var aws_oa_report_过滤条件 = "<I18N#aws.oa.report_过滤条件>";
+	var aws_oa_report_必须输入一个窗口标题 = "<I18N#aws.oa.report_必须输入一个窗口标题>";
+	var aws_oa_report_必须选择一个桌面位置_将当前内容放置到该系统桌面上 = "<I18N#aws.oa.report_必须选择一个桌面位置_将当前内容放置到该系统桌面上>";
+	var aws_oa_report_窗口标题名称超过15个字符_每1个汉字2个字符长度 = "<I18N#aws.oa.report_窗口标题名称超过15个字符_每1个汉字2个字符长度>";
+	
+	
+	</script>
+<table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+    <tr class=actionsoftPage-BG height=28> 
+      <td class="actionsoftTitle" >我的报表中心</td>      
+    </tr>
+</table>
+<table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+<tr height=30>
+<td background=../aws_img/background_bar_0.gif>&nbsp;&nbsp;<b><span id=AWS_INFO name=AWS_INFO><I18N#aws.oa.report_分类列出报表></span></b></td>
+<td background=../aws_img/background_bar_1.gif width=11></td>
+<td background=../aws_img/background_bar_2.gif width=11><input type=text size=15 name=searchKey style='background-color:ffffff;color: #999;border:0px' onBlur="blurField(this,'<I18N#aws.oa.report_请输入报表名称>')"  onFocus="focusField(this,'<I18N#aws.oa.report_请输入报表名称>')" value='<I18N#aws.oa.report_请输入报表名称>'></td>
+<td background=../aws_img/background_bar_3.gif width=11></td>
+<td background=../aws_img/background_bar_0.gif width=11><a href='' onclick="searchReport();return false;"><img src=../aws_img/find_obj2.gif alt=查询 border=0></a></td>
+<td background=../aws_img/background_bar_0.gif width=30></td>
+</tr>
+</table>
+<iframe name=AWS_REPORT_CENTER_FRAME id=AWS_REPORT_CENTER_FRAME width="100%" height="10" frameborder=0 scrolling=no marginheight=0 marginwidth=0  onload="document.all['AWS_REPORT_CENTER_FRAME'].style.height=AWS_REPORT_CENTER_FRAME.document.body.scrollHeight;" src="<#reportCenterUrl>" ></iframe>
+<#sid> 
+<input type=hidden name=cmd>
+<!-- portal -->
+<input type=hidden name=theURL>
+<input type=hidden name=theTitle>
+</form>
+</body>
+</html>

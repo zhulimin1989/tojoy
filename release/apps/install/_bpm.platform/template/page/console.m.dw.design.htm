@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 基本信息 = "<I18N#基本信息>";
+			var 数据源 = "<I18N#数据源>";
+			var 图形 = "<I18N#图形>";
+			var 工具条 = "<I18N#工具条>";
+			var 查询器 = "<I18N#查询器>";
+			var Java程序 = "<I18N#Java程序>";
+			var JavaScript脚本 = "<I18N#JavaScript脚本>";
+			var 外部资源 = "<I18N#外部资源>";
+			var 正在创建默认数据窗口模型请稍候 = "<I18N#正在创建默认数据窗口模型请稍候>";
+			var 我的待办视图 = "<I18N#我的待办视图>";
+			var 普通视图 = "<I18N#普通视图>";
+			var 首页 = "<I18N#首页>";
+			var 创建成功 = "<I18N#创建成功>";
+			var 数据视图 = "<I18N#数据视图>";
+			var 编辑数据方案 = "<I18N#编辑数据方案>";
+			var 数据方案 = "<I18N#数据方案>";
+			var 确定 = "<I18N#确定>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 关闭 = "<I18N#关闭>";
+			var 属性设置 = "<I18N#属性设置>";
+			var 不存在数据窗口模型配置信息 = "<I18N#不存在数据窗口模型配置信息>";
+			var 复制视图 = "<I18N#复制视图>";
+			var 新建视图 = "<I18N#新建视图>";
+			var 将复制的视图为数据源视图分类只能选择普通视图 = "<I18N#将复制的视图为数据源视图分类只能选择普通视图>";
+			var 视图名称 = "<I18N#视图名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除视图 = "<I18N#确定要删除视图>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 标题名称 = "<I18N#标题名称>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 扩展代码 = "<I18N#扩展代码>";
+			var 不允许超过 = "<I18N#不允许超过>";
+			var 个字符 = "<I18N#个字符>";
+			var 不交换位置 = "<I18N#不交换位置>";
+			var 移动到此处位置 = "<I18N#移动到此处位置>";
+			var 与 = "<I18N#与>";
+			var 交换位置 = "<I18N#交换位置>";
+			var 设为默认 = "<I18N#设为默认>";
+			var 默认 = "<I18N#默认>";
+			var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title><I18N#设计器></title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        <script src="../commons/js/awsui.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.dw.design.css"/>
+        <script type="text/javascript">
+            var defaultSelectedId='<#defaultSelectedId>';
+            var viewTitle = '<#titleLabel>';
+            var extendCode = unescape("<#extendCode>");
+            var processGroupId ='<#processGroupId>';
+            var processGroupName = '<#processGroupName>';
+            var noHasView = <#noHasView>;
+            var dwViewId = '<#defaultSelectedId>';
+            var dwType = <#dwType>;
+            var categoryName = '<#categoryName>';
+            var dwReportType_default = <#dwReportType_default>;
+			var urlHead = "<#urlHead>";
+			var DWId = "<#DWId>";
+			var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+            var sid;
+        </script>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.js"></script>
+        <style>
+            .awsui-tabs-items {
+                padding: 0px 14px;
+            }
+			.showURLInfo{
+				color: #1976D2;
+				cursor: pointer;
+				font-size: 13px;
+				margin-left: 2px;
+				margin-right: 2px;
+				font-weight: 800;
+			}
+			.confirm-window .msg{
+				max-width: 700px;
+			}
+			.awsui-toolbar{
+				height:24px;
+			}
+        </style>
+    </head>
+    <!--
+    <td class="awsui-ux-title" style="display:none"><I18N#是否默认></td>
+    <td style="display:none">
+    <select id="defaultShowHidden" class="awsui-select">
+    <option value="1"><I18N#是></option><option value="0"><I18N#否></option>
+    </select>
+    </td>
+
+    -->
+    <body style="overflow:hidden;">
+        <form action="./w" method="post" id="frmMain" name="frmMain">
+            <div id="leftDiv" style="width:200px">
+                <div class="awsui-toolbar" id="toolbarDiv" style="width: 225px;">
+                    <a id="deployBtn" class="dwbtn" title="<I18N#快速部署到导航菜单>"><img src="../commons/js/jquery/themes/default/ui/images/deploy_dw.png"/><span class="title"><I18N#AWS_DW_部署向导></span></a>
+                </div>
+                <div id="design">
+                    <div id="designListZone" style="display:none;WIDTH: 100%; HEIGHT: 100%" align="left">
+                        <#designViewList>
+                    </div>
+                </div>
+				<#addBtn>
+                <!--<div id="newBtn" class="bottomBtn"><img src="../commons/js/jquery/themes/default/ui/images/add_dw.png"><label><I18N#添加></label>-->
+                </div>
+            </div>
+            <div id="sepDiv"></div>
+            <div id="rightDiv" >
+                <div id="tabs-panel">
+                    <iframe index="designBase_Zone" name="designBase_Zone" id="designBase_Zone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                    <iframe index="designDatalistZone" name="designDatalistZone" id="designDatalistZone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                    <iframe index="designChartZone" name="designChartZone" id="designChartZone" style="width:100%;height:100%;"  scrolling="no"  class="awsui-layout-iframe"></iframe>
+                    <iframe index="designToolbarZone" name="designToolbarZone" id="designToolbarZone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                    <iframe index="designSearcherZone" name="designSearcherZone" id="designSearcherZone" style="width:100%;height:100%;"  scrolling="no"  class="awsui-layout-iframe"></iframe>
+                    <iframe index="designBusinessEventZone" name="designBusinessEventZone" id="designBusinessEventZone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                    <iframe index="designJavascriptEventZone" name="designJavascriptEventZone" id="designJavascriptEventZone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                    <iframe index="designJsCssZone" name="designJsCssZone" id="designJsCssZone" style="width:100%;height:100%;" class="awsui-layout-iframe"></iframe>
+                </div>
+                <div id="awsui-tabs"></div>
+            </div>
+            <!--重置窗口-->
+            <div id="modifyViewTitleDialog" style="width:435px;height:230px;display:none" title='<I18N#修改标题>'>
+                <table class="awsui-ux" style="height: 118px;padding-bottom: 0px;">
+                    <tr>
+                        <td class="awsui-ux-title"><I18N#标题名称></td>
+                        <td><span class="required">
+                            <input type="text" maxlength="100" class="awsui-textbox" id="titleName" style="height: 27px;"/>
+                        </span></td>
+                    </tr>
+                    <tr>
+                        <td class="awsui-ux-title"><I18N#扩展代码></td>
+                        <td>                        <textarea id="extendCode" class="awsui-textarea"></textarea></td>
+                    </tr>
+                </table>
+            </div>
+            <!--新建窗口-->
+            <div id="AWS_USERWORK_VIEW_NEW_Dialog" style="width:420px;display:none" title='<I18N#新建视图>'>
+                <iframe name="AWS_USERWORK_VIEW" id="AWS_USERWORK_VIEW" style="height:100%;width:100%;border: 0;display: block;"></iframe>
+            </div>
+            <div id="javaScriptFullScreen" class="blackCodeScreen" style="display:none">
+                <div class="jtitle"><span name="font"></span><span><button type="button" class="button" onclick="DW_JAVASCRIPT_QUIT_FULLSCREEN()"><I18N#退出全屏></button></span></div>
+                <div id="javaScriptArea" class="javaScriptArea">
+                    <div class="leftDiv">
+                        <textarea style="<#style>" placeholder="<I18N#请在此填写JavaScript事件方法><br><font style='color:red'><I18N#注></font>：<br>1.<I18N#Javascript事件调用仅包括方法名以及参数参数包括变量常量>；<br>2.<I18N#变量请使用$开头并且用括起来如>：<font style='font-weight:bold;color:red'>$[</font>TESTFIELD1<font style='font-weight:bold;color:red'>]</font>,<font style='font-weight:bold;color:red'>$[</font>TESTFIELD2<font style='font-weight:bold;color:red'>]</font>...；<br>3.<I18N#变量名应该是在数据列表中定义的列全部使用大写>，<br>&nbsp;&nbsp;&nbsp;<I18N#两端不需要使用单引号>。<br>4.<I18N#变量名只会获取所选行中的第一行数据>，<I18N#如需要多行数据请运用><br>&nbsp;&nbsp;&nbsp;<I18N#功能方法实现>。<br><I18N#示例>:<br>function testCall(){<br>&nbsp;&nbsp;&nbsp;&nbsp;$.simpleAlert('<I18N#选中的姓名是>:'+$[NAME],'info',2000);<br>}"><#eventscript></textarea>
+                    </div>
+                </div>
+            </div>
+            <div id="mousetip" class="mousetip"></div>
+            <div id="fgx" class="fgx"></div>
+			<div id="show_URL_Dialog" style="width:620px;display:none" title='<I18N#URL外链地址>'>
+				<div id="urlContent" style="height:145px;" class="dlg-content awsui-ux">
+					<table  style="font-size:13px;width:100%;">
+						<colgroup>
+							<col width="14%"/>
+							<col width="86%"/>
+						</colgroup>
+						<tr >
+							<td><I18N#URL地址></td>
+							<td><textarea id="urlText" type="text" class="txt awsui-textbox" style="height:71px;resize: none;" spellcheck="false"></textarea></td>
+						</tr>
+						<tr>
+							<td style="padding-top:3px;"><I18N#选项></td>
+							<td style="padding-top:3px;">
+								<input type="checkbox" class="" style="display:none;" id="overallUrl">
+								<label for="overallUrl"style="display:none;" ><I18N#全局></label>
+								<input type="checkbox" class="awsui-checkbox" id="includeSearcher">
+								<label for="includeSearcher"><I18N#隐藏查询条件区></label>&nbsp;
+								<input type="checkbox" class="awsui-checkbox" id="includeToolbar">
+								<label for="includeToolbar"><I18N#隐藏工具条></label>&nbsp;
+								<input type="checkbox" class="" id="currentSID"style="display:none;" >
+								<label for="currentSID"style="display:none;" ><I18N#当前SID></label>
+								<input type="checkbox" class="awsui-checkbox" id="hideTitle">
+								<label for="hideTitle"><I18N#隐藏标题栏></label>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="line-height: 18px;  padding-top:8px;">
+								<I18N#URL支持查询条件传参请点击><span class="showURLInfo"><I18N#此处></span><I18N#查看参数规则>。
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div id="showURLconditionDiv" class="confirm-window awsui-dialog ui-draggable" style="position: fixed; top: 92.5px; left: 539px; display:none;">
+				<h2 class="dlg-title"></h2>
+				<div class="msg">
+					<table id="showURLcondition" class="table table-bordered "width="100%">
+						<colgroup>
+							<col width="11%"/>
+							<col width="27%"/>
+							<col width="63%"/>
+						</colgroup>
+						<tr>
+							<td colspan="3">
+								<I18N#在URL追加参数condition可以指定字段的条件多个字段条件可以查询范围><br>
+								<I18N#例如>：<br>
+								<I18N#单个条件时>：<br>
+								"condition="+encodeURIComponent("[{cp:'like',fd:'NAMEOBJ_FAF1569E1992444BA4B351C702E747CC',cv:'1'}]");<br>
+								<I18N#多个条件时>：<br>
+								"condition="+ encodeURIComponent("[<br>
+								&nbsp;&nbsp;{tp:'num',cp:'<',fd:'NUMOBJ_FAF1569E1992444BA4B351C702E737CC',cv:'100'},<br>
+								&nbsp;&nbsp;{tp:'num',cp:'>=',fd:'NUMOBJ_FAF1569E1992444BA4B351C702E737CC',cv:'50'},<br>
+								]");<br>
+								注意：自6.3.3版本后需对url中的JSON进行encodeURIComponent编码
+							</td>
+						</tr>
+						<tr>
+							<th><I18N#参数></th>
+							<th><I18N#描述></th>
+							<th><I18N#说明></th>
+						</tr>
+						<tr>
+							<td align="center">tp</td>
+							<td><I18N#数据类型>，<I18N#选填></td>
+							<td><I18N#可填写> str、num、date，<I18N#默认str></td>
+						</tr>
+						<tr>
+							<td align="center">cp</td>
+							<td><I18N#比较运算符>，<I18N#必填></td>
+							<td><I18N#可填写> =、!=、<、>、<=、>=、like、not like</td>
+						</tr>
+						<tr>
+							<td align="center">fd</td>
+							<td><I18N#字段名称必填></td>
+							<td><I18N#要求大写支持2种格式>：<br>
+								1.<I18N#大写字段名>。<br>
+								2.<I18N#大写字段名>+<I18N#查询器条件查询组件标识ID>。<br>
+								<I18N#第2种格式时如果页面上有此条件查询器项将会回填此值到元素上></td>
+						</tr>
+						<tr>
+							<td align="center">cv</td>
+							<td><I18N#值必填></td>
+							<td><I18N#字段的值></td>
+						</tr>
+						<tr>
+							<td colspan="3">
+								如果切换视图保持查询条件，需要增加url参数：st={'kc':true}
+							</td>
+						</tr>
+					</table></div>
+				<div class="dlg-close" style="display: block;" onclick="$('#showURLconditionDiv').hide();"></div>
+				<div class="dialog-button-wrap" style="text-align:center">
+					<div class="dlg-button">
+						<button type="button" class="button" onclick="$('#showURLconditionDiv').hide();"><I18N#关闭></button>
+					</div>
+				</div>
+			</div>
+            <#sid>
+			<input type=hidden id=sidm value='<#sidm>'/>
+            <input type=hidden id=dodvindx value=''/>
+            <input type=hidden id=changeTarget value=''/>
+            <input type=hidden name=cmd id=cmd />
+            <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+            <input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+            <input type=hidden name=titleId id=titleId value='<#titleId>'/>
+            <input type=hidden name=dwViewId id=dwViewId value='<#defaultSelectedId>'/>
+            <input type=hidden name=defaultDwViewId id=defaultDwViewId value='<#defaultSelectedId>'/>
+            <input type=hidden name=toolBarId id=toolBarId value='<#toolBarId>'/>
+            <input type=hidden name=dataGridId id=dataGridId value='<#dataGridId>'/>
+            <input type=hidden name=searcherId id=searcherId value='<#searcherId>'/>
+            <input type=hidden name=mulitTableHeadId id=mulitTableHeadId />
+            <input type=hidden name=bunisEventId id=bunisEventId />
+            <input type=hidden name=resourceId id=resourceId value=''/>
+            <input type=hidden name=resourceType id=resourceType value=''/>
+            <input type=hidden name=processDefId id=processDefId value='<#processDefId>'/>
+            <input type=hidden name=engineType id=engineType value='<#engineType>'/>
+            <input type=hidden name=layoutName id=layoutName value='<#layout>'/>
+            <input type="hidden" name="appId" id="appId" value='<#appId>'/>
+        </form>
+		<script>
+			var isDeploy = <#isDeploy>;
+		</script>
+		<div id="not_deploy_tip" style="display:none;cursor:pointer;position: absolute;top:6px;left:calc((100% - 400px)/2);width:400px;height:46px;text-align: center;opacity: 0.8;">
+			<div class="awsui-scoped-notifications awsui-scoped-notifications-info">
+				<div class="main" style="width: 400px;min-height: 28px;background: transparent;box-shadow: none;margin-top: initial;">
+					<span class="content" style="line-height: 28px;">部署到前台菜单，可以让用户访问</span>
+					<span id="closeDeploy" class="awsui-iconfont awsui-public-box-close">&#58931;</span>
+				</div>
+			</div>
+		</div>
+    </body>
+</html>
+

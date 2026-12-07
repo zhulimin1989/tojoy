@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>基本数据</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.loader.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.jms.basedata.js"></script>
+<script type="text/javascript">
+	var jmsId = "<#jmsId>";
+	var sid = "<#sid>";
+	var loaderId = "<#loaderId>";
+	$(document).ready(function(){
+		var onsw=$(".js-switch-on").switchButton();
+		onsw.changeStatus(<#debug>);
+	});
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain id = "frmMain">
+  <div class="awsui-toolbar">
+    <a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+  </div>
+  <div width = "100%" style='position:relative;' class="awsui-ux">
+  	<fieldset>
+	  	<legend>基本信息</legend>
+  	<table class="awsui-ux">
+	    <tr>
+	      <td class='awsui-ux-title'>名称</td>
+	      <td align = "left"><input type="text" name="name" class="awsui-input" id="name" value = "<#name>"/></td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>类型</td>
+	      <td align = "left"><#vendor></td>
+	    </tr>
+	    <!-- 
+	    <tr>
+	      <td class='awsui-ux-title'>外部资源</td>
+	      <td align = "left"><#loader></td>
+	    </tr>
+	    -->
+	    <tr>
+	      <td class='awsui-ux-title'>出站日志</td>
+		  <td align="left" colspan='3'><input id="debug" type="checkbox" class="js-switch-on" checked="checked"></td>
+	    </tr>
+  	</table>
+  	</fieldset>
+  </div>
+<input type=hidden name=sid value = "<#sid>">
+<input type=hidden name=cmd>
+<input type="hidden" name="type" id="type" value = "<#type>"/>
+<input type=hidden name='id' id='id' value='<#id>'> 
+<input type="hidden" name="group" id="group"/>
+<div style="float:right;padding-right:50px;display:none" id="buttons">
+		<input type="button" class="button blue" value="确 定" onclick="save();">
+		<input type="button" class="button blue" value="取 消" onclick="cancell();">
+  </div>
+</form>
+</body>
+</html>

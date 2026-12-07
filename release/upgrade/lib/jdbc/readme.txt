@@ -1,0 +1,3 @@
+此文件夹存放了AWS连接到各种数据库所需的JDBC
+
+2021.1.6 ifxjdbc.jar和mongodb冲突，用mongodb替换部分类

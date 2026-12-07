@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="content" content="基于AWSUI-quickstart的主流前端响应式框架">
+    <meta name="keywords" content="入门 - AWSUI">
+    <title>QuickStart</title>
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../../css/awsui.css">
+    <link rel="stylesheet" href="../css/uidoc.css?v=1">
+    <link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+    <style type="text/css">
+        .awsui-border-right {
+            border-right: 1px solid #e9e9e9;
+        }
+        .awsui-wrap{
+            padding:10px;
+            line-height: 20px;
+        }
+        .right_txt{
+            text-align: right;
+        }
+        .awsui-wrap .awsui-iconfont {
+            color:#3383da;
+            padding-top:1px;
+            float:left;
+            margin-right:5px;
+            display: inline-block;
+        }
+        .table td{
+           padding:0!important;
+        }
+        .table td .language-html{
+            background: #fff;
+        }
+    </style>
+</head>
+<body>
+<div class="awsui-wrapper">
+    <div class="col-sm-12 col-md-12 col-xs-12 col-lg-12">
+        <div class="awsui-markdown">
+            <h1 class="title2" id="QuickStart">引入文件</h1>
+        </div>
+        <p class="awsui-margin-top-5">务必确保路径正确</p>
+        <table class="awsui-table">
+            <thead>
+            <tr>
+                <th>引入类库</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td style="padding:0;">
+                    <div class="col-sm-3 col-md-3 col-xs-3 col-lg-3">
+                        <div class="awsui-wrap awsui-border-right">
+                            <p>
+                                <i class="awsui-iconfont">&#58902;</i>
+                                <b>jquery.js <code>1.10.2</code></b>
+                            </p>
+                            <p>
+                                构建项目必备，快速简洁高效的前端基础开源类库。
+                            </p>
+                            <div class="right_txt">
+                                Write Less，Do More
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-xs-3 col-lg-3">
+                        <div class="awsui-wrap awsui-border-right">
+                            <p>
+                                <i class="awsui-iconfont">&#58959;</i>
+                                <b>iconfont.css</b>
+                            </p>
+                            <p>
+                                图标类字体化，图标大小颜色等同字体样式的设置。
+                            </p>
+                            <div class="right_txt">
+                                The More，The Better
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-xs-3 col-lg-3">
+                        <div class="awsui-wrap awsui-border-right">
+                            <p>
+                                <i class="awsui-iconfont">&#59148;</i>
+                                <b>awsui.css</b>
+                            </p>
+                            <p>
+                                类名规范简洁，按照一定规则精简合理的封装样式。
+                            </p>
+                            <div class="right_txt">
+                                The Simple，The Better
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-md-3 col-xs-3  col-lg-3">
+                        <div class="awsui-wrap awsui-border-right">
+                            <p>
+                                <i class="awsui-iconfont">&#59133;</i>
+                                <b>awsui.js</b>
+                            </p>
+                            <p>
+                                插件功能更多，全新强大的前端功能类库扩展封装。
+                            </p>
+                            <div class="right_txt">
+                                The More，The Power
+                            </div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <table class="awsui-table table">
+            <thead>
+            <tr>
+                <th>引入路径</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <pre><code class="language-html">&lt;link rel="stylesheet" href="../commons/css/font/iconfont.css"/&gt;</code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre><code class="language-html">&lt;link rel="stylesheet" href="../commons/css/awsui.css"/&gt;</code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre><code class="language-html">&lt;script src="../commons/js/jquery/scripts/jquery.js"&gt;&lt;/script&gt;</code></pre>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <pre><code class="language-html">&lt;script src="../commons/js/awsui.js"&gt;&lt;/script&gt;</code></pre>
+                </td>
+            </tr>
+            <!--<td><link rel="stylesheet" href="../commons/css/awsui.css"/></td>
+            <td><script src="../commons/js/jquery/scripts/jquery.js"></script></td>
+            <td><script src="../commons/js/awsui.js"></script></td>-->
+            </tbody>
+        </table>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="title2" id="event1">
+            Ajax请求场景
+        </div>
+        <p class="awsui-margin-top-5" style="padding:0;">使用代码</p>
+        <div class="awsui-code-info">
+             <pre><code class="language-js">awsui.ajax.request({
+    url : "./jd",
+    method : "POST",
+    data : {p1:"v1"},
+    ok : function(r) {
+        alert("server ok!");
+    },
+    err:function(r){
+        alert("server exception!");
+    }
+});
+</code></pre>
+        </div>
+        <p class="awsui-margin-top-5" style="margin-bottom: 0;">
+            <code>
+                <span class="awsui-iconfont"></span>
+                <span>注意</span>
+            </code>
+        </p>
+        <p><code>1、<b style="color:#3983de">awsui.ajax.request</b>对应服务端<b style="color:#3983de">com.actionsoft.bpms.commons.mvc.view.ResponseObject</b>结果处理，能直接处理服务端。</code></p>
+        <p><code>2、<b style="color:#3983de">ResponseObject</b>结果为<b style="color:#3983de">error、warning，info</b>时自动消息提示。</code></p>
+        <p><code>3、该方法兼容<b style="color:#3983de">jquery ajax</b>的所有参数和用法。</code></p>
+        <p><code>4、<b style="color:#3983de">awsui.ajax的url为./jd</b>,这是因为AWSUI根据请求文件的类型不同，而制定的规则，具体URL地址说明如下:</code></p>
+        <p class="awsui-margin-top-10" style="padding:0; margin-top:20px;">提交场景</p>
+        <table class="awsui-table">
+                <thead>
+                <tr>
+                    <th>url</th>
+                    <th>说明</th>
+
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>./w</td>
+                    <td>(Web)-请求结果一定是普通Web页面数据时</td>
+                </tr>
+                <tr>
+                    <td>./jd</td>
+                    <td>(Json Data)-请求结果一定是 ResponseObject Json</td>
+                </tr>
+                <tr>
+                    <td>./xd</td>
+                    <td>(Xml Data)-请求结果一定是 ResponseObject XML</td>
+                </tr>
+                <tr>
+                    <td>./df</td>
+                    <td>(Download File)-文件下载</td>
+                </tr>
+                <tr>
+                    <td>./uf</td>
+                    <td>(Upload File)-文件上传</td>
+                </tr>
+                </tbody>
+            </table>
+        <p class="awsui-margin-top-10" style="padding:0; margin-top:20px;">语法差异场景</p>
+        <table class="awsui-table">
+            <thead>
+            <tr>
+                <th>awsui.ajax用法</th>
+                <th>jQuery用法</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>awsui.ajax.request</td>
+                <td>$.ajax</td>
+            </tr>
+            <tr>
+                <td>awsui.ajax.load(jq,arguments)</td>
+                <td>$.fn.load(arguments)</td>
+            </tr>
+            <tr>
+                <td>awsui.ajax.post</td>
+                <td>$.post</td>
+            </tr>
+            <tr>
+                <td>awsui.ajax.get</td>
+                <td>$.get</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="col-sm-12 col-md-12 col-xs-12">
+        <div class="awsui-code-title title2" id="event2">
+            开始使用
+        </div>
+        <p class="awsui-margin-top-5">AWSUI组件开发已完成，各个组件的具体使用方法请参阅它们各自的文档。</p>
+    </div>
+</div>
+<div class="section_right">
+    <div class="nav">
+        <!-- 右侧导航 -->
+    </div>
+</div>
+<div class="navTop">
+    <img src="../img/top.png" alt=""/>
+</div>
+<script src="../../js/jquery/scripts/jquery.js"></script>
+<script src="../../js/awsui.js"></script>
+<script src="../prism/prism.js"></script>
+<script src="../js/public.js?v=1"></script>
+</body>
+</html>

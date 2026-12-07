@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html >
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/plug-in/ueditor/themes/default/css/ueditor.css' />
+	<!---- ueditor编辑器--->
+	<script type='text/javascript' src='../commons/plug-in/ueditor/ueditor.config.js'></script>
+	<script type='text/javascript' src='../commons/plug-in/ueditor/ueditor.all.debug.js'></script>
+	<script type='text/javascript' src='../commons/plug-in/ueditor/lang/zh-cn/zh-cn.js'></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.ueditor.config.js'></script>
+	<script type='text/javascript' src='../commons/plug-in/ueditor/ueditor.parse.js'></script>
+
+	<!--设置颜色选择器-->
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.iColorPicker.js"></script>
+	<script type="text/javascript">
+		var 标题 = "<I18N#标题>";
+		var 此处为分组标题 = "<I18N#此处为分组标题>";
+		var 内容描述 = "<I18N#内容描述>";
+	</script>
+	<script type="text/javascript">
+		var ue ;
+		var type="<#type>";
+		var isReadOnlyAppAuth = false;
+		try{
+			if(parent.isReadOnlyAppAuth){
+				isReadOnlyAppAuth = true;
+				document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+			}
+		}catch(e){}
+		$(document).ready(function(){
+			if(type=='bgblock'){
+				$('.linecls').hide();
+			}else{
+				$('.bgsetting').hide();
+			}
+			//初始化HTML编辑器
+			 var toolbar = window.baseToolbar;
+			if(isReadOnlyAppAuth){
+				toolbar.toolbars = [];
+			}else{
+
+				toolbar.toolbars = [["undo", "redo", '|', "bold", "italic", "underline", 'fontfamily', //字体
+					'fontsize', "forecolor", "justifyleft", "link"
+				]];
+			}
+			 toolbar.autoHeightEnabled = false;
+			 toolbar.isSupportUpFile = false;
+			 	toolbar.isSupportUpImg = false;
+			 	toolbar.initialFrameHeight = 100;
+			 ue = UE.getEditor('descPanel', toolbar);
+
+
+			if(!isReadOnlyAppAuth){
+				$("#segmentLineChoose td").off('click').on('click', function () {
+					$("#segmentLineChoose .line_checked").removeClass('line_checked');
+					$(this).addClass('line_checked');
+				});
+			}else{
+				$("#segmentLineChoose td").removeClass("line-item");
+				setTimeout(function () {
+					$("#ueditor_0").contents().find("body").attr("contenteditable","false");
+				},500);
+
+			}
+			//<I18N#初始化数据>
+			initData();
+			//初始化背景色
+			initBgcolor("#ffffff");
+
+		});
+		function initData(){
+			$('#containerTitle').val('');
+			var obj;
+			if(type=='segmentLine'){
+				obj = $(parent.currentSegmentLine.find('.segment-title')[0]);
+			}else if(type=='fieldset'){
+				obj = parent.currentFieldsetItem;
+			}else if(type=='bgblock'){
+				obj = parent.currentBgBlock;
+			}
+			if(obj!=undefined){
+				var descHtml = "";
+				title = $.trim(obj[0].innerText);
+
+				if(type=='segmentLine'){
+					descHtml = parent.currentSegmentLine.find('.segment-content').html();
+				}else{
+					var descObj =$(obj.parent().find('.content_desc')[0]) ;
+					if(descObj.length>0){
+						descHtml = descObj.html();
+					}
+				}
+				//标题盒子设置宽高
+				if(type=='bgblock'){
+					var width = parent.getBgBolockWidth();
+					var height = parent.getBgBolockHeight();
+					var color = parent.getBgBolockColor();
+					$("#containerHeight").val(height);
+					$("#containerBgcolor").val(color);
+					$("#containerWidth").val(width);
+					if(obj.find('.container_title').length>0){
+						title = $.trim(obj.find('.container_title')[0].innerText);
+					}else{
+						title = '';
+					}
+				}else{
+					var cls = obj.attr('class');
+					$("#segmentLineChoose td.line_checked").removeClass('line_checked');
+					if(cls.indexOf('segment-line-null')>0){
+						$("#lineNull").parent().addClass("line_checked");
+					}else if(cls.indexOf('segment-line-dashed ')>0){
+						$("#lineDashed").parent().addClass("line_checked");
+					}else if(cls.indexOf('segment-line-solid-high')>0){
+						$("#lineSolidHigh").parent().addClass("line_checked");
+					}else{
+						$("#lineSolid").parent().addClass("line_checked");
+					}
+				}
+				if(title!=标题&&title!=此处为分组标题){
+					$('#containerTitle').val(title);
+				}
+				if($.trim(descHtml).length>0&&descHtml!=内容描述){
+					ue.ready( function( editor ) {
+						ue.setContent(descHtml);
+					} );
+				}
+			}
+		}
+		function initBgcolor(color){
+			var top = $("#containerBgcolor").offset().top;
+			var left = $("#containerBgcolor").offset().left;
+			var height = $("#containerBgcolor").height();
+			var pos = {
+				top: top + height + 8,
+				left: left,
+				display: "none"
+			};
+			$("#containerBgcolor").off("click").on("click", function () {
+				parent.iColorShow('containerBgcolor', 'icp_bgBlockColor');
+				$("#iColorPicker").css(pos);
+				isSave = false;
+			});
+		}
+	</script>
+	<style>
+		/*----分隔线样式---*/
+		.line-type{
+			display: inline-block;
+			position: relative;
+			top:-3px;
+			width: 98%;
+		}
+		.line_item{
+			cursor: pointer;
+		}
+		.line_checked{
+			background-color: #77e0da;
+		}
+		.line_checked span{
+			border-color: #fff !important;
+			color: #fff !important;
+		}
+		.form-segmenting-line{
+			background-color: #fff;
+		}
+        tr.commoncls{
+			height: 40px;
+		}
+	</style>
+</head>
+<body class="awsui-layout" style="height: initial;">
+<div id="segment_line_pro_area" style="height:70px;" class="dlg-content awsui-ux">
+	<table class="aws-ux" style="width: 100%;">
+		<tr class="commoncls">
+			<td class="aws-ux-title"><I18N#标题></td>
+			<td>
+				<input name="containerTitle" class="awsui-input" id='containerTitle' />
+			</td>
+		</tr>
+		<tr class="commoncls">
+			<td class="aws-ux-title" ><I18N#描述></td>
+			<td >
+				<div class="descPanel" id="descPanel" style="width: 102%;">
+				</div>
+			</td>
+		</tr>
+		<tr class="bgsetting commoncls">
+			<td class="aws-ux-title" ><I18N#背景色></td>
+			<td>
+				<input name="containerBgcolor" class="awsui-textbox iColorPicker" value="#FFFFFF" style="width:85%;" id='containerBgcolor' />
+			</td>
+		</tr>
+		<tr class="bgsetting commoncls">
+			<td class="aws-ux-title"><I18N#宽度></td>
+			<td>
+				<span class="required"><input name="containerWidth" class="awsui-input" id='containerWidth' /></span>
+			</td>
+		</tr>
+		<tr class="bgsetting commoncls">
+			<td class="aws-ux-title" ><I18N#高度></td>
+			<td>
+				<input name="containerHeight" class="awsui-input" id='containerHeight' />
+			</td>
+		</tr>
+
+		<tr class="linecls commoncls">
+			<td class="aws-ux-title"  ><I18N#线型></td>
+			<td>
+				<table class="table table-bordered line_item" id="segmentLineChoose" style="width: 103%;max-width: 103%;">
+					<tr>
+						<td style="width: 25%;text-align: center" ty="lineNull"><span id="lineNull"><I18N#无线型></span></td>
+						<td style="width: 25%;" ty="lineDashed"><span class="line-type" id="lineDashed" style="border: 1px dashed #e5e5e5;"></span></td>
+						<td style="width:25%;" class="line_checked" ty="lineSolid"><span class="line-type" id="lineSolid" style="border: 1px solid #e5e5e5;"></span></td>
+						<td style="width: 25%;"ty="lineSolidHigh"><span class="line-type" id="lineSolidHigh" style="border: 2px solid #e5e5e5;"></span></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</div>
+</body>
+</html>

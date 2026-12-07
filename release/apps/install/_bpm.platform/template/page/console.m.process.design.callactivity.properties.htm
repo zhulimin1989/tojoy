@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script type="text/javascript">
+        var 服务配置中请稍后 = "<I18N#服务配置中请稍后>";
+        var 配置失败可能是网络超时 = "<I18N#配置失败可能是网络超时>";
+        var 请设置正确的子流程模型 = "<I18N#请设置正确的子流程模型>";
+        var 子流程模型不能为空 = "<I18N#子流程模型不能为空>";
+        var 实例控制信息不能为空 = "<I18N#实例控制信息不能为空>";
+        var java类名中不允许包含空格 = "<I18N#java类名中不允许包含空格>";
+        var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+        var 提示 = "<I18N#提示>";
+        var 确认要卸载这个Java类吗 = "<I18N#确认要卸载这个Java类吗>";
+    </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <!--页面元素样式及插件-->
+    <link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+    <link type= 'text/css' rel= 'stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+    <!--jQuery<I18N#及>JSON-->
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <link href="../commons/css/awsui.css" rel="stylesheet">
+    <script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/schema.js?1374663265'></script>
+    <script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+    <!--属性页公共样式-->
+    <link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+    <!--公共插件-->
+    <script type="text/javascript">
+        var 取消关注 = "<I18N#取消关注>";
+        var 关注中 = "<I18N#关注中>";
+        var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+        var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+        var 检测用户时 = "<I18N#检测用户时>";
+        var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+        var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+        var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+        var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+    </script>
+    <script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+    <script type="text/javascript">
+        var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+        var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+        var 不允许出现 = "<I18N#不允许出现>";
+        var 字符 = "<I18N#字符>";
+        var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+        var 不是一个数值 = "<I18N#不是一个数值>";
+        var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+        var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+        var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+        var 流程名称 = "<I18N#流程名称>";
+        var 流程管理员 = "<I18N#流程管理员>";
+        var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+        var 短信催办模板 = "<I18N#短信催办模板>";
+        var 不允许含有引号 = "<I18N#不允许含有引号>";
+        var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+        var 重试间隔 = "<I18N#重试间隔>";
+        var 必须为正整数 = "<I18N#必须为正整数>";
+        var 节点名称 = "<I18N#节点名称>";
+        var 不允许为空 = "<I18N#不允许为空>";
+        var 节点序号 = "<I18N#节点序号>";
+        var 应为正整数 = "<I18N#应为正整数>";
+        var 办理按钮名称 = "<I18N#办理按钮名称>";
+        var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+        var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+        var 任务完成率 = "<I18N#任务完成率>";
+        var 打印次数限制 = "<I18N#打印次数限制>";
+        var 格式不正确 = "<I18N#格式不正确>";
+        var 不限制请输入 = "<I18N#不限制请输入>";
+        var 知识目录 = "<I18N#知识目录>";
+        var 知识名称 = "<I18N#知识名称>";
+        var 知识创建人 = "<I18N#知识创建人>";
+        var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+        var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+        var 部门层级 = "<I18N#部门层级>";
+        var 请选择 = "<I18N#请选择>";
+        var 业务参数 = "<I18N#业务参数>";
+        var AT公式 = "<I18N#AT公式>";
+        var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+        var 描述 = "<I18N#描述>";
+        var 开发商 = "<I18N#开发商>";
+        var 版本号 = "<I18N#版本号>";
+        var 请选择事件类型 = "<I18N#请选择事件类型>";
+        var 请选择一个类 = "<I18N#请选择一个类>";
+        var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+        var 按历史路径回退至上一节点 = "<I18N#按历史路径回退至上一节点>";
+        var 按历史路径回退至上一人工节点 = "<I18N#按历史路径回退至上一人工节点>";
+        var 继续 = "<I18N#继续>";
+        var 运维人员处理 = "<I18N#运维人员处理>";
+        var 回退至指定节点 = "<I18N#回退至指定节点>";
+        var extend = <#extension>;
+        var extendParamJson = "<#extendParamJson>";
+		var formulaLabelMap = parent.formulaLabelMap;
+		var boExpressKeywords = parent.boExpressKeywords;
+    </script>
+    <!--<I18N#其余业务相关>-->
+    <link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+    <script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+    <script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.autoTask.properties.js"></script>
+    <script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.callactivity.properties.js"></script>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.combobox.js"></script>
+    <title><I18N#子流程属性></title>
+
+    <style type='text/css'>
+        .removespan{
+            position: relative;
+            top: -8px;
+            right: -15px;
+            width: 10px;
+            height: 10px;
+        }
+        #toolbar-add{
+            background-color:#aaaaaa;
+            width:30px;
+            height:29px;
+        }
+        #multr div{margin:3px 0;}
+		.CodeMirror-lines{
+			padding: 5px 0px !important;
+		}
+		.address #openFormulaDialog{
+			font-size: 14px !important;
+			color: #2196F3 !important;
+		}
+		.address .rightDiv{
+			top: 7px !important;
+			right: 4px !important;
+		}
+		.address.CodeMirror,.address .CodeMirror-gutters{
+			border:0px;
+		}
+		.address .CodeMirror-scroll{
+			overflow: hidden !important;
+		}
+		.rightDiv{
+			top: 1px !important;
+		}
+		pre.CodeMirror-line{
+			line-height: 15px !important;
+		}
+		.awsui-container-menu{
+			position: absolute;
+			right: 0px;
+			top:0px;
+		}
+    </style>
+
+    <script>
+        var extension = <#extension>;
+    </script>
+</head>
+<body>
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+    <tr height="23px">
+        <td>
+            <div class="toolbar-tab-box">
+                <ul class="toolbar-tabs">
+                    <li name="toolbartab" toolbarId="toolbar-appConfig" class="tab-active" active="true"><I18N#基本属性></li>
+                    <li name="toolbartab" toolbarId="toolbar-mapping" class="tab-normal"><I18N#数据映射></li>
+                    <li name="toolbartab" toolbarId="toolbar-event" class="tab-normal"><I18N#事件触发器></li>
+                    <!--<li name="toolbartab" toolbarId="toolbar-gateway" class="tab-normal"><I18N#隐形网关>	</li>-->
+                    <li name="toolbartab" toolbarId="toolbar-extendAttr" class="tab-normal"><I18N#扩展属性></li>
+                </ul>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <div id="toolbar-area" style="background:#FFFFFF;overflow-x: hidden;overflow-y: auto" >
+                <div id="toolbar-appConfig" class="toolbar-items-container">
+                    <form id="frmMain" name="frmMain" action="./w">
+                        <table class='awsui-ux'>
+                            <tr>
+<!--                                <td width='10%' nowrap="nowrap"><I18N#服务位置></td>-->
+                                <div class="console-content" style="border: none;display: none" id="serviceType_div">
+                                    <div  class="console-main">
+                                        <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12 ">
+                                            <span class="console-title">
+                                            <I18N#服务位置>
+                                        </span>
+                                            <span class="awsui-input-wrapper">
+                                                <select id="serviceType" name="serviceType" style="width: 100%;">
+                                                    <#serviceType>
+                                                </select>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </tr>
+                            <tr>
+                                <div class="console-content" style="border: none;display: none"  id="serviceLocation_div">
+                                    <div  class="console-main">
+                                        <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12 ">
+                                            <span class="awsui-input-wrapper">
+                                                <select id="serviceLocation" name="serviceLocation" style="width: 100%;">
+                                                    <#serviceLocation>
+                                                </select>
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </tr>
+                            <tr>
+                                <div class="console-content" style="border: none">
+                                <div  class="console-main">
+                                    <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12 ">
+                                        <span class="console-title">
+                                            <I18N#子流程模型>
+                                        </span>
+                                        <span class="awsui-input-wrapper required">
+                                        <select id="subProcessId" name="subProcessId" style="width: 100%;">
+                                            <#subProcessList>
+                                        </select>
+                                        </span>
+                                    </div>
+                                </div>
+                                </div>
+                            </tr>
+                            <tr id='multr'>
+                                <div style="display: none">
+                                    <#targetList>
+                                </div>
+                                <select id='seperator' class='awsui-select awsui-select-nofit' style='min-width:0;display: none'>
+                                    <option value=''><I18N#请选择>...</option>
+                                    <option value=' '><I18N#字符串> <I18N#空格分割></option>
+                                    <option value=','><I18N#字符串>,<I18N#逗号分割></option>
+                                    <option value=';'><I18N#字符串>;<I18N#分号分割></option>
+                                    <option value='json'>JSON<I18N#数组></option>
+                                </select>
+                                <div class="console-content" style="border: none;padding: 0px">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+                                            <div class="awsui-col-sm-8 awsui-col-md-8 awsui-col-xs-8">
+                                                <span class="console-title">
+                                                    <I18N#实例控制>
+                                                </span>
+                                                <span class="awsui-input-wrapper required">
+                                                    <input type="text" class="awsui-textbox" style="width: 100%;height: 27px;line-height: 16px" placeholder="请输入@公式/值" id="loopArray">
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4">
+                                                <span class="console-title">
+                                                    &nbsp;&nbsp;
+                                                </span>
+                                                <span class="awsui-input-wrapper">
+                                                    <div class="awsui-input-wrapper" id="space_division" style="text-align: right;">
+                                                    </div>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </tr>
+                            <tr>
+                                <div class="console-content" style="border: none">
+                                <div class="console-main">
+                                    <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+                                        <span class="console-title">
+                                            <I18N#子流程标题>
+                                        </span>
+                                    </div>
+                                    <span class="awsui-input-wrapper">
+                                        <input type="text" placeholder="请输入@公式/值" value="" class="awsui-textbox" style="width: 100%; height: 27px;line-height: 16px" id="subProcessTitle" >
+                                    </span>
+                                </div>
+                                </div>
+                                <div class="console-content" style="border: none">
+                                <div class="console-main">
+                                    <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+                                        <span class="console-title" style="margin-top: 10px">
+                                            <I18N#流程启动者>
+                                        </span>
+                                    </div>
+                                    <span class="awsui-input-wrapper">
+                                        <div id="parent_address" style="display: block">
+
+                                        </div>
+                                     </span>
+                                </div>
+                                </div>
+                            </tr>
+                            <tr id='isSequentialtr'>
+                                <div class="console-content" style="border-top: none" id="executeWay_content">
+                                    <div class="console-item" itemname="executeWay" propsTag="executeWay" checkboxid="executeWay" style="padding: 5px 0 4px;text-align: left">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2" style="text-align: left" id="div11">
+                                            <span class="console-opt-title" >
+                                                <I18N#执行方式>
+                                            </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5" style="left: 10px;">
+                                                <span class="console-type">
+                                                        设置子流程的执行顺序
+                                                </span>
+                                                </div>
+                                                <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                    <div id="bing"   class="console-menu"></div>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1 console-switchbutton" >
+												<span class="console-switchbutton">
+													<input type="checkbox" name="executeWay" id="executeWay">
+												</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </tr>
+                            <tr style='display:block'>
+                                <div class="console-content" style="border: none;display: none">
+                                    <div  class="console-main">
+                                        <div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12 ">
+                                        <span class="console-title">
+                                            <I18N#调度模式>
+                                        </span>
+                                            <select id="async" name="async" style="width: 100%;">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+<!--                                <td style="word-break:break-word;white-space:initial"><I18N#调度模式></td>-->
+<!--                                <td title= '<I18N#同步执行需等待当前活动结束异步执行不等待>'>-->
+<!--                                    <input type="radio" name="isAsync" id="async_n" class="awsui-radio" checked="checked" />-->
+<!--                                    <label class='awsui-radio-label' for="async_n"><I18N#同步></label>-->
+<!--                                    <input type="radio" name="isAsync" id="async_y" class="awsui-radio"/>-->
+<!--                                    <label class='awsui-radio-label' for="async_y"><I18N#异步></label>-->
+<!--                                </td>-->
+                            </tr>
+                            <tr id='completiontr' style='display:none'>
+                                <td><I18N#完成条件></td>
+                                <td>
+                                    <input type=text class='awsui-at txt' id='completionCondition' />
+                                </td>
+                            </tr>
+
+                        </table>
+                        <#sid>
+                        <input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+                        <input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+                        <input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+                        <input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+                        <input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+                        <input id="extension" name="extension" type="hidden"/>
+                        <input id="executionListeners" name="executionListeners" value="[]" type="hidden"/>
+                        <input id="extendProperty" name="extendProperty" type="hidden">
+                        <input id="no" name="no" type="hidden" value='<#no>'>
+                        <input type='hidden' name='incomingGatewayType' id='incomingGatewayType' value='<#incomingGatewayType>'>
+                        <input type='hidden' name='branchGatewayType' id='branchGatewayType' value='<#branchGatewayType>'>
+
+						<input type="hidden" name="IOBD" id="IOBD" value="<#IOBD>" />
+						<input type="hidden" name="IOR" id="IOR" value="<#IOR>" />
+						<input type="hidden" name="IOS" id="IOS" value="<#IOS>" />
+						<input type="hidden" name="IOC" id="IOC" value="<#IOC>" />
+
+                    </form>
+                </div>
+                <div id="toolbar-mapping" class="toolbar-items-container " style="display:none;">
+                    <iframe id="mappingFrame" name="mappingFrame" width="100%" height="100%"  scrolling="no"  frameborder="0" >
+                    </iframe>
+                </div>
+                <#toolbar-event>
+                <!--隐形网关-->
+                <div id="toolbar-gateway" class="toolbar-items-container" style="display:none; overflow:hidden">
+                    <#toolbar-gateway>
+                </div>
+                <#toolbar-extendAttr>
+            </div>
+        </td>
+    </tr>
+</table>
+<form name="mappingForm" action='./w' method="post">
+    <#sid>
+    <input name="cmd" type="hidden" value="CONSOLE_M_PROCESS_SERVICETASK_MAPPING_PAGE"/>
+    <input name="options" type="hidden"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>批量注册</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/<#jsFile>"></script>
+<script type="text/javascript" src="../commons/js/./jquery/scripts/ui/livesearch.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+<#varTags>
+</script>
+<script type="text/javascript">
+	var 角色岗位="<I18N#角色岗位>";
+</script>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+<div class="awsui-toolbar fixed"  style='position:fixed;'>
+                    <span type="button" class="button blue" id="add" onclick="addRecords();" >添加</span>
+                    <span type="button" class="button red" id="remove" onclick="delRecords();" >删除</span>
+	</div>
+
+
+	<div id="editor-grid"></div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

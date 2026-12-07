@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>[#title]</title>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+		<meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+		<!--公共的js和css start-->
+		[#AWSImport]
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/theme/theme_m.css' name='themeCss'/>
+		[#AWSImportJS]
+		[#AWSUIImport]
+		<style>
+		.mui-bar-tab {
+			height: 74px;
+		}
+		</style>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain' method="post" action="./w" >
+			<header class="mui-bar mui-bar-nav" id="AWSRowPageToolbar">
+				[#ToolBar]
+			</header>
+			<div id='aws-form-container' class="aws-form-ux-container" style='min-width: 100%;'>
+				<div id="FormGridRowPage" style="overflow:auto; width: 100%;margin-top: 45px;margin-bottom:70px;">
+					<table  id='aws-form-maintable' class="awsui-ux aws-form-ux-maintable" style='min-width: 100%;' align="center" border="0" cellpadding="0" cellspacing="0">
+						<!--每个模板必须含有 aws-form-titlebg 和 title样式 否则无法应用配色风格-->
+						<tr id='aws-form-titlebg' class='aws-form-ux-titlebg' style='display: none;'>
+							<!--若自定义模板title的 id -->
+							<td id='aws-form-title' class='aws-form-ux-header'> [#FORM:TITLE] </td>
+						</tr>
+						<tr class="aws-form-ux-formcontent" id='aws-form-formcontent' style='min-width: 100%;'>
+							<td>
+							<table  width='100%'>
+								<tr>
+									<td>
+									<table class="awsui-ux table-striped" width='100%' 	cellspacing='3' cellpadding='0' >
+										<tbody>
+											[#CONTENT]
+										</tbody>
+									</table></td>
+								</tr>
+							</table></td>
+						</tr>
+						<tr class="aws-form-bottom">
+							<td class="aws-form-ux-actionsoft">[#Actionsoft]</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			[#operateButtons]
+		</form>
+		<div id='boItemNameSearch_div' class='mui-search-div' style="display:none"> </div>
+	</body>
+</html>

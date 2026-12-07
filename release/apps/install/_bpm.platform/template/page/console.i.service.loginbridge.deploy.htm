@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>基本数据</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+</head>
+<script>
+function JM_cc(ob){
+var obj=MM_findObj(ob); if (obj) { 
+obj.select();
+js=obj.createTextRange();
+js.execCommand("Copy");}
+}
+function MM_findObj(n, d) { //v4.0
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && document.getElementById) x=document.getElementById(n); return x;
+}
+</script>
+<body>
+<form action="./w" method=post name=frmMain><br>
+  <table width="98%" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td  class="actionsoftToolBar">
+        &nbsp; </td>
+    </tr>
+  </table>
+  <table width="98%" border="0" cellspacing="0" cellpadding="2" bordercolorlight="#4A9FB5" bordercolordark="#FFFFFF" align="center" >
+    <tr> 
+      <td align="center"  valign="top"  class="actionsoftReportData"> <div align="left"> 
+          <p>&nbsp;</p>
+          <table width="100%" border="0" align="center" cellpadding="0" cellspacing="0">
+            <tr> 
+              <td width="26%" > <div align="right"><strong>地址参考：</strong></div></td>
+              <td width="74%" ><input name="deployUrl" type="text" disabled class=actionsoftInput id="deployUrl" value='<#deployUrl>' size="50"></td>
+            </tr>
+            <tr> 
+              <td>&nbsp;</td>
+              <td><p>&nbsp;</p>
+                <p>可以把这个地址 
+                  <input name="button" type=button  class ='actionsoftButton' style='FILTER: alpha(opacity=50)' onClick="JM_cc('deployUrl');return false;" onMouseOver=high(this)   onMouseOut=low(this) value='复制到我的剪贴板' border='0'>
+                  ,粘贴到相应的<strong>导航菜单</strong>子系统或功能模块URL处，通过权限分配即可使用户获得此功能。 </p> </td>
+            </tr>
+            <tr> 
+              <td colspan="2">&nbsp;</td>
+            </tr>
+          </table>
+          <p align="center">&nbsp;</p>
+          <p>&nbsp;</p>
+        </div></td>
+    </tr>
+    <tr> 
+      <td  background="../aws_img/form_buttom.gif" height="12" ></td>
+    </tr>
+  </table>
+  <#sid> 
+  <input type=hidden name=cmd value="">
+<input type=hidden name=loginBridgeId value='<#loginBridgeId>'> 
+</form>
+</body>
+</html>

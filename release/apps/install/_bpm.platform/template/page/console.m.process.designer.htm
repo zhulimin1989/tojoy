@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .process-designer-skeleton {
+            height: 100vh;
+            width: 100vw;
+            background-color:#fff;
+            position:absolute;
+            top:0;
+            left:0;
+            z-index:9999;
+        }
+        .process-designer-skeleton-toolbar {
+            box-sizing: border-box;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+        .process-designer-skeleton-toolbar-left, .process-designer-skeleton-toolbar-right{
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .process-designer-skeleton-main {
+            height: calc(100% - 41px);
+            position: relative;
+        }
+        .process-designer-skeleton-content {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%,0);
+            display: flex;
+            align-items: center;
+        }
+        .p-d-skeleton__circle {
+            border-radius: 50% !important;
+        }
+        .p-d-skeleton__button {
+            border-radius: 4px !important;
+        }
+        .p-d-skeleton__item {
+            width: 100%;
+            background: linear-gradient(90deg,#f0f2f5 25%,#e6e8eb 37%,#f0f2f5 63%);
+            background-size: 400% 100%;
+            border-radius: 2px;
+            animation: p-d-skeleton-loading 1.4s ease infinite;
+        }
+        @keyframes p-d-skeleton-loading {
+            0%{
+                background-position: 100% 50%;
+            }
+            100%{
+                background-position: 0 50%;
+            }
+        }
+
+    </style>
+    <script>
+        if (window.navigator.userAgent.indexOf("MSIE") > -1 || window.navigator.userAgent.indexOf("Trident") > -1) {
+            window.location.replace("../not_support_vue.htm");
+        }
+    </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible"
+          content="IE=edge">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0">
+    <title>流程设计器</title>
+    <link type='text/css' rel='stylesheet' href='../commons/css/font/iconfont.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagrams/style.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/designer.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/ui.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+<script type='text/javascript' src='../commons/awsui/js/icon.array.js'></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/jquery.js'></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/jquery-migrate.js'></script>
+<script type='text/javascript' src='../commons/js/awsui.js'></script>
+<script type='text/javascript' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+    <!--
+    其它的js或css引用方式示例（<%= htmlWebpackPlugin.options.awsjsandcsspath%>）
+    <link rel="stylesheet" type="text/css" href="<%= htmlWebpackPlugin.options.awsjsandcsspath%>apps/_bpm.platform/css/model/console.m.dw.design.css"/>
+  -->
+    <script>
+        window.settingParam = <#settingParam>;
+		    window.axiosBaseUrl = "./";
+        window.production =  true;
+        window.devUserInfo = {};
+    </script>
+    <script type="text/javascript">
+        window.setDesignerJsVariables = (params) => {
+            for (const key in params) {
+                var val = params[key];
+                var isEval = false;//是否直接eval转换，后端有些变量，是直接拼接的各种var变量。直接把值eval就行
+                if (val === "") {
+                    val = "\'\'";
+                } else if (typeof (val) == "string") {
+                    if (val.length >= 4 && val.substring(0, 3) == "var") {
+                        isEval = true;
+                    } else {
+                        val = "'" + val + "'";
+                    }
+                } else if (typeof (val) == "object") {
+                    val = JSON.stringify(val);
+                }
+                if (isEval) {
+                    window.eval(val);
+                } else {
+                    window.eval("(" + key + "=" + val + ") ");
+                }
+            }
+        };
+        var 取消关注 = "取消关注";
+        var 关注中 = "关注中";
+        var 暂时无法处理您的请求请稍候重试 = "暂时无法处理您的请求请稍候重试。";
+        var 模型受管操作被拒绝 = "模型受管操作被拒绝";
+        var 检测用户时 = "检测用户时";
+        var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录";
+        var 可能是服务未启动或网络异常 = "可能是服务未启动或网络异常";
+        var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录";
+        var 暂时无法处理请求请稍候重试 = "暂时无法处理请求请稍候重试";
+        var 如果离开本页面所做的更改将会丢失 = "如果离开本页面所做的更改将会丢失";
+        var startEventText = "开始事件";
+        var messageStartEventText = "消息开始事件";
+        var timerStartEventText = "时间开始事件";
+        var signalStartEventText = "信号开始事件";
+        var endEventText = "结束事件";
+        var terminateEndEventText = "终止事件";
+        var messageEndEventText = "消息结束事件";
+        var signalEndEventText = "信号结束事件";
+        var errorEndEventText = "错误结束事件";
+        var cancelEndEventText = "结束取消事件";
+        var compensateEndEventText = "结束补偿事件";
+        var taskText = "任务";
+        var userTaskText = "人工任务";
+        var serviceTaskText = "系统任务";
+        var scriptTaskText = "脚本任务";
+        var manualTaskText = "手工任务";
+        var businessRuleTaskText = "业务规则任务";
+        var sendTaskText = "发送任务";
+        var receiveTaskText = "接收任务";
+        var gatewayText = "网关";
+        var parallelGatewayText = "并行网关";
+        var inclusiveGatewayText = "包容网关";
+        var exclusiveGatewayText = "排他网关";
+        var eventBasedGatewayText = "事件网关";
+        var complexGatewayText = "复杂网关";
+        var intermediateCatchEventText = "捕获中间事件";
+        var timerIntermediateCatchEventText = "捕获时间事件";
+        var messageIntermediateCatchEventText = "捕获消息事件";
+        var signalIntermediateCatchEventText = "捕获信号事件";
+        var intermediateThrowingEventText = "抛出中间事件";
+        var messageIntermediateThrowingEventText = "抛出消息事件";
+        var signalIntermediateThrowingEventText = "抛出信号事件";
+        var compensateIntermediateThrowingEventText = "抛出补偿事件";
+        var boundaryinterrputingeventText = "边界事件";
+        var cancelBoundaryInterrputingEventText = "边界取消事件";
+        var compensateBoundaryInterrputingEventText = "边界补偿事件";
+        var errorBoundaryInterrputingEventText = "边界错误事件";
+        var messageBoundaryInterrputingEventText = "边界消息事件";
+        var signalBoundaryInterrputingEventText = "边界信号事件";
+        var timerBoundaryInterrputingEventText = "边界时间事件";
+        var callActivityCallingProcessText = "调用子流程";
+        var subProcessText = "子流程";
+        var transactionText = "事务块";
+        var textAnnotationText = "注释";
+        var groupText = "组";
+        var horizontalPoolText = "泳池";
+        var horizontalLaneText = "泳道";
+        var verticalPoolText = "泳池";
+        var verticalLaneText = "泳道";
+        var 流程定义为空 = "流程定义为空";
+        var 没有解锁权限 = "没有解锁权限";
+        var 没有历史 = "没有历史";
+        var 持续 = "持续";
+        var 保存 = "保存";
+        var 取消 = "取消";
+        var 管理要素 = "管理要素";
+        var 确认将选中的历史记录恢复为新的流程版本吗 = "确认将选中的历史记录恢复为新的流程版本吗";
+        var 新版本创建成功 = "新版本创建成功";
+        var 当前为全屏状态不能进入演示请退出全屏状态后重试 = "当前为全屏状态不能进入演示请退出全屏状态后重试";
+        var 当前已为全屏状态 = "当前已为全屏状态";
+        var 由于您的浏览器限制无法进入演示视图 = "由于您的浏览器限制无法进入演示视图";
+        var 由于您的浏览器限制无法进入全屏视图 = "由于您的浏览器限制无法进入全屏视图";
+        var 全屏模式下不支持该操作 = "全屏模式下不支持该操作";
+        var 打开测试用例列表 = "打开测试用例列表";
+        var 关闭测试用例列表 = "关闭测试用例列表";
+        var 请选择一个图形 = "请选择一个图形";
+        var 流程 = "流程";
+        var 无属性 = "无属性";
+        var 连线条件 = "连线条件";
+        var 属性 = "属性";
+        var 没有其他人工节点 = "没有其他人工节点";
+        var 复用当前表单配置到 = "复用当前表单配置到";
+        var 复用当前审核菜单配置到 = "复用当前审核菜单配置到";
+        var 复用当前事件触发器配置到 = "复用当前事件触发器配置到";
+        var 否 = "否";
+        var 是 = "是";
+        var 节点名称 = "节点名称";
+        var 已绑定表单 = "已绑定表单";
+        var 已存在审核菜单 = "已存在审核菜单";
+        var 已存在事件触发器 = "已存在事件触发器";
+        var 确定 = "确定";
+        var 复用表单成功 = "复用表单成功";
+        var 复用审核菜单成功 = "复用审核菜单成功";
+        var 复用事件触发器成功 = "复用事件触发器成功";
+        var 正在保存 = "正在保存";
+        var 流程定义文件不存在或已经被删除 = "流程定义文件不存在或已经被删除";
+        var 保存成功 = "保存成功";
+        var 文件校验失败请查看右侧校验信息列表 = "文件校验失败请查看右侧校验信息列表";
+        var 当前设计窗口不支持该操作 = "当前设计窗口不支持该操作";
+        var 流程版本管理 = "流程版本管理";
+        var 正在加载文件请稍候 = "正在加载文件请稍候";
+        var BPMN文件 = "BPMN文件";
+        var 流程文档 = "流程文档";
+        var 正在使用该历史版本创建新版本 = "正在使用该历史版本创建新版本";
+        var 开始校验 = "开始校验";
+        var 获取设计器数据定义时出现异常请关闭后打开重试 = "获取设计器数据定义时出现异常请关闭后打开重试";
+        var AWS_DESIGNER_错误个数 = "AWS_DESIGNER_错误个数";
+        var 流程名称不能包含 = "流程名称不能包含";
+        var 等字符 = "等字符";
+        var 流程名不能过长 = "流程名不能过长";
+        var 停用 = "停用";
+        var 设计 = "设计";
+        var 运行 = "运行";
+        var 开始下载 = "开始下载";
+        var 下载成功 = "下载成功";
+        var 节点批量设置 = "节点批量设置";
+        var 提示拖动排序确定后请保存设计器 = "提示拖动排序确定后请保存设计器";
+        var 无名称 = "无名称";
+        var 名称 = "名称";
+        var 节点号 = "节点号";
+        var 发送一次请求 = "发送一次请求";
+        var 文件被 = "文件被";
+        var 强行检出 = "强行检出";
+        var 未设置子流程信息 = "未设置子流程信息";
+        var 引用模版 = "引用模版";
+        var 查看 = "查看";
+        var 注释 = "注释";
+    </script>
+    <script>
+        //是否需要保存提示
+        window.isSave = true;
+        window.isNeedPutMessage = false;
+        window.awsDesignerVersion = 2;
+        //设计器的基本信息
+        window.sessionId = "<#sessionId>";
+        window.editable = "<#editable>";
+        //角色类型，owner-编辑，viewer-只读
+        window.role = editable == 1 ? "owner" : "viewer";
+        <#isRunning>
+        window.operateType = "<#operateType>";
+        window.process = <#process>;
+        window.processGroupId = "<#processGroupId>";
+        window.processGroupName = "<#processGroupName>";
+        window.categoryName = "<#categoryName>";
+        window.processDefVersionId = "<#processDefVersionId>";
+        window.processVersion = "<#processVersion>";
+        //设计器ID值
+        window.ProcessDessignerId = "ProcessDesigner<#processDefId>";
+        window.extend = <#extend>;
+        <#bpmnElementConst>
+        window.chartId = "<#processDefId>";
+        window.definition =<#definition>;
+        window.userId = "";
+        window.userName = "";
+        window.time = "";
+        window.checkoutstate = "<#checkoutstate>";
+        window.checkoutuser = "<#checkoutuser>";
+        window.user = "<#user>";
+        window.currentUserName = "<#currentUserName>";
+        window.devTeam = "<#devTeam>";
+        window.BPMNSupport = "<#BPMNSupport>";
+        window.processVersionID = "<#processVersionID>";
+        window.BPMNLevel0 = "<#BPMNLevel0>";
+        window.BPMNLevel1 = "<#BPMNLevel1>";
+        window.BPMNLevel2 = "<#BPMNLevel2>";
+        //流程自动化测试
+        window.isPatUsable =<#isPatUsable>;
+        window.isSetProcessParamDefault = <#isSetProcessParamDefault>;
+        window.processDesignerOpenByTab = "<#processDesignerOpenByTab>";
+        window.hasActiveBPA = <#hasActiveBPA>;
+        window.isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+        window.PALProcessLockState = <#PALProcessLockState>;
+        window.formulaLabelMap = <#formulaLabelMap>;
+        window.boExpressKeywords = <#boExpressKeywords>;
+        try {
+            if (isReadOnlyAppAuth || PALProcessLockState) {
+				        window.role = "viewer";
+            }
+        } catch (e) {
+        }
+        window.isManageProperties = <#isManageProperties>;
+        window.isPropertiestpl = <#isPropertiestpl>;
+    </script>
+    <!--    <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>-->
+    <!--    <script>-->
+    <!--        // 初始化vConsole-->
+    <!--        const initVConsole = () => {-->
+    <!--            window.vConsole = new window.VConsole({-->
+    <!--                defaultPlugins: ['system', 'network', 'element', 'storage'], // 可以在此设定要默认加载的面板-->
+    <!--                maxLogNumber: 1000,-->
+    <!--                // disableLogScrolling: true,-->
+    <!--                onReady: () => {-->
+    <!--                    console.log('vConsole: onReady');-->
+    <!--                },-->
+    <!--                onClearLog: () => {-->
+    <!--                    console.log('vConsole: onClearLog');-->
+    <!--                }-->
+    <!--            });-->
+    <!--        };-->
+
+    <!--        initVConsole();-->
+    <!--    </script>-->
+  <script type="module" crossorigin src="../apps/_bpm.platform/process/designer/main/js/entry-index-63d6eccc.js"></script>
+  <link rel="stylesheet" href="../apps/_bpm.platform/process/designer/main/assets/asset-style-1952ea60.css">
+</head>
+<body style="margin:0;">
+<div id="app">
+</div>
+<!--骨架屏-->
+<div class="process-designer-skeleton" id="process-designer-skeleton">
+    <div class="p-d-skeleton" style="height: 100%; width: 100%;">
+        <div class="process-designer-skeleton-toolbar">
+            <div class="process-designer-skeleton-toolbar-left">
+                <div class="p-d-skeleton__item p-d-skeleton__circle"
+                     style="width: 22px; height: 22px; margin-right: 10px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__text" style="width: 60px; height: 18px;"></div>
+            </div>
+            <div class="process-designer-skeleton-toolbar-right">
+                <div class="p-d-skeleton__item p-d-skeleton__button"
+                     style="width: 56px; height: 28px; margin-right: 16px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__button"
+                     style="width: 71px; height: 28px;"></div>
+            </div>
+        </div>
+        <div class="process-designer-skeleton-main">
+            <div class="process-designer-skeleton-content">
+                <div class="p-d-skeleton__item p-d-skeleton__circle"
+                     style="width: 45px; height: 45px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__text" style="width: 60px; height: 2px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__button"
+                     style="width: 120px; height: 82px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__text" style="width: 120px; height: 2px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__button"
+                     style="width: 120px; height: 82px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__text" style="width: 120px; height: 2px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__button"
+                     style="width: 120px; height: 82px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__text" style="width: 60px; height: 2px;"></div>
+                <div class="p-d-skeleton__item p-d-skeleton__circle"
+                     style="width: 45px; height: 45px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<input id='processDefId'
+       name="processDefId"
+       value="<#processDefId>"
+       type="hidden"/>
+<input id="sid"
+       name="sid"
+       value="<#sid>"
+       type="hidden"/>
+<input id="appId"
+       name="appId"
+       value="<#appId>"
+       type="hidden"/>
+<input id="operateType"
+       name="operateType"
+       value="<#operateType>"
+       type="hidden"/>
+<!--  流程模板相关，先给false-->
+<input type="hidden" name="isTpl" id="isTpl" value="false"/>
+<input type="hidden" name="hasDerive" id="hasDerive" value="false"/>
+<input type="hidden" name="tplSource" id="tplSource" value=""/>
+<!-- 用于初始化人工任务里canvas里放入icon不显示问题，使用此input存取值过渡一下 -->
+<input type="hidden" name="iconText" id="iconTextTempInput" value=""/>
+
+<div id="dialog_properties" style="width:525px;display:none">
+    <div id="dialog_properties_area" style="height:260px;" class="dlg-content">
+        <iframe id="properties_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+    </div>
+    <div class="dialog-button-wrap" style="text-align:right">
+        <div class="dlg-button" style="text-align:right;">
+            <div class="dlg-info"><span style='font-family: Consolas;font-size:16px;'>ID:</span></div>
+            <button id="setproperties_manager" class="button green">管理要素</button>
+            <span id="setproperties_submit_intro">
+				<button id="setproperties_submit" class="button blue"
+                        onclick="BPMNBiz.saveAWSProperties();return false;">确定</button>
+			</span>
+            <button class="button" onclick="$('#dialog_properties').dialog('close');return false;">取消</button>
+        </div>
+    </div>
+</div>
+<div id="exportpropertiestpl" style="display:none;width:250px">
+    <table style="width:85%;margin:20px auto">
+        <tr>
+            <td>
+                <span class="required"><input type="text" id="propertiestpltitle" value="" placeholder="请填写模板名称"
+                                              class="awsui-input-tpl"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input class="awsui-radio" id="currentapp" name="exportposition" value="1" type="radio" checked/>
+                <label class="awsui-radio-label" for="currentapp">本应用内</label>
+                <input class="awsui-radio" id="publictpl" name="exportposition" value="2" type="radio"/>
+                <label class="awsui-radio-label" for="publictpl">公共模板</label>
+            </td>
+        </tr>
+    </table>
+</div>
+<div id="refencepropertiestpl" style="display:none;width:600px">
+    <div id="refencepropertiestplcontainer" style="font-size:13px;overflow:hidden;border: 1px solid #e9e9e9;">
+        <div style="width:445px;display:inline-block;overflow-y:auto;height:100%;border-right:1px solid rgb(234, 234, 234);overflow-x:hidden">
+            <div style="height:35px;border-bottom:1px solid #e9e9e9;margin-top:10px;">
+                <input type="text" id="propertiesSearchText" placeholder="输入模板名称" class="awsui-input-tpl"
+                       style="display:inline-block;border:0px solid red;margin-left:15px;width:480px;">
+            </div>
+            <div id="publictplcontainer" style="margin-top:10px;">
+                <h3 style="font-size:13px;margin-bottom:0px;padding-left:15px;padding-right:15px;"
+                    id="publictpllisttitle" onclick="PropertiesTpl.openOrCloseTpl(this,'publictpllist')">
+                    <span><i class="awsui-iconfont" style="font-size:12px;color:#616161">&#58886;</i></span>
+                    <span>公共模板</span>
+                </h3>
+                <div id="publictpllist">
+
+                </div>
+            </div>
+            <div id="currenttplcontainer" style="">
+                <h3 style="font-size:13px;margin-bottom:0px;margin-top:5px;padding-left:15px;padding-right:15px;"
+                    id="currenttpllisttitle" onclick="PropertiesTpl.openOrCloseTpl(this,'currenttpllist')">
+                    <span><i class="awsui-iconfont" style="font-size:12px;color:#616161">&#58886;</i></span>
+                    <span>本应用内</span>
+                </h3>
+                <div id="currenttpllist"></div>
+            </div>
+        </div>
+        <div id="scopeofapplication"
+             style="height:100%;display:inline-block;float:right;padding-left:10px;padding-right:10px;">
+            <h3 style="font-size:13px;margin-bottom:10px;margin-top:10px" id="scopelisttitle">
+                <span>复制选项</span>
+            </h3>
+            <div id="scopelist"></div>
+        </div>
+
+    </div>
+</div>
+<div id="renamepropertiestpl" style="display:none;width:250px;">
+    <table style="width:85%;margin:20px auto;">
+        <tr>
+            <td>
+                <span class="required"><input type="text" id="newpropertiestpltitle" value="" placeholder="请填写模板名称"
+                                              class="awsui-input-tpl"></span>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- built files will be auto injected -->
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width" />
+		<title><#title></title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src='../commons/js/public.js'></script>
+	</head>
+	<body >
+	<div class="awsui-message-page">
+		<div class="content">
+			<!--messageType格式，任务其一-->
+			<!--图片形式：<span class="icon"><img src="../commons/js/jquery/themes/default/ui/images/messagePage/info.png"></span>-->
+			<!--属性形式：<span class="icon" message-type="ok"></span>-->
+			<#messageType>
+			<span class="title" style="display: <#showTitle>"><#title></span>
+			<span class="description" style="display: <#showDesc>"><#desc></span>
+		</div>
+	</div>
+
+		<script>
+			//超时自动跳转
+			try {
+				var isYijingFeishu = <#isYijingFeishu>;
+				var isYijingDingTalk = <#isYijingDingTalk>;
+				var isYijingWechat = <#isYijingWechat>;
+				var isMobile = <#isMobile>;
+				var isRelogin = "<#isRelogin>";
+				var corpId = "<#corpId>";
+				function delayURL(delay) {
+					if (delay == undefined){
+						if(isYijingFeishu){
+							delay = 0;
+							if( window.navigator.userAgent.indexOf('Lark') > -1){
+								delay = 2;
+							}
+						}else  {
+							delay = document.getElementById("time").innerHTML;
+						}
+					}
+					
+					if (delay > 1) {
+						delay--;
+						document.getElementById("time").innerHTML = delay;
+						setTimeout("delayURL('" + delay + "')", 1000);
+					} else {
+						try{
+							if (isYijingDingTalk && window.navigator.userAgent.indexOf('DingTalk') > -1) {
+								//钉钉跳转到首页
+								window.top.location.href="https://dingtalk.yijingcloud.com/dingtalk/rd?corpId="+corpId;
+							} else if (isYijingFeishu) {
+								//飞书跳转到首页
+								window.top.location.href="https://feishu.yijingcloud.com/desktop/index";
+								
+							}else if (isYijingWechat) {
+								//企业微信跳转到首页
+								window.top.location.href="https://www.yijingcloud.com/login";
+								
+							} else if(isYijingCloud){
+								window.top.location.href="https://www.yijingcloud.com/login";
+							}else{
+								var loginUrl='<#loginUrl>';
+								if (loginUrl.length == 0){
+									if (window.top.homePageId != undefined && window.top.content != undefined) {
+										window.top.location.href='../console';
+									} else {
+										window.top.location.href = '../';
+									}
+								} else {
+									window.top.location.href = loginUrl;
+								}
+							}
+						} catch(e) {
+							//跨域处理
+							if ($(document.body).find('#relogin').length==0){
+								$(document.body).append("<iframe id='relogin' name='relogin' style='display:none;'></iframe>");
+							};
+							document.getElementById('relogin').contentWindow.location='<#AWSURL>/apps/_bpm.portal/html/com.actionsoft.relogin.proxy.htm'
+						}
+					}
+				}
+				if (isRelogin == "true") {
+					if (isYijingFeishu || isYijingDingTalk || isYijingWechat) {
+						 $(".description").html("会话超时，即将刷新页面以重新登录,<span id='time'>3</span>秒后自动跳转");
+					}
+					setTimeout("delayURL()", 10);
+				}
+			}catch(e){}
+			//js事件扩展
+			try {
+				<#jsAction>
+			}catch(e){}
+			
+			$(function(){
+				var ua = navigator.userAgent.toLowerCase();
+				if(!!ua.match(/(iphone|ipod|android|ios)/i)){
+					//
+				}
+			})
+		</script>
+	</body>
+</html>

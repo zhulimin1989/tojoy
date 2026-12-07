@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>CompleteTask</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript">
+		var formRuntimeParam = <#formRuntimeParam>;
+		var addressSetting = {};
+		var filterClass = '';
+		var isDefaultSelected = <#isDefaultSelected>;
+		var isDisableCheck = <#isDisableCheck>;
+		var transactDialogDisplayTitle = <#transactDialogDisplayTitle>;
+		var transactDialogDisplayPriority = <#transactDialogDisplayPriority>;
+		var notFindUserInfo = "<i18n#没有找到节点的办理人>"
+	</script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.performer.common.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.transfer.js"></script>
+</head>
+<body>
+<form action="./w" method="post" id="frmMain" name="frmMain">
+	<div id='pc-div'>
+		<div class="awsui-toolbar">
+					<span class="toolbarText" style="font-size: 18px;">
+						<I18N#下一节点>：<#activityName>
+					</span>
+			<!-- <span id='sendBtn' class='button blue align-right' onClick="completeTask(frmMain,'CLIENT_BPM_TASK_TRANSACT_COMPLETE_TASK');return false;"><I18N#发送></span> -->
+			<span id="selectButtonGroup" class="button-group align-right" style="display: none;">
+						<span class="button<#showButton>" onclick="selectAllAddress(true);return false;"><I18N#全选></span>
+						<span class="button<#showButton>" onclick="selectAllAddress(false);return false;"><I18N#不选></span>
+					</span>
+		</div>
+		<div id="progress">
+			<div id='autoSendProcess' name='autoSendProcess'>
+				<div id="showProcessTitle" name="showProcessTitle"></div>
+			</div>
+			<div class="send-main-form-process"></div>
+		</div>
+		<div id="performerContent" style="width:100%;overflow: auto;">
+			<font color="blue"><div id="showAuto"></div></font>
+			<table class="awsui-ux" style="padding-top: 0px;padding-bottom: 0px;">
+				<tr id="humanPerformerTR">
+					<td width="120" height="28"><I18N#办理人></td>
+					<td><div id="humanPerformerSpan" class="performerZone"><#humanPerformerUI></div></td>
+				</tr>
+				<tr id="notFindUser" style='display:none;max-height: 200px;'>
+					<td width="120" height="28"><I18N#办理人></td>
+					<td><div  style="color:red;width:200px;" color=red>
+						<I18N#没有找到节点的办理人>
+						<a href='#' onclick="showErrorReport();return false;"><img src=../commons/img/down16.png border=0><I18N#点击此处获取问题报告></a>
+					</div>
+						<span id="AUTO_ERROR" style='display:none'>
+								<div style='border:1px solid red;padding:10px;margin:5px 0px 10px 0px;overflow: auto'>
+								<#errorReport>
+								</div>
+								<div style='margin:10px'><img src=../commons/img/info_16.png><I18N#温馨提示></div>
+								</span></td>
+				</tr>
+				<#performerUI>
+			</table>
+		</div>
+	</div>
+
+	<div id='mobile-div' style='position: absolute;bottom:0px;width:100%;background-color: #fff;display: none;'>
+		<div class="mui-content" id='sendDiv'>
+			<div style='float:right;' align='right'><span class="mui-icon mui-icon-cancel" onclick='cancelExecute()'></span></div>
+			<div class="mui-content-padded">
+				<div class="mui-input-row">
+					<div style='padding-top: 6px;white-space: nowrap;text-overflow: ellipsis;overflow: hidden;'><#activityName></div>
+					<span id='deleteTitle' style="color: #AFAFAF;font-size: 13px;"></span>
+				</div>
+				<div id='notFindUser' class="mui-input-row" style='display:none'>
+					<div style="color:red;width:200px;" color=red>
+						<I18N#没有找到节点的办理人>
+						<a href='#' onclick="showErrorReport();return false;"><img src=../commons/img/down16.png border=0><I18N#点击此处获取问题报告></a>
+					</div>
+					<span id="AUTO_ERROR" style='display:none'>
+								<div style='border:1px solid red;padding:10px;margin:5px 0px 10px 0px;overflow: auto'>
+								<#errorReport>
+								</div>
+								<div style='margin:10px'><img src=../commons/img/info_16.png>温馨提示：可能在上述情况下配置不当使您无法继续，建议您将红框内信息发送给流程设计人员</div>
+							</span>
+				</div>
+				<div class="mui-input-row" style='line-height:10px;height:10px;width:100%;' id='mobile-autosend-msg'>
+					<div id='autoSendProcess' name='autoSendProcess'>
+						<div id="showProcessTitle" name="showProcessTitle"></div>
+					</div>
+
+				</div>
+				<div class="mui-input-row" style='line-height:10px;height:10px;width:100%;' id='mobile-cut-div'>
+					<div class="send-main-form-process" style='top:0px;'>&nbsp;</div>
+				</div>
+				<div class="mui-input-row" align="center" style='vertical-align: middle;overflow: auto;' id='mobile-choose-user'>
+					<div id='personsSpan' style='min-height: 75px;'>
+						<#humanPerformerUI>
+						<#potentialOwnerUI>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mui-input-row" id='mobile-send-button'>
+			<div class='mui-tab-item' style='padding: 0px 12px 12px 12px;'>
+				<button type="button" id='send-button' class="mui-btn-primary mui-btn-execute mobile-button">发送</button>
+			</div>
+		</div>
+	</div>
+
+	<input type="hidden" id="sid" name="sid" value='<#sid>'>
+	<input type="hidden" id="cmd" name="cmd">
+	<input type="hidden" id="activityDefId" name="activityDefId" value='<#activityDefId>'>
+	<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+	<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+	<input type="hidden" id="groupstyle" name="groupstyle" value=0>
+	<input type="hidden" id="groupstylevalue" name="groupstylevalue">
+	<input type="hidden" id="mail_target" name="mail_target">
+	<input type="hidden" id="mail_user" name="mail_user">
+	<input type="hidden" id="priority" name="priority">
+	<input type="hidden" id="isShortMessage" name="isShortMessage">
+	<input type="hidden" id="loopCardinality" name="loopCardinality" value='<#loopCardinality>'>
+	<input type="hidden" id="isBranch" name="isBranch" value='<#isBranch>'>
+	<input type="hidden" id="isBatch" name="isBatch" value="<#isBatch>">
+	<input type="hidden" id="isMobile" name="isMobile" value='<#isMobile>'>
+	<input type="hidden" id="appId" name="appId" value="">
+	<!--最终确定的参与者，由js处理-->
+	<input type="hidden" id="participants" name="participants">
+	<script>
+		if($("#isMobile").val() != 'true'){
+			if (formRuntimeParam.notFindUserManualSelect === true) {
+			} else {
+				//如果执行人和候选人都没有，显示警告信息
+				if ((trim($(potentialOwnerSpan).text()) == '') && (trim($(humanPerformerSpan).text()) == '')) {
+					$("#pc-div").find("#notFindUser").show();
+				}
+				//如果候选人没有，不显示这一选项
+				if (trim($(potentialOwnerSpan).text()) == '') {
+					potentialOwnerTR.style.display = 'none';
+				}
+				//如果执行人没有，不显示这一选项
+				if (trim($(humanPerformerSpan).text()) == '') {
+					humanPerformerTR.style.display = 'none';
+				}
+				var isShowSelectButtons = false;
+				for (var i = 0; i < frmMain.elements.length; i++) {
+					if (frmMain.elements[i].type == 'checkbox' && !frmMain.elements[i].disabled) {
+						isShowSelectButtons = true;
+						break;
+					}
+				}
+				if (isShowSelectButtons) {
+					try {
+						selectAllSpan.style.display = '';
+					} catch (e) {
+					}
+				}
+			}
+		}
+	</script>
+</form>
+</body>
+</html>

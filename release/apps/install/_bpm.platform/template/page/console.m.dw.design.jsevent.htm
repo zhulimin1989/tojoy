@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 视图加载后事件 = "<I18N#视图加载后事件>";
+			var 保存成功 = "<I18N#保存成功>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title><I18N#设计器></title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <!--语法高亮-->
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        <script src="../commons/js/awsui.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.portalReady.js"></script>
+        <style>
+            .blackCodeScreen {
+                     position :inherit;
+                background-color:#282828;
+            }
+        </style>
+    </head>
+    <body style="overflow: hidden;">
+        <form action="./w" method="post" name="frmMain">
+            <div id="headDiv" style="padding:10px">
+                <div class="blackCodeScreen">
+                    <div class="jtitle">
+                        <span name="font"><I18N#视图加载后JavaScript事件></span>
+                        <button id="saveBtn" class="awsui-btn awsui-btn-green" style="<#btnStyle>color: #FFF; background-color: #5BB75B;float:right;margin-top: 4px;margin-right: 9px;" type="button" ><I18N#保存></button>
+						<div class="awsui-btn-group"  style="float:right">
+							<button id="urlBtn" class="awsui-btn" type="button" ><I18N#URL外链></button>
+							<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),false, event, true) "><I18N#PC预览></button>
+							<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),true, event, true) "><I18N#移动预览></button>
+						</div>
+                    </div>
+                    <div id="javaScriptArea" class="javaScriptArea">
+                        <div class="leftDiv">
+                            <textarea id="viewAfterLoadEventScript" class="awsui-textarea" style="height:400px;width:1120px" placeholder="<I18N#在此处直接填写JavaScript代码>"><#viewAfterLoadEventScript></textarea>
+                        </div>
+                    </div>
+                </div>
+               </div>
+            <#sid>
+            <input type=hidden name=cmd id=cmd />
+            <input type=hidden name=ccId id=ccId value='<#ccId>'/>
+            <input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+            <input type=hidden name=layoutId id=layoutId value='<#layoutId>'/>
+            <input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+            <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+            <input type=hidden name=resourceId id=resourceId value=''/>
+            <input type=hidden name=resourceType id=resourceType value=''/>
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+        
+        <script>
+                var showInfo = [{
+            category: "<I18N#基本方法>",
+            items: [{
+                name: "<I18N#弹出信息>",
+                base: "setTimeout(function(){$.simpleAlert('<I18N#提示信息内容>','info',2000);},1);",
+                title: "$.simpleAlert(messageInfo,msgType,timeNumber,callback)<br><I18N#功能>：<br><I18N#此方法会弹出一个提示框>。<br><I18N#参数>：<br>messageInfo：<I18N#信息内容><br>msgType：<I18N#类型>（info，warning，error）<br>temeNumber：<I18N#持续时间>（<I18N#毫秒>）<br>callback：<I18N#窗口关闭后的回调函数><br><font color=red><I18N#备注视图加载后JavaScript事件需加入延迟显示></font>"
+            }]
+        }]
+        </script>
+    </body>
+</html>

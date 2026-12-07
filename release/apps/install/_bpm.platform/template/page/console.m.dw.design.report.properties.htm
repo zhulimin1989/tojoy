@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html >
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>设计器</title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/awsui.js"></script>
+        <script src="../commons/js/public.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+    </head>
+    <script>
+	    var modelManager = <#modelManager>;
+		var modelRoleManager = <#modelRoleManager> ;
+		$(document).ready(function() {
+			var owidth = $("#widthtd").outerWidth();
+			fixedSelect($("#categoryName"), owidth);
+			new LiveSearch('processAdministrator', parent.$('#sid').val());
+			$('#processAdministrator').css('width', 145);
+			var currentObj = $('<span>').css("visibility","hidden").appendTo(document.body);
+			$(currentObj).html($("#createUser").val()).css('font', "normal 13px 微软雅黑");
+			var width = currentObj.width();
+			currentObj.remove();
+			$('#createUserText').width(width +10);
+			$("#processAdministratorTeam").width($('#createUserText').parent().parent().width()-$('#createUserText').width()+1);
+			$("#processAdministratorTeam").css("margin-left","-5px");
+			$("#processAdministratorRole").width($('#createUserText').parent().parent().width());
+			$("#processAdministratorRole").css("margin-top","3px");
+			$("#createUserText").next().css("border-left","none");
+		});
+		
+		function getPropertiesVal(){
+		    var val = {
+			    administrator : $("#processAdministrator").val(),
+			    categoryName : $("#categoryName").val()
+		    }
+		    return val;
+		}
+		
+		function fixedSelect(selobj, width) {
+			var lew = 0;
+			if (isIE()) {
+				iew = -2;
+			}
+			selobj.width(width - 12 + lew);
+			selobj.prev().width(width - 19 + lew);
+			selobj.parent().width(width - 10 + lew);
+		}
+    </script>
+    <body>
+        <form action="./w" method="post" name="frmMain">
+        <fieldset class="fieldset">
+            			<legend class="legend">
+                                    基本信息
+                       </legend>
+            <table class="awsui-ux" >
+                <tr >
+                      <td align="left" width=20%>模型分类</td>
+                      <td id="widthtd">
+                      	<select style="height:22px;min-height: 22px;" class="awsui-select" name="categoryName" id="categoryName">
+                          	<#categoryName>
+                      	</select>
+                      </td>
+                </tr>
+                 <tr>
+                       <td align="left"><label>模型管理员</label></td>
+                       <td>
+							<span class="required">
+                              	<span id="createUserText" title="创建者"><#createUser></span>
+      	                        <span id="processAdministratorTeam"><#processAdministratorTeam></span>
+						    	<br>
+						    	<span id="processAdministratorRole"><#processAdministratorRole></span>
+                                <input name="processAdministrator" type="hidden" id="processAdministrator" value="<#processAdministrator>">
+							</span>
+					  </td>
+                </tr>
+            </table>
+            </fieldset>
+             <input name="createUser" type="hidden" id="createUser" value="<#createUser>">
+        </form>
+    </body>
+</html>

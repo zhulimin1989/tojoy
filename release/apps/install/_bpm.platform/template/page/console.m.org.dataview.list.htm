@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 虚拟组织 = "<I18N#虚拟组织>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.dataview.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"> </script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dataview.list.js"></script>
+<title><I18N#组织结构图></title>
+<style type="text/css">
+
+.main_line {
+	border-top: 1px solid #999999;
+}
+.block_main {
+	margin:0 auto;
+	border:1px solid #999999;
+	text-align:center;
+	font-size:12px;
+	padding-top:10px;
+	background:#EDF5F8;
+}
+.v_line {
+	height: <#vHeight>px;
+	width: 50%;
+	border-right: 1px solid #999999;
+}
+.v_line_left {
+	width: 50%;
+	height: <#vHeight>px;
+	border-top: 1px solid #FFFFFF;
+	border-right: 1px solid #999999;
+}
+.v_line_right {
+	width: 50%;
+	height: <#vHeight>px;
+	border-top: 1px solid #FFFFFF;
+	border-left: 1px solid #999999;
+	margin-left: 50%;
+}
+.block_left {
+	float:left;
+	margin-top:-1px;
+}
+.block_left_up {
+	width: 50%;
+	height: <#vHeight>px;
+	/*padding-top:10px;*/
+	border-top: 1px solid #FFFFFF;
+	border-right: 1px solid #999999;
+}
+.block_left_down {
+	height: 80%;
+	width:100%;
+	text-align:center;
+	padding-top:10px;
+	font-size:12px;
+	border:1px solid #999999;
+	background:#EDF5F8;
+}
+.block_right {
+	float:right;
+	margin-top:-1px;
+	margin-left: 10px;
+}
+.block_right_up {
+	width: 50%;
+	height: <#vHeight>px;
+	/*padding-top:30px;*/
+	border-top: 1px solid #FFFFFF;
+	border-left: 1px solid #999999;
+	margin-left:50%;
+}
+.block_right_down {
+	height: 80%;
+	width: 100%;
+	text-align:center;
+	padding-top:10px;
+	font-size:12px;
+	border:1px solid #999999;
+	background:#EDF5F8;
+}
+.block_normal {
+	float:left;
+	margin-left:<#margin>px;
+}
+.block_normal_up {
+	width: 50%;
+	height: <#vHeight>px;
+	border-right: 1px solid #999999;
+}
+.block_normal_down {
+	height: 80%;
+	width:100%;
+	padding-top:10px;
+	text-align:center;
+	font-size:12px;
+	border:1px solid #999999;
+	background:#EDF5F8;
+}
+.block_single {
+	height: <#vHeight>px;
+}
+.block_single_up_left {
+	margin-top:-1px;
+	width: 50%;
+	height: <#vHeight>px;
+	border-top: 1px solid #FFFFFF;
+	border-right: 1px solid #999999;
+	float: left;
+}
+.block_single_up_right {
+	margin-top:-1px;
+	margin-right: -1px;
+	height: <#vHeight>px;
+	width: 50%;
+	border-top: 1px solid #FFFFFF;
+	float: right;
+}
+.block_single_down {
+	text-align:center;
+	padding-top:10px;
+	font-size:12px;
+	border:1px solid #999999;
+	background:#EDF5F8;
+}
+
+</style>
+<script type="text/javascript">
+/**
+ * @deprecated 可以任意拖动的层（支持Firefox,IE)
+ * @author zdz
+ * @version 1.0 Example:
+ * 
+ * <pre><code>
+ * &lt;div id=&quot;movedivid&quot; style=&quot;position: absolute; left: 145px; top: 30px;width:300px;height:200px;background:#cccccc;cursor:move;&quot; onmousedown=&quot;MoveDiv.Move('movedivid')&quot;&gt;
+ *    test text
+ *   &lt;/div&gt;
+ * </code></pre>
+ * 
+ */
+var MoveDiv = function() {
+};
+/**
+ * @deprecated 移动div的方法
+ * @param{id} id 要移动的层ID
+ */
+MoveDiv.Move = function(id) {
+	var o = document.getElementById(id);
+	o.onselectstart = function() {
+		return (false);
+	};
+	o.onmousedown = function(e) {
+		if (window.event) {
+			return (false);
+		}
+		e = e || window.event;
+		var x = e.layerX || e.offsetX;
+		var y = e.layerY || e.offsetY;
+		document.onmousemove = function(e) {
+			e = e || window.event;
+			o.style.left = (e.clientX - x) + "px";
+			o.style.top = (e.clientY - y) + "px";
+		};
+		document.onmouseup = function() {
+			document.onmousemove = null;
+		};
+	};
+};
+// 当前拖动对象
+var currentMoveObj = null;
+var relLeft;
+var relTop;
+if(document.all){
+	window.document.attachEvent('onmouseup', function() {
+		if (currentMoveObj != null) {
+			currentMoveObj.releaseCapture();
+			currentMoveObj = null;
+		} else {
+		}
+	});
+}
+function f_down(obj) {
+	if(document.all){
+		currentMoveObj = obj;
+		// 让对象捕捉鼠标事件，跟随鼠标做出响应
+		currentMoveObj.setCapture();
+		currentMoveObj.style.position = "absolute";
+	
+		relLeft = event.x - currentMoveObj.style.pixelLeft;
+		relTop = event.y - currentMoveObj.style.pixelTop;
+	}
+}
+function f_move(obj) {
+	if(document.all){
+		if (currentMoveObj != null) {
+			currentMoveObj.style.pixelLeft = event.x - relLeft;
+			currentMoveObj.style.pixelTop = event.y - relTop;
+		}
+	}
+}
+</script>
+</head>
+<body class="overflow-x:hidden;">
+<form action="./w" method=post id="frmMain" name="frmMain" style="padding-right:10px; height:100%; overflow-x:auto;position: relative;">
+	<div id="OrgDataView" style="padding:10px;top:0px;left:0px;position:absolute;" onmousedown="MoveDiv.Move('OrgDataView')">
+		<#dataview>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="CONSOLE_M_ORG_DATA_VIEW_PORTAL">
+	<input type=hidden name=id value="">
+	<input type=hidden name=rootNodeType value="VC">
+</form>
+</body>
+</html>

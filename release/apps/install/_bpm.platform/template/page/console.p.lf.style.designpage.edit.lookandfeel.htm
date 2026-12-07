@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>皮肤授权</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<style type="text/css">
+
+ul,li{ 
+   margin:0 !important;
+   padding:0 !important; 
+   list-style:none !important;
+   text-align: left !important;
+   white-space: nowrap !important;
+}
+
+.nav li{ 
+   padding-left:30px !important;
+}
+
+.nav .navNode{ 
+    padding-left:10px !important;	
+}
+
+td{	
+	text-align: left !important;
+}
+
+fieldset {
+   padding: 3px 10px 3px 10px !important;
+   border: 1px solid gray !important;
+   margin: 7px !important;
+   text-align : center !important;
+   font-size: 12px !important;
+   color:#333333 !important;
+   height:280px !important;  
+}
+
+legend {
+	color:#000000 !important;
+	font-size: 13px !important;
+	display: inline !important;	
+	margin-bottom: 0px !important;
+	border: 1px solid gray !important;
+	padding:2px !important;
+	width:60% !important;
+}
+</style>
+<script type="text/javascript">
+//全局变量
+var sessionId='<#sessionId>';
+var appId='<#appId>';
+var isPortletContainer = '<#isPortletContainer>';
+var roleNodes = <#roleNodes>;
+var checkChangedRole = {};
+function loadNodes(treeNode, tree) {
+	console.log(treeNode);
+	if (treeNode.open === false && !tree.exsitsChildren(treeNode.id)) {
+		var dataModel = {
+			url: "./jd?sid=" + sessionId,
+			method: "POST",
+			dataType: "json",
+			params: {
+					rolegroup : treeNode.name,
+					pid: treeNode.id,
+					appId : appId,
+					cmd : "CONSOLE_P_LF_STYLE_ROLE_DATA"
+				}
+			};
+			var childNode = tree.getData(dataModel);
+			var nodes = eval(childNode);
+			tree.buildChilren(nodes, treeNode);
+		}
+	}
+	$(function() {
+		var treeSetting = { // 树形配置
+			dataModel : {
+				data : roleNodes
+			},
+			checkbox : true,
+			dblClickToExpand : true,
+			autoHeight : true,
+			showTitle : true,
+			event : {
+				beforeExpand : function(node) {
+					loadNodes(node, addressTree);
+				},
+				checkChange : function(node, checked) {
+					checkChangedRole[node.id] = checked;
+					return false;
+				}
+			}
+		};
+		addressTree = awsui.tree.init($("#addressTree"), treeSetting);
+	});
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+
+  <table width="100%" height="100%" border="0" align="center" cellpadding="0" cellspacing="0" >
+    <tr>  
+	  <!--第一优先级(角色) -->
+      <td valign="top" width="33%">
+		 <fieldset>
+			<legend>第一优先级(<I18N#角色岗位>)</legend>
+			<div style="height:250px;overflow:auto;" >
+					<ul id="addressTree" style="overflow-y: hidden;"></ul>		
+			</div>
+		</fieldset>
+     </td>
+	 
+	  <!-- 第二优先级(组织单元) -->
+	  <td valign="top" width="33%">
+	       <fieldset>
+		       <legend>第二优先级(组织单元)</legend>
+			   <div style="height:250px;overflow:auto;">				
+					<#orgList>										 
+				</div>
+			</fieldset>
+	  </td>
+	  
+	  <!--第三优先级(默认) -->
+	  <td valign="top" width="33%">
+	  	 <fieldset>
+			<legend>第三优先级(默认)</legend>
+			<table width="100%" style="height:250px;" border="0" align="center" cellpadding="5" cellspacing="0">
+			<tr>
+				<td valign="top" style='padding-top:10px;padding-left:10px;padding-right:10px;'>
+					当用户所在的单位和隶属的角色/岗位未设置外观时，是否默认该外观<br/>
+					<input class="awsui-checkbox" type=checkbox id='defaultCkeked' name='defaultCkeked' value ='1' <#cheked> ><label class="awsui-checkbox-label" for="defaultCkeked">默认</label>
+				</td>
+			</tr>
+			</table>
+		  </fieldset>
+	  </td>
+    </tr>
+  </table>
+<#sid>
+</form>
+</body>
+</html>

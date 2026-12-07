@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>服务列表</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+         <meta http-equiv=“X-UA-Compatible” content=“IE=8″>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript">
+	        $(function(){
+	        	var windowHei = $(window).height();
+	        	$("#innerTableNoData").height(function(){
+	        	    return windowHei-40;
+	        	});
+	        });
+        </script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.dotdotdot.min.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.list.js"></script>
+        <script type="text/javascript"> 
+            var sid = "<#sessionId>";
+        </script>
+        <style type="text/css">
+			.i-job-title {
+			    overflow: hidden;
+			    zoom: 1;
+			    color: #333;
+			    font: bold 11px tahoma, arial, verdana, sans-serif;
+			    padding: 4px 6px;
+			    border: 1px solid #ccc;
+			    line-height: 15px;
+			    border: 1px solid #ddd;
+			    padding: 4px 6px;
+			    font-size: 12px;
+			    background-color: #F8F8F8;
+			    background-image: -webkit-linear-gradient(top, #f8f8f8, #f1f1f1);
+			    background-image:-moz-linear-gradient(top, #f8f8f8, #f1f1f1);
+			    background-image: -ms-linear-gradient(top, #f8f8f8, #f1f1f1);
+			    background-image: -o-linear-gradient(top, #f8f8f8, #f1f1f1);
+			    background-image: linear-gradient(top, #f8f8f8, #f1f1f1);
+			    filter: progid:DXImageTransform.Microsoft.gradient ( startColorstr ='#f8f8f8', endColorstr = '#f1f1f1', GradientType = 0 );
+			    position: relative;
+			}
+			#center table tr td{
+				background-color:white;
+			}
+			.toolbtn {
+				width: 66px;
+				height: 18px;
+				border: 1px solid #dcdcdc;
+				text-align: center;
+				line-height: 18px;
+				margin-right: 10px;
+			}
+			.toolbtn:HOVER {
+				float: right;
+				width: 66px;
+				height: 18px;
+				border: 1px solid #f40;
+				text-align: center;
+				line-height: 18px;
+				color: #f40;
+			}
+			.awsui-iconfont-buttonedit-search {
+				top:5px;
+			}
+        </style>
+    </head>
+    <body class="awsui-layout">
+        <form action="./w" method=post id="frmMain" name="frmMain">
+            <div class="awsui-toolbar" style="border-bottom: 0px;">
+				<button id="add" type="button" class="awsui-btn awsui-btn-blue">新建</button>
+				<button id="refresh" type="button" class="awsui-btn">刷新</button>
+               <span style="float: right;">
+	              	<a class="awsui-linkbutton" id="addDirect" awsui-qtip="text:'新建',position:'bottom'"  style="display: none;"><span class="icon icon-add"></span><span class="title"></span></a>
+	               	<input type="text" id="searchServiceName" placeholder="搜索任务名称或ID"   style="height:20px;width: 250px;padding-left: 3px;" >
+				   <span style="margin-right: 10px"></span>
+	                <a  class="awsui-btn" id="SearchServiceType">
+                        <!--<span class="icon icon-menu"></span>-->
+                        <span><i class="awsui-iconfont" style="font-size: 13px;color:#9a9b9a;">&#58992;</i></span>
+                        <span class="title" style="margin-left: 2px;">服务类型</span>
+                    </a>
+	                <select id ='SearchAppType'  style="width: 200px;"></select>
+               		<div style="float: right;width: 100px;margin-left: 15px;">
+               			<div id="click_pre_page"  style="float: left;width: 14px;border: 1px solid #d9d9d9;position: relative;height: 17px;margin: 5px 5px 0 10px;line-height: 16px;vertical-align: middle;">
+	               				<span style="left: 2px;position: absolute;border: 3px solid #000;border-color: transparent #979494 transparent transparent;top: 6px;"></span>
+	               		</div>
+	               		<div  id="click_next_page"   style="float: right;width: 45px;border: 1px solid #d9d9d9;position: relative;height: 17px;margin: 5px 10px 0 0;padding: 0 6px;line-height: 16px;vertical-align: middle;text-align: left;">下一页
+	               			<span style="right:1px;position:absolute;border: 3px solid #000;border-color: transparent transparent transparent #979494;top: 6px;"></span>
+	           			</div>
+           			</div>
+               </span>
+            </div>
+            <div id="center" style="margin-top: 3px;">
+        			<div class="awsui-message-page"  id="innerTableNoData">
+				    <div class="content">
+				        <span class="icon" message-type="no_content"></span>
+				        <div class="title"><I18N#无数据></div>
+				    </div>
+				</div>
+            	<ul id="ccList" style="width: 100%;overflow: scroll;" ></ul>
+            </div>
+		  <ul id="serviceList" class="awsui-menu" style="width: 120px;"></ul>
+		  <ul id="menu-operat" class="awsui-menu" style="width: 100px;"></ul>
+		<input type=hidden name=cmd value=""/>
+		<input type=hidden name=sid id = sid value="<#sid>"/>
+		<input type=hidden name=appId id='appId' value="<#appId>"/>
+		<input type=hidden name=searchAppId  id='searchAppId' />
+		 <input type=hidden name=searchServiceId  id='searchServiceId' />
+		 <input type=hidden name=serviceName  id='serviceName' />
+		 <input type="hidden" id="current_page" value="1" />
+		<input type="hidden" id="total_page" value="" />
+		<input type="hidden" id="page_size" value="10" />
+		<input type="hidden" id="next_page" value="" />
+		<input type="hidden" id="pre_page" value="" />
+		<input type="hidden" id="te_current_page" value="1" />
+		<input type="hidden" id="is_first" value="" />
+		<input type="hidden" id="is_last" value="" />
+        </form>
+    </body>
+</html>

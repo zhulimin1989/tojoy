@@ -1,0 +1,1076 @@
+body {
+	overflow: hidden;
+}
+.metro-bg {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
+}
+.metro-bg>img {
+	width: 100%;
+	height: 100%;
+}
+
+/* 主导航 */
+.metro-nav-panel {
+	text-align: center; 
+	width: 80px;
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	z-index: 1;
+	display: block;
+}
+.metro-nav-out-container {
+	position: absolute;
+	top: 100px;
+	bottom: 80px;
+	overflow: hidden;
+}
+.metro-nav-container {
+	
+}
+.metro-nav-system-move-up {
+	width: 98%;
+	height: 16px;
+	line-height: 16px; 
+	text-align: center; 
+	border-radius: 3px;
+	position: absolute;
+	top: 80px;
+	display: none;
+	cursor: pointer;
+	background: url(../img/arrow-up.png) no-repeat center;
+}
+.metro-nav-system-move-down {
+	position: absolute;
+	bottom: 60px;
+	width: 98%;
+	height: 16px;
+	line-height: 16px; 
+	text-align: center; 
+	border-radius: 3px;
+	display: none;
+	cursor: pointer;
+	background: url(../img/arrow-down.png) no-repeat center;
+}
+.metro-nav-area-panel {
+	text-align: center;
+	width: 80px;
+	height: 54px;
+	padding: 10px 0;
+	cursor: pointer;
+}
+.metro-nav-area-panel.current {
+	background-image: url("../img/bg-nav-dir.png");
+}
+.metro-nav-area-img {
+	width: 32px;
+	heigth: 32px;
+	display: inline-block;
+}
+.metro-nav-area-name {
+	color: white;
+	font-size: 12px;
+	text-align: center; 
+	width: 72px;
+	margin-top: 3px;
+	padding: 0 4px;
+	display: inline-block;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+.metro-nav-lock-container {
+	text-align: center;
+	width: 100%;
+	height: 40px;
+	bottom: 3px;
+	position: absolute;
+	display: block;
+}
+.metro-nav-lock {
+	width: 32px;
+	height: 32px;
+	cursor: pointer;
+}
+/* 二级导航 */
+.metro-nav-dir-container {
+	width: 400px;
+	padding: 30px 20px 20px 30px;
+	position: absolute;
+	left: 80px;
+	top: 0;
+	bottom: 0;
+	display: none;
+}
+.metro-nav-dir-container .title {
+	font-size: 24px;
+	color: white;
+	text-align: left;
+	clear: right;
+}
+.metro-nav-dir-container .close {
+	width: 20px;
+	height: 20px;
+	background-image: url("../img/close.png");
+	position: absolute;
+	right: 20px;
+	top: 20px;
+	display: inline-block;
+	cursor: pointer; 
+}
+.metro-nav-dir-container .search {
+	margin-top: 20px;
+}
+/* 目录菜单和功能菜单定义 */
+.metro-nav-dir-func-container {
+	width: 400px;
+	position: absolute;
+	top: 120px;
+	bottom: 8px;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+.metro-nav-dir {
+	width: 390px;
+	text-align: left;
+	margin: 5px 0 10px 0;
+	display: inline-block;
+}
+.metro-nav-dir>.name {
+	color: white;
+	font-size: 14px;
+	font-weight: bold;
+	width: 378px; 
+	padding: 5px 3px;
+	position: relative;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	display: inline-block;
+}
+.metro-nav-dir>.name>.name {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+.metro-nav-separate-line {
+	border: 0;
+	border-bottom: 1px solid #666666;
+}
+.metro-nav-goto>.name {
+	cursor: pointer;
+}
+.metro-nav-goto:hover {
+	background: #666666;
+}
+.metro-nav-func {
+	color: white;
+	width: 185px;
+	padding: 3px;
+	margin: 8px 3px 0 0;
+	position: relative;
+	display: inline-block;
+}
+.metro-nav-func>.name {
+	max-width: 168px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	display: inline-block;
+}
+
+.metro-nav-add {
+	width: 16px;
+	height: 16px;
+	background-image: url("../img/add.png");
+	position: absolute;
+	right: 2px;
+	top: 6px;
+	display: inline-block;
+	cursor: pointer;
+}
+.metro-nav-added {
+	width: 16px;
+	height: 16px;
+	background-image: url("../img/checkmark.png");
+	position: absolute;
+	right: 2px;
+	top: 6px;
+	display: inline-block;
+}
+.metro-public-portlet-title {
+	font-size: 24px;
+	color: white;
+	text-align: left;
+	clear: right;
+	margin: 20px 0 10px 0;
+}
+/* 编辑条 */
+.metro-bottom-background {
+	text-align: center;
+	width: 40%;
+	height: 100%;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+}
+.metro-bottom-background>.info {
+	color: #004B8D;
+	margin-top: 14px;
+	font-size: 16px;
+	text-align: center;
+	display: inline-block;
+	cursor: pointer;
+}
+.metro-bottom-bar-container {
+	height: 50px;
+	background: url("../img/bg-bottom-bar.png") repeat;
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	display: none;
+	z-index: 1;
+}
+/* 公司信息 */
+.metro-bottom-companyinfo {
+	width: 40%;
+	height: 100%;
+	position: absolute;
+	right: 0;
+	bottom: 0;
+}
+.metro-bottom-companyinfo .info {
+	color: #FFFFF1;
+	margin-top: 8px;
+	font-size: 12px;
+	text-align: center;
+}
+.metro-logout-container {
+	color: white;
+	text-align: center;
+	position: absolute;
+	top: 70px;
+	right: 152px;
+	cursor: pointer;
+}
+.metro-logout {
+	width: 16px;
+	height: 16px;
+	display: inline-block;
+	vertical-align: middle;
+}
+/* 换背景图片 */
+.metro-bg-list-panel {
+	height: 330px;
+	line-height: 162px;
+	padding-left: 5px;
+}
+.metro-bg-span {
+	margin: 3px;
+	cursor: pointer;
+}
+.metro-bg-img {
+	border: 1px solid #FFFFFF;
+	width: 150px;
+	height: 150px;
+	border-radius: 4px;
+}
+.metro-bg-img.current {
+	border: 1px solid #C0C2C4;
+	-moz-box-shadow: 0 5px 15px 0 #999999;
+	-webkit-box-shadow: 0 5px 15px 0 #999999;
+	-o-box-shadow: 0 5px 15px 0 #999999;
+	-ms-box-shadow: 0 5px 15px 0 #999999;
+	box-shadow: 0 5px 15px 0 #999999;
+	-moz-border-radius: 4px;
+	-webkit-border-radius: 4px;
+	-o-border-radius: 4px;
+	border-radius: 4px;
+}
+/* 功能显示区域 */ 
+.metro-content-panel {
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: 0;
+}
+/* 用户信息 */
+.user-info-panel {
+	text-align: right; 
+	padding: 5px;
+	min-width: 180px;
+	height: 55px;
+	top: 30px;
+	right: 80px;
+	position: absolute;
+}
+.user-info {
+	text-align: right;
+	width: auto;
+	height: 100%;
+	margin-top: 3px;
+	vertical-align: top;
+	position: relative;
+	display: inline-block;
+}
+.user-info-name {
+	width: auto;
+	text-align: right;
+	color: white;
+	font-size: 24px;
+	display: block;
+	cursor: pointer; 
+}
+.user-info-dept {
+	text-align: right;
+	color: white;
+	font-size: 12px;
+	width: auto;
+	line-height: 20px;
+	margin-right: 25px;
+	display: block;
+}
+.user-portrait {
+	width: 42px;
+	height: 42px;
+	top: 5px;
+	right: 5px;
+/* 	position: absolute; */
+	cursor: pointer;
+	display: inline-block;
+}
+.user-portrait>img {
+	width: 100%;
+	height: 100%;
+}
+.edit-user-info-panel {
+	text-align: left;
+	width: 310px;
+	min-height: 140px;
+	background: #FFFFFF;
+	margin-top: 10px;
+	padding: 15px 10px;
+	right: 5px;
+	position: absolute;
+	z-index: 1;
+	display: none;
+	box-shadow: 0 0 15px #DDDDDD; 
+}
+.edit-user-info-portrait-panel {
+	margin: 15px 0 0 15px;
+	width: 100px;
+	display: inline-block;
+}
+.edit-user-info-portrait {
+	width: 100px;
+	height: 100px;
+	margin: 5px;
+	cursor: pointer;
+}
+.edit-user-info-operate-panel {
+	height: auto;
+	vertical-align: middle;
+	display: inline-block;
+	width: 140px;
+	margin-left: 15px;
+}
+.edit-user-info-operate-panel span {
+	width: 120px;
+	margin: 0 0 0 10px;
+	padding: 0 10px;
+	color: #323232;
+	font-size: 14px;
+	height: 35px;
+	line-height: 35px;
+	text-align: center; 
+	border-bottom: 1px solid #b2b2b2;
+	display: block;
+	cursor: pointer; 
+}
+/* 求真像 */
+.metro-prompt-upload-portrait-panel {
+	color: #FFFFFF;
+	font-size: 14px;
+	text-align: center;
+	height: 30px;
+	line-height: 30px;
+	background: #FFFFFF;
+	background: #62BAFF;
+	padding: 3px 20px 3px 15px;
+	position: absolute;
+	margin-top: 19px;
+	right: 5px;
+	border: 1px solid #E9FF76;
+	box-shadow: 0 0 15px #AAAAAA; 
+	display: none;
+}
+.metro-prompt-upload-portrait-close {
+	width: 16px;
+	height: 16px;
+	background: transparent url("../img/close-white.png") no-repeat;
+	position: absolute;
+	right: 0;
+	top: 0;
+	display: inline-block;
+	cursor: pointer;
+}
+/* 修改个人信息 */
+.update-userinfo-panel {
+	width: 500px; 
+	border: 1px solid #DDDDDD; 
+	display: none; 
+}
+/* 开始 */
+.metro-start-panel {
+	top: 50px;
+	left: 150px;
+	position: absolute;
+	cursor: pointer;
+}
+.metro-start {
+	color: white;
+	font-size: 36px;
+}
+
+/* 操作 */
+.metro-operate-panel {
+	text-align: center; 
+	width: 260px;
+	height: auto;
+	top: 80px;
+	right: 60px;
+	position: absolute;
+	margin-left:30px;
+}
+.metro-operate-img-panel {
+	width: 24px;
+	height: 24px;
+	border: 2px solid #0BB2ED;
+	border-radius: 13px;
+	background: #DDDDDD;
+	box-shadow: 0 0 15px #DDDDDD; 
+	display: inline-block;
+	cursor: pointer; 
+	overflow: hidden;
+}
+.metro-operate-img {
+	margin: 4px;
+	width: 16px;
+	height: 16px;
+}
+.metro-operate-edit {
+	display: none;
+}
+.metro-button {
+	border-radius: 0px;
+	margin: 0px;
+}
+
+/* 功能菜单 */
+.nav-panel {
+	width: 40000px;
+	text-align: left;
+	vertical-align: middle;
+	overflow: hidden;
+	top: 105px;
+	bottom: 50px;
+	margin-left: 80px;
+	-moz-user-select: none; 
+	-webkit-user-select : none; 
+	-ms-user-select: none; 
+	-khtml-user-select : none;
+	position: absolute;
+}
+.nav-collection-panel {
+	height: auto;
+	text-align: center;
+	vertical-align: middle;
+	position: relative;
+	display: inline-block;
+	margin: 0 auto;
+}
+.nav-collection {
+	text-align: left; 
+	width: 1060px;
+	height: 430px;
+	margin: 30px auto;
+	position: relative;
+	display: inline-block;
+	vertical-align:middle;
+}
+.nav-area-panel {
+	width: 200px;
+	height: 200px;
+	background: #FFFFFF;
+	margin: 10px 0px 0px 10px;
+	display: inline-block; 
+	position: relative;
+	float:left;
+	opacity: 0.9;
+}
+.nav-area-panel.two {
+	width: 410px;
+}
+.nav-area-panel.four {
+	width: 410px;
+	height: 410px;
+}
+.nav-area-panel.edit {
+	border: 0px solid gray;
+	cursor: pointer;
+}
+.nav-area-panel.temp {
+	border: 1px dashed gray;
+	opacity: 0.4;
+}
+.nav-area-img-panel {
+	height: 160px;
+	text-align: center;
+	position: relative;
+}
+.nav-area-img-panel.two {
+	width: 162px;
+	height: 200px;
+	display: inline-block;
+}
+.nav-area-img-panel.four {
+	width: 260px;
+	height: 370px;
+	display: inline-block;
+}
+.nav-area-img-panel.content {
+	padding: 30px 5px 5px 5px;
+	overflow: hidden;
+	text-align: left;
+}
+.nav-area-img {
+	width: 96px;
+	height: 96px;
+	margin-top: 32px;
+}
+.nav-area-img-mask {
+	width: 96px;
+	height: 96px;
+	margin-top: 32px;
+	background: none;
+	position: absolute;
+	left: 52px;
+	display: inline-block;
+}
+.nav-area-img.two {
+	margin-top: 52px;
+}
+.nav-area-img.four {
+	width: 240px;
+	height: 240px;
+	margin-top: 52px;
+}
+.nav-area-title {
+	width: 100%;
+	height: 40px;
+	line-height: 40px;
+	color: #555555;
+	font-size: 18px;
+	text-align: center;
+	background: #EBEBEB;
+	display: inline-block;
+	
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+.nav-area-title.two {
+	width: 240px;
+	padding: 0px 5px;
+}
+.nav-area-title.four {
+	width: 410px;
+}
+.nav-area-tile {
+	color: #FFFFFF;
+	font-size: 16px;
+	text-align: center;
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	background: #E12727;
+	border-radius: 50%;
+	top: 3px;
+	right: 3px;
+	position: absolute;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.nav-area-tile-add {
+	font-size: 13px; 
+	font-weight: bold; 
+	height: 30px;
+	vertical-align: top;
+}
+.nav-area-content-panel.two {
+	width: 250px;
+	height: 200px;
+	display: inline-block;
+	right: 0px;
+	position: absolute;
+}
+.nav-area-content {
+	width: 200px;
+	height: 130px;
+	color: #555555;
+	padding: 30px 0 0 0;
+	margin: 0 auto;
+	word-wrap: break-word;
+	overflow: hidden;
+}
+.nav-area-content.two {
+	width: 240px;
+	height: 145px;
+	color: #555555;
+	padding: 5px;
+	margin: 0 auto;
+}
+.nav-area-content.four {
+	width: 140px;
+	height: 360px;
+	color: #555555;
+	background: #F9F9F9;
+	padding: 5px;
+	margin: 0 auto;
+	bottom: 0;
+	right: 0;
+	position: absolute;
+}
+/* 删除 */
+.nav-area-delete {
+	width: 32px;
+	height: 32px;
+	background-image: url(../img/delete.png);
+	background-size: 100%;
+	top: -15px;
+	right: -15px;
+	position: absolute;
+	cursor: pointer;
+}
+
+/* 分页栏 */
+.nav-paging-toolbar {
+	width: 100%;
+	height: 30px;
+	font-size: 20px;
+	color: yellow;
+	text-align: center;
+	left: 80px;
+	bottom: 40px;
+	position: absolute;
+}
+.nav-paging-toolbar>.point {
+	width: 8px;
+	height: 8px;
+	border: 2px solid white;
+	border-radius: 6px;
+	margin: 3px;
+	background: #DDDDDD;
+	display: inline-block; 
+	cursor: pointer;
+/* 	box-shadow: 0 0 spx 2px #FFFFFF; */
+}
+.nav-paging-toolbar>.point.current {
+	background: #DC8000;
+}
+/* 上一页 */
+.turn-prev {
+	margin: 0px;
+	margin-right:-5px;
+	width: 32px;
+	height: 32px;
+	background-image: url(../img/back_32.png);
+	display: inline-block;
+	cursor: pointer;
+	opacity: 0.5;
+}
+.turn-prev:hover {
+	opacity: 1;
+}
+/* 下一页 */
+.turn-next {
+	margin: 0;
+	margin-left: 5px;
+	width: 32px;
+	height: 32px;
+	background-image: url(../img/forward_32.png);
+	display: inline-block;
+	cursor: pointer;
+	opacity: 0.5;
+}
+.turn-next:hover {
+	opacity: 1;
+}
+.turn-none {
+	margin: 0;
+	margin-left: 5px;
+	width: 32px;
+	height: 32px;
+	display: inline-block;
+}
+/* 按钮 */
+.button.gray {
+	background: #DDDDDD;
+	border: 1px solid #DDDDDD;
+	color: #666666;
+}
+.metro-mainframe-panel {
+	height: auto;
+	text-align: center;
+	left: 80px;
+	right: 0;
+	top: 0;
+	background: #FFFFFF;
+	position: absolute;
+	z-index: 1;
+	display: none;
+}
+.metro-main-frame {
+	margin: 0;
+	border: 0;
+	width: 100%;
+	top: 0px;
+}
+.metro-main-frame-title {
+	width: auto;
+	height: 50px;
+	line-height: 50px;
+	text-align: left;
+	color: #F7F7F7;
+	font-size: 22px;
+	padding-left: 90px;
+}
+.metro-main-frame-return {
+	width: 32px;
+	height: 32px;
+	top: 10px;
+	left: 8px;
+	background-image: url(../img/return.png);
+	position: absolute;
+	cursor: pointer;
+}
+.metro-main-frame-refresh {
+	width: 32px;
+	height: 32px;
+	top: 10px;
+	left: 48px;
+	background-image: url(../img/refresh.png);
+	position: absolute;
+	cursor: pointer;
+}
+.metro-main-frame-close {
+	width: 20px;
+	height: 20px;
+	top: 15px;
+	right: 10px;
+	background-image: url(../img/close-2.png);
+	position: absolute;
+	cursor: pointer;
+}
+.table>tbody>tr>th {
+	border-bottom: 1px solid #dddddd;
+}
+
+/* 通知中心 */
+.metro-notification-container {
+	width: 100%;
+	text-align: center;
+	position: absolute;
+	top: 20px;
+}
+.metro-notification-logo {
+	width: 32px;
+	cursor: pointer;
+}
+.metro-notification-count {
+	color: white;
+	font-size: 11px;
+	min-width: 20px;
+	height: 20px;
+	line-height: 20px;
+	border: 1px solid #000000;
+	border-radius: 50%;
+	background: #E12727;
+	display: none;
+	left: 40px;
+	position: absolute;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+/* 消息管理容器 */
+.notification-message-container {
+	text-align: right;
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1;
+}
+/* 未读消息列表 */
+.notification-message-list-container {
+	text-align: left;
+	border-bottom: 1px solid #666666;
+}
+.notification-message-operate {
+	width: 24px;
+	height: 24px;
+	margin-right: 25px;
+	margin-bottom: 3px;
+	display: inline-block;
+	position: relative;
+	cursor: pointer; 
+	z-index: 3;
+}
+.notification-message-operate-icon {
+	width: 100%;
+	height: 100%;
+}
+.notification-message-operate.top {
+	bottom: 0;
+	right: 5px;
+	position: absolute;
+}
+/* 未读消息 */
+.notification-message-item-container {
+	color: #FFFFFF;
+	height: 80px;
+	line-height: 80px;
+	border: 1px solid #666666;
+	border-bottom: 0;
+	background: url(../img/bg-nav-dir.png);
+	position: relative;
+	display: none;
+}
+.notification-message-item-container.w {
+	color: #000000;
+	background: #FFFF66;
+	opacity: 0.9;
+}
+.notification-message-item-container.e {
+	background: #FF6666;
+	opacity: 0.9;
+}
+/* 应用通知图标 */
+.notification-appsystem-icon {
+	width: 40px;
+	height: 40px;
+	margin: 20px 5px 10px 15px;
+	background-size: 100%;
+	position: absolute;
+	display: inline-block;
+}
+/* Sender或消息类型 */
+.notification-sender-photo {
+	width: 38px;
+	height: 40px;
+	margin: 20px 5px;
+	background-size: 100%;
+	position: absolute;
+	left: 65px;
+	display: inline-block;
+}
+/* 内容 */
+.notification-message-content-container {
+	margin: 0 330px 0 125px;
+}
+.notification-appsystem-name {
+	font-size: 16px;
+	font-weight: bold;
+	height: 38px;
+	line-height: 50px;
+}
+.notification-message-content {
+	line-height: 20px;
+	cursor: pointer;
+}
+/* 操作按钮 */
+.notification-operate-buttons {
+	text-align: right;
+	width: 220px;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	right: 110px;
+}
+.notification-operate-button {
+	padding: 5px 12px;
+	margin-right: 5px;
+	border-radius: 0;
+}
+.notification-operate-button.blue {
+	color: white;
+	background: #005CFF;
+	border: 1px solid #005CFF;
+}
+.notification-operate-button.red {
+	color: white;
+	background: red;
+	border: 1px solid red;
+}
+.notification-operate-info {
+	color: #000000;
+	max-width: 210px;
+	padding: 5px 15px;
+	border: 1px solid #F3F3F3;
+	border-radius: 5px;
+	margin-right: 5px;
+	background: #888888;
+	cursor: default;
+}
+/* 接收时间 */
+.notification-datetime {
+	text-align: center;
+	width: 80px;
+	position: absolute;
+	top: 0;
+	right: 30px;
+}
+/* 关闭 */
+.notification-operate-close {
+	width: 20px;
+	height: 20px;
+	background: url(../img/close.png);
+	position: absolute;
+	top: 30px;
+	right: 5px;
+	cursor: pointer;
+}
+.button.gray {
+	border: #DDDDDD;
+	background: #CCCCCC;
+	cursor: default;
+}
+
+/* Apply these styles only when #preview-pane has
+ been placed within the Jcrop widget */
+.jcrop-holder #preview-pane {
+	display: block;
+	position: absolute;
+	z-index: 2000;
+	top: 0;
+	right: -150px;
+	padding: 6px;
+	border: 1px rgba(0,0,0,.4) solid;
+	background-color: white;
+	-webkit-border-radius: 6px;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	-webkit-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* The Javascript code will set the aspect ratio of the crop
+ area based on the size of the thumbnail preview,
+ specified here */
+#preview-pane .preview-container {
+	width: 120px;
+	height: 120px;
+	overflow: hidden;
+	margin: 21px 30px 0px 0px;
+	display: block;
+	float: left;
+}
+.preview-container2{
+	width: 120px;
+	height: 120px;
+	overflow: hidden;
+	margin: 21px 0px 0px 30px;
+	display: block;
+	float: left;
+	border-radius: 50%;
+}
+
+
+/*上传头像对话框UI新*/
+.title{
+	margin: -25px 0px -2px -10px;
+}
+.title-tit {
+	display: block;
+	text-align: left;
+	font-size: 20px;
+	color: #fff;
+	margin-left: 20px;
+}
+.title-info {
+	display: block;
+	text-align: left;
+	font-size: 10px;
+	color: #fff;
+	margin: 10px 0px 20px 20px;
+	filter: alpha(opacity=70);
+	-moz-opacity: 0.7;
+	opacity: 0.7;
+}
+.photoSpanCls{
+	margin-top: 5px;
+	display: inline-block;
+	margin-left: 13px;
+	color: rgb(174, 174, 174);
+}
+.uploadDlgContent{
+	padding: 0 20px;
+	width: 100%;
+	height: 405px;
+	background: #fff;
+	margin: 0px 0px 0px -20px;
+}
+.uploadImgDiv{
+	width: 30%;
+	height: 100%;
+	display: inline-block;
+	text-align: center;
+	float: left;
+}
+#uploadImage{
+	display: block;
+	width: 60px;
+	height: 23px;
+	line-height: 23px;
+	margin: 34px 0px 20px 13px;
+}
+.userimgdiv{
+	width: 200px;
+	height: 200px;
+	overflow: hidden;
+	margin-left: 14px;
+}
+.preview-outer{
+	display: block;
+	/* height: 300px; */
+	width: 60%;
+	margin-left: 30px;
+	float: right;
+}
+.preview-title{
+	float: left;
+	font-size: 15px;
+	font-weight: bold;
+	display: block;
+	margin-top: 44px;
+	margin-left: 30px;
+}
+.previewPanel{
+	width: 100%;
+	float: left;
+	display: inline-block;
+	text-align: center;
+	margin-left: 30px;
+}

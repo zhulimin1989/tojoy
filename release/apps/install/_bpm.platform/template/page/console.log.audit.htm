@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 日志审计查询</title>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/log/console.log.audit.js"></script>
+		<script type="text/javascript">
+			var sid = '<#sessionId>';
+			var time = "<#time>";
+		</script>
+		<style type="text/css">
+		.transverse {
+		    width: 98%;
+		    height: 2px;
+		    margin: 5px auto;
+		    padding: 0px;
+		    background-color: #D5D5D5;
+		    overflow: hidden;
+		}
+		.awsui-form-ipt .awsui-txt{
+			padding: 0px 4px !important;
+			border: 0px;
+		}
+		.awsui-iconimg-right {
+			display: inline-block;
+			height: 28px;
+			line-height: 29px;
+			position: absolute;
+			right: 4px;
+		}
+		.iconsd{
+			margin-right: 34px;
+			position:relative;
+		}
+		.iconsd.info:before{
+			color: #2196F3;
+			position: absolute;
+			font-family: "awsui-iconfont" !important;
+			top: 1px;
+			left: 0px;
+			content: '\e635';
+			font-size: 18px;
+		}
+		.awsui-iconfont.info{
+			color: #2196F3;
+			font-size: 18px;
+		}
+		.iconsd.warn:before{
+			color: #FFC107;
+			position: absolute;
+			font-family: "awsui-iconfont" !important;
+			top: 1px;
+			left: 0px;
+			content: '\e63d';
+			font-size: 18px;
+		}
+		.awsui-iconfont.warn{
+			color: #FFC107;
+			font-size: 18px;
+		}
+		.iconsd.error:before{
+			color: red;
+			position: absolute;
+			font-family: "awsui-iconfont" !important;
+			top: 1px;
+			left: 0px;
+			content: '\e62f';
+			font-size: 18px;
+		}
+		.awsui-iconfont.error{
+			color: red;
+			font-size: 18px;
+		}
+		</style>
+	</head>
+	<body style="overflow-y: hidden; ">
+		<div id="q_area" style="min-width: 918px;">
+			<div align='center'>
+				<div style='height:10px;'></div>
+				<table style="width:96%;" border=0 cellspacing="3" cellpadding="3">
+				  	<tr>
+						<td>起始时间
+
+						</td>
+						<td style="padding-left:6px">
+						<div class="awsui-form-ipt" >
+							<input  id="startTime" style="width: 148px;padding: 0px 4px !important;border: 0px" placeholder="请选择日期" class="awsui-datepicker awsui-txt txt">
+							<span class="awsui-iconfont awsui-iconimg-right">&#59047;</span>
+						</div></td>
+						<td>结束时间
+
+						</td>
+						<td style="padding-left:6px"><div class="awsui-form-ipt">
+							<input  id="endTime" style="width: 148px;padding: 0px 4px !important;border: 0px" placeholder="请选择日期" class="awsui-datepicker awsui-txt txt">
+							<span class="awsui-iconfont awsui-iconimg-right">&#59047;</span>
+						</div></td>
+					  	<!--<td align="left" noWrap>操作时间</td>-->
+					  	<!--<td style="padding-left:6px">-->
+							<!--<div id="time"></div>-->
+						  	<!--&lt;!&ndash;<select id="time" onchange="doQuery();" class="awsui-select" nofit="true">&ndash;&gt;-->
+						  		<!--&lt;!&ndash;<option value=''>全部</option>&ndash;&gt;-->
+						  		<!--&lt;!&ndash;<option value='1'>今天</option>&ndash;&gt;-->
+								<!--&lt;!&ndash;<option value='2' selected>近三天内</option>&ndash;&gt;-->
+						  		<!--&lt;!&ndash;<option value='3'>近一周内</option>&ndash;&gt;-->
+						  		<!--&lt;!&ndash;<option value='4'>近一个月内</option>&ndash;&gt;-->
+						  		<!--&lt;!&ndash;<option value='5'>近六个月内</option>&ndash;&gt;-->
+						  	<!--&lt;!&ndash;</select>&ndash;&gt;-->
+					  	<!--</td>-->
+			  		  	<td align="left" noWrap>日志类型</td>
+					  	<td style="padding-left:6px">
+							<select id='catalog' onchange='changeTypeV(this);' style="width:150px;" class='awsui-select' nofit="true">
+						  		<#catalog>
+							</select>
+					  	</td>
+					  	<td align="left">信息包含</td><td style="padding-left:6px">
+						<div class="awsui-form-ipt">
+							<input type='text' id="info" class="awsui-txt">
+							<span class="awsui-iconfont awsui-iconimg-right awsui-removeIcon">&#58927;</span>
+						</div>
+						</td>
+				  	</tr>
+				  	<tr>
+				  	  	<td align="left">主体</td>
+					  	<td style="padding-left:6px;">
+					  		<input type='text' id="user" name='user' class="awsui-txt">
+						</td>
+					  	<td align="left">客体包含</td>
+					  	<td style="padding-left:6px">
+							<div class="awsui-form-ipt">
+								<input type='text' id="auditobj" class="awsui-txt">
+								<span class="awsui-iconfont awsui-iconimg-right awsui-removeIcon">&#58927;</span>
+							</div>
+							</td>
+						<td align="left">地点</td>
+					  	<td style="padding-left:6px">
+							<div class="awsui-form-ipt">
+								<input type='text' id="ip" class="awsui-txt">
+								<span class="awsui-iconfont awsui-iconimg-right awsui-removeIcon">&#58927;</span>
+							</div>
+						</td>
+						<td align="left">级别</td>
+						<td style="padding-left:6px;vertical-align:middle;">
+							<input id='lchk0' type='checkbox' class="awsui-checkbox" value='5'>
+							<label title='普通级别日志' for="lchk0"   class=" iconsd info"></label>
+							<input id='lchk1' type='checkbox' class="awsui-checkbox" value='7'>
+							<label title='警告级别日志' for="lchk1" class=" iconsd warn"></label>
+							<input id='lchk2' type='checkbox' class="awsui-checkbox" value='9'>
+							<label title='错误级别日志' for="lchk2" id="firefoxmarginleft" style="margin-right: 0;margin-left: 4px;" class=" iconsd error"></label>
+						</td>
+				</tr>
+				  	<tr>
+
+						<td COLSPAN ="8" style="text-align: center">
+							<input type='button' id="qbt" class='button green' value="查询" onclick="doQuery();">
+							<input type='button'  class='button' value="导出" onclick="exportData();">
+							<#showCartogramBtn>
+							<span style="display: inline-block;position: relative;left: 15px;top: 2px;">请定期查看日志空间，并导出备份！</span>
+						</td>
+				  	</tr>
+			  	</table>
+			  </div>
+		</div>
+		<div id="right" style='width:100%'>
+		<div style="padding-left: 15px;">
+			<div id="audit_grid"></div>
+		</div>
+	</div>
+		<#sid>
+		<input type=hidden name=cmd>
+		<input type=hidden name='audittype' id='audittype'>
+		<div style='display:none;'>
+			<iframe id='downFileFrame' name='downFileFrame' src='' width='100%' height='100%'></iframe>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>隶属帐户</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.user.js"></script>
+<script type="text/javascript">
+var isSuperMaster = <#isSuperMaster>;
+var isnull = <#isnull>;
+</script>
+	<style>
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class='awsui-toolbar fixed' style="position:fixed;">
+		<span class="awsui-iconfont refreshbtn" id="btnRefresh" >&#58999;</span>
+		<div class="awsui-btn-group" style="display:<#readonly_display>">
+			<button id="btnAdd" type="button" class="awsui-btn awsui-btn-blue">分配到组织</button>
+			<button id="btnDelete" type="button" class="awsui-btn awsui-btn-danger" >移走</button>
+		</div>
+		<div class="awsui-btn-group" style="display:<#readonly_display>">
+			<button id="btnSelectAll" type="button" class="awsui-btn">全选</button>
+			<button id="btnSelectNone" type="button" class="awsui-btn">全不选</button>
+		</div>
+
+		<span style="display:none"><input type="text" name="JOINUSER_ADDR" id="JOINUSER_ADDR"/></span>
+	</div>
+	<table class="awsui-ux" >
+		<tr>
+			<td  valign="top"><#security></td>
+		</tr>
+	</table>
+	<div class="awsui-message-page" style="display:none;height:130px;position: absolute;top:50%;margin-top: -65px;" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content"></span>
+			<span class="title">无数据</span>
+		</div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=securityList>
+	<input type=hidden name=groupId value='<#groupId>'>
+	<input type=hidden name=groupstyle value=0>
+	<input type=hidden name=groupstylevalue value="">
+	<input type=hidden name=mail_target value="">
+	<input type=hidden name=mail_user value="">
+</form>
+</body>
+</html>

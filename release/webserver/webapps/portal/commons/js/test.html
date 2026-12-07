@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head lang="zh-cmn-Hans">
+    <meta charset="UTF-8">
+    <title>DSBridge Test</title>
+    <meta name="renderer" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=0.5,user-scalable=no"/>
+    <!--require dsbridge init js-->
+    <script src="aws.mobile.jsapi.js"> </script>
+<!--     <script src="https://cdn.jsdelivr.net/npm/dsbridge/dist/dsbridge.js"> </script> -->
+</head>
+<style>
+    .btn {
+        text-align: center;
+        background: #eee;
+        color: #000;
+        padding: 20px;
+        margin: 30px;
+        font-size: 24px;
+        border-radius: 4px;
+        box-shadow: 4px 2px 10px #999;
+    }
+
+    .btn:active {
+        opacity: .7;
+        box-shadow: 4px 2px 10px #555;
+    }
+
+</style>
+<body>
+<div class="btn" onclick="hideTitle()">隐藏title</div>
+<div class="btn" onclick="showTitle()">显示title</div>
+<div class="btn" onclick="hideMenu()">隐藏菜单</div>
+<div class="btn" onclick="showMenu()">显示菜单</div>
+<div class="btn" onclick="closeWebview()">关闭页面</div>
+<div class="btn" onclick="openProcess()">打开流程中心</div>
+<div class="btn" onclick="openCanledar()">打开日程</div>
+<div class="btn" onclick="openAppDetail()">打开日程详情</div>
+<div class="btn" onclick="editDoc()">编辑文档</div>
+<div class="btn" onclick="openWebview()">打开新窗口</div>
+<div class="btn" onclick="openWebviewPost()">Post打开新窗口</div>
+<div class="btn" onclick="setTitle()">修改title</div>
+<div class="btn" onclick="setTitleColor()">修改title颜色</div>
+<div class="btn" onclick="setCanGoback({canGoback:true})">设置允许浏览器后退</div>
+<div class="btn" onclick="setCanGoback({canGoback:false})">设置不允许浏览器后退</div>
+<div class="btn" onclick="loadUrl()">页面跳转</div>
+
+<div class="btn" onclick="setPortrait()">竖屏模式</div>
+<div class="btn" onclick="setLandscape()">横屏模式</div>
+<!-- <div class="btn" onclick="getSignInfo()">getSignInfo</div>
+<div class="btn" onclick="getAuthUserInfo()">getAuthUserInfo</div>
+<div class="btn" onclick="getSignToken()">getSignToken</div>
+<div class="btn" onclick="geCertInfo()">geCertInfo</div> -->
+<div class="btn" onclick="chooseImageAlbum()">相册4</div>
+<div class="btn" onclick="chooseImage()">拍照相册6</div>
+<div class="btn" onclick="chooseImageNotSave()">拍照相册不保存</div>
+<div class="btn" onclick="chooseImageCamera()">拍照保存3</div>
+<div class="btn" onclick="chooseImageCameraNotSave()">拍照不保存</div>
+
+<div class="btn" onclick="isRegisterFace()">是否支持人脸识别</div>
+<div class="btn" onclick="registerFace()">调用人脸采集</div>
+<div class="btn" onclick="verifyFace()">调用人脸识别</div>
+
+<div class="btn" onclick="getDeviceId()">getDeviceId</div>
+<div class="btn" onclick="addEventListener2()">Add EventListener</div>
+
+
+<div class="btn" onclick="setNFCContent()">set NFC</div>
+<div class="btn" onclick="getNFCContent()">get NFC</div>
+
+
+
+<div class="btn" onclick="callSyn()">Synchronous call</div>
+<div class="btn" onclick="callAsyn()">Asynchronous call</div>
+<div class="btn" onclick="callSynSwift()">Syn call (swift)</div>
+<div class="btn" onclick="callAsynSwift()">Async call(swift)</div>
+<div class="btn" onclick="callNoArgSyn()">Sync call without argument</div>
+<div class="btn" onclick="callNoArgAsyn()">Async call without argument</div>
+<div class="btn" onclick="echoSyn()">echo.syn</div>
+<div class="btn" onclick="echoAsyn()">echo.asyn</div>
+<div class="btn" onclick="callAsyn_()">Stress test，2K times consecutive asynchronous API calls</div>
+<div class="btn" onclick="callNever()">Never call because without @JavascriptInterface
+    annotation<br/>( This test is
+    just for Android ,should be ignored in IOS )
+</div>
+<div class="btn" onclick="callProgress()">call progress <span id='progress'></span></div>
+<div class="btn" onclick="hasNativeMethod('xx')">hasNativeMethod("xx")</div>
+<div class="btn" onclick="hasNativeMethod('testSyn')">hasNativeMethod("testSyn")</div>
+
+<script>
+
+function testCallBack()
+{
+	return 123;
+}
+
+var server = "http://test.bpmon.com:8088/portal/r/uf?appId=com.actionsoft.apps.process.test&sid=18d2943b-62b5-4121-822e-8d8719dffeec&groupValue=%7B%22boItemName%22:%22PINGBAN%22,%22processInstId%22:%22e5269d5f-83ba-4969-984f-e47cb6039193%22,%22taskInstId%22:%22ce74da5a-fe9b-4f44-b24b-34f6a25ff67a%22,%22boId%22:%2239cf7396-2a94-4fe5-b262-ff9134559d0b%22,%22boDefId%22:%22239b0104-1b48-4e6b-8b8f-c69d21274648%22%7D&fileValue=PINGBAN&repositoryName=!form-ui-file-&extParam=";
+
+function chooseImageAlbum(){
+	
+	 var invoiceMobileAppParams = {
+             success: function (v){
+            	 alert("success");
+         		alert(v);
+         	 },
+             fail: function (v){
+            	 alert("fail");
+         		alert(v);
+         	 },
+             count: 4,
+             sizeType: ['original'],
+             sourceType: ['album'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+	 awsJSApi.chooseImage(invoiceMobileAppParams)
+
+	
+}
+//是否采集了人脸识别
+function isRegisterFace(){
+	awsJSApi.isRegisterFace({callback:function (v){
+		alert(v);
+	}});
+
+}
+//采集人脸数据
+function registerFace(){
+	awsJSApi.registerFace({
+        success: function (v){
+          	 alert("success");
+       		alert(JSON.stringify(v));
+       	 },
+           fail: function (v){
+          	 alert("fail");
+       		alert(JSON.stringify(v));
+       	 },
+       });
+}
+//人脸识别验证
+function verifyFace(){
+	
+	 awsJSApi.verifyFace({
+            success: function (v){
+           	 alert("success");
+        		alert(JSON.stringify(v));
+        	 },
+            fail: function (v){
+           	 alert("fail");
+        		alert(JSON.stringify(v));
+        	 },
+        });
+
+}
+
+function chooseImage(){
+	 var invoiceMobileAppParams = {
+             success: function (v){
+            	 alert("success");
+         		alert(v);
+         	 },
+             fail: function (v){
+            	 alert("fail");
+         		alert(v);
+         	 },
+             count: 6,
+             sizeType: ['original'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+	 awsJSApi.chooseImage(invoiceMobileAppParams)
+
+}
+
+function chooseImageNotSave(){
+	 var invoiceMobileAppParams = {
+             success: function (v){
+            	 alert("success");
+         		alert(v);
+         	 },
+             fail: function (v){
+            	 alert("fail");
+         		alert(v);
+         	 },
+             count: 9,
+             sizeType: ['original'],
+             sourceType: ['album', 'camera'],
+             isSaveToAlbum: 0, 
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+	 awsJSApi.chooseImage(invoiceMobileAppParams)
+
+}
+
+function chooseImageCamera(){
+	 var invoiceMobileAppParams = {
+             success: function (v){
+            	 alert("success");
+         		alert(v);
+         	 },
+             fail: function (v){
+            	 alert("fail");
+         		alert(v);
+         	 },
+             count: 3,
+             sizeType: ['original'],
+             sourceType: ['camera'],
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+	 awsJSApi.chooseImage(invoiceMobileAppParams)
+}
+
+function chooseImageCameraNotSave(){
+	 var invoiceMobileAppParams = {
+             success: function (v){
+            	 alert("success");
+         		alert(v);
+         	 },
+             fail: function (v){
+            	 alert("fail");
+         		alert(v);
+         	 },
+             count: 9,
+             sizeType: ['original'],
+             sourceType: ['camera'],
+             isSaveToAlbum: 0,
+             SERVER: server
+             // timeWaterFlag: config.timeWaterFlag,//是否添加时间水印
+             // sizeLimit: parseInt(fileMaxSize) * 1024 * 1024,//文件大小
+             // timeLimit: config.timeLimit,//时间限制
+         };
+	 awsJSApi.chooseImage(invoiceMobileAppParams)
+}
+
+function hideTitle()
+{
+	alert("a");
+	awsJSApi.hideTitle();
+}
+
+function loadUrl(){
+	window.location.href="https://www.baidu.com";
+}
+
+function showTitle()
+{
+	alert("a");
+	awsJSApi.showTitle();
+}
+
+function hideMenu()
+{
+	alert("b");
+	awsJSApi.hideMenu();
+}
+
+function showMenu()
+{
+	alert("c");
+	awsJSApi.showMenu();
+}
+
+function closeWebview()
+{
+	alert("d");
+	awsJSApi.closeCurrentWebview();
+}
+
+
+function openProcess()
+{
+	alert("f");
+	awsJSApi.openProcessCenter();
+}
+
+function openCanledar()
+{
+	alert("g");
+	awsJSApi.openCanledar();
+}
+
+function openAppDetail()
+{
+	alert("h");
+	awsJSApi.openCanledarDetail({scheduleId:"0023266a-f576-4141-a0a8-805613678b7b"});
+}
+
+
+
+function openWebviewPost(){
+	alert("openWebviewPost");
+	var args = 
+	{
+		sid:"f281079e-4b92-46f7-84a1-f53c03613aeb",
+		cmd:"CLIENT_BPM_FORM_MAIN_PAGE_OPEN",
+		processInstId:"7377c37e-8350-48d2-8f46-d2960b76ccd5",
+		openState:1,
+		taskInstId:"211bcc11-52c3-43dd-9727-662e3d2112d2",
+		formDefId:"aa2c3590-ad1b-45d1-bd84-cc31f7ef8d10",
+		boId:"fb9c32a7-0b36-4a69-8050-7f7de855f297",
+		lang:"cn",
+		displayToolbar:true
+	};
+	awsJSApi.openWebviewPost({url:"http://test.bpmon.com:8088/portal/r/w", params:args, canGoback:true});
+}
+
+function openWebview(){
+	alert("openWebview");
+	awsJSApi.openWebview({url:"http://test.bpmon.com:8088/portal/commons/js/test2.html?v=5"});
+}
+
+function setTitle(){
+	awsJSApi.setTitle({title:"修改标题成功"});
+}
+//横屏
+function setLandscape(){
+	awsJSApi.setOrientation({orientation:"landscape"});
+}
+//竖屏
+function setPortrait(){
+	awsJSApi.setOrientation({orientation:"portrait"});
+}
+
+function setTitleColor(){
+	
+	awsJSApi.setTitleColor({backgroundColor:"#111111",titleColor:"#CC0033",backButtonColor:"#CC0033",closeButtonColor:"#666666"});
+}
+
+function setCanGoback(args){
+	awsJSApi.setCanGoback(args);
+}
+
+function getDeviceId(){
+	awsJSApi.getDeviceId({callback:function (v){
+		alert(v);
+	}});
+}
+
+function addEventListener2(){
+	awsJSApi.addEventListener({eventName:"closeWebview",callback:function (v){
+		alert("close webview");
+	}});
+}
+
+function setNFCContent(){
+	awsJSApi.setNFCContent({id:"04:93:D3:82:D7:38:80", content:"content33333", callback:function (v){
+		alert(v);
+	}});
+}
+
+function getNFCContent(){
+	awsJSApi.getNFCContent({callback:function (v){
+		alert(v);
+	}});
+}
+
+
+    function callSyn() {
+      alert(dsBridge.call("testSyn", "Hello"))
+    }
+
+    function callAsyn() {
+        dsBridge.call("testAsyn","hello", function (v) {
+            alert(v)
+        })
+    }
+
+function callSynSwift() {
+    alert(dsBridge.call("swift.testSyn", "hello"))
+}
+
+function callAsynSwift() {
+    dsBridge.call("swift.testAsyn","hello", function (v) {
+                  alert(v)
+                  })
+}
+
+    function callAsyn_() {
+        for (var i = 0; i < 2000; i++) {
+            dsBridge.call("testAsyn",  "js+" + i, function (v) {
+                if (v == "js+1999 [ asyn call]") {
+                    alert("All tasks completed!")
+                }
+            })
+        }
+    }
+
+    function callNoArgSyn() {
+        alert(dsBridge.call("testNoArgSyn"));
+    }
+
+    function callNoArgAsyn() {
+        dsBridge.call("testNoArgAsyn", function (v) {
+            alert(v)
+        });
+    }
+
+    function callNever() {
+        alert(dsBridge.call("testNever", {msg: "testSyn"}))
+    }
+
+    function echoSyn() {
+        // call function with namespace
+        var ret=dsBridge.call("echo.syn",{msg:" I am echoSyn call", tag:1});
+        alert(JSON.stringify(ret))
+    }
+
+    function echoAsyn() {
+        // call function with namespace
+        dsBridge.call("echo.asyn",{msg:" I am echoAsyn call",tag:2},function (ret) {
+            alert(JSON.stringify(ret));
+        })
+    }
+
+    function callProgress() {
+        dsBridge.call("callProgress", function (value) {
+            if(value==0) value="";
+            document.getElementById("progress").innerText = value
+        })
+    }
+
+    function hasNativeMethod(name) {
+        alert(dsBridge.hasNativeMethod(name))
+    }
+
+
+    dsBridge.register('addValue', function (r, l) {
+        return r + l;
+    })
+
+    dsBridge.registerAsyn('append', function (arg1, arg2, arg3, responseCallback) {
+        responseCallback(arg1 + " " + arg2 + " " + arg3);
+    })
+
+    dsBridge.registerAsyn('startTimer', function (responseCallback) {
+        var t = 0;
+        var timer = setInterval(function () {
+            if (t == 5) {
+                responseCallback(t)
+                clearInterval(timer)
+            } else {
+                // if the 2nd argument is false,  the java callback handler will be not removed!
+                responseCallback(t++, false)
+            }
+        }, 1000)
+
+    })
+
+    // namespace test for syn functions
+    dsBridge.register("syn", {
+        tag: "syn",
+        addValue:function (r,l) {
+            return r+l;
+        },
+        getInfo: function () {
+            return {tag: this.tag, value:8}
+        }
+    })
+
+    // namespace test for asyn functions
+    dsBridge.registerAsyn("asyn", {
+        tag: "asyn",
+        addValue:function (r,l, responseCallback) {
+            responseCallback(r+l);
+        },
+        getInfo: function (responseCallback) {
+            responseCallback({tag: this.tag, value:8})
+        }
+    })
+
+</script>
+</body>
+</html>

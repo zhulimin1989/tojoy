@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>系统通知列表编辑页面</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script src="../commons/js/awsui.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/systemnotification/console.common.addons.systemnotification.edit.css">
+	<script src="../apps/_bpm.platform/js/systemnotification/console.common.addons.systemnotification.edit.js"></script>
+	<script>
+		var 新建通知列表 = "<I18N#新建通知列表>";
+		var 手机号码 = "<I18N#手机号码>";
+		var 邮件地址 = "<I18N#邮件地址>";
+		var 微信账户 = "<I18N#微信账户>";
+		var 钉钉账户 = "<I18N#钉钉账户>";
+		var 飞书账户 = "<I18N#飞书账户>";
+		var 添加手机号码 = "<I18N#添加手机号码>";
+		var 添加邮件地址 = "<I18N#添加邮件地址>";
+		var 绑定微信账户 = "<I18N#绑定微信账户>";
+		var 绑定钉钉账户 = "<I18N#绑定钉钉账户>";
+		var 绑定飞书账户 = "<I18N#绑定飞书账户>";
+
+		var 请输入备注信息 = "<I18N#请输入备注信息>";
+		var 请输入手机号码 = "<I18N#请输入手机号码>";
+		var 请输入邮件地址 = "<I18N#请输入邮件地址>";
+		var 请输入微信账户 = "<I18N#请输入微信账户>";
+		var 请输入钉钉账户 = "<I18N#请输入钉钉账户>";
+		var 请输入飞书账户 = "<I18N#请输入飞书账户>";
+
+		var 手机号码格式不正确 = "<I18N#手机号码格式不正确>";
+		var 外网邮件格式不正确 = "<I18N#外网邮件格式不正确>";
+		var 手机号码不允许为空 = "<I18N#[手机号码]不允许为空>";
+		var 外网邮箱不允许为空 = "<I18N#[外网邮箱]不允许为空>";
+		var 支持手机短信提醒 = "<I18N#支持手机短信提醒,需正常启用>";
+		var 支持邮件提醒 = "<I18N#支持邮件提醒,需正常启用>";
+		var 支持微信提醒 = "<I18N#支持微信提醒,需正常启用>";
+		var 支持钉钉提醒 = "<I18N#支持钉钉提醒,需正常启用>";
+		var 微信账户不允许为空= "<I18N#微信账户不允许为空>";
+		var 钉钉账户不允许为空= "<I18N#钉钉账户不允许为空>";
+		var 飞书账户不允许为空= "<I18N#飞书账户不允许为空>";
+		var 通知列表名称不允许为空= "<I18N#通知列表名称不允许为空>";
+		var 保存成功= "<I18N#保存成功>";
+		var 请先保存数据= "<I18N#请先保存数据>";
+		var 正在测试= "<I18N#正在测试>";
+		var 服务未开启 = "<I18N#服务未开启>";
+		var 服务已开启 = "<I18N#服务已开启>";
+		var 无 = "<I18N#无>";
+
+	</script>
+</head>
+<body>
+	<div class="sysnotice_edit_container">
+		<input id="groupId" value="<#groupId>" type="hidden"/>
+		<!--名称-->
+		<div class="sysnotice_groupname">
+			<div class="sysnotice_groupname_"><I18N#名称></div>
+			<div class="sysnotice_groupname_txt">
+				<span class="required" style="height: 25px;width:0px;"></span>
+				<input id="groupName" type="text" class="awsui-input" placeholder="<I18N#请输入名称>">
+			</div>
+		</div>
+		<!--手机列表-->
+		<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text"><I18N#手机列表></div>
+				<div class="sysnotice_topcontainer_remark awsui-text"><I18N#支持手机短信提醒>"<a href="https://www.awsappstore.com/apps/detail/com.actionsoft.apps.addons.sms" target="_blank"><I18N#短信通知></a>"<I18N#应用></div>
+				<div class="sysnotice_topcontainer_start sms" appName="sms"></div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_smslist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_sms">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i><I18N#添加手机号码>
+			</div>
+		</div>
+		<!--邮件列表-->
+		<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text"><I18N#邮件列表></div>
+				<div class="sysnotice_topcontainer_remark awsui-text"><I18N#支持邮件提醒>"<a href="https://www.awsappstore.com/apps/detail/com.actionsoft.apps.addons.mail" target="_blank"><I18N#邮件通知></a>"<I18N#应用></div>
+				<div class="sysnotice_topcontainer_start mail" appName="mail"></div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_maillist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_mail">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i><I18N#添加邮件地址>
+			</div>
+		</div>
+		<!--微信列表-->
+		<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text"><I18N#微信列表></div>
+				<div class="sysnotice_topcontainer_remark awsui-text"><I18N#支持微信提醒>"<a href="https://www.awsappstore.com/apps/detail/com.actionsoft.apps.wechat" target="_blank"><I18N#企业微信集成></a>"<I18N#应用></div>
+				<div class="sysnotice_topcontainer_start wechat" appName="wechat"></div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_wechatlist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_wechat">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i><I18N#绑定企业微信账户>
+			</div>
+		</div>
+		<!--钉钉列表-->
+		<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text"><I18N#钉钉列表></div>
+				<div class="sysnotice_topcontainer_remark awsui-text"><I18N#支持钉钉提醒>"<a href="https://www.awsappstore.com/apps/detail/com.actionsoft.apps.dingding" target="_blank"><I18N#钉钉集成></a>"<I18N#应用></div>
+				<div class="sysnotice_topcontainer_start ding" appName="ding"></div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_dinglist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_ding">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i><I18N#绑定钉钉账户>
+			</div>
+		</div>
+		<!--飞书列表-->
+		<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text"><I18N#飞书列表></div>
+				<div class="sysnotice_topcontainer_remark awsui-text"><I18N#支持飞书提醒>"<a href="https://www.awsappstore.com/apps/detail/com.actionsoft.apps.feishu.open" target="_blank"><I18N#飞书集成></a>"<I18N#应用></div>
+				<div class="sysnotice_topcontainer_start feishu" appName="feishu"></div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_feishulist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_feishu">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i><I18N#绑定飞书账户>
+			</div>
+		</div>
+
+		<!--Webhook列表-->
+		<!--<div class="sysnotice_list_panel">
+			<div class="sysnotice_list_topcontainer">
+				<div class="sysnotice_topcontainer_title awsui-text" style="width: 91px;">Webhook列表</div>
+				<div class="sysnotice_topcontainer_remark awsui-text">支持Webhook提醒,需正常启用"<a href="#">Webhook</a>"应用</div>
+				<div class="sysnotice_topcontainer_start awsui-text"><i class="awsui-iconfont stop">&#59164;</i>服务未启动</div>
+			</div>
+			<div class="sysnotice_list_content_container" id="sysnotice_webhooklist"></div>
+			<div class="sysnotice_add" id="sysnotice_add_webhook">
+				<i class="awsui-iconfont" style="font-size: 12px;margin-right: 5px;">&#58915;</i>添加Webhook地址
+			</div>
+		</div>-->
+	</div>
+	<div class="sysnotice_btns_container">
+		<button id="canelBtn" onclick="canelEvent();" type="button" class="awsui-btn"  style="float:right;"><I18N#取消></button>
+		<button id="saveAllData" onclick="saveAllData();" type="button" class="awsui-btn awsui-btn-blue" style="float:right;"><I18N#保存></button>
+		<div class="awsui-btn-group" style="margin-left: 10px;">
+			<button type="button" class="awsui-btn" onclick="testServerConnection();"><I18N#测试一下></button>
+		</div>
+	</div>
+
+	<div title="<I18N#添加>" class="awsui-size-x-large awsui-hide" id="sysnotice_add_itemdlg">
+		<div class="awsui-container-fluid" style="    margin-top: 15px;">
+			<div class="awsui-row">
+				<div id="sysnotice_add_type" class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text"><I18N#名称></div>
+				<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+					<span class="required" style="height: 25px;width:0px;"></span>
+					<input id="sysnotice_item_account" type="text" class="awsui-input" placeholder="请输入账户/地址">
+					<input id="sysnotice_item_account_address" type="text" class="awsui-input" placeholder="请输入账户/地址">
+				</div>
+			</div>
+			<div class="awsui-row">
+				<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text"><I18N#备注></div>
+				<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+					<input id="sysnotice_item_remark" type="text" class="awsui-input" placeholder="<I18N#请输入备注信息>">
+				</div>
+			</div>
+		</div>
+	</div>
+<input id="sid" type="hidden" value = "<#sid>"/>
+<div id="dataJson" style="display: none;"><#jsonStr></div>
+<div id="isActiveJson" style="display: none;"><#isActiveJson></div>
+</body>
+</html>

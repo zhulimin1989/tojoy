@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+ var 提示 = "<I18N#提示>";
+ var 确认要移走这个权限吗 = "<I18N#确定要移走这个权限吗？>";
+ var aws_portal_请填写检索信息 = "<I18N#请填写检索信息>";
+ var aws_portal_请首先在目录树中勾选要授权的对象再点击此按钮 = "<I18N#请首先在目录树中勾选要授权的对象再点击此按钮>";
+ var aws_portal_请选择角色 = "<I18N#请选择角色>";
+ var aws_portal_请选择角色岗位 = "<I18N#请选择角色岗位>";
+ var datas = <#treeList>;
+ var roleDatas = <#roleTreeDatas>;
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.orgrole.js"></script>
+<style type="text/css">
+.active {	background-color: #eaecee;color: #005a9e;font-weight: bold;}
+.groupStyle:hover { background-color: #DCDCDC;}
+.groupStyle {  text-align: center;height: 40px;line-height: 40px;  padding-top: 5px;cursor: pointer; color: #666666;border-bottom-width: 1px;border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204);}
+.group{border-left-width: 1px;border-left-style: solid; border-left-color: rgb(204, 204, 204);border-right-width: 1px;border-right-style: solid; border-right-color: rgb(204, 204, 204)}
+</style>
+<title>权限</title></head>
+<body style="background:#FFF;overflow-x:hidden;">
+<form action="./w" method="post" name="frmMain">
+<table width="100%" border="0" cellpadding=3 cellspacing=0 style='padding-left:12px;padding-right:12px;table-layout: fixed;'>
+     <tr>
+       <td id="securityOpt" height="25" colspan="2">
+       	    <table border="0" cellpadding=0 cellspacing=0 width="100%">
+       	    	<tr>
+       	    		<td style='white-space: nowrap;width: 100%;'><input type="text" class="txt" onkeypress="if(event.keyCode==13){return false;}" style='width:290px;height:16px;' name="search" id="buttonedit" placeholder='<I18N#模糊检索>' value='<#search>'></td>
+					<td style='white-space: nowrap;width: 100%;'> <#companyList></td>
+				</tr>
+       	    </table>       		
+       </td>	   
+     </tr>
+     <tr>
+		<td style="width:50%;vertical-align: top;">
+			<div style="color:#808080;font-size: 14px;margin-bottom:4px;">选择组织</div>
+			<ul id="AWSAddressTreeDiv" style="overflow-y:hidden;"></ul>
+		</td>
+		<td style="width:50%;vertical-align: top;">
+			<div style="color:#808080;font-size: 14px;margin-bottom:4px;"><I18N#选择角色岗位></div>
+			<ul id="ROLETree" style="overflow-y:hidden;"></ul>
+		</td>
+	</tr>	
+</table>
+
+<input type=hidden name=cmd value=""> 
+<input type=hidden name=invoke value="Console">
+<#sid>
+
+</form>
+</body>
+</html>

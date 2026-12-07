@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><I18N#查看角色关联情况></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var pageNow = <#pageNow>;
+var isLast = <#isLast>;
+function gotoPage(p,isRes){
+	pageNow = isRes ? 1 : (pageNow+p);
+	var params = {
+		cmd : "CONSOLE_M_ORG_DEPT_VIEWROLEINFOAJAX",
+		sid : sessionId,
+		deptId : $("#deptId").val(),
+		toPage : pageNow,
+		filter : filterVal
+	}
+	var aj = {
+		type : "POST",
+		url : "./jd",
+		data : params,
+		dataType : "json",
+		alert : false,
+		success : function(r) {
+			if (r.result == "ok") {
+				if(r.data.html==''){
+					// $("#htmlcon").html("<tr><td colspan='2'><div class=\"apps-no-record\">暂无数据</div></td></tr>");
+					$("#htmlcon").html("");
+					$(document.body).children(".awsui-message-page").remove();
+					var html = $('<div class="awsui-message-page" style="height: 50%;">'+
+						'<div class="content">'+
+						'<span class="icon" message-type="no_content"></span>'+
+						'<span class="title">暂无数据</span>'+
+						'</div>'+
+						'</div>');
+					$(document.body).append(html);
+
+					awsuiMessagePage();
+				}else{
+					$("#htmlcon").html(r.data.html);
+					$(document.body).children(".awsui-message-page").remove();
+				}
+				pageNow = r.data.pageNow;
+				isLast = r.data.isLast;
+				hideBtn();
+			}
+		}
+	}
+	awsui.ajax.request(aj);
+}
+function hideBtn(){
+	if(pageNow < 2){
+		$("#pre").hide();
+	}else{
+		$("#pre").show();
+	}
+	if(isLast){
+		$("#next").hide();
+	}else{
+		$("#next").show();
+	}
+}
+var filterVal = "";
+$(document).ready(function(){
+	$("#filter").buttonedit({
+		onClick : function() {
+			filterVal = $("#filter").val();
+			gotoPage(1,true);
+		}
+	});
+	$("#filter").on("keydown",function(evt){
+        	var curKey = evt.which;
+			if(curKey == 13){
+				filterVal = $("#filter").val();
+				gotoPage(1,true);
+			}
+	});
+	hideBtn();
+})
+</script>
+<style>
+	#list td{
+		padding:5px;
+	}
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+<table class="awsui-ux" style="padding: 0px 0px;">
+				<tbody>
+					<tr>
+						<td style="text-align: right;">
+							<input id="filter" style="width:516px;" class="awsui-textbox awsui-buttonedit" type="text" placeholder="<I18N#根据角色名称模糊查询>" />
+						</td>
+					</tr>
+				</tbody>
+</table>
+<table id="htmlt" class="awsui-ux" style="padding: 0px 0px;margin-top:2px;">
+					<tr>
+						<td>
+						<table id="list" class="table table-bordered">
+							<tr>
+								<th width="13%"><I18N#序号></th>
+								<th width="87%" nowrap="nowrap"><I18N#角色名称></th>
+							</tr>
+							<tbody id="htmlcon">
+								<#html>
+							<tbody id="htmlcon">
+						</table>
+						</td>
+					</tr>
+</table>
+<table class="awsui-ux" style="padding: 0px 0px;">
+				<tbody>
+					<tr>
+						<td>
+							<button id = "next" style="float:right;margin: 0px 0px 0px 10px;" type="button"  class="button"  onclick="gotoPage(1)"><I18N#下一页></button>
+							<button id = "pre" style="float:right;margin-right:0px;" type="button"  class="button" onclick="gotoPage(-1)"><I18N#上一页></button>
+						</td>
+					</tr>
+				</tbody>
+</table>
+	<#sid>
+	<input type="hidden" id="deptId" value= "<#deptId>"/>
+</form>
+	<#noDataHtml>
+</body>
+</html>

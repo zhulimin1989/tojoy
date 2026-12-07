@@ -1,0 +1,55 @@
+<!-- 事件触发器 -->
+<div id="toolbar-event" class="toolbar-items-container" style="display:none; overflow:auto;">
+	<form action="./w" method="post" name="frmMain6" id="frmMain6">
+		<!--事件触发器页面改版 20190903 start-->
+		<div class="console-content view-tab">
+			<div class="console-main">
+				<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+									<span class="console-type">
+										<I18N#事件类型>
+									</span>
+					<span class="awsui-input-wrapper">
+										<select id="rtType" name='rtType' style="width: 100%;"><#rtType></select>
+									</span>
+				</div>
+			</div>
+			<div class="console-main">
+				<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-top: 10px;margin-right:20px;">
+					<span class="console-type">
+						Java<I18N#类名>
+					</span>
+					<!--Bug #54140 firefox 数据视图 事件 红星位置错了-->
+					<span style="width:2px;"></span>
+					<span class="required"><select id="className" name='className' style="width: 100%;" ></select></span>
+				</div>
+			</div>
+		</div>
+		<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="validateRT('frmMain6');return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+		<div>
+			<table  id="rtListTable" style="border-collapse:separate; border-spacing:0px;" cellspacing="0" cellpadding="0" width="100%">
+				<tr>
+					<td>
+						<#classInfo>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<div class="noViewContent" style="width: 100%; height: 223px;display: none;">
+			<div class="awsui-message-page">
+				<div class="content">
+					<span class="icon" message-type="no_data" width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无事件</span>
+				</div>
+			</div>
+
+		</div>
+		<!--事件触发器页面改版 20190903 end-->
+		<#sid>
+		<input type="hidden" id="cmd" name="cmd" value="">
+		<input type="hidden" id="processDefId" name="processDefId" value="<#processDefId>"/>
+		<input type="hidden" id="elementId" name="elementId" value="<#elementId>"/>
+		<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+	</form>
+</div>

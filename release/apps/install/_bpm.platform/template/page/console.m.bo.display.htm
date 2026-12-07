@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.bo.display.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.display.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var boDefId = "<#boDefId>";
+var mapId = "<#mapId>";
+var metaDataTitle = "<#metaDataTitle>";
+var url = "<#url>";
+var componentId="<#componentId>";
+var source="<#source>";
+var prefix="<#prefix>";
+var suffix="<#suffix>";
+var formulaLabelMap = <#formulaLabelMap>;
+	var boExpressKeywords = <#boExpressKeywords>;
+</script>
+<style type="text/css">
+.awsui-layout-right{border:0}
+.awsui-layout-left{border:0}
+.awsui-layout-separater{border-left:1px}
+.awsui-tabs-items{min-width:25px}
+</style>
+</head>
+<body class="awsui-layout">
+	<div id="uicomponent_left">
+		<ul id="uicomponent_tree" style="height:370px; "></ul>
+	</div>
+	<div id="uicomponent_sep"></div>
+	<div id="uicomponent_right">
+		<iframe src='../commons/wait.htm' width="100%" height="100%"  marginheight="0" marginwidth="0" frameborder="0" id="ui_config"></iframe>
+	</div>
+	<form action="./w" method=post id="frmMain" name="frmMain">
+		<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden  id=mapId name=mapId value="<#mapId>">
+		<input type=hidden  id=appId name=appId value="<#appId>">
+		<input type=hidden name=boDefId id=boDefId value="<#boDefId>">
+		<input type=hidden name=componentId value="<#componentId>">
+		<input type=hidden name=boCategoryName id=boCategoryName value='<#boCategoryName>'>
+	</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

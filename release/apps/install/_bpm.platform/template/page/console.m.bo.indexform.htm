@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><I18N#表索引></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript">
+var 普通索引='<I18N#普通索引>';
+var 不重复索引='<I18N#不重复索引>';
+$(function(){
+	$("#indexType").select2({
+		width : 100,
+		data : [
+			{id:"INDEX",text:普通索引},
+			{id:"UNIQUE",text:不重复索引}
+		]
+	});
+	$("#fields").select2({
+			width : '100%',
+			multiple : true,
+			data : <#fields>
+		});
+	});
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.index.page.js"></script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name=frmMain>
+	<table class="awsui-ux">
+		<tr>
+			<td style='width:12%;'><I18N#索引类型></td>
+			<td>
+			    <select name="indexType" id="indexType">
+	            </select>
+			</td>
+		</tr>
+		<tr>
+			<td><I18N#索引字段></td>
+			<td>
+			    <select name="fields" id="fields"></select>
+			</td>
+		</tr>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=boDefId value='<#boDefId>'>
+	<input type=hidden name=fieldName >
+</form>
+</body>
+</html>

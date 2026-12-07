@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 最近访问 = "<I18N#最近访问>";
+			var 资产库流程文件分配 = "<I18N#资产库流程文件分配>";
+			var 快速搜索 = "<I18N#快速搜索>";
+			var 类型 = "<I18N#类型>";
+			var 名称 = "<I18N#名称>";
+			var 参数 = "<I18N#参数>";
+			var 路径 = "<I18N#路径>";
+			var 修改分类 = "<I18N#修改分类>";
+			var 迁移分类 = "<I18N#迁移分类>";
+			var 确定 = "<I18N#确定>";
+			var 新分类名不允许为空 = "<I18N#新分类名不允许为空>";
+			var 新分类名不允许和旧分类名一致 = "<I18N#新分类名不允许和旧分类名一致>";
+			var 正在操作 = "<I18N#正在操作>";
+			var 取消 = "<I18N#取消>";
+			var 分类迁移 = "<I18N#分类迁移>";
+			var 请选择迁移目标 = "<I18N#请选择迁移目标>";
+			var 请在导航树选择一个模型对象节点 = "<I18N#请在导航树选择一个模型对象节点>";
+			var 系统正在请求数据请稍候 = "<I18N#系统正在请求数据请稍候>";
+			var 表单名称不允许为空 = "<I18N#表单名称不允许为空>";
+			var 表单名称不允许包含特殊符号 = "<I18N#表单名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 表名称不允许为空 = "<I18N#表名称不允许为空>";
+			var 表名称 = "<I18N#表名称>";
+			var 标题不允许为空 = "<I18N#标题不允许为空>";
+			var 标题 = "<I18N#标题>";
+			var 方案名称 = "<I18N#方案名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 复制表单名称 = "<I18N#复制表单名称>";
+			var 复制存储模型 = "<I18N#复制存储模型>";
+			var 复制图表模型 = "<I18N#复制图表模型>";
+			var 该模型物理表已丢失 = "<I18N#该模型物理表已丢失>";
+			var 新建 = "<I18N#新建>";
+			var 请选择一个应用 = "<I18N#请选择一个应用>";
+			var 请选择或输入一个业务模型分类 = "<I18N#请选择或输入一个业务模型分类>";
+			var AWS_BM_NEW应用名称不允许为空 = "<I18N#AWS_BM_NEW应用名称不允许为空>";
+			var 请输入正确的应用名称 = "<I18N#请输入正确的应用名称>";
+			var 业务模型分类不允许为空 = "<I18N#业务模型分类不允许为空>";
+			var 业务模型分类不允许包含 = "<I18N#业务模型分类不允许包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 请选择一个业务模型 = "<I18N#请选择一个业务模型>";
+			var 继续新建 = "<I18N#继续新建>";
+			var 关闭 = "<I18N#关闭>";
+			var 新建流程模型 = "<I18N#新建流程模型>";
+			var 创建一个流程模型所需信息 = "<I18N#创建一个流程模型所需信息>";
+			var 流程模型 = "<I18N#流程模型>";
+			var 不允许创建流程以外的其他模型 = "<I18N#不允许创建流程以外的其他模型>";
+			var 新建BO模型 = "<I18N#新建BO模型>";
+			var 创建一个存储模型所需信息 = "<I18N#创建一个存储模型所需信息>";
+			var 存储模型 = "<I18N#存储模型>";
+			var 新建图表模型 = "<I18N#新建图表模型>";
+			var 创建一个图表模型所需信息 = "<I18N#创建一个图表模型所需信息>";
+			var 图表模型 = "<I18N#图表模型>";
+			var 新建数据窗口模型 = "<I18N#新建数据窗口模型>";
+			var 创建一个数据窗口模型所需信息 = "<I18N#创建一个数据窗口模型所需信息>";
+			var 数据窗口模型模型 = "<I18N#数据窗口模型模型>";
+			var 新建数据字典 = "<I18N#新建数据字典>";
+			var 新建参考录入 = "<I18N#新建参考录入>";
+			var 创建XML数据字典所需信息 = "<I18N#创建XML数据字典所需信息>";
+			var 数据字典模型 = "<I18N#数据字典模型>";
+			var 流程名称不允许为空 = "<I18N#流程名称不允许为空>";
+			var 流程名称不允许包含 = "<I18N#流程名称不允许包含>";
+			var 流程组名称不允许为空 = "<I18N#流程组名称不允许为空>";
+			var 流程组名称不允许包含 = "<I18N#流程组名称不允许包含>";
+			var 网络有问题请求失败 = "<I18N#网络有问题请求失败>";
+			var 模型分类名称不允许为空 = "<I18N#模型分类名称不允许为空>";
+			var 已刷新 = "<I18N#已刷新>";
+			var 请填写图表名称 = "<I18N#请填写图表名称>";
+			var 图表名称 = "<I18N#图表名称>";
+			var 系统默认 = "<I18N#系统默认>";
+			var 存储名称不允许包含中文 = "<I18N#存储名称不允许包含中文>";
+			var 存储名称不允许为空 = "<I18N#存储名称不允许为空>";
+			var 存储名称不允许包含空格 = "<I18N#存储名称不允许包含空格>";
+			var 存储名称不允许包含 = "<I18N#存储名称不允许包含>";
+			var 存储名称长度不允许大于个字符 = "<I18N#存储名称长度不允许大于个字符>";
+			var 标题名称不允许为空 = "<I18N#标题名称不允许为空>";
+			var 标题名称长度不允许大于个字符 = "<I18N#标题名称长度不允许大于个字符>";
+			var 标题名称不允许包含 = "<I18N#标题名称不允许包含>";
+			var 表单名称 = "<I18N#表单名称>";
+			var 表单名称不允许包含 = "<I18N#表单名称不允许包含>";
+			var 字典标题不允许为空 = "<I18N#字典标题不允许为空>";
+			var 字典标题不允许包含 = "<I18N#字典标题不允许包含>";
+			var 关联流程不允许为空 = "<I18N#关联流程不允许为空>";
+			var 标题名称不允许为空 = "<I18N#标题名称不允许为空>";
+			var 标题名称不允许包含 = "<I18N#标题名称不允许包含>";
+			var 模型分类不允许为空 = "<I18N#模型分类不允许为空>";
+			var 数据方案不允许为空 = "<I18N#数据方案不允许为空>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 数据方案 = "<I18N#数据方案>";
+			var 模型分类 = "<I18N#模型分类>";
+			var 数据方案不允许全为逗号 = "<I18N#数据方案不允许全为逗号>";
+			var 数据方案不允许包含特殊字符 = "<I18N#数据方案不允许包含特殊字符>";
+			var 设计 = "<I18N#设计>";
+			var 刷新失败未找到节点 = "<I18N#刷新失败未找到节点>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 正在提交数据请稍候 = "<I18N#正在提交数据请稍候>";
+			var 新建模型 = "<I18N#新建模型>";
+			var 创建数据字典所需信息 = "<I18N#创建数据字典所需信息>";
+			var 新建决策模型 = "<I18N#新建决策模型>";
+			var 请填写决策名称 = "<I18N#请填写决策名称>";
+			var 决策名称 = "<I18N#决策名称>";
+			var 决策组名称 = "<I18N#决策组名称>";
+            var 决策名称不允许包含 = "<I18N#决策名称不允许包含>";
+            var 决策组名称不允许包含 = "<I18N#决策组名称不允许包含>";
+		</script>
+	<title><I18N#业务建模></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.bm.navigation.css">
+	<!--link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.form.designer.theme.list.css"-->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bm.navigation.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.viewdata.js"></script>
+	<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/amc/console.admin.amc.common.css"/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+
+	<script type="text/javascript">
+		var sessionId = '<#sessionId>';
+		var sid = '<#sessionId>';
+		var createNewModelByAppId = "<#createNewModelByAppId>";
+		var isAdmin = <#isAdmin>;
+		var searchInput = "<div id='searchInput' style='margin:-10px 0px -10px 0px;'><input type='text' id='search' onblur='blurField(this)' onfocus='focusField(this)' value='<I18N#快速搜索>'/></div>";
+		var subAdminPower = '<#subAdminPower>';
+		var newFormModelInfo = JSON.parse('<#newFormModelInfo>');
+	</script>
+	<style>
+		#add-bm-dlg,#addModel-dialog{
+			z-index: 350 !important;
+		}
+	</style>
+</head>
+<body>
+<form autocomplete="off" action="./w" method=post id="frmMain" name="frmMain">
+	<div id="left">
+		<div class="awsui-toolbar" style="padding:4px 1px 0px 1px;border-bottom: 0px;">
+			<a class="awsui-linkbutton" id="refresh" title='<I18N#刷新>' onclick="refreshBMTree()">
+				<span>
+					<i class="awsui-iconfont" style="font-size:16px;color:#304258">&#58999;</i>
+				</span>
+			</a>
+			<input type="text" placeholder="<I18N#快速搜索>" style="width:175px;height: 20px;" title="<I18N#请输入2个以上字符>" id="buttoneditLiveSearch" class="txt">
+		</div>
+		<ul id="bmtree"></ul>
+	</div>
+	<div id="center">
+		<div id="ui-tabs"></div>
+		<div id="awsui-tabs-content" class="awsui-tabs-panel"></div>
+	</div>
+	<div id="separater"></div>
+	<div style="display:none;" id="add-bm-dlg">
+		<div id="add-bm-dlg-content" style="overflow: hidden auto;">
+		<table class="awsui-ux" cellpadding="0" cellspacing="0" border="0" style="padding: 5px 20px 0">
+			<tbody>
+			<tr height="36">
+				<td class="awsui-ux-title"><I18N#应用名称></td>
+				<td id='appContent'></td>
+			</tr>
+			<tr height="36">
+				<td class="awsui-ux-title"><I18N#业务模型分类></td>
+				<td>
+					<div id="category" class="required"><select id="categroyList"  style="width: 99%" class="js-example-basic-single"  ></select></div>
+				</td>
+			</tr>
+			<tr>
+				<td style="padding-top: 10px" colspan="2">
+					<div class="aws-categorys">
+						<div class="aws-categorys-line"></div>
+						<div class="aws-categorys-title">基础模型</div>
+						<ul class="aws-categorys-list">
+							<li id='BMPDCategory'>
+								<div class="category" style="background:#68a1e9;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#59106;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#流程模型></div>
+								<div class="category-class-title"><I18N#Process></div>
+							</li>
+							<li id='BMFormCategory'>
+								<div class="category " style="background:#4dbeb3;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#xe705;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#表单模型></div>
+								<div class="category-class-title"><I18N#Form></div>
+							</li>
+							<li id='BMBOCategory'>
+								<div class="category " style="background:#f4b454;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#58949;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#存储模型></div>
+								<div class="category-class-title"><I18N#BO></div>
+							</li>
+							<li id="BMDMNCategory">
+								<div class="category " style="background-color:#57c3e6;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#xe8e7;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#决策模型></div>
+								<div class="category-class-title"><I18N#DMN></div>
+							</li>
+						</ul>
+					</div>
+					<div class="aws-categorys">
+						<div class="aws-categorys-line"></div>
+						<div class="aws-categorys-title">统计分析</div>
+						<ul class="aws-categorys-list">
+							<li id="BMDWCategory">
+								<div class="category " style="background-color:#64d280;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#59804;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#视图模型></div>
+								<div class="category-class-title"><I18N#DW></div>
+							</li>
+							<li id="BMDSCategory">
+								<div class="category " style="background-color:#ab74f5;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#xe8e8;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#图表模型></div>
+								<div class="category-class-title"><I18N#Dashboard></div>
+							</li>
+						</ul>
+					</div>
+					<div class="aws-categorys">
+						<div class="aws-categorys-line"></div>
+						<div class="aws-categorys-title">其他</div>
+						<ul class="aws-categorys-list">
+							<li id='DD'>
+								<div class="category " style="background-color:#fb9a66;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#xe7c3;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#数据字典></div>
+								<div class="category-class-title"><I18N#DD></div>
+							</li>
+							<li id="DR">
+								<div class="category " style="background-color:#f87b79;">
+									<i class="awsui-iconfont" style="color:#ffffff;font-size: 28px;">&#59063;</i>
+								</div>
+								<span class="category-class"><strong style="font-size: larger;"></strong></span>
+								<div class="category-class-title-little"><I18N#参考录入></div>
+								<div class="category-class-title"><I18N#DR></div>
+							</li>
+						</ul>
+					</div>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+		</div>
+	</div>
+	<div id="addModel-dialog" style="width:800px;display:none;">
+		<div style='height:100%;width:100%'>
+			<iframe src='' width="100%" height="100%" marginheight="0" marginwidth="0" frameborder="0" id="addBizModelIframe"></iframe>
+		</div>
+	</div>
+	<div id="checkStructModel-dialog" style="width:760px;display:none;">
+		<div style='height:100%;width:100%'>
+			<iframe src='' width="100%" height="100%" marginheight="0" marginwidth="0" frameborder="0" id="checkStructModelIframe"></iframe>
+		</div>
+	</div>
+	<#formWizard>
+	<div style="display:none; " id="copy-bm-dlg"></div>
+	<#sid>
+	<input type="hidden" name="cmd" value="">
+	<input type="hidden" name=boDefId value="">
+	<input type="hidden" name=processDefId value="">
+	<input type="hidden" name=groupName value="">
+	<input type="hidden" name=categoryName value="">
+	<input type="hidden" name=formName value="">
+	<input type="hidden" name=formTitle value="">
+	<input type="hidden" name=formDefId value="">
+	<input type="hidden" name=dashboardId value="">
+	<input type="hidden" name=dashboardName value="">
+	<input type="hidden" name=dmnDefId value="">
+	<input type="hidden" name=dmnName value="">
+	<input type="hidden" name=dmnGroupName value="">
+    <input type="hidden" name="showRunTestDlg" value=""/>
+    <input type="hidden" name="dmnCreate" value=""/>
+    <input type="hidden" name="formDataSource" value=""/>
+    <input type="hidden" name="chatGPTDataSource" value=""/>
+    <input type="hidden" name="action" value=""/>
+	<input type="hidden" name=pageType value="">
+	<input type="hidden" name=bridgeId value="">
+	<input type="hidden" id="isSupport" name="isSupport" value="true"/>
+	<input type="hidden" name="id" id="id">
+	<input type="hidden" name="qf" id="qf">
+	<input type="hidden" name="selectCategoryId" id="selectCategoryId" value="0">
+	<input type="hidden" name="appId" value="">
+	<input type='hidden' name='selectIndex' value="0">
+	<div id='searchGrid' style="cursor: pointer;"></div>
+</form>
+<ul id="contextMenu" class="awsui-menu" style='width:100px'></ul>
+<div style="width:300px;overflow:hidden; display:none;" id="categoryDialog">
+	<div style="height: 80px;" class="dlg-content">
+		<table class="awsui-ux">
+			<colgroup>
+				<col style="width: 65px;">
+				<col style="width: 190px;">
+			</colgroup>
+			<tr>
+				<td><I18N#分类></td>
+				<td style="overflow:hidden;">
+					<span id="categoryName"></span>
+				</td>
+			</tr>
+			<tr>
+				<td><I18N#新分类名></td>
+				<td>
+					<input id="newCategoryName" title="<I18N#请不要和原分类名一致>" type="text" class="awsui-input" style="width:180px;"/>
+				</td>
+			</tr>
+			<tr>
+				<td><I18N#迁移目标></td>
+				<td>
+					<select id="categoryTarget" style="width:192px;" class="">
+					</select>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>
+</body>
+</html>

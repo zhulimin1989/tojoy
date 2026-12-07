@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>移动设备管理首页</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.home.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.home.css" type="text/css"/>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	</head>
+
+	<body>
+		<form id="frmMain" name="frmMain">
+			<div id="headerDiv">
+				<div class="mainTitle">移动设备管理</div>
+			</div>
+			<div id="navDiv" style="width:160px;" >
+				<ul>
+					<li class="active" cmd="CONSOLE_BYOD_MDM_GENERAL_VIEW" param='{"navIndex":1}'>
+						概览
+						<div id='CONSOLE_BYOD_MDM_GENERAL_VIEW' style="float: right;vertical-align: middle;">
+						</div>
+					</li>
+					<li cmd="CONSOLE_BYOD_MDM_EQUIPMENT_LIST">
+						设备列表
+						<div id='CONSOLE_BYOD_MDM_EQUIPMENT_LIST' style="float: right;vertical-align: middle;"></div>
+					</li>
+					<li id="safety_warning" class="active" cmd="CONSOLE_BYOD_MDM_SAFETY_WARNING" param='{"navIndex":2}'>
+						安全警告
+						<div id='CONSOLE_BYOD_MDM_SAFETY_WARNING' style="float: right;vertical-align: middle;">
+						</div>
+					</li>
+					<!--CONSOLE_BYOD_MDM_PUSH_NOTIFICATIONS_COMPANY_OPEN CONSOLE_BYOD_MDM_PUSH_NOTIFICATIONS-->
+					<li cmd="CONSOLE_BYOD_MDM_PUSH_NOTIFICATIONS_PAGE">
+						推送提醒
+						<div id='CONSOLE_BYOD_MDM_PUSH_NOTIFICATIONS_PAGE' style="float: right;vertical-align: middle;"></div>
+					</li>
+					<li cmd="CONSOLE_BYOD_MDM_CERTIFICATE_MANAGEMENT_PAGE">
+						证书管理
+						<div id='CONSOLE_BYOD_MDM_CERTIFICATE_MANAGEMENT_PAGE' style="float: right;vertical-align: middle;"></div>
+					</li>
+				</ul>
+			</div>
+			<div id="left-right-sepDiv"></div>
+			<div id="contentDiv">
+				<iframe id="contentFrame" frameborder="0" width="100%" style="overflow:hidden"></iframe>
+			</div>
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+		</form>
+	</body>
+</html>

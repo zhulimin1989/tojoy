@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script>
+					var sid="<#sid>";
+					var appId = "<#appId>";
+					var appinstallNum = "<#appinstallNum>";
+					var count = "<#count>";
+					var updateCount = "<#updateCount>";
+					var currversioncountlist=<#currversioncountlist>;
+			        var versionList = <#versionList>;
+			    	var dateList=<#dateList>;
+		</script>
+		</head>
+	<body>
+		<div class="outermostlayer">
+			<div class="firstdiv">
+				<div class="appcoverage">
+					<div class="title_installstatisticdiv">
+						应用覆盖率
+						<span style="padding-left: 10px;font-size: 12px;">可安装<#count>&nbsp;&nbsp;已安装<#appinstallNum></span>
+					</div>
+					<div class="transverse"> </div>
+					<div class="chart_appcoverage">
+						<div id='appcoverage' style="width:90%;height:300px;overflow: hidden;"> </div>
+					</div>
+				</div>
+				<div class="versionofcoverage">
+					<div class="title_installstatisticdiv">
+						版本分布
+					</div>
+					<div class="transverse"> </div>
+					<div class="chart_version">
+						<div id='appversion' style="width:90%;height:300px;overflow: hidden;"> </div>
+					</div>
+				</div>
+			</div>
+			<div class="seconddiv">
+				<div class="installcoverage">
+					<div class="title_installstatisticdiv">应用安装趋势
+					<span style="padding-left: 10px;font-size: 12px;">累计安装次数<#appinstallNum>&nbsp;&nbsp;累计升级次数<#updateCount></span>	
+					</div>
+					<div class="transverse"> </div>
+					<div class="chart_install">
+						<div style="display: block;z-index: 999;">
+							<span style="margin-left: 20px;">时间区间</span>
+							<div id="datepickerRange" style="width: 275px;margin-left: 15px;display: inline-block;">
+							</div>
+							<span style="">区间内安装次数 &nbsp;&nbsp;区间内升级次数</span>
+						</div>
+						<div id='appinstall' style="width:97%;height:300px;"> </div>
+					</div>
+				</div>
+			</div>
+			<div class="thirddiv">
+				<div class="usecoverage">
+					<div class="title_installstatisticdiv">应用使用趋势</div>
+					<div class="transverse"> </div>
+					<div class="char_use">
+						<div style="display: block;z-index: 999;">
+							<span style="margin-left: 20px;">时间区间</span>
+							<div id="datepickerRange_use" style="width: 275px;margin-left: 15px;display: inline-block;">
+							</div>
+						</div>
+						<div id='appuse' style="width:97%;height:300px;"> </div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</body>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.installationstatistics_new.js"></script>
+</html>

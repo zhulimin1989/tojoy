@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>组织数据权限</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" type='text/css'  href="../commons/css/awsui.css">
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.bpaorg.js"></script>
+<script type="text/javascript">
+var sid = "<#sid>" ;
+var isSuperMaster = <#isSuperMaster>;
+var array = <#array>;
+</script>
+	<style>
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class='awsui-toolbar fixed' style="position:fixed;">
+		<span class="awsui-iconfont refreshbtn" id="btnRefresh">&#58999;</span>
+		<div class="awsui-btn-group">
+			<button id="btnSave" style="display:<#isSuperMasterDisplay>" type="button" class="awsui-btn awsui-btn-blue">保存</button>
+		</div>
+		<div class="awsui-btn-group">
+			<button id="btnSelectAll" style="display:<#isSuperMasterDisplay>" type="button" class="awsui-btn">全选</button>
+			<button id="btnSelectNone" style="display:<#isSuperMasterDisplay>" type="button" class="awsui-btn">全不选</button>
+		</div>
+		<span style="line-height: 30px;color: #C2C2C2;">可以在BPA分析勾选范围的组织绩效</span>
+	</div>
+	<div style="padding:1px 0px 0px 0px;" align="center"></div>
+	<div id = "orgpanel" style="overflow:auto;">
+		<div id="orgtreepanel" style="padding: 5px;">
+			<ul id="orgtree"></ul>
+		</div>
+	</div>
+	<input type="hidden" id="sid" value="<#sid>"/>
+	<input type=hidden name=securityList>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=groupId value="<#groupId>">
+	<input type=hidden name=selectedDatas value="<#selectedDatas>">
+</form>
+</body>
+</html>

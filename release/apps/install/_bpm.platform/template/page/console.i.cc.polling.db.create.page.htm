@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+
+<title>数据库轮询配置</title>
+<script type="text/javascript">
+// 校验方法
+function positive(s){
+	var patrn=/^[1-9]*[0-9][0-9]*$/;
+	if (!patrn.exec(s)) return false; 
+	return true;
+} 
+function isValid(){
+	var ps = ["dbProfile", "querySQL"];
+	var psTip = ["数据库连接", "查询SQL"];
+	var valid = true;
+	for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+		$.simpleAlert("[" + psTip[i] + "]" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	}
+	
+	if(!valid){
+		return false;
+	}
+	var period = $("#period").val();
+	if(!positive(period) || parseInt(period) < 5000){
+		$.simpleAlert("请确定【检测间隔】为不小于5s的正数","info",1500,{model:true});
+		return false;
+	}
+	if($("#isUpdate").prop("checked")){
+		var ps = ["updateFields", "updateValues"];
+		var psTip = ["更新字段", "更新值"];
+		var valid = true;
+		$(ps).each(function(r, index) {
+		if (getVal(r).length == 0) {
+			$.simpleAlert("【" + psTip[i] + "】" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	});
+		if(!valid){
+			return false;
+		}
+	}
+	if(($("#isDelete").prop("#checked")||$("#isUpdate").prop("#checked")) && $("#pKey").value==""){
+		$.simpleAlert("主键不允许为空","info",1500,{model:true});
+		return false;
+	}
+	return true;
+}
+// 获得当前配置信息
+function getProfile(){
+	var profile = {};
+	var ps = ["dbProfile", "querySQL", "period", "rsHandler","updateFields","updateValues","pKey"];
+	for(var i=0;i<ps.length;i++){
+		profile[ps[i]] = $("#" + ps[i]).val();
+	}
+	profile["enable"] =$("#enable").prop("checked")?"1":"0";
+	profile["isDelete"] =$("#isDelete").prop("checked")?"1":"0";
+	profile["isUpdate"] = $("#isUpdate").prop("checked")?"1":"0";
+	return awsui.encode(profile);
+}
+$(document).ready(function(){
+	$("#pKey_tr").css("display","none");
+	initLogStat();
+	$("#enable").switchbutton({
+		 classes: 'ui-switchbutton-ios5'
+	});
+    $("#isDelete").on("ifChecked", function(){
+        $("#isUpdate").check("option", "checked",false );
+		if( $("#pKey_tr").css("display")==""){
+        	$("#pKey_tr").css("display", "none");
+		}else{
+			$("#pKey_tr").css("display", "");
+		}
+    })/*.on("ifUnchecked",function(){
+         $("#pKey_tr").css("display", "none");
+	})*/
+	$("#isUpdate").on("change",function(){
+		$("#isDelete").check("option", "checked",false );
+		if( $("#pKey_tr").css("display")==""){
+        	$("#pKey_tr").css("display", "none");
+		}else{
+			$("#pKey_tr").css("display", "");
+		}
+	})/*.on("ifUnchecked",function(){
+		 $("#pKey_tr").css("display", "none");
+	})*/
+	if(!$("#isDelete").prop("checked")&&!$("#isUpdate").prop("checked")){
+            $("#pKey_tr").css("display", "none");
+	}
+	
+	if ("<#id>".length > 1) {
+		$(".awsui-toolbar").css("display","");
+	}else{
+		$(".awsui-toolbar").css("display","none");
+		// 隐藏fix的
+		$(".awsui-toolbar").next().hide();
+	}
+	$("#dbProfile").bind("change", loadOptions);
+	$("#querySQL").bind("change", loadOptions);
+	var onsw=$(".js-switch-on").switchButton();
+	onsw.changeStatus(<#debug>);
+})
+//add by zhangmeng 2013-12
+function removeOption(){
+	var inslist = frmMain.pKey;
+	var tmp = "";
+	for (var x = 0; x < inslist.length; x++) {
+		tmp += inslist.options[x].value + ' ';
+		frmMain.pKey.options[x] = new Option(inslist.options[x].value,
+				inslist.options[x].value, x, x + 1);
+	}
+	
+	for (var x = frmMain.pKey.length - 1; x >= 0; x--) {
+		frmMain.pKey.options[x] = null;
+	}
+	
+}
+function trim(str){
+    return str.replace(/(^\s*)|(\s*$)/g, "");
+}
+
+function getVal(r){
+    var value = $("#" + r).val();
+    return trim(value);
+}
+function addOption(ay) {
+	var sel = frmMain.pKey;
+	for ( var i = 0; i < ay.length; i++) {
+		sel.options[i] = new Option(ay[i]["colName"], ay[i]["colId"]);
+	}
+}
+function loadOptions(){
+	awsui.ajax.request( {
+		url: './w',
+		method :'POST',
+		data : {
+			sid :parent.sid,
+			cmd : "CONSOLE_I_CC_DESIGN_DBPOLLING_COLUMNS",
+			uuid: $("#dbProfile").val(),
+			sql : $("#querySQL").val()
+		},
+		failure : function(msg) {
+			$.simpleAlert("列查询失败:" + msg,"info",1500,{model:true});
+			removeOption();
+		},
+		success : function(msg) {
+			removeOption();
+			if(msg.indexOf("-1")==0){
+				if(msg.substring(3) == 'null'){
+					return;
+				}
+				$.simpleAlert(msg.substring(3),"info",1500,{model:true});
+			}else{
+				var ay = awsui.decode(msg);
+				addOption(ay);
+			}
+		}
+	});
+}
+</script>
+</head>
+<body>
+<form action="./w" method=post id = frmMain name=frmMain>
+	<div class="awsui-toolbar fixed" style="display:none;">
+    	<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+	</div>
+	<table class="awsui-ux">
+    <tbody><tr><td>  
+	 <fieldset>
+	  	<legend>基本信息</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	      <td class='awsui-ux-title'>名称</td>
+	      <td colspan=4><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>数据库连接</td>
+	      <td colspan="4"><span class="required"><#dbProfile></span></td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>查询SQL</td>
+	      <td colspan="4"><span class="required"><input type="text" name="querySQL" id="querySQL" class="awsui-input" value = "<#querySQL>"></span></td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>检测间隔</td>
+	      <td colspan="4"><input type="text"  style="width: 95%;" placeholder='检测时间应该大于5000毫秒' name="period" id="period" class="awsui-input" value = "<#period>" awsui-qtip="检测时间应该大于5000毫秒"/>毫秒</td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>数据处理</td>
+	      <td colspan="4"><input type="text" name="rsHandler" id="rsHandler" class="awsui-input"  value = "<#rsHandler>"/></td>
+	    </tr>
+        <tr>
+	      <td rowspan=3 class='awsui-ux-title'>选择</td>
+	      <td colspan="4"><label><#isDelete>处理后删除</label></td>
+	    </tr>
+        <tr>
+	      <td ><label><#isUpdate>处理后更新字段</label></td>
+			<td colspan="3" style="padding-left:10px;">
+          <input type="text" class="awsui-input" name="updateFields" id="updateFields" value = "<#updateFields>"/>
+	      </td>
+	    </tr>
+		<tr>
+			<td><label>更新字段的值为</label></td>
+			<td colspan="3" style="padding-left:10px;">
+          <input type="text" class="awsui-input" name="updateValues" id="updateValues" value = "<#updateValues>"/>
+	     </td>
+		</tr>
+	    <tr id = "pKey_tr">
+	      <td class='awsui-ux-title'>主键(pk)</td>
+	      <td colspan="4" id = "pk_td"><span class="required"><#pKey></span></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	   </td></tr>
+    <tr><td>  
+	 <fieldset>
+	  	<legend>运行</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	      <td class='awsui-ux-title'>启用</td>
+		<td  colspan='3'><input id="enable" type="checkbox" checked /></td>
+	    </tr>
+	    <tr>
+	      <td class='awsui-ux-title'>出站日志</td>
+		<td  colspan='3'><input type="checkbox" class="js-switch-on" 　checked="checked"></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	</td></tr>
+</tbody></table>
+	<div style="float:right;padding-right:50px;">
+		
+  </div>
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+  	<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</body>
+</html>

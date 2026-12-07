@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/sla/sla.css'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.common.js"></script>
+		<style type="text/css">
+			body{background-color: #2f343b;font-size: 13px;color:white;}
+		</style>
+		<script type="text/javascript">
+		var NAV_NOW = "Cache";
+		var sid="<#sessionId>";
+		var $grid = null;
+		var q="";
+		$(function(){
+			initNav();
+			initGrid();
+			$("#searcher").change(function(event){
+				q=$(this).val();
+				$grid.awsGrid("refreshDataAndView");
+			});
+		});
+		
+		 function initTextarea(ui){
+			 var $cell = ui.$cell,data = ui.data,rowIndx = ui.rowIndxPage, colIndx = ui.colIndx;
+			 var dataCell = $.trim(data[rowIndx][colIndx]);
+		     		 $cell.append("<textarea>"+dataCell+"</textarea>");
+		 }
+		 
+		 $("button").mouseover(function(){alert(66);});
+		function initGrid(){
+			//工具栏
+			var obj = { 
+					editable : true,
+					width : "97%", //宽度设为100%
+					title : "数据展示",
+					height : $(document).height() - 14 - 42,
+					wrap : false,
+					nowrapTitle : false,
+					topVisible : false,
+					flexHeight : false, //与height互斥 默认false
+					editModel : {
+						clicksToEdit : 0
+					}, //点击单元格编辑模式[2-可编辑, 0不可编辑]
+					scrollModel : {
+						autoFit : true
+					}
+				};
+
+				obj.toolbar = {
+					cls : "ui-grid-toolbar",
+					items : [ {
+						type : "<span>实例：</span>",
+						cls : "text"
+					}, {
+						id : "uiinst",
+						type : 'select',
+						style : "margin:0px 5px;",
+						cls : "filterCondition",
+						options : <#insts>
+					},{
+						type : "<input type=\"text\" id=\"searcher\" placeholder=\"搜索应用名称，应用ID，缓存名称\"  class=\"txt\" style=\"width: 320px;vertical-align:middle;height: 19px;\" ><span class=\"awsui-buttonedit-search\"  style=\"position:relative;height: 22px;top: 10px;left:-33px;display:inline-block; background-position: 5px -30px;\"></span>"
+					} ]
+				}
+
+				obj.colModel = [ {
+					title : "应用名",
+					width : 245,
+					dataIndx : "app"
+				}, {
+					title : "缓存",
+					width : 480,
+					dataIndx : "cache"
+				}, {
+					title : "对象数",
+					width : 75,
+					dataIndx : "size"
+				}, {
+					title : "大小(MB)",
+					width : 75,
+					dataIndx : "sizeof"
+				}, {
+					title : "更新时间",
+					width : 125,
+					dataIndx : "lastUpdate"
+				}, {
+					title : "最近更新",
+					width : 75,
+					editable : true,
+					dataIndx : "lastOps"
+				} ];
+				obj.dataModel = {
+					location : "remote",
+					getUrl : function() {
+						return {
+							url : './jd',
+							data : getURLData()
+						};
+					},
+					getData : function(dataJSON) {
+						return dataJSON;
+					}
+				};
+
+				$grid = $("#grid").awsGrid(obj);
+				$("#uiinst").change(function(e) {
+					$grid.awsGrid("refreshDataAndView");
+					return;
+				});
+			}
+
+			function getURLData() {
+				var inst = $("#uiinst").val();
+				var url = "sid=" + sid
+						+ "&cmd=CONSOLE_SLA_CACHE_LIST&BPMInstanceName=" + encodeURIComponent(inst)+"&filter="+encodeURIComponent(q);
+				return url;
+			}
+		</script>
+	</head>
+	<body>
+			<table style='width:100%;'>
+			<tr>
+				<td><#navtree></td>
+				<td style="width:100%;vertical-align: top;padding-left:42px;padding-top:28px;padding-right:4px;">
+					<div id="grid"></div>
+				</td>
+			</tr>
+			</table>
+		<#sid>
+		<input type=hidden name=cmd>
+	</body>
+</html>

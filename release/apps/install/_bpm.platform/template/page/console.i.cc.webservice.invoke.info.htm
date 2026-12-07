@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/cc.css" />
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>数据库连接配置</title>
+<script type="text/javascript">
+
+$(document).ready(function(){
+	if(typeof isReadOnlyAppAuth!='undefined'&&isReadOnlyAppAuth){
+		$(".ccsavebtn,#reqa").remove();
+	}
+
+	//页面高度处理
+	var contentH = $(window).height() - $(".ccinfo-content-panel").offset().top - $(".commonpage-bottom-toolbar").height();
+	$(".ccinfo-content-panel").height(contentH);
+
+	$(".cccancelbtn").off("click").on("click",function(){
+		var that = window.top;
+		var w = $(window.parent.window).width();
+		that.$(".awsui-sidebar").animate({
+			'right': '-' + w + 'px'
+		}, 1000);
+		that.$.mask("close");
+	});
+
+
+	$(".ccsavebtn").off("click").on("click",function(){
+ 		saveStore();
+	});
+
+	//测试事件
+	$(".cctestbtn").off("click").on("click", function () {
+		testConnect();
+	});
+
+
+	$$("sid").value = parent.sid;
+
+
+
+});
+function $$(arg){
+	return document.getElementById(arg)?document.getElementById(arg):document.getElementsByName(arg)[0];
+}
+function $v(id){
+	return $("#"+id).value;
+}
+function reqTemplate(){
+	$("#reqa").awsui("disable");
+	awsui.ajax.request( {
+		url :'./jd',
+		loading : true,
+		method :'POST',
+		data : {
+			cmd:"CONSOLE_I_CC_WS_INVOKE_MSG",
+			sid:parent.sid,
+			id:"<#id>"
+		},
+		success : function(r) {
+			if (awsui.ajax.ok(r)) {
+				$$("input").value = r.data;
+			}
+			$("#reqa").awsui("enable");
+		},
+		error : function(){
+			$("#reqa").awsui("enable");
+		}
+	});
+}
+function saveStore() {
+	$$("frmMain").cmd.value = "CONSOLE_I_CC_WS_INVOKE_SAVE";
+	$$("frmMain").forceMtom.value = $("#forceMtom").prop("checked");
+	$$("frmMain").submit();
+	return false;
+}
+function testConnect() {
+	var url = "./w?cmd=CONSOLE_I_CC_DESIGN_SIMULATE_WS&sid=" + parent.sid + "&id=<#id>";
+	$('#addModelIframe').attr('src', url)
+	$('#addModel-dialog').attr('title', "模拟")
+	$("#addModel-dialog").dialog();
+}
+</script>
+</head>
+<body>
+<div class="ccinfo-content-panel">
+<form action="./w" method=post id = frmMain name=frmMain>
+	<!--<div class="awsui-toolbar">
+    <a class="awsui-linkbutton" id="save" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+    <span class="separator"></span>
+    <a class="awsui-linkbutton" id="test" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">模拟调用</span></a>
+	</div>-->
+	 <table class="awsui-ux">
+	<tbody><tr><td>     
+        <fieldset>
+ 	  	 	<legend>服务调用</legend>
+			<table class="awsui-ux">
+				<tr>
+					<td class='awsui-ux-title' colspan='2'>传输优化(MTOM)</td>
+				</tr>
+				<tr>
+					<td colspan='2' title="指示是否开启MTOM优化附件传输效率">
+						<#forceMtom>
+						<span class="cc-info-title-text">指示是否开启MTOM优化附件传输效率</span>
+					</td>
+				</tr>
+
+			   <!-- <tr>
+			      <td class="awsui-ux-title">传输优化(MTOM)</td>
+			      <td colspan=5 title="指示是否开启MTOM优化附件传输效率">
+				     <#forceMtom>
+			      </td>
+			    </tr>-->
+			    <tr id = "soapURITR" style='display:none'>
+			      <td class="awsui-ux-title">SOAP Action</td>
+			      <td colspan="5">
+				     <input type="text" name="soapActionURI" id="soapActionURI" class="awsui-input" value = "<#soapActionURI>"/>
+			      </td>
+			    </tr>
+				<tr>
+					<td class='awsui-ux-title' colspan='2'>输入参数</td>
+				</tr>
+				<tr>
+					<td colspan='2'>
+						<textarea id='input' class='awsui-input awsui-textarea' name = 'input' style="" cols=120 rows=15><#input></textarea><br/><br/>
+						<a id = 'reqa' href = '#' title = '获得服务调用的消息格式，您可以修改具体参数发起调用' onclick = "reqTemplate();return false;">
+							重新生成
+							<i class="awsui-iconfont" style="font-size:16px;color:#333;margin-right: -90px;" onclick = "alert('参数格式：${参数名称}用于程序中参数识别和动态替换');">&#58921;</i>
+							<!--<img style="vertical-align:middle" src ="../apps/_bpm.platform/img/model/help.gif" onclick = "alert('参数格式：${参数名称}用于程序中参数识别和动态替换');">-->
+						</a>
+
+					</td>
+				</tr>
+
+			  <!--  <tr>
+			      <td class="awsui-ux-title">输入参数</td>
+			      <td id = "std">
+				     <textarea id='input' class='txt awsui-textarea' name = 'input' style="width:800px;" cols=120 rows=15><#input></textarea>
+				     <a id = 'reqa' href = '#' title = '获得服务调用的消息格式，您可以修改具体参数发起调用' onclick = "reqTemplate();return false;">重新生成<img style="vertical-align:middle" src ="../apps/_bpm.platform/img/model/help.gif" onclick = "alert('参数格式：${参数名称}用于程序中参数识别和动态替换');"></a>
+			      </td>
+			      <td width="5%" colspan="4" align="left">&nbsp;</td>
+			    </tr>-->
+				<tr>
+					<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>服务地址</span></td>
+				</tr>
+				<tr>
+					<td colspan='2'>
+						<input type="text" name="address" class='awsui-input' id="address" value = "<#address>"/>
+					</td>
+				</tr>
+			  <!--  <tr>
+			      <td class="awsui-ux-title">服务地址</td>
+			      <td colspan=5 class='required'>
+			      	 <input type="text" name="address" class='txt' id="address" value = "<#address>"/>
+			      </td>
+			    </tr>-->
+			  </table>
+		</fieldset>
+	</td></tr>
+</tbody></table>
+	<div id="addModel-dialog" title="" style="width:700px;height:350px;display:none;">
+       <iframe name="addModelIframe" id="addModelIframe" frameborder=0 style="width:100%;height:90%;" src=''>
+    </iframe>
+    </div>
+	<input type="hidden" name="cmd" id="cmd" value = "CONSOLE_I_CC_WS_INVOKE_SAVE"/>
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+  	<input type="hidden" name="sid" id="sid"/>
+  	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar commonpage-bottom-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">模拟调用</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

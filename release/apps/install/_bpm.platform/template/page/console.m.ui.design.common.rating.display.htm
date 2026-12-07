@@ -1,0 +1,268 @@
+<div id="<#name>_f_star" class="<#name>_f_star <#required>" style="display: none; height: 16px; margin-top: 20px; width: 80px; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars.gif) repeat-x">
+    <div id="<#name>_s_star" style="height: 16px; width: 20%; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars.gif) 0px -28px repeat; background-position: 0 100%">
+    </div>
+</div>
+<input type="hidden" name="<#name>" componentid ="<#componentid>" id="<#name>" value="<#value>">
+<div id="<#name>_m_star" class="m_star <#required>" style="position: relative;display: none;width: 160px;  height: 32px;  <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars_32.png) repeat-x">
+	<div id="<#name>_in_star" class="in_star" style="height: 32px; width: 20%; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars_32.png) 0px -28px repeat; background-position: 0 100%">
+    </div>
+</div>
+<div id="<#name>_gt_f_star" class="<#name>_gt_f_star <#required>" style="display: none;height: 16px; margin-top: 20px; width: 80px; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars.gif) repeat-x">
+	<div id="<#name>_gt_s_star" style="height: 16px; width: 20%; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars.gif) 0px -28px repeat; background-position: 0 100%">
+	</div>
+</div>
+<input type="hidden" name="<#name>" componentid ="<#componentid>" id="gt_<#name>" value="<#value>">
+<div id="<#name>_gt_m_star" class="gt_m_star <#required>" style="position: relative; display:none; height: 32px; width: 160px; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars_32.png) repeat-x">
+	<div id="<#name>_gt_in_star" class="gt_in_star" style="height: 32px; width: 20%; <#cursors>; background: url(../apps/_bpm.platform/ui/common/rating/img/stars_32.png) 0px -28px repeat; background-position: 0 100%">
+	</div>
+</div>
+<div class="score" id="score_<#name>" width="7px" style="display:none; float: right;">
+	<span color="black" size="7px" width=7px" style="font-size:-webkit-xxx-large;"><#value></span>
+</div>
+<style>
+	.count{
+		width: 16px;
+		height: 32px;
+		float: left;
+	}
+</style>
+<script type ="text/javascript">
+    var star_radio_<#name> = <#star_radio>;// 单颗星星分数
+    var star_Num_<#name> = <#star_select>;// 星星个数
+    var scoreVisible_<#name> = <#star_isView>;// 分数是否显示
+    var edit_<#name> = <#isEditable>;// 是否可编辑
+    var scoreValue_<#name> = <#value>;
+    $(document).ready(function(){
+		if($("#isMobile").val() != "true"){
+			$("#<#name>_m_star").after($("#score_<#name>"));
+			var scoreVisibleStyle={
+				float: 'left',
+				'padding-left': '25px'
+			}
+			var mStarStyle={
+				float: 'left',
+				top: '12px',
+				bottom: '10px'
+			}
+			var mWidth=0;
+			var inStarWidth=0;
+			if (scoreVisible_<#name>) {
+				$("#score_<#name>").show();
+				$("#score_<#name>").css(scoreVisibleStyle);
+				$("#<#name>_m_star").css(mStarStyle);
+			}
+			$("#<#name>_m_star").show();
+
+			if(star_radio_<#name>==2){
+				inStarWidth=scoreValue_<#name>*16;
+				mWidth = star_Num_<#name> * star_radio_<#name> * 16;
+			}else {
+				inStarWidth=scoreValue_<#name>*32;
+				mWidth = star_Num_<#name> * star_radio_<#name> * 32;
+			}
+			$("#<#name>_m_star").css("width",mWidth+"px");
+			$("#<#name>_in_star").css("width", inStarWidth+"px");
+			var wid = $("#<#name>_m_star").width();
+			var num = wid/16;
+			var countDiv = "<div style='float:left;position:absolute;width:"+wid+"px;height:32px;top:0px;' id='countDiv_<#name>'></div>";
+			$("#<#name>_m_star").append($(countDiv));
+			for (var i = 1; i <= num; i++) {
+				var count = "<div class='count' tit=" + i + "></div>";
+				$("#countDiv_<#name>").append($(count));
+			}
+			if (edit_<#name>) {
+				$("#countDiv_<#name> .count").off("click.<#name>").on("click.<#name>", function(ev) {
+					$("#<#name>_gt_in_star").css("width","0px");
+					if($("#<#name>").attr("disabled")=="disabled"){
+						return;
+					}
+					var value = 0;
+					var width = 0;
+					var count = $(this).attr("tit");
+					if(star_radio_<#name> == 2){
+						value = count;
+						width = value*16;
+					} else {
+						value = Math.ceil(count/2);
+						width = value*32;
+					}
+					$("#<#name>_in_star").css("width", width);
+					document.getElementById("<#name>").value = value;
+					executeDynamicRule("<#name>", value);
+					if (scoreVisible_<#name> != 0) {
+						document.getElementById("score_<#name>").innerHTML="<span color='black' size='7' style='font-size:-webkit-xxx-large; '>"+ value +"</span>";
+					}
+				});
+			}
+			if($.browser.isIE){
+				$("#score_<#name>").attr("size","");
+				$("#score_<#name>").css("font-size","30px");
+				$("#<#name>_m_star").css({"top":"","bottom":""});
+			}
+			if($.browser.isFirefox){
+				$("#score_<#name>").attr("size","");
+				$("#score_<#name>").css("font-size","40px");
+				$("#<#name>_m_star").css({"top":"9px","bottom":"10px"});
+			}
+		} else {
+			var star_radio_filedNames = <#star_radio>;
+			var scoreVisible_filedNames = <#star_isView>;
+			var edit_filedNames = <#isEditable>;
+    		var filedNames="<#name>";
+			var starNumName=star_Num_<#name>;
+			var residue_starNumName=5;
+			var scoreValues=scoreValue_<#name>-residue_starNumName*star_radio_<#name>;
+			if (scoreVisible_<#name>) {
+				$("#score_<#name>").show();
+			}
+			if(starNumName>residue_starNumName){
+				residue_starNumName=starNumName-residue_starNumName;
+				if (residue_starNumName>0) {
+					$("#<#name>_m_star").css("top","15px");
+					$("#<#name>_gt_m_star").css("top","20px");
+					$("#score_<#name>").css({position: 'relative', bottom: '28px','padding-right':'10px'});
+					addGreaterThanFive(filedNames,residue_starNumName,star_radio_filedNames,scoreVisible_filedNames,edit_filedNames,scoreValues);
+				}
+			}else {
+				residue_starNumName=starNumName;
+				$("#<#name>_m_star").css("top","14px");
+				$("#score_<#name>").css({position: 'relative',bottom: '14px','padding-right':'10px'});
+			}
+			$("#<#name>_m_star").show();
+			if(!scoreVisible_<#name>){
+				$(".score").hide();
+			}
+			if (starNumName>=5) {
+				$("#<#name>_m_star").css("width", 32 * 5 +"px");
+			}else {
+				$("#<#name>_m_star").css("width", 32 * residue_starNumName +"px");
+			}
+			var inStarWidth=0;
+			if(scoreValues>=0){
+				if(star_radio_filedNames==2){
+					inStarWidth=5*16*2;
+				}else {
+					inStarWidth=5*32;
+				}
+			}else {
+				if(star_radio_filedNames==2){
+					inStarWidth=scoreValue_<#name>*16;
+				}else {
+					inStarWidth=scoreValue_<#name>*32;
+				}
+			}
+			$("#<#name>_in_star").css("width", inStarWidth+"px");
+			var wid = $("#<#name>_m_star").width();
+			var num = wid/16;
+			var countDiv = "<div style='float:left;position:absolute;width:"+wid+"px;height:32px;top:0px;' id='countDiv_<#name>'></div>";
+			$("#<#name>_m_star").append($(countDiv));
+			for (var i = 1; i <= num; i++) {
+				var count = "<div class='count' tit=" + i + "></div>";
+				$("#countDiv_<#name>").append($(count));
+			}
+			if (edit_<#name>) {
+				$("#countDiv_<#name> .count").off("tap.<#name>").on("tap.<#name>", function(ev) {
+					$("#<#name>_gt_in_star").css("width","0px");
+					if($("#<#name>").attr("disabled")=="disabled"){
+						return;
+					}
+					var value = 0;
+					var width = 0;
+					var count = $(this).attr("tit");
+					if(star_radio_<#name> == 2){
+						value = count;
+						width = value*16;
+					} else {
+						value = Math.ceil(count/2);
+						width = value*32;
+					}
+					$("#<#name>_in_star").css("width", width);
+					document.getElementById("<#name>").value = value;
+					executeDynamicRule("<#name>", value);
+					if (scoreVisible_<#name> != 0) {
+						document.getElementById("score_<#name>").innerHTML="<span color='black' size='7' style='font-size:-webkit-xxx-large; '>"+ value +"</span>";
+					}
+				});
+			}
+		}
+    });
+	function addGreaterThanFive(filedNames,residue_starNumName,star_radio_filedNames,scoreVisible_filedNames,edit_filedNames,scoreValues) {
+			$("#"+filedNames+"_gt_m_star").show();
+			$("#"+filedNames+"_gt_m_star").css("width", 32 * residue_starNumName + "px");
+			var inStarWidth=0;
+			if(scoreValues>=0){
+				if(star_radio_filedNames==2){
+					inStarWidth=scoreValues*16;
+				}else {
+					inStarWidth=scoreValues/2*32;
+				}
+			}
+			$("#"+filedNames+"_gt_in_star").css("width",inStarWidth+"px");
+			var wid = $("#"+filedNames+"_gt_m_star").width();
+			var num = wid / 16;
+			var countDiv_gt = "<div style='float:left;position:absolute;width:" + wid + "px;height:32px;top:0px;' id='countDiv_gt_"+filedNames+"'></div>";
+			$("#"+filedNames+"_gt_m_star").append($(countDiv_gt));
+			for (var i = 1; i <= num; i++) {
+				var count = "<div class='count' tit=" + i + "></div>";
+				$("#countDiv_gt_"+filedNames+"").append($(count));
+			}
+			if (edit_filedNames) {
+				$("#countDiv_gt_"+filedNames+" .count").off("tap."+filedNames+"").on("tap."+filedNames+"", function (ev) {
+					var value1 = document.getElementById(filedNames).value;
+					if ($("#"+filedNames+"").attr("disabled") == "disabled") {
+						return;
+					}
+					var twoLineValue = 0;
+					var twoLineWidth = 0;
+					var onelineValue=10;
+					var onelineWidth=0;
+					var count = $(this).attr("tit");
+					if (star_radio_filedNames == 2) {
+						twoLineValue = count;
+						twoLineWidth = twoLineValue * 16;
+						onelineWidth= onelineValue * 16;
+					} else {
+						twoLineValue = Math.ceil(count / 2);
+						onelineValue = Math.ceil(onelineValue / 2);
+						twoLineWidth = twoLineValue * 32;
+						onelineWidth= onelineValue * 32;
+					}
+					$("#"+filedNames+"_in_star").css("width", onelineWidth);
+					$("#"+filedNames+"_gt_in_star").css("width", twoLineWidth);
+					document.getElementById("gt_"+filedNames+"").value = twoLineValue;
+					var value = parseInt(twoLineValue) + parseInt(onelineValue);
+					document.getElementById(filedNames).value = value;
+					if (scoreVisible_filedNames != 0) {
+						document.getElementById("score_"+filedNames+"").innerHTML = "<span color='black' size='7' style='font-size:-webkit-xxx-large; '>" + value + "</span>";
+					}
+				});
+			}
+	}
+	//数据刷新，防止数据加载后展示错误
+	var dataRefresh=function(){
+		var onelineWidth=0;
+		var twoLineWidth=0
+		var scoreValue=scoreValue_<#name>;
+		if (star_radio_<#name> == 2) {
+			if(scoreValue>10){
+				scoreValue-=10;
+				onelineWidth=10*16;
+				twoLineWidth=scoreValue*16;
+			}else {
+				onelineWidth=scoreValue*16;
+				twoLineWidth=0;
+			}
+		}else {
+			if(scoreValue>5){
+				scoreValue-=5;
+				onelineWidth=5*32;
+				twoLineWidth=scoreValue*32;
+			}else {
+				onelineWidth=scoreValue*32;
+				twoLineWidth=0;
+			}
+		}
+		$("#<#name>_in_star").css("width", onelineWidth);
+		$("#<#name>_gt_in_star").css("width", twoLineWidth);
+	}
+</script>

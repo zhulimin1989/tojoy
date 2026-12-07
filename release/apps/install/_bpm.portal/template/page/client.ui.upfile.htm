@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<!--
+User interface templet,HTML
+AWS is a application middleware	for BPM	system,Powered by actionsoft,China.
+Copyright(C)2001,2002,2003,2004,2005,2006,2007,2008 Actionsoft Co.,Ltd
+-->
+<head>
+	<title>对话框</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<#aws:css>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript">
+        function upfileToAWS() {
+            if (checkFileType()) {
+                frmAttach.submit();
+            }
+            return false;
+        }
+        function checkFileType() {
+            /*
+             var fn=frmAttach.srcfile.value;
+             var ext=fn.substring(fn.lastIndexOf(".")+1);
+             if(ext.toUpperCase()=='EXE'){
+             alert("不能上传exe为后缀的可执行文件，请压缩后再上传");
+             return false;
+             }
+             if(ext.toUpperCase()=='COM'){
+             alert("不能上传com为后缀的可执行文件，请压缩后再上传");
+             return false;
+             }
+             if(ext.toUpperCase()=='BAT'){
+             alert("不能上传bat为后缀的可执行文件，请压缩后再上传");
+             return false;
+             }
+             if(ext.toUpperCase()=='CMD'){
+             alert("不能上传cmd为后缀的可执行文件，请压缩后再上传");
+             return false;
+             }
+             var fileName=fn.substring(fn.lastIndexOf("\\"));
+             if(fileName.indexOf(" ")>0){
+             alert("不能上传文件名包含空格的文件，请在本地修改文件名后再上传");
+             return false;
+             }
+             if(fileName.indexOf(")")>0 || fn.indexOf("(")>0){
+             alert("不能上传文件名包含')'或'('的文件，请在本地修改文件名后再上传");
+             return false;
+             }
+             */
+            disableAll(frmAttach);
+            return true;
+        }
+	</script>
+</head>
+<body bgcolor="#FFFFFF" topmargin="0">
+	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr height="90" class=actionsoftPage-BG>
+			<td valign="middle" class="actionsoftTitle"><img src=../aws_img/private/folder325.gif>上传文件</td>
+		</tr>
+	</table>
+	<br>
+	<br>
+	<table align=center border=0 cellpadding=0 cellspacing=0 valign=middle width="90%">
+		<tbody>
+			<tr>
+				<td width="1">&nbsp;</td>
+				<td align=center width="100%" class="actionsoftReportData">
+				<br>
+				<table cellpadding=0 cellspacing=0 border=1 align="center" width="95%" >
+					<tr>
+						<td>
+						<div align="center">
+							<br>
+							<font color=gray>请点击‘浏览’按钮从本地选择一个文件
+								<br>
+								<br>
+							</font>
+							<form enctype="multipart/form-data" name=frmAttach action="./upfile.wf" method=post>
+								文件名:
+								<input name=srcfile onChange="upfileToAWS();return false;" type=file size=40 >
+								<#sid>
+								<input type="hidden" name="flag1" value='<#flag1>'>
+								<input type="hidden" name="flag2" value='<#flag2>'>
+								<input type="hidden" name="cmd"  value="">
+								<input type="hidden" name="type"  value="<#type>">
+								<input type="hidden" name="rootDir" value='<#rootDir>'>
+								</span>
+								<br>
+								<br>
+								<!--
+								&nbsp;
+								<input type=submit onClick="return upfileToAWS();" value="开始上传"  class="actionsoftButton" name="uploadOK"  border="0">
+								&nbsp;
+								<input type=button value=" 取  消 "   class="actionsoftButton" onClick="window.close();return false;" name="uploaCancel"  border="0">
+								-->
+							</form>
+						</div></td>
+					</tr>
+				</table>
+				<br>
+				</td>
+				<td width="2">&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

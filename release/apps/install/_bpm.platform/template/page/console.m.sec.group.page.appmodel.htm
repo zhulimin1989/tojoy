@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>菜单权限</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.appmodel.js"></script>
+<script type="text/javascript">
+var isSuperMaster = <#isSuperMaster>;
+	var isAccess = <#isAccess>;
+</script>
+<style>
+	.refreshbtn{
+		display: inline-block;
+		font-size: 16px;
+		cursor: pointer;
+		color: #333333;
+		width: 34px;
+		height: 26px;
+		line-height: 26px;
+		border: 1px solid #e8e8e8;
+		margin: 0px 5px 0px 0px;
+		text-align: center;
+		border-radius: 2px;
+		outline: none !important;
+	}
+</style>
+</head>
+<body>
+<form action="./w" method="post" id="frmMain" name="frmMain">
+	<div id="toolbar">
+		<div class="awsui-toolbar fixed" style="position:fixed;">
+			<span class="awsui-iconfont refreshbtn" id="btnRefresh">&#58999;</span>
+			<div class="awsui-btn-group" style="display:<#readonly_display>;">
+				<button id="btnAdd" type="button" class="awsui-btn awsui-btn-blue">添加</button>
+				<button id="btnSave" type="button" style="display:none;" class="awsui-btn">保存</button>
+			</div>
+			<div class="awsui-btn-group" style="display:<#readonly_display>;">
+				<button id="btnSelectAll" type="button" class="awsui-btn" style="">全选</button>
+				<button id="btnSelectNone" type="button" class="awsui-btn" style="">全不选</button>
+			</div>
+			<span style="line-height: 30px;color: #C2C2C2;">列表中的【可增删】为DW增删权限</span>
+			<input type="text" placeholder="<I18N#快速搜索>" style="width:200px;height: 20px;" id="systemPermiSearch" class="txt">
+		</div>
+	</div>
+	<div class="navPanel"></div>
+
+	<div class="awsui-message-page" style="display:none;height:500px" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content"></span>
+			<span class="title" style="font-size: 12px">无数据</span>
+		</div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=securityList>
+	<input type=hidden name=groupId value="<#groupId>">
+</form>
+<div style="display: none;" id="navArr" name="navArr" ><#navArr></div>
+</body>
+</html>

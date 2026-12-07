@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 暂无记录 = "<I18N#暂无记录>";
+			var 点击打开子流程任务 = "<I18N#点击打开子流程任务>";
+			var 此任务是由委托人 = "<I18N#此任务是由委托人>";
+			var 委托的任务 = "<I18N#委托的任务>";
+			var 此任务已由代理人 = "<I18N#此任务已由代理人>";
+			var 处理完成 = "<I18N#处理完成>";
+			var 检测用户Session时 = "<I18N#检测用户Session时>";
+			var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+			var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+			var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+			var 无效的打开方式 = "<I18N#无效的打开方式>";
+			var 任务实例不存在 = "<I18N#任务实例不存在>";
+			var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+			var 提示 = "<I18N#提示>";
+			var 你选中了已办任务收回 = "<I18N#你选中了已办任务收回>";
+			var 收回原因不允许为空 = "<I18N#收回原因不允许为空>";
+			var 催办 = "<I18N#催办>";
+			var 确认要催办当前的办理者吗 = "<I18N#确认要催办当前的办理者吗>";
+			var 你选中了发出任务短信催办 = "<I18N#你选中了发出任务短信催办>";
+			var 撤销 = "<I18N#撤销>";
+			var 撤销原因不允许为空 = "<I18N#撤销原因不允许为空>";
+			var 收回 = "<I18N#收回>";
+		</script>
+		<meta charset="UTF-8">
+		<title><I18N#工作箱>-<I18N#发起></title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css"/>
+		<link rel="stylesheet" href="../apps/_bpm.portal/css/worklist/client.bpm.worklist.main.css" />
+		<link rel="stylesheet" href="../commons/css/instance-worklist-icons.css"/>
+		
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		<script>
+			var taskData = <#taskData>;
+			var limit = "<#pageLimit>";
+			var boxType = "<#boxType>";
+			var titleTrack = "<I18N#跟踪>";
+			var titleEmail = "<I18N#邮件>";
+			var titleNotify = "<I18N#通知>";
+			var titleSMS = "<I18N#短信>";
+			var titleRevocation = "<I18N#撤销>";
+			var titleLock = "<I18N#该任务不能撤销>";
+			var titleRevoke = "<I18N#收回>";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.task.data.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.task.pagination.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.task.event.js"></script>
+	</head>
+	<body>
+		<div id="dataList">
+			<form id="frmMain" name="frmMain">
+				<div id="contentDiv">
+					<div id="table-top">
+						<table id="titleTb" class="table table-thin table-condensed">
+							<tr id="thTitle">
+								<th class="task-num"><I18N#序号></th>
+								<th class="task-title"><I18N#标题></th>
+								<th class="task-date"><I18N#创建时间></th>
+								<th class="task-num"><I18N#跟踪></th>
+								<th class="task-owner"><I18N#催办></th>
+								<th class="task-num th-last"><I18N#撤销></th>
+							</tr>
+						</table>
+					</div>
+					<div id="listDiv">
+						<div>
+							<table id="tableData" class="table table-thin table-striped table-hover table-condensed" style="table-layout: fixed;"> </table>
+						</div>
+					</div>
+					<div id="table-bottom">
+						<div id="Pagination"> </div>
+					</div>
+				</div>
+
+				<input type="hidden" id="sid" name="sid" value="<#sid>" />
+				<input type="hidden" id="processGroupId" name="processGroupId"value="<#processGroupId>" />
+				<input type="hidden" id="boxType"name="boxType" value="<#boxType>" />
+
+				<input type="hidden" id="cmd"name="cmd" />
+				<input type="hidden" id="processInstId"name="processInstId" />
+				<input type="hidden" id="taskInstId"name="taskInstId" />
+				<input type="hidden" id="openState"name="openState" />
+			</form>
+		</div>
+		<div id="dataForm">
+			<iframe id="formFrame" name="formFrame" frameborder="0" src="../commons/wait.htm"></iframe>
+		</div>
+		<div id="revocationProcess" style="width:800px;display:none;">
+			<div id="content" class="dlg-content awsui-ux">
+				<table class="awsui-ux delegation">
+					<tbody>
+						<tr>
+							<td class="awsui-ux-title"><I18N#流程标题></td>
+							<td>
+								<input id="revocationProcessTitle" class="awsui-textbox txt" type="text" disabled="disabled" value="">
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><I18N#撤销原因></td>
+							<td><span class="required"><textarea id="revocationReason" class="awsui-input awsui-textarea"></textarea> </span></td>
+						</tr>
+						<br/>
+					</tbody>
+					<input type="hidden" id="revocationProcessInstId" name="revocationProcessInstId" value=""/>
+				</table>
+			</div>
+			<div class="dlg-button" style="text-align:right;">
+				<button id="BTN_Default_Action" class="button blue" onclick="WorklistTaskEvent.okRevocation();return false;"><I18N#确定></button>
+				<button class="button last" onclick="WorklistTaskEvent.cancelRevocation();return false;"><I18N#取消></button>
+			</div>
+		</div>
+	</body>
+</html>

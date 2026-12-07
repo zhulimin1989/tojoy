@@ -1,0 +1,328 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<script type="text/javascript">
+			var 请选择查询条件 = "<I18N#请选择查询条件>";
+			var 请选择合计字段 = "<I18N#请选择合计字段>";
+			var 正在处理 = "<I18N#正在处理>";
+			var 子表格不可显示此字段 = "<I18N#子表格不可显示此字段>";
+			var 子表格可以显示此字段 = "<I18N#子表格可以显示此字段>";
+			var 参考录入 = "<I18N#参考录入>";
+			var 删除 = "<I18N#删除>";
+			var 编辑参考录入 = "<I18N#编辑参考录入>";
+			var 按钮标题 = "<I18N#按钮标题>";
+			var 该项已经被选择 = "<I18N#该项已经被选择>";
+			var 顺序必须为正整数类型 = "<I18N#顺序必须为正整数类型>";
+			var 顺序不允许重复 = "<I18N#顺序不允许重复>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 统计类型 = "<I18N#统计类型>";
+			var 单位 = "<I18N#单位>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><I18N#子表配置></title>
+		<!--基本样式和js -->
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script>
+			var formulaLabelMap = parent.formulaLabelMap?parent.formulaLabelMap:parent.parent.formulaLabelMap;
+			var boExpressKeywords = parent.boExpressKeywords?parent.boExpressKeywords:parent.parent.boExpressKeywords;
+		</script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.subreport.store.page.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.form.subreport.store.page.css" />
+		<script>
+			var subReportId = "<#subReportId>";
+			var formId = "<#formId>";
+			var sid = "<#sid>";
+			var appId = "<#appId>";
+			var condition = <#condition>;
+			var summary = <#summary>;
+			var boId = "<#boId>";
+			var formItemId = "<#formItemId>";
+			var dirXmlArr = <#dirXmlArr>;
+			var dirXml="<#dirXml>";
+			var dirXmlVal= <#dirXmlVal>;
+			var hiddenAddBtn = <#hiddenAddBtn>;
+			var gridControl = '<#gridControl>';
+			var sheetHtml = '<#sheetHtml>';
+			var formType = parent.formType?parent.formType:parent.parent.formType;
+			var isReadOnlyAppAuth = false;
+			try{
+				isReadOnlyAppAuth = parent.isReadOnlyAppAuth?parent.isReadOnlyAppAuth:parent.parent.isReadOnlyAppAuth;
+				if(isReadOnlyAppAuth){
+					document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+				}
+			}catch(e){}
+		</script>
+		<style type="text/css">
+			.cklr_table tr{
+				border-left: 0px !important;
+				border-right: 0px !important;
+			}
+			.cklr_table td{
+				border-bottom: 0px !important;
+			}
+			.cklr_table tr  td:first-child{
+				border-left: 0px !important;
+			}
+			.cklr_table tr  td:last-child{
+				border-right: 0px !important;
+			}
+			.awsui-iconfont.del_btn{
+				position: relative;
+				left: -3px;
+				cursor: pointer;
+				display: inline-block;
+				font-size: 18px;
+				top: 3px;
+			}
+			.awsui-iconfont.editDic{
+				margin-left: 5px;
+				cursor: pointer;
+				display: inline-block;
+				font-size: 18px;
+				color: #000000;
+				position: relative;
+				top: 3px;
+			}
+			.btntitle{
+				width: 145px;
+			}
+			.btnindex{
+				width: 46px;
+			}
+		</style>
+	</head>
+	<body style="overflow: hidden;">
+		<div style="margin-top:2px; overflow: hidden;">
+			<div style="padding:0px 10px;" class="awsui-simple-tab" cookie="false">
+				<a tit="interactionStyle" class="active"><I18N#交互风格></a>
+				<a tit="fieldStrategy" ><I18N#字段策略></a>
+				<a tit="advancedOptions"><I18N#高级选项></a>
+				<a tit="formControl"><I18N#表单规则></a>
+			</div>
+			<div id="content" style="height:auto;border:1px solid #ddd;border-top:0px;">
+				<!--交互风格-->
+				<div tit="interactionStyle" style="height:200px;overflow: hidden;">
+					<iframe width="100%" id='sheetHeadIframe' name='sheetHeadIframe' frameborder="0" style="height:100%;" src="./w?sid=<#sid>&cmd=CONSOLE_M_FORM_DESIGN_EDITSHEET_HEAD&formItemDefId=<#subReportId>&formDefId=<#formId>"></iframe>
+				</div>
+				<!--字段策略-->
+				<div tit="fieldStrategy" style=" overflow: hidden; height:200px;display: none;">
+					<table class="awsui-ux" style="padding:0px;margin-top: -1px;" >
+						<tr>
+							<td>
+							<table class="table table-thin table-striped table-hover" >
+								<thead>
+									<tr>
+										<th style='width:10px;' class='selectall'>&nbsp;&nbsp;&nbsp;&nbsp;<I18N#标识>&nbsp;&nbsp;&nbsp;&nbsp;</th>
+										<th id='font' style='width:40%; padding-left:0px;text-align: left;' ><I18N#字段></th>
+										<th id='subTitle' style='width:51%; padding-left:0px; text-align: left;'><I18N#标题></th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td colspan="3" style="padding:0px;">
+										<div style='width:100%;height:166px; overflow: auto; ' id='filedsDiv'>
+											<table class="able table-thin table-striped table-hover" style='width: 100%;border-top: 0px;'>
+												<#structure>
+											</table>
+										</div></td>
+									</tr>
+								</tbody>
+							</table></td>
+						</tr>
+						<tr>
+							<td align="center">
+							<div id="tipInfo" style="height: 35px;line-height:35px; min-width: 450px;border: 1px solid #F38F0E;box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);border-radius: 3px;background-color: #FCFDD9;opacity: 0.5;">
+								<I18N#字段策略功能作用>
+							</div></td>
+						</tr>
+					</table>
+				</div>
+				<div tit="advancedOptions" style="padding:20px; height:160px;overflow:hidden; display: none;overflow-y: auto">
+					<table style="width:100%">
+						<tr>
+							<td ><I18N#每页行数></td>
+							<td>
+							<input id='pageNum'name='pageNum' style="width:100%;" class="awsui-input" title="0 <I18N#为不分页>" value='<#pageNum>' />
+							</td>
+						</tr>
+						<tr>
+							<td ><I18N#支持过滤></td>
+							<td>
+								<select  id="conditionControl" style="width:100%;" class="awsui-input awsui-combobox"></select>
+							</td>
+						</tr>
+						<tr>
+							<td ><I18N#排序字段></td>
+							<td>
+							<input id='sheetOrderBy' value="<#sheetOrderBy>" style="width:100%;" name='sheetOrderBy' placeholder="SQL<I18N#语句排序的片段>，<I18N#如> “FIELD1 asc,FEILD2 desc”，<I18N#不包括> Order By" class="awsui-input" />
+							</td>
+						</tr>
+						<tr>
+							<td  style="vertical-align: top;padding-top: 5px;"><I18N#参考录入> <img class="dict_add_cls" src="../commons/img/add1_16.png" style="cursor:pointer;vertical-align: text-bottom;" onclick="addDictItem();return false;"/></td>
+							<td>
+								<table class="awsui-table awsui-table-thin cklr_table" style="border: 0px;border-top: 0px;" id="cklrTable">
+									<tbody>
+									<colgroup>
+										<col width="100"/>
+										<col width="50"/>
+										<col width="20"/>
+									</colgroup>
+									<!--<tr>-->
+										<!--<td colspan="3" style="white-space: normal;">-->
+											<!--<span>如果想隐藏运行时刻的“新增”按钮，请修改“流程模型-双击人工节点-表单应用页签-字段操作权限”中的子表配置</span></td>-->
+									<!--</tr>-->
+									<tr>
+										<td><I18N#参考录入字典></td>
+										<td>
+											<I18N#按钮标题>
+										</td>
+										<td><I18N#顺序></td>
+									</tr>
+									<!--<tr>-->
+										<!--<td>-->
+											<!--<div class="awsui-iconfont del_btn" title="删除" >&#58918;</div>-->
+											<!--<select class=" xmlFile" name='xmlFile' style="width:257px;margin-right: 2px">-->
+												<!--</select>-->
+											<!--<div class="awsui-iconfont editDic" onclick="openTabEditDic('<#boId>','<#formItemId>');return false;"  title="编辑参考录入">&#58956;</div>-->
+										<!--</td>-->
+										<!--<td>-->
+											<!--<input style="width: 145px" class="awsui-form-input btntitle" value="<I18N#参考录入>"  placeholder="<I18N#按钮标题>"/>-->
+										<!--</td>-->
+										<!--<td>-->
+											<!--<input style="width: 46px" class="awsui-form-input btnindex" value="1"  />-->
+										<!--</td>-->
+									<!--</tr>-->
+									</tbody>
+								</table>
+							<!--<select class="awsui-select" id='xmlFile' name='xmlFile' style="width:566px;">-->
+								<!--<#dirXmlList>-->
+							<!--</select>-->
+							</td>
+						</tr>
+						<tr>
+							<td ><I18N#支持合计></td>
+							<td>
+							<input type="text" id="summaryControl" style="width:100%;" class="awsui-input"/>
+							</td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'></td>
+							<td>
+							<I18N#注折列子表暂时不支持合计>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<fieldset class="commonConfig" id="mobileConfig" style="display:none">
+									<legend >
+										<I18N#移动端配置>
+									</legend>
+									<table width="100%" cellspacing="5" cellpadding="0" style="table-layout: fixed;<#isHidden>">
+										<tr>
+											<td>
+												<div class="settingBlock">
+													<div class="settingLabel"><I18N#图标></div>
+													<div class="settingInput">
+														<input id="icon" name="icon" class='awsui-input' style="width:160px;" type="text" value="<#icon>" placeholder="<I18N#子表标题前的图标展示>" />
+													</div>
+												</div>
+
+												<div class="settingBlock">
+													<div class="settingLabel"><I18N#是否折叠></div>
+													<div class="settingInput">
+														<input id="isCollapse"  name="isCollapse" class="awsui-checkbox" type="checkbox" />
+													</div>
+												</div>
+
+												<div class="settingBlock isCollapse" style="display:none;">
+													<div class="settingLabel"><I18N#标题></div>
+													<div class="settingInput">
+														<span class='required'><input style="width:160px;" id="title" name="title" class='awsui-input awsui-at' type="text" value="" maxlength="100" /></span>
+													</div>
+												</div>
+
+												<div class="settingBlock isCollapse" style="display:none;">
+													<div class="settingLabel"><I18N#单位></div>
+													<div class="settingInput">
+														<span class='required'>
+															<input id="unit" name="unit" style="width:160px;" class='awsui-input awsui-at' type="text" value="" maxlength="100" />
+														</span>
+													</div>
+												</div>
+
+												<div class="settingBlock isCollapse" style="display:none;">
+													<div class="settingLabel"><I18N#字段></div>
+													<div class="settingInput">
+														<span class='required'>
+															<select id="field" name="field" class="awsui-select awsui-select-nofit" style="width:160px;height:26px;">
+															   <#option>
+															</select>
+														</span>
+													</div>
+												</div>
+
+												<div class="settingBlock isCollapse" style="display:none;">
+													<div class="settingLabel"><I18N#统计类型></div>
+													<div class="settingInput">
+														<span class='required'>
+															<select id="stat" name="stat" class="awsui-select awsui-select-nofit" style="width:160px;height:26px;">
+																<option value=""><I18N#请选择>...</option>
+																<option value="sum"><I18N#求和></option>
+																<option value="avg"><I18N#求平均数></option>
+																<option value="max"><I18N#求最大值></option>
+																<option value="min"><I18N#求最小值></option>
+															</select>
+														</span>
+
+													</div>
+												</div>
+												<div style="display:none;">
+													<div class="settingBlock isCollapse" style="display:none;">
+														<div class="settingLabel"><I18N#事件></div>
+														<div class="settingInput">
+															<input id="event" name="event" class='txt' type="text" value="" maxlength="100" />
+														</div>
+													</div>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<div class="settingBlock">
+													<div class="settingLabel"><I18N#使用折列子表展示></div>
+													<div class="settingInput">
+														<input id="isMultiColumn" name="isMultiColumn" class="awsui-checkbox" type="checkbox" />
+													</div>
+												</div>
+												<div class="settingBlockBig displayRule" >
+													<div class="settingLabelBig" ><I18N#显示规则></div>
+													<div class="settingInputBig">
+														<input id="mobileGridRowDisplay" name="mobileGridRowDisplay" style="width:100%;" class='txt'  type="text"  value="" placeholder="<I18N#子表记录显示的内容设置>" />
+													</div>
+												</div>
+												<div class="settingBlockBig mobile">
+													<div class="settingLabelBig"><I18N#移动端子表实现类></div>
+													<div class="settingInputBig"><input id="mobileRenderClass" style="width:100%;" class='txt' type="text" title="<I18N#如果想自定义移动端子表样式>" placeholder="<I18N#实现>AbstFormGridBehavior<I18N#抽象类>" value="" /></div>
+												</div>
+											</td>
+										</tr>
+									</table>
+								</fieldset>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div tit="formControl" style="height:200px;overflow: hidden;display: none;">
+					<iframe width="100%" id='formControlIframe' name='formControlIframe' frameborder="0" style="height:100%;" src="./w?sid=<#sid>&cmd=CONSOLE_M_FORM_DESIGN_FORM_CONTROL_OPEN&formItemDefId=<#subReportId>&formDefId=<#formId>"></iframe>
+				</div>			</div>
+		</div>
+		<input type=hidden id='boName' name='boName' value='<#boName>'>
+
+
+	</body>
+</html>

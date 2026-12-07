@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 新建约束关系 = "<I18N#新建约束关系>";
+			var 查看约束关系 = "<I18N#查看约束关系>";
+		</script>
+<title><I18N#索引></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.relation.page.js"></script>
+	<script>
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		$(function () {
+			if (isReadOnlyAppAuth) {
+				$("input[type=checkbox],.icheckbox_minimal-grey").attr("disabled", 'disabled').addClass("disable");
+			}
+		})
+	</script>
+<style type="text/css">
+body{margin:0px;padding:0px;}
+.awsui-toolbar{border-top:0px}
+A:LINK{color:53709A}
+A:VISITED{color:53709A; TEXT-DECORATION: none;}
+A:HOVER{color:53709A}
+a{color:rgb(83, 112, 154);TEXT-DECORATION: none;}
+table, tr, td {
+font-size: 12px;
+font-family: "微软雅黑","Arial","Arial", "Helvetica", "sans-serif";
+}
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name=frmMain>
+	<div class="awsui-toolbar" >
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<span type="button" class="awsui-btn awsui-btn-blue" onclick="createRelation()" style="margin-right:0px;"><I18N#新增></span>
+			<span type="button" class="awsui-btn awsui-btn-danger" onclick="removeRelation()" style="margin-right:0px;"><I18N#删除></span>
+		</div>
+	</div>
+	<table class="awsui-ux">
+		<tbody><tr><td>
+		<table class="table table-bordered">
+			<tbody>
+				<tr>
+					<th width="3%" class="">&nbsp;</th>
+					<!--<th width="3%" class=""><b><a href="" onClick="AutoSelectList(frmMain);return false;"><font color="#FF0000">√</font></a></b></th>-->
+					<th width="3%" class=""><input type="checkbox" class="awsui-checkbox check-all" id="all_select" group="all_select" value=""/></th>
+					<th width="10%" class=""><I18N#约束名称></th>	
+					<th width="19%" class=""><I18N#主键实体></th>
+					<th width="23%" class=""><I18N#主键></th>
+					<th width="19%" class=""><I18N#外键实体></th>
+					<th width="23%" class=""><I18N#外键></th>
+				</tr>
+				<#list>
+			</tbody>
+		</table>
+		</td></tr></tbody>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=relationId value="">
+	<input type=hidden name=indexList value="">
+	<input type=hidden name=boDefId value='<#boDefId>'>
+</form>
+</body>
+</html>

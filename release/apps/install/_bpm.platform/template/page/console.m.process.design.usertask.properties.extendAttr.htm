@@ -1,0 +1,490 @@
+<!--扩展属性-->
+<script>
+	var 不重复的唯一标识 = "<I18N#不重复的唯一标识>";
+	var 描述信息 = "<I18N#描述信息>";
+	var 确认删除吗 = "<I18N#确认删除吗>";
+	var 请选择分类 = "<I18N#请选择分类>";
+	var 无数据 = "<I18N#无数据>";
+	var 属性值支持公式 = "<I18N#属性值支持公式>";
+
+	var ioxDisabled = <#ioxDisabled>;
+	var iobd = "<#IOBD>";
+	var ior = "<#IOR>";
+	var ios = "<#IOS>";
+	var ioc = "<#IOC>";
+	
+	var iobdData = <#iobdData>;
+	var iorData = <#iorData>;
+	var iosData = <#iosData>;
+	var iocData = <#iocData>;
+	var descText = window.modelManager?"ProcessDefinition":"ActivityModel";
+	var formulaLabelMap = parent.formulaLabelMap;
+	var boExpressKeywords = parent.boExpressKeywords;
+</script>
+<script>
+	$(document).ready(function(){
+		initExtendAttrSwitchButton();
+	});
+</script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.extendAttr.js"></script>
+<style>
+	input[name='key']{
+		width:100%;
+		margin-bottom: 5px;
+	}
+	textarea[name='value']{
+		width:100%;
+		height:45px;
+		background-color: #fff;
+		margin-bottom:5px;
+		overflow:auto;
+	}
+	input[name='desc']{
+		width:100%;
+	}
+	.process_ext{
+		display: none;
+	}
+	label{
+		word-break: break-word;
+	}
+
+	.console-item-header {
+		width: 100%;
+		display: inline-block;
+		float: left;
+		cursor: pointer;
+		line-height: 24px;
+		padding: 8px 0px 6px;
+		border-bottom: 1px solid rgb(233, 233, 233);
+	}
+
+	.console-item-header  .console-title{
+		margin-bottom:0px;
+	}
+
+	.ext-select-parent-panel{
+		height:26px;
+		line-height:26px;
+	}
+	.console-item{
+		padding:8px 0px 8px;
+	}
+	.formpanel{
+		display:inline-block;
+		width:97%;
+		float:left;
+	}
+	.oppanel{
+		display:inline-block;
+ 		float:left;
+		width: 3%;
+		height: 111px;
+		line-height: 111px;
+ 		text-align: center;
+	}
+	.remove-item-op{
+		display:none;
+	}
+
+	.awsui-code-info {
+		background: #f8f8f8;
+		overflow: auto;
+		position: relative;
+		margin-bottom: 5px;
+		clear: both;
+	}
+	
+	.ext-explanation{
+		float:right;
+		height: 30px;
+		line-height: 30px;
+		user-select: none;
+	}
+	.ext-explanation i{
+
+	}
+	
+	.console-opt-title label{
+		display:block;
+		padding-top:1px;
+	}
+	.rightDiv{
+		top: 2px !important;
+	}
+	.CodeMirror-lines{
+		padding: 5px 0px !important;
+	}
+	.CodeMirror pre.CodeMirror-line,.pre {
+		line-height: 15px !important;
+	}
+</style>
+<div id ="toolbar-extendAttr" class="toolbar-items-container" style="display:none; overflow:auto">
+
+<form id="frmGatewayAttr" name="frmGatewayAttr" action="./w" style="display: <#gatewayAttrDisplay>;">
+	<div class="console-warpper" >
+		<div class="console-classify">
+		<div class="console-type"><I18N#多分支模式></div>
+		<div class="console-content" style="padding:0px;">
+
+				<!--<div class="console-item"   style="display: none;">
+					<div class="console-main">
+						<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+							<span class="console-opt-title">
+								<label for="incomingGatewayTypeSelect"><I18N#多汇聚模式></label>
+							</span>
+						</div>
+						<div class="awsui-col-sm-10 awsui-col-md-10 awsui-col-xs-10">
+							<select id='incomingGatewayTypeSelect' name='incomingGatewayTypeSelect' <#isMultiSinkModel> style= 'width:95%;'>
+							<#incomingGatewayTypeList>
+							</select>
+							<script>
+								$("#incomingGatewayTypeSelect").select2({"minimumResultsForSearch":"Infinity"});
+								$("#incomingGatewayTypeSelect").on("change",function (e) {
+									jQuery('#incomingGatewayType').val(this.value);
+								});
+							</script>
+						</div>
+					</div>
+				</div>-->
+
+
+				<div class="console-item"  >
+					<div class="console-main">
+						<!--<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">
+									<label for="branchGatewayTypeSelect"><I18N#多分支模式></label>
+								</span>
+						</div>-->
+
+						<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+
+								<select id='branchGatewayTypeSelect' name='branchGatewayTypeSelect' <#isMultiBranchModel> style='width:calc(100% - 75px);'>
+								<#branchGatewayTypeList>
+								</select>
+								<div class="ext-explanation">
+									<i class="awsui-iconfont" style="font-size:16px;color:#1E9FFF;display:none;" id="openGatewaySet" onclick="openUsertaskGateWaySet();" title="<I18N#设置排他分支连线顺序>">&#xe693;</i>
+									<i class="awsui-iconfont" style="font-size:16px;" title="<I18N#注意如果选项被禁用说明当前节点不支持该属性如果需要编辑列表请将该图形调整为多条出线>">&#58921;</i>
+								</div>
+								<script>
+									if($("#branchGatewayTypeSelect").prop("disabled")){
+										setGatewaySettingBtnState("disable");
+									}else{
+										if($("#branchGatewayTypeSelect").val() ==  "Exclusive"){
+											setGatewaySettingBtnState("enable");
+										}else{
+											setGatewaySettingBtnState("disable");
+										}
+									}
+									$("#branchGatewayTypeSelect").select2({"minimumResultsForSearch":"Infinity","width":"calc(100% - 25px)"});
+									$("#branchGatewayTypeSelect").on("change",function (e) {
+										jQuery('#branchGatewayType').val(this.value);
+										if(this.value == "Exclusive"){
+											setGatewaySettingBtnState("enable");
+										}else{
+											setGatewaySettingBtnState("disable");
+										}
+									});
+								</script>
+						</div>
+					</div>
+				</div>
+
+
+		</div>
+	</div>
+</div>
+</form>
+
+
+
+	<form id="frmExtendAttr" name="frmExtendAttr" action="./w" style="display: <#extendAttrDisplay>;">
+		<div class="console-warpper" >
+			<div class="console-classify">
+				<div class="console-type">
+					<I18N#实例高级分类>
+					<font id="ioxTip" style="display:<#ioxTipShow>; font-size: 12px;color: #FF962F"><I18N#实例高级分类管理未安装或未启动该功能不可用></font>
+				</div>
+				<div class="console-content" style="padding:0px;" id="extendAttrContent">
+
+						<div class="console-item"   itemname="isIobdShow" checkboxid="isIobdShow" propstag="isIobdShow">
+							<div class="console-main">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title" >
+											<label><#iobdLabel></label>
+									</span>
+								</div>
+								<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<div class="console-type" style="padding-top:2px;margin-bottom:0px;">
+										<I18N#根据某类业务域（如电信的OSS、BSS、MSS）分类>
+										</div>
+									</div>
+									<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5 ext-select-parent-panel">
+										<div id="isIobdShowPanel" class="isIobdShowPanel extendattr-select2-panel">
+										   <input type="text" name="iobdShow" id="iobdShow" value="<#IOBD>"/>
+										</div>
+									</div>
+								</div>
+								<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+										<span class="console-switchbutton">
+											<input type="checkbox" name="isIobdShow" id="isIobdShow" onclick="" />
+										</span>
+								</div>
+							</div>
+						</div>
+
+
+						<div class="console-item"   itemname="isIorShow"  checkboxid="isIorShow" propstag="isIorShow">
+							<div class="console-main">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+											<label><#iorLabel></label>
+									</span>
+								</div>
+								<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<div class="console-type" style="padding-top:2px;margin-bottom:0px;">
+										<I18N#根据组织区域的业务数据（如中国大陆、东南亚、北美）分类>
+										</div>
+
+									</div>
+									<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5 ext-select-parent-panel">
+										<div id="isIorShowPanel" class="isIorShowPanel extendattr-select2-panel">
+										<input type="text" name="iorShow" id="iorShow" value="<#IOR>"/>
+										</div>
+									</div>
+								</div>
+								<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+										<span class="console-switchbutton">
+											<input type="checkbox" name="isIorShow" id="isIorShow" onclick="" />
+										</span>
+								</div>
+							</div>
+						</div>
+
+
+					<div class="console-item"   itemname="isIosShow"  checkboxid="isIosShow" propstag="isIosShow">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+											<label><#iosLabel></label>
+									</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+									<div class="console-type" style="padding-top:2px;margin-bottom:0px;">
+									<I18N#根据某类系统依赖的流程（如营销系统、生产系统、OA系统）分类>
+									</div>
+								</div>
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5 ext-select-parent-panel">
+									<div id="isIosShowPanel" class="isIosShowPanel extendattr-select2-panel">
+										<input type="text" name="iosShow" id="iosShow" value="<#IOS>"/>
+									</div>
+								</div>
+							</div>
+							<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+										<span class="console-switchbutton">
+											<input type="checkbox" name="isIosShow" id="isIosShow" onclick="" />
+										</span>
+							</div>
+						</div>
+					</div>
+
+						<div class="console-item"   itemname="isIocShow"   checkboxid="isIocShow" propstag="isIocShow">
+							<div class="console-main">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<label><#iocLabel></label>
+									</span>
+								</div>
+								<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<div class="console-type" style="padding-top:2px;margin-bottom:0px;">
+										<I18N#根据自定义维度（可根据管理需要定义规则名称和规则项）分类>
+										</div>
+									</div>
+									<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5 ext-select-parent-panel">
+										<div id="isIocShowPanel" class="isIocShowPanel extendattr-select2-panel">
+											<input type="text" name="iocShow" id="iocShow" value="<#IOC>"/>
+										</div>
+									</div>
+								</div>
+								<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+									<span class="console-switchbutton">
+											<input type="checkbox" name="isIocShow" id="isIocShow" onclick="" />
+										</span>
+								</div>
+							</div>
+						</div>
+
+
+
+
+ 				</div>
+			</div>
+		</div>
+
+
+		<div class="console-warpper" >
+			<div class="console-classify">
+				<div class="console-type">
+					<I18N#自定义属性>
+				</div>
+				<div class="console-content" style="padding:0px;">
+
+						<div class="console-item" style="display: none;">
+							<div class="console-main">
+
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+
+									<textarea name="extendPropertyShow" id="extendPropertyShow" class="txt zoomable-text" style="width:10%;"><#extendProperty></textarea>
+									
+								</div>
+							</div>
+						</div>
+
+
+
+						<div class="console-item-header"  >
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+									<a id="addExSettingBtn" onclick="addExSetting()"><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i><I18N#添加></a>
+
+									<div class="ext-explanation" id="ext-explanation">
+										<i class="awsui-iconfont" style="font-size:16px;">&#58921;</i>
+									</div>
+
+								</div>
+
+							</div>
+						</div>
+
+						<div class="console-item-header" style="background: #f8f8f8;font-weight:bold;" >
+							<div class="console-main" style="padding:0px;">
+								<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="text-align:center;">
+									<span class="console-title"><I18N#序号></span>
+								</div>
+
+								<div class="awsui-col-sm-11 awsui-col-md-11 awsui-col-xs-11">
+									<span class="console-title"><I18N#键值描述></span>
+								</div>
+								<!--<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"  style="text-align:center;">
+									<span class="console-title"><I18N#操作></span>
+								</div>-->
+							</div>
+						</div>
+
+						<div id="extendSetting">
+						</div>
+
+
+ 				</div>
+			</div>
+		</div>
+
+	</form>
+
+
+</div>
+<div class="ext-explanation-panel" style="display:none;">
+	<label style="font-size:14px;padding:5px 0px;"><I18N#流程上的扩展属性获取>：</label><br/>
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		1、<I18N#获取该流程键对应的值>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;SDK.getRepositoryAPI().getProcessExtendAttribute("<I18N#流程定义ID>", "<I18N#属性键名>");
+		</code>
+	</div>
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		2、<I18N#获取该流程全部扩展属性定义一个JSON串>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;SDK.getRepositoryAPI().getProcessExtendAttribute("<I18N#流程定义ID>");
+		</code>
+	</div>
+
+	<label style="font-size:14px;padding:5px 0px;"><I18N#节点上的扩展属性获取>：</label><br/>
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		1、<I18N#获取该节点键对应的值>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;SDK.getRepositoryAPI().getActivityExtendAttribute("<I18N#流程定义ID>", "<I18N#节点定义ID>", "<I18N#属性键名>");
+		</code>
+	</div>
+
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		2、<I18N#获取该节点全部扩展属性定义，一个JSON串>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;SDK.getRepositoryAPI().getActivityExtendAttribute("<I18N#流程定义ID>", "<I18N#节点定义ID>");
+		</code>
+	</div>
+
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		3、<I18N#获取该流程各个节点全部扩展属性定义一个JSON串>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;SDK.getRepositoryAPI().getActivityExtendAttribute("<I18N#流程定义ID>");
+		</code>
+	</div>
+
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		4、<I18N#8个特殊的关键字>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;<I18N#键名提供了8个特殊的关键字等提示>
+		</code>
+	</div>
+
+
+	<label style="font-size:14px;padding:5px 0px;"><I18N#特殊键值>：</label><br/>
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		1、<I18N#该键值定义办理流程的提示信息流程和节点都可以设置等提示>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;TASK_COMPLETE_CUSTOM_INFO
+		</code>
+	</div>
+
+
+	<p class="awsui-margin-top-5" style="padding:5px 0px;">
+		2、<I18N#事件触发器类成员变量关键字请勿修改描述的类路径等提示>
+	</p>
+	<div class="awsui-code-info" style="padding:5px 0px;">
+		<code class="language-html" >
+			&nbsp;&nbsp;String、Date、Integer、Long、Double、Boolean
+		</code>
+	</div>
+
+
+	<div class="process_ext">
+		<p class="awsui-margin-top-5" style="padding:5px 0px;">
+			3、<I18N#该键值定义为经过结束事件节点时生成的通知任务的标题信息等提示>
+		</p>
+		<div class="awsui-code-info" style="padding:5px 0px;">
+			<code class="language-html" >
+				&nbsp;&nbsp;PROCESS_END_TITLE_INFO_<I18N#结束事件节点ID>
+			</code>
+		</div>
+	</div>
+
+
+</div>
+

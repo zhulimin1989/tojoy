@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<head>
+	<title><#root_title></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.common.css"/>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.timeline.css"/>
+
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script>
+
+		var interfaceMessageError ="<I18N#JOB_接口>";
+		var applicationNameIsNotEmpty ="<I18N#应用名称不允许为空>";
+		var taskNameNotEmpty ="<I18N#[任务名称]不允许为空>";
+		var taskNameLenthLength ="<I18N#[任务名称]长度不允许超出120个字符>";
+		var taskExecute ="<I18N#任务执行类>";
+		var notEmpty ="<I18N#不允许为空>";
+		var customerParamLength ="<I18N#[自定义参数]长度不允许超出480个字符>";
+		var descriptionLength ="<I18N#[描述]长度不允许超出个480字符>";
+		var dbConnectionMessageError = "<I18N#[DB连接]不允许为空>"
+		var lineSql = "<I18N#行SQL语句不允许为空>"
+		var newJobFlag = "1";
+		var planId = "<#planId>";
+		var jobType ="<#jobGroup>";
+		var isLog = "<#isLog>";
+		var parentSideBar = "<#parentSideBar>";
+		var triggerRule = <#triggerRule>;
+		var recoredData;
+		if (jobType == 'SQL') {
+			recoredData =  <#recoredData> ;
+		}
+ 		var notificatonList = <#notificatonList> ;
+		var notificatonListVal = "<#notificatonListVal>";
+		var notificationEvent = "<#notificationEvent>";
+		var isStateful="<#isStateful>";
+
+		var sid = '<#sid>';
+ 		if (jobType == 'DEFAULT') {
+			document.write("<script type='text/javascript' src='../apps/_bpm.platform/js/integration/console.i.job.def.js'><\/script>");
+		} else if (jobType == 'NativeCall') {
+			document.write("<script type='text/javascript' src='../apps/_bpm.platform/js/integration/console.i.job.def.js'><\/script>");
+
+		} else if (jobType == 'SQL') {
+			document.write("<script type='text/javascript' src='../apps/_bpm.platform/js/integration/console.i.job.sql.js'><\/script>");
+			document.write("<script type='text/javascript' src='../commons/js/jquery/scripts/ui/reference/jquery-ui.js'><\/script>");
+			document.write("<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.grid.js'><\/script>");
+			document.write("<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js'><\/script>");
+			// document.write("<script type='text/javascript' src='../commons/js/jquery/scripts/ui/"+"at.js'><\/script>");
+		} else if (jobType == 'webservice') {
+			document.write("<script type='text/javascript' src='../apps/_bpm.platform/js/integration/console.i.job.webservice.js'><\/script>");
+		} else if (jobType == 'http') {
+			document.write("<script type='text/javascript' src='../apps/_bpm.platform/js/integration/console.i.job.http.js'><\/script>");
+		}
+		if(typeof isReadOnlyAppAuth!="undefined"&&isReadOnlyAppAuth){
+			document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+		  $(".savejobinfobtn,.executejobinfobtn").remove();
+		}
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.job.common.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.job.common.notification.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.job.util.js"></script>
+	<style type="text/css">
+		.awsui-select{width:100%;}
+		.txt{padding:4px 0;text-indent: 4px;}
+	</style>
+	<script type="text/javascript">
+ 		$(function(){
+			if (typeof isReadOnlyAppAuth != 'undefined' && isReadOnlyAppAuth) {
+				$("#addRecord,#deleteRecord").remove();
+			}
+		    $.each($(".txt"),function(i,o){
+		    	$(o).width($(o).width()-2);
+		    });
+
+		});
+
+		$(document).ready(function () {
+			//$(".eachjobdef").hide();
+			if(typeof isReadOnlyAppAuth!="undefined"&&isReadOnlyAppAuth){
+				$(".savejobinfobtn,.executejobinfobtn").remove();
+			}
+			var container=window.document.body;
+			var jobType = $("input[name='jobGroup']").val();
+			if (jobType == 'DEFAULT') {
+				$(".defaultJob").show();
+				$(".nativeJob").remove();
+				$(".sqlJob").remove();
+				$(".soapJob").remove();
+				$(".httpJob").remove();
+
+				initStateful();
+
+			} else if (jobType == 'NativeCall') {
+				$(".nativeJob").show();
+				$(".defaultJob").remove();
+				$(".sqlJob").remove();
+				$(".soapJob").remove();
+				$(".httpJob").remove();
+
+				initStateful();
+
+			} else if (jobType == 'SQL') {
+				$(".sqlJob").show();
+				$(".defaultJob").remove();
+				$(".nativeJob").remove();
+				$(".soapJob").remove();
+				$(".httpJob").remove();
+			} else if (jobType == 'webservice') {
+				$(".soapJob").show();
+				$(".defaultJob").remove();
+				$(".nativeJob").remove();
+				$(".sqlJob").remove();
+				$(".httpJob").remove();
+			} else if (jobType == 'http') {
+				$(".httpJob").show();
+				$(".defaultJob").remove();
+				$(".nativeJob").remove();
+				$(".sqlJob").remove();
+				$(".soapJob").remove();
+			}
+		});
+
+		function initStateful(){
+			var 是="<I18N#JOB_是>";
+			var 否="<I18N#JOB_否>"
+			var stateSw = $("#isStateful").switchButton({
+				showtextflag: true,//显示文字
+				color: '#5FB878',//开背景色
+				secondaryColor: '#f5f5f5',//关背景色
+				jackColor: '#FFFFFF',//按钮色
+				onColor: '#fff', //开字体颜色
+				offColor: '#000',//关字体颜色
+				ontext: 是,//开显示文字
+				offtext: 否,//关显示文字
+				swwidth: 80,//宽度
+				swheight: 20,//高度
+				fontSize: 13,//字体大小
+				change : function() {
+					$("#isStateful").val($("#isStateful").prop("checked"));
+				}
+			});
+
+			if (isStateful == "true") {
+				stateSw.changeStatus(true);
+			}else{
+				stateSw.changeStatus(false);
+			}
+		}
+
+	</script>
+</head>
+<body>
+	<form action="./w" method="post" name="frmMain" id = "frmMain">
+
+		<!-- 定时器 日志 tab -->
+		<div class="switch-job-info-panel" style="display: block;">
+			<span class="switch-job-info-panel-item" id="job-info-title" vtype="0">配置</span>
+			<span class="switch-job-info-panel-item" id="job-log-title" vtype="1" style="margin-left:1px;">日志</span>
+		</div>
+
+		<div class="switch-job-info-panel-content current" id="jobinfo-tab-content" >
+			<table class="awsui-ux job-info-table" style="position:relative;">
+				<tbody>
+				<tr>
+					<td>
+						<!--         常规job             -->
+						<fieldset class="eachjobdef defaultJob" style="display:<#defaultShowFlag>;">
+							<legend>
+								<I18N#JOB_任务定义>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'><I18N#JOB_名称></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+									<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+								</td>
+								</tr>
+								<tr>
+									<#classz>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><label for="isStateful"><I18N#JOB_顺序执行></label></td>
+									<td class='awsui-ux-title param_tr'><I18N#JOB_自定义参数></td>
+								</tr>
+
+								<tr style=''>
+									<!--
+ 									<td title="选中后，Job不会并行执行">
+										<input type="checkbox" id='isStateful' name="isStateful" value='<#isStateful>' >
+									    <span class="job-info-title-text">选中后，Job不会并行执行</span>
+									</td>
+									-->
+									<td title="<I18N#上个Job>">
+										<input type="checkbox" id='isStateful' name="isStateful" value='<#isStateful>' >
+										<span class="job-info-title-text"><I18N#上个JOB></span>
+									</td>
+
+									<td class='param_tr'><textarea style="height:30px;" class="awsui-input awsui-textarea" name="userParam" id="userParam"><#userParam></textarea></td>
+								</tr>
+								<tr style='display:none'>
+									<td class='awsui-ux-title'><I18N#JOB_集群运行></td>
+									<td ><input type="checkbox" class="awsui-checkbox" id='concurrent' name="concurrent" value='<#concurrent>'><label class="awsui-checkbox-label" for="concurrent">多例</label></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class=''><I18N#JOB_描述></span></td>
+
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea   class="awsui-input awsui-textarea jobdesctxt" name="desc" id="desc"><#desc></textarea>
+										<!-- <input type="text" name="desc" id="desc" class="awsui-input"  value = "<#desc>"  >  -->
+									</td>
+								</tr>
+							</table>
+						</fieldset>
+						<!--         http job             -->
+						<fieldset class="eachjobdef httpJob"  style="display:<#httpShowFlag>;" >
+							<legend>
+								<I18N#JOB_任务定义>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'><I18N#JOB_名称></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+									</td>
+								</tr>
+								<tr>
+									<#httpUuid>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title'><I18N#JOB_调用条件></td>
+									<td class='awsui-ux-title'><I18N#JOB_请求参数></td>
+								</tr>
+								<tr>
+									<td >
+										<input title="如果指定了条件，公式为true值才启动"  value = "<#startCondition>" style="height:30px;" class="awsui-input" name="startCondition" id="startCondition">
+									</td>
+									<td >
+										<textarea title="JSON格式，提供给CC HTTP中请求参数" style="height:30px;" class="awsui-input awsui-textarea" name="reqArgs" id="reqArgs"><#reqArgs></textarea>
+									</td>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class=''><I18N#JOB_描述></span></td>
+
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea   class="awsui-input awsui-textarea jobdesctxt" name="desc" id="desc"><#desc></textarea>
+										<!-- <input type="text" name="desc" id="desc" class="awsui-input"  value = "<#desc>"  >  -->
+										<input type=hidden name="userParam"  class='txt' value = "">
+									</td>
+								</tr>
+
+							</table>
+						</fieldset>
+
+						<!--sql job -->
+						<fieldset class="eachjobdef sqlJob"  style="display:<#sqlShowFlag>;" >
+							<legend>
+								<I18N#JOB_任务定义>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'><I18N#JOB_名称></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+									</td>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title'><span class='jobrequired'><I18N#JOB_DB链接></span></td>
+									<td class='awsui-ux-title'><I18N#JOB_开启事物></td>
+								</tr>
+								<tr>
+									<td><#ccjdbc></td>
+									<td style="padding-left:10px;"><#isTransaction></td>
+								</tr>
+
+
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'>SQL</span></td>
+
+								</tr>
+								<tr>
+ 									<td  id = "gtd" colspan='2'>
+								<div class="awsui-toolbar border" id="gtdtoolbar">
+									<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title"><I18N#JOB_添加></span></a>
+									<span class="separator"></span>
+									<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title"><I18N#JOB_删除></span></a>
+								</div><div id = "sqlGrid"></div> </td>
+								</tr>
+								<tr style='display:none'>
+									<td class='awsui-ux-title'><I18N#JOB_自定义参数></td>
+									<td >
+										<input style="height:20px;" class="awsui-input" name="userParam" id="userParam"  value="<#userParam>">
+									</td>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class=''><I18N#JOB_描述></span></td>
+
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea   class="awsui-input awsui-textarea jobdesctxt" name="desc" id="desc"><#desc></textarea>
+										<!-- <input type="text" name="desc" id="desc" class="awsui-input"  value = "<#desc>"  >  -->
+ 									</td>
+								</tr>
+
+							</table>
+						</fieldset>
+
+						<!--soap job -->
+
+						<fieldset class="eachjobdef soapJob"  style="display:<#soapShowFlag>;" >
+							<legend>
+								<I18N#JOB_任务定义>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'><I18N#JOB_名称></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+									</td>
+								</tr>
+								<tr>
+									<#wsUuid>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title'><I18N#JOB_调用条件></td>
+									<td class='awsui-ux-title'><I18N#JOB_请求参数></td>
+								</tr>
+								<tr>
+									<td >
+										<input   title="如果指定了条件，公式为true值才启动"  style="height:30px;" class="awsui-input" name="startCondition" id="startCondition"   value="<#startCondition>" >
+									</td>
+									<td >
+										<textarea title="JSON格式，提供给CC SOAP中请求参数" style="height:30px;" class="awsui-input awsui-textarea" name="reqArgs" id="reqArgs"><#reqArgs></textarea>
+									</td>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class=''>描述</span></td>
+
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea   class="awsui-input awsui-textarea jobdesctxt" name="desc" id="desc"><#desc></textarea>
+										<!-- <input type="text" name="desc" id="desc" class="awsui-input"  value = "<#desc>"  >  -->
+										<input type=hidden name="userParam"  class='txt' value = "">
+									</td>
+								</tr>
+							</table>
+						</fieldset>
+						<!--native call job -->
+						<fieldset class="eachjobdef nativeJob"  style="display:<#nativeShowFlag>;" >
+							<legend>
+								<I18N#JOB_任务定义>
+							</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='jobrequired'><I18N#JOB_名称></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+									</td>
+								</tr>
+								<tr>
+									<#classz>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title'><label for="isStateful"><I18N#JOB_顺序执行></label></td>
+									<td class='awsui-ux-title param_tr'><I18N#JOB_自定义参数></td>
+								</tr>
+								<tr style=''>
+									<td title="<I18N#选中后，Job不会并行执行>">
+										<input type="checkbox" id='isStateful' name="isStateful" value='<#isStateful>' >
+										<span class="job-info-title-text"><I18N#JOB_选中后，Job不会并行执行></span>
+									</td>
+									<td class='param_tr'><textarea style="height:30px;" class="awsui-input awsui-textarea" name="userParam" id="userParam"><#userParam></textarea></td>
+								</tr>
+								<tr style='display:none'>
+									<td class='awsui-ux-title'><I18N#JOB_集群运行></td>
+									<td ><input type="checkbox" class="awsui-checkbox" id='concurrent' name="concurrent" value='<#concurrent>'><label class="awsui-checkbox-label" for="concurrent">多例</label></td>
+								</tr>
+
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class=''><I18N#JOB_描述></span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea   class="awsui-input awsui-textarea jobdesctxt" name="desc" id="desc"><#desc></textarea>
+										<!-- <input type="text" name="desc" id="desc" class="awsui-input"  value = "<#desc>"  >  -->
+ 									</td>
+								</tr>
+							</table>
+						</fieldset>
+					</td>
+				</tr>
+				</td>
+				</tr>
+				<#trigger>
+				<tr>
+					<td>
+						<fieldset>
+							<legend>
+								<I18N#JOB_通知规则>
+							</legend>
+							<table class="awsui-ux">
+								<tbody>
+								<tr>
+									<td class="awsui-ux-title" align="left"><I18N#JOB_通知事件></td>
+									<td class="awsui-ux-title eventshowcls" align="left"><I18N#JOB_通知列表></td>
+								</tr>
+								<tr>
+									<td class="">
+										<input type="checkbox" class="jobeventcheck" id="notification-success"/><label class="notification-label" for="notification-success"><I18N#JOB_成功></label>
+										<input type="checkbox" class="jobeventcheck" id="notification-fail"/><label class="notification-label" for="notification-fail"><I18N#JOB_失败></label>
+									</td>
+									<td class="eventshowcls">
+										<select id="notificationListSel">
+										</select>
+									</td>
+								</tr>
+
+								<tr class="eventshowcls">
+									<td colspan="2" class="awsui-ux-title" align="left"><I18N#JOB_通知模版></td>
+								</tr>
+								<tr class="eventshowcls">
+									<td class="" colspan="2">
+										<div class="mailTplPanel jobNoticeTemplatePanel"> </div>
+										<div class="smsTplPanel jobNoticeTemplatePanel"> </div>
+										<div class="wechatTplPanel jobNoticeTemplatePanel"> </div>
+										<div class="dingTplPanel jobNoticeTemplatePanel"> </div>
+										<div class="feishuTplPanel jobNoticeTemplatePanel"> </div>
+
+										<div class="job-notice-template-desc"><I18N#JOB_以上模板根据系统通知列表支持的类型自动给出></div>
+									</td>
+
+								</tr>
+								</tbody>
+							</table>
+						</fieldset>
+					</td>
+				</tr>
+
+
+				</tbody>
+			</table>
+			<table class="awsui-ux managedInfoUx">
+				<tbody>
+				<tr>
+					<td>
+ 							<#managedInfo>
+
+					</td>
+				</tr>
+				</tbody>
+			</table>
+
+		</div>
+		<div class="switch-job-info-panel-content" id="joblog-tab-content" >
+		</div>
+
+		<input type=hidden name=cmd>
+		<input type=hidden name=sid id="sid" value="<#sid>">
+		<input type=hidden name=planId value="<#planId>">
+		<input type=hidden name=isSystem value="<#isSystem>">
+		<input type=hidden name=isDisabled value="<#isDisabled>">
+		<input type=hidden name=triggerRule value ="">
+		<input type=hidden name="appId"  id="appId" value="<#appId>">
+		<input type=hidden name="appIdForLog"  id="appIdForLog" value="<#appIdForLog>">
+		<input type=hidden name=jobGroup value ="<#jobGroup>">
+		<input type=hidden name=notificationEvent value ="<#notificationEvent>">
+		<input type=hidden name=notificationList value ="<#notificatonListVal>">
+		<input type=hidden name=notificationTemplate value ="<#notificationTemplate>">
+	</form>
+	<div class="commonpage-bottom-toolbar" style="">
+		<div class="awsui-btn  executejobinfobtn"  style="float:left;margin: 10px 0px 0px 10px;"><I18N#JOB_执行一次></div>
+		<!--<div class="jobidpanel" style="display:none;"></div>-->
+		<div class="button canceljobinfobtn"><I18N#JOB_取消></div>
+		<button class="awsui-btn awsui-btn-blue savejobinfobtn jobAdd" ><I18N#JOB_保存并应用></button>
+
+	</div>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+
+</body>
+</html>

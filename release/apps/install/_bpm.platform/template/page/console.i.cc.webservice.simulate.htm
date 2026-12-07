@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>模拟运行</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <script type="text/javascript" src="../commons/js/public.js">
+        </script>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js">
+        </script>
+        <script type="text/javascript" src="../commons/js/awsui.js">
+        </script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js">
+        </script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js">
+        </script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js">
+        </script>
+        <script type="text/javascript">
+                       	  var PARAMs = <#PARAMs>;
+                       			PARAMs.sort(function(x,y){
+	                       			if(x.key.length==y.key.length){
+	                       				return x.key.localeCompare(y.key);
+	                       			}
+	                       			return x.key.length-y.key.length;
+	                       		});
+                        	function $$(arg){
+                            return document.getElementById(arg) ? document.getElementById(arg) : document.getElementsByName(arg)[0];
+                        	}
+                        	$(document).ready(function(){
+                        		$$("sid").value = parent.parent.sid;
+                        		buildGrid();
+                        	})
+                            function run(){
+                                var params = getParams();
+                                if (params === false) {
+                                    return;
+                                }
+                                $$("input").value = awsui.encode(params);
+                                frmMain.submit();
+                            }
+                        var grid;
+                        function buildGrid(){
+                        	var obj = {
+                        			width : "98%",
+                        			height:270,
+                        			numberCell : false,
+                        			columnBorders : false,
+                        			editable : true,
+                        			flexHeight : false,
+                        			topVisible : false,
+                        			bottomVisible : false,
+                        			sortable : false,
+                        			wrap : false, // 单元格内容超出后内容隐藏显示
+                        			scrollModel : {
+                        				vertical: true,
+                        				horizontal: false
+                        			}
+                        		};
+                        		obj.colModel = [{
+                        		title : "",
+                        		dataIndx : 1,
+                        		checkbox : true,
+                        		cls : 'awsui-checkbox',
+                        		id : "ck_parent",
+                        		resizable : false,
+                        		align : "center",
+                        		sortable : false,
+                        		width : 30,
+                        		render : function(ui) {
+                        			var rowData = ui.rowData;
+                        			var dataIndx = ui.dataIndx;
+                        			var val = rowData[dataIndx];
+                        			str = "";
+                        			if (val) {
+                        				str = "checked='checked'";
+                        			}
+                        			return "<input  pid='ck_parent' " + str + " id='ck_" + ui.rowIndx
+                        					+ "' type='checkbox'/>";
+                        		}
+                        	}, {
+                        		id : 'title',
+                        		title : '服务参数',
+                        		align : 'center',
+            					editable:false,
+                        		dataIndx : 'key',
+                        		width : 120
+                        	}, {
+                        		title : '值',
+                        		align : 'center',
+                        		dataIndx : 'value',
+                        		width : 480
+                        	}];
+                       		obj.dataModel = {
+                        		data : PARAMs
+                        	};
+                        		grid = $("#GridDIV").awsGrid(obj);
+                        		grid.find(".pq-pager").awsGridPager("option",$.awsgrid.awsGridPager.regional["zh"]);
+                        		// 选中行的事件
+                        		grid.on("awsgridrowselect", function(evt, ui) {
+                        					var rowIndx = ui.rowIndx, data = ui.dataModel.data;
+                        					data[rowIndx][1] = true;
+                        					grid.awsGrid("refreshCell", {rowIndx : rowIndx,dataIndx : 1});
+                        				});
+                        
+                        		// 取消选中行事件
+                        		grid.on("awsgridrowunselect", function(evt, ui) {
+                        					var rowIndx = ui.rowIndx, data = ui.dataModel.data;
+                        					data[rowIndx][1] = false;
+                        					grid.awsGrid("refreshCell", {rowIndx : rowIndx,dataIndx : 1});
+                        				});
+                        
+                        		// 单击单元格事件
+                        		grid.on("awsgridcellclick", function(evt, ui) {
+                        			var rowIndx = ui.rowIndx, colIndx = ui.colIndx, column = ui.column, dataModel = ui.dataModel, data = dataModel.data;
+                        			var check = ui.$td.find("input[type=checkbox]");
+                        			if (column && column.dataIndx == 1) {
+                        				if (data[rowIndx]["selectedRow"]) {
+                        					grid.awsGrid("selection", {type : 'row',method : 'remove',rowIndx : rowIndx});
+                        				} else {
+                        					grid.awsGrid("selection", {type : 'row',method : 'add',rowIndx : rowIndx});
+                        				}
+                        				evt.stopPropagation();
+                        				return false;
+                        			}
+                        		});
+                        		// 保存
+                        		grid.on("awsgridquiteditmode", function(evt, ui) {
+                        					if (evt.keyCode != 27 || evt.keyCode != 9) {
+                        						// 保存当前正在编辑的单元格
+                        						grid.awsGrid("saveEditCell");
+                        					}
+                        				});
+                        		function saveCell(ui) {
+                        			var $cell = ui.$cell;
+                        			return $cell.children().val();
+                        		}
+                        }
+                        	function getParams(){
+								grid.awsGrid( "quitEditMode" );
+                        		var store = grid.awsGrid("option").dataModel.data;
+                        		var arraySt = {};
+                        		var count = store.length;
+                        		for(var i=0;i<count;i++){
+                        			var rc = store[i];
+                        			arraySt[rc["key"]]=rc["value"];
+                        		}
+                        		return arraySt;
+                        	}
+                        	
+        </script>
+    </head>
+    <body>
+        <form action="./w" method=post name=frmMain id = "frmMain">
+            <div class="awsui-toolbar">
+                <a class="awsui-linkbutton" id="refresh" onclick="run();"><span class="icon icon-run"></span><span class="title">运行</span></a>
+            </div>
+            <div id = "GridDIV">
+            </div>
+            <input type=hidden name=sid id = "sid"><input type=hidden name=id id = "id" value = "<#id>"><input type=hidden name=input id = "input"><input type=hidden name=cmd value = "CONSOLE_I_CC_DESIGN_SIMULATE_WS_PARAMS">
+        </form>
+    </body>
+</html>

@@ -1,0 +1,101 @@
+<!-- 审批记录 -->
+<script>
+var 序号 = "<i18n#序号>";
+var 节点名称 = "<i18n#节点名称>";
+var 电子签名 = "<i18n#电子签名>";
+var 签名日期 = "<i18n#签名日期>";
+var 操作 = "<i18n#操作>";
+var 留言 = "<i18n#留言>";
+var 文件名 = "<i18n#文件名>";
+var 留言 = "<i18n#留言>";
+var 大小 = "<i18n#大小>";
+var 上传人 = "<i18n#上传人>";
+var 上传时间 = "<i18n#上传时间>";
+var 留言 = "<i18n#留言>";
+var fileSizeMax = <#fileSizeMax>;
+</script>
+<script>
+    //json数组结构：
+    //No 编号
+    //ActivityName 节点名称
+    //UserName 用户信息
+    //UserPositionName 用户信息
+    //UserDepartmentName 用户信息
+    //ActionName 动作名称
+    //CreateDate 动作名称
+    //Msg 留言信息
+    //Files 留言的附件信息
+    // Files详细结构：
+    // -- fileName;
+    // -- fileSize;
+    // -- createDate;
+    // -- createUser;
+    //如果存在SubProcessTitle的key，说明有子流程的记录，使用SubProcessArray这个key获取
+    var opinionList = <#opinionList>;
+    var parentOpinionList =
+    <#parentOpinionList>;
+    jQuery(document).ready(function()
+    {
+        AWSFormOpinionList.init();
+        var isMobile = $("#isMobile").val();
+        if (isMobile == 'true' || isMobile == true) {
+            $("#ActionsoftHistoryOpinionList").empty();
+        }
+        if (window.isYijingWechat) {
+            var querySelector = document.querySelectorAll('ww-open-data');
+            try {
+                if (self.frameElement && self.frameElement.tagName == "IFRAME") {
+                    top.window.WWOpenData.bindAll(querySelector);
+                } else {
+                    window.WWOpenData.bindAll(querySelector);
+                }
+            } catch (e) {
+                console.log("WWOpenData.bind不存在");
+            }
+        }
+    }
+    );
+</script>
+<style>
+	.editor_panel{
+		display: none;
+	}
+	.filename_panel{
+		display:inline-block;width:calc(100% - 250px);
+	}
+	.comment_file_name span{
+		white-space:nowrap !important;
+	}
+</style>
+<div id="ActionsoftHistoryOpinionList" class="aws-form-ux-history-opinion-list">
+<!--    <fieldset>-->
+        <legend>
+            <I18N#审批记录>
+            <#parentOpinionDiv>
+			<#htmlExt>
+        </legend>
+        <table class="awsui-ux">
+            <tbody>
+                <tr>
+                    <td>
+                    <table id="AWS_OPINION_TABLE" class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th width='40px'><i18n#序号></th>
+                                <th width='12%'><i18n#节点名称></th>
+                                <th width='22%'><i18n#电子签名></th>
+                                <th width='180px'><i18n#签名日期></th>
+                                <th width='12%'><i18n#操作></th>
+                                <th><i18n#留言></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table></td>
+                </tr>
+            </tbody>
+        </table>
+<!--    </fieldset>-->
+</div>
+<script>
+	<#scriptExt>
+</script>

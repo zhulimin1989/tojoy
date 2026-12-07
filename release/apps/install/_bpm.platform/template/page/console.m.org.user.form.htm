@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 注销 = "<I18N#注销>";
+		var 有效 = "<I18N#有效>";
+		var 账户不允许包含特殊符号 = "<I18N#账户不允许包含特殊符号>";
+		var 只能包含字母数字汉字英文半角的句点减号下划线 = "<I18N#只能包含字母数字汉字英文半角的句点减号下划线>";
+		var 帐户不允许为空 = "<I18N#帐户不允许为空>";
+		var 姓名不允许包含特殊符号 = "<I18N#姓名不允许包含特殊符号>";
+		var 不能包含 = "<I18N#不能包含>";
+		var 姓名不允许为空 = "<I18N#姓名不允许为空>";
+		var 角色不允许为空 = "<I18N#角色不允许为空>";
+		var 邮箱 = "<I18N#邮箱>";
+		var 正在保存 = "<I18N#正在保存>";
+		var 提示 = "<I18N#提示>";
+		var 确认重新初始化用户登录口令吗 = "<I18N#确认重新初始化用户登录口令吗>";
+		var 初始化后的登录口令为 = "<I18N#初始化后的登录口令为>";
+		var 超级管理员 = "<I18N#超级管理员>";
+		var 帐户不能被注销 = "<I18N#帐户不能被注销>";
+		var 确认要注销吗 = "<I18N#确认要注销吗>";
+		var 注销后系统会保留全部有关数据 = "<I18N#注销后系统会保留全部有关数据>";
+		var 但该账户将不能再次登录系统 = "<I18N#但该账户将不能再次登录系统>";
+		var 确认要激活吗 = "<I18N#确认要激活吗>";
+		var 激活后该账户将可重新正常登录系统 = "<I18N#激活后该账户将可重新正常登录系统>";
+		var 帐户包含不支持字符 = "<I18N#帐户包含不支持字符>";
+		var 选择角色 = "<I18N#选择角色>";
+		var 选择角色岗位 = "<I18N#选择角色岗位>";
+		var 确定 = "<I18N#确定>";
+		var 关闭 = "<I18N#关闭>";
+		var 头像保存成功 = "<I18N#头像保存成功>";
+		var 请选择 = "<I18N#请选择>";
+		var 时区="<I18N#时区>";
+		var 角色岗位="<I18N#角色岗位>";
+		var 扩展属性 = "<I18N#扩展属性>";
+		var 管理扩展属性 = "<I18N#管理扩展属性>";
+		var 确定 = "<I18N#确定>";
+		var 关闭 = "<I18N#关闭>";
+		var 保存成功 = "<I18N#保存成功>";
+		var 请选择 = "<I18N#请选择>";
+		var 不允许为空 = "<I18N#不允许为空>";
+	</script>
+	<title><I18N#人员信息></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!-- jquery jcrop -->
+	<link rel="stylesheet" type="text/css" href="../commons/js/jquery/scripts/ui/jquery.jcrop/css/jquery.Jcrop.css" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/jquery.jcrop/js/jquery.Jcrop.js"></script>
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.user.uploadphoto.css">
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.photocut.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.user.form.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.user.uploadphoto.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.select.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<script type="text/javascript">
+		var aws_portal_保存 = '<I18N#aws.portal_保存>';
+		var appId = "<#appId>";
+		var photoURL = "<#photoURL>";
+		var userPhotoTmp = '<#userPhotoTmp>';
+		var sid = "<#sessionId>";
+		var workCalendarDatas = <#datas>;
+		var workCalendarDefaultData = '<#defaultValue>';
+		var isClosed = <#isClosed>;
+		var isUpdateSec = <#isUpdateSec>;
+		var orgIdentityManagedByThird = <#orgIdentityManagedByThird>;
+		var showPositionFlag = true;
+	</script>
+	<style>
+		.button.gray {
+			border: #DDDDDD;
+			background: #CCCCCC;
+			cursor: default;
+		}
+		.styleContent {
+			padding-left: 3px;
+			border-bottom: 0px solid #EAEAEA;
+			cursor: pointer;
+			left: 10px;
+			margin-top: 100px;
+		}
+		#uploadUserPortraitDailog.awsui-dialog .dlg-close {
+			width: 24px;
+			height: 24px;
+			background: transparent url(../apps/_bpm.platform/img/model/dlg_closed.png) 0px 0px no-repeat;
+			top: 14px;
+			right: 15px;
+		}
+
+		#uploadUserPortraitDailog.awsui-dialog .dlg-close:hover {
+			background-position: 0px 0px;
+		}
+		.awsui-ux-title {
+			width: 100px;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed" id="tool" style='position:fixed;display:none'>
+		<div class="awsui-btn-group">
+			<span id="save" onClick="saveUser();" type='button' class='awsui-btn' style='display:inline-block;margin-right:0px'><I18N#保存></span>
+			<span id="initPwd" onClick="initPwd();" type='button' class='awsui-btn' style='display:inline-block;margin-right:0px'><I18N#初始化登录口令></span>
+			<span id="disable" onClick="disableUser();" type='button' class='awsui-btn awsui-btn-danger' style='display:inline-block;margin-right:0px'><I18N#注销帐户></span>
+			<span id="unDisabledUser" onClick="unDisableUser();" type='button' class='awsui-btn awsui-btn-danger' style='display:inline-block;margin-right:0px'><I18N#激活帐户></span>
+		</div>
+	</div>
+	<table  class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#常规信息>
+					</legend>
+					<table class="awsui-ux" id="baseTable">
+						<tbody>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#部门></td>
+							<td nowrap="nowrap"><#departmentId></td>
+							<td  class='awsui-ux-title'></td>
+							<td nowrap="nowrap"></td>
+						</tr>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#帐户></td>
+							<td  class="required width_td_uid"><#uid> &nbsp;&nbsp;<#info> </td>
+							<td  rowspan="4" colspan="2" nowrap="nowrap">
+								<table class="awsui-ux">
+									<tr>
+										<td width="20%">
+											<div id="viewDiv" style="text-align: center;">
+												<#photo>
+												<input type='hidden' name='photo' id='photo'/>
+											</div></td>
+									</tr>
+								</table></td>
+						</tr>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#姓名></td>
+							<td  class="required width_td"><#userName></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18N#部门管理者></td>
+							<td   class="required width_td"><#isManager></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title roleTypeLabel'><I18N#角色></td>
+							<td  nowrap="nowrap" class="width_td"><span class='required'>
+											<input type='text' readonly class='awsui-buttonedit txt' id='roleName' name='roleName' value='<#roleName>' />
+										</span></td>
+						</tr>
+						<tr id='canlendar'>
+							<td class='awsui-ux-title' height="28"><I18N#工作日历></td>
+							<td class="width_td">
+								<#workcanlendar>
+							</td>
+						</tr>
+						<tr style="<#isTimeZoneSupprotDisplay>">
+							<td class='awsui-ux-title' height="28"><I18N#时区></td>
+							<td id="timeZoneTd" class="width_td"><#timeZone></td>
+						</tr>
+
+						</tbody>
+					</table>
+				</fieldset></td>
+		</tr>
+		<tr>
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#个人信息>
+					</legend>
+					<table class="awsui-ux">
+						<tbody>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#电话></td>
+							<td ><#officeTel></td>
+							<td  class='awsui-ux-title'><I18N#传真></td>
+							<td ><#officeFax></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18N#手机></td>
+							<td><#mobile></td>
+							<td class='awsui-ux-title'><I18N#邮箱></td>
+							<td><#email></td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset></td>
+		</tr>
+		<tr>
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#管理属性>
+						<div id="orgExtend"></div>
+					</legend>
+					<table class="awsui-ux">
+						<tbody>
+						<tr>
+							<td class='awsui-ux-title'><I18N#员工代码></td>
+							<td ><#userNo></td>
+							<td  class='awsui-ux-title'><I18N#职位等级></td>
+							<td ><#positionLayer></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18N#职位编码></td>
+							<td ><#positionNo></td>
+							<td class='awsui-ux-title'><I18N#职位名称></td>
+							<td ><#positionName></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend1Label></td>
+							<td ><#extend1></td>
+							<td class='awsui-ux-title'><#extend2Label></td>
+							<td ><#extend2></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend3Label></td>
+							<td ><#extend3></td>
+							<td class='awsui-ux-title'><#extend4Label></td>
+							<td ><#extend4></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend5Label></td>
+							<td ><#extend5></td>
+							<td class='awsui-ux-title'><I18N#汇报人></td>
+							<td ><#reportTo></td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset></td>
+			<script>orgExtendParams.init({
+				target: $("#orgExtend"),
+				params : "<#orgExtendParams>"
+			})</script>
+		</tr>
+		<tr id="securityLevelTr" style="display:<#securityLevelShow>">
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#密级设置>
+					</legend>
+					<table class="awsui-ux">
+						<tbody>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#密级设置></td>
+							<td >
+								<select  id="securityLevel" name="securityLevel" class='awsui-select'>
+									<#securityLevelOption>
+								</select>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset></td>
+		</tr>
+		<tr id="userIp">
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#登录控制>
+					</legend>
+					<table class="awsui-ux">
+						<tbody>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#限定IP地址></td>
+							<td ><#userIp><span style='display:none'><#isRoving></span></td>
+						</tr>
+						<tr>
+							<td  class='awsui-ux-title'><I18N#单点登录></td>
+							<td ><#isSingleLogin></td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset></td>
+		</tr>
+		<tr style="<#closeDisplay>">
+			<td>
+				<fieldset>
+					<legend><I18N#系统信息></legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'><I18N#状态></td>
+							<td><input type='checkbox' id="Closed" name="Closed" <#ClosedCheck> readonly value='<#Closed>'/></td>
+							<td class='awsui-ux-title'><I18N#注销日期></td>
+							<td><input id="CloseDate" name="CloseDate" readonly class="txt awsui-datepicker" value="<#CloseDate>"/></td>
+						</tr>
+						<tr style="<#dateDisplay>">
+							<td class='awsui-ux-title'><I18N#创建日期></td>
+							<td><input id="CreateDate" name="CreateDate" readonly="readonly" class="txt awsui-datepicker" value="<#CreateDate>"/></td>
+							<td class='awsui-ux-title'><I18N#更新日期></td>
+							<td><input id="UpdateDate" name="UpdateDate" readonly="readonly" class="txt awsui-datepicker" value="<#UpdateDate>"/></td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<!------------->
+	<input type=hidden name=groupstylevalue value="">
+	<input type=hidden name=mail_target value="">
+	<input type=hidden name=mail_user value="">
+	<input type="hidden" style="width:210px;" name='stepTogetherUser' id='stepTogetherUser' value="" />
+	<input type=hidden name=groupstyle value=0>
+
+	<!-- <I18N#上传个人头像> <I18N#仅支持>png、jpg、jpeg、gif<I18N#格式的图片文件>-->
+	<div id="uploadUserPortraitDailog" class="awsui-dialog uploadUserPortraitDailog" style="background: RGB(1,161,88);width:707px; height: 439px; min-height: 300px; border: 1px solid #DDDDDD; display: none; padding-bottom: 30px; ">
+		<div class="title">
+			<span class="title-tit"><I18N#修改头像></span>
+			<span class="title-info"><I18N#仅支持pngjpgjpeggif格式的图片文件文件大小2M内></span>
+		</div>
+		<div class="uploadDlgContent">
+			<div class="uploadImgDiv">
+				<span id="uploadImage" class="button red"><I18N#选择图片></span>
+				<div class="userimgdiv">
+					<img id="userPhotoImage" />
+				</div>
+				<span class="photoSpanCls"><I18N#原始图片></span>
+			</div>
+			<div class="preview-outer">
+				<span class="preview-title"><I18N#头像预览></span>
+				<div id="preview-pane" class="previewPanel">
+					<!-- <I18N#方形> -->
+					<div class="preview-container">
+						<img id="userPhotoPreview" class="jcrop-preview" />
+					</div>
+
+					<!-- 圆形 -->
+					<div class="preview-container2">
+						<img id="userPhotoPreview2" class="jcrop-preview"/>
+					</div>
+
+				</div>
+			</div>
+			<div id="jcrop-botton" style="display: inline-block; position: absolute;width: 90px; right: 0px; bottom: 15px; text-align: center; ">
+				<span id="crop" class="button green"><I18N#确定></span>
+			</div>
+			<div class="clear"></div>
+		</div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd id=cmd value="">
+	<input type=hidden name=userId id=userId value="">
+	<input type=hidden name=pwdDefault id=pwdDefault value="<#pwdDefault>">
+	<input type=hidden name=openstyle id=openstyle value='<#openstyle>'>
+	<input type=hidden name=companyId id=companyId value='<#companyId>'>
+	<input type=hidden name=user_id id=user_id value='<#user_id>'>
+	<input type="hidden" name="isDisabled" value="<#isDisabled>"/>
+	<input type="hidden" name="roleId" value="<#roleId>"/>
+	<input type="hidden" name="roleType" value="<#roleType>"/>
+	<input type="hidden" name="deptId" id='deptId' value="<#deptId>"/>
+	<input type="hidden" name="securityUserType" id='securityUserType' value="<#securityUserType>"/>
+	<input type="hidden" name="securityIsSecAdmin" id='securityIsSecAdmin' value="<#securityIsSecAdmin>"/>
+	<div id="displayArea"></div>
+	<script>
+		if (frmMain.user_id.value != '') {
+		} else {
+			viewDiv.style.display = 'none';
+		}
+	</script>
+</form>
+</body>
+</html>

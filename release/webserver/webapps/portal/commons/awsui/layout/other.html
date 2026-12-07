@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="content" content="基于AWSUI-form的主流前端响应式框架">
+        <meta name="keywords" content="other - AWSUI">
+        <title>特定场景</title>
+        <link rel="stylesheet" type="text/css" href="../css/bootstrap.css">
+        <link rel="stylesheet" href="../../css/awsui.css">
+        <link rel="stylesheet" href="../css/uidoc.css?v=1">
+        <link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+    </head>
+    <body>
+        <div class="awsui-wrapper">
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title">
+                    特定场景
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <!--<div class="awsui-markdown">
+                    <div class="awsui-code-title">
+                        API
+                    </div>
+                    <ul>
+                        <li>$(el).consolePropertiesList(config)</li>
+                    </ul>
+                    <p>config 参数如下：</p>
+                </div>
+                <table class="awsui-table awsui-margin-bottom-24">
+                    <thead>
+                        <tr>
+                            <th width="20%">参数</th>
+                            <th width="30%">说明</th>
+                            <th width="20%">类型</th>
+                            <th>默认值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>edits</td>
+                            <td>可编辑的标题行，通过设定id来确定哪行是可编辑的</td>
+                            <td>array</td>
+                            <td>[{id:''}]</td>
+                        </tr>
+                        <tr>
+                            <td>defaultCheckeds</td>
+                            <td>默认打开开关，id为开关按钮的唯一标识</td>
+                            <td>array</td>
+                            <td>[{id:''}]</td>
+                        </tr>
+                        <tr>
+                            <td>callback</td>
+                            <td>回调函数，处理所需功能，返回当前元素</td>
+                            <td>function</td>
+                            <td>null</td>
+                        </tr>
+                    </tbody>
+                </table>-->
+                <div class="awsui-markdown">
+                    <ul>
+                        <li>$(el).downSelect(config)</li>
+                    </ul>
+                    <p>config 参数如下：</p>
+                </div>
+                <table class="awsui-table awsui-margin-bottom-24" id="btnList">
+                    <thead>
+                        <tr>
+                            <th width="20%">参数</th>
+                            <th width="30%">说明</th>
+                            <th width="20%">类型</th>
+                            <th>默认值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>btnId</td>
+                            <td>按钮对应的id，id为按钮的唯一标识</td>
+                            <td>string/number</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>按钮对应显示的文本</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>id</td>
+                            <td>当前按钮显示name所对应的id</td>
+                            <td>string/number; <code>type为checked时，类型为array</code></td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>type</td>
+                            <td>设置展开呈现形式，checkbox是多选形式，radio是单选形式，html是html片段</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>active</td>
+                            <td>设置按钮当前选中</td>
+                            <td>boolean</td>
+                            <td>true</td>
+                        </tr>
+                        <tr>
+                            <td>width</td>
+                            <td>设置当前btnId按钮的宽度</td>
+                            <td>string/number</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>backgroundColor</td>
+                            <td>设置当前btnId按钮的背景颜色</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>color</td>
+                            <td>设置当前btnId按钮的字体颜色</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>direction</td>
+                            <td>确定按钮方向，right为从右向左，不配置时默认从左向右</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>prefix</td>
+                            <td>前缀，支持html</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>suffix</td>
+                            <td>后缀，支持html</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>domId</td>
+                            <td>设置对应页面上的一个DIV片段，这个整个部分需要放到popbox里面</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>popbox</td>
+                            <td>点击按钮给popbox层传渲染数据,配置字段参考<a href="#popbox">popbox</a></td>
+                            <td>object</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>callback</td>
+                            <td>回调函数，处理所需功能，如果type="checkbox",则返回的是当前所选中checkbox的id,其它的返回的是所选元素本身</td>
+                            <td>function</td>
+                            <td>null</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>popbox config 参数如下：</p>
+                <table class="awsui-table awsui-margin-bottom-24" id="popbox">
+                    <thead>
+                        <tr>
+                            <th width="20%">参数</th>
+                            <th width="30%">说明</th>
+                            <th width="20%">类型</th>
+                            <th>默认值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>title</td>
+                            <td>标题</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>selectAllBtn</td>
+                            <td>是否显示反选按钮</td>
+                            <td>boolean</td>
+                            <td>false</td>
+                        </tr>
+                        <tr>
+                            <td>width</td>
+                            <td>设置展开popbox的宽度，不设置就自适应</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>height</td>
+                            <td>设置展开popbox的高度，不设置就自适应</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>dataList</td>
+                            <td>popbox下内容渲染列表数据,配置字段参考<a href="#dataList">dataList</a></td>
+                            <td>array</td>
+                            <td>[]</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>dataList config 参数如下：</p>
+                <table class="awsui-table awsui-margin-bottom-24" id="dataList">
+                    <thead>
+                        <tr>
+                            <th width="20%">参数</th>
+                            <th width="30%">说明</th>
+                            <th width="20%">类型</th>
+                            <th>默认值</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>id</td>
+                            <td>渲染当前元素的id，id为唯一标识</td>
+                            <td>string/number</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>name</td>
+                            <td>元素对应显示的文本</td>
+                            <td>string</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>active</td>
+                            <td>设置当前元素选中</td>
+                            <td>boolean</td>
+                            <td>false</td>
+                        </tr>
+                        <tr>
+                            <td>disabled</td>
+                            <td>设置当前元素是否禁用</td>
+                            <td>boolean</td>
+                            <td>false</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title">
+                    基本信息
+                </div>
+                <div class="awsui-code-demo">
+                    <div class="console-warpper">
+                        <div class="console-classify">
+                            <div class="console-type">基本信息</div>
+                            <div class="console-content">
+                                <div class="console-main">
+                                    <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;">
+                                        <span class="console-title">
+                                            名称
+                                        </span>
+                                        <span class="awsui-input-wrapper">
+                                            <input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;">
+                                            <span class="awsui-input-suffix">
+                                                <i class="awsui-iconfont">&#xe7be;</i>
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;">
+                                        <span class="console-title">
+                                            记号
+                                        </span>
+                                        <input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;">
+                                    </div>
+                                    <div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+                                        <span class="console-title">
+                                            选项
+                                        </span>
+                                        <div>
+                                            <input class="awsui-checkbox" id="ck1" value="123456" type="checkbox" >
+                                            <label class="awsui-checkbox-label" for="ck1">选项1</label>
+                                            <input class="awsui-checkbox large" id="ck2" value="123456" type="checkbox" >
+                                            <label class="awsui-checkbox-label" for="ck2">选项2</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+<pre><code class="language-html">&lt;div class="console-warpper"&gt;
+    &lt;div class="console-classify"&gt;
+        &lt;div class="console-type"&gt;
+            基本信息
+        &lt;/div&gt;
+        &lt;div class="console-content"&gt;
+            &lt;div class="console-main"&gt;
+                &lt;div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;"&gt;
+                    &lt;span class="console-title"&gt;
+                        名称
+                    &lt;/span&gt;
+                    &lt;span class="awsui-input-wrapper"&gt;
+                        &lt;input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;"/&gt;
+                        &lt;span class="awsui-input-suffix"&gt;
+                            &lt;i class="awsui-iconfont"&gt;
+                                &amp;#xe7be;
+                            &lt;/i&gt;
+                        &lt;/span&gt;
+                    &lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;"&gt;
+                    &lt;span class="console-title"&gt;
+                        记号
+                    &lt;/span&gt;
+                    &lt;input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;"/&gt;
+                &lt;/div&gt;
+                &lt;div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3"&gt;
+                    &lt;span class="console-title"&gt;
+                        选项
+                    &lt;/span&gt;
+                    &lt;div&gt;
+                        &lt;input class="awsui-checkbox" id="ck1" value="123456" type="checkbox"/&gt;
+                        &lt;label class="awsui-checkbox-label" for="ck1"&gt;
+                            选项1
+                        &lt;/label&gt;
+                        &lt;input class="awsui-checkbox large" id="ck2" value="123456" type="checkbox"/&gt;
+                        &lt;label class="awsui-checkbox-label" for="ck2"&gt;
+                            选项2
+                        &lt;/label&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-demo">
+                    <div class="console-warpper">
+                        <div class="console-classify">
+                            <div class="console-type">常规操作</div>
+                            <div class="console-content" style="padding:0;">
+                                <div class="console-item console-disabled" id="disabledSelectDiv">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="disabled-console-menu">
+                                                </div>
+                                                <div id="if_disabledContent" style="display: none; height:200px;">
+                                                    <div class="console-menu-content">
+                                                        <ul style="border-top:none;">
+                                                            <li>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: left;">
+                                                                    <input class="awsui-checkbox" id="if_disabledUser" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="if_disabledUser">与上个任务参与者相同时</label>
+                                                                </div>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: center;">
+                                                                    <input class="awsui-checkbox" id="if_disabledPartic" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="if_disabledPartic">与上个任务参与者相同时</label>
+                                                                </div>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: right;">
+                                                                    <input class="awsui-checkbox" id="if_disabledNotfind" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="if_disabledNotfind">找不到办理者时</label>
+                                                                </div>
+                                                            </li>
+                                                            <li>
+                                                                <p>
+                                                                    以下与节点路由方案相同时
+                                                                    <span class="if_skin_all_check" onclick="routePublic.routeSameCheckAll()">全选</span>
+                                                                </p>
+                                                                <input class="awsui-checkbox" id="if_disablednome" value="123456" type="checkbox" >
+                                                                <label class="awsui-checkbox-label" for="if_disablednome" title="人工任务">人工任务</label>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn1"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item" id="transaction">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <input type="text" class="console-opt-title console-txt-active" value="办理" />
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    完成任务
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="transaction-console-menu">
+                                                    <!--<span class="console-menu-btn console-radius-bg">
+                                                      <span>可自由跳转至</span>
+                                                    </span>
+                                                    <span id="allNode" class="console-menu-btn console-menu-btn-active console-no-left-radius" style="margin-left:-14px;">
+                                                      <span class="console-menu-btn-txt">人工节点1，人工节点2，人工任务3</span>
+                                                      <i class="awsui-iconfont">&#xe716;</i>
+                                                    </span>-->
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBasic"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn2"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn3"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn5"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn6"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item" id="print">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <input type="text" class="console-opt-title console-txt-active" value="打印" />
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    使用默认或指定的模板打印表单
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="print-console-menu">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switch3"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn7"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="default-console-menu1">
+                                                </div>
+                                                <div id="if_skinContent" style="display: none; height:200px;">
+                                                    <div class="console-menu-content">
+                                                        <ul style="border-top:none;">
+                                                        <li>
+                                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: left;">
+                                                                <input class="awsui-checkbox" id="if_samePrevTaskUser" value="123456" type="checkbox" >
+                                                                <label class="awsui-checkbox-label" for="if_samePrevTaskUser">与上个任务参与者相同时</label>
+                                                            </div>
+                                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: center;">
+                                                                <input class="awsui-checkbox" id="if_sameNextTaskRouteParticipant" value="123456" type="checkbox" >
+                                                                <label class="awsui-checkbox-label" for="if_sameNextTaskRouteParticipant">与上个任务参与者相同时</label>
+                                                            </div>
+                                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: right;">
+                                                                <input class="awsui-checkbox" id="if_notFindUser" value="123456" type="checkbox" >
+                                                                <label class="awsui-checkbox-label" for="if_notFindUser">找不到办理者时</label>
+                                                            </div>
+                                                        </li>
+                                                        <li style="padding-bottom: 12px;">
+                                                            <input class="awsui-checkbox" id="if_customRule" value="123456" type="checkbox" >
+                                                            <label class="awsui-checkbox-label" for="if_customRule">自定义策略</label>
+                                                            <span id="if_customRuleDiv" style="display:none;">
+                                                                <input type="text" placeholder="自定义规则" class="awsui-input" id="if_customRuleText" style=" width: calc(100% - 244px);">
+                                                            </span>
+                                                        </li>
+                                                        <li>
+                                                            <input class="awsui-checkbox" id="users_same_0" value="123456" type="checkbox" >
+                                                            <label class="awsui-checkbox-label" for="users_same_0" awsui-qtip="人工任务">人工任务</label>
+                                                        </li>
+                                                        <li>
+                                                            <p>
+                                                                以下与节点路由方案相同时
+                                                                <span class="if_skin_all_check" onclick="routePublic.routeSameCheckAll()">全选</span>
+                                                            </p>
+                                                            <input class="awsui-checkbox" id="users_same_1" value="123456" type="checkbox" >
+                                                            <label class="awsui-checkbox-label" for="users_same_0" awsui-qtip="人工任务">人工任务</label>
+                                                        </li>
+                                                        <li>
+                                                            <p>
+                                                                以下与节点路由方案相同时
+                                                                <span class="if_skin_all_check" onclick="routePublic.routeSameCheckAll()">全选</span>
+                                                            </p>
+                                                            <input class="awsui-checkbox" id="route_same0" value="123456" type="checkbox" >
+                                                            <label class="awsui-checkbox-label" for="route_same0" title="人工任务">人工任务</label>
+                                                        </li>
+                                                    </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn8"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                不选中情况
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <div class="console-menu">
+                                                    <div class="console-active">
+                                                        <select id="demoBPA5"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"></div>
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <div class="console-menu">
+                                                    <div class="console-active">
+                                                        <select id="demoBPA6"></select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtnB"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item" id="default">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                普通的展示
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    任务未完成
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="default-console-menu">
+                                                </div>
+                                                <div id="defaultContent" style="display: none; height: 40px;">
+                                                    <div class="console-menu-content">
+                                                        <p>此处接受任何布局或组件</p>
+                                                        <ul>
+                                                            <li>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: left;">
+                                                                    <input class="awsui-checkbox" id="ckA" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="ckA">选项1选项1选项1选项1选项1</label>
+                                                                </div>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: center;">
+                                                                    <input class="awsui-checkbox large" id="ckB" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="ckB">选项2选项1选项1选项1选项1</label>
+                                                                </div>
+                                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="text-align: right;">
+                                                                    <input class="awsui-checkbox large" id="ckC" value="123456" type="checkbox" >
+                                                                    <label class="awsui-checkbox-label" for="ckC">选项3选项1选项1选项1选项1</label>
+                                                                </div>
+                                                                <!--<select id="selectSearch"></select>-->
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtn9"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="console-item" id="direction">
+                                    <div class="console-main">
+                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                            <span class="console-opt-title">
+                                                方向展示
+                                            </span>
+                                        </div>
+                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                            <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                <span class="console-type">
+                                                    从右向左显示进阶选择
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                <div class="console-menu" id="direction-console-menu">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                            <span class="console-switchbutton">
+                                                <input type="checkbox" id="switchBtnDirection"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12" style="text-align: right; margin-bottom:10px;">
+                                <button type="button" class="button blue" id="btnConfirm">确定</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+                <div class="awsui-code-info">
+<pre><code class="language-html">&lt;div class="console-warpper" style="height: 300px;"&gt;
+    &lt;div class="console-classify"&gt;
+        &lt;div class="console-type"&gt;
+            常规操作
+        &lt;/div&gt;
+        &lt;div class="console-content" style="padding:0;"&gt;
+            &lt;div class="console-item console-disabled"&gt;  /*注意：如果禁用请添加类console-disabled*/
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn1" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item" id="transaction"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;input type="text" class="console-opt-title console-txt-active" value="办理"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                完成任务
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7"&gt;
+                            &lt;div class="console-menu"&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBasic" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn2" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn3" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn5" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn6" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item" id="print"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;input type="text" class="console-opt-title console-txt-active" value="打印"&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                使用默认或指定的模板打印表单
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7"&gt;
+                            &lt;div class="console-menu"&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switch3" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn7" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn8" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            不选中情况
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                任务未完成
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtn9" /&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="console-item" id="direction"&gt;
+                &lt;div class="console-main"&gt;
+                    &lt;div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2"&gt;
+                        &lt;span class="console-opt-title"&gt;
+                            方向展示
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9"&gt;
+                        &lt;div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5"&gt;
+                            &lt;span class="console-type"&gt;
+                                从右向左显示进阶选择
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7"&gt;
+                            &lt;div class="console-menu" id="direction-console-menu"&gt;
+                            &lt;/div&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1"&gt;
+                        &lt;span class="console-switchbutton"&gt;
+                            &lt;input type="checkbox" id="switchBtnDirection"/&gt;
+                        &lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+                </div>
+                <p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+                <div class="awsui-code-info">
+<pre><code class="language-js">$(document).ready(function() {
+    //下拉downSelect
+    var downSelect1 = $('#transaction-console-menu').downSelect([ // 每行对应的按钮列表
+        {
+            btnId: "transTo",
+            type: "html",
+            name: "&lt;label style='padding-right: 3px;'&gt;可自由跳转至 |&lt;/label&gt;&lt;i class='awsui-iconfont'&gt;&amp;#59070;&lt;/i&gt;",
+            callback: function(btnId, item, data) { //回调函数
+                console.log(item);
+                console.log(data);
+            }
+        },
+        {
+            btnId: 'transBtn', //按钮对应的id
+            id:[1,3],//当前按钮显示所选中对应的id
+            name: '无条件', //按钮所对应显示的文本值，如果id不存在或为[]的时候，需要初始化按钮显示的内容
+            type: 'checkbox',//设置展开呈现形式，checkbox是多选形式，radio是单选形式
+            active: true,//设置按钮默认选中
+            width: "50%",
+            popbox: {
+                title: "勾选跳转范围",
+                selectAllBtn: true,
+                width: 450,
+                //设置展开内容的宽度，不设置就自适应
+                height: 100,
+                dataList: [ //点击按钮给展开的层传渲染数据
+                {
+                    id: 1,//渲染当前元素的id
+                    name: '人工节点1', //checkbox所显示的内容
+                    active: true
+                },
+                {
+                    id: 2,
+                    name: '人工节点2'
+                },
+                {
+                    id: 3,
+                    name: '人工节点3',
+                    active: true
+                },
+                {
+                    id: 4,
+                    name: '人工节点4'
+                },
+                {
+                    id: 5,
+                    name: '人工节点5',
+                    disabled: true
+                }]
+            },
+            callback: function(btnId, checkboxIdArr, data) { //回调函数；返回的btnId，方便开发人员定位元素；checkboxIdArr是当前所选中checkbox的id；data是返回的所有选中的数据
+                var nameArr = [];
+                if (data.length > 0) {
+                    $.each(data,function(i,el) {
+                        nameArr.push(el.name);
+                    });
+                }
+                $('#'+btnId).find('.console-menu-btn-txt').text(nameArr.join(","));
+                console.log(data);
+            }
+        }
+    ]);
+    var downSelect2 = $('#print-console-menu').downSelect([ // 每行对应的按钮列表
+        {
+            btnId: 'printBtn',
+            name: '项目表单2项目表单2',
+            type: 'radio',//单选类型的
+            active: true,
+            width: 90,
+            backgroundColor:"#ff9421",
+            color:"#eee",
+            prefix:'&lt;i class="awsui-iconfont"&gt;&amp;#59070;&lt;/i&gt;',//前缀，支持html
+            suffix:'&lt;i class="awsui-iconfont"&gt;&amp;#59070;&lt;/i&gt;',//后缀，支持html
+            popbox: {
+                width: 200,
+                dataList: [//点击按钮展示的数据
+                    {
+                        id: 1,
+                        name: '模板表单内容模板表单内容'
+                    },
+                    {
+                        id: 2,
+                        name: '项目表单2项目表单2',
+                        active: true
+                    },
+                    {
+                        id: 3,
+                        name: '项目表单2',
+                        disabled:true
+                    },
+                    {
+                        id: 4,
+                        name: '表单内容2'
+                    },
+                    {
+                        id: 5,
+                        name: '项目表单5',
+                        disabled:true
+                    },
+                    {
+                        id: 6,
+                        name: '项目内容6'
+                    },
+                    {
+                        id: 7,
+                        name: '表单内容7'
+                    }
+                ]
+            },
+            callback: function (btnId, item,data) {
+                console.log(data); //data为当前json数据
+                $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+            }
+        },
+        {
+            btnId: 'printBtn1',
+            id: 1,
+            //当前按钮显示name所对应的id
+            name: 'A4纸宽度1',
+            type: 'radio',
+            //单选类型的
+            width: "33%",
+            suffix: '&lt;i class="awsui-iconfont"&gt;&amp;#59070;&lt;/i&gt;',
+            //后缀，支持html
+            popbox: {
+                width: 200,
+                height: 120,
+                dataList: [ //点击按钮展示的数据
+                {
+                    id: 1,
+                    name: 'A4纸宽度1',
+                    active: true
+                },
+                {
+                    id: 2,
+                    name: 'A4纸宽度2'
+                },
+                {
+                    id: 3,
+                    name: 'A4纸宽度3'
+                },
+                {
+                    id: 4,
+                    name: 'A4纸宽度4'
+                }]
+            },
+            callback: function(btnId, item, data) {
+                console.log(data.id);
+                $('#' + btnId).find('.console-menu-btn-txt').text(item.find('.title').text());
+            }
+        },
+        {
+            btnId: 'printBtn2',
+            type: 'html',
+            name: '&lt;label style="padding-right: 3px;"&gt;打印3次 |&lt;/label&gt;&lt;i class="awsui-iconfont"&gt;&amp;#59070;&lt;/i&gt;',
+            callback: function(btnId) { //回调函数
+                console.log("当前按钮id：" + btnId);
+            }
+        }
+    ]);
+    $('#default-console-menu').downSelect([ // 每行对应的按钮列表
+        {
+            btnId: 'defaultBtn',
+            name: 'div区域下拉',
+            active: true,
+            domId: 'defaultContent',//对应页面上的一个DIV片段，这个整个部分需要放到popbox里面，注意不要重复这个div的内容
+            callback:function(btnId,item){
+                var arr = $(item).find(".console-menu-content").find("input[type='checkbox']");
+                arr.on("ifChanged",function(){
+                    if($(this).prop("checked")){
+                        $.simpleAlert($(this).attr("id") + "被选中");
+                    } else {
+                        $.simpleAlert($(this).attr("id") + "被取消选中");
+                    }
+                });
+                item.find("#defaultContent").find(".awsui-checkbox-label").css("width",parseInt(item.width()/3 )- 30);
+            }
+        }
+    ]);
+    $('#direction-console-menu').downSelect([ // 每行对应的按钮列表
+        {
+            btnId: 'directionBtn',
+            name: '请选择节点',
+            type: 'radio',//单选类型的
+            active: true,
+            width: "20%",
+            direction:"right", //确定按钮方向是右边
+            popbox: {
+                width: 120,
+                dataList: [//点击按钮展示的数据
+                    {
+                        id: 1,
+                        name: '请选择节点'
+                    },
+                    {
+                        id: 2,
+                        name: '跳转到指定节点',
+                        active: true
+                    },
+                    {
+                        id: 3,
+                        name: '跳转到下一个节点'
+                    }
+                ]
+            },
+            callback: function (btnId, item,data) {
+                console.log(data); //data为当前json数据
+                $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+            }
+        },
+        {
+            btnId:'directionBtn1',
+            id:1,
+            type: 'radio',//单选类型的
+            active: true,
+            width: "30%",
+            direction:"right", //确定按钮方向是右边
+            popbox: {
+                width: 120,
+                dataList: [//点击按钮展示的数据
+                    {
+                        id: 1,
+                        name: '跳转到指定节点'
+                    }
+                ]
+            },
+            callback: function (btnId, item,data) {
+                console.log(data.id);
+                $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+            }
+        },
+        {
+            btnId:'directionBtn2',
+            id:1,
+            type: 'radio',//单选类型的
+            active: true,
+            width: "30%",
+            direction:"right", //确定按钮方向是右边
+            popbox: {
+                width: 120,
+                dataList: [//点击按钮展示的数据
+                    {
+                        id: 1,
+                        name: '跳转到下一个节点'
+                    }
+                ]
+            },
+            callback: function (btnId, item,data) {
+                console.log(data.id);
+                $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+            }
+        },
+        {
+            btnId:'directionBtn3',
+            type:'html',
+            width: "10%",
+            direction:"right", //确定按钮方向是右边
+            name:'可自由跳转',
+            callback: function (btnId, item,data) { //回调函数
+                console.log(item);
+                console.log(data);
+            }
+        }
+    ]);
+    $('#btnConfirm').on('click',function() {
+        downSelect1.reset();
+        downSelect2.reset();
+    });
+});
+</code></pre>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-xs-12">
+                <div class="awsui-code-title">
+                    标准dialog
+                </div>
+                <div class="awsui-code-demo">
+                    <button type="button" class="awsui-btn awsui-btn-blue" id="default-dialog">点击打开标准对话框</button>
+                    <div title="这是一个标准的Dialog" class="awsui-size-x-large awsui-hide" id="dialog-normal">
+                        <div class="console-warpper" style="height: 100%;">
+                            <div class="console-classify">
+                                        <div class="console-type">基本信息</div>
+                                        <div class="console-content">
+                                            <div class="console-main">
+                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;">
+                                                    <span class="console-title">
+                                                        名称
+                                                    </span>
+                                                    <span class="awsui-input-wrapper">
+                                                        <input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;">
+                                                        <span class="awsui-input-suffix">
+                                                            <i class="awsui-iconfont">&#xe7be;</i>
+                                                        </span>
+                                                    </span>
+                                                </div>
+                                                <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" style="margin-right:20px;">
+                                                    <span class="console-title">
+                                                        记号
+                                                    </span>
+                                                    <input type="text" placeholder="请输入" value="" class="awsui-input" style="padding-right: 24px\9;">
+                                                </div>
+                                                <div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+                                                    <span class="console-title">
+                                                        选项
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            <div class="console-classify">
+                                <div class="console-type">常规操作</div>
+                                <div class="console-content" style="padding:0;">
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                                <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                    <div class="console-menu" id="test-console-menu-dialog">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dailog1"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog2"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog3"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog4"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog5"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog6"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item" id="print-dialog">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <input type="text" class="console-opt-title console-txt-active" value="打印" />
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        使用默认或指定的模板打印表单
+                                                    </span>
+                                                </div>
+                                                <div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+                                                    <div class="console-menu" id="print-console-menu-dialog">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switch-dialog7"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="console-item">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                <span class="console-opt-title">
+                                                    不选中情况
+                                                </span>
+                                            </div>
+                                            <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                <div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+                                                    <span class="console-type">
+                                                        任务未完成
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                <span class="console-switchbutton">
+                                                    <input type="checkbox" id="switchBtn-dialog8"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section_right">
+            <div class="nav">
+                <!-- 右侧导航 -->
+            </div>
+        </div>
+        <div class="navTop">
+            <img src="../img/top.png" alt=""/>
+        </div>
+        <script src="../../js/jquery/scripts/jquery.js"></script>
+        <script src="../../js/awsui.js"></script>
+        <script src="../prism/prism.js"></script>
+        <script src="../js/public.js?v=1"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+                $('.console-content').consolePropertiesList({
+                    edits:[
+                        {
+                            id:'transaction'
+                        },
+                        {
+                            id:'print'
+                        },
+                        {
+                            id:'print-dialog'
+                        }
+                    ],
+                    defaultCheckeds:[
+                        {
+                            id: 'switchBasic'
+                        },
+                        {
+                            id:'switch3'
+                        },
+                        {
+                            id:'switchBtn2'
+                        },
+                        {
+                            id:'switchBtnDirection'
+                        },
+                        {
+                            id:'switchBtnB'
+                        }
+                    ],
+                    callback:function(item){
+                    	var id = item.find("input[type='checkbox']").attr("id");
+                    	$("#"+id).off('change').on('change',function(e) {
+		                    alert($(this).prop("checked"));
+	                    });
+
+                        // item.find('.console-txt-active').off('change').on('change',function(e) {
+                        //     e.stopPropagation();
+                        //     alert($(this).val());
+                        // });
+                    }
+                });
+                var downSelect1 = $('#transaction-console-menu').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId:'transTo',
+                        type:'html',
+                        width: "20%",
+                        name:'<label style="padding-right: 3px;">可自由跳转至 |</label><i class="awsui-iconfont">&#59070;</i>',
+                        callback: function (btnId, item,data) { //回调函数
+                            console.log(item);
+                            console.log(data);
+                        }
+                    },
+                    {
+                        btnId: 'transBtn', //按钮对应的id
+                        id:[1,3],
+                        name: '无条件', //按钮所对应显示的文本值
+                        type: 'checkbox', //设置展开呈现形式，checkbox是多选形式，radio是单选形式
+                        active: true,  //设置按钮默认选中
+                        width: "20%",
+                        popbox: {
+                            title: '勾选跳转范围',
+                            selectAllBtn: true,
+                            width: 450, //设置展开内容的宽度，不设置就自适应
+                            dataList: [ //点击按钮给展开的层传渲染数据
+                                {
+                                    id: 1,  //渲染当前元素的id
+                                    name: '人工节点1'  //checkbox所显示的内容
+                                },
+                                {
+                                    id: 2,
+                                    name: '人工节点2'
+                                },
+                                {
+                                    id: 3,
+                                    name: '人工节点3'
+                                },
+                                {
+                                    id: 4,
+                                    name: '人工节点4'
+                                },
+                                {
+                                    id: 5,
+                                    name: '人工节点5',
+                                    disabled:true
+                                }
+                            ]
+                        },
+                        callback: function (btnId, checkboxIdArr,data) { //回调函数；返回的btnId，方便开发人员定位元素；checkboxIdArr是当前所选中checkbox的id；data是返回的所有选中的数据
+                            var nameArr = [];
+                            if (data.length > 0) {
+                                $.each(data,function(i,el) {
+                                    nameArr.push(el.name);
+                                });
+                                $('#'+btnId).find('.console-menu-btn-txt').text(nameArr.join(","));
+                            } else {
+                                $('#'+btnId).find('.console-menu-btn-txt').text("无条件");
+                            }
+                            console.log(data);
+                        }
+                    },
+                    {
+                        btnId: 'printBtn55',
+                        id: 1,
+                        width:"20%",
+                        type: 'radio',//单选类型的
+                        active:true,
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '串签',
+                                    active: true
+                                },
+                                {
+                                    id: 2,
+                                    name: '并签',
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        btnId: 'printBtn45',
+                        id: 1,
+                        width:"20%",
+                        type: 'radio',//单选类型的
+                        active:true,
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '串签'
+                                },
+                                {
+                                    id: 2,
+                                    name: '并签',
+                                    active: true
+                                }
+                            ]
+                        }
+                    }
+                ]);
+                var downSelect2 = $('#print-console-menu').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'printBtn',
+                        name: '项目表单2项目表单2',
+                        type: 'radio',//单选类型的
+                        active: true,
+                        width: 90,
+                        backgroundColor:"#ff9421",
+                        color:"#eee",
+                        prefix:'<i class="awsui-iconfont">&#59070;</i>',//前缀，支持html
+                        suffix:'<i class="awsui-iconfont">&#59070;</i>',//后缀，支持html
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '模板表单内容模板表单内容'
+                                },
+                                {
+                                    id: 2,
+                                    name: '项目表单2项目表单2',
+                                    active: true
+                                },
+                                {
+                                    id: 3,
+                                    name: '项目表单2',
+                                    disabled:true
+                                },
+                                {
+                                    id: 4,
+                                    name: '表单内容2'
+                                },
+                                {
+                                    id: 5,
+                                    name: '项目表单5',
+                                    disabled:true
+                                },
+                                {
+                                    id: 6,
+                                    name: '项目内容6'
+                                },
+                                {
+                                    id: 7,
+                                    name: '表单内容7'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data); //data为当前json数据
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'printBtn1',
+                        id:1,
+                        type: 'radio',//单选类型的
+                        suffix:'<i class="awsui-iconfont">&#59070;</i>',//后缀，支持html
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: 'A4纸宽度1',
+                                    active: true
+                                },
+                                {
+                                    id: 2,
+                                    name: 'A4纸宽度2'
+                                },
+                                {
+                                    id: 3,
+                                    name: 'A4纸宽度3'
+                                },
+                                {
+                                    id: 4,
+                                    name: 'A4纸宽度4'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data.id);
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'printBtn2',
+                        type:'html',
+                        name:'<label style="padding-right: 3px;">打印3次 |</label><i class="awsui-iconfont">&#59070;</i>',
+                        callback: function (btnId) { //回调函数
+                            console.log("当前按钮id："+btnId);
+                        }
+                    }
+                ]);
+                $('#default-console-menu').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'defaultBtn',
+                        name: 'div区域下拉',
+                        active: true,
+                        domId: 'defaultContent',//对应页面上的一个DIV片段，这个整个部分需要放到popbox里面，注意不要重复这个div的内容，注意popbox销毁的时候，不要把这个div干掉
+                        callback:function(btnId,item){
+                            var arr = $(item).find(".console-menu-content").find("input[type='checkbox']");
+                            arr.on("ifChanged",function(){
+                                if($(this).prop("checked")){
+                                    $.simpleAlert($(this).attr("id") + "被选中");
+                                } else {
+                                    $.simpleAlert($(this).attr("id") + "被取消选中");
+                                }
+                            });
+                            item.find("#defaultContent").find(".awsui-checkbox-label").css("width",parseInt(item.width()/3 )- 30);
+                        }
+                    }
+                ]);
+                $('#default-console-menu1').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'defaultBtn1',
+                        name: '跳过的条件',
+                        active: true,
+                        domId: 'if_skinContent',//对应页面上的一个DIV片段，这个整个部分需要放到popbox里面，注意不要重复这个div的内容，注意popbox销毁的时候，不要把这个div干掉
+                        callback:function(btnId,item){
+                            console.log(item);
+                            item.find("#if_skinContent").find(".awsui-checkbox-label").css("width",parseInt(item.width()/3 )- 30);
+                        }
+                    }
+                ]);
+                $('#disabled-console-menu').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'disabledBtn1',
+                        name: '不可选择',
+                        active: true,
+                        domId: 'if_disabledContent',//对应页面上的一个DIV片段，这个整个部分需要放到popbox里面，注意不要重复这个div的内容，注意popbox销毁的时候，不要把这个div干掉
+                        callback:function(btnId,item){
+                            console.log(item);
+                            $("#disabledSelectDiv").addClass("console-disabled");
+                            window.switchBtn1SwBtn.disable();
+                        }
+                    }
+                ]);
+                $('#direction-console-menu').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'directionBtn',
+                        name: '请选择节点',
+                        type: 'radio',//单选类型的
+                        active: true,
+                        width: "20%",
+                        direction:"right", //确定按钮方向是右边
+                        popbox: {
+                            width: 120,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '请选择节点'
+                                },
+                                {
+                                    id: 2,
+                                    name: '跳转到指定节点',
+                                    active: true
+                                },
+                                {
+                                    id: 3,
+                                    name: '跳转到下一个节点'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data); //data为当前json数据
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'directionBtn1',
+                        id:1,
+                        type: 'radio',//单选类型的
+                        active: true,
+                        width: "30%",
+                        direction:"right", //确定按钮方向是右边
+                        popbox: {
+                            width: 120,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '跳转到指定节点'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data.id);
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'directionBtn2',
+                        id:1,
+                        type: 'radio',//单选类型的
+                        active: true,
+                        width: "30%",
+                        direction:"right", //确定按钮方向是右边
+                        popbox: {
+                            width: 120,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '跳转到下一个节点'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data.id);
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'directionBtn3',
+                        type:'html',
+                        width: "10%",
+                        direction:"right", //确定按钮方向是右边
+                        name:'可自由跳转',
+                        callback: function (btnId, item,data) { //回调函数
+                            console.log(item);
+                            console.log(data);
+                        }
+                    }
+                ]);
+                $('#btnConfirm').on('click', function() {
+                    downSelect1.reset();
+                    downSelect2.reset();
+                });
+                var opt = {
+                    width : 300,
+                    data : [
+                        {id:"lb",text:"刘备"},
+                        {id:"gy",text:"关羽"},
+                        {id:"zf",text:"张飞"},
+                        {id:"cc",text:"曹操"}
+                    ]
+                };
+                $("#selectSearch").select2(opt);
+                $('#demoBPA5').select2($.extend({}, opt, {width:"100%",minimumResultsForSearch:-1}));
+                $('#demoBPA6').select2($.extend({}, opt, {width:"100%",minimumResultsForSearch:-1}));
+                $("#default-dialog").on("click", function(){
+                    $("#dialog-normal").dialog({
+                        height:400,
+                        width:300
+                    });
+                });
+                $('#print-console-menu-dialog').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId: 'printBtnDialog',
+                        name: '项目表单2',
+                        type: 'radio',//单选类型的
+                        active: true,
+                        width: 90,
+                        backgroundColor:"#ff9421",
+                        color:"#eee",
+                        prefix:'<i class="awsui-iconfont">&#59070;</i>',//前缀，支持html
+                        suffix:'<i class="awsui-iconfont">&#59070;</i>',//后缀，支持html
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: '模板表单内容模板表单内容'
+                                },
+                                {
+                                    id: 2,
+                                    name: '项目表单2项目表单2',
+                                    active: true
+                                },
+                                {
+                                    id: 3,
+                                    name: '项目表单2',
+                                    disabled:true
+                                },
+                                {
+                                    id: 4,
+                                    name: '表单内容2'
+                                },
+                                {
+                                    id: 5,
+                                    name: '项目表单5',
+                                    disabled:true
+                                },
+                                {
+                                    id: 6,
+                                    name: '项目内容6'
+                                },
+                                {
+                                    id: 7,
+                                    name: '表单内容7'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data); //data为当前json数据
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'printBtnDialog1',
+                        id:1,
+                        type: 'radio',//单选类型的
+                        suffix:'<i class="awsui-iconfont">&#59070;</i>',//后缀，支持html
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: 'A4纸宽度1',
+                                    active: true
+                                },
+                                {
+                                    id: 2,
+                                    name: 'A4纸宽度2'
+                                },
+                                {
+                                    id: 3,
+                                    name: 'A4纸宽度3'
+                                },
+                                {
+                                    id: 4,
+                                    name: 'A4纸宽度4'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data.id);
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    },
+                    {
+                        btnId:'printBtnDialog2',
+                        type:'html',
+                        name:'<label style="padding-right: 3px;">打印3次 |</label><i class="awsui-iconfont">&#59070;</i>',
+                        callback: function (btnId) { //回调函数
+                            console.log("当前按钮id："+btnId);
+                        }
+                    }
+                ]);
+                $('#test-console-menu-dialog').downSelect([ // 每行对应的按钮列表
+                    {
+                        btnId:'testBtnDialog1',
+                        id:1,
+                        type: 'radio',//单选类型的
+                        suffix:'<i class="awsui-iconfont">&#59070;</i>',//后缀，支持html
+                        popbox: {
+                            width: 200,
+                            dataList: [//点击按钮展示的数据
+                                {
+                                    id: 1,
+                                    name: 'A4纸宽度1',
+                                    active: true
+                                },
+                                {
+                                    id: 2,
+                                    name: 'A4纸宽度2'
+                                },
+                                {
+                                    id: 3,
+                                    name: 'A4纸宽度3'
+                                },
+                                {
+                                    id: 4,
+                                    name: 'A4纸宽度4'
+                                }
+                            ]
+                        },
+                        callback: function (btnId, item,data) {
+                            console.log(data.id);
+                            $('#'+btnId).find('.console-menu-btn-txt').text(data.name);
+                        }
+                    }
+                ]);
+            });
+        </script>
+    </body>
+</html>

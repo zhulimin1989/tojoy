@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><#title></title>
+		<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+		<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+		<#AWSImport>
+        <link type='text/css' rel='stylesheet' id='themeCss' href='../apps/_bpm.platform/css/theme/theme.css?v=1476069867282' name='themeCss'/>
+	</head>
+	<body>
+		<#AWSImportJS>
+		<#AWSUIImport>
+		<#AWSToolbar>
+		<form method="post" name="frmMain" action="./w" id='frmMain'>
+			<div id='aws-form-container' class='aws-form-ux-container mobile-main-form' border='0'>
+				<table id='aws-form-maintable' class='awsui-ux aws-form-ux-maintable'style='min-width: 100%;width:100%;'  border='0' cellspacing='0' cellpadding='0' align='center'>
+					<!--每个模板必须含有 aws-form-titlebg 和 title样式 否则无法应用配色风格-->
+					<tbody>
+						<tr id='aws-form-formcontent' class='aws-form-ux-formcontent' style='min-width: 100%;'>
+							<td>
+							<table width='100%' align='center'>
+								<tbody>
+									<tr>
+										<td id='noform-message'>
+										<p style="font-weight:bold;font-size:18px ">
+											<i18n#当前流程处于模拟测试状态>
+										</p>
+										<p style="font-size:12px ">
+											<i18n#您可以对流程各种节点策略、路由方案、人工规则、流程事件进行简单测试>
+										</p>
+										<p style="font-size:12px ">
+											<#processVars>
+										</p></td>
+									</tr>
+								</tbody>
+							</table></td>
+						</tr>
+						<tr class='aws-form-bottom'>
+							<td class='aws-form-ux-bottom'><#Actionsoft><#mobileComments></td>
+						</tr>
+						<tr class="aws-form-ux-formcontent">
+							<td><#historyOpinions></td>
+						</tr>
+					</tbody>
+				</table>
+				<div border='0'></div>
+			</div>
+			<input type="hidden" id='noForm' value='<#noForm>'/>
+
+			<script>
+				function validateForm() {
+					return true;
+				}
+				function saveProcessVar(varName, varValue) {
+					var 保存成功 = "<i18n#保存成功>";
+					awsui.ajax.request({
+						url : './jd',
+						type : 'POST',
+						dataType : 'json',
+						data : {
+							sid : $("#sid").val(),
+							cmd : 'CLIENT_BPM_FORM_PROCESSVAR_SAVE',
+							processInstId : $("#processInstId").val(),
+							processVarName : varName,
+							processVarValue : varValue
+						},
+						ok : function(r) {
+							$.simpleAlert('[' + varName + ']'+ 保存成功, "ok");
+						}
+					});
+				}
+				$(function(){
+					if(isMobile){
+						$("#noform-message").css("padding","12px");
+					}
+				});
+			</script>
+		</form>
+	</body>
+</html>

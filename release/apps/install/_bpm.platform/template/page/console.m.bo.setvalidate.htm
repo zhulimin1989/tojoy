@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 应输入整数 = "<I18N#应输入整数>";
+			var 校验失败提示不允许为空 = "<I18N#校验失败提示不允许为空>";
+			var 请设置至少一个日期 = "<I18N#请设置至少一个日期>";
+			var 长度范围 = "<I18N#长度范围>";
+			var 最小长度值 = "<I18N#最小长度值>";
+			var 最大长度值 = "<I18N#最大长度值>";
+			var 数值范围 = "<I18N#数值范围>";
+			var 最大值 = "<I18N#最大值>";
+			var 最小值 = "<I18N#最小值>";
+			var 表达式 = "<I18N#表达式>";
+			var 正则表达式 = "<I18N#正则表达式>";
+			var 正则表达式格式可能不正确参照 = "<I18N#正则表达式格式可能不正确参照>";
+			var 脚本 = "<I18N#脚本>";
+			var 脚本不允许出现英文单引号 = "<I18N#脚本不允许出现英文单引号>";
+			var 请注意函数中不允许出现请用代替 = "<I18N#请注意函数中不允许出现请用代替>";
+			var 字段 = "<I18N#字段>";
+			var 输入的值不是一个合法的邮件地址 = "<I18N#输入的值不是一个合法的邮件地址>";
+			var 输入的值不是一个合法的网络 = "<I18N#输入的值不是一个合法的网络>";
+			var 输入的值不是一个合法的身份证号码 = "<I18N#输入的值不是一个合法的身份证号码>";
+			var 输入的值不是一个合法的邮政编码 = "<I18N#输入的值不是一个合法的邮政编码>";
+			var 日期范围 = "<I18N#日期范围>";
+			var 的日期值 = "<I18N#的日期值>";
+			var 应在之间 = "<I18N#应在之间>";
+			var 之间应在 = "<I18N#之间应在>";
+			var 输入的值是 = "<I18N#输入的值是>";
+			var 文本长度必须在之间 = "<I18N#文本长度必须在之间>";
+			var 输入的值长度不能少于 = "<I18N#输入的值长度不能少于>";
+			var 输入的值长度不能少于原值 = "<I18N#输入的值长度不能少于原值>";
+			var 输入的值长度不能超过 = "<I18N#输入的值长度不能超过>";
+			var 输入的值长度不能超过原值 = "<I18N#输入的值长度不能超过原值>";
+			var 必须输入 = "<I18N#必须输入>";
+			var 以内的数值 = "<I18N#以内的数值>";
+			var 输入的值不能超过 = "<I18N#输入的值不能超过>";
+			var 输入的值不能小于 = "<I18N#输入的值不能小于>";
+			var 请注意函数中不允许出现 = "<I18N#请注意函数中不允许出现>";
+			var 请用 = "<I18N#请用>";
+			var 代替 = "<I18N#代替>";
+			var 请选择 = "<I18N#请选择>";
+			var 位 = "<I18N#位>";
+		</script>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var formulaLabelMap = parent.formulaLabelMap;
+		var boExpressKeywords = parent.boExpressKeywords;
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.setvalidate.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript">
+var boDefId = "<#boDefId>";
+var mapId = "<#mapId>";
+var type = "<#type>";
+var err = "<#err>";
+var rule = <#rule>;
+var validateTip = "<#validateTip>";
+ var regularExpressionList=[<#regularExpressionList>];
+</script>
+<style>
+    .help {
+        vertical-align: sub;
+    }
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<table class="awsui-ux">
+	<tbody>
+	<tr>
+		<td class="awsui-ux-title"><I18N#有效性检查></td>
+		<td>
+			<select class='awsui-select' id = "validateType" name ="validateType" onchange='updateRuleSetting(this.value);'>
+				<option value=''>--<I18N#无>--</option>
+				<option value='email'>EMAIL<I18N#地址></option>
+				<option value='url'>URL<I18N#地址></option>
+				<option value='cardno'><I18N#身份证号></option>
+				<option value='postcode'><I18N#邮政编码></option>
+				<!--<option value='date_range'><I18N#日期范围></option>-->
+				<option value='length_min'><I18N#文本最小长度></option>
+				<option value='length_max'><I18N#文本最大长度></option>
+				<option value='num_range'><I18N#数值范围></option>
+				<option value='num_max'><I18N#数值最大值></option>
+				<option value='num_min'><I18N#数值最小值></option>
+				<option value='text_rule'><I18N#表达式></option>
+				<option value='re_rule'><I18N#正则表达式></option>
+				<option value='js'>JavaScript <I18N#脚本></option>
+			</select>
+		</td>
+	</tr>
+	
+	<tr id="OPTR">
+     <td class="awsui-ux-title"><I18N#处理方式></td>
+	 <td >
+	      <input class="awsui-radio" type="radio" id="radio1" name="validateErr" checked value="0"><label class="awsui-radio-label" for="radio1"><I18N#警告并中断></label>
+	      <input class="awsui-radio" type="radio" id="radio2" name="validateErr" value="1"><label class="awsui-radio-label" for="radio2"><I18N#仅提示></label>
+	 </td>
+	</tr>
+	
+	<tr id="TIPTR">
+		<td class="awsui-ux-title"><I18N#校验失败提示></td>
+		<td>
+			<span class="required"><input class='txt awsui-at' type="text" name = "validateTip" id='validateTip' size=47 maxlength=200></input></span>
+	    </td>
+    </tr>
+	
+	<tr id='rtr'>
+		<td id="nameTD" class="awsui-ux-title"></td>
+		<td id ='ruleArea'>
+			<table cellpadding='0' cellspacing='0' style='width:100%'>
+			  <tr>
+				<td id='td1'>
+                    <span class="required">
+                        <input type='text' class='awsui-at txt' id='arg1' name='arg1'>
+                    </span>
+                </td>
+				<td id='td2' width='30px' align="center">&nbsp;&nbsp;-</td>
+				<td id='td3'><input type='text' class='awsui-at txt' id='arg2' name='arg2'></td>
+		     </tr>
+			</table>
+		</td>
+	</tr>
+
+	<tr id="trexp">
+		<td class="awsui-ux-title"><I18N#表达式></td>
+		<td>
+		    <span class="required">
+			<input class='txt awsui-at' type='text' size=47 id='exp' name='exp'>
+			</span>
+			<br>
+			<a class="democls" href='#' title='"$[NUM1]" > "$[NUM2]" <I18N#两字段关系表达式提示说明>' onclick='setExample(&quot;text_rule&quot;);'><img class="help" src=../commons/js/jquery/themes/default/ui/images/help_dw.png border=0><I18N#示例></a>
+		</td>
+	</tr>
+
+	<tbody id="trre">
+	<tr>
+		<td class="awsui-ux-title"><I18N#正则表达式></td>
+		<td>
+		    <span class="required">
+			<input class='txt' type='text' size=47 id = 're' name='re'>
+			</span>
+			<br>
+			<a class="democls" href='#' onclick='setExample(&quot;re_rule&quot;);'><img class="help" src=../commons/js/jquery/themes/default/ui/images/help_dw.png border=0><I18N#示例></a>
+		</td>
+	</tr>
+	<tr>
+		<td class="awsui-ux-title"><I18N#自定义正则表达式></td>
+		<td class="regularExpressionListPanel">
+
+		</td>
+	</tr>
+	</tbody>
+
+	
+	<tr id="trscript">
+		<td class="awsui-ux-title">JavaScript <I18N#脚本></td>
+		<td>
+		    <span class="required">
+			 <textarea class='txt awsui-textarea awsui-at' id = 'script' name='script' rows=5 cols=47></textarea>
+			</span>
+			<br>
+			<a class="democls" href='#' onclick='setExample(&quot;js&quot;);'><img class="help" src=../commons/js/jquery/themes/default/ui/images/help_dw.png border=0><#isMainText><I18N#示例></a>
+		</td>
+	</tr>
+	</tbody>
+	</table>
+    <input type=hidden id=isMain name=isMain value="<#isMain>">
+	<input type=hidden name=sid value="<#sid>">
+	<input type=hidden name=mapId value="<#mapId>">
+	<input type=hidden name=boDefId id=boDefId value="<#boDefId>">
+</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

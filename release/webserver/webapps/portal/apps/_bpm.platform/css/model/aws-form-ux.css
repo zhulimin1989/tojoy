@@ -1,0 +1,1045 @@
+/**
+ * AWS From CSS层次结构
+ * @hel
+ */
+
+/**
+ * 表单body
+ */
+body {
+	height: initial !important;
+}
+
+/*工具栏在上*/
+.aws-form-main-toolbar {
+	position: fixed;
+	width: 100%;
+	top: 0;
+	z-index: 100;
+	border-bottom: 1px solid #e9e9e9;
+}
+
+/*工具栏在下*/
+.aws-form-main-toolbar-bottom {
+	position: fixed;
+	width: 100%;
+	bottom: 0;
+	z-index: 100;
+}
+
+.aws-form-main-toolbar-bottom .aws-form-main-toolbar-return-zone {
+	position: fixed;
+	width: 100%;
+	height: 40px;
+	top: 0;
+	left: 0;
+	z-index: 100;
+	padding-left: 10px;
+	display: none;
+	background-color: #fff;
+}
+
+#ActionsoftFormToolbarCommentZone .required {
+	position: relative;
+}
+
+#ActionsoftFormToolbarCommentZone .required:before {
+	display: inline-block;
+	margin-left: -9px;
+	content: "*";
+	font-family: SimSun;
+	line-height: 1;
+	font-size: 12px;
+	color: #f04134;
+	position: absolute;
+	margin-top: 5px;
+}
+
+/*工具栏在下*/
+.aws-form-main-toolbar-bottom .awsui-toolbar {
+	box-shadow: none;
+	padding: 6px 0px 2px 10px;
+}
+
+.aws-form-main-toolbar-bottom .awsui-toolbar .align-center {
+	float: none;
+}
+
+.aws-form-main-toolbar-return-zone {
+	position: absolute;
+	left: 10px;
+	top: 0px;
+	z-index: 101;
+	line-height: 33px;
+	vertical-align: middle;
+	display: none;
+}
+
+.aws-form-toolbar {
+	height: 40px !important;
+	padding: 6px 0px 2px 10px !important;
+	box-sizing: border-box;
+}
+
+.awsui-toolbar.aws-form-toolbar .toolbarText {
+	padding: 0px 8px 0px 0px;
+	cursor: pointer;
+}
+
+#moreActionButton {
+	padding: 0;
+	margin-top: -6px;
+	height: 40px;
+	width: 38px;
+	text-align: center;
+}
+
+#moreActionButton:hover {
+	background: #E9F1FB;
+}
+
+#moreActionButton img {
+	width: 20px;
+	margin-top: 10px;
+}
+
+#processDoc {
+	padding: 0;
+	margin-top: -6px;
+	height: 40px;
+	width: 38px;
+	text-align: center;
+}
+
+#processDoc:hover {
+	background: #E9F1FB;
+}
+
+#processDoc i {
+	color: #9b9b9b;
+	position: relative;
+	top: 6px;
+}
+
+.awsui-menu {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding: 0px;
+	margin: 0px;
+	border-top: 1px solid #dedede;
+	border-left: 1px solid #dedede;
+	border-right: 1px solid transparent;
+	border-bottom: 1px solid #dedede;
+	border-radius: 0px;
+	-webkit-box-shadow: -3px 6px 10px rgba(0, 0, 0, 0.22);
+	-moz-box-shadow: -3px 6px 10px rgba(0, 0, 0, 0.22);
+	box-shadow: -3px 6px 10px rgba(0, 0, 0, 0.22);
+	width: 185px;
+	list-style: none;
+	position: absolute;
+	display: none;
+	z-index: 999999;
+	background: #fff;
+	border-radius: 0px 0px 3px 3px;
+}
+
+.awsui-menu li {
+	border-bottom: 1px solid #fefefe;
+	line-height: 40px;
+	list-style: none;
+	font-size: 13px;
+	padding: 0px 10px 0px 60px;
+	cursor: pointer;
+	position: relative;
+	color: #000;
+}
+
+.awsui-menu li.active {
+	background: #fff;
+	color: #000;
+}
+
+.awsui-menu li:hover {
+	background: #f3f3f3;
+	color: #000;
+}
+
+.awsui-menu li.line {
+	border-bottom: 1px solid #d5d5d5;
+}
+
+.awsui-menu li.disable:hover {
+	background: #fff;
+	color: #666;
+	cursor: default;
+	border-bottom: 1px solid transparent;
+}
+
+.awsui-menu li img {
+	width: 24px;
+	height: 24px;
+	top: 8px;
+	left: 24px;
+	position: absolute;
+	opacity: 1;
+	filter: alpha(opacity=100);
+}
+
+.awsui-menu li[tit=qrCode] {
+	width: 220px;
+	height: 235px;
+	border-bottom: 0px solid #fefefe;
+	line-height: 40px;
+	list-style: none;
+	font-size: 13px;
+	padding: 0px 0px 0px 0px;
+	cursor: pointer;
+	position: relative;
+	color: #000;
+}
+
+.awsui-menu li[tit=qrCode].active {
+	background: #fff;
+	color: #000;
+}
+
+.awsui-menu li[tit=qrCode]:hover {
+	background: #fff;
+	color: #000;
+}
+
+.awsui-menu li[tit=qrCode] img {
+	width: 220px;
+	height: 220px;
+	top: 0px;
+	left: 0px;
+	position: absolute;
+	opacity: 1;
+	filter: alpha(opacity=100);
+}
+
+.awsui-menu li[tit=qrCode] span {
+	width: 220px;
+	top: 200px;
+	left: 0px;
+	position: absolute;
+	opacity: 1;
+	text-align: center;
+	filter: alpha(opacity=100);
+}
+
+/**
+ * 外部div容器 控制全局布局的宽度 高度等
+ */
+
+.aws-form-ux-container {
+	width: 93%;
+	min-width: 500px; /*控制页面的最小宽度*/
+	background: #FFFFFF;
+	/*overflow-y: auto;
+	overflow-x: hidden;*/
+	margin: 15px auto;
+	-moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.44);
+	-webkit-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.44);
+	box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.44);
+}
+
+/**
+ * 表单外部table
+ */
+.aws-form-ux-maintable {
+	width: 100%;
+	min-width: 500px;
+}
+
+/**
+ * 表单标题背景样式
+ */
+.aws-form-ux-titlebg {
+
+}
+
+/**
+ * 表单标题样式
+ */
+.aws-form-ux-header {
+	color: #333333;
+	font-size: 24px !important;
+	font-weight: bold;
+	height: 50px;
+	text-align: center;
+}
+
+/**
+ * 表单主体内容区域
+ */
+.aws-form-ux-formcontent {
+	min-width: 500px;
+}
+
+/**
+ * 表单每个组件的label样式
+ */
+.aws-form-ux-label {
+	width: 116px;
+	white-space: normal;
+}
+
+/**
+ * 子表背景区域
+ */
+.aws-form-ux-gridbg {
+	background-color: #FFFFFF !important;
+}
+
+/**
+ * 子表样式
+ */
+.aws-form-ux-grid {
+	margin: 0px 0px 12px 0px;
+}
+
+/**
+ *表单底部区域样式
+ */
+.aws-form-ux-bottom {
+	padding-top: 0px;
+}
+
+/**************手风琴 样式区域**************/
+.aws-form-ux-accordion.ui-accordion {
+	width: auto !important;
+}
+
+/**
+ * 手风琴外层容器样式
+ */
+.aws-form-ux-accordion-container {
+	width: 100%;
+	height: 100%;
+	float: left;
+}
+
+/**
+ *  手风琴样式
+ */
+.aws-form-ux-accordion {
+	border: 1px solid #ddd;
+	font-size: 13px;
+}
+
+/**
+ * 手风琴标题样式
+ */
+.aws-form-ux-accordion-title {
+	/*height: 36px;*/
+	/*line-height: 36px;*/
+	/*border-bottom: 1px solid #d5d5d5;*/
+	/*display: block;*/
+	/*font-size: 15px;*/
+	/*text-decoration: none;*/
+	/*padding: 0 8px;*/
+	/*cursor: pointer;*/
+	/*overflow: hidden;*/
+	/*text-shadow: 0 1px 0 #bbb inset;*/
+	/*position: relative;*/
+	/*color: #333;*/
+	/*background: -webkit-linear-gradient(top, #fefefe 0, #efefef 100%);*/
+	/*background: -moz-linear-gradient(top, #fefefe 0, #efefef 100%);*/
+	/*background: -o-linear-gradient(top, #fefefe 0, #efefef 100%);*/
+	/*background: linear-gradient(to bottom, #fefefe 0, #efefef 100%);*/
+	/*background-repeat: repeat-x;*/
+	/*filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#fefefe, endColorstr=#efefef, GradientType=0);*/
+}
+
+/**
+ * 手风琴内容区域
+ */
+.aws-form-ux-accordion-content {
+	/*border-bottom: 1px solid #d5d5d5;*/
+	/*overflow-y: auto;*/
+	/*overflow-x: hidden;*/
+	background-color: #fff;
+}
+
+/**
+ * 手风琴内容子项定义
+ */
+.aws-form-ux-accordion-item {
+	margin: 10px;
+}
+
+/**************手风琴 样式区域**************/
+
+/**************标题表格******************/
+.aws-form-ux-title-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+	padding: 0px;
+}
+
+/**
+ * fieldset
+ */
+.aws-form-ux-title-table-fieldset {
+	padding: 0;
+	margin: 0;
+	border: 0;
+
+}
+
+.out-container .aws-form-ux-title-table-fieldset {
+	margin-right: 0px !important;
+	margin-left: 0px !important;
+}
+
+/**
+ *	legend
+ */
+.aws-form-ux-title-table-legend {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 20px;
+	font-size: 19px;
+	line-height: inherit;
+	color: #333333;
+	border: 0;
+	border-bottom: 1px solid #e5e5e5;
+	margin: 0px !important;
+	padding-left: 5px;
+}
+
+.aws-form-ux-snapshot-list {
+	margin-top: 10px;
+}
+
+/**************标题表格******************/
+
+/**
+ * 1-4列 及简单表格样式
+ */
+
+#table_container {
+	width: 100%;
+}
+
+table.aws-form-ux-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+.div.aws-form-ux-table {
+	border: 0;
+}
+
+.aws-form-ux-table {
+	padding: 10px 20px;
+}
+
+table.aws-form-ux-table > td {
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+.aws-form-ux-title {
+	width: 120px;
+	vertical-align: middle;
+	padding: 0px;
+	white-space: pre-wrap;
+	overflow: hidden; /*text-overflow: ellipsis;*/
+	text-align: left;
+	min-height: 27px;
+}
+
+td.aws-form-ux-title {
+	padding-left: 24px;
+}
+
+.aws-form-ux-table .required {
+	position: relative;
+}
+
+.aws-form-ux-table .required:before {
+	content: '*';
+	margin-top: 5px;
+	margin-left: -9px;
+	position: absolute;
+	color: #ff0000;
+}
+
+table.aws-form-ux-table fieldset {
+	margin: 6px 12px;
+}
+
+table.aws-form-ux-table legend {
+	margin: 0px 12px;
+}
+
+.aws-form-ux-table .awsui-checkbox-inner {
+	margin-left: 0px;
+	vertical-align: middle;
+}
+
+.aws-form-ux-table .awsui-radio-inner {
+	margin-left: 0;
+	vertical-align: middle;
+}
+
+.aws-form-ux-table .label {
+	vertical-align: middle;
+	padding-left: 10px;
+	padding-right: 20px;
+}
+
+.aws-form-ux-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+.aws-form-ux-title {
+    width: 149px;
+    margin-top: 4px;
+    margin-left: 20px;
+    padding-right: 10px;
+    vertical-align: middle;
+    font-family: Tahoma, Helvetica, Arial, "\5b8b\4f53", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 25px;
+    white-space: normal;
+    padding-left: 24px;
+}
+
+/*图片标识 样式 start  zyj*/
+.jcrop-holder .preview-pane {
+	display: block;
+	position: absolute;
+	z-index: 2000;
+	top: 0;
+	right: -150px;
+	padding: 6px;
+	border: 1px rgba(0, 0, 0, .4) solid;
+	background-color: white;
+	-webkit-border-radius: 6px;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	-webkit-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+}
+
+.preview-pane .preview-container {
+	width: 120px;
+	height: 120px;
+	overflow: hidden;
+}
+
+.button.gray {
+	background: #DDDDDD;
+	border: 1px solid #DDDDDD;
+	color: #666666;
+}
+
+/*图片标识 样式 end  zyj*/
+
+/*所有td样式*/
+td {
+	white-space: normal;
+	padding: 0px 0px;
+}
+
+/*普通子表列表头字段必填样式*/
+.table-header-required {
+	position: relative;
+}
+
+.table-header-required:before {
+	content: '*';
+	margin-top: 2px;
+	margin-left: -10px;
+	position: absolute;
+	color: #ff0000;
+}
+
+/*扩展按钮样式*/
+#extend-buttons-div {
+	box-shadow: rgba(0, 0, 0, 0.2) 0px 2px 10px;
+	position: relative;
+	left: 67px;
+	top: 29px;
+	background-color: rgb(255, 255, 255);
+	display: none;
+	float: right;
+	min-width: 66px;
+}
+
+.extendShow {
+	display: block;
+}
+
+#extend-buttons-div ul {
+	width: auto;
+	max-width: 300px;
+	min-width: 200px;
+	display: block;
+}
+
+#extend-buttons-div li {
+	height: 28px;
+	float: none;
+	line-height: 28px;
+	border-bottom: 1px solid #fefefe;
+	cursor: pointer;
+	list-style: none;
+	padding: 0 20px 0 20px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+#extend-buttons-div li:hover {
+	background: #f3f3f3;
+	color: #000;
+}
+
+.form-hidden-field-content {
+	display: none;
+}
+
+/*表单审核菜单的样式开始*/
+#ActionsoftCommentZone {
+	margin-top: 10px;
+}
+
+#ActionsoftCommentZone .requiredAudit {
+	/*padding-left: 8px;*/
+}
+
+#ActionsoftCommentZone fieldset {
+	margin: 0px;
+}
+
+#ActionsoftCommentZone table {
+	padding: 10px 10px 0px;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+#ActionsoftCommentZone legend {
+	margin: 0px;
+	border-bottom: 0px;
+	border-left: 5px solid #2D81DD;
+	padding-left: 6px;
+	width: 98%;
+}
+
+#ActionsoftCommentZone textarea {
+	width: 99.2%;
+	height: 80px;
+}
+
+/*表单审核菜单的样式结束*/
+
+/*表单快照的样式开始*/
+#ActionsoftSnapshotList {
+	margin-top: 10px;
+}
+
+#ActionsoftSnapshotList fieldset {
+	margin: 0px;
+}
+
+#ActionsoftSnapshotList legend {
+	margin: 0px;
+	border-bottom: 0px;
+	border-left: 5px solid #2D81DD;
+	padding-left: 6px;
+}
+
+#ActionsoftSnapshotList .awsui-ux {
+	padding: 10px 0px;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+/*表单快照的样式结束*/
+
+/*表单审核记录的样式开始*/
+#ActionsoftHistoryOpinionList {
+	margin-top: 10px;
+}
+
+#ActionsoftHistoryOpinionList .aws-form-ux-history-opinion-list {
+	padding: 10px 0px;
+}
+
+#ActionsoftHistoryOpinionList fieldset {
+	margin: 0px;
+}
+
+#ActionsoftHistoryOpinionList legend {
+	margin: 0px;
+	border-bottom: 0px;
+	border-left: 5px solid #2D81DD;
+	padding-left: 6px;
+	width: 98%;
+}
+
+#ActionsoftHistoryOpinionList .awsui-ux {
+	padding: 10px 0px;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+/*表单审核记录的样式结束*/
+
+/*头像区域*/
+.form-head-icon-zone.icon-container {
+	background-color: #fff;
+	height: 87px;
+	border: 1px solid #e5e5e5;
+	margin: 4px;
+	-webkit-box-shadow: 1px 1px 5px #ddd;
+	box-shadow: 1px 1px 5px #ddd;
+	-moz-box-shadow: 1px 1px 5px #ddd;
+	filter: progid:DXImageTransform.Microsoft.Shadow(color='#ddd', Direction=100, Strength=5); /*for ie6,7,8*/
+}
+
+.form-head-icon-zone .left img {
+	width: 60px;
+	border-radius: 50%;
+}
+
+.form-head-icon-zone .left {
+	float: left;
+	padding: 0;
+	margin: 15px 20px 0 27px;
+	width: 60px;
+	height: 60px;
+}
+
+.form-head-icon-zone .right .time {
+	width: 100%;
+	color: #9e9e9e;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	height: 21px;
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 21px;
+}
+
+.form-head-icon-zone .right {
+	float: left;
+	width: 68%;
+	height: 80px;
+}
+
+.form-head-icon-zone .right .name {
+	margin-top: 8px;
+	height: 25px;
+	font-size: 20px;
+	font-weight: bold;
+}
+
+.form-head-icon-zone .right .info {
+	max-height: 25px !important;
+	width: 100%;
+	color: #9e9e9e;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	padding-top: 2px;
+	font-weight: 400;
+	font-size: 13px;
+	line-height: 22px;
+}
+
+.form-head-icon-zone.designer-show-info {
+	display: none;
+}
+
+#tr_ui td[id$="_suffix"] {
+	text-align: center;
+}
+
+.form-grid-mobile-separator {
+	height: 10px;
+	background-color: #f8f8f8;
+	margin: 0px 3px;
+	position: relative;
+	top: -2px;
+}
+
+/*----分隔线样式---*/
+.segment-title {
+	font-size: 17px;
+	min-height: 28px;
+	padding-left: 10px;
+	font-weight: 500;
+	/*line-height: 28px;*/
+
+}
+
+.segment-line-null {
+	border: 0px;
+}
+
+.segment-line-solid {
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.segment-line-dashed {
+	border-bottom: 1px dashed #e5e5e5;
+}
+
+.segment-line-solid-high {
+	border-bottom: 2px solid #e5e5e5;
+}
+
+.segmentLineTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.form-segmenting-line {
+	background-color: #fff;
+}
+
+
+.segment-content {
+	min-height: 28px;
+	padding-left: 11px;
+	font-weight: 400;
+	color: #bbb;
+	font-size: 13px;
+	line-height: normal;
+}
+
+.container_title {
+	padding-left: 10px;
+	font-size: 21px;
+	color: #169953;
+	font-weight: 700;
+	margin-bottom: 8px;
+
+}
+
+.shadow_panel {
+	box-shadow: 1px 1px 15px #ddd
+}
+
+.segment-content p {
+	border: 0px;
+	margin: 0px;
+}
+
+.content_desc {
+
+	min-height: 20px;
+}
+
+.bgBlock .content_desc {
+	padding-left: 11px;
+	line-height: 4px;
+}
+
+.aws-form-ux-title-table-fieldset .content_desc {
+	line-height: 20px;
+	padding-left: 6px;
+}
+
+.content_desc p {
+	border: 0px;
+	margin: 0px;
+}
+
+.awsui-simple-tab a, .aws-form-ux-tab a {
+	background-color: transparent !important;
+	position: relative;
+}
+
+/*f分隔样式*/
+.segmenttr {
+	height: 12px;
+	background-color: #f8f8f8 !important;
+	width: 100%;
+	line-height: 18px;
+}
+
+div.segmenttr {
+	height: 18px;
+}
+
+input.txt {
+	line-height: 18px;
+}
+
+/*url 链接容器样式*/
+.urlFrameContainer {
+	width: 100%;
+	min-height: 10px;
+	position: relative;
+	margin: 10px 0px;
+}
+
+.urlFrameContainer iframe {
+	width: 100%;
+	border: 0px;
+	height: 100%;
+	min-height: 400px;
+}
+
+.dwTempContent {
+	display: none;
+	margin: 10px;
+}
+
+/*标题盒子*/
+.bgBlockContent p {
+	width: 99.3%;
+}
+
+/*历史*/
+.point-color {
+	background-color: #00b88e;
+}
+
+.point-time {
+	content: "";
+	position: absolute;
+	width: 9px;
+	height: 9px;
+	top: 6px;
+	left: 12px;
+	/*background: #1c87bf;*/
+	margin-left: -4px;
+	border-radius: 25px;
+	box-shadow: 0 0 0 1px #00b88e;
+	border: 0px #ffffff solid;
+}
+
+section:before {
+	content: "";
+	width: 1px;
+	top: 17px;
+	bottom: -17px;
+	left: 12px;
+	background: #e6e6e6;
+	position: absolute;
+}
+
+section aside {
+	color: #3a3a38;
+	margin-left: 31px;
+	padding-bottom: 1px;
+}
+
+aside .t_head_title td {
+	text-align: center !important;
+	font-weight: 800 !important;
+	font-size: 14px !important;
+}
+
+aside tr.t_content > td.field_name, aside tr.t_content .mobile_tit {
+	font-weight: bold;
+}
+
+aside tr.t_content .mobile_tit {
+	width: 85px;
+}
+aside tr.t_content > td.new_val {
+	color: #1458ca !important;
+}
+
+aside > table {
+	border-left: 1px solid #e9e9e9 !important;
+	border-right: 1px solid #e9e9e9 !important;
+}
+
+aside > table tr.t_content > td {
+	font-size: 13px !important;
+	font-weight: normal;
+}
+
+.formDataHistory {
+	padding: 10px 0px 10px 0px;
+	background: #fafafa;
+	overflow-y: auto;
+	border: 1px solid #efefef;
+	margin: 4px;
+	box-shadow: 0 0 2px #b9bbbd;
+}
+
+.formDataHistory, .formDataHistory section {
+	position: relative;
+
+}
+
+.formDataHistory > span.desc {
+	display: inline-block;
+	text-align: center;
+	width: 100%;
+	display: none;
+}
+
+.formDataHistory > div.icon {
+	display: none;
+}
+
+.new_val > table > tr > td {
+	border-top: 0px !important;
+}
+
+
+.formDataHistory .headTime {
+	height: 20px;
+	line-height: 20px;
+	margin: 10px 0px;
+	font-weight: bold;
+	font-size: 14px;
+}
+
+.formDataHistory .icon, .formDataHistory .btn {
+	text-align: center;
+	width: 100%;
+}
+
+.formDataHistory .historyLoadMore {
+	text-align: center;
+	margin-top: 10px;
+}
+
+.formDataHistory .historyBtn, .formDataHistory .historyover {
+	display: inline-block;
+	border-radius: 18px;
+	padding: 0px 15px;
+	cursor: pointer;
+	background-color: #eaeaea;
+	color: #888;
+}
+
+.formDataHistory i.num_down {
+	font-size: 12px;
+	color: #3b8015;
+}
+
+.formDataHistory i.num_up {
+	font-size: 12px;
+	color: #e62a2a;
+}
+
+.aws-form-ux-tab-item.tab-display {
+	display: none;
+}
+
+.history_item .awsui-supertext-items {
+	float: none !important;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="../aws_css/jcc.css" />
+<link rel=Stylesheet type='text/css' media=all href='../aws_css/public.css'/>
+<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/aws.ux.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<title>Native Call连接配置</title>
+<script type="text/javascript">
+	function destroy(proId) {
+		var idss = '<#id>';
+		awsui.ajax.request({
+			url : './jd',
+			loading : true,
+			async : false,
+			alert : false,
+			data : {
+				sid :  parent.parent.sid,
+				cmd : 'CONSOLE_I_CC_DESIGN_SIMULATE_NC_DESTROYNC',
+				id : idss,
+				proId:proId
+			},
+			success : function(r) {
+		    	awsui.ajax.alert(r, true, function(){
+		    		window.location.reload();
+		    	});
+		    }
+		});
+	}
+</script>
+</head>
+<body>
+<form action="./message.wf" method=post id = frmMain name=frmMain>
+<div width = "100%" align = "center">
+<table class="awsui-ux">
+    <tbody><tr>
+        <td>
+          <table class="table table-thin table-hover">
+            <thead>
+              <tr>
+                <th class="selectall">序号</th>
+                <th >执行状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+            	<#wdogsList>
+            </tbody>
+          </table>
+        </td>
+    </tr>
+</tbody></table>
+</div>	 
+</form>
+</body>
+</html>

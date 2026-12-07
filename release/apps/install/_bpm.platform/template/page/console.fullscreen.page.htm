@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh">
+	<head>
+		<meta charset="UTF-8">
+		<title>AWS Full Sql</title>
+		<link rel="stylesheet" href="../commons/css/font/iconfont.css"/>
+		<link rel="stylesheet" href="../commons/css/awsui.css"/>
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script src="../commons/js/awsui.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+	</head>
+	<script>
+	</script>
+
+	<body>
+
+	<div  id="fullScreenSqlText" style="height: 100%;width: 100%;overflow-y: hidden;overflow-x: hidden;">
+		<textarea type="text"  class="txt" style="width:86%;" id="full_sql_dlg" name="full_sql_dlg"  ><#sqlVal></textarea>
+	</div>
+	<input type=hidden name="isFirstFullScreen" id="isFirstFullScreen" value="true"/>
+	</body>
+<script>
+	var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+	$(document).ready(function() {
+		var  sqlfulleditor = $("#full_sql_dlg").awsfullsql({
+			codeMirrorDef:{
+				lineNumbers:true,
+				theme:'dracula'
+			},
+			fullSqlDef:{
+				isFull:true
+			}
+		});
+
+		var fullHeight = $("#fullScreenSqlText").height();
+		var fullWidth = $("#fullScreenSqlText").width();
+		sqlfulleditor.setSize(fullWidth,fullHeight);
+		if(isReadOnlyAppAuth){
+			sqlfulleditor.setOption("readOnly", true);
+		}
+
+	});
+	function exitFullScreenDlg() {
+		parent.FrmDialog.get("aws_sql_fullscreen_dlg").close();
+	}
+</script>
+</html>

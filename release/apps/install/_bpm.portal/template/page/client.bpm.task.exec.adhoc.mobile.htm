@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>加签</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+        <link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css' />
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'></script>
+        <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/Base64.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.address.js"></script>
+        <script type='text/javascript' src='../commons/js/jquery/scripts/ui/touchSwipe/jquery.touchSwipe.min.js'></script>
+        <script type='text/javascript' src='../apps/_bpm.portal/js/client.bpm.form.mobile.adhoc.js'></script>
+		<script type='text/javascript' src='../commons/plug-in/mui/js/mui.indexedlist.js'></script>
+        <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.transfer.js"></script>
+		<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.indexedlist.css'/>
+		<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.send.css'/>
+        <style type="text/css">
+            .user {
+                background: transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat !important;
+            }
+            .manager {
+                background: transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat !important;
+            }
+            #AWS_OPINION_MSG_Files td {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                cursor: pointer;
+            }
+            .department {
+                background: transparent url(../apps/_bpm.platform/img/model/org-1.gif) no-repeat !important;
+            }
+
+            .sid {
+                display: block;
+                background-color: #e0eeff;
+                margin-bottom: 5px;
+            }
+            .awsui-ux .required:before {
+                z-index: 1;
+                margin-left: 11px;
+            }
+            .adhoc-active {
+			    border-bottom: 2px solid #007aff !important;
+			}
+			.mui-adhoc-div{
+				float: left;
+				width:25%;
+				display: block;
+				line-height: 40px;
+				height:40px;
+			}
+			#DOM_AWS_OPINION_MSG_FilesDiv{
+				overflow-y: auto;
+			}
+        </style>
+        <script>
+			var 阅办 = "<i18n#阅办>";
+			var 会签 = "<i18n#会签>";
+			var 加签 = "<i18n#加签>";
+			var 协同 = "<i18n#协同>";
+			var addressConfig = JSON.parse(BASE64.decoder("<#addressConfig>"));
+			$(document).ready(function() {
+				$("#sliderProgressBar").hide();
+				$(".mui-active").parent().addClass("adhoc-active");
+				$(".mui-adhoc-div").off("tap.bottom").on("tap.bottom",function(){
+					$(".mui-adhoc-div").removeClass("adhoc-active");
+					$(this).addClass("adhoc-active");
+				});
+				$(".mui-adhoc-div").css("width",100/$(".mui-adhoc-div").length+"%");
+				$("#DOM_AWS_OPINION_MSG_FilesDiv").css("height",(window.innerHeight-$("#contentDiv table").height()-85)+"px");
+			});
+
+			function send() {
+				var chooseUsers = selectChecked(frmMain);
+				$("#participant").val(chooseUsers);
+				return createAdHocTask(frmMain, 'CLIENT_BPM_TASK_ADHOC_TASK');
+			}
+        </script>
+    </head>
+
+    <body style="overflow: hidden;" class="mui-ios mui-ios-8 mui-ios-8-0">
+        <form action="./w" method="post" name="frmMain" id="frmMain">
+            <#addParticipantsType>
+            <div id="contentDiv" style="overflow-y: auto;">
+                <table width="100%" style="table-layout: fixed;" cellspacing="5px">
+                    <tr>
+                        <td>
+                        <div>
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" class="awsui-ux table-striped">
+                                <tr id="receivePerson" height="28">
+                                    <td>
+                                    	<div class="mui-content">
+											<div style="padding-left: 2px;font-size: 13px;color:#AFAFAF;">点击头像可删除</div>
+											<div class="mui-content-padded" style='margin-top: 3px;'>
+												<div class="mui-input-row" align="center" style='vertical-align: middle;'>
+													 <div id='personsSpan' style='min-height: 71px;'>
+														<div style='float:left;'>
+															<span class="mui-icon mui-icon-plus" id="addPerson" style='font-size:60px;'>
+															</span>
+														</div>
+													 </div>
+												</div>
+											</div>
+											<div class="mui-input-row" style='display:none;'>
+												<input type='text' name='participant' id='participant' value='' />
+											</div>
+										</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="height: 10px;background-color: #efeff4 !important;"></td>
+                                </tr>
+                                <tr>
+                                    <td class="aws-form-ux-content"><span class="mui-input-row"><#requiredMsg1><textarea  name=msg class='mui-input-clear' placeholder='<I18N#意见留言>' style="height:120px;width:100%;padding:12px;" id='msg'><#textarea></textarea><#requiredMsg2> </span></td>
+                                </tr>
+                            </table>
+                        </div></td>
+                    </tr>
+                </table>
+                <div id="DOM_AWS_OPINION_MSG_Files"  style="display:<#isShowOpFileByMobile>">
+	                <#requiredFile1><div style="width:100%;text-align:center;border-top: 1px solid #42A5F5;padding: 8px 12px 0px 12px;">
+					<span id="commentFiles" class="aws-form-mobile-commentbtn"><span class="awsui-iconfont">&#xe623;</span>添加</span>
+						<input type="hidden" id="files" name="files" value="<#files>">
+	                </div><#requiredFile2>
+                 	<#attachments>
+                 </div>
+            </div>
+            <div id="boItemNameSearch_div" class="mui-search-div"></div>
+            <#sid>
+            <input type="hidden" id="cmd" name="cmd">
+            <input type="hidden" id="commentId" name="commentId" value="<#commentId>">
+            <input type="hidden" name="commentInfo" value=''>
+            <input type="hidden" id="appId" name="appId" value="<#appId>">
+            <input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+            <input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+            <input type="hidden" name="title" id="title" value='<#title>' />
+            <input type="hidden" name="titleType" id="titleType" value='<#titleType>' />
+            <input type="hidden" id="isCreate" name="isCreate" value="<#isCreate>" />
+            <input type="hidden" id="type" name="type" value="" />
+            <input type="hidden" id="isMobile" name="isMobile" value="true" />
+            <input type="hidden" id="addressConfig" name="addressConfig" value="<#addressConfig>" />
+            <input type="hidden" id="pParentDeptId" name="pParentDeptId" value="<#pParentDeptId>" />
+			<input type="hidden" id="condition" name="condition" value="" class="awsui-input">
+			<input type="hidden" id="isAdhocSecondaryConfirm" name="isAdhocSecondaryConfirm" value="<#isAdhocSecondaryConfirm>">
+        </form>
+    </body>
+</html>

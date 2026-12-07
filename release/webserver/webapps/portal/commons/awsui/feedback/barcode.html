@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="基于AWSUI-Barcode的主流前端响应式框架">
+	<meta name="keywords" content="生成条形码 - AWSUI">
+	<title>Barcode</title>
+	<link rel="stylesheet" href="../../css/awsui.css">
+	<link rel="stylesheet" href="../css/bootstrap.css">
+	<link rel="stylesheet" href="../css/uidoc.css?v=1">
+	<link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+	<style>
+		.code-type{
+			display: inline-block;
+			line-height: 40px;
+			float: left;
+			width: 80px;
+			margin-left:10px;
+		}
+	</style>
+</head>
+<body>
+<div class="awsui-wrapper">
+	<div class="col-sm-12 col-md-12 col-xs-12 awsui-border-bottom">
+		<div class="awsui-markdown">
+			<h1 class="title2" id="Barcode">生成条形码</h1>
+			<p class="awsui-margin-bottom-14">生成二维码组件，主要能够生成基于DIV+CSS或者Canvas等的条码。</p>
+			<ul>
+				<li>绘制的条形码字符串内容（依赖于条形码的类型）。</li>
+			</ul>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-markdown">
+			<div class="awsui-code-title">
+				API
+			</div>
+			<ul>
+				<li>$(el).barcode(config)</li>
+			</ul>
+			<p>config 参数如下：</p>
+		</div>
+		<table class="awsui-table awsui-margin-bottom-24">
+			<thead>
+			<tr>
+				<th width="20%">参数</th>
+				<th width="40%">说明</th>
+				<th width="20%">类型</th>
+				<th>默认值</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td>output</td>
+				<td>设置渲染方式</td>
+				<td>string</td>
+				<td>canvas</td>
+			</tr>
+			<tr>
+				<td>value</td>
+				<td>要绘制的条形码字符串内容（依赖于条形码的类型）</td>
+				<td>string</td>
+				<td>-</td>
+			</tr>
+			<tr>
+				<td>type</td>
+				<td>条码类型</td>
+				<td>string</td>
+				<td>code128</td>
+			</tr>
+			<tr>
+				<td>width</td>
+				<td>设置宽度</td>
+				<td>number</td>
+				<td>150</td>
+			</tr>
+			<tr>
+				<td>height</td>
+				<td>设置高度</td>
+				<td>number</td>
+				<td>60</td>
+			</tr>
+			<tr>
+				<td>barWidth</td>
+				<td>设置单条条码宽度</td>
+				<td>number</td>
+				<td>1</td>
+			</tr>
+			<tr>
+				<td>barHeight</td>
+				<td>设置单条条码高度</td>
+				<td>number</td>
+				<td>40</td>
+			</tr>
+			<tr>
+				<td>bgColor</td>
+				<td>设置条码背景颜色</td>
+				<td>string</td>
+				<td>#FFFFFF</td>
+			</tr>
+			<tr>
+				<td>color</td>
+				<td>设置条码和字体颜色</td>
+				<td>string</td>
+				<td>#000000</td>
+			</tr>
+			<tr>
+				<td>marginHRI</td>
+				<td>设置条码字体距条码中心的高度</td>
+				<td>number</td>
+				<td>3</td>
+			</tr>
+			<tr>
+				<td>fontSize</td>
+				<td>设置条码内容字体大小</td>
+				<td>number</td>
+				<td>12</td>
+			</tr>
+			<tr>
+				<td>showHRI</td>
+				<td>是否显示条形码内容（方便识别）</td>
+				<td>boolean</td>
+				<td>true</td>
+			</tr>
+			<tr>
+				<td>copyTxt</td>
+				<td>是否可复制条形码文本</td>
+				<td>boolean</td>
+				<td>false</td>
+			</tr>
+			<tr>
+				<td>addQuietZone</td>
+				<td>是否添加空白区（左内边距）</td>
+				<td>boolean</td>
+				<td>false</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event1">
+			引入文件
+		</div>
+		<p class="awsui-margin-top-5">务必确保路径正确</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;script src="../commons/js/jquery/scripts/ui/awsui.barcode.js"&gt;&lt;/script&gt;</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event2">
+			基本
+		</div>
+		<p class="awsui-margin-top-5">最基本的用法。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeBasic"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeBasic"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#barcodeBasic").barcode({
+		    output:'canvas',       //渲染方式
+		    value:"123456789",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    barWidth:2,     //单条条码宽度
+		    barHeight:60,   //单条条码高度
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event3">
+			改变条形码风格
+		</div>
+		<p class="awsui-margin-top-5">设置<code>bgColor（条码背景颜色）color（条码颜色）</code>字段，生成带有颜色的条形码。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeColor"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeColor"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#barcodeColor").barcode({
+		    output:'canvas',       //渲染方式
+		    width:200,
+		    height:80,
+		    value:"aabbccdd123",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    bgColor: "#999",  //条码背景颜色
+		    color: "#3983de"    //条码颜色
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event3-1">
+			设置条形码内容风格
+		</div>
+		<p class="awsui-margin-top-5">设置<code>color</code>字段，内容颜色。</p>
+		<p class="awsui-margin-top-5">设置<code>marginHRI</code>字段，字体距条码中心的高度。</p>
+		<p class="awsui-margin-top-5">设置<code>fontSize</code>字段，改变条形码内容大小。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeTxtStyle"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeTxtStyle"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#barcodeTxtStyle").barcode({
+		    output:'canvas',       //渲染方式
+		    width:200,
+		    height:80,
+		    value:"text666color",
+		    type:"code128",        //条码类型
+		    color: "#ff9421",   //条码颜色
+		    marginHRI: 5,  //条码字体距条码中心的高度
+		    fontSize: 16   //条码内容字体大小
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event4">
+			设置单条条码
+		</div>
+		<p class="awsui-margin-top-5">设置<code>barWidth（单条条码宽度）和barHeight（单条条码高度）</code>字段来控制单条条码的宽度和高度。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeBar"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeBar"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	     $("#barcodeBar").barcode({
+		    value:"123456789",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    barWidth:2,     //单条条码宽度
+		    barHeight:60   //单条条码高度
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="eventCopy">
+			复制条形码文本
+		</div>
+		<p class="awsui-margin-top-5">设置<code>copyTxt为true</code>字段来确定可复制条形码内容文本，默认变false。</p>
+		<p class="awsui-margin-top-5">设置<code>showPosition</code>字段，来确定可复制条形码内容文本显示在条形码上面还是下面。</p>
+		<div class="awsui-code-title">
+			<code>注意</code>
+		</div>
+		<p class="awsui-margin-top-5" style="margin-bottom: 0;">
+			<code>
+				<span class="awsui-iconfont"></span>
+				<span>如果要复制条形码文本内容，保存的条形码图片就不会带有文本内容，请大家慎重选择。</span>
+			</code>
+		</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeCopyTxt"></div>
+			<div id="barcodeCopyTxtTop"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeCopyTxt"&gt;&lt;/div&gt;
+&lt;div id="barcodeCopyTxtTop"&gt;&lt;/div&gt;
+</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	     $('#barcodeCopyTxt').barcode({
+			width:300,
+			value:'bottom12345',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60,   //单条条码高度
+			copyTxt:true
+		});
+		$('#barcodeCopyTxtTop').barcode({
+			width:300,
+			value:'top333666999',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60,   //单条条码高度
+			color: '#3983de',   //条码颜色
+			copyTxt:true,
+			showPosition:'top'  //复制的文本显示在上方
+		});
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event5">
+			隐藏条形码内容
+		</div>
+		<p class="awsui-margin-top-5">设置<code>showHRI为false</code>字段来隐藏条形码内容，默认变true。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeTxtHide"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeTxtHide"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	     $("#barcodeTxtHide").barcode({
+		    value:"12345678",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    barWidth:2,     //单条条码宽度
+		    barHeight:60,   //单条条码高度
+		    showHRI:false    //是否显示条形码内容（方便识别）
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event6">
+			条形码添加空白区
+		</div>
+		<p class="awsui-margin-top-5">设置<code>addQuietZone</code>字段来是否添加空白区（左内边距）。</p>
+		<div class="awsui-code-demo">
+			<div id="barcodeQuietZone"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeQuietZone"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	     $("#barcodeQuietZone").barcode({
+		    width:260,
+		    value:"barcodeQuietZone111",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    addQuietZone: true,      //是否添加空白区（左内边距）
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event7">
+			设置条形码类型
+		</div>
+		<p class="awsui-margin-top-5">设置<code>type</code>字段来控件条形码类型。</p>
+		<p class="awsui-margin-top-5">条码类型有Code39码（标准39码）、Codabar码（库德巴码）、Code128码等。如下：</p>
+		<p><code>【EAN码】</code>EAN码是国际物品编码协会制定的一种商品用条码，通用于全世界。EAN码符号有标准版（EAN-13）和缩短版（EAN-8）两种，我国的通用商品条码与其等效，日常购买的商品包装上所印的条码一般就是EAN码。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">ean8:</span>
+				<div id="barcodeEan8"></div>
+			</p>
+			<p>
+				<span class="code-type">ean13:</span>
+				<div id="barcodeEan13"></div>
+			</p>
+		</div>
+		<p><code>【UPC码】</code>UPC码是美国统一代码委员会制定的一种商品用条码，主要用于美国和加拿大地区，我们在美国进口的商品上可以看到。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">upc:</span>
+				<div id="barcodeUPC"></div>
+			</p>
+		</div>
+		<p><code>【code11码】</code>code11码。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">code11:</span>
+				<div id="barcodeCode11"></div>
+			</p>
+		</div>
+		<p><code>【code39码】</code>code39码是一种可表示数字、字母等信息的条码，主要用于工业、图书及票证的自动化管理，目前使用极为广泛。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">code39:</span>
+				<div id="barcodeCode39"></div>
+			</p>
+		</div>
+		<p><code>【code93码】</code>Code 93码与39码具有相同的字符集，但它的密度要比39码高，所以在面积不足的情况下，可以用93码代替39码。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">code93:</span>
+				<div id="barcodeCode93"></div>
+			</p>
+		</div>
+		<p><code>【code128码】</code>Code 128码可表示ASCII 0 到 ASCII 127 共计128个ASCII字符。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">code128:</span>
+				<div id="barcodeCode128"></div>
+			</p>
+		</div>
+		<p><code>【codabar】</code>库德巴码也可表示数字和字母信息，主要用于医疗卫生、图书情报、物资等领域的自动识别。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">codabar:</span>
+				<div id="barcodeCodabar"></div>
+			</p>
+		</div>
+		<p><code>【MSI Code】</code>MSI Code主要使用在图书馆和零售应用中。MSI Code字符集的符号集是由数字0-9表示的条形码符号，开始符和结束符组成。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">msi:</span>
+				<div id="barcodeMsi"></div>
+			</p>
+		</div>
+		<p><code>【std25 Code】</code>标准25是一种使用了很长时间的纯数字条形码。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">std25:</span>
+				<div id="barcodeStd25"></div>
+			</p>
+		</div>
+		<p><code>【int25 Code】</code>Industrial 25码只能表示数字，有两种单元宽度。每个条码字符由五个条组成，其中两个宽条，其余为窄条。这种条码的空不表示信息，只用来分隔条，一般取与窄条相同的宽宽度。如下所示：</p>
+		<div class="awsui-code-demo">
+			<p>
+				<span class="code-type">int25:</span>
+				<div id="barcodeInt25"></div>
+			</p>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="barcodeCode128"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	     $("#barcodeQuietZone").barcode({
+		    width:260,
+		    value:"barcodeQuietZone111",        //要绘制的条形码字符串内容（依赖于条形码的类型）
+		    type:"code128",        //条码类型
+		    addQuietZone: true,      //是否添加空白区（左内边距）
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+</div>
+<div class="section_right">
+	<div class="nav">
+		<!-- 右侧导航 -->
+	</div>
+</div>
+<div class="navTop">
+	<img src="../img/top.png" alt=""/>
+</div>
+<script src="../../js/jquery/scripts/jquery.js"></script>
+<script src="../../js/awsui.js"></script>
+<script src="../prism/prism.js"></script>
+<script src="../js/public.js?v=1"></script>
+<script src="../../js/jquery/scripts/ui/awsui.barcode.js"></script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#barcodeBasic').barcode({
+			output:'canvas',       //渲染方式 css/bmp/svg/canvas  （bmp/svg/canvas不支持IE)
+			value:'123456789',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			showPosition:'top'
+		});
+		$('#barcodeColor').barcode({
+			width:400,
+			output:'canvas',       //渲染方式
+			value:'aabbccdd123',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			bgColor: '#999',  //条码背景颜色
+			color: '#3983de',   //条码颜色
+			showPosition:'top'
+		});
+		$('#barcodeTxtStyle').barcode({
+			output:'canvas',       //渲染方式
+			value:'text666color',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			color: '#ff9421',   //条码颜色
+			marginHRI: 5,  //条码字体距条码中心的高度
+			fontSize: 16   //条码内容字体大小
+		});
+		$('#barcodeBar').barcode({
+			value:'123and456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60   //单条条码高度
+		});
+		$('#barcodeCopyTxt').barcode({
+			value:'bottom12345',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60,   //单条条码高度
+			copyTxt:true
+		});
+		$('#barcodeCopyTxtTop').barcode({
+			value:'top333666999',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60,   //单条条码高度
+			color: '#3983de',   //条码颜色
+			copyTxt:true,
+			showPosition:'top'  //复制的文本显示在上方
+		});
+		$('#barcodeTxtHide').barcode({
+			value:'12345678',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			barWidth:2,     //单条条码宽度
+			barHeight:60,   //单条条码高度
+			showHRI:false    //是否显示条形码内容（方便识别）
+		});
+		$('#barcodeQuietZone').barcode({
+			value:'barcodeQuietZone111',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128',        //条码类型
+			addQuietZone: true      //是否添加空白区（左内边距）
+		});
+
+		$('#barcodeEan8').barcode({
+			value:'123456789123456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'ean8'        //条码类型
+		});
+		$('#barcodeEan13').barcode({
+			value:'123456789123456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'ean13'        //条码类型
+		});
+		$('#barcodeUPC').barcode({
+			value:'8955252555555',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'upc'        //条码类型
+		});
+		$('#barcodeCode11').barcode({
+			value:'123456789123456789',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code11'        //条码类型
+		});
+		$('#barcodeCode39').barcode({
+			value:'123456abcdefg',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code39'        //条码类型
+		});
+		$('#barcodeCode93').barcode({
+			value:'123456abcdefg',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128'        //条码类型
+		});
+		$('#barcodeCode128').barcode({
+			width:100,
+			value:'123456789123456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'code128'        //条码类型
+		});
+		$('#barcodeCodabar').barcode({
+			value:'123456789101112',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'codabar'        //条码类型
+		});
+		$('#barcodeMsi').barcode({
+			value:'123456789123456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'msi'        //条码类型
+		});
+		$('#barcodeStd25').barcode({
+			value:'123456789',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'std25'        //条码类型
+		});
+		$('#barcodeInt25').barcode({
+			value:'123456',        //要绘制的条形码字符串内容（依赖于条形码的类型）
+			type:'int25'        //条码类型
+		});
+	});
+</script>
+</body>
+</html>

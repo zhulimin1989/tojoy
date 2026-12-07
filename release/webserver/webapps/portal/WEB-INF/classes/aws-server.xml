@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<aws-web-server>
+    <!--
+        非集群参数配置
+     -->
+    <aws-server-ip>127.0.0.1</aws-server-ip>
+    <aws-server-port>10008</aws-server-port>
+    <aws-file-port>10007</aws-file-port>
+    <socket-security-key>AH{%C1%F5%BD%F0%D6%F9}</socket-security-key>
+    <web-parser-file>actions.xml</web-parser-file>
+    <aws-web-debug>on</aws-web-debug>
+    <!--
+        用于配置SSO登陆类型,默认为空。支持：NTLM、CAS
+        NTLM：用于Windows AD域SSO认证场景
+        CAS：用于使用CAS SSO认证场景
+     -->
+    <sso-type></sso-type>
+    <!--
+        配置客户端连接AWS Server的最大连接
+     -->
+    <maxConnector>500</maxConnector>
+    <!--
+        是否启用web会话，启用后AWS Sid将通过cookie获得。loginCmd/logoutCmd，是创建sid和登出的cmd，多个用,隔开
+     -->
+    <aws-web-session loginCmd="com.actionsoft.apps.dingding_authValite,CLIENT_BPM_WORKLIST_TASK_CHECKPWD_JSON,com.actionsoft.apps.coe.pal_user_login_from_other,com.actionsoft.apps.coe.pal_user_login" logoutCmd="">false</aws-web-session>
+    <!--
+        // 公共参数
+        id(*)				Web集群节点ID，该值可通过-Dserver.id VM参数配置，default=[web#1]
+        ip(*)				Web集群节点IP，需要被其它Server节点可见，配置不正确无法访问AWS Server，该值可通过-Dserver.ip VM参数配置，非单机环境不允许使用127.0.0.1
+        service			是否开启集群，默认为false，支持组播、单播、k8s等3种集群实现
+        multicast.enabled   **废弃，改为mode**   集群是否使用组播模式，默认为true。false为单播，和unicast.hosts参数一起使用，false时该参数不允许空
+        mode            multicast/unicast/kubernetes    默认为multicast，分别代表组播模式/单播模式/k8s模式
+        frequency			心跳频率，default=[500]毫秒
+        dropTime				延迟时间，default=[3000]毫秒
+
+        // 组播参数
+        group				集群组ID，也是进入口令。集群节点该值必须相同，并且不能和其它集群组名相同
+        multicastAddr		组播地址，default=[228.0.0.4]，集群节点该值必须相同
+        multicastPort		组播端口，default=[45564]，集群节点该值必须相同
+
+        // 单播参数
+        unicast.hosts				集群节点列表，含web和server节点，格式为ip1:集群端口1,ip2:集群端口2...。示例：192.168.0.8:4000,192.168.0.9:4000,192.168.0.10:4000。该值和conf\server.xml配置一致
+        unicast.port(*)			WEB服务使用的集群端口，默认为4000，单机多例可通过启动脚本-Dunicast.port VM参数指定值
+        // kubernetes参数
+        kubernetes.web.port  web端口，可通过启动脚本-Dkubernetes.web.port VM参数指定值 该值和server.xml中配置一致
+                            default=[4000]
+        kubernetes.app.port  app端口，可通过启动脚本-Dkubernetes.app.port VM参数指定值 该值和server.xml中配置一致
+                            default=[5000]
+        app.upgrade.expire  app平滑升级的时间界限，单位秒，默认为180。如果因通信故障或其他原因造成该时间段内没有收到通知，则该时间之后系统认定升级结束，继续给该节点分发流量，建议设置为应用升级需要的最长时间
+        app.restart.expire  app平滑重启的时间界限，单位秒，默认为60。如果因通信故障或其他原因造成该时间段内没有收到通知，则该时间之后系统认定重启结束，继续给该节点分发流量，建议设置为应用重启需要的最长时间
+     -->
+    <!--    <cluster service="false"/>-->
+    <cluster service="false" group="aws cluster group" mode="multicast"/>
+</aws-web-server>

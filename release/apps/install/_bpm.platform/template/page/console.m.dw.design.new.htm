@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html >
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title><I18N#设计器></title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/awsui.js"></script>
+        <script src="../commons/js/public.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+    </head>
+    <script>
+		$(document).ready(function() {
+			var owidth = $("#label").outerWidth();
+			fixedSelect($("#group"), owidth);
+			fixedSelect($("#selSelects"), owidth);
+			$("#copy").on("ifChecked", function() {
+				$("#trc").show();
+				$("#group option").each(function(){
+				    if($(this).val().indexOf("CommonDataView") == -1){
+				        $(this).hide();
+				   }
+				});
+				$("#group").customSelect($("#group option").eq(0).val());
+			});
+			$("#copy").on("ifUnchecked", function() {
+				$("#trc").hide();
+				$("#group option").show();
+			});
+		});
+		function fixedSelect(selobj, width) {
+			var lew = 0;
+			if (isIE()) {
+				iew = -2;
+			}
+			selobj.width(width - 12 + lew);
+			selobj.prev().width(width - 19 + lew);
+			selobj.parent().width(width - 10 + lew);
+		}
+    </script>
+    <body>
+        <form action="./w" method="post" name="frmMain">
+            <table class="awsui-ux" style="padding-left: 7px;">
+                <tr style="display: none" >
+                    <td class="awsui-ux-title"><I18N#基于视图复制>(<I18N#预留>)</td>
+                    <td>
+                    <input type="checkbox" class="awsui-checkbox" name="copy" id="copy"/>
+                    </td>
+                </tr>
+                <tr style="display: none" id="trc">
+                    <td class="awsui-ux-title"><I18N#选择要复制的视图></td>
+                    <td>
+                        <input id="selSelects" style="width:210px" value="<#viewSelects>"/>
+                    </td>
+                </tr>
+                <tr  style="display:<#isReport>">
+                    <td class="awsui-ux-title" ><I18N#视图分类></td>
+                    <td>
+                    <select id="group" name="group" class="awsui-select" <#isCopy> style="width:210px">
+                        <#viewCategory>
+                    </select></td>
+                </tr>
+                <tr style="display:<#notReport>" >
+                    <td class="awsui-ux-title" ><I18N#报表分类></td>
+                    <td>
+                    <select id="reportType" name="reportType" class="awsui-select"  <#isCopy> style="width:210px">
+                        <#reportList>
+                    </select></td>
+                </tr>
+                <tr >
+                    <td class="awsui-ux-title"><I18N#视图名称></td>
+                    <td ><span class="required">
+                        <input type="text" name="label" id="label" maxlength="300" style="width:198px" class="awsui-textbox" onkeypress="if(event.keyCode==13||event.which==13){return false;}" />
+                    </span></td>
+                </tr>
+            </table>
+            <#sid>
+            <input type=hidden name=cmd id=cmd />
+            <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+    </body>
+</html>

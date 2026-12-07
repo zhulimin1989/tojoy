@@ -1,0 +1,178 @@
+<div id="editAppDialog" style="width: 820px;display: none;" title="添加应用">
+	<form>
+		<table cellspacing="0" style="text-align: center;display: inline-block;padding-left: 10px;">
+			<tr>
+				<td>
+				<div id="itunestoolbar-tab" class="toolbar-tab-box">
+					<ul class="toolbar-tabs">
+						<li name="itunesttoolbartab" toolbarId="itunesttoolbar-baseinfo" id='itunesttoolbarOverview' class="tab-active" active="true">
+							基本信息
+						</li>
+						<li name="itunesttoolbartab" toolbarId="itunesttoolbar-expendinfo" id='itunesttoolbarRef' style='height: 100%;' class="tab-normal">
+							扩展信息
+						</li>
+						<li name="itunesttoolbartab" toolbarId="itunesttoolbar-deploy" id='itunesttoolbarDeploy' class="tab-normal">
+							部署策略
+						</li>
+						<li name="itunesttoolbartab" toolbarId="itunesttoolbar-access" id="itunesttoolbarAccess" class="tab-normal">
+							安装权限
+						</li>
+					</ul>
+				</div>
+				</td>
+			</tr>
+			<tr>
+				<td>
+				<div id="itunestoolbar-area" style="width:100%;background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+					<div id="itunesttoolbar-baseinfo" class="toolbar-items-container itunes-toolbar-items-container" style="width:800px;height:390px;overflow-x:hidden">
+						<div style="height:100%;overflow-y: auto;">
+							<form>
+								<input id="_add_trackId" type="hidden" />
+								<input id="isCategoryVisible" type="hidden"/>
+								<table class="awsui-ux byod-table-cls">
+									<tr style="display:none;">
+										<td class="awsui-ux-title">应用图标</td>
+										<td>
+											<div style="display:none;float: left;">
+												<span class="required" style="line-height: 87px;"></span>
+												<input id="edit_icon96_hidden" type="hidden" />
+												<input id="edit_icon64_hidden" type="hidden" />
+												<input id="edit_icon16_hidden" type="hidden"/>
+												<input id="actioniconfont" type="hidden" />
+												<img id="_add_icon96" alt="" style="width: 96px;height: 96px;vertical-align: bottom;" src="">
+												<span style="vertical-align: bottom;">(96*96)</span>
+												<img id="_add_icon64" alt="" style="width: 64px;height: 64px;vertical-align: bottom;margin-left: 50px;" src="">
+												<span style="vertical-align: bottom;">(64*64)</span>
+												<img id="_add_icon16" alt="" style="width: 16px;height: 16px;vertical-align: bottom;margin-left: 50px;" src="">
+												<span style="vertical-align: bottom;">(16*16)</span>
+											</div>
+											<span id="attachment_add" style="display:none;margin-left: 50px;color: blue;cursor: pointer;" awsui-qtip="text:'请上传3张宽高分别为96*96,64*64,16*16的图片',position:'right'">上传图标</span>
+										</td>
+									</tr>
+									<tr id="_add_appfiletr">
+										<td class="awsui-ux-title">应用程序文件</td>
+										<td style="text-align: left;">
+											<label id="_add_appfileupload"></label>
+											<span id="_add_attachment_edit" class="attachement_edit">上传文件</span>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">应用名称</td>
+										<td style="text-align: left;">
+											<span id="_add_appnameofsearch" style="width:60%" ></span>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">应用ID</td>
+										<td style="text-align: left;">
+											<span id="_add_apppaasid" style="width:60%" ></span>
+										</td>
+									</tr>
+									<tr style="display: none;">
+										<td class="awsui-ux-title">实际应用ID</td>
+										<td style="text-align: left;">
+											<span id="_add_appactualid"  style="width:60%" ></span>
+										</td>
+									</tr>
+									<tr id="isShowParent" style="line-height: 22px;">
+										<td class='awsui-ux-title' for='parent_app' >父应用</td>
+										<td style="text-align: left;">
+											<span class="required"><input class="awsui-input" name="parent_app" id='parent_app' /></span>
+										</td>
+									</tr>
+									<tr id="_add_urltr" style="display: none;">
+										<td class="awsui-ux-title">首页URL</td>
+										<td style="text-align: left;">
+											<input class="awsui-input" id="_add_resourceURI" value="" type="text">
+											<a href="#" id="_add_appurl" target="_blank" style=" padding: 6px; vertical-align: bottom;"></a>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">版本号</td>
+										<td style="text-align: left;">
+											<span id="_add_appversionofsearch"></span>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">移动选项</td>
+										<td style="text-align: left;">
+											<input class="awsui-checkbox large" id="_add_sso" type="checkbox"/>
+											<label class="awsui-checkbox-label" for="_add_sso">支持SSO</label>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">支持的设备类型</td>
+										<td style="text-align: left;">
+											<select id="_add_type" style="width:200px; height: 30px;">
+												<option value="universal">通用</option>
+												<option value="phone">手机</option>
+												<option value="pad">平板</option>
+											</select>
+										</td>
+									</tr>
+									<tr style="line-height: 22px;">
+										<td class='awsui-ux-title' for='_add_app_ategory' >应用分类</td>
+										<td style="text-align: left;">
+											<select name="_add_app_category" id="_add_app_category"></select>
+										</td>
+									</tr>
+								</table>
+							</form>
+						</div>
+					</div>
+					<div id="itunesttoolbar-expendinfo" class="toolbar-items-container itunes-toolbar-items-container" style="display:none;width:800px;height:390px;overflow-x:hidden">
+						<div style="height:300px;">
+							<form>
+								<table class="awsui-ux">
+									<tr height="50px;">
+										<td class="awsui-ux-title">应用简要介绍</td>
+										<td>
+											<textarea id="_add_desc" class="awsui-textarea" style="height: 50px;"></textarea>
+										</td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title">应用详细信息</td>
+										<td>
+											<textarea id="_add_details" class="awsui-textarea" style="height: 220px;"></textarea>
+										</td>
+									</tr>
+								</table>
+							</form>
+						</div>
+					</div>
+					<div id="itunesttoolbar-deploy" class="toolbar-items-container itunes-toolbar-items-container" style="width:50%; display:none;overflow:hidden">
+						<div style="height:357px;">
+							<form>
+								<table class="awsui-ux byod-table-cls">
+									<tr id="iosonlyshow" style="height: 50px;">
+										<td class="awsui-ux-title" style="width:300px;">禁止将数据备份到iCloud</td>
+										<td>
+											<input class="awsui-checkbox large" id="_add_nobackup" value="" type="checkbox" />
+											<label class="awsui-checkbox-label" for="_add_nobackup"> </label>
+										</td>
+									</tr>
+									<tr style="height: 50px;">
+										<td class="awsui-ux-title">设备注销时移除</td>
+										<td>
+											<input class="awsui-checkbox large" id="_add_remove" value="" type="checkbox" />
+											<label class="awsui-checkbox-label" for="_add_remove"> </label>
+										</td>
+									</tr>
+									<tr style="height: 50px;display:none" >
+										<td class="awsui-ux-title" style="width:300px;">自动安装</td>
+										<td>
+											<input class="awsui-checkbox large" id="_add_autoinstall" value="" type="checkbox" />
+											<label class="awsui-checkbox-label" for="_add_autoinstall"> </label>
+										</td>
+									</tr>
+								</table>
+							</form>
+						</div>
+					</div>
+					<iframe id="itunesttoolbar-access" class="toolbar-items-container itunes-toolbar-items-container" style="border:none;width:800px;height:390px;display:none;overflow:hidden" ></iframe>
+				</div>
+				</td>
+			</tr>
+		</table>
+	</form>
+</div>

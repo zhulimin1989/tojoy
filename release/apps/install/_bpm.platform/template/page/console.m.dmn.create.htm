@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script>
+	</script>
+<title><I18N#创建一个新的决策模型>...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<!--<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dashboard.create.page.js"></script>-->
+	<script>
+		$(document).ready(function () {
+			var selectListHeight = 90;
+			$("#categoryName").select2({
+				tags: true,
+				selectListHeight: selectListHeight
+			});
+            initCombox(dmnDefGroupNames);
+            $("#dmnName").on("input", function () {
+                // if(window.defaultInput){
+                setSelect2Val($("#dmnGroupNameText"), $(this).val());
+                // }
+            });
+		});
+
+        function initCombox(source) {
+            try {
+                var ss = [];
+                for (var i = 0, size_i = source.length; i < size_i; i++) {
+                    var sourceElement = source[i];
+                    ss.push({id: sourceElement, text: sourceElement});
+                }
+                var sel = $("#dmnGroupNameText");
+                //defaultPgName
+                if (sel.hasClass("select2-hidden-accessible")) {
+                    sel.select2('destroy');
+                    sel.find("option").remove();
+                }
+                sel.select2({
+                    data: ss,
+                    placeholder: 建议和决策名称一致,
+                    tags: true,
+                    selectListHeight: 90
+                });
+                sel.val("").trigger("change");
+            } catch (e) {
+            }
+        }
+
+        function setSelect2Val(obj, values) {
+            if (values == null) {
+                return;
+            }
+            var valArray = values;
+            if (typeof values == "string") {
+                valArray = values.split(",");
+            }
+            var isTags = obj.data("select2").options.options.tags;
+            if (isTags == "true" || isTags === true) {
+                var html = "";
+                for (var i = 0, size = valArray.length; i < size; i++) {
+                    var val = valArray[i];
+                    if (val == null || val == "") {
+                        continue;
+                    }
+                    if (obj.find("option[value=\"" + val + "\"]").length == 0) {
+                        html += "<option  data-select2-tag=\"true\" value=\"" + val + "\">" + val + "</option>";
+                    }
+                }
+                obj.append(html);
+            }
+            obj.val(valArray).trigger("change");
+        }
+	</script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var appId = "<#appId>";
+var dmnDefGroupNames=<#defGroupName>;
+var 建议和决策名称一致 = "<I18N#建议和决策名称一致>";
+</script>
+</head>
+<body>
+<form action="../r/w" method=post id="frmMain" name=frmMain>
+	<div id="northPanel">
+		<div class="modelTitle"><table><tr><td>
+			<img class="titleImg" style="<#imgDisplay>" src="<#appIcon>"/>
+			<div style="<#iconDisplay>background: <#iconColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+				<i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconCode></i>
+			</div>
+		</td><td><span class="titleText" title="<#appName>"><#newAppName></span></td></tr></table></div>
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title"><I18N#决策名称></td>
+				<td id="processNameTd"><span class='required'><input name="dmnName" placeholder="<I18N#如报销路由决策>" type="text" class="awsui-input" id="dmnName" maxlength="100" style="width:100%;"></span></td>
+			</tr>
+            <tr style="display: none">
+                <td class="awsui-ux-title"><I18N#决策组名称></td>
+                <td>
+                    <span class='required'><select name="dmnGroupNameText" id="dmnGroupNameText" style="width:100%;"></select></span>
+                </td>
+            </tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#模型分类></td>
+				<td><span class=''><select name="categoryName" id="categoryName" style="width:100%;"><#selectGroupName></select></span></td>
+			</tr>
+		</table>
+	</div>
+	<input type="hidden" name="sid" value="<#sessionId>"/>
+	<input type="hidden" name="cmd" />
+	<input type="hidden" name="data" value=""/>
+	<input type="hidden" name="appId" value="<#appId>"/>
+	<input type="hidden" name="isContinueNew" value=""/>
+	<input type="hidden" name="showRunTestDlg" value=""/>
+	<input type="hidden" name="newDmnDefId" value="<#newDmnDefId>"/>
+</form>
+</body>
+</html>

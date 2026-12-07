@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 新增群组 = "<I18N#新增群组>";
+			var 确定 = "<I18N#确定>";
+			var 群组名称不允许为空 = "<I18N#群组名称不允许为空>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 团队名称不允许重复 = "<I18N#团队名称不允许重复>";
+			var 删除目标不允许为空 = "<I18N#删除目标不允许为空>";
+			var 请选择要删除的记录 = "<i18n#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 删除选项不允许为空 = "<I18N#删除选项不允许为空>";
+			var 修改群组 = "<I18N#修改群组>";
+			var 修改成功 = "<I18N#修改成功>";
+			var 共享群组 = "<I18N#共享群组>";
+			var 添加 = "<I18N#添加>";
+			var 关闭 = "<I18N#关闭>";
+		</script>
+		<title><I18N#团队群组操作></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sid='<#sid>';
+			var teamList = '<#teamList>';
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/team/css/console.m.ui.design.dict.team.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/team/js/console.m.ui.design.dict.teamdialog.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			.colcxt {
+				padding: 2px 0px;
+				width: 70px;
+			    max-width: 70px;
+			    text-overflow: ellipsis;
+			    white-space: nowrap;
+			    overflow: hidden;
+			}
+			.awsui-address{
+				text-align: left;
+			}
+			.content .icon,.content .title{
+				width: 100%;
+				text-align: center;
+				margin: auto;
+				display: block;
+			}
+		</style>
+	</head>
+	<body>
+		<div>
+		  <div class='top_bar'>
+		     <input type="hidden" value="<#sid>" id="sid" name='sid'/>
+		     <span><I18N#我的群组><span>
+		  </div>
+		  <div class='add_remove'>
+		     <a class="awsui-linkbutton" id="add"><span class='icon icon-add' ></span><span class="title"><I18N#新建></span></a>
+		     <a class="awsui-linkbutton" id="remove"><span class='icon icon-remove'></span><span class="title"><I18N#删除></span></a>
+		  </div>
+		  <table class='team_manager table table-striped table-hover table-bordered '>
+		     <tr>
+		        <th class='t_index'></th>
+		        <th class='t_checkAll'><input class="awsui-checkbox" id="checkAll" type="checkbox" ></th>
+		        <th class='t_name'><I18N#群组名称></th>
+		        <th class='t_progress'><I18N#操作></th>
+		     </tr>
+		     <#html>
+		  </table>
+			<#nullHtm>
+		  <!--新增界面-->
+		  <div title="<I18N#新增群组>" style="width:510px;display:none;" id="addTeamDia">
+			   <div class="add_tpage">
+			      <div class='add_tpage_team' style='padding-top:43px'> 
+			          <label class='lab_tname' style="margin-right:30px"><I18N#群组名称></label>
+				      <span style='color:red'>*</span>
+				      <input style="width:308px;left: 2px;" id="addTeamName" type="text" placeholder="<I18N#群组名称>" class="txt team_name">
+			          <p><I18N#虚拟团队可以将跨单位跨部门的人员虚拟成一个团队群组>，<I18N#在同一个小组中共享信息>，<I18N#完成某一项任务></p>
+		          </div>
+		          <div class='add_tpage_par'>
+			          <span class='lab_tname' style="margin-right:46px;"><I18N#父群组></span>
+					  <div style="display: inline-block;position: relative;left:7px;top:7px; "><input type='text' readonly name='tpname' id='tpname' title='<I18N#为空时则该团队为一级群组>' class ='txt' value=''/>
+						  <input type='hidden' name='tpid' id='tpid'  value=''/></div>
+			      </div>
+			   </div>
+		  </div>
+		  
+		    <!--修改团队-->
+		  <div title="<I18N#修改群组>" style="width:510px;display:none;" id="changeTeamDia">
+			   <div class="change_tpage">
+			      <div class='change_tpage_tname' style='padding-top:60px'>
+			      	  <label class='lab_tname' style="margin-right:30px"><I18N#群组名称></label>
+				      <span style='color:red'>*</span>
+				      <input style="width:300px" id="changeTeamName" type="text" placeholder="<I18N#群组名称>" class="txt team_name">
+			          <p><I18N#虚拟团队可以将跨单位跨部门的人员虚拟成一个团队群组>，<I18N#在同一个小组中共享信息>，<I18N#完成某一项任务></p>
+			      </div>
+			  </div>
+		  </div>
+	    </div>
+	</body>
+</html>
+

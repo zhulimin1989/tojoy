@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 新建字典 = "<I18N#新建字典>";
+			var 确定 = "<I18N#确定>";
+			var 字典标题不允许为空 = "<I18N#字典标题不允许为空>";
+			var 字典标题不允许包含等字符 = "<I18N#字典标题不允许包含等字符>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 当前App下参考录入 = "<I18N#当前App下参考录入>";
+			var 当前App下数据字典 = "<I18N#当前App下数据字典>";
+			var 取消 = "<I18N#取消>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗删除当前的数据字典后业务数据也将被删除 = "<I18N#确定要删除吗删除当前的数据字典后业务数据也将被删除>";
+			var 与 = "<I18N#与>";
+			var 相关联确认删除吗 = "<I18N#相关联确认删除吗>";
+			var 每页行数必须为数字 = "<I18N#每页行数必须为数字>";
+			var 每页行数必须大于等于0 = "<I18N#每页行数必须大于等于0>";
+			var 请配置关系映射 = "<I18N#请配置关系映射>";
+			var 另存为 = "<I18N#另存为>";
+			var 请保存后模拟运行 = "<I18N#请保存后模拟运行>";
+			var 当前查询语句中含有$getForm不支持模拟运行 = "<I18N#当前查询语句中含有$getForm不支持模拟运行>";
+			var 当前查询语句中含有$getGrid不支持模拟运行 = "<I18N#当前查询语句中含有$getGrid不支持模拟运行>";
+			var 模拟使用 = "<I18N#模拟使用>";
+			var 不存在 = "<I18N#不存在>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 字典标题 = "<I18N#字典标题>";
+			var 标题名称 = "<I18N#标题名称>";
+			var 标题名称不允许包含等字符 = "<I18N#标题名称不允许包含等字符>";
+			var 数据源 = "<I18N#数据源>";
+			var 目标数据表 = "<I18N#目标数据表>";
+			var 查询语句 = "<I18N#查询语句>";
+			var 源字段名称不允许为空 = "<I18N#源字段名称不允许为空>";
+			var 源字段类型不允许为空 = "<I18N#源字段类型不允许为空>";
+			var UI类型 = "<I18N#UI类型>";
+			var 列标题不允许为空 = "<I18N#列标题不允许为空>";
+			var 列宽度不允许为空 = "<I18N#列宽度不允许为空>";
+			var 列宽度必须为数字 = "<I18N#列宽度必须为数字>";
+			var 列宽度必须大于 = "<I18N#列宽度必须大于>";
+			var 列标题不允许包含等字符 = "<I18N#列标题不允许包含等字符>";
+			var XML数据字典不允许为空 = "<I18N#XML数据字典不允许为空>";
+			var 字典名称不允许为中文 = "<I18N#字典名称不允许为中文>";
+			var 请输入合法字典名称 = "<I18N#请输入合法字典名称>";
+			var 非法的XML数据字典文件名称 = "<I18N#非法的XML数据字典文件名称>";
+			var 数据字典已存在 = "<I18N#数据字典已存在>";
+			var 数据总数字段 = "<I18N#数据总数字段>";
+			var 当前页字段 = "<I18N#当前页字段>";
+		</script>
+<title>XMLDICT</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<!--语法高亮-->
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/xml/xml.js"></script>
+<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/rubyblue.css"/>
+
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldict.create.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldict.create.util.js"></script>
+<style>
+	table.awsui-ux {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: auto;
+}
+</style>
+<script type="text/javascript">
+var dictName="<#dictName>";
+var createType="<#createType>";
+var dictTitle="<#dictTitle>";
+var dictFormulaTableData = "dictFormulaTableData";
+var dictId = "<#dictId>";
+var boExpressData = <#boExpressData>
+var formulaLabelMap = <#formulaLabelMap>
+var isReadOnlyAppAuth=<#isReadOnlyAppAuth>;
+</script>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+  <div id="header">
+	<div class="awsui-toolbar fixed" id="tool">
+		<input type="hidden" class="awsui-input" autocomplete="off"  title="<#dictTitle>"  value="<#dictTitle>" id="dictTitle" name='dictTitle' readonly="readonly"  class='disable' style="vertical-align: middle;width: 140px;border:0px;white-space:nowrap;">
+		<span type="button" class="awsui-btn" id="save" style="margin-right:0px;<#btnStyle>"><I18N#保存></span>
+		<span type="button" class="awsui-btn" id="saveAS" style="margin-right:10px;<#btnStyle>"><I18N#另存为></span>
+		<span type="button" class="awsui-btn" id="run" style="margin-right:10px;"><I18N#模拟使用></span>
+	</div>
+  </div>
+  	<div id="right">
+	  	<iframe id="contentFrame" name='contentFrame' frameborder="0" width="100%" height=100% style="overflow:hidden" src=""></iframe>
+	</div>
+
+  </div>
+  <#sid>
+  <input type="hidden" name="boId" id="boId"  value="<#boId>"/>
+  <input type="hidden" name="categoryName" id="categoryName"  value="<#categoryName>"/>
+  <input type="hidden" name="dictName" id="dictName"  value="<#dictName>"/>
+  <input type="hidden" name="type" id="type" value="<#createType>"/>
+  <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+  <input type="hidden" name="dictId" id="dictId" value="<#dictId>"/>
+   <textarea  id="xmlJs" name="xmlJs" class="editTextarea"   readonly  style="display:none"><?xml version="1.0" encoding="UTF-8"?></textarea>
+</form>
+</body>
+<div title="<I18N#新建XML参考录入>" style="width:500px;display:none;" id="xmldialog1">
+	<div id="content" style="height:100px;" class="dlg-content  awsui-ux">
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux"><I18N#数据字典名称></td>
+				<td><span class='required'><input id ="addText1" class="awsui-input" type="text"/></span></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<div title="<I18N#新建XML数据字典>" style="width:500px;display:none;" id="xmldialog2">
+	<div id="content" style="height:100px;" class="dlg-content  awsui-ux" >
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux"><I18N#标题名称></td>
+				<td><span class='required'><input id ="addText2" placeholder="<I18N#如供应商选择>" maxlength="100" class="awsui-input" type="text"/></span></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<div title="<I18N#配置信息>" style="display:none;" id="sourceDialog">
+	<div id="content" style="height:350px;padding:0px;margin-top:0px;border:0px;" class="dlg-content  awsui-ux">
+		 <textarea  id="sourceJs" name="sourceJs"  readonly  style="height:100%;color:green" class="awsui-textarea"></textarea>
+	</div>
+</div>
+<div title="<I18N#当前app下数据字典>" style="display:none;" id="lookDetail">
+	<div id="content" style="height:350px;width:500px;padding:0px;margin-top:0px;overflow:auto;" class="dlg-content  awsui-ux">
+		  <table class="table table-thin table-condensed">
+		 		<thead>
+		 			<tr>
+		 				<td width=40><b><a href='' onClick="AutoSelectList(frmMain);return false;"><font color='#FF0000' b='B'> √</font></a></b></td>
+						<td><I18N#数据字典名></td>
+					</tr>
+				</thead>
+				<tbody>
+					<#fileName>
+				</tbody>
+		 </table>
+	</div>
+</div>
+<input type="hidden" name="isHiddenDataSource"id='isHiddenDataSource' value='<#isHiddenDataSource>'/>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title><I18N#基本属性></title>
+    <script>
+        var 受管 = "<I18N#受管>";
+        var 不受管 = "<I18N#不受管>";
+    </script>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <link type='text/css' rel='stylesheet' href="../commons/css/awsui.css">
+    <script src="../apps/_bpm.platform/js/dmn/console.m.dmn.properties.js"></script>
+    <style type="text/css">
+        .propertiesMask{
+            position:absolute;
+            top:0px;
+            left:0px;
+            height:100%;
+            width:100%;
+            background-color: #fff;
+            z-index:789;
+            user-select: none;
+        }
+        .propertiesMask .loadingContent{
+            position: absolute;
+            top: 45%;
+            left: 47%;
+        }
+        .propertiesMask .loadingContent img{
+            width:60px;
+        }
+        .console-warpper{
+            border: 0;
+        }
+    </style>
+    <script>
+        var extendInfo = '<#extendInfo>';
+    </script>
+</head>
+
+<body>
+<div id="propertiesMaker" class="propertiesMask" style="display: none">
+    <div class="loadingContent"><img src="../commons/img/waiting.gif"/></div>
+</div>
+
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+            <div id="toolbar-area" style="background:#FFFFFF; overflow:none;">
+                <div id="toolbar-start" class="toolbar-items-container" style="overflow:auto;">
+                    <form id="frmMain" name="frmMain" action="./w" style="overflow-x: hidden;">
+                        <div class="console-warpper">
+                            <div class="console-classify">
+                                <div class="console-type">基本信息</div>
+                                <div class="console-content" style="padding-bottom: 14px;height: 167px;" id="basicInfoContent">
+                                    <div style="width: 100%">
+                                        <div class="console-main">
+                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4">
+											<span class="console-title">
+												<I18N#规则名称>
+											</span>
+                                                <span class="awsui-input-wrapper">
+												<input name="dmnName" type="text" id="dmnName"
+                                                       value="<#dmnDefName>" class='awsui-input' style="width: 97%;">
+											</span>
+                                            </div>
+                                            <div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4"
+                                                 propsTag="categoryName">
+												<span class="console-title">
+													<I18N#模型分类>
+												</span>
+                                                <select name="categoryName" id="categoryName">
+                                                    <#categoryName>
+                                                </select>
+                                            </div>
+                                            <div class="console-content" style="padding:0;margin-top: 12px">
+                                                <div class="console-item" checkboxid="isCacheResult" style="height: 23px">
+                                                    <div>
+                                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                        <span class="console-title">
+                                                        <I18N#缓存结果>
+                                                        </span>
+                                                        </div>
+                                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                        </div>
+                                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                        <span class="console-switchbutton">
+                                                            <input type="checkbox" name="isCacheResult"
+                                                                   id="isCacheResult">
+                                                        </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="console-item" checkboxid="isRecordLog" style="height: 23px">
+                                                    <div>
+                                                        <div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+                                                        <span class="console-title">
+                                                        <I18N#监控日志>
+                                                        </span>
+                                                        </div>
+                                                        <div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+                                                        </div>
+                                                        <div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+                                                        <span class="console-switchbutton">
+                                                            <input type="checkbox" name="isRecordLog" id="isRecordLog">
+                                                        </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <#managedInfo>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+</table>
+<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+<input type="hidden" id="dmnDefId" name="dmnDefId" value="<#dmnDefId>"/>
+<input type="hidden" id="dmnDefName" name="dmnDefName" value="<#dmnDefName>"/>
+</body>
+</html>

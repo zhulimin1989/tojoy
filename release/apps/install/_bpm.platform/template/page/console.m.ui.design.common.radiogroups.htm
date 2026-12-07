@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 每行显示个数不允许为空 = "<I18N#每行显示个数不允许为空>";
+			var 每行显示个数必须为正整数 = "<I18N#每行显示个数必须为正整数>";
+			var 配置不允许为空 = "<I18N#配置不允许为空>";
+			var 请先关联基础字典 = "<I18N#请先关联基础字典>";
+			var 取值字段名不允许为空 = "<I18N#取值字段名不允许为空>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+			var 仅支持查询当前应用及关联应用的BO表 = "<I18N#仅支持查询当前应用及关联应用的BO表>";
+		</script>
+		<title><I18N#UI组件单选组></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var formulaLabelMap=parent.formulaLabelMap;
+			var boExpressKeywords=parent.boExpressKeywords;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/radiogroups/js/console.m.ui.design.common.radiogroups.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/common/radiogroups/css/console.m.ui.design.common.radiogroups.css">
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/switchbutton/js/lib/jscolor.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+			.colorLabel{
+				display: inline-block;
+				margin: 5px 8px 0 0;
+			}
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options {
+				height: 150px !important;
+				max-height: 150px !important;
+				overflow-y: auto;
+			}
+		</style>
+		<script>
+			$(function(){
+				var wid = parent.$("#componentExtendCode").width() - 2;
+				dbsource = $("#dbsource").parent();
+				jsonDataSource = $("#jsonDataSource").parent();
+				dictkeyField = $("#dictkeyField").parent();
+				//fixWidth(wid - 1, dbsource);
+				//fixWidth(wid - 1, jsonDataSource);
+				fixWidth(wid*0.28, dictkeyField);
+				$("#dkFieldValue").css("width", wid*0.42).css("height",15);
+				orgsel = parent.$("#orgsel").parent();
+				fixWidth(wid-60, orgsel);
+				function fixWidth(wid,$span){
+					$span.css("width", wid);
+					$span.children("select").css("width", wid + 10);
+					$span.children("span").css("width", wid - 11);
+				}
+				$("#jsonDataSource").select2({width:"100%",minimumResultsForSearch:-1});
+				setTimeout(function () {
+					$("#dkFieldValue").next().css("width", $("#dictkey").next().width() - wid * 0.28 - $("#dkFieldS").next().width() - 22);
+				},1500)
+			});
+		</script>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain'class="frmMainText">
+			<table style="border:0px;padding:0px;width:100%;table-layout: fixed;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#数据源模式></td>
+						<td style="width:82%;" id="dataSourceType">
+						<input type="radio" class="awsui-radio" checked=checked onclick="UIConfig.isSetCascade('0');return false;" name="upType" id="chk0" value="0"/>
+						<label class="awsui-radio-label" for="chk0"><I18N#常量> </label>
+						<input type="radio" class="awsui-radio" onclick="UIConfig.isSetCascade('1');return false;" name="upType" id="chk1" value="1"/>
+						<label class="awsui-radio-label" for="chk1"><I18N#SQL数据></label>
+						<input type="radio" class="awsui-radio" onclick="UIConfig.isSetCascade('2');return false;" name="upType" id="chk2" value="2"/>
+						<label class="awsui-radio-label" for="chk2"><I18N#JSON数据></label>
+						<input type="radio" class="awsui-radio" onclick="UIConfig.isSetCascade('3');return false;" name="upType" id="chk3" value="3"/>
+						<label class="awsui-radio-label" for="chk3"><#dictRadioHtml></label></td>
+					</tr>
+					<tr>
+						<td style="width: 18%;"><I18N#每行显示个数></td>
+						<td style="width: 82%;">
+							<span class="required">
+								<input type="text" style="width:60%;"  class="awsui-input" name="num" id="num" value="5">
+							</span>
+							<span style="float:right;">
+								<input id="readonlyDisplayAll" name="readonlyDisplayAll" type="checkbox" class="awsui-checkbox" checked="checked"/>
+								<label for="readonlyDisplayAll" class="awsui-radio-label"><I18N#只读时显示全部选项></label>
+							</span>
+						</td>
+					</tr>
+					<tr id="nomal" >
+						<td style='width: 18%;white-space: nowrap'><I18N#配置>&nbsp;&nbsp;<img class="helpclshidden" src="../apps/_bpm.platform/img/model/help.gif" border="0" onclick="UIConfig.initExample();return false;" style="cursor:pointer;"></td>
+						<td style="width:82%;"><span class="required">
+							<input type="text" style="width:97.7%;"  title='<I18N#语法格式值1显示1值2显示2>' class="awsui-input" name="nomalValue" id="nomalValue">
+						</span></td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#配置></td>
+						<td><span class="required"></span>
+							<#dictKey>
+						</td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#数据过滤></td>
+						<td><#dictKeyFilter></td>
+					</tr>
+				</tbody>
+			</table>
+			<table id="keyboardSupport" style="border:0px;padding:0px;width:100%;display: none;table-layout: fixed;" cellpadding="0" cellspacing="0">
+				<tbody>
+				<tr>
+					<td style='width: 18%;white-space: nowrap'><I18N#数据源></td>
+					<td style="width: 82%;"><#dataSource></td>
+				</tr>
+				<tr>
+					<td  style='width: 18%;white-space: nowrap'><I18N#显示字段名></td>
+					<td  style="width: 82%;">
+					<input type="text" style="width:97.7%;" class="awsui-input" id="display"  name="display"  >
+					</td>
+				</tr>
+				<tr>
+					<td  style='width: 18%;white-space: nowrap'><I18N#取值字段名></td>
+					<td style="width: 82%;"><span class="required">
+						<input type="text" style="width:97.7%;" id="fileName" class="awsui-input"  name="fileName"   value="">
+					</span>
+					</td>
+				</tr>
+				<tr>
+					<td  style='width: 18%;white-space: nowrap'><I18N#SQL语句><br><#runtest></td>
+
+					<td>
+						<table class="tableCenter" style='width: 100%;'>
+							<tr>
+								<td>
+										<span class="required">
+								<input type="text"  style="width:425px;" class="awsui-input" id="sql" name="sql"  value="">
+<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+							</span>
+								</td>
+							</tr>
+						</table>
+
+
+					</td>
+				</tr>
+				</tbody>
+			</table>
+			<table id="jsonSetting" style="border:0px;padding:0px;width:100%;display: none;table-layout: fixed;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#数据源></td>
+						<td style="width: 82%"><#jsonDataSource></td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#显示键名></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonKey" class="awsui-input" name="jsonKey" placeholder="<I18N#默认为>key"/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#取值键名></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonValue" class="awsui-input" name="jsonValue" placeholder="<I18N#默认为>value"/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#列表根位置></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonRoot" class="awsui-input" name="jsonRoot" placeholder="<I18N#默认从根获取如果指定key语法格式>：/data"/><br/>
+							<b><I18N#注意如果从根获取需要将JSON结构返回一个JSON数组以便列表有序如果存在路径可以为一个JSON对象指定的路径下面的格式还需要是JSON数组></b>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+            <table id="radioMobile" style="border:0px;padding:0px;width:100%;table-layout: fixed;" cellpadding="0" cellspacing="0">
+                <tbody>
+                <tr>
+                  <td style='width: 18%;white-space: nowrap'><I18N#有效性></td>
+                       <td style="width: 82%;">
+	                       	<input id="exportDataValidity" type="checkbox" checked class="awsui-checkbox"　/>
+		                    <span style="vertical-align:bottom;margin-left:2px;color:dodgerblue;" >
+		                    		<I18N#下载Excel模板时使用Excel的数据有效性>
+		                    </span>
+                   </td>
+                </tr>
+                <tr>
+                    <td style='width: 18%;white-space: nowrap'><I18N#移动界面展示></td>
+                    <td style="width: 82%;">
+						<input id="isRadioMoblie" type="checkbox" class="awsui-checkbox"/>
+						<label for="isRadioMoblie" class="awsui-checkbox-label"><I18N#手机UI展示></label>
+						<input id="isMilestone" type="checkbox" class="awsui-checkbox"/>
+						<label for="isMilestone" class="awsui-checkbox-label"><I18N#里程碑展示></label>
+						<span class="milestoneConfig" style="display: none;vertical-align:bottom;margin-left:2px;color:dodgerblue;" >
+							<I18N#最大显示个数引用每行显示个数>
+						</span></td>
+                </tr>
+                <tr id="mobileConf" style="display:none">
+                    <td style='width: 18%;white-space: nowrap'><I18N#界面参数></td>
+                    <td style="width: 82%;">
+                        <table>
+                            <tr>
+                                <td><I18N#宽每个元素></td>
+                                <td><input id="RMW" type="text" class="awsui-input" maxlength="3"  value="" style="width:60px;min-width: 60px" placeholder='36'/></td>
+                                <td style="padding-left: 10px;"><I18N#高>（<I18N#每个元素>）</td>
+                                <td><input id="RMH" maxlength="3" type="text" class="awsui-input" placeholder='40' value="" style="width:60px;min-width: 60px"/></td>
+                            </tr>
+                            <tr>
+                                <td><I18N#数据字体大小></td>
+                                <td><input id="fontSize" maxlength="2" type="text" class="awsui-input" value="" placeholder='15' style="width:60px;min-width: 60px"/></td>
+                                <td><span style="display:none"><I18N#翻页按钮字体大小></span></td>
+                                <td><input id="lrFontSize" maxlength="2" type="text" class="awsui-input" value="" placeholder='30' style="display:none;width:60px;min-width: 60px"/></td>
+                            </tr>
+                        </table>
+                        </td>
+                </tr>
+                </tbody>
+            </table>
+            <table id="milestoneTable" style="border:0px;padding:0px;width:100%;table-layout: fixed;" cellpadding="0" cellspacing="0">
+			<tbody>
+	            <tr class="milestoneConfig" style="display: none;">
+					<td style='width: 18%;'><I18N#背景颜色></td>
+					<td style="width: 82%;"><input type="text" style="width: 14%;" class="txt color" id="overCol" name="overCol" value="1CB789" />
+						<label class="colorLabel" for="overCol"><I18N#已完成></label>
+						<input type="text" style="width: 14%;" class="txt color" id="curCol" name="curCol" value="0494D1" />
+						<label class="colorLabel" for="curCol"><I18N#进行中>&nbsp;&nbsp;</label>
+						<input type="text" style="width: 14%;" class="txt color" id="notStartCol" name="notStartCol" value="E0E0E0" />
+						<label lass="colorLabel" for="notStartCol"><I18N#未进行>&nbsp;&nbsp;</label>
+					</td>
+				</tr>
+				<tr class="milestoneConfig" style="display: none;">
+					<td style='width: 18%;'><I18N#字体颜色></td>
+					<td style="width: 82%;"><input type="text" style="width: 14%;" class="txt color" id="overFontCol" name="overFontCol" value="FFFFFF" />
+						<label class="colorLabel" for="overFontCol"><I18N#已完成></label>
+						<input type="text" style="width: 14%;" class="txt color" id="curFontCol" name="curFontCol" value="FFFFFF" />
+						<label class="colorLabel" for="curFontCol"><I18N#进行中>&nbsp;&nbsp;</label>
+						<input type="text" style="width: 14%;" class="txt color" id="notStartFontCol" name="notStartFontCol" value="000000" />
+						<label lass="colorLabel" for="notStartFontCol"><I18N#未进行>&nbsp;&nbsp;</label>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style="width: 100%;">
+							<font color="green">//<I18N#以下扩展代码不支持ajax子表></font><br/>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#点击事件></font><font color="red">(<I18N#手机不支持此事件>)</font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Object} $radio radio<I18N#组件的>jQuery<I18N#对象></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val <I18N#被点击的>radio<I18N#的值></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onRadioClickEvent</span>(<span style="font-style: italic;">boItemName, $radio, val</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><br/>
+							}<br/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 100%;'>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#选中事件></font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Object} $radio radio<I18N#组件的jQuery对象></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val <I18N#被点击的radio的值></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Boolean} checked radio<I18N#是否被选中></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onRadioCheckedEvent</span>(<span style="font-style: italic;">boItemName, $radio, val, checked</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#子表页面获取元素写法></font><br/>
+  							<font color="green">&nbsp;&nbsp;//$("#grid_data_open_frame_mobile").contents().find("#<I18N#字段>ID");</font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+		</form>
+	</body>
+</html>

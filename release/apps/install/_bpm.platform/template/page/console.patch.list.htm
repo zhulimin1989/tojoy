@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>平台临时差异补丁</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.patch.list.js"></script>
+		<script>
+			var fileList = <#fileList>;
+			var sid = "<#sid>";
+			var patchCount = "<#patchCount>";
+	</script>
+</head>
+<body style="overflow-x:hidden">
+<form action="./w" method=post id=frmMain name=frmMain>
+	<div class="content" style="padding:15px;width:98%;margin:0 auto;">
+		<button id="patchupload" type="button" class="awsui-btn awsui-btn-blue">上传</button>
+		<table class="awsui-table awsui-table-thin" id="patchTable" style="margin-top:10px;">
+			<tbody>
+
+			</tbody>
+		</table>
+		<div class="awsui-message-page" id="no_patchfile" style="display:none;height:500px;">
+			<div class="content">
+				<span class="icon" message-type="no_content"></span>
+				<span class="title">无数据</span>
+			</div>
+		</div>
+    </div>
+	<iframe id="patchdownload" style="display:none"></iframe>
+</form>
+</body>
+</html>

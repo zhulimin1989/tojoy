@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 新建索引 = "<I18N#新建索引>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 请从列表中选中参与索引的字段 = "<I18N#请从列表中选中参与索引的字段>";
+			var 请勿添加重复索引 = "<I18N#请勿添加重复索引>";
+		</script>
+<title><I18N#索引></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.index.page.js"></script>
+<script type="text/javascript">
+	var   boItems = '<#boItems>';
+	var  boTypes = '<#boTypes>';
+	var  isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name=frmMain>
+	<div class="awsui-toolbar" >
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<span type="button" class="awsui-btn awsui-btn-blue" onclick="createIndex()" style="margin-right:0px;"><I18N#新增></span>
+			<span type="button" class="awsui-btn awsui-btn-danger" onclick="removeIndex()" style="margin-right:0px;"><I18N#删除></span>
+		</div>
+	</div>
+	<table class="awsui-ux">
+		<tbody><tr><td>
+		<table class="table table-bordered">
+			<tbody>
+			<tr>
+				<th width="3%" >&nbsp;</th>
+				<th width="3%" ><input class='awsui-checkbox' type="checkbox"  id="autoSeleCbx" value=""></th>
+				<th width="20%" ><I18N#索引类型></th>
+				<th width="45%" ><I18N#索引字段></th>
+				<th ><I18N#索引名></th>
+			</tr>
+			<tr>
+				<td >&nbsp;</td>
+				<td align="center" ><img src="../apps/_bpm.platform/img/model/dataindex.gif" border=0></td>
+				<td align="left" ><font color="#999999">PRIMARY KEY</font></td>
+				<td align="left"><font color="#999999">ID</font></td>
+				<td align="left"><font color="#999999">SYS_AUTO</font></td>
+			</tr>
+			<#list>
+			</tbody>
+		</table>
+		</td></tr></tbody>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=mapId value="">
+	<input type=hidden name=indexList value="">
+	<input type=hidden name=boDefId value='<#boDefId>'>
+</form>
+</body>
+</html>

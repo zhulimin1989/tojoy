@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#UI组件时间></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/time/js/console.m.ui.design.common.time.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style type="text/css">
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain'>
+			<table width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input noCheckValue type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#分秒显示></td>
+						<td>
+							<input type="checkbox" name="fmt" id="minutes" class="awsui-checkbox" value='minutes' checked="checked">
+							<label><I18N#显示分>&nbsp;&nbsp;</label>
+							<input type="checkbox" name="fmt" id="seconds" class="awsui-checkbox" value='seconds' checked="checked">
+							<label><I18N#显示秒></label></td>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="2">
+							<b><I18N#注意由于移动端使用的机制不一样以上参数暂不支持移动端需要业务判断处理></b>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+		<input type="hidden" id='sid' name='sid' value='<#sid>' />
+	</body>
+</html>

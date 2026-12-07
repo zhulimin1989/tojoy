@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 请选择或填写成员 = "<I18N#请选择或填写成员>";
+			var 删除 = "<I18N#删除>";
+			var 成员 = "<I18N#成员>";
+			var 部门名称 = "<I18N#部门名称>";
+			var 单位名称 = "<I18N#单位名称>";
+			var 排序 = "<I18N#排序>";
+			var 成员帐户不允许为空 = "<I18N#成员帐户不允许为空>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 上级群组 = "<I18N#上级群组>";
+			var 团队名称不允许包含特殊符号 = "<I18N#团队名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 团队名称不允许为空 = "<I18N#团队名称不允许为空>";
+			var 正在保存 = "<I18N#正在保存>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 共享群组 = "<I18N#共享群组>";
+			var 添加 = "<I18N#添加>";
+			var 关闭 = "<I18N#关闭>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 扩展属性 = "<I18N#扩展属性>";
+			var 管理扩展属性 = "<I18N#管理扩展属性>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择 = "<I18N#请选择>";
+			var 不允许为空 = "<I18N#不允许为空>";
+		</script>
+		<title><I18N#团队信息></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.team.userlist.js"></script>
+		<script type="text/javascript" src="../commons/js/./jquery/scripts/ui/livesearch.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.team.teamform.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+		<script>
+			var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		</script>
+		<style>
+		    #buttom{
+		        height: 48px;
+			    line-height: 68px;
+			    padding-left: 34px;
+			    border-bottom: 1px solid #e5e5e5;
+			    background-color:#fff;
+		    }
+		    #awsui-address-ext_member_user{
+				display: inline-block;
+			}
+			#center span.icon{
+				display: block;
+				width: 100%;
+			}
+		</style>
+	</head>
+	<body>
+		<form action="./w" method=post id="frmMain" name="frmMain" style='overflow:hidden;height:809px'>
+		   <div id="buttom" style='position:fixed;z-index:6;<#styles>' >
+			   <div class="awsui-btn-group">
+				   <span id="save" onclick="saveTeam(frmMain,'CONSOLE_M_ORG_TEAM_SAVE');" class="awsui-btn "><I18N#保存></span>
+				   <span id="share" style="<#acStyle>"  class="awsui-btn "><I18N#共享></span>
+				   <span style='display:none' class="awsui-btn"  id="goBack" onclick="goback();"><I18N#返回></span>
+			   </div>
+			   <div class="awsui-btn-group">
+				   <span id="remove" style="<#removeStyle>"  class="awsui-btn awsui-btn-danger"><I18N#删除></span>
+			   </div>
+		   </div>
+		   <div class='scrolller_div' style='position:relative;top:48px;overflow-y:auto'>
+			<table class="awsui-ux" id="first" style='min-height:450px'>
+				<tbody>
+					<tr>
+						<td>
+						<fieldset id='grid' style='margin-top:-3px;'>
+							<legend style='margin-left:0'>
+								<I18N#群组信息>
+							</legend>
+							<table class='awsui-ux tab_sty' style='margin-top:10px;'>
+								<tr>
+									<td class="awsui-ux-title"><I18N#群组名称></td>
+									<td colspan=3><span class="required">
+										<input title="<I18N#群组可以将跨单位跨部门的人员虚拟成一个小组>" type='text' name='team_name'id="team_name" onkeydown=' if(event.keyCode==13)return false;'  class ='txt'  value='<#name>'>
+									</span></td>
+								</tr>
+								<tr>
+									<td class="awsui-ux-title"><I18N#上级群组></td>
+									<td colspan=3>
+										<input type='text' readonly name='pname' id='pname' placeholder='<I18N#可选项如果为空群组会处于第一层级>' title="<I18N#可选项如果为空群组会处于第一层级>" class ='txt' value='<#pname>'/>
+										<input type='hidden' name='pid' id='pid'  value='<#pid>'/>
+									</td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#描述></td>
+									<td colspan=3><#teamDesc></td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title'><I18N#创建日期></td>
+									<td><input id="CreateDate" name="CreateDate" readonly="readonly" class="txt awsui-datepicker" value="<#CreateDate>"/></td>
+									<td class='awsui-ux-title'><I18N#更新日期></td>
+									<td><input id="UpdateDate" name="UpdateDate" readonly="readonly" class="txt awsui-datepicker" value="<#UpdateDate>"/></td>
+								</tr>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr>
+						<td>
+							<fieldset>
+								<legend><I18N#标记>
+								<div id="orgExtend"></div>
+								</legend>
+								<table class="awsui-ux tab_sty" >
+									<tr>
+										<td class='awsui-ux-title'><#extend1Label></td>
+										<td ><#extend1></td>
+										<td class='awsui-ux-title'><#extend2Label></td>
+										<td ><#extend2></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title'><#extend3Label></td>
+										<td ><#extend3></td>
+										<td class='awsui-ux-title'><#extend4Label></td>
+										<td ><#extend4></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title'><#extend5Label></td>
+										<td ><#extend5></td>
+										<td class='awsui-ux-title'></td>
+										<td ></td>
+									</tr>
+								</table>
+							</fieldset>
+							<script>orgExtendParams.init({
+								target: $("#orgExtend"),
+								params : <#orgExtendParams>
+							})</script>
+						</td>
+					</tr>
+					<tr id="list" >
+						<td>
+						<fieldset >
+							<legend style='height:31px;line-height:39px;margin-bottom:10px;border-bottom:1px solid #e5e5e5;margin-left:0px;'><I18N#成员列表></legend>
+							<div id="center" ></div>
+							</fieldset>
+						</td>
+					</tr>
+			</tbody></table>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=groupstyle value=0>
+	<input type=hidden name=groupstylevalue value="">
+	<input type=hidden name=mail_target value="">
+	<input type=hidden name=mail_user value="">
+	<input type=hidden name=member_user value="">
+	<input type=hidden name=team_id value='<#team_id>'>
+	<input type=hidden name=openstyle value='<#openstyle>'>
+</form>
+</body>
+</html>

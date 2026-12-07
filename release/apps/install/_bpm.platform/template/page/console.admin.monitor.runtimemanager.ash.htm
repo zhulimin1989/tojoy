@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ASH运行报告</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../aws_js/binddata.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.monitor.runtimemanager.ash.js"></script>
+<style>
+.add {background-image:url(../aws_img/add.gif) !important;}
+.remove {background-image:url(../aws_img/Delete.gif) !important;}
+.save {background-image:url(../aws_img/save.gif) !important;}
+.cluster {background-image:url(../aws_img/cluster.png) !important;}
+</style>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+	<div id="ASHGrid"></div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type="hidden" name="BPMHostName" value="<#BPMHostName>" />
+  <script type="text/javascript">
+  	<#SID_THREAD>
+		var hostName='<#BPMHostName>';
+		var pageSize=<#pageSize>;
+		Ext.EventManager.onDocumentReady(SystemRuntimeManagerMonitorASHForm.Grid.init, SystemRuntimeManagerMonitorASHForm.Grid, true);
+	</script>
+</form>
+</body>
+</html>

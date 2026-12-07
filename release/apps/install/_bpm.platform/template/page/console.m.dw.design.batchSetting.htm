@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 请至少选择一个字段 = "<I18N#请至少选择一个字段>";
+			var 请至少选择一种配置 = "<I18N#请至少选择一种配置>";
+		</script>
+<title><I18N#批量设置></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.datagrid.batchSetting.js"></script>
+<style>
+label {
+	vertical-align: middle;
+	margin-left: 4px;
+}
+.finfos{
+	height:200px;
+	overflow:auto;
+	margin-left: 19px;border: 1px solid #e5e5e5;
+}
+</style>
+</head>
+<body style="overflow: auto;">
+	<table class="awsui-ux" style="padding: 10px 9px 0px 0px;">
+		<tbody>
+			<tr>
+				<td>
+					<fieldset>
+						<legend> <I18N#字段信息> </legend>
+						<table class="awsui-ux"style="padding-bottom: 3px;padding-left: 24px;padding-top: 2px;">
+							<tr>
+								<td>
+									<input id="datagrid_selectAll" type='checkbox' class='awsui-checkbox' /><label for="datagrid_selectAll"><I18N#全选></label> 
+								</td>
+							</tr>
+						</table>
+						<div class="finfos">
+						<table class="awsui-ux" style="padding-top: 2px;padding-left: 4px;">
+							<#fieldHtmls>
+						</table>
+						</div>
+					</fieldset>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<fieldset>
+						<legend> <I18N#配置信息> </legend>
+						<table class="awsui-ux">
+							<tr>
+								<td>
+									<input id="datagrid_wg" type='checkbox' class='awsui-checkbox' /><label for="datagrid_wg"><I18N#外观></label> 
+									<button type='button'  class="button" onclick="dwg()"><I18N#配置></button>
+									<input id="datagrid_wg_value" type="hidden" value="{}"/>
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<input id="datagrid_dq" type='checkbox' class='awsui-checkbox' /><label for="datagrid_dq"><I18N#对齐></label>
+									<select id="datagrid_dq_value" class="awsui-select awsui-select-nofit" style= "width:68px;min-width:20px">
+										<option value="left"><I18N#居左></option>
+										<option value="center"><I18N#居中></option>
+										<option value="right"><I18N#居右></option>
+									</select>
+								</td>
+							</tr>
+						</table>
+					</fieldset>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

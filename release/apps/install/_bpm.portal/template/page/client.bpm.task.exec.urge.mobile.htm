@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>特事特办</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	</head>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<style>
+		#AWS_OPINION_MSG_Files td{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			cursor: pointer;
+		}
+		.awsui-ux-title{
+			width:20% !important;
+			font-weight:normal !important;
+		}
+	</style>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+    <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+	<#aws:css>
+	<script type="text/javascript">
+		if (parent.$("#isMobile").val() == "true") {
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'><\/script>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.min.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.send.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>");
+		}
+		
+	    $(document).ready(function(){
+			width = $(document).width();
+			height = $(document).height();
+			AWSFormComment.init("commentFilesUrge");
+			$("#performerContent").height($(window).height() - 20);
+			IEOrEdgeScroll($("#performerContent"));
+			var btn = $("#send-button").off("tap").on("tap", function(){
+				send();
+			});
+		});
+		function send() {
+			if(frmMain.selectJumpStep.value=='0'){
+			parent.$.simpleAlert("<I18N#请选择跳转节点>", "info", 2000);
+				parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+				return false;
+			}
+		    
+			if (frmMain.urgeContent.value.trim()==""){
+			parent.$.simpleAlert("<I18N#请填写跳转留言>", "info", 2000);
+				parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+				return false;
+			}
+			
+			if ($.trim(frmMain.urgeContent.value).length > parent.commentMaxLength) {
+				parent.$.simpleAlert("<I18N#留言不允许超过> "+parent.commentMaxLength+" <I18N#个字符>", "info", 2000);
+				parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+				return false;
+			}
+			
+			if($("#commentFiles").parent().parent().hasClass("requiredMobile")){
+				if(  $("#DOM_AWS_OPINION_MSG_FilesDiv td").length == 0){
+					parent.$.simpleAlert("<I18N#请为留言上传附件>", "info", 2000);
+					parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+					return false;
+				}
+			}
+			
+			parent.awsui.MessageBox.confirm('<I18N#提示>', "<I18N#确定要跳转到该节点吗>？", function() {
+				nextStep(frmMain, 'CLIENT_BPM_TASK_URGE_TASK');
+			},function () {
+				parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+
+			},function () {
+				parent.$('[name=MD-Toolbar]').find('button').removeAttr('disabled');
+
+			});
+			return false;
+		}
+		function cancelExecute(){
+			parent.$("#form_nav").show();
+			parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").attr("src", "");
+			parent.$("#send_nav").hide();
+			//$(parent.window.frames["pageFrame"].document).find(".mui-backdrop").remove();
+			parent.$.mask("close");
+			parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(0);
+		}
+	</script>
+	<body >
+		<form action="./w" method="post" name="frmMain" id="frmMain"  >
+			<div id='mobile-div' style='position: absolute;bottom:0px;width:100%;height:100%;'  >
+				<div border="0" class="awsui-toolbar" style="padding-left:22px;padding-top:10px;font-family: -webkit-body;background:transparent;height: 42px;font-size: 15px;">
+	                <I18N#特事特办>
+	            </div>
+				<div id="contentDiv" style="overflow-y: auto;">
+					<table class="awsui-ux table-striped" style="padding: 0px;" width="100%" cellspacing="0" cellpadding="0">
+						<tr>
+							<td class="aws-form-ux-content">
+								<span class="requirednode  requiredMobile">
+									<div class="mui-icon-div" style="padding-left:21px;">
+										<select name='selectJumpStep' id='selectJumpStep'>
+											<option value=0><I18N#跳转节点></option>
+											<#jumpToHtml>
+										</select>
+										<span class="mui-icon-span">
+											<span class="mui-icon mui-icon-select"></span>
+										</span>
+									</div>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td class="aws-form-ux-content">
+								<span class="mui-input-row requiredMobile">
+									<textarea style='border:0px;height:120px;width:100%;padding:12px 12px 12px 21px;' placeholder="<I18N#留言>" class="awsui-input" name="urgeContent" id="urgeContent"></textarea>
+								</span>
+							</td>
+						</tr>
+					</table>
+					<div id="DOM_AWS_OPINION_MSG_Files">
+						<#requiredFile1><div style="width:100%;text-align:center;border-top: 1px solid #42A5F5;padding:8px 12px 0px 12px;">
+						<span id="commentFiles" class="aws-form-mobile-commentbtn"><span class="awsui-iconfont">&#xe623;</span>添加</span>						</div><#requiredFile2>
+						<#ArchivesHTML>
+					</div>
+				</div>
+			</div>
+			<div id="hiddenValue">
+				<#hiddenValue>
+            	<input type="hidden" id="isMobile" name="isMobile" value="true" />
+            </div>
+		</form>
+	    <nav class="mui-bar mui-bar-tab" id='send_nav' style='display:none;background-color: #F3F3F3;z-index: 999;'>
+	        <iframe id="dialog_toolbar_extend_btn_action_page_frame_mobile" name="dialog_toolbar_extend_btn_action_page_frame_mobile" src="" frameborder="0" width="100%" height="100%" style='bottom: 0px;position: absolute;'></iframe>
+	    </nav>
+	    <div id='boItemNameSearch_div' class='mui-search-div'></div>
+	</body>
+</html>

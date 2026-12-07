@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var    表单设计器浏览器版本说明 = "<I18N#表单设计器浏览器版本说明>";
+			var 添加表单终端 = "<I18N#添加表单终端>";
+			var 确认删除设备表单吗 = "<I18N#确认删除设备表单吗>";
+			var 提示 = "<I18N#提示>";
+			var 正在删除请稍后 = "<I18N#正在删除请稍后>";
+			var 主表 = "<I18N#主表>";
+			var 子表 = "<I18N#子表>";
+		</script>
+<title>Form<I18N#表单模型></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/uuid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.page.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+ <script type="text/javascript">
+var groupName = "<#groupName>";
+var sessionId = "<#sessionId>";
+var formDefId = "<#formDefId>";
+var clientTy = "<#clientType>";
+var tabArray = new Array(<#tabArray>);
+var categoryName="<#categoryName>";
+var appId="<#appId>";
+var formName="<#formName>";
+var boJson=<#boJson>;
+var themeAppId="<#themeAppId>";
+var categoryName="<#categoryName>";
+
+var selecteIndex="";
+var formCount="<#formCount>";
+var mastFormItemId="<#mastFormItemId>";
+var subJson=<#subJson>;
+var templateList=<#templateList>;
+var formPrintCanUseFlag=<#formPrintCanUseFlag>;
+var relateFormPrint=<#relateFormPrint>;
+
+</script>
+<style>
+h1{font: bold 12px tahoma,arial,verdana,sans-serif;}
+</style>
+</head>
+<body>
+<form action="./w" method=post id=frmMain name=frmMain>
+	<div id="head"><h1 class="x-panel-header"><#groupName></h1></div>
+	<div id="tabContent">
+		<div id="tabs-panel"></div>
+		<div id="tabs"></div>
+	</div>
+	<#formWizard>
+	<input type="hidden" name="sid" value="<#sid>">
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=formDefId value="<#formDefId>">
+	<input type=hidden name=pageType value='<#pageType>'>
+</form>
+<div  id="formprint-add-dlg" style="display:none;">
+	<div id="formprint-add-dlg-content" style="padding-top: 10px; height: 120px; overflow: hidden;">
+		<table style="width: 100%; height: 70px;" class="awsui-ux" cellspacing="0" cellpadding="0">
+			<tbody>
+			<tr height="45">
+				<td width="30%">模板名称</td>
+				<td class="required">
+					<input type="text" name='formTplName' id='formTplName' placeholder="请输入模板名称"   value='' class="awsui-input">
+				</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</div>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

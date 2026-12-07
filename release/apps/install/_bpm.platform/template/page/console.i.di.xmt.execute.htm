@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+    <title>模拟运行</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js">
+    </script>
+    <script type="text/javascript" src="../commons/js/awsui.js">
+    </script>
+    <script type="text/javascript" src="../commons/js/public.js">
+    </script>
+    <script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.di.xmt.execute.js">
+    </script>
+    <script type="text/javascript">
+        	var type = "<#type>";
+        	var sid = "<#sid>";
+        	var xmtfile = "<#xmtfile>";
+        	var gridData = <#gridData>;
+        	var rendertb = <#rendertb>;
+        	var renderGrid = <#renderGrid>;
+        	var submit = <#submit>;
+    </script>
+    <style type="text/css">
+    <!-- .save {
+        background-image: url(../apps/_bpm.platform/img/model/save.gif) !important;
+    }
+    
+    .add {
+        background-image: url(../apps/_bpm.platform/img/model/add.gif) !important;
+    }
+    
+    .remove {
+        background-image: url(../apps/_bpm.platform/img/model/Delete.gif) !important;
+    }
+    
+    .iconRunSimulate {
+        background-image: url(../apps/_bpm.platform/img/model/admin.gif) !important;
+    }
+    </style>
+</head>
+<body>
+    <form action="./w" method=post name=frmMain id = "frmMain">
+        <div id="toolbar" class="fixedToolbar">
+        </div>
+        <div align = "center" width = "100%">
+            <table class="awsui-ux">
+                <#profile>
+                <tr>
+                    <td colspan = "2" align = "left">
+                        <div id = "GridDIV">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <input type=hidden name=sid value = "<#sid>"><input type=hidden name=type class='txt' value = "<#type>"><input type=hidden name=xmtfile value = "<#xmtfile>"><input type=hidden name=params  class='txt' id = "params" value = "<#params>"><input type=hidden name=cmd value = "CONSOLE_I_DI_SIMULATE_DATA_HTML">
+    </form>
+</body>
+</html>

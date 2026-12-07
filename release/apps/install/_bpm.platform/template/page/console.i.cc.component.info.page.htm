@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+<script type="text/javascript" src="../commons/awsui/js/icon.array.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>Process CMP连接配置</title>
+<script type="text/javascript">
+$(document).ready(function(){
+	var width = $("#diyGrid").parent().width();
+	buildGrid("diyGrid",<#diyData>,{width:width});
+
+	var debugOpt ={
+		swheight:20
+	};
+	var onsw=$(".js-switch-on").switchButton(debugOpt);
+	onsw.changeStatus(<#debug>);
+
+
+	var selectopt = {
+		width: "100%"
+	}
+	$("#svtype").select2(selectopt);
+	if(typeof isReadOnlyAppAuth!="undefined"&&isReadOnlyAppAuth){
+		$(".ccsavebtn,#addRecord,#deleteRecord").remove();
+	}
+	
+	if (!(typeof isReadOnlyAppAuth != 'undefined' && isReadOnlyAppAuth)) {
+		$('#f_iconPicker').iconPicker({
+			height: 130,
+			position: "bottom-left",
+			type: 'background', //type为background时，改变图标背景颜色; type为icon时,改变图标颜色,默认为icon;
+			background:'<#iconFontColor>', //选中的背景色
+			icon:'<#iconFontCode>', //默认选中的字体图标
+			iconList: iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", ""],["主页", "&#xe601;"]]
+			callback: function (item, options) { //点击图标回调函数
+				item.find("img").hide();
+				item.find(".awsui-iconfont").html(options.icon);
+				var iconparams = options.icon + "|" + options.background;
+				$("#icon").val(iconparams);
+			}
+		});
+	}
+})
+// 校验方法
+function isValid(){
+	var ps = ["name", "className", "svtype" ];
+	var psTip = ["名称", "类路径", "服务类型" ];
+	var valid = true;
+	for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+			$.simpleAlert("[" + psTip[i] + "]" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	}
+	
+	if (!valid) {
+		return false;
+	}
+	return true;
+}
+function trim(str){
+    return str.replace(/(^\s*)|(\s*$)/g, "");
+}
+
+function getVal(r){
+    var value = $("#" + r).val();
+    return trim(value);
+}
+
+// 获得当前配置信息
+function getProfile(){
+	var profile = {};
+	var ps = [ "svtype", "className", "icon", "desc"];
+	for (var i = 0; i < ps.length; i++) {
+		profile[ps[i]] = $("#" + ps[i]).val();
+	}
+	profile["diyData"] = getDiyData();
+	return awsui.encode(profile);
+}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post id = frmMain name=frmMain>
+<!--<div id='tools' class="awsui-toolbar fixed" style="display:none;">
+	<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+</div>-->
+<table class="awsui-ux">
+  	<tbody><tr><td>   
+	<fieldset>
+ 	  	  <legend>基本信息</legend>
+		  <table class="awsui-ux">
+			  <tr>
+				  <td class='awsui-ux-title' colspan="2"><span class='ccrequired'>名称</span></td>
+			  </tr>
+			  <tr>
+				  <td style='width:70%;'>
+					  <input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/>
+				  </td>
+				  <td rowspan='4' align='center'>
+	    				<div id="f_iconPicker"  class="awsui-public-box-content" style="width:100px; text-align: center;height: 100px;line-height: 100px;background: <#iconFontColor>;border-radius: 50%;position: relative;">
+                                      <#iconShowImg>
+                                      <span class="awsui-circle" style="cursor:pointer;">
+							   <i class="awsui-iconfont" style="font-size: 50px;color:#ffffff;"><#iconFontCode></i>
+							</span>
+                       </div>
+                       <div style="padding-top: 10px;text-align: center;width: 100px;color: #ccc;">点击设置图标</div>
+				  </td>
+			  </tr>
+			  <tr>
+				  <td class='awsui-ux-title'><span class='ccrequired'>类路径</span></td>
+			  </tr>
+			  <tr>
+				  <td>
+					  <input title='需继承：com.actionsoft.bpms.bpmn.engine.servicetask.HelperService' type="text" name="className" id="className" class="awsui-input" value = "<#className>"/>
+				  </td>
+			  </tr>
+			  <tr>
+				  <td class='awsui-ux-title' colspan='2'><span class='ccrequired'>服务类型</span></td>
+			  </tr>
+			  <tr>
+				  <td colspan='2' class="svtypetd">
+				 <#svtype>
+				  </td>
+			  </tr>
+			 <tr style="display:none;">
+				  <td class='awsui-ux-title' colspan='2'>图标信息</td>
+			  </tr>
+			  <tr style='display: none;'>
+                   <td colspan='2'>
+						<input type="text" name="icon" id="icon" class="awsui-input"  value = "<#icon>" placeholder="流程节点上显示，例如：../apps/com.actionsoft.apps.xx/img/x.png , 图标尺寸建议：16px * 16px"/>
+					</td>
+			  </tr>
+		    <tr style="display:none;">
+		      <td class="awsui-ux-title">分组</td>
+		      <td  colspan="3"><input type="text" name="group" id="group" class="awsui-input" value = "<#group>" maxLength=25/></td>
+		    </tr>
+			  <tr>
+				  <td class='awsui-ux-title' colspan='2'>描述</td>
+			  </tr>
+			  <tr>
+				  <td colspan='2'>
+					  <textarea type="text"  id="desc" class ="awsui-input" style='height:48px;'><#desc></textarea>
+				  </td>
+			  </tr>
+		</table>
+  	</fieldset>
+
+		<fieldset>
+			<legend>扩展属性</legend>
+			<table class="awsui-ux">
+				<tr class="extproptr">
+					<td colspan='2'>
+						<!--<div class="awsui-toolbar" style="width:100%;">
+							<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+
+							<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+						</div>-->
+						<div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+							<a type="button" id="addRecord" onclick="addRecord();" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+								<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+							</a>
+							<a type="button" id="deleteRecord" onclick="deleteRecord('diyGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+								<i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+							</a>
+						</div>
+						<div id="diyGrid"  style="width:100%;"></div>
+					</td>
+				</tr>
+
+
+			</table>
+		</fieldset>
+
+</td></tr>
+<tr><td>  
+  <fieldset>
+ 	<legend>运行</legend>
+  	<table class="awsui-ux">
+	    <tr>
+  			<td class='awsui-ux-title'>出站日志</td>
+			<td align="left" colspan='3'><input type="checkbox" class="js-switch-on" id='debug' checked="checked"></td>
+	    </tr>
+	</table>
+  </fieldset>
+</td></tr>
+<tr class="managedInfoUx"><td>
+<#managedInfo>
+</td></tr>
+</tbody>
+</table> 
+<input type="hidden" name="id" id="id" value = "<#id>"/>
+<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+<input type="hidden" name="type" id="type" value = "<#type>"/>
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+ 	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

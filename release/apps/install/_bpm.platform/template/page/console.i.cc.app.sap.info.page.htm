@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>SAP 连接配置</title>
+<script type="text/javascript"> 
+$(document).ready(function(){
+	$("#none1").css("display","none");
+	$("#none2").css("display","none");
+	$("#none3").css("display","none");
+	initGroupEditor();
+	buildGrid("paramsGrid",<#params>);
+	buildGrid("diyGrid",<#diyData>);
+	var debugOpt ={
+		swheight:20
+	};
+	var onsw=$(".js-switch-on").switchButton(debugOpt);
+	onsw.changeStatus(<#debug>);
+})
+// 校验方法
+function isValid(){
+	var ps = ["name","user","password","httpUrl","rfcName"];
+	var psTip = ["名称","用户名","口令","Adapter Server URL","RFC函数名"];
+	var valid = true;
+	for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+			$.simpleAlert("[" + psTip[i] + "]" + "不允许为空","info",1500,{model:true});
+			valid = false;
+			return false;
+		}
+	}
+	
+	if(!valid){
+		return false;
+	}
+	
+	return true;
+}
+function trim(str){
+    return str.replace(/(^\s*)|(\s*$)/g, "");
+}
+
+function getVal(r){
+    var value = $("#" + r).val();
+    return trim(value);
+}
+function initGroupEditor(){
+	awsui.ajax.request({
+            url: './w',
+            method: 'POST',
+            data: {
+                cmd: "CONSOLE_I_CC_DESIGN_GROUP",
+                sid: parent.sid,
+              type :'<#type>'
+            },
+            success: function(source){
+				source=awsui.decode(source);
+				$("#group").combobox({
+                    width: 320,
+                    multiple: false,
+                    listHeight: 120,
+                   editable: true,
+                    source: source
+                });
+            }
+        })
+}
+// 获得当前配置信息
+function getProfile(){
+	var profile = {};
+	var ps = ["user", "password","httpUrl","rfcName","encoding","group", "desc"];
+	for(var i=0;i<ps.length;i++){
+		profile[ps[i]] = $("#" + ps[i]).val();
+	}
+	try{
+		profile["diyData"] = getDiyData();
+		profile["params"] = getDiyData("paramsGrid");
+	}catch(e){
+	}
+	return awsui.encode(profile);
+}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post id = frmMain name=frmMain>
+ <!--<div class="awsui-toolbar fixed" style="display:none;">
+    <a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+    <span class="separator"></span> 
+	<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+ </div>-->
+ <table class="awsui-ux">
+    <tbody><tr><td>     
+		<fieldset>
+	  	<legend>基本信息</legend>
+	  	<table class="awsui-ux">
+			<tr>
+				<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>名称</span></td>
+			</tr>
+			<tr>
+				<td colspan='2'>
+					<input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/>
+				</td>
+			</tr>
+	    <!--<tr>
+	      <td class="awsui-ux-title" style="width: 23%">名称</td>
+	      <td  colspan="3"><span class="required"><input type="text" name="name" id="name" class="txt" value = "<#name>"/></span></td>
+	    </tr>-->
+
+			<tr>
+				<td class='awsui-ux-title' ><span class="ccrequired">用户</span></td>
+				<td class='awsui-ux-title' ><span class="ccrequired">口令</span></td>
+			</tr>
+			<tr>
+				<td><input class='awsui-input' type="text" name="user" id="user" value = "<#user>"/></td>
+				<td><input class='awsui-input' type="password" name="password" id="password" value = "<#password>" autocomplete="nope"/></td>
+			</tr>
+
+	   <!-- <tr id = "utr">
+	      <td class="awsui-ux-title">用户</td>
+	      <td><span class="required"><input class='txt' type="text" name="user" id="user" value = "<#user>"/></span></td>
+	      <td class="awsui-ux-title" style="text-align: center;">口令</td>
+	      <td>  <span class="required"><input class='txt' type="password" name="password" id="password" value = "<#password>" autocomplete="nope"/></span></td>
+	    </tr>-->
+
+			<tr>
+				<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>Adapter Server URL</span></td>
+			</tr>
+			<tr>
+				<td colspan='2'>
+					<input type="text" name="httpUrl" id="httpUrl" class="awsui-input"  value = "<#httpUrl>"/>
+				</td>
+			</tr>
+	    <!--<tr>
+	      <td class="awsui-ux-title">Adapter Server URL</td>
+	      <td colspan="3">
+		      <span class="required"><input type="text" name="httpUrl" id="httpUrl" class="txt"  value = "<#httpUrl>"/></span>
+	      </td>
+	    </tr>-->
+
+			<tr>
+				<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>RFC函数名</span></td>
+			</tr>
+			<tr>
+				<td colspan='2'>
+					<input type="text" name="rfcName" id="rfcName" class="awsui-input"  value = "<#rfcName>"/>
+				</td>
+			</tr>
+	  <!--  <tr>
+	      <td class="awsui-ux-title">RFC函数名</td>
+	      <td colspan="3">
+		      <span class="required"> <input type="text" name="rfcName" id="rfcName" class="txt"  value = "<#rfcName>"/></span>
+	      </td>
+	    </tr>-->
+	    
+	  <!--  <tr id="none1">
+	    	<td class="awsui-ux-title">请求参数</td>
+	    	<td colspan="3"  id = 'inputtd'><div id = "paramsGrid"></div></td>
+	    </tr>
+	    
+	    <tr id="none2">
+	    	<td class="awsui-ux-title">参数编码</div></td>
+	    	<td colspan="3"  id = 'outputtd'><#encoding></td>
+	    </tr>
+	    
+	    <tr id="none3">
+	    	<td class="awsui-ux-title">扩展属性</div></td>
+	    	<td colspan="3" ><div id = "diyGrid"></div></td>
+	    </tr>-->
+		<tr>
+			<td class='awsui-ux-title' colspan='2'>描述</td>
+		</tr>
+		<tr>
+			<td colspan='2'>
+				<textarea style="height:60px;" class="awsui-input" id="desc"  name="desc" ><#desc></textarea>
+			</td>
+		</tr>
+		<!--<tr>
+				  <td class="awsui-ux-title">描述</td>
+				  <td colspan="3"><textarea style="height:60px;" class="txt" id="desc"  name="desc" ><#desc></textarea></td>
+		 </tr>-->
+	    <tr style="display:none;">
+	      <td class="awsui-ux-title">分组</div></td>
+	      <td colspan="3" ><input type="text" name="group" id="group" class="txt" value = "<#group>"/></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	   </td></tr>
+    <tr><td>  
+ 	<fieldset>
+	  	<legend>运行</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	    <td class='awsui-ux-title'>出站日志</td>
+		<td align="left" colspan='3'><input  id="debug"  type="checkbox" class="js-switch-on" 　checked="checked"></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	  </td></tr>
+	  <tr class="managedInfoUx"><td>
+        <#managedInfo>
+      </td></tr>
+</tbody></table>
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

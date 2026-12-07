@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>部门列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.v.deptlist.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.batchaddac.js"></script>
+
+<script type="text/javascript">
+	var 添加 = "<I18N#添加>";
+var sessionId = "<#sessionId>";
+var departmentFullId = "<#departmentFullId>";
+var disableDeptBtn = <#disableDeptBtn>;
+var disableUserBtn = <#disableUserBtn>;
+	var resourceType = '<#resourceType>';
+	var orgIdentityManagedByThird = <#orgIdentityManagedByThird>;
+</script>
+<style type="text/css">
+.i-job-title {
+    overflow: hidden;
+    zoom: 1;
+    color: #53709A;
+    padding: 5px 3px 4px 5px;
+    line-height: 14px;
+    padding: 6px 6px;
+    font-size: 12px;
+    background-color: #F8F8F8;
+    position: relative;
+}
+.awsui-linkbutton .disable {
+    opacity: 0.5;
+    filter: alpha(opacity = 50);
+    cursor: inherit;
+}
+
+.awsui-linkbutton:hover .disable:hover {
+    background: #fff;
+    color: #666;
+	border:none
+}
+
+.awsui-toolbar{
+			box-shadow:none !important;
+			border-bottom:0px !important;
+			height: 36px !important;
+		    padding-top: 10px !important;
+		    padding-bottom: 0px !important;
+		}
+div.aws-grid{
+  box-shadow:none !important;
+}
+ .awsui-toolbar>a{
+   margin-left:10px;
+ }
+.refreshbtn{
+	display: inline-block;
+	font-size: 16px;
+	cursor: pointer;
+	color: #333333;
+	width: 34px;
+	height: 26px;
+	line-height: 26px;
+	border: 1px solid #e8e8e8;
+	margin: 0px 0px 0px 0px;
+	text-align: center;
+	border-radius: 2px;
+	outline: none !important;
+}
+</style>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="i-job-title" >
+		<span class="i-job-title-text" >
+			<#departmentFullName><span style='background-color:#FF0;float:right;padding-bottom:2px;'><b>当前在虚拟组织&nbsp;&nbsp;</b></span>
+		</span>
+	</div>
+	<div class="awsui-toolbar">
+		<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+		<div class="awsui-btn-group">
+			<span type="button" class="awsui-btn awsui-btn-blue" id="addUser" onclick="addUser();" style="margin-right:10px;">新建人员</span>
+		<span type="button" class="awsui-btn awsui-btn-blue" id="batchAddUser" onclick="batchAddUser();" style="margin-right:10px;">批量新建人员</span>
+		<span type="button" class="awsui-btn awsui-btn-danger" id="batchDeleteUser" onclick="batchDeleteUser();" style="margin-right:10px;">批量删除人员</span>
+		</div>
+		<div class="awsui-btn-group">
+		<span type="button" class="awsui-btn awsui-btn-blue" id="addDept" onclick="addDepartment();" style="margin-right:10px;">新建部门</span>
+		<span type="button" class="awsui-btn awsui-btn-blue" id="batchAddDept" onclick="batchAddDepartment();" style="margin-right:10px;">批量新建部门</span>
+		<span type="button" class="awsui-btn awsui-btn-danger" id="batchDeleteDept" onclick="batchDeleteDepartment();" style="margin-right:10px;">批量删除部门</span>
+		</div>
+		<span id="batchGradeSecurity" onclick="openBatchAc();" type='button' class='awsui-btn' style='display:none;margin-right:10px !important;'><I18N#权限批量重设></span>
+	</div>
+	<div id="center"></div>
+	<#sid>
+	<input type="hidden" id="actype"/>
+	<input type=hidden name=cmd value=""/>
+	<input type=hidden name=departmentId value="<#parentId>"/>
+	<input type=hidden name=companyId value="<#companyId>"/>
+	<input type=hidden name=select_company value="<#companyId>"/>
+	<input type=hidden name=select_dept value="<#parentId>"/>
+	<input type=hidden name=parentId value="<#parentId>"/>
+	<input type=hidden name=user_id value=""/>
+	<input type=hidden name=userId value="" />
+	<input type=hidden name=isSetSecurity value="<#isSetSecurity>"/>
+	<input type=hidden name=idList value="<#isSetSecurity>"/>
+</form>
+<div id="new_ac" title="管理权限" style="width:650px;height:400px;display:none;">
+	<div id="content" style="height:320px;padding: 0;" class="dlg-content awsui-ux">
+		<iframe name="ac_win" id="ac_win"  frameborder=0 style="width:100%;height:100%;"   src=''></iframe>
+	</div>
+</div>
+</body>
+</html>

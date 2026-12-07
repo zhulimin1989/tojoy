@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<aws-actions>
+  <cmd-bean name="WorkFlow_Execute_MessageCreate">
+    <param name="wfType"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_FileLongValue_Open">
+    <param name="id"/>
+    <param name="entityName"/>
+    <param name="fieldName"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist">
+    <param name="processGroupName"/>
+    <param name="boxType"/>
+    <param name="pageNow"/>
+    <param name="isShowTabs"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_DiggerCondition">
+    <param name="workflowstyle"/>
+    <param name="boxType"/>
+    <param name="pageNow"/>
+    <param name="searchDiggerId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_DiggerCondition_exec">
+    <param name="workflowstyle"/>
+    <param name="boxType"/>
+    <param name="pageNow"/>
+    <param name="diggerId"/>
+    <param name="sql"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Create">
+    <param name="processGroupName"/>
+    <param name="processDefId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_CreateSelectWF">
+    <param name="processGroupName"/>
+    <param name="processDefId"/>
+    <param name="title"/>
+    <param name="from"/>
+  </cmd-bean>
+  <!--
+  <cmd-bean name="CLIENT_DW_BODATA_REMOVE">
+    <param name="processGroupName"/>
+    <param name="boxType"/>
+    <param name="id"/>
+    <param name="isShowTabs"/>
+  </cmd-bean>
+  -->
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_Viewer">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="workflowStepId"/>
+    <param name="openstate"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_Open">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="formModelId"/>
+    <param name="openstate"/>
+    <param name="meId" default="0"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Urge_Attach_Upload">
+    <param name="bindId"/>
+    <param name="stepNo"/>
+    <param name="flowId"/>
+    <param name="taskId"/>
+    <param name="selectJumpStep"/>
+    <param name="urgeContent"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Urge_Attach_Open">
+    <param name="bindId"/>
+    <param name="stepNo"/>
+    <param name="flowId"/>
+    <param name="taskId"/>
+    <param name="urgeContent"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Urge_Attach_Remove">
+    <param name="bindId"/>
+    <param name="stepNo"/>
+    <param name="flowId"/>
+    <param name="taskId"/>
+    <param name="urgeContent"/>
+    <param name="fn"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_RefKMFile_knowledge">
+    <param name="kmid"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_RefKMFile_NoResult"/>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_RefKMFile_cardList">
+    <param name="kmid"/>
+    <param name="fileType"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_RefKMFile_filecopy">
+    <param name="kmid"/>
+    <param name="bindid"/>
+    <param name="metadatamapid"/>
+    <param name="selectedkmid"/>
+    <param name="selectedfilename"/>
+    <param name="meid"/>
+    <param name="primaryid"/>
+    <param name="fileType"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_Open">
+    <param name="id"/>
+    <param name="subSheetId"/>
+    <param name="openstate"/>
+    <param name="formModelId" default="0"/>
+    <param name="formType"/>
+    <param name="meId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_GridPage">
+    <param name="active"/>
+    <param name="flag1"/>
+    <param name="flag2"/>
+    <param name="rootdir"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_OpenbyUrl">
+    <param name="flag1"/>
+    <param name="flag2"/>
+    <param name="openstate"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_Upload">
+    <param name="dataId"/>
+    <param name="metaDataMapId"/>
+    <param name="id"/>
+    <param name="subSheetId"/>
+    <param name="formModelId" default="0"/>
+    <param name="bindValue"/>
+    <param name="openstate"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Form_Attach_Remove">
+    <param name="dataId"/>
+    <param name="metaDataMapId"/>
+    <param name="id"/>
+    <param name="subSheetId"/>
+    <param name="fn"/>
+    <param name="formModelId" default="0"/>
+    <param name="openstate"/>
+    <param name="formType"/>
+    <param name="meId"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_File_Open">
+    <param name="id"/>
+    <param name="pageType"/>
+    <param name="openstate"/>
+    <param name="operator"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Help_Open">
+    <param name="workflowId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Page_Open">
+    <param name="id"/>
+    <param name="pageType"/>
+    <param name="openstate"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Monitor_Track_List">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Monitor_Track_Detail">
+    <param name="processInstanceId"/>
+    <param name="activityId"/>
+    <param name="type"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_PressCall">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_PressCall_SMS">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_RestartProcess">
+    <param name="processGroupName"/>
+    <param name="boxType"/>
+    <param name="id"/>
+    <param name="opinion"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_UndoNextTransaction">
+    <param name="processGroupName"/>
+    <param name="boxType"/>
+    <param name="task_id"/>
+    <param name="opinion"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Page_SetSecurityLayer">
+    <param name="id"/>
+    <param name="securityLayer"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Workflow_Help">
+    <param name="workFlowStepId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_AdHocTask_Page">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_AdHocTask_JsonTree">
+    <param name="requestType"/>
+    <param name="param1"/>
+    <param name="param2"/>
+    <param name="param3"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_AdHocTask_Create">
+    <param name="id"/>
+    <param name="participant"/>
+    <param name="title"/>
+    <param name="opinion"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_AdHocTask_Complete">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_CCTask_Page">
+    <param name="id"/>
+    <param name="nReadToType"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_CCTask_Create">
+    <param name="id"/>
+    <param name="participant"/>
+    <param name="title"/>
+    <param name="taskOwner"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Transaction_Check">
+    <param name="id"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Transaction_Urge">
+    <param name="flowId"/>
+    <param name="nowStepNo"/>
+    <param name="id"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_View_Urge">
+    <param name="flowId"/>
+    <param name="fromStepNo"/>
+    <param name="stepNo"/>
+    <param name="bindId"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_ArchivesWin">
+    <param name="id"/>
+    <param name="volumeId"/>
+    <param name="storeRoomName"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Archives">
+    <param name="id"/>
+    <param name="volumeId"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Transaction_JumpActivity">
+    <param name="id"/>
+    <param name="nextActivityId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Transaction_DelegateTask_Page">
+    <param name="id"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Transaction_CompleteTask">
+    <param name="id"/>
+    <param name="priority"/>
+    <param name="activityDefId"/>
+    <param name="participants"/>
+    <param name="title"/>
+    <param name="isShortMessage"/>
+    <param name="isBranch"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name=" WorkFlow_Execute_Transaction_DelegateTask_Create">
+    <param name="id"/>
+    <param name="participant"/>
+    <param name="opinion"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Urge_Save">
+    <param name="bindId"/>
+    <param name="stepNo"/>
+    <param name="toStepId"/>
+    <param name="urgeContent"/>
+    <param name="flowId"/>
+    <param name="taskId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Disaccord">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Re_Disaccord">
+    <param name="id"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_Printer_Open">
+    <param name="id"/>
+    <param name="task_id"/>
+    <param name="formModelId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_P_Save">
+    <param name="id"/>
+    <param name="meId"/>
+    <param name="formModelId" default="0"/>
+    <param name="pageNow"/>
+    <param name="bindValue"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_P_Save_Ajax">
+    <param name="id"/>
+    <param name="meId"/>
+    <param name="formModelId" default="0"/>
+    <param name="pageNow"/>
+    <param name="bindValue"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_P_Save_Next">
+    <param name="id"/>
+    <param name="meId"/>
+    <param name="formModelId" default="0"/>
+    <param name="bindValue"/>
+    <param name="openstate"/>
+    <param name="task_id"/>
+  </cmd-bean>
+   <cmd-bean name="WorkFlow_Execute_Transaction_SelfDispose">
+    <param name="id"/>
+    <param name="task_id"/>
+    <param name="openstate"/>
+  </cmd-bean>
+   <cmd-bean name="WorkFlow_Execute_Worklist_CheckIsExistBOData">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_TempRemove">
+    <param name="id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_API_OpenForm">
+    <param name="workflowUUID"/>
+    <param name="formUUID"/>
+    <param name="workflowAction"/>
+    <param name="id"/>
+    <param name="boName"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_Open">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_ReadXML">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="start" default="1"/>
+    <param name="meId" default="1"/>
+    <param name="filterStr"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_ReadTGJson">
+    <param name="id"/>
+    <param name="start" default="1"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="anode"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_Save">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="bindDataStr"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_Remove">
+    <param name="id"/>
+    <param name="pagenow" default="1"/>
+    <param name="openstate"/>
+    <param name="subSheetId"/>
+    <param name="selectedKeys"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_CreateDefauleValue">
+    <param name="id"/>
+    <param name="task_id"/>
+    <param name="subSheetId"/>
+    <param name="meId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_AjaxSheet_ReqRid">
+    <param name="subSheetId"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_Search_MetaData_FiledValue
+		">
+    <param name="formModelId"/>
+    <param name="searchFiled"/>
+    <param name="query"/>
+    <param name="limit"/>
+    <param name="start"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_Search_By_Sql">
+    <param name="recordNum"/>
+    <param name="limit"/>
+    <param name="start"/>
+    <param name="source"/>
+    <param name="filedName"/>
+    <param name="sql"/>
+    <param name="query"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_BindReport_FieldValue_Casecade">
+    <param name="formModelId"/>
+    <param name="cascadeField"/>
+    <param name="bindData"/>
+    <param name="searchType"/>
+    <param name="sourceField"/>
+    <param name="fileName"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Satisfation">
+    <param name="bind_id"/>
+    <param name="task_id"/>
+  </cmd-bean>
+  <cmd-bean name="WorkFlow_Execute_Worklist_Satisfation_Save">
+    <param name="bind_id"/>
+    <param name="task_id"/>
+    <param name="workflow_design_satisfation_value"/>
+    <param name="workflow_form_satisfation_value"/>
+    <param name="workflow_design_satisfation_opinion"/>
+    <param name="workflow_form_satisfation_opinion"/>
+  </cmd-bean>
+  
+</aws-actions>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EXP Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/iae/console.iae.export.page.new.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/iae/console.iae.export.new.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<style type="text/css">
+.iconUp {background-image:url(../aws_img/navup.gif)!important;}
+.iconExport {background-image:url(../aws_img/model.export.gif)!important;}
+.iconImport {background-image:url(../aws_img/model.import.gif)!important;}
+#loading{
+	position:absolute;
+	left:40%;
+	top:40%;
+	padding:2px;
+	z-index:20001;
+    height:auto;
+}
+#loading img {
+    margin-bottom:5px;
+}
+#loading .loading-indicator{
+	color:#555;
+	font:12px tahoma,arial,helvetica;
+	padding:30px;
+	margin:0;
+    text-align:center;
+    height:auto;
+}
+</style>
+<script type="text/javascript">
+var exp_Frame_left = "<#Exp_Frame_left>";
+var exp_Frame_main = "<#Exp_Frame_main>";
+</script>
+</head>
+<body>
+<form action="./w" method=post id=frmMain name=frmMain>
+	<!--div id="loading">
+		<div class="loading-indicator">正在加载数据，请稍候...</div>
+	</div-->
+	<div id="treeDiv">
+		<iframe id='leftFrame' name='leftFrame' frameborder="0"  src="<#Exp_Frame_left>" width=100% height=100%></iframe>
+	</div>
+	<div id="mainDiv">
+		<iframe id='mainFrame' name='mainFrame' frameborder="0"  src="<#Exp_Frame_main>" width=100% height=100%></iframe>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=id value=''>
+	<input type=hidden name=expName value=''>
+	<input type=hidden name=modelName value=''>
+	<input type=hidden name=navList value=''>
+	<input type=hidden name=isExpData value=''>
+	<input type=hidden name=pageType value='<#pageType>'>
+</form>
+</body>
+</html>

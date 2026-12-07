@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>权限组列表</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script>
+			var 数据已刷新 = "<I18N#数据已刷新>";
+			var isManager = <#isManager>;
+			if(!isManager){
+				$(function(){
+					$(".awsui-toolbar button").remove();
+				});
+			}
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.list.js"></script>
+		<style>
+			.refreshbtn{
+				display: inline-block;
+				font-size: 16px;
+				cursor: pointer;
+				color: #333333;
+				width: 34px;
+				height: 26px;
+				line-height: 26px;
+				border: 1px solid #e8e8e8;
+				margin: 0px 5px 0px 0px;
+				text-align: center;
+				border-radius: 2px;
+				outline: none !important;
+			}
+		</style>
+	</head>
+	<body >
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div class="awsui-toolbar">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+				<div class="awsui-btn-group">
+					<button id="add" type="button" class="awsui-btn awsui-btn-blue" style="margin-right:10px;">+&nbsp;&nbsp;<I18N#新建></button>
+					<button id="delete" type="button" class="awsui-btn awsui-btn-danger" style="display:none;margin-right:10px;">删除</button>
+				</div>
+			</div>
+			<div id="secListGrid"></div>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=groupId>
+			<input type=hidden name=groupName>
+			<input type=hidden name=roleId>
+			<input type=hidden name=categoryName value="<#categoryName>">
+
+		</form>
+		<div title="新建权限组" style="width:600px;display:none;" id="dialog-normal">
+			<div id="content" style="height:150px;" class="dlg-content  awsui-ux">
+				<table class="awsui-ux">
+					<tr>
+						<td class="awsui-ux-title">权限组名称</td>
+						<td><span class='required'>
+							<input id = "perminssionName" class="awsui-input" type="text"/>
+						</span></td>
+					</tr>
+					<tr>
+						<td class="awsui-ux-title">说明</td>
+						<td>
+						<input id="perminssionDesc" name ="perminssionDesc" class="awsui-input" type="text"/>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+
+	</body>
+</html>

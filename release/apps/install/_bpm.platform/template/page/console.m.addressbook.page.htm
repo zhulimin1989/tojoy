@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<!--添加grid样式和js start-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.addressbook.js"></script>
+
+		<title>地址簿</title>
+		<style type="text/css">
+			body {
+				overflow: hidden;
+			}
+			.active {
+				background-color: #eaecee;
+				color: #005a9e;
+				font-weight: bold;
+			}
+			.groupStyle:hover {
+				background-color: #DCDCDC;
+			}
+			.groupStyle {
+				text-align: center;
+				height: 40px;
+				line-height: 40px;
+				padding-top: 5px;
+				cursor: pointer;
+				color: #666666;
+				border-bottom-width: 1px;
+				border-bottom-style: solid;
+				border-bottom-color: rgb(204, 204, 204);
+			}
+			.operation {
+				width: 1px;
+				float: left;
+				text-align: center;
+				height: 100%;
+				padding-top: 85px;
+				border-left-width: 1px;
+				border-left-style: solid;
+				border-left-color: rgb(204, 204, 204);
+			}
+			#addressTree {
+				float: left;
+				width: 320px;
+				height: 300px;
+				margin-left: 10px;
+				padding-top: 5px;
+			}
+			#search {
+				width: 250px;
+			}
+			legend {
+				margin: 0;
+				font-size: 16px !important;
+				height: 30px;
+				line-height: 30px;
+			}
+
+			.companyTree {
+				height: 100%;
+				float: left;
+				margin: 2px 8px 0px 2px;
+				width: 54%;
+			}
+
+			.root {
+				background: transparent url(../apps/_bpm.platform/img/model/add.gif) no-repeat !important;
+			}
+
+			.department {
+				background: transparent url(../apps/_bpm.platform/img/model/org-1.gif) no-repeat !important;
+			}
+
+			.user {
+				background: transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat !important;
+			}
+
+			.manager {
+				background: transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat !important;
+			}
+			.role {
+				background: transparent url(../apps/_bpm.platform/img/model/role.gif) no-repeat !important;
+			}
+			.roleGroup {
+				background: transparent url(../apps/_bpm.platform/img/model/folder.gif) no-repeat !important;
+			}
+			.Team {
+				background: transparent url(../apps/_bpm.platform/img/model/org_unit.gif) no-repeat !important;
+			}
+		</style>
+		<script type="text/javascript">
+			var targetAddress='<#targetAddress>';
+			var targetField='<#targetField>';
+			var sourceField='<#sourceField>';
+			var groupstyle = '<#groupstyle>';
+			var addressJson=<#addressJson>;
+			var isSingle=<#isSingle>;
+			var isAdvMode=<#isAdvMode>;
+			var config=<#config>;
+			var addressType='<#addressType>';
+			var leafType='<#leafType>';
+			var userDepartmentIds="<#userDepartmentIds>";
+			$(document).ready(function(){
+				IEOrEdgeScroll($("#addressTree"));
+			});
+		    function IEOrEdgeScroll($obj) {
+				var agent = navigator.userAgent.toLowerCase();
+				//window.event? window.event.returnValue = false : evt.preventDefault();
+				if (agent.indexOf("msie 8") > -1 || agent.indexOf("msie 9") > -1 ) {
+						$obj.on("mousewheel.ak DOMMouseScroll.ak",function(e){
+							if(  e.deltaY > 0){
+								this.scrollTop -= 18;
+								window.event.returnValue = false;
+								return false;
+							}
+							if(e.deltaY < 0){
+								this.scrollTop += 18;
+								window.event.returnValue = false;
+								return false;
+							}
+						});
+						$("body").on("mousewheel.ak DOMMouseScroll.ak",function(e){
+								return false;
+						});
+				 }else if(agent.indexOf("edge") > -1 || !!window.ActiveXObject || "ActiveXObject" in window){
+						var height = $obj.outerHeight();
+						$obj.on("mousewheel.ak DOMMouseScroll.ak",function(e){
+							window.isTopToIf = true;
+							if(this.scrollTop == 0 && e.deltaY > 0){
+								window.isTopToIf = false;
+								return false;
+							}
+							if(this.scrollTop == this.scrollHeight - height && e.deltaY < 0){
+								window.isTopToIf = false;
+								return false;
+							}
+						});
+						$("body").on("mousewheel.ak DOMMouseScroll.ak",function(e){
+							if(!window.isTopToIf){
+								return false;
+							}
+							window.isTopToIf = false;
+						});
+					}
+		    }  
+		</script>
+	</head>
+	<body>
+		<form action="./w" method=post name=frmMain>
+			<#sid>
+			<div class="layout" id="show_simple">
+				<div id="show_head" style="background:none;">
+					<table width=100% >
+						<tr>
+							<td  style="width:50%;">
+							<input type="text" placeholder="<i18n#快速搜索>" style="width:90%;" id="search" class="awsui-input">
+							</td>
+							<td align="right" style="width:50%;<#companyDisplay>">
+							<select name='select_company' id="select_company" style='width:90%;<#companyDisplay>' class ='awsui-select' onchange="changeGroupAddress();return false;">
+								<#companyList>
+							</select></td>
+						</tr>
+					</table>
+					<div id='liveOrgSearchGrid' style="width: 98%;position: absolute;z-index:999;overflow-y:auto;"></div>
+				</div>
+					<div  id="show_left" style="width:80px;height:310px;float: left;">
+						<#range>
+					</div>
+					<div id="show_right">
+						<div class="companyTree">
+							<ul id="addressTree"></ul>
+						</div>
+						<div id='addressValue' style="width:30%;float:right;height:100%;border-left:1px solid #ccc;position: relative" onmouseover="$('#removeAll').show();" onmouseout="$('#removeAll').hide();">
+							<div style="width:90px;float:right;padding-top: 1px;display: none;position: absolute;z-index: 998;left: 5px;top: 285px;" id='removeAll'><img  onclick="delAll();return false;"  title="全部删除" src="../apps/_bpm.portal/img/cancel.png" alt="移走关联" border="0" />
+							</div>
+							<div class="addressCompanyTree" style='overflow-y: auto;'></div>
+						</div>
+					</div>
+			</div>
+			<div style="display: none">
+				<select id="selectMail" name="selectMail" class="awsui-input" multiple style="width:100%;border:none;height:100%;"></select>
+			</div>
+		</form>
+	</body>
+</html>

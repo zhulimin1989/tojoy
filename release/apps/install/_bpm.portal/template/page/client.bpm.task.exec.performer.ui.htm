@@ -1,0 +1,43 @@
+						<tr id="potentialOwnerTR">
+							<td width="120" height="28"><I18N#候选人></td>
+							<td><div id="potentialOwnerSpan" class="performerZone"><#potentialOwnerUI></div></td>
+						</tr>
+						<tr id="titleTR" style="display:<#transactDialogDisplayTitleDisplay>">
+							<td width="120" height=28><I18N#任务标题></td>
+							<td><input type='text' name='title' class ='txt' value="<#title>" maxlength="220"></td>
+						</tr>
+						<tr id=isShortMessageTR style="display: none;">
+							<td width="120" height=28><I18N#短信提醒></td>
+							<td><#isShortMessage></td>
+						</tr>
+						<tr id=priorityTR style='display:<#isShowPriority>'>
+							<td height=28><I18N#优先级></td>
+							<td>
+								<input type="radio" name='priorityUI' id='priorityUI1' class='awsui-radio' value="1" <#checked1> />
+								<label for='priorityUI1' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#无></label>
+								<input type="radio" name='priorityUI' id='priorityUI2' class='awsui-radio' value="3" <#checked3>/>
+								<label for='priorityUI2' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#高></label>
+								<input type="radio" name='priorityUI' id='priorityUI3' class='awsui-radio' value="2" <#checked2>/>
+								<label for='priorityUI3' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#中></label>
+								<input type="radio" name='priorityUI' id='priorityUI0' class='awsui-radio' value="0" <#checked0>/>
+								<label for='priorityUI0' class='awsui-radio-label' style="white-space:nowrap;" ><I18N#低></label>
+							</td>
+						</tr>
+                        <tr id="isShortMessageContent" style="display: <#isNotifyContentDisplay>;">
+                            <td width="120" width="120" valign="top"><I18N#提醒></td>
+                            <td>
+                                <#notifyType><br/>
+                                <textarea id="notifyContent" name="notifyContent" class="awsui-input awsui-textarea" style="margin-top: 5px;"><#notifyMessageTpl></textarea>
+                            </td>
+                        </tr>
+						<tr style="display: none;">
+							<td>
+								<input type="hidden" name='isUrge' id='isUrge' value="<#isUrge>" />
+							</td>
+						</tr>
+						<tr style="<#commentHtmlDisplay>">
+							<td width="120" width="120" valign="top"><I18N#审核意见></td>
+							<td>
+								<#commentHtml>
+							</td>
+						</tr>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件扫码组件</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/mobile/getbarcode/js/console.m.ui.design.mobile.getbarcode.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+		<script>
+		</script>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain'>
+			<!--table style="border:0px;padding:0px;width:100%;table-layout: fixed;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'>数据源模式</td>
+						<td style="width:82%;">
+						<input type="radio" class="awsui-radio" checked=checked onclick="UIConfig.isSetCascade('0');return false;" name="upType" id="chk0" value="常量参考"/>
+						<label class="awsui-radio-label" for="chk0">常量 </label>
+						<input type="radio" class="awsui-radio" onclick="UIConfig.isSetCascade('1');return false;" name="upType" id="chk1" value="SQL数据"/>
+						<label class="awsui-radio-label" for="chk1">SQL数据</label>
+						<input type="radio" class="awsui-radio" onclick="UIConfig.isSetCascade('2');return false;" name="upType" id="chk2" value="键值字典"/>
+						<label class="awsui-radio-label" for="chk2"><#dictRadioHtml></label></td>
+					</tr>
+				</tbody>
+			</table-->
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style="width: 100%;">
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* 扫码后事件</font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName 字段名</font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val 扫码之后的值</font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onGetBarCodeEvent</span>(<span style="font-style: italic;">boItemName, val</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//事件处理代码</font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+		</form>
+	</body>
+</html>

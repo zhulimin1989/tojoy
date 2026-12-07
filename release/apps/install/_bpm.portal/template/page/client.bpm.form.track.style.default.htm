@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>流程跟踪</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.portal/css/client.bpm.form.track.style.default.css'/>
+		<script type="text/javascript">
+			var 详细信息 = "<I18N#详细信息>";
+			var tipInfoIds = new Array();
+			var title = '<#title>';
+			try {
+				<#tipInfo>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.track.style.default.define.js"></script>
+		<script type="text/javascript">
+			//样式，颜色
+			var jsonIds = new Array();
+			var json = new Array();
+			var nodeI18ns = new Array();
+			try {
+				<#styleJson>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+			var stepIds = '<#stepIds>';
+			//状态图标
+			var stateJsonIds = new Array();
+			var stateJson = new Array();
+			try {
+				<#stateJson>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+
+			//头像，标识
+			var headIconJsonIds = new Array();
+			var headIconJson = new Array();
+			try {
+				<#headIconJson>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+
+			//节点动作
+			var nodeActionIds = new Array();
+			var nodeAction = new Array();
+			try {
+				<#nodeAction>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+			var formInfo = '<#formInfo>';
+			function openDebugger(){
+				var url = window.location.href.replace(/formInfo\=(.*?)&/,"");
+				formInfo.trackDebugger = true;
+				window.open(url+"&formInfo="+JSON.stringify(JSON.parse(formInfo)));
+				delete formInfo.trackDebugger;
+			}
+			try{
+				<#nodeI18ns>
+			} catch(e) {
+				try{console.log(e)}catch(e){}
+			}
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.track.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.track.style.default.js"></script>
+		<style>
+		  #prostateSpan{
+		    margin-left: 20px;
+		    text-align: center;
+		    font-weight: 600;
+		    font-size:15px;
+			position: relative;
+			top:-7.5px;
+		  }
+		  #prostateSpan img{
+		      position: relative;
+             top: -1px;
+		  }
+		</style>
+	</head>
+	<body bgcolor="#FFFFFF" style="overflow:hidden;" >
+		<form name="frmMain" method="post"  style="overflow:hidden;">
+			<div id="FormReturnZone" style="position: absolute;top:5px; left:10px;display: none;">
+				<span id="returnButton" class="button" style="margin: 0;" style=""> <span style="width: 16px;height: 16px;margin-right: -3px;margin-top: -3px;padding-right:5px; display: inline-block;vertical-align: middle;background: url(../commons/img/back.png) no-repeat !important;"></span><i18n#返回></span>
+			</div>
+			<div class="headcls">
+					<span class="headtitle" ><#title></span><#proStateHead><span style='margin-left:5px;font-size:16px:font-weight:bold;color:red;text-overflow: ellipsis;overflow: hidden; white-space: nowrap;'></span>
+					<span style="float:right;background-color: #f3f3f3;cursor:pointer;height: 40px;width: 40px;margin-top: -9px;margin-right: -5px;text-align: center;<#goBackForm>" onclick="javascript:dontUnLoad=true;window.location='<#formUrl>';"><img style="margin-top: 14px;width: 14px;" title="<I18N#关闭>" src="../apps/_bpm.portal/img/track.default/page.close.png" align="absmiddle" /></span>
+					<span class="headmenu"  id="menu"><I18N#更多><img  class="menucls" src="../commons/js/jquery/themes/default/ui/images/dw_down.png"> </span>
+			</div>
+			<div id="deshowInfo" style="display:none"><button type="button" class="button" onclick="openDebugger();">ID信息</button></div>
+			<div id="popbox" class="awsui-popbox awsui-pop" style=" display: none; z-index: 1;height:144px">
+				<div style="margin: 9px 0px 7px 4px;overflow: hidden;width:100%;">
+					<table  style="width:100%;" class="awsui-ux st">
+						<tr>
+							<td class="left"><I18N#版本></td>
+							<td title='<#processGroupName>/<#processName>'><#processGroupName>/<#processName></td>
+						</tr>
+						<tr>
+							<td class="left"><I18N#状态></td>
+							<td title='<#processState>'><#processState></td>
+						</tr>
+						<tr>
+							<td class="left"><I18N#来自></td>
+							<td id="fileform" title='<#fileFrom>'><#fileFrom></td>
+						</tr>
+						<tr>
+							<td class="left"><I18N#创建日期></td>
+							<td ><#createDate></td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<!--<td align="right">
+					<div style="margin-right:5px;text-overflow: ellipsis;overflow: hidden; white-space: nowrap;"><#taskTime></div>
+					</td><td align="right">
+					<div style="font-size:16px:font-weight:bold;color:red;margin-right:5px;text-overflow: ellipsis;overflow: hidden; white-space: nowrap;"><#processState></div>
+					</td>-->
+
+					<!--<td align="right">
+					<span style="font-size:16px;font-weight:bold;margin-right:5px;"><I18N#标题>：<#title></span>
+					<span style="color:gray;margin-right:5px;"><#processGroupName>/<#processName></span>
+					<span style="margin-right:5px;"><I18N#来自>：<#fileFrom></span>
+					<span style="margin-right:5px;"><I18N#创建日期>：<#createDate></span>
+					<span style="margin-right:5px;"><#taskTime></span>
+					<span style="font-size:16px:font-weight:bold;color:red;margin-right:5px;"><#processState></span>
+					</td>-->
+			<#trackContent>
+			<!--侧边栏-->
+			<div id="side_task_m_page" class="aws-task-side" style="display:none;">
+				<div class="aws-task-side-top"  style="height:30px;">
+					<div class="aws-task-side-operate" title="<I18N#关闭>">
+						&gt;&gt;
+					</div>
+				</div>
+				<div class="aws-task-side-content-container" style="top:30px;">
+					<iframe id="side_task_m_page_frame" name="side_task_m_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+				</div>
+			</div>
+			<#sid>
+			<input type="hidden" id='processInstId' name="processInstId" value='<#processInstId>'/>
+			<input type="hidden" name="flowId" value=''/>
+			<input type="hidden" name="trackType" id=trackType value='<#trackType>'/>
+			<input type="hidden" name="fromStepNo" value=''/>
+			<input type="hidden" name="stepNo" value=''/>
+			<input type="hidden" name="stepIds" id="stepIds" value='<#stepIds>'/>
+			<input type="hidden" name="cmd"/>
+			<input type="hidden" name="id"/>
+		</form>
+	</body>
+</html>

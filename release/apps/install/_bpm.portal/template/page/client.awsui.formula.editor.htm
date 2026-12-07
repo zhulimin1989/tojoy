@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html style="height:100%">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>编辑公式</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script>
+		// //初始化editCode编辑器
+		var formulaLabelMap = <#formulaLabelMap>;
+		var clickList = <#clickList>;
+		var showAllBoData = <#showAllBoData>;
+		var boExpressKeywords = <#boExpressKeywords>;
+		var boIdList = "<#boIdList>";
+		var sid="<#sid>";
+		var showProcessVar = <#showProcessVar>;
+
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.util.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/formula/addon/edit/matchbrackets.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/formula/addon/edit/closebrackets.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.portal/css/client.awsui.formula.editor.css'/>
+	<style >
+		#option_function {
+			box-sizing: border-box;
+			margin-left: 10px;
+			width: <#optionFunctionWidth>;
+			height: 438px;
+			float: left;
+			border: 1px #ccc solid;
+		}
+		.option_function_title {
+			width: <#optionFunctionWidth>;
+			height: 30px;
+			float: left;
+			padding-left: 10px;
+			color: #8a8a8a;
+		}
+		textarea {
+			color: #FFFFFF;
+			border: #FFFFFF;
+		}
+	</style>
+</head>
+
+<body>
+<div id="formContext">
+	<div>
+		<div class="awsui-simple-tab" contentid="cardBorderTabsPanel" style="text-align: center;" id="editerList">
+			<a tit="editCode" onclick="editorCode()" class="active">编辑器</a>
+			<a style="display: none;" tit="textImg" onclick="editorView()">逻辑图</a><!--跳转-->
+		</div>
+		<div id="cardBorderTabsPanel" class="aws-simple-tab-content">
+			<div tit="editCode" class="awsui-tab-content-item show">
+				<textarea id='editCode' name='editCode'><#initEditorVal></textarea>
+			</div>
+		</div>
+	</div>
+	<iframe id="expressionFrm" name="expressionFrm" frameborder="0" style="display: none;border: 0px;width: 100%;"></iframe>
+	<div id="formulaoptioncontainer" >
+		<div class="option_field_title" style="<#bodisplay>">快捷取值</div>
+		<div class="option_function_title">公式</div>
+		<div class="option_char"><span  id="addStr">插入特殊字符</span></div>
+		<div id="option_field" style="<#bodisplay>">
+			<div class="treecontainer">
+				<div class="awsui-simple-tab" contentid="sourceTabsPanel" id="sourceTabs" style="text-align: center;">
+					<div id="searchPanel">
+						<span class="awsui-iconfont awsui-iconfont-buttonedit-search" style="position: absolute;left: 5px;top: 9px;z-index: 1;cursor: pointer;">&#xe6e9;</span>
+						<input type="text" placeholder="<I18N#搜索>" style="padding-left: 5px;padding-left: 28px;" id="bo_searcherInput" class="awsui-buttonedit">
+					</div>
+				</div>
+				<div id="sourceTabsPanel" class="aws-simple-tab-content">
+					<div tit="tab1" class="awsui-tab-content-item source show">
+						<ul id='sourceTree' ></ul>
+						<div class="awsui-message-page" id="no-contents" style="display: none;position: absolute;top: 0px">
+							<div class="content">
+								<span class="icon" message-type="no_content" style="height: 100px; line-height: 100px;">
+									<img src="../commons/js/jquery/themes/default/ui/images/messagePage/no_content.png" alt="" style="height: 100px; width: 100px;">
+						</span><span class="title">无数据</span></div></div>
+					</div>
+					<div tit="tab2" class="awsui-tab-content-item source">
+						<ul id='allSourceTree' style='height:100%'></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="option_function">
+			<div class="treecontainer" style="text-align: center;">
+				<span class="awsui-iconfont awsui-iconfont-buttonedit-search" style="position: absolute;left: 4px;top: 10px;z-index: 1;">&#xe6e9;</span>
+				<input type="text" placeholder="<I18N#搜索>" id="function_tree_searcherInput" class="awsui-buttonedit">
+				<div class="awsui-layout-separater"></div>
+			</div>
+			<ul id="functionTree"></ul>
+		</div>
+
+		<div id="option_desc">
+			<div class="treecontainer" style="overflow: hidden;overflow-y: auto;">
+				<div style="margin: 10px auto;"><span id="functionName"><span class="descColor">@公式</span></span></div>
+				<div class="awsui-layout-separater"></div>
+				<div id="functionDesc"><span>@公式是AWS PaaS服务端执行的函数表达式，这类公式以@为前缀。可以在很多建模配置场景使用@公式，即可独立使用也可以灵活进行自由组合。<br/><br/>公式库内置了近百个常用公式，开发者也可以将逻辑封装成自己的@公式。<a href="https://docs.awspaas.com/reference-guide/aws-paas-plugin-development-reference-guide/plugins/at-dev.html" target="_blank"><font color="#3080D9"><span class="awsui-iconfont">&#xe635;</span>&nbsp;开发文档</font></a></span></div>
+			</div>
+			<div id="fromAppDesc"></div>
+		</div>
+	</div>
+</div>
+<script>
+	//添加遮罩加载完后展示页面
+
+	var sourceData = <#treeData>;
+	var atExpressionData = <#atExpressionData>;
+
+	var allSourceData = <#allBOTreeData>;
+</script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/awsui.formula.editor.js"></script>
+</body>
+</html>

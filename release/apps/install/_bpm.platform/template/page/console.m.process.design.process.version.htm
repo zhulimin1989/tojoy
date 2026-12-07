@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 版本 = "<I18N#版本>";
+			var 流程名称 = "<I18N#流程名称>";
+			var 发布时间 = "<I18N#发布时间>";
+			var 状态 = "<I18N#状态>";
+			var 请选择相应的流程创建新版本 = "<I18N#请选择相应的流程创建新版本>";
+			var 提示 = "<I18N#提示>";
+			var 确认将选中的版本流程为模板创建新版本流程吗 = "<I18N#确认将选中的版本流程为模板创建新版本流程吗>";
+			var 正在创建版本 = "<I18N#正在创建版本>";
+			var 新版本创建成功将在设计器中打开 = "<I18N#新版本创建成功将在设计器中打开>";
+			var 设计 = "<I18N#设计>";
+			var 请选择流程 = "<I18N#请选择流程>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 第一个版本不允许删除 = "<I18N#第一个版本不允许删除>";
+			var 确认要删除吗 = "<I18N#确认要删除吗>";
+			var 正在处理 = "<I18N#正在处理>";
+			var 删除成功页面将被关闭 = "<I18N#删除成功页面将被关闭>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 请选择要发布的流程 = "<I18N#请选择要发布的流程>";
+			var 版本已经是发布状态 = "<I18N#版本已经是发布状态>";
+			var 确认将选中的流程设置为运行版本一旦设定成功将无法再转回到设计状态 = "<I18N#确认将选中的流程设置为运行版本一旦设定成功将无法再转回到设计状态>";
+			var 正在发布流程 = "<I18N#正在发布流程>";
+			var 运行 = "<I18N#运行>";
+			var 停用 = "<I18N#停用>";
+			var 新流程名称 = "<I18N#新流程名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 新流程组名称 = "<I18N#新流程组名称>";
+			var 不允许出现特殊符号 = "<I18N#不允许出现特殊符号>";
+			var 正在复制 = "<I18N#正在复制>";
+			var 流程模型复制成功是否打开 = "<I18N#流程模型复制成功是否打开>";
+			var 复制成功将在设计器中打开 = "<I18N#复制成功将在设计器中打开>";
+			var 不是一个数值 = "<I18N#不是一个数值>";
+			var 数量 = "<I18N#数量>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+<!--grid start -->
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<!--grid end-->
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.versionmanager.js"></script>
+
+<title><I18N#流程模型></title>
+<style>
+.awsui-dialog .dlg-content {
+	border: 0px solid #D9D9D9;
+	margin-top: 20px;
+}
+</style>
+<script type="text/javascript">
+	var sessionId="<#sessionId>";
+	var processDefId="<#processDefId>";
+	var processDefGroupNames=<#defGroupName>;
+	var processDefGroupIds=<#defGroupIds>;
+	var isDevelopApp = <#isDevelopApp>;
+	var PALProcessUpdate = <#PALProcessUpdate>;
+</script>
+</head>
+<body style="overflow-x: hidden">
+	<div id="headDiv">
+		<div class="awsui-toolbar">
+			<span type="button" class="button blue developProc" onclick="add();return false;" style="margin-right:10px;"><I18N#创建新版本></span>
+			<span type="button" class="button green publicProc" onclick="publishVersion();return false;" style="margin-right:10px;"><I18N#发布></span>
+			<span type="button" class="button developProc" onclick="copy();return false;" style="margin-right:10px;"><I18N#复制></span>
+			<span type="button" class="button" onclick='refreshGrid();$.simpleAlert("<I18N#数据已刷新>", "info", 2000);return false;' style="margin-right:10px;"><I18N#刷新></span>
+			<span type="button" class="button red developProc" onclick="del();return false;" style="margin-right:10px;"><I18N#删除></span>
+		</div>
+	</div>
+	<div style='width: 100%;height:200px;' id='grid'></div>
+	<div id="dlg_title" style="width:350px;height:180px;display:none" title='<I18N#流程复制>'>
+		<div class="dlg-content" style="border: 1px solid #D9D9D9;">
+			<table width="100%" border="0" cellpadding="0" cellspacing="0" style="table-layout:fixed;padding:10px 20px;">
+				<colgroup><col style="width:110px;"/><col style="width:auto"/></colgroup>
+				<tbody>
+					<tr>
+						<td colspan="2" align="center"></td>
+					</tr>
+					<tr>
+						<td height="30px"><I18N#新流程名称></td>
+						<td><span class="required"><input type="text" class="awsui-input" id="newProcessName" style="width: 195.5px;"/></span></td>
+					</tr>
+					<tr>
+						<td height="30px"><I18N#新流程组名称></td>
+						<td><span class="required"><input type="text" class="awsui-input" id="newGroupName" style="width: 194px;"/></span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="dialog-button-wrap" style="text-align:right">
+			<div class="dlg-button" style="text-align:right">
+				<button class="button blue" onclick="doCopy();return false;"><I18N#确定></button>
+				<button class="button" onclick="$('#dlg_title').dialog('close');return false;"><I18N#取消></button>
+			</div>
+		</div>
+	</div>
+	<input type="hidden" name="processGroupId" id='processGroupId' value=""/>
+</body>
+</html>

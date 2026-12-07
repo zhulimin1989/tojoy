@@ -1,0 +1,275 @@
+<style>
+	.appName2 {
+		text-overflow: ellipsis;
+		width: 100%;
+        padding-bottom: 10px;
+    /* height: 30px; */
+    /* line-height: 30px;*/
+		overflow: hidden;
+		white-space: nowrap;
+		font-size: 16px;
+		font-weight: bold;
+		border-bottom: 1px solid #e5e5e5;
+		color: #000;
+	}
+	.tip {
+		display:<#tipDisplay>;
+
+		position: absolute;
+		top: 10px;
+		right: 100px;
+	}
+
+	.rencentOp tr{
+		height:17px;
+	}
+
+	.appId{
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		padding-top: 5px;
+	}
+	.appendMore{
+		width: 85px;
+		height: 25px;
+
+		background: #EEEEEE;
+		border-radius: 20px;
+		text-align: center;
+		vertical-align: middle;
+		line-height: 25px;
+		color: #C2C2C2;
+		cursor: pointer;
+		margin-left: auto;
+		margin-right: auto;
+		margin-top: 0px;
+	}
+
+	/*兼容其他页面，解决滚动条*/
+	.console-type {
+		display: block;
+	}
+</style>
+<script>
+	$(function () {
+		if (window.isYijingWechat) {
+			var querySelector = document.querySelectorAll('ww-open-data');
+			try {
+				if (self.frameElement && self.frameElement.tagName == "IFRAME") {
+					top.window.WWOpenData.bindAll(querySelector);
+				} else {
+					window.WWOpenData.bindAll(querySelector);
+				}
+			} catch (e) {
+				console.log("WWOpenData.bind不存在");
+			}
+		}
+	})
+</script>
+<div class="console-warpper" propsTag="appInfo">
+	<div class="console-classify">
+		<div class="console-type">
+			<I18N#应用信息>
+		</div>
+		<div class="console-content" style="padding:0;">
+			<table class="awsui-ux" style="line-height: 20px;">
+				<colgroup>
+					<col style="width:20%">
+					<col style="width:40%">
+					<col style="width:40%">
+				</colgroup>
+				<tbody>
+				<tr>
+					<td class="awsui-ux-title"><img width="65px" height="65px" src="<#appIcon>" style="display: <#isShowAppIconImg>;"/><div style="display:<#isShowAppIconFont>;background: <#iconFontColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;"><i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconFontCode></i></div></td>
+					<td colspan="2">
+						<div class="appName2"><#appName></div>
+						<div class="appId">
+							<I18N#应用ID>：<#appId> (<#appVer>)
+						</div>
+						<div class="appDeveloperName">
+							<I18N#开发商>：<#appDeveloperName>
+						</div>
+						<div style="position: absolute;right: 10px;top: 10px;"><input type="checkbox" id="managed"
+																					  name="managed" <#managedCheck>
+							<#managedCheckEdit> />
+						</div>
+						<div id="tip" class="tip">
+							<I18N#该模型在环境受管不允许删除和修改>
+						</div>
+						<div style="float: right; margin-top: -40px;">
+							<I18N#创建人>：<#createTime> (<#createUser>)
+						</div>
+						<div style="float: right;margin-top: -20px;">
+							<I18N#修改人>：<#updateTime> (<#updateUser>)
+						</div>
+					</td>
+
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<div class="console-warpper"  id='devOpsInfoField'  propsTag="devOpsInfoField">
+	<div class="console-classify">
+		<div class="console-type"><I18N#DevOps></div>
+		<div class="console-content" style="padding:0;">
+			<#devOpsInfo>
+		</div>
+	</div>
+</div>
+
+<div class="console-warpper" id='historyField' style='display:none'  propsTag="historyField">
+	<div class="console-classify">
+		<div class="console-type"><I18N#最近修改></div>
+		<div class="console-content" style="padding:0;border-top:0;border-bottom:0;" id="tableDiv">
+			<table class="awsui-table awsui-table-thin" style="line-height: 20px;color:#707070;">
+				<colgroup>
+					<col style="width:70%">
+					<col style="width:30%">
+				</colgroup>
+				<tbody>
+				<!--<tr class='test' style='background-color:#f9f9f9'>
+					<td><I18N#操作人></td>
+					<td><I18N#修改时间></td>
+				</tr>-->
+				<#opHtml>
+				</tbody>
+			</table>
+		</div>
+		<div class="appendMore" onClick='goHistory();return false;' >加载更多</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+	var modelType = '<#modelType>';
+	var hisAppId = '<#appId>';
+	var defId = '<#defId>';
+	var dataCount = <#dataCount>;
+	function goHistory() {
+		var modelDefId = '';
+		if (modelType == 'bo') {
+			modelDefId = $('input[name="boDefId"]').val();
+		} else if (modelType == 'form') {
+			modelDefId = $('input[name="formDefId"]').val();
+		} else if (modelType == 'process') {
+			modelDefId = $('input[name="processDefId"]').val();
+		} else if (modelType == 'dw') {
+			modelDefId = $('input[name="processGroupId"]').val();
+		}else if (modelType == 'dmn') {
+			modelDefId = $('input[name="dmnDefId"]').val();
+		}
+		var data={
+			sid: $('input[name="sid"]').val(),
+			cmd: 'CONSOLE_M_BO_DESIGN_HISTORY_OPEN',
+			modelDefId: modelDefId,
+			pageType: modelType,
+			appId: hisAppId
+		};
+		awsui.ajax.request({
+			url : "./jd",
+			method : "POST",
+			data : data,
+			ok : function(r) {
+				var historyHtm = r.data.historyHtm;
+				$("#tableDiv").empty();
+				$("#tableDiv").append(historyHtm);
+				$(".appendMore").hide();
+				if (window.isYijingWechat) {
+					setTimeout(function(){
+						var querySelector = document.querySelectorAll('ww-open-data');
+						try {
+							if (self.frameElement && self.frameElement.tagName == "IFRAME") {
+								top.window.WWOpenData.bindAll(querySelector);
+							} else {
+								window.WWOpenData.bindAll(querySelector);
+							}
+						} catch (e) {
+							console.log("WWOpenData.bind不存在");
+						}
+					},100);
+				}
+			},
+			err:function(r){
+				alert("server exception!");
+			}
+		});
+
+		/*var height = (window.outerHeight / 3) * 2-20;
+		var pdlg = parent.FrmDialog;
+		var dlg = pdlg.open({
+			width: 790,
+			height: height,
+			id: "historyDlg",
+			title: '<I18N#历史记录>',
+			url: './w',
+			data: {
+				sid: $('input[name="sid"]').val(),
+				cmd: 'CONSOLE_M_BO_DESIGN_HISTORY_OPEN',
+				modelDefId: modelDefId,
+				pageType: modelType,
+				appId: hisAppId
+			}
+		});
+		if ($("#hisContent").find(".awsui-message-page").length>0){
+            $("#hisContent").find("table").hide();
+		}*/
+	}
+	//刷新页面
+	function refreshHis(modelType){
+		awsui.ajax.request({
+			type : "POST",
+			url : "./jd",
+			data : {
+				sid : $('input[name="sid"]').val(),
+				cmd : "CONSOLE_M_BO_DESIGN_HISTORY_REFRESH",
+				defId: defId,
+				modelType: modelType
+			},
+			dataType : "json",
+			success : function(r) {
+				var html = r.data.managedInfo;
+				$('#managedInfoDiv')[0].innerHTML=html;
+				initPage();
+				initDevopsPage();
+			}
+		});
+	}
+
+	function initPage(){
+		if (modelType == 'bo'||modelType == 'form'||modelType == 'dw'||modelType == 'process'||modelType == 'dmn') {
+			$('#historyField').show();
+		}
+		//初始化开关
+		var options = {
+			ontext: "<I18N#受管>",
+			offtext: "<I18N#不受管>",
+			color: '#D9422F',//开背景色
+			secondaryColor: '#009688',//关背景色
+			onColor: '#FFFFFF',
+			offColor:'#FFFFFF',
+			jackColor: '#FFFFFF',
+			swwidth: 70,
+			swheight: 20,
+			change: function () {
+				if ($("#managed").prop("checked") == true) {
+					$("#tip").show();
+				} else {
+					$("#tip").hide();
+				}
+			}
+		};
+		var changeCheckbox = $("#managed").switchButton(options);
+
+		if(dataCount>3){
+			$(".appendMore").show();
+		}else{
+			$(".appendMore").hide();
+		}
+
+	}
+	$(function () {
+		initPage();
+	});
+</script>

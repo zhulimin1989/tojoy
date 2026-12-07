@@ -1,0 +1,366 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<script type="text/javascript">
+		var 人工任务 = "<I18N#人工任务>";
+		var 服务任务 = "<I18N#服务任务>";
+		var 手工任务 = "<I18N#手工任务>";
+		var 脚本任务 = "<I18N#脚本任务>";
+		var 业务规则任务 = "<I18N#业务规则任务>";
+		var 发送任务 = "<I18N#发送任务>";
+		var 接受任务 = "<I18N#接受任务>";
+		var 调用子流程 = "<I18N#调用子流程>";
+		var 捕获中间事件 = "<I18N#捕获中间事件>";
+		var 抛出中间事件 = "<I18N#抛出中间事件>";
+		var 结束事件 = "<I18N#结束事件>";
+		var 正在查询 = "<I18N#正在查询>";
+		var 流程跟踪 = "<I18N#流程跟踪>";
+		var 提示 = "<I18N#提示>";
+		var 确认删除该任务实例吗 = "<I18N#确认删除该任务实例吗>";
+		var 确认挂起该任务实例吗 = "<I18N#确认挂起该任务实例吗>";
+		var 确认恢复该任务实例吗 = "<I18N#确认恢复该任务实例吗>";
+		var 移交任务 = "<I18N#移交任务>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 认领人 = "<I18N#认领人>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 下一步 = "<I18N#下一步>";
+		var 任务跳转 = "<I18N#任务跳转>";
+		var 确认重试执行该任务实例吗 = "<I18N#确认重试执行该任务实例吗>";
+		var 确认忽略该任务实例吗 = "<I18N#确认忽略该任务实例吗>";
+		var 取消原因 = "<I18N#取消原因>";
+		var 正在执行操作 = "<I18N#正在执行操作>";
+		var 删除成功 = "<I18N#删除成功>";
+		var 挂起成功 = "<I18N#挂起成功>";
+		var 恢复成功 = "<I18N#恢复成功>";
+		var 分配成功 = "<I18N#分配成功>";
+		var 重试成功 = "<I18N#重试成功>";
+		var 忽略成功 = "<I18N#忽略成功>";
+		var 取消成功 = "<I18N#取消成功>";
+		var 分配任务 = "<I18N#分配任务>";
+		var 取消任务 = "<I18N#取消任务>";
+		var 移交给 = "<I18N#移交给>";
+		var 原因 = "<I18N#原因>";
+		var 移交成功 = "<I18N#移交成功>";
+		var 移交失败 = "<I18N#移交失败>";
+		var 日志 = "<I18N#日志>";
+		var 实例控制 = "<I18N#实例控制>";
+		var 点击查看流程图 = "<I18N#点击查看流程图>";
+		var 留言不允许为空 = "<I18N#留言不允许为空>";
+	</script>
+	<meta http-equiv= "Content-Type" content= "text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+	<link rel="stylesheet" href="../commons/css/instance-runtime-icons.css">
+	<link rel="stylesheet" href="../commons/css/instance-worklist-icons.css">
+	<script type="text/javascript">
+		$(function(){
+			$('#content_container').height($(window).height() - $('#content_container').offset().top - 40);
+			$("#innerTableNoData").height($("#content_container").height() - $("#taskInstListTable").outerHeight(true));
+		});
+	</script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.list.util.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/datepicker/aws.datepicker-zh-CN.js"></script>
+
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.task.inst.list.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.list.css'/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/fixedHeader/jquery.fixedheadertable.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/js/jquery/scripts/fixedHeader/defaultTheme.css'/>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+
+	<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+	<script src="../apps/_bpm.platform/js/prm/console.prm.list.pagination.js"></script>
+	<script>
+		var iobd = '<#iobd>';
+		var ioc = '<#ioc>';
+		var ior = '<#ior>';
+		var ios = '<#ios>';
+		var isIOBD = '<#isIOBD>';
+		var isIOR = '<#isIOR>';
+		var isIOS = '<#isIOS>';
+		var isIOC = '<#isIOC>';
+		var nodata = '<I18N#无数据>';
+	</script>
+</head>
+<body onresize="resizeWin()" style="overflow-x:auto;overflow-y: hidden">
+<form id="frmMain" name="frmMain" method="post" action="./w" >
+	<div style="width: 100%;">
+		<table width="100%">
+			<tr>
+				<td style="padding-left: 8px;">
+					<input id="barTitle" type="text" class="txt" placeholder="<I18N#请输入标题>..." style="width:45%"/>
+				</td>
+			<td id="opBtns" style="padding-right: 8px;text-align: right;" id="taskOrProcessOp">
+				<button type="button"  onclick="batchTaskInstOp('delete');return false;" style="display: none;" id="batchRemove" class="awsui-btn awsui-btn-danger"><I18N#删除></button>
+				<button type="button" onclick="batchTaskInstOp('suspend');return false;" style="display: none;" id="batchSuspend" class="awsui-btn awsui-btn-blue"><I18N#挂起></button>
+				<button type="button" onclick="batchTaskInstOp('resume');return false;" style="display: none;" id="batchResume" class="awsui-btn awsui-btn-blue"><I18N#恢复></button>
+				<button type="button" onclick="batchTaskInstOp('terminate');return false;" style="display: none;" id="batchTerminate" class="awsui-btn awsui-btn-blue"><I18N#终止></button>
+				<!--<button type="button" onclick="batchTaskInstOp('cancel');return false;" style="display: none;position: relative;top: 5px;" id="batchCancel" class="awsui-btn awsui-btn-blue"><I18N#取消></button>-->
+			</td>
+			</tr>
+		</table>
+	</div>
+	<div id="searchDiv">
+		<table id="taskInstSearchConTable" class="awsui-ux searchTable" style="width: auto;padding: 10px 37px 10px 1px;" border="0">
+			<tr>
+				<td class="awsui-ux-title"><I18N#任务实例ID></td>
+				<td style="width: 267px;">
+					<input type='text' name='taskInstId'  id="taskInstId" class="awsui-input" >
+					<!--awsui-textbox-->
+				</td>
+				<!--<td class="awsui-ux-title"></td>-->
+				<td class="awsui-ux-title"><I18N#流程实例ID></td>
+				<td >
+					<input type='text' name='processInstId'  id="processInstId"  class="awsui-input" >
+				</td>
+				<td>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#共享任务类型></td>
+				<td>
+					<select name="claimType" id="claimType"  class="awsui-select">
+						<option value=""><I18N#全部></option>
+						<option value="1"><I18N#部门></option>
+						<option value="2"><I18N#角色></option>
+						<option value="3"><I18N#小组></option>
+					</select></td>
+				<td class="awsui-ux-title"><I18N#标题></td>
+				<td>
+					<input type='text' name='title'  id="title" class="awsui-input"  >
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#节点类型></td>
+				<td>
+					<select name="activityType" id="activityType"  class="awsui-select" >
+						<option value=""><I18N#全部></option>
+					</select></td>
+				<td class="awsui-ux-title"><I18N#发起者></td>
+				<td>
+					<input type='text' name='owner'  id="owner" class="awsui-input" >
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#人工任务类型></td>
+				<td>
+					<select name="taskState" id="taskState"  class="awsui-select" onchange="changeTaskState()">
+						<option value=""><I18N#全部></option>
+						<option value="1"><I18N#待办></option>
+						<option value="2"><I18N#传阅></option>
+						<option value="9"><I18N#通知></option>
+						<option value="11"><I18N#协作></option>
+					</select></td>
+				<td class="awsui-ux-title"><I18N#办理者></td>
+				<td >
+					<input type='text' name='target'  id="target" class="awsui-input">
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iobdN></td>
+				<td>
+					<select name="iobd" id="iobd" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><I18N#任务实例状态></td>
+				<td>
+					<select name="controlState" id="controlState"  class="awsui-select">
+						<option value=""><I18N#全部></option>
+						<option value="active"><I18N#活动></option>
+						<option value="suspend"><I18N#挂起></option>
+						<option value="error"><I18N#出错></option>
+						<option value="complete"><I18N#完成></option>
+						<option value="compensate"><I18N#补偿></option>
+						<option value="delete"><I18N#删除></option>
+						<option value="cancel"><I18N#取消></option>
+						<option value="terminate"><I18N#终止></option>
+					</select></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iorN></td>
+				<td>
+					<select name="ior" id="ior" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><#iocN></td>
+				<td >
+					<select name="ioc" id="ioc" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#开始日期></td>
+				<td><div id='datePicker'></div>
+					<input type="hidden" name="dateInterval" id="dateInterval"  class="awsui-input"/>
+				</td>
+				<td class="awsui-ux-title"><#iosN></td>
+				<td >
+					<select name="ios" id="ios" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<#SADArchive>
+			<!--<tr>
+				<td class="awsui-ux-title"><I18N#开始日期></td>
+				<td><div id='datePicker'></div>
+					<input type="hidden" name="dateInterval" id="dateInterval"  class="awsui-input"/>
+				</td>
+				<#SADArchive>
+			</tr>-->
+			<tr>
+				<td colspan="4" style="text-align:right;padding-right: 10px;">
+					<button type="button" class="button blue" onclick="search();return false;" >
+						<I18N#确定>
+					</button>
+					<button type="button" class="button" onclick="resetCondition()" style="margin-right: -8px">
+						<I18N#重置>
+					</button></td>
+			</tr>
+		</table>
+	</div>
+	<#sid>
+	<input type="hidden" id="treeNodeId" />
+	<input type="hidden" id="groupstylevalue" name="groupstylevalue"  value="">
+	<input type="hidden" name="groupstyle" value=0>
+	<input type="hidden" id="mail_target" name="mail_target"  value="">
+	<input type="hidden" id="cmd" name="cmd"  value=""/>
+	<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+
+	<div id="main_list" class="radius3" style="border: 0px solid #EBEBEB;" >
+		<div id="treePath" class="radius3" style="overflow: auto;border: 1px none gray;margin-bottom: 1px; font-size: 15px;color: gray;background-color: #ebebeb;padding: 2px 5px;">
+			<I18N#流程库>
+		</div>
+		<div id="content_container" style="overflow: auto">
+			<table id="taskInstListTable" width="100%" border="0" cellspacing="0" cellpadding="0" class="content_layout item_list" style="table-layout: fixed">
+				<thead>
+				<tr class="header" height="28">
+					<th class="tdchk allchk" ></th>
+					<td class="title"><I18N#标题></td>
+					<th class="processname_2" align="left"><I18N#流程名称></th>
+					<th class='target'  align="left"><I18N#办理者></th>
+					<td class="createTime"><I18N#创建时间></td>
+					<td class="operate" style="white-space:nowrap"><I18N#操作></td>
+				</tr>
+				<tr id='tr1'><td colspan='5'>
+					<div class="awsui-message-page"  id="innerTableNoData">
+						    <div class="content">
+						        <span class="icon" message-type="no_content"></span>
+						        <div class="title" style='width:100%;padding-left:0px;' id='titleDIV'><I18N#未查询></div>
+						    </div>
+					</div>
+			</td></tr>
+				</thead>
+				<tbody></tbody>
+				<tfoot></tfoot>
+			</table>
+		</div>
+		<div id="table-bottom">
+			<div id="Pagination"></div>
+		</div>
+	</div>
+	<!--移交窗口-->
+	<div id="taskTransferDialog" style="width:600px;display:none" title='<I18N#移交任务>'>
+		<table class="awsui-ux">
+			<tbody>
+			<tr>
+				<td class="awsui-ux-title"><I18N#移交给></td>
+				<td><span class="required"><input type="text" name="participant" id="participant" class='txt' ></span></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#原因></td>
+				<td><span class="required"><textarea name="opinion" id="opinion" class="awsui-textarea" style="height: 60px"></textarea></span></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<!--认领窗口-->
+	<div id="taskClaimDialog" style="width:400px;display:none" title='<I18N#分配任务>'>
+		<table id="processReactiveTable" class="awsui-ux" >
+			<tr>
+				<td class="awsui-ux-title"><I18N#分配给></td>
+				<td>
+					 <span class="required">
+						<input type="text" id="claimUser" name="claimUser" class="awsui-input" />
+					 </span>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<!--跳转窗口-->
+	<div id="dialog_toolbar_action" style="width:800px;display:none" title='<I18N#任务跳转>'>
+		<div id="dialog_toolbar_action_area" style="height:260px;" class="dlg-content">
+			<iframe id="dialog_toolbar_action_page_frame" name="dialog_toolbar_action_page_frame" width="100%" height="100%" scrolling="auto" frameborder="0" ></iframe>
+		</div>
+		<div class="dialog-button-wrap" style="text-align:right">
+			<div class="dlg-button" style="text-align:right;">
+				<button id="BTN_Default_Action" class="button blue" onclick="window.frames['dialog_toolbar_action_page_frame'].send();return false;"><I18N#下一步></button>
+				<button id="BTN_Cancle" class="button" onclick="$('#dialog_toolbar_action').dialog('close');return false;"><I18N#取消></button>
+			</div>
+		</div>
+	</div>
+	<!--取消窗口-->
+	<div id="taskCancelDialog" style="width:435px;display:none" title='<I18N#取消任务>'>
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title" style="width:50px;"><I18N#原因></td>
+				<td><span class="required"><textarea id="taskCancelReason" class="awsui-textarea" style="height: 55px"></textarea></td>
+			</tr>
+		</table>
+	</div>
+	<!-- 跟踪窗口 -->
+	<div id="trackDialog" style="width:90%;height:90%;display:none;" title='<I18N#流程跟踪>'>
+		<iframe id="trackFrame" frameborder="0" width="100%" height="90%"></iframe>
+	</div>
+	<div id="popbox" class="awsui-popbox" style="overflow-y: auto">
+		<div style="margin:20px"></div>
+	</div>
+	<div id="taskControlDialog" style="width:490px;display:none" title='<I18N#实例控制>'>
+		<table class="awsui-ux">
+			<tr>
+				<!--<td class="awsui-ux-title" style="width:50px;"><I18N#操作></td>-->
+				<td><input class="awsui-radio"  name="targetcontrol" checked id="addtarget" value="add" type="radio">
+					<label class="awsui-radio-label" for="addtarget">添加办理人</label>
+					<input class="awsui-radio" name="targetcontrol" id="deletetarget" value="delete" type="radio">
+					<label class="awsui-radio-label" for="deletetarget">删除办理人</label></td>
+			</tr>
+			<tr class="add" >
+				<!--<td></td>-->
+				<td style="white-space: normal;color: #A2A2A2"><I18N#顺序多实例时，只能在已经创建的任务之后创建新的调度任务></td>
+			</tr>
+			<tr id="targetaddresstr" class="add" >
+				<!--<td class="awsui-ux-title">办理人</td>-->
+				<td><div style="max-height:60px;overflow-y:auto;overflow-x:hidden">
+					<input type="text" id="targetaddress" style="width:439px" class="awsui-input" placeholder="选择办理人"></div></td>
+			</tr>
+			<tr class="delete" style="display:none">
+				<!--<td></td>-->
+				<td style="white-space: normal;">只能删除未办理的任务实例；注意最终至少保留一个任务实例</td>
+			</tr>
+			<tr id="targetcheckboxtr" class="delete" style="display:none;color: #666;">
+				<!--<td class="awsui-ux-title">办理人</td>-->
+				<td><div id="targetcheckboxtd" style="max-height:60px;overflow-x:hidden;overflow-y:auto"></div ></td>
+			</tr>
+
+			<!--添加人员时填写意见-->
+			<tr id="targetadvice" class="advice add_advice" >
+				<!--<td class="awsui-ux-title" style="width:70px;">意见</td>-->
+				<td style="padding-top: 8px;">
+					<span class="required">
+						<textarea id='targetadvice_input'type="textarea" rows="3" placeholder="<I18N#意见留言>" class="awsui-input" style="min-width: 342px;"></textarea>
+					</span>
+				</td>
+			</tr>
+
+		</table>
+	</div>
+</form>
+<#htmlScript>
+</body>
+</html>

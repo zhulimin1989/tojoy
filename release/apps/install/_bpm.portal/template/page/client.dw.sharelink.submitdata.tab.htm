@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>表单外链</title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/qrcode/qrcode.min.js"></script>
+
+	<script type="text/javascript" src="../apps/_bpm.portal/js/sharelink/client.dw.sharelink.submitdata.tab.js"></script>
+
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.portal/css/sharelink/client.dw.sharelink.util.css'/>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/sharelink/client.dw.sharelink.util.js"></script>
+
+	<script type="text/javascript">
+		var sid = '<#sid>';
+		var appId = '<#appId>';
+		var processGroupId = "<#processGroupId>";
+		var processDefId = '<#processDefId>';
+		var formDefId = "<#formDefId>";
+		var linkData = <#linkData>;
+	</script>
+</head>
+<body>
+
+<div class="sharelink_manage_toolbar">
+	<div class="sharelink_manage_toolbar_create readonlyHide" onclick="ShareLinkUtil.addShareLineEvent(0);"><i class="iconfont-size13 awsui-iconfont">&#xe623;</i>创建外链</div>
+	<div class="sharelink_manage_toolbar_delete readonlyHide" onclick="ShareLinkUtil.deleteShareLineEvent(0);"><i class="iconfont-size13 awsui-iconfont">&#xe626;</i>删除全部</div>
+	<span class="sharelink_remark">可公开分享的URL链接/二维码，外部人员无需登录即可填写表单</span>
+</div>
+
+<div class="sharelink_manage_items"></div>
+
+<!--高级设置-->
+<div title="高级设置" class="awsui-size-x-large awsui-hide" id="settingDlg">
+	<div class="sharelink_manage_toolbar">
+		<div class="sharelink_manage_toolbar_create readonlyHide" onclick="addUpdateFieldsEvent();"><i class="iconfont-size13 awsui-iconfont">&#xe623;</i>添加强制更新规则</div>
+		<span class="sharelink_remark">用户提交数据后会强制赋值，最多20个</span>
+	</div>
+	<div class="dlgContent">
+		<div class="field_items"></div>
+		<div class="swtdiv">
+			<input type="checkbox" id="autoSubmit"/>
+			<span class="swttext">自定义提交提示</span>
+			<span>
+				<input type="text" class="awsui-input switch_input_width"/>
+			</span>
+		</div>
+		<div class="swtdiv">
+			<input type="checkbox" id="fillFormByPassword"/>
+			<span class="swttext">凭密码填写</span>
+			<span>
+				<input type="text" class="awsui-input switch_input_width"/>
+			</span>
+		</div>
+		<div class="swtdiv">
+			<input type="checkbox" id="submitByLimitTime"/>
+			<span class="swttext">限时提交</span>
+			<span>
+				<input type="text" class="awsui-input switch_input_width"/>
+			</span>
+		</div>
+	</div>
+</div>
+<!--二维码-->
+<div id="sharelinkCodePanel awsui-hide">
+	<div id="sharelink_code"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>字典模型</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldic.list.js"></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<script type="text/javascript">
+	var addtoolbar = "<#addtoolbar>";
+</script>
+<style type="text/css">
+A:LINK{color:#53709A; text-decoration:none;}
+A:VISITED{color:#53709A; TEXT-DECORATION: none;}
+A:HOVER{color:#53709A}
+.awsui-toolbar{border:none}
+.icon-importbo{
+	background: url(../apps/_bpm.platform/img/model/importbo_obj.gif) no-repeat !important;
+}
+body{margin:0px;padding:0px;}
+.awsui-toolbar{border-top:0px}
+</style>
+	<style scoped>
+		#app {
+			height: 100%;
+		}
+
+		.el-message-box {
+			margin: 0 auto;
+		}
+	</style>
+	<script src="../commons/js/vue/vue@3.2.31/vue.global.prod.js"></script>
+	<script>
+		const settingParam = {
+			sessionId: "<#sessionId>",
+			appId: "<#appId>",
+			appName: "<#appName>",
+			categoryName: "<#categoryName>"
+		};
+		const axiosBaseUrl = "./";
+	</script>
+	<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+	<link rel="stylesheet" href="../commons/js/vue/element-plus/index.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.css"></link>
+</head>
+<body >
+<div id="app">
+</div>
+<script type="text/x-template" id="tempApp">
+	<model-list ref="ModelList" :modelTypes="modelTypes"
+				:buttonLists="buttonLists"
+				:buttonListsBottom="buttonListsBottom"
+				:tableInfos="tableInfos"
+				:detailsList="detailsList"
+				:detailTitle="detailTitle"
+				:menuList="menuList"
+				:modelId="modelId"
+				:axiosParams="axiosParams"
+				@methodsWords="methodsWords"
+				@getCheckData="getCheckData"
+				@getListObj="getListObj"
+				@updataDetailList="updataDetailList"
+				@menuItemClick="menuItemClick"
+				@updateTitleName="updateTitleName"
+				@getTableData="getTableData"
+				@categoryNameClick="categoryNameClick"
+				@groupClick="groupClick"
+				@popMenu="popMenu"
+				@imgClick="imgClick"
+				@groupNameEdit="groupNameEdit">
+	</model-list>
+</script>
+<!-- 引入组件库 -->
+<script src="../commons/js/vue/element-plus/ele.js"></script>
+<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+<script src="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.umd.min.js"></script>
+<script lang="ts">
+	const apps = {
+		template: "#tempApp",
+		data() {
+			return {
+				modelTypes: "BMDIC",
+				buttonLists: [ // 头部按钮组合
+					{name: "新建", type: "primary", methods: "addBtn"}
+				],
+				buttonListsBottom: [//底部按钮组合
+					{name: "删除", type: "danger", methods: "deleteBtn",groups:false}
+				],
+				tableInfos: [],
+				detailsList: {},
+				detailTitle: {},
+				checkData: [],
+				checkObj:[],
+				menuList: [
+                    /*{
+                        id: 1,
+                        children: [
+                            {
+                                id: "newDesignOpen",
+                                label: "新版设计器打开",
+                                icon: "&#xe602;",
+                                methods: 'newDesignOpen'
+                            }
+                        ]
+                    },
+                    {
+                        id: 2,
+                        children: [
+                            {
+                                id: "newDesignOpen",
+                                label: "前端设计本地打开",
+                                icon: "&#xe602;",
+                                methods: 'openLocalHostAddress'
+                            }
+                        ]
+                    },*/
+					{
+						id: 3,
+						children: [
+							{
+								id: "deleteBNDSItem",
+								label: "删除",
+								icon: "&#xe626;",
+								color:"#dc4f39",
+								methods: 'deleteModelItem'
+							}
+						]
+					}
+				],
+				menuItem: {},
+			};
+		},
+		methods: {
+			getListObj(obj){
+				this.checkObj = obj;
+			},
+			getTableData(tableItem) {
+				this.detailsList = tableItem;
+				this.createDetail();
+			},
+			methodsWords(val) {
+				this[val.methods]();
+			},
+			getCheckData(val) {
+				this.checkData = val;
+			},
+			addBtn() {
+				createXML();
+			},
+			deleteBtn() {
+				let data = {};
+				let xd = [];
+				let cd = [];
+				this.checkObj.filter(item=>{
+					if (item.isDic){
+						xd.push(item.xmlName);
+					}
+				});
+				this.checkObj.filter(item=>{
+					if (!item.isDic){
+						cd.push(item.xmlName);
+					}
+				});
+				data.xd = xd.join(" ");
+				data.cd = cd.join(" ");
+				execMyCommand(data,"CONSOLE_M_XMLDICT_EDIT_REMOVE");
+			},
+			deleteModelItem(){
+				let data = {};
+				if(this.menuItem.isDic){
+					data.xd = this.menuItem.xmlName;
+					data.cd = "";
+				}else{
+					data.xd = "";
+					data.cd = this.menuItem.xmlName;
+				}
+				execMyCommand(data,"CONSOLE_M_XMLDICT_EDIT_REMOVE");
+				this.$refs.ModelList.closeMenu();
+			},
+            newDesignOpen(){
+                parent.openDicCard(this.menuItem.titleI18N,this.menuItem.isDic?"createMD":"createCD",this.menuItem.appId,this.menuItem.categoryName,this.menuItem.name,this.menuItem.id,true);
+				this.$refs.ModelList.closeMenu();
+			},
+            openLocalHostAddress(){
+                window.open("http://localhost:3000/#/?dictName=" + encodeURI(this.menuItem.name) + "&appId=" + this.menuItem.appId+"&type="+(this.menuItem.isDic?"createMD":"createCD") + "&categoryName=" + encodeURI(this.menuItem.categoryName) + "&dictTitle="+encodeURI(this.menuItem.title));
+				this.$refs.ModelList.closeMenu();
+			},
+			updataDetailList(data) {
+				this.detailsList = data;
+				this.createDetail();
+			},
+			//构建详细信息的list  示例：[{name: "组件数", infos: 123}]
+			createDetail() {
+				this.detailTitle = [
+					{name: "模型ID", infos: this.detailsList.id},
+					{name: "文件名", infos: this.detailsList.xmlName}
+				];
+			},
+			//按钮点击事件
+			menuItemClick(item) {
+				this.menuItem = item;
+			},
+			//menu触发的方法
+			doThings() {
+				console.log("点击了在新标签打开按钮", this.menuItem);
+			},
+			updateTitleName(titleName) {
+				updateDictTitleName(titleName,this.detailsList.id,settingParam.appId,this.detailsList.processGroupId)
+			},
+			//列表name点击事件
+			categoryNameClick(item) {
+				if(window.isDingDingDaRuntime){
+					openUpgradeService("高级数据",true);
+					return;
+				}
+                parent.openDicCard(item.titleI18N,item.isDic?"createMD":"createCD",item.appId,item.categoryName,item.name,item.id,true);
+			},
+			//分组列表 运行点击事件
+			groupClick(item) {
+				console.log(item);
+			},
+			//触发popMenu自定义按钮自定义的方法
+			popMenu(methodsWords, data){
+				this[methodsWords]();
+			},
+			refreshCurrentList(){
+				this.$refs.ModelList.refreshBtn();
+			}
+		}
+	};
+	var dictApp = Vue.createApp(apps).use(ModelList).mount("#app");
+
+
+</script>
+<form action="./w" method=post id=frmMain name=frmMain>
+	<!--<div class="awsui-toolbar" >
+		<div class="awsui-btn-group">
+			<#addButton>
+			<#delButton>
+		</div>
+		&lt;!&ndash;<button id="batchLicense" type="button" class="button" style="margin-right:10px;">批量授权</button>&ndash;&gt;
+		&lt;!&ndash;<button id="transfer" type="button" class="button">授权移交</button>&ndash;&gt;
+		&lt;!&ndash;<span style='display: none;'><input type='text' class='addr' id='licenseAddr'/></span>&ndash;&gt;
+		&lt;!&ndash;<span style='display: none;'><input class='addr' type='text' id='transferAddr'/></span>&ndash;&gt;
+	</div>
+	<table class="awsui-ux">
+		<tbody><tr><td>
+		<table class="table table-bordered">
+			<thead>
+				  <tr>
+					<th width="3%">序号</th>
+					<th width="3%" class=''>	<input class="awsui-checkbox check-group" value="" type="checkbox" /></th>
+					<th width="36%">字典名称</th>
+					<th width="34%">唯一标识</th>
+				  </tr>
+				  </thead>
+			<tbody id='tableData'>
+				<#list>
+			</tbody>
+		</table>
+		</td></tr></tbody>
+	</table>-->
+	<#sid>
+	<input type="hidden" name="cmd" >
+	<input type="hidden" name="pid" value="<#pid>">
+	<input type="hidden" name="categoryName" value="<#categoryName>">
+	<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+</form>
+</body>
+</html>

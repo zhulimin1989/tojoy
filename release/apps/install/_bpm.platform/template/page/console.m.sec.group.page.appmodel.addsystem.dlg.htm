@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>菜单权限</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.appmodel.addsystem.dlg.js"></script>
+<script type="text/javascript">
+var sid = "<#sid>";
+</script>
+<style>
+	.systemPanel{
+		padding-left: 15px;
+		padding-top: 15px;
+		height: 360px;
+		overflow-y: auto;
+	}
+	.adddlg_sys{
+		vertical-align: middle;
+		text-align: center;
+	}
+	.adddlg_sysicon{
+		min-height: 58px;
+	}
+	.adddlg_sysicon img{
+		width: 40%;
+	}
+	.adddlg_systitle{
+		margin-top: 15px;
+		height: 32px;
+		overflow: hidden;
+	}
+	.btn_group{
+		float: right;
+		margin-right: 31px;
+	}
+	.awsui-buttonedit-wrap{
+		margin-top: 10px;
+		margin-left: 15px;
+	}
+
+</style>
+</head>
+<body style="overflow-y: hidden;">
+<form action="./w" method="post" id="frmAdddlg" name="frmAdddlg">
+	<input type="text" placeholder="<I18N#快速搜索>" style="width:745px;height: 20px;" id="systemSearch" class="txt">
+	<div class="systemPanel"></div>
+
+	<div class="awsui-message-page" style="display:none;height:500px" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content"></span>
+			<span class="title">无数据</span>
+		</div>
+	</div>
+	<!--<div class="btn_group">
+		<button type="button" class="awsui-btn awsui-btn-blue" onclick="saveAaddsysdlg();">确定</button>
+		<button type="button" class="awsui-btn" onclick="cancelAddsysdlg();">取消</button>
+	</div>-->
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=groupId value="<#groupId>">
+</form>
+<div style="display: none;" id="navArrDlg"><#navArr></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!--数据触发器Tab-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.sortable.js"></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.datatrigger.tab.css'/>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.properties.datatrigger.tab.js"></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/uuid.js'></script>
+<script>
+	var pageFlag = "<#pageFlag>";
+	var currentBoDefIds = "<#boDefIds>";
+	var isProcess = <#isProcess>;
+	var conditionData=<#conditionData>;
+	var processDefId = "<#processDefId>";
+</script>
+<div class="addDataEvent readonlyHide" onclick="addDataTriggerEvent();"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加</div>
+<div id="dataTriggerContainer"></div>
+<div id="dataTriggerNoData" class="awsui-message-page" style="height: 90%;display: none">
+	<div class="content">
+		<span class="icon" message-type="no_data"  width="100" height="100"></span>
+		<span class="title"></span>
+		<span class="description">暂无数据，点击 <span class="readonlyHide" style="cursor: pointer;color: #5092e3;" onclick="addDataTriggerEvent();"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加</span> </span>
+
+	</div>
+</div>
+<div class="awsui-hide">
+	<div id="boArr"><#boArr></div>
+	<div id="dataTriggerItems"><#dataTriggerItems></div>
+	<div id="actionItemSettings"></div>
+	<div id="dataTrigger_monitory_options"><#options></div>
+	<input type="hidden" id="dataTriggerSize" value="0"/>
+	<input type="hidden" id="groupSize"  value="0"/>
+	<input type="hidden" id="conditionSize"  value="0"/>
+</div>
+

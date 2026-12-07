@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 传阅 = "<I18N#传阅>";
+		</script>
+		<title><I18N#特事特办></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	</head>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<style>
+		#AWS_OPINION_MSG_Files td{
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			cursor: pointer;
+		}
+		.awsui-ux-title{
+			width:20% !important;
+			font-weight:normal !important;
+		}
+		#commentFiles {
+			border: 1px solid #ccc;
+			padding: 3px 9px;
+			border-radius: 2px;
+			color: #666 !important;
+		}
+	</style>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+	<link rel='stylesheet' href='../apps/_bpm.portal/css/client.bpm.form.page.comment.css'/>
+    <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+	<script type="text/javascript">
+		if (parent.$("#isMobile").val() == "true") {
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'><\/script>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.min.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.send.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>");
+		}
+
+	    $(document).ready(function(){
+			width = $(document).width();
+			height = $(document).height();
+
+			//$("#DOM_AWS_OPINION_MSG_Files").height(height-150);
+			AWSFormComment.init("commentFilesUrge");
+			$("#performerContent").height($(window).height() - 20);
+			IEOrEdgeScroll($("#performerContent"));
+			$("#selectJumpStep").select2({minimumResultsForSearch:-1,width:"100%"});
+		});
+		function send() {
+			parent.disableAll();
+			if(frmMain.selectJumpStep.value=='0'){
+			parent.$.simpleAlert("<I18N#请选择跳转节点>", "info", 2000);
+				parent.enableAll();
+			return false;
+			}
+
+			if (frmMain.urgeContent.value.trim()==""){
+			parent.$.simpleAlert("<I18N#请填写跳转留言>", "info", 2000);
+				parent.enableAll();
+			return false;
+			}
+
+			if ($.trim(frmMain.urgeContent.value).length > parent.commentMaxLength) {
+				parent.$.simpleAlert("<I18N#留言不允许超过> "+parent.commentMaxLength+ " <I18N#个字符>", "info", 2000);
+				parent.enableAll();
+				return false;
+			}
+
+			if($("#commentFiles").parent().hasClass("required")){
+				if($("#DOM_AWS_OPINION_MSG_Files .comment_file_item").length == 0){
+					parent.$.simpleAlert("<I18N#请为留言上传附件>", "info", 2000);
+					parent.enableAll();
+					return false;
+				}
+			}
+
+			parent.awsui.MessageBox.confirm('<I18N#提示>', "<I18N#确定要跳转到该节点吗>？", function() {
+				nextStep(frmMain, 'CLIENT_BPM_TASK_URGE_TASK');
+			},function () {
+				parent.enableAll();
+			},function () {
+				parent.enableAll();
+			});
+			return false;
+		}
+	</script>
+	<body >
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<div id="performerContent" style="position: initial;">
+				<div id="autoSendProcess" name="autoSendProcess">
+					<div id="showProcessTitle" name="showProcessTitle"></div>
+				</div>
+				<div class="send-main-form-process"></div>
+				<table class="awsui-ux" >
+					<tbody>
+						<tr>
+							<td width='120'><I18N#跳转节点></td>
+							<td>
+								<span class="required" >
+									<select name='selectJumpStep' id='selectJumpStep' >
+										<option value=0><I18N#请选择>...</option>
+										<#jumpToHtml>
+									</select>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td valign="top" ><I18N#留言></td>
+							<td><span class="required" style="display: block"><textarea name='urgeContent' id='urgeContent' class="awsui-input awsui-textarea" style="height:100px;" ></textarea></span></td>
+						</tr>
+						<tr>
+							<td colspan="2" align="right"><span id='commentFiles' class="aws-form-file-comment-btn" style='margin-right:0px;'><i class='awsui-iconfont' style='margin-right:3px;'>&#xe6c3;</i><I18N#上传></span></td>
+						</tr>
+						<tr>
+							<td   colspan="2" >
+								<div id="DOM_AWS_OPINION_MSG_Files">
+								    <#ArchivesHTML>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<#hiddenValue>
+            <input type="hidden" id="isMobile" name="isMobile" value="false" />
+		</form>
+	</body>
+</html>

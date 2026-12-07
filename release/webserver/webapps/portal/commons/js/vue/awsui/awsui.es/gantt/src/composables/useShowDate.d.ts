@@ -1,0 +1,60 @@
+declare const _default: () => {
+    clearShowDateList: () => void;
+    addShowDate: (showDate: Date) => void;
+    showDateList: readonly {
+        readonly toString: () => string;
+        readonly toDateString: () => string;
+        readonly toTimeString: () => string;
+        readonly toLocaleString: {
+            (): string;
+            (locales?: string | string[] | undefined, options?: Intl.DateTimeFormatOptions | undefined): string;
+        };
+        readonly toLocaleDateString: {
+            (): string;
+            (locales?: string | string[] | undefined, options?: Intl.DateTimeFormatOptions | undefined): string;
+        };
+        readonly toLocaleTimeString: {
+            (): string;
+            (locales?: string | string[] | undefined, options?: Intl.DateTimeFormatOptions | undefined): string;
+        };
+        readonly valueOf: () => number;
+        readonly getTime: () => number;
+        readonly getFullYear: () => number;
+        readonly getUTCFullYear: () => number;
+        readonly getMonth: () => number;
+        readonly getUTCMonth: () => number;
+        readonly getDate: () => number;
+        readonly getUTCDate: () => number;
+        readonly getDay: () => number;
+        readonly getUTCDay: () => number;
+        readonly getHours: () => number;
+        readonly getUTCHours: () => number;
+        readonly getMinutes: () => number;
+        readonly getUTCMinutes: () => number;
+        readonly getSeconds: () => number;
+        readonly getUTCSeconds: () => number;
+        readonly getMilliseconds: () => number;
+        readonly getUTCMilliseconds: () => number;
+        readonly getTimezoneOffset: () => number;
+        readonly setTime: (time: number) => number;
+        readonly setMilliseconds: (ms: number) => number;
+        readonly setUTCMilliseconds: (ms: number) => number;
+        readonly setSeconds: (sec: number, ms?: number | undefined) => number;
+        readonly setUTCSeconds: (sec: number, ms?: number | undefined) => number;
+        readonly setMinutes: (min: number, sec?: number | undefined, ms?: number | undefined) => number;
+        readonly setUTCMinutes: (min: number, sec?: number | undefined, ms?: number | undefined) => number;
+        readonly setHours: (hours: number, min?: number | undefined, sec?: number | undefined, ms?: number | undefined) => number;
+        readonly setUTCHours: (hours: number, min?: number | undefined, sec?: number | undefined, ms?: number | undefined) => number;
+        readonly setDate: (date: number) => number;
+        readonly setUTCDate: (date: number) => number;
+        readonly setMonth: (month: number, date?: number | undefined) => number;
+        readonly setUTCMonth: (month: number, date?: number | undefined) => number;
+        readonly setFullYear: (year: number, month?: number | undefined, date?: number | undefined) => number;
+        readonly setUTCFullYear: (year: number, month?: number | undefined, date?: number | undefined) => number;
+        readonly toUTCString: () => string;
+        readonly toISOString: () => string;
+        readonly toJSON: (key?: any) => string;
+        readonly getVarDate: () => VarDate;
+    }[];
+};
+export default _default;

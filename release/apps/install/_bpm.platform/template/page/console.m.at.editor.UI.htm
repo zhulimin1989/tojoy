@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" href="../commons/js/jquery/scripts/ui/at/atFormula_ui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.mouse.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.draggable.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.droppable.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jsDraw2D_Uncompressed.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at/atFormula_ui.js"></script>
+</head>
+<body>
+  	<div id="content"></div>
+	<div class="awsui-message-page" style="display:none;height: 130px; position: absolute; top: 50%; margin-top: -65px;" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content" style="height: 75px; line-height: 75px;"><img src="../commons/js/jquery/themes/default/ui/images/messagePage/no_data.png" alt="" style="height: 75px; width: 75px;"></span>
+			<span class="title" style="font-size: 14px;"><I18N#暂无信息></span>
+		</div>
+	</div>
+</body>
+<script>
+	var sid = "<#sessionId>";
+	var openType="<#openType>";
+	var expressData = <#expressData>;
+	var valArr = [];
+	$(document).ready(function(){
+	    $(document).bind("contextmenu",function(e){   
+	          return false;   
+	    });
+	    if(openType=="formula"){
+	    	$("#content").css("border","0px");
+	    	var val = parent.getVal();
+			initDefaultValue(val.replace(/\\/g, "").replace(/\[/g, "").replace(/\]/g, "").replace(/$/g, ""));
+			initExpression(valArr,"formula");
+		}
+	});
+</script>
+</html>

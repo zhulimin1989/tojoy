@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 类名 = "<I18N#类名>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 格式不正确 = "<I18N#格式不正确>";
+			var 触发器类型 = "<I18N#触发器类型>";
+			var 格式化对象 = "<I18N#格式化对象>";
+			var 注册 = "<I18N#注册>";
+			var 触发器成功 = "<I18N#触发器成功>";
+			var 卸载成功 = "<I18N#卸载成功>";
+			var 卸载失败 = "<I18N#卸载失败>";
+			var 提示 = "<I18N#提示>";
+			var 确认要卸载这个类吗 = "<I18N#确认要卸载这个类吗>";
+			var 请选择 = "<I18N#请选择>";
+			var 秒懂 = "<I18N#秒懂>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title></title>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/awsui.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.trigger.js"></script>
+    </head>
+    <body>
+        <form action="./w" method="post" name="frmMain">
+            <div id="headDiv">
+                <div class="awsui-toolbar">
+                    <button id="addBtn" style="<#btnStyle>" class="awsui-btn awsui-btn-green" type="button" ><I18N#注册></button>
+					<div class="awsui-btn-group"  style="float:right">
+						<button id="urlBtn" class="awsui-btn" type="button" ><I18N#URL外链></button>
+						<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),false, event, true) "><I18N#PC预览></button>
+						<button  class="awsui-btn" type="button" value="<#dwViewId>" onclick="parent.previewDw($(this),true, event, true) "><I18N#移动预览></button>
+					</div>
+                </div>
+            </div>
+            <table class="awsui-ux">
+                <tbody>
+                    <tr>
+                        <td>
+                        <fieldset>
+                            <legend>
+                                <I18N#基本信息>
+                            </legend>
+                            <table class="awsui-ux">
+                                <tr>
+                                    <td class="awsui-ux-title">Java<I18N#类名></td>
+                                    <td><span class="required">
+                                        <input id="classname" class="awsui-textbox"/>
+                                    </span></td>
+                                </tr>
+                                <tr id="showInfo" style="display: none">
+                                    <td></td>
+									<td align="right"><a href="#" onclick="showUseInfo()" style="font-size:12px;margin-top:1px"><span  class="awsui-iconfont" style="font-size: 15px;margin-right: 2px;color:#E8574E;">&#58921;</span><I18N#示例></a></br>
+                                </tr>
+                                <tr>
+                                    <td class="awsui-ux-title"><I18N#触发器类型></td>
+                                    <td><span class="required">
+                                        <select id="triggerId" class="awsui-select" style="width: 300px" onchange="changeTrigger(this)">
+                                            <option value=""><I18N#请选择></option>
+                                            <option value="before_load"><I18N#视图加载前的触发器></option>
+                                            <#typeOptions>
+                                        </select></span></td>
+                                </tr>
+                                <tr id="formatObjTr" style="display: none;">
+                                    <td class="awsui-ux-title"><I18N#格式化对象></td><td><span class="required">
+                                        <select id="formattingId" class="awsui-select"  style="width: 300px" >
+                                            <option value=""><I18N#请选择></option>
+                                            <optgroup label="<I18N#数据视图>">
+                                                <option value="DataView">DataView(<I18N#数据视图>)</option>
+                                                <option value="Title">Title(<I18N#标题>)</option>
+                                            </optgroup>
+                                            <optgroup label="<I18N#数据表格>">
+                                                <option value="DataGrid">DataGrid(<I18N#数据表格>)</option>
+                                                <option value="Column">Column(<I18N#字段>)</option>
+                                            </optgroup>
+                                            <optgroup label="<I18N#工具条>">
+                                                <option value="Toolbar">Toolbar(<I18N#工具条>)</option>
+                                                <option value="Button">Button(<I18N#按钮>)</option>
+                                            </optgroup>
+                                            <optgroup label="<I18N#查询器>">
+                                                <option value="Searcher">Searcher(<I18N#查询器>)</option>
+                                                <option value="LikeCondition">LikeCondition(<I18N#条件查询>)</option>
+                                                <option value="Condition">Condition(<I18N#范围查询>)</option>
+                                                <option value="XCondition">XCondition(<I18N#模糊查询>/<I18N#筛选>)</option>
+                                            </optgroup>
+                                        </select></span></td>
+                                </tr>
+                            </table>
+                        </fieldset></td>
+                    </tr>
+                    <tr>
+                        <td>
+                        <fieldset>
+                            <legend>
+                                <I18N#事件列表>
+                            </legend>
+                            <div id="triggerContent">
+                                <div id="textareaContent"></div>
+                            </div>
+                        </fieldset></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div title="<I18N#说明示例>" style="display:none;z-index:999999" id="showUseInfo">
+                <div id='content' style='overflow:auto;padding: 11px'>
+
+                    <div id="sqlfor" example="true"  align="left" class="java">
+                        <table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+                            <tr>
+                                <!-- start source code -->
+                                <td nowrap="nowrap" valign="top" align="left">
+                                <code>
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.util.Map;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowFormatSQLEventInterface;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.DataView;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font>
+                                    <br />
+                                    <font color="#ffffff"></font>
+                                    <br />
+                                    <font color="#3f5fbf">/**</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#格式化>sql<I18N#语句的触发器></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">view&nbsp;dw<I18N#视图对象></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">sql&nbsp;sql<I18N#语句></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf"><I18N#格式化好的>sql<I18N#语句>&nbsp;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowFormatSQLEventInterface&nbsp;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.<I18N#示例说明>：只有admin用户能够查询所有数据,其他用户只能查看自己创建的信息</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+                                    <br />
+                                    <font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowFormatSQLEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowFormatSQLEventInterface&nbsp;</font><font color="#000000">{</font>
+                                    <br />
+                                    <font color="#ffffff"></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">String&nbsp;formatSQL</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;DataView&nbsp;view,&nbsp;String&nbsp;sql</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">!</font><font color="#2a00ff">&#34;admin&#34;</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#000000">me.getUID</font><font color="#000000">()))&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">sql&nbsp;=&nbsp;sql.replace</font><font color="#000000">(</font><font color="#2a00ff">&#34;1=1&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;createuser&nbsp;=&nbsp;'&#34;&nbsp;</font><font color="#000000">+&nbsp;me.getUID</font><font color="#000000">()&nbsp;</font><font color="#000000">+&nbsp;</font><font color="#2a00ff">&#34;'&#34;</font><font color="#000000">)</font><font color="#000000">;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#如果需要改变查询条件的值></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Map&lt;String,&nbsp;Object&gt;&nbsp;sqlParam&nbsp;=&nbsp;view.getDatagrid</font><font color="#000000">()</font><font color="#000000">.getSqlParams</font><font color="#000000">()</font><font color="#000000">;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">sqlParam.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;NAME&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;<I18N#森林好小子>&#34;</font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//&nbsp;<I18N#注意多个同名参数是以>NAME,NAME0,NAME1,NAME2...<I18N#做为来存放值></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">sql;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff"></font>
+                                    <br />
+                                    <font color="#000000">}</font>
+                                </code></td>
+                                <!-- end source code -->
+                            </tr>
+                        </table>
+                    </div>
+                    <div id="gridfor" example="true"  align="left" style="display: none" class="java">
+                        <table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+                            <tr>
+									  <!-- start source code -->
+									   <td nowrap="nowrap" valign="top" align="left">
+									    <code>
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.sql.ResultSet;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.sql.SQLException;</font><br />
+									<font color="#ffffff"></font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowFormatDataEventInterface;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Column;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.data.DataSourceEngine;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.alibaba.fastjson.JSONArray;</font><br />
+									<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.alibaba.fastjson.JSONObject;</font><br />
+									<font color="#ffffff"></font><br />
+									<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowFormatDataEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowFormatDataEventInterface&nbsp;</font><font color="#000000">{</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">/**</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#格式化表格数据的触发器></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">JSONArray&nbsp;<I18N#数据对象>&nbsp;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowFormatDataEventInterface&nbsp;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;&nbsp;&nbsp;&nbsp;2.<I18N#示例说明>&nbsp;：如果字段"ZT",为0显示错误图标,为1显示正确图标,为其他显示警示图标</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;&nbsp;&nbsp;&nbsp;3.<I18N#如果需要在数据导出时应用格式化数据请实现</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">formatData</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;JSONArray&nbsp;datas</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>for&nbsp;</b></font><font color="#000000">(</font><font color="#000000">Object&nbsp;datao&nbsp;:&nbsp;datas</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;data&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">JSONObject</font><font color="#000000">)&nbsp;</font><font color="#000000">datao;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;columnValue&nbsp;=&nbsp;data.getString</font><font color="#000000">(</font><font color="#2a00ff">&#34;ZT&#34;</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#注意有些特殊组件的值为JSONObject请根据情况使用getJSONObject获取相应值></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>switch&nbsp;</b></font><font color="#000000">(</font><font color="#000000">columnValue</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>case&nbsp;</b></font><font color="#2a00ff">&#34;0&#34;</font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;&lt;img&nbsp;src=../apps/_bpm.platform/img/model/form_designer/error.png&nbsp;border=0/&gt;&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>case&nbsp;</b></font><font color="#2a00ff">&#34;1&#34;</font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;&lt;img&nbsp;src=../apps/_bpm.platform/img/model/form_designer/ok.png&nbsp;border=0/&gt;&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>default</b></font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;&lt;img&nbsp;src=../apps/_bpm.platform/img/model/form_designer/warn.png&nbsp;border=0/&gt;&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#虚拟字段组件为按钮不显示></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//data.put(&#34;VIRTUALBUTTON&#34;&nbsp;,&#34;&#34;);</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//data.put(&#34;COLUMNTYPE_VIRTUALBUTTON&#34;,&nbsp;&#34;&#34;);</font></code><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#000000">data.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;ZT&#34;&nbsp;</font><font color="#000000">+&nbsp;DataSourceEngine.AWS_DW_FIXED_CLOMUN_SHOW_RULE_SUFFIX,&nbsp;columnValue</font><font color="#000000">)</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff"></font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">/**</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#格式化导出数据></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户>session</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">rs&nbsp;<I18N#数据库结果集></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">colModel&nbsp;<I18N#字段的相关配置模型></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">fieldId&nbsp;<I18N#字段名></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf">null&nbsp;<I18N#时不执行></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">String&nbsp;formatGridExport</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;ResultSet&nbsp;rs,&nbsp;Column&nbsp;colModel,&nbsp;String&nbsp;fieldId</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">String&nbsp;ss&nbsp;=&nbsp;</font><font color="#7f0055"><b>null</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>try&nbsp;</b></font><font color="#000000">{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">fieldId.equals</font><font color="#000000">(</font><font color="#2a00ff">&#34;NAME&#34;</font><font color="#000000">))&nbsp;{&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#如果名字是>NAME</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">ss&nbsp;=&nbsp;rs.getString</font><font color="#000000">(</font><font color="#000000">fieldId</font><font color="#000000">)&nbsp;</font><font color="#000000">+&nbsp;</font><font color="#2a00ff">&#34;Helden&nbsp;sterben&nbsp;nicht!&#34;</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#则执行></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}&nbsp;</font><font color="#7f0055"><b>catch&nbsp;</b></font><font color="#000000">(</font><font color="#000000">SQLException&nbsp;e</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#000000">e.printStackTrace</font><font color="#000000">()</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">ss;</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#000000">}</font><br />
+									<br />
+									<font color="#3f5fbf">/**</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#报表格式化导出数据></font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">datas</font><br />
+									<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font><br />
+									<font color="#7f0055"><b>public&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">formatReportExport</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;JSONArray&nbsp;datas</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>for&nbsp;</b></font><font color="#000000">(</font><font color="#000000">Object&nbsp;datao&nbsp;:&nbsp;datas</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;data&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">JSONObject</font><font color="#000000">)&nbsp;</font><font color="#000000">datao;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;columnValue&nbsp;=&nbsp;data.getString</font><font color="#000000">(</font><font color="#2a00ff">&#34;COLUMNNAME&#34;</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#注意有些特殊组件的值为JSONObject请根据情况使用getJSONObject获取相应值></font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>switch&nbsp;</b></font><font color="#000000">(</font><font color="#000000">columnValue</font><font color="#000000">)&nbsp;{</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>case&nbsp;</b></font><font color="#2a00ff">&#34;<I18N#值>1&#34;</font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;<I18N#导出值>1&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>case&nbsp;</b></font><font color="#2a00ff">&#34;<I18N#值>2&#34;</font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;<I18N#导出值>2&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>default</b></font><font color="#000000">:</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">columnValue&nbsp;=&nbsp;</font><font color="#2a00ff">&#34;<I18N#默认导出值>&#34;</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>break</b></font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">data.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;COLUMNNAME&#34;&nbsp;</font><font color="#000000">+&nbsp;DataSourceEngine.AWS_DW_FIXED_CLOMUN_SHOW_RULE_SUFFIX,&nbsp;columnValue</font><font color="#000000">)</font><font color="#000000">;</font><br />
+									<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+									<font color="#000000">&nbsp;}</font>
+									<br />
+									<font color="#000000">}</font>
+										</code>
+								   </td>
+								  <!-- end source code -->
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div id="uifor" example="true"  align="left" class="java" style="display: none" >
+                        <table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+                            <tr>
+                                <td nowrap="nowrap" valign="top" align="left">
+                                <code>
+                                    <font color="#ffffff"></font>
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowCustomizeComponentEventInterface;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.AbstractComponent;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Button;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Column;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Condition;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.PQDataGrid;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.DataView;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.LikeCondition;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Searcher;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Title;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.Toolbar;</font>
+                                    <br />
+                                    <font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.XCondition;</font>
+                                    <br />
+                                    <font color="#ffffff"></font>
+                                    <br />
+                                    <font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowCustomizeComponentEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowCustomizeComponentEventInterface&nbsp;</font><font color="#000000">{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">/**</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#格式化界面元素组件的触发器></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">component&nbsp;&nbsp;<I18N#各种组件继承的抽象类></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowCustomizeComponentEventInterface</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;2.<I18N#此示例各个组件的几种使用方法></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">customizeComponent</font><font color="#000000">(</font><font color="#000000">AbstractComponent&nbsp;component</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//button(<I18N#按钮>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Button</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Button&nbsp;button&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Button</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#2a00ff">&#34;refresh&#34;</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#000000">button.getRefbuttonid</font><font color="#000000">()))&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">button.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//column(<I18N#字段>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Column</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Column&nbsp;column&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Column</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">column.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">column.setLabel</font><font color="#000000">(</font><font color="#000000">column.getLabel</font><font color="#000000">()&nbsp;</font><font color="#000000">+&nbsp;</font><font color="#2a00ff">&#34;<I18N#格式化>&#34;</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#设置标题></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//datagrid(<I18N#数据表格>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">PQDataGrid</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">PQDataGrid&nbsp;dataGrid&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">PQDataGrid</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">dataGrid.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">dataGrid.setShowNumberColWidth</font><font color="#000000">(</font><font color="#2a00ff">&#34;80px&#34;</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#设置序列号宽度></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//title(<I18N#标题>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Title</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Title&nbsp;title&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Title</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">title.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#设置显示></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">title.setLabel</font><font color="#000000">(</font><font color="#000000">title.getLabel</font><font color="#000000">()&nbsp;</font><font color="#000000">+&nbsp;</font><font color="#2a00ff">&#34;<I18N#被格式化>&#34;</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#设置标题></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//toolbar(<I18N#工具条>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Toolbar</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Toolbar&nbsp;toolbar&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Toolbar</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">toolbar.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//&nbsp;<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//dataview(<I18N#数据视图>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">DataView</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">DataView&nbsp;dataView&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">DataView</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">dataView.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//&nbsp;<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//likecondition(<I18N#条件查询>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">LikeCondition</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">LikeCondition&nbsp;likeCondition&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">LikeCondition</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">likeCondition.getLabel</font><font color="#000000">()</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#2a00ff">&#34;<I18N#套装>&#34;</font><font color="#000000">))&nbsp;{</font><font color="#3f7f5f">//<I18N#隐藏所有标题是>&#34;<I18N#套装>&#34;<I18N#的组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">likeCondition.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//condition(<I18N#范围查询>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Condition</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Condition&nbsp;condition&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Condition</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">condition.getLabel</font><font color="#000000">()</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#2a00ff">&#34;<I18N#前年>&#34;</font><font color="#000000">))&nbsp;{&nbsp;</font><font color="#3f7f5f">//<I18N#隐藏所有标题是>&#34;<I18N#前年>&#34;<I18N#的组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">condition.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//searcher(<I18N#查询器>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">Searcher</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">Searcher&nbsp;searcher&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">Searcher</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">searcher.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//&nbsp;<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//xcondition(<I18N#模糊查询>/<I18N#筛选>)<I18N#组件></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">component&nbsp;</font><font color="#7f0055"><b>instanceof&nbsp;</b></font><font color="#000000">XCondition</font><font color="#000000">)&nbsp;{</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">XCondition&nbsp;xCondition&nbsp;=&nbsp;</font><font color="#000000">(</font><font color="#000000">XCondition</font><font color="#000000">)&nbsp;</font><font color="#000000">component;</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">xCondition.setIsShow</font><font color="#000000">(</font><font color="#7f0055"><b>false</b></font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//&nbsp;<I18N#隐藏></font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+                                    <br />
+                                    <font color="#000000">}</font>
+                                </code></td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+					<div id="loadfor" example="true"  align="left" class="java">
+						<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+							<tr>
+								<!-- start source code -->
+								<td nowrap="nowrap" valign="top" align="left">
+									<code>
+										<font color="#ffffff"></font>
+										<br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowBeforeLoadEventInterface;</font>
+										<br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.DataView;</font>
+										<br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font>
+										<br />
+										<font color="#ffffff"></font>
+										<br />
+										<font color="#3f5fbf">/**</font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#视图加载前的触发器></font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">view&nbsp;dw<I18N#视图对象></font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@return&nbsp;</font><font color="#3f5fbf"><I18N#格式化好的sql语句>&nbsp;</font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowBeforeLoadEventInterface&nbsp;</font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;&nbsp;&nbsp;&nbsp;2.<I18N#示例说明>&nbsp;:&nbsp;admin<I18N#用户不能查看此视图></font>
+										<br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font>
+										<br />
+										<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowBeforeLoadEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowBeforeLoadEventInterface&nbsp;</font><font color="#000000">{</font>
+										<br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#7f0055"><b>boolean&nbsp;</b></font><font color="#000000">excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;DataView&nbsp;view</font><font color="#000000">)&nbsp;{</font>
+										<br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>if&nbsp;</b></font><font color="#000000">(</font><font color="#000000">me.getUID</font><font color="#000000">()</font><font color="#000000">.equals</font><font color="#000000">(</font><font color="#2a00ff">&#34;admin&#34;</font><font color="#000000">))</font>
+										<br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;false</b></font><font color="#000000">;</font>
+										<br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;true</b></font><font color="#000000">;</font>
+										<br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font>
+										<br />
+										<font color="#000000">}</font>
+									</code></td>
+								<!-- end source code -->
+							</tr>
+						</table>
+					</div>
+
+					<div id="custom_grid_data_for" example="true"  align="left" class="java">
+						<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+							<tr>
+								<!-- start source code -->
+								<td nowrap="nowrap" valign="top" align="left">
+									<code>
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.util.Map;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.commons.mvc.view.ResponseObject;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowCustomGridDataInterface;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.exec.component.DataView;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.alibaba.fastjson.JSONArray;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.alibaba.fastjson.JSONObject;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowCustomGridDataEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowCustomGridDataInterface&nbsp;</font><font color="#000000">{</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">/**</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#自定义表格数据的触发器></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">view&nbsp;<I18N#当前视图对象></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">pageNow&nbsp;<I18N#要查询的页数></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">condition&nbsp;<I18N#查询条件></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">eventParams&nbsp;<I18N#附加属性></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowCustomGridDataInterface</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;&nbsp;&nbsp;&nbsp;2.<I18N#示例说明>&nbsp;:&nbsp;<I18N#自定义返回一套数据>（<I18N#需要做好创建好数据列表>）</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#646464">@Override</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#000000">JSONObject&nbsp;excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;DataView&nbsp;view,&nbsp;</font><font color="#7f0055"><b>int&nbsp;</b></font><font color="#000000">pageNow,&nbsp;JSONObject&nbsp;condition,&nbsp;Map&lt;String,&nbsp;Object&gt;&nbsp;eventParams</font><font color="#000000">)&nbsp;{</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">ResponseObject&nbsp;responseObject&nbsp;=&nbsp;ResponseObject.newOkResponse</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//&nbsp;<I18N#数据源可以通过自定义代码进行获取例如从WebService获取的数据源但要符合相应的JSON格式></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#JSON格式如下></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;maindata&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONObject</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">maindata.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;identifier&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;ID&#34;</font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#主键ID列名称></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">maindata.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;pageCount&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">5</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#总页数></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">maindata.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;pageNow&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">1</font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#当前页></font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#分页信息></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;pageInfo&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONObject</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">pageInfo.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;totalsum&#34;</font><font color="#000000">,&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONObject</font><font color="#000000">())</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">pageInfo.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;total&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">12</font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#数据总条数></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">pageInfo.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;from&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">1</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#当前页显示>，<I18N#从第几条起></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">pageInfo.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;to&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">4</font><font color="#000000">)</font><font color="#000000">;&nbsp;</font><font color="#3f7f5f">//<I18N#当前页显示>，<I18N#到第几条结束></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">maindata.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;pageInfo&#34;</font><font color="#000000">,&nbsp;pageInfo</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#数据信息></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONArray&nbsp;items&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONArray</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#其中一条信息></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;item&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONObject</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;NUM&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">26</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;TIME&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;2018&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;PLACE&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;<I18N#日本东京>&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;NAME&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;<I18N#小怪兽>&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;TYPE&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;<I18N#动画>&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;ID&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;8cb8d560-736d-4e24-aa3a-414f7e505acc&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;AWS_DW_SELECTED_ID&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;8cb8d560-736d-4e24-aa3a-414f7e505acc&#34;</font><font color="#000000">)</font><font color="#000000">;</font><font color="#3f7f5f">//<I18N#这个参数值要与对应主键ID的值一致></font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#一条信息的附加信息>（<I18N#防止空指针>）</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">JSONObject&nbsp;AWS_DW_FIXED_COLUMN_STYLE&nbsp;=&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONObject</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;statusImg&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;fontColor&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;priority&#34;</font><font color="#000000">,&nbsp;</font><font color="#2a00ff">&#34;&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;isReaded&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">1</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;isCanDelete&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">1</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AWS_DW_FIXED_COLUMN_STYLE.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;h_s_l&#34;</font><font color="#000000">,&nbsp;</font><font color="#990000">0</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">item.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;AWS_DW_FIXED_COLUMN_STYLE&#34;</font><font color="#000000">,&nbsp;AWS_DW_FIXED_COLUMN_STYLE</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">items.add</font><font color="#000000">(</font><font color="#000000">item</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">maindata.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;items&#34;</font><font color="#000000">,&nbsp;items</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">responseObject.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;maindata&#34;</font><font color="#000000">,&nbsp;maindata</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#标签查询信息></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">responseObject.put</font><font color="#000000">(</font><font color="#2a00ff">&#34;ls&#34;</font><font color="#000000">,&nbsp;</font><font color="#7f0055"><b>new&nbsp;</b></font><font color="#000000">JSONArray</font><font color="#000000">())</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>return&nbsp;</b></font><font color="#000000">responseObject.toJSONObject</font><font color="#000000">()</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+										<font color="#000000">}</font></code>
+								</td>
+								<!-- end source code -->
+							</tr>
+						</table>
+					</div>
+
+					<div id="beforeDeletefor" example="true"  align="left" class="java">
+						<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+							<tr>
+
+							</tr>
+						</table>
+					</div>
+
+					<div id="afterDeletefor" example="true"  align="left" class="java">
+						<table border="0" cellpadding="3" cellspacing="0" bgcolor="#ffffff">
+							<tr>
+								<!-- start source code -->
+								<td nowrap="nowrap" valign="top" align="left">
+									<code>
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">java.util.List;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.apps.AppPlatformConfig;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.apps.resource.AppTeam;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.bo.engine.BO;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.dw.design.event.DataWindowAfterDeleteInterface;</font><br />
+										<font color="#7f0055"><b>import&nbsp;</b></font><font color="#000000">com.actionsoft.bpms.server.UserContext;</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#3f5fbf">/**</font><br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#数据删除后触发器></font><br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*</font><br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*&nbsp;<I18N#说明>：&nbsp;1.<I18N#必须实现类>&nbsp;com.actionsoft.bpms.dw.design.event.DataWindowAfterDeleteInterface&nbsp;2.<I18N#一般用于刷新缓存></font><br />
+										<font color="#ffffff">&nbsp;</font><font color="#3f5fbf">*/</font><br />
+										<font color="#7f0055"><b>public&nbsp;class&nbsp;</b></font><font color="#000000">DataWindowAfterDeleteEvent&nbsp;</font><font color="#7f0055"><b>implements&nbsp;</b></font><font color="#000000">DataWindowAfterDeleteInterface&nbsp;</font><font color="#000000">{</font><br />
+										<font color="#ffffff"></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#3f5fbf">/**</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">me&nbsp;<I18N#用户上下文></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">boDatas&nbsp;<I18N#删除后的旧数据>（<I18N#用于逻辑处理>）</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*&nbsp;</font><font color="#7f9fbf">@param&nbsp;</font><font color="#3f5fbf">boName&nbsp;<I18N#表名称></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;</font><font color="#3f5fbf">*/</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#646464">@Override</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#7f0055"><b>public&nbsp;</b></font><font color="#7f0055"><b>void&nbsp;</b></font><font color="#000000">excute</font><font color="#000000">(</font><font color="#000000">UserContext&nbsp;me,&nbsp;List&lt;BO&gt;&nbsp;boDatas,&nbsp;String&nbsp;boName</font><font color="#000000">)&nbsp;{</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#3f7f5f">//<I18N#此示例实现删除该表数据后删除DEVTeam组中userid的成员></font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#7f0055"><b>for&nbsp;</b></font><font color="#000000">(</font><font color="#000000">BO&nbsp;formData&nbsp;:&nbsp;boDatas</font><font color="#000000">)&nbsp;{</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">String&nbsp;userid&nbsp;=&nbsp;formData.getString</font><font color="#000000">(</font><font color="#2a00ff">&#34;USERID&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">AppTeam&nbsp;team&nbsp;=&nbsp;AppPlatformConfig.getAppTeamById</font><font color="#000000">(&nbsp;</font><font color="#2a00ff">&#34;DEVTeam&#34;</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">team.getMembers</font><font color="#000000">()</font><font color="#000000">.remove</font><font color="#000000">(</font><font color="#000000">userid</font><font color="#000000">)</font><font color="#000000">;</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+										<font color="#ffffff">&nbsp;&nbsp;</font><font color="#000000">}</font><br />
+										<font color="#000000">}</font></code>
+
+								</td>
+								<!-- end source code -->
+							</tr>
+						</table>
+					</div>
+
+                </div>
+            </div>
+
+            <input type=hidden name=sid id=sid value='<#sid>'/>
+            <input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+            <input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+            <input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+    </body>
+</html>

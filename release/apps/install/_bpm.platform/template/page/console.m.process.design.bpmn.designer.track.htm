@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><#processName></title>
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-store, must-revalidate">
+<meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT">
+<meta http-equiv="expires" content="0">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagrams/style.css'/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/designer.css'/>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/diagraming/ui.css'/>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<!--扩展设计器的样式-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+<!-- 设计器兼容空指针变量，无i18n作用-->
+<script type="text/javascript">
+	var startEventText = "<I18N#开始事件>";
+	var messageStartEventText = "<I18N#消息开始事件>";
+	var timerStartEventText = "<I18N#时间开始事件>";
+	var signalStartEventText = "<I18N#信号开始事件>";
+	var endEventText = "<I18N#结束事件>";
+	var terminateEndEventText = "<I18N#终止事件>";
+	var messageEndEventText = "<I18N#消息结束事件>";
+	var signalEndEventText = "<I18N#信号结束事件>";
+	var errorEndEventText = "<I18N#错误结束事件>";
+	var cancelEndEventText = "<I18N#结束取消事件>";
+	var compensateEndEventText = "<I18N#结束补偿事件>";
+	var taskText = "<I18N#任务>";
+	var userTaskText = "<I18N#人工任务>";
+	var serviceTaskText = "<I18N#系统任务>";
+	var scriptTaskText = "<I18N#脚本任务>";
+	var manualTaskText = "<I18N#手工任务>";
+	var businessRuleTaskText = "<I18N#业务规则任务>";
+	var sendTaskText = "<I18N#发送任务>";
+	var receiveTaskText = "<I18N#接收任务>";
+	var gatewayText = "<I18N#网关>";
+	var parallelGatewayText = "<I18N#并行网关>";
+	var inclusiveGatewayText = "<I18N#包容网关>";
+	var exclusiveGatewayText = "<I18N#排他网关>";
+	var eventBasedGatewayText = "<I18N#事件网关>";
+	var complexGatewayText = "<I18N#复杂网关>";
+	var intermediateCatchEventText = "<I18N#捕获中间事件>";
+	var timerIntermediateCatchEventText = "<I18N#捕获时间事件>";
+	var messageIntermediateCatchEventText = "<I18N#捕获消息事件>";
+	var signalIntermediateCatchEventText = "<I18N#捕获信号事件>";
+	var intermediateThrowingEventText = "<I18N#抛出中间事件>";
+	var messageIntermediateThrowingEventText = "<I18N#抛出消息事件>";
+	var signalIntermediateThrowingEventText = "<I18N#抛出信号事件>";
+	var compensateIntermediateThrowingEventText = "<I18N#抛出补偿事件>";
+	var boundaryinterrputingeventText = "<I18N#边界事件>";
+	var cancelBoundaryInterrputingEventText = "<I18N#边界取消事件>";
+	var compensateBoundaryInterrputingEventText = "<I18N#边界补偿事件>";
+	var errorBoundaryInterrputingEventText = "<I18N#边界错误事件>";
+	var messageBoundaryInterrputingEventText = "<I18N#边界消息事件>";
+	var signalBoundaryInterrputingEventText = "<I18N#边界信号事件>";
+	var timerBoundaryInterrputingEventText = "<I18N#边界时间事件>";
+	var callActivityCallingProcessText = "<I18N#调用子流程>";
+	var subProcessText = "<I18N#子流程>";
+	var transactionText = "<I18N#事务块>";
+	var textAnnotationText = "<I18N#注释>";
+	var groupText = "<I18N#组>";
+	var horizontalPoolText = "<I18N#泳池>";
+	var horizontalLaneText = "<I18N#泳道>";
+	var verticalPoolText = "<I18N#泳池>";
+	var verticalLaneText = "<I18N#泳道>";
+</script>
+<!--针对设计器进行颜色扩展，以及文字扩充-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.userdefine.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/schema.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/categories/bpmn.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/categories/lane.js'></script>
+<script type="text/javascript">
+//是否需要保存提示
+var isSave=true;
+var isNeedPutMessage=false;
+
+//设计器的基本信息
+var sessionId = "<#sessionId>";
+var editable = <#editable>;
+//角色类型，owner-编辑，viewer-只读
+var role = editable == 1 ? "owner" : "viewer";
+var operateType = "<#operateType>";
+
+var process = {processDefId: '<#processDefId>',title: '<#processName>',version:'<#processVersion>',versionStatus:'<#versionStatus>'};
+
+var processGroupId = "<#processGroupId>";
+var processGroupName = "<#processGroupName>";
+var categoryName = "<#categoryName>";
+var processDefVersionId = "<#processDefVersionId>";
+var processVersion = "<#processVersion>";
+
+//设计器ID值
+var ProcessDessignerId = "ProcessDesigner<#processDefId>";
+var extend = <#extend>;
+
+<#bpmnElementConst>
+
+var chartId = "<#processDefId>";
+var definition =<#definition>;
+
+var userId = "";
+var userName = "";
+var time = "";
+var checkoutstate="<#checkoutstate>";
+var checkoutuser="<#checkoutuser>";
+var user="<#user>";
+var currentUserName="<#currentUserName>";
+
+var devTeam="<#devTeam>";
+
+var BPMNSupport = "<#BPMNSupport>";
+var BPMNLevel0 = "<#BPMNLevel0>";
+var BPMNLevel1 = "<#BPMNLevel1>";
+var BPMNLevel2 = "<#BPMNLevel2>";
+var formulaLabelMap = <#formulaLabelMap>;
+	var boExpressKeywords = <#boExpressKeywords>;
+
+</script>
+<!--工具js-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/map.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/uuid.js'></script>
+<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<!--HTML5设计器核心js-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/collaboration.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.plugs.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.core.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.methods.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.events.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/designer.ui.js'></script>
+<!--针对HTML5设计器核心js进行的扩展-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.core.js'></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.methods.js'></script> <!-- 实现了继承样式 -->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/designer.extend.events.js'></script>
+<!--AWS.BPMN设计器ui的js-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/bpmn.designer.ui.js'></script>
+<!--AWS.BPMN设计器业务逻辑相关-->
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/bpmn.designer.biz.js'></script><!-- 实现了继承样式 -->
+<!--属性页工具方法-->
+</head>
+<body style="background-color: #fff">
+<div id="designer_header" style="border-bottom: 1px solid #d5d5d5;"></div>
+<div id="designer">
+	<div id="designer_viewport" style="margin-left:0px;">
+		<div id="designer_layout" class="layout">
+			<div id="canvas_container">
+				<div id="designer_canvas" style="background: #fff">
+					<canvas id="designer_grids"></canvas>
+				</div>
+			</div>
+			<div id="shape_img_container"></div>
+			<div id="layout_block"></div>
+		</div>
+		<div id="navigation_view" class="dock_view dock_view_navigator">
+			<div class="navigation_bounding">
+				<div class="navigation_view_container">
+					<canvas id="navigation_canvas" style="width: 120px;height: 160px;"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<input id='processDefId' value="<#processDefId>" type="hidden" />
+<input id="sid" value="<#sessionId>" type="hidden" />
+<input id="operateType" value="<#operateType>" type="hidden" />
+<input type="hidden" name ="appId" id="appId" value="<#appId>"/>
+<script>
+$(function(){
+	$(".shape_box").each(function(){
+		var id = this.id;
+		var type = definition.elements[this.id].bpmnName;
+		if(type =="verticalPool" || type=="verticalLane"|| type=="horizontalLane"|| type=="horizontalPool"){
+			return true;
+		}
+		if(!$(this).is(".linker_box")){
+			$(this).css("z-index",parseInt($(this).css("z-index"),10)+1000)
+		}
+	});
+    try {
+        var processPropertiesObj = {};
+        if (typeof Model.define.processProperties == "string") {
+            processPropertiesObj = JSON.parse(Model.define.processProperties);
+        } else {
+            processPropertiesObj = Model.define.processProperties;
+        }
+        var oldTheme = processPropertiesObj.theme;
+        if(typeof(oldTheme) != "undefined" && oldTheme != "" && oldTheme !="default") {
+            changeTheme(oldTheme);
+		}
+    } catch (e) {
+    }
+});
+</script>
+</body>
+</html>

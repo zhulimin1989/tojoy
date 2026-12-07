@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+<link href="../commons/css/awsui.css" rel="stylesheet">
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.start.security.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript">
+	jQuery(document).ready(function(){
+		var sessionId = "<#sessionId>";
+		if('<#isProcessSaved>' == 'true'){
+			jQuery('#button1').show();
+			jQuery('#isprocessSavedFont').hide();
+		} else {
+			jQuery('#button1').hide();
+			jQuery('#isprocessSavedFont').show();
+		}
+	});
+</script>
+<title><#title></title>
+</head>
+<body style="background-color:#fff">
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+	<tr>
+		<td><form action="./w" method='post' name='frmMain' id="frmMain">
+				<table width="100%" border="0" cellspacing="0" style="position: fixed;background-color: white;">
+					<tr>
+						<td height="34" align="right">
+						<font id="isprocessSavedFont" style="color:red;" size="+1">流程未保存,暂不能授权</font>
+						<button id="button1" class="button green small" onclick="addSecrity();return false;">授权</button>
+						</td>
+					</tr>
+				</table>
+				<div style="padding-top:40px;" align='center'></div>
+				<div align="left">
+					<table class="table table-bordered" width="100%" >
+						<tr>
+							<th width="5%">
+								<a href="#" onClick="AutoSelectList(frmMain);return false;">
+									<font color="#FF0000" B>
+										<div align="center"><b>√</b></div>
+								     </font>
+								</a>
+							</th>
+							<th width="27%"><div align="center" ><#title1></div></th>
+							<th><div align="center"><#title2></div>
+								<div align="center"></div></th>
+						</tr>
+						<#list>
+					</table>
+				</div>
+				<#sid>
+				<input type='hidden' name='cmd' value="">
+				<input type='hidden' name='securityList'>
+				<input type='hidden' name='groupId'>
+				</div>
+				</div>
+				<input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+				<input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+				<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+				<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+				<input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+			</form></td>
+	</tr>
+</table>
+</body>
+</html>

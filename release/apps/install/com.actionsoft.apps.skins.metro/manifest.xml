@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>Metro主题风格</name>  
+  <version>1.0</version>  
+  <buildNo>22</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" url="http://www.actionsoft.com.cn" tablePrefix="ACT">北京炎黄盈动科技发展有限责任公司</developer>  
+  <productId>5678rt5872cghje123a7368b0e06e0c5</productId>  
+  <categoryVisible>false</categoryVisible>  
+  <releaseDate>2016-05-25</releaseDate>  
+  <description><![CDATA[一个全屏式磁贴门户主题风格应用]]></description>  
+  <details><![CDATA[Metro主题风格最直观的显示了用户重要的信息，形式简单，并能自由控制。这种界面布局个性化，排版简洁，让用户和系统之间的互动流畅且直观。 
+  
+  <b>亮点</b> 
+  -形式简单，并能个性控制，符合办公室人员使用习惯 
+  -沉浸感、充满整个屏幕降低干扰 
+  -固定桌面栅格操作，用户也可以自定义桌面栅格
+  -自定义桌面背景图，重要节日事件时提供固定桌面背景
+  -多功能窗口切换，保持上次工作状态，提高工作效率
+  -多桌面，磁贴栅格内容可编程
+  -兼容PC和常见平板电脑浏览器 
+  
+  <b>** 特别说明</b> 
+  -检查已安装的各种应用，在导航菜单（或公共门户）中设置了96*96图标 
+  -针对Metro桌面栅格合并和栅格磁贴信息，为PaaS App提供特定API]]></details>  
+  <installDate>2016-05-25 10:59:57</installDate>  
+  <upgradeDate/>  
+  <installListener/>  
+  <pluginListener>com.actionsoft.apps.skins.metro.Plugins</pluginListener>  
+  <startListener/>  
+  <stopListener/>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <reloadable>true</reloadable>  
+  <upgradeRollback/>  
+  <depend versions="6.1" env="6.3.1">_bpm.portal</depend>  
+  <requires> 
+    <import appId=""/> 
+  </requires>  
+  <properties> 
+    <!--property action="edit" group="Metro主题" name="chromeDesktopNotifications" title="是否开启Chrome桌面通知" type="combox" isSystem="false" desc="" ref="开启:true|关闭:false">false</property-->  
+    <property action="edit" group="Metro主题" name="isPromptUploadPortrait" title="是否显示“求真像”提示" type="combox" isSystem="false" desc="如果未上传头像，是否显示“求真像”提示" ref="true|false">true</property>
+    <property action="edit" group="基本信息" name="windowTitle" title="门户标题" type="input" isSystem="false" desc="出现在浏览器中的标题">欢迎使用AWS PaaS门户</property>
+    <property action="edit" group="Metro主题" name="metroBackGround" title="Metro背景图" type="combox" isSystem="false" desc="在portalappscom.actionsoft.apps.skins.metroimg下，编号为001-008的图片，可以更换" ref="001|002|003|004|005|006|007|008">001</property>
+    <property action="edit" group="基本信息" name="changeBackGround" title="更换背景和拖动桌面磁贴时下方的提示信息" type="input" isSystem="false" desc="更换背景提示信息，若为空值，不提供更换背景功能。&lt;br&gt;默认：换换背景你最出“色”" ref="">换换背景你最出“色”</property>
+    <property action="edit" group="Metro主题" name="notificationMsgLoadFrequency" title="通知消息检查频率" type="input" isSystem="false" desc="单位：秒（默认60秒，最小10秒），该选项若生效，需要PaaS安装“通知中心”应用" ref="">60</property>
+    <property action="edit" group="基本信息" name="companyInfo" title="单位或信息部门Support信息" type="input" isSystem="false" desc="公司信息，可以使用&lt;br/&gt;进行换行，最多允许2行。" ref="">北京炎黄盈动科技发展有限责任公司&lt;br/&gt;Copyright©2020</property>
+    <property action="edit" group="Metro主题" name="freezeFunc" title="桌面锁定功能（推送）" type="input" isSystem="false" desc="设置必备功能推送到每个人的桌面上，通过【导航服务】中获取功能菜单的唯一标识，每个功能菜单的唯一标识用英文逗号隔开" ref=""></property>
+    <property action="edit" group="Metro主题" name="notPresentFuncAppId" title="菜单不提供点击操作的App" type="input" isSystem="false" desc="不提供功能的app的appId，用逗号隔开" ref="">com.actionsoft.apps.weibo</property>
+    <property action="edit" group="Metro主题" name="specificBackGround" title="特定的背景图片" type="input" isSystem="false" desc="特定的背景图片。支持网络图片和本地图片。本地图片时参数值带有路径位置，例如：../apps/com.actionsoft.apps.skins.metro/img/pc-background.jpg 。指定该参数后，Metro将采用该图片为背景图片，同时屏蔽Metro自定义背景图片功能。" ref=""></property>
+    <property action="edit" group="Metro主题" name="leftBGColor" title="左侧导航条的背景色" type="input" isSystem="false" desc="" ref="">#000000</property>
+    <property action="edit" group="Metro主题" name="topBGColor" title="上方导航条的背景色" type="input" isSystem="false" desc="点击一个应用后，上方导航条的背景色" ref="">#555555</property>
+    <property action="edit" group="Metro主题" name="menuPanelBGColor" title="左侧菜单展开后的背景色" type="input" isSystem="false" desc="" ref="">#292929</property>
+    <property action="edit" group="Metro主题" name="menuPanelBGOpacity" title="左侧菜单展开后的背景透明度" type="input" isSystem="false" desc="左侧菜单的透明度，值范围从0.01到1.00" ref="">0.98</property>
+    <property action="edit" group="Metro主题" name="uploadUserPhoto" title="是否提供上传头像功能" type="combox" isSystem="false" desc="" ref="true|false">true</property>
+    <property action="edit" group="Metro主题" name="uploadPortraitPop" title="新用户是否弹出上传头像窗口" type="combox" isSystem="false" desc="" ref="true|false">false</property>
+    <property action="edit" group="Metro主题" name="notificationShowType" title="未读通知展示类型" type="combox" isSystem="false" desc="设定未读通知的展示形式，选择“全部”时，将消息每条平铺到下方；“合并”时，如果通知超过5条仅显示一条通知，显示消息数量，点击进入通知中心" ref="全部:all|合并:collect">all</property>
+  </properties> 
+</app>

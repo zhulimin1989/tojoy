@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><I18N#设计器></title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.iColorPicker.js"></script>
+		<script type="text/javascript">
+			try{
+				if(parent.isReadOnlyAppAuth){
+					document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+				}
+			}catch(e){}
+            $(document).ready(function() {
+				try{
+					parent.$("#id-awsui-win-frm-2013-frmdataGrid_FontSetting").css("height", "98%");
+				}catch(e){}
+                document.getElementById('colWidth').focus();
+            });
+		</script>
+	</head>
+	<body>
+		<form action="./w" method="post" name="frmMain">
+			<table class="awsui-ux">
+				<tr>
+					<td class="awsui-ux-title"><I18N#文字颜色></td>
+					<td>
+					<input type="text" class="awsui-textbox iColorPicker" style="width:110px;min-width: 100px;" id="fontColor" name="fontColor" value="<#fontColor>"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="awsui-ux-title"><I18N#背景颜色></td>
+					<td>
+					<input type="text" class="awsui-textbox iColorPicker" style="width:110px;min-width: 100px;" id="backgroundColor" name="backgroundColor" value="<#backgroundColor>"/>
+					</td>
+				</tr>
+				<tr>
+					<td class="awsui-ux-title"><I18N#列宽></td>
+					<td>
+					<input id="colWidth" type="text" name="colWidth" class="awsui-textbox" style="width:41px;min-width: 31px;" value="<#colWidth>">
+					<#units>
+					</td>
+				</tr>
+				<tr>
+					<td class="awsui-ux-title"><I18N#文字大小></td>
+					<td><#fontSize></td>
+				</tr>
+			</table>
+			<#sid>
+			<input type=hidden name=cmd id=cmd />
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+		</form>
+	</body>
+</html>

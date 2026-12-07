@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<title>表单模型(实施报告)</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/iae/console.iae.autoreport.js"></script>
+</head>
+<body >
+     <form action="./w" method=post name=frmMain>
+ <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+  <tbody > 
+  <tr> 
+      <td  class="actionsoftTitle">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+          <tr> 
+              <td height="23" class="actionsoftTitle"><img src="../apps/_bpm.platform/img/model/model_nav.gif" alt="模块导航标题" ><#page_title></td>
+              <td width="30" align="right" valign="middle">&nbsp;</td>
+          </tr>
+        </table>
+      </td>
+  </tr>
+    <tr> 
+           <td>
+           
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center" >
+          <tr> 
+              <td height="25" class="actionsoftToolbar"> &nbsp;<#button1>&nbsp;&nbsp;</td>
+          </tr>
+          <tr> 
+              <td height="25" class="actionsoftToolbar">
+				<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center" >
+				  <tr>
+					<td height="25" class="actionsoftToolbar"> 数据模型组： <#selectGroupName>&nbsp; </td>
+					<td height="25" class="actionsoftToolbar">&nbsp;</td>
+					<td height="25" class="actionsoftToolbar"> <p><#filterName>&nbsp;&nbsp;<#button3></p>
+					  <p><img src='../aws_img/nondynamic.gif'>结果数据受模型管理员分级控制,您管理的范围可能受限 </p></td>
+				  </tr>
+				</table>
+			  </td>
+          </tr>
+          <tr>
+            <td  class="actionsoftBottom">
+			<table id="PowerTable" width="100%" border="1" cellspacing="0" cellpadding="3" align="center" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF">
+			  <tr> 
+				<td width="14%"  class="actionsoftReportTitle"><b><a href="" onclick="AutoSelectList(frmMain);return false;"><font color="#FF0000" B> 
+				  <div align="center">√</div>
+				  </font></a></b></td>
+				<td width="45%"  class="actionsoftReportTitle"> 
+				  <div align="center" >表单名称</div>
+				</td>
+	
+				<td width="41%"  class="actionsoftReportTitle"><div align="center">表单模型管理员</div></td>
+			  </tr>
+			  <#list> 
+			</table>
+		</td>
+          </tr>		  
+		  </table>	
+      </td>
+    </tr>
+	<tr><td>
+           </table>
+	</td></tr>
+      
+         <#sid> 
+        <input type=hidden name=cmd value="">		
+    	<input type=hidden name=idlist value="">
+  </tbody> 
+</table>
+</form>
+</body>
+</html>

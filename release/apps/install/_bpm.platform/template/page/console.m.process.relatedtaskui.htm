@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>关联已办任务列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<!--script type="text/javascript" src="../aws_js/effect.js"></script-->
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+<tr><td bgcolor=000000>  
+<table width="100%" border="0" cellspacing="1" cellpadding="0" align="center">
+  <tr> 
+    <td width="100%" colspan=3 bgcolor=eeeeee>与本流程关联的信息：<#but></td>
+  </tr>
+  <tr> 
+    <td width="60%"  class="actionsoftReportTitle">标题</td>
+    <td width="10%"  class="actionsoftReportTitle">跟踪</td>
+    <td width="30%"  class="actionsoftReportTitle">办理时间</td>
+  </tr>
+  <#list> 
+</table>
+</td></tr></table>
+<#sid> 
+<input type=hidden name=f value=<#f>>
+<input type=hidden name=processInstanceId value=<#processInstanceId>>
+<input type=hidden name=tmpId>
+<input type=hidden name=cmd>
+<input type=hidden name=RTClass>
+<input type=hidden name=xmlFile>
+<input type=hidden name=dbFilter>
+<input type=hidden name=id>
+<input type=hidden name=task_id>
+<input type=hidden name=openstate>
+<script>
+ function openDictionary(form,RTClass,xmlFile,dbFilter){
+ 	form.cmd.value="CONSOLE_M_XMLDICT_PUBLIC_OPEN";
+ 	form.RTClass.value=RTClass;
+ 	form.xmlFile.value=xmlFile; 
+ 	form.dbFilter.value=dbFilter;
+ 	var newWin=getNewTarget();	
+	window.open('../commons/wait.htm',newWin,'location=no,menubar=no,toolbar=no,status=no,directories=no,scrollbars=no,resizable=no,width=800 height=380');
+	form.target =newWin;
+	form.submit();
+ 	return false; 
+ }
+ 
+ function appendTask(form){
+ 	form.cmd.value="CONSOLE_M_PROCESS_RELATEDTASKUI_APPEND";
+	form.target ='_self';
+	form.submit();
+ 	return false;  	
+ }
+ function removeTask(form,tmpId){
+ 	form.cmd.value="CONSOLE_M_PROCESS_RELATEDTASKUI_REMOVE";
+ 	form.tmpId.value=tmpId;
+	form.target ='_self';
+	form.submit();
+ 	return false;  	
+ } 
+ function openTaskFile(form,instanceId,taskId,openstate,mycmd){
+ 	form.cmd.value=mycmd;
+ 	form.id.value=instanceId;
+ 	form.task_id.value=taskId;
+ 	form.openstate.value=openstate;
+ 	var newwin ="newMessage"+instanceId;
+	window.open('../commons/wait.htm',newwin,'location=no,menubar=yes,toolbar=no,status=no,directories=no,scrollbars=yes,resizable=yes,width=860,height=500');
+ 	form.target=newwin;
+ 	form.submit();
+ }   
+function openTrack(form,id,mycmd){
+	form.id.value=id;
+	form.cmd.value=mycmd;
+	var newWin=getNewTarget();
+	window.open('../commons/wait.htm',newWin,'location=no,menubar=no,toolbar=no,status=no,directories=no,scrollbars=yes,resizable=yes,width=860,height=500');
+	form.target = newWin;	
+	form.submit();
+ }   
+</script>
+</form>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 清空 = "<I18N#清空>";
+			var 绑定表单 = "<I18N#绑定表单>";
+			var 确定 = "<I18N#确定>";
+			var 关联表单 = "<I18N#关联表单>";
+			var 编辑表单 = "<I18N#编辑表单>";
+		</script>
+	<title><I18N#创建>DW...</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.model.create.js"></script>
+	<script type="text/javascript">
+		var sessionId = "<#sessionId>";
+	</script>
+	<style>
+		.selectCard{
+			padding: 10px 0px 10px 0px;
+		}
+		.selectCard .card{
+			position:relative;
+			display: inline-block;
+			margin-right: 14px;
+			width: 209px;
+			border-radius: 1px;
+			border: 1px solid #e6e6e6;
+			padding: 30px 0 20px;
+			cursor: pointer;
+		}
+		.selectCard .card:hover{
+			background-color: #fbfbfb;
+		}
+		.selectCard .card.select{
+			background-color: #fbfbfb;
+			box-shadow: 0px 0px 19px 2px #ebebeb;
+			cursor: unset;
+		}
+		.selectCard .card.select:after{
+			color: #4dd900;
+			position: absolute;
+			right: 5px;
+			top: 6px;
+			content: '\e69b';
+			font-family: "awsui-iconfont";
+			font-size: 18px;
+		}
+		.selectCard .cardicon{
+			text-align: center;
+		}
+		.selectCard .cardicon img{
+			width: 70px;
+		}
+		.selectCard .cardtext{
+			text-align: center;
+			margin-top: 14px;
+			font-size: 14px;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method="post" id="frmMain" name="frmMain">
+	<div class="modelTitle"><table><tr><td>
+		<img style="<#imgDisplay>" class="titleImg" src="<#appIcon>"/>
+		<div style="<#iconDisplay>background: <#iconColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+			<i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconCode></i>
+		</div>
+	</td><td><span class="titleText" title="<#appName>"><#newAppName></span></td></tr></table></div>
+	<table class="awsui-ux">
+		<tr>
+			<td class="awsui-ux-title"><I18N#标题名称></td>
+			<td><span class="required">
+						<div class="awsui-form-input" style="width: 100%;">
+							<input type='text' id='title' placeholder='<I18N#如供应商管理采购统计报表>' maxlength="100" name='title' style="width:100%" class ='awsui-txt' value='<#title>' />
+						</div></span>
+			</td>
+		</tr>
+		<tr id="model1">
+			<td class="awsui-ux-title"><I18N#模型分类></td>
+			<td ><span class="required"><#groupName></span></td>
+		</tr>
+		<tr>
+			<td class="awsui-ux-title"><I18N#视图类型></td>
+			<td>
+				<div class="selectCard " id="viewtypeCard">
+					<div class="card select" value="0">
+						<div class="cardicon">
+							<img src="../commons/img/model/biz/process64-circle.png"/>
+						</div>
+						<div class="cardtext"><I18N#流程视图></div>
+					</div>
+					<div class="card" value="1">
+						<div class="cardicon">
+							<img src="../commons/img/model/biz/dwDataView64.png"/>
+						</div>
+						<div class="cardtext"><I18N#数据视图></div>
+					</div>
+<!--					<div class="card" value="2">-->
+<!--						<div class="cardicon">-->
+<!--							<img src="../commons/img/model/biz/dwReport64.png"/>-->
+<!--						</div>-->
+<!--						<div class="cardtext"><I18N#报表视图></div>-->
+<!--					</div>-->
+				</div>
+			</td>
+		</tr>
+		<tr id="reportType">
+			<td class="awsui-ux-title"><I18N#报表类型></td>
+			<td ><span class="required">
+								<select name='dwReportType' id='dwReportType' style='width:100%' class='awsui-select2' >
+								<option value='1' selected><I18N#普通报表></option>
+								<option value='2'><I18N#交叉报表></option>
+								<option value='3'><I18N#图形报表></option>
+								<option value='4'><I18N#链接报表></option>
+								</select>
+					</span></td>
+		</tr>
+		<tr id="flow">
+			<td class="awsui-ux-title"><I18N#关联流程></td>
+			<td><span class="required"><#flowgroup></span></td>
+		</tr>
+		<tr id="scheme">
+			<td class="awsui-ux-title"><I18N#数据方案></td>
+			<td><span class="required">
+						<div class="awsui-form-input" style="width: 100%;">
+						<input type='text' name='dataplan' id='dataplan' class ='awsui-txt awsui-qtip' value="<#dataplan>" title="<I18N#多个数据方案用逗号隔开>"/>
+						</div>
+					</span></td>
+		</tr>
+		<tr id="formApply">
+			<td class="awsui-ux-title"><I18N#关联表单></td>
+			<td>
+				<input type="text" name='bindReportName' id='bindReportName' placeholder='<I18N#可选>' readonly value='' class="awsui-textbox" style="width:202px">
+				<input type='button' id="selbut" class="button" value='<I18N#选择表单>' style="padding-left: 15px;padding-right: 15px;    margin-right: 0px;" onClick='openForms();return false;'>
+			</td>
+		</tr>
+	</table>
+	<div id="formLibraryDialog" style="width:540px;display:none" title='<I18N#表单库>'>
+		<iframe id="formLibraryFrame" name="formLibraryFrame" style="height:100%;width:100%;border: 0;display: block;"></iframe>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd>
+	<input type=hidden name=flowType value="0"/>
+	<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+	<input type="hidden" name="from" id="from" value="dw"/>
+	<input type=hidden name='formModelId' id='formModelId' value="0"/>
+	<input type=hidden name='processGroupName' id=processGroupName value="<#processGroupName>"/>
+	<input type=hidden name='viewtype' id=viewtype value="0"/>
+</form>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 星期格式不允许为空 = "<I18N#星期格式不允许为空>";
+		</script>
+		<title><I18N#UI组件日期时间></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<style type="text/css">
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/datetime/js/console.m.ui.design.common.datetime.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain'>
+			<table width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+							<input noCheckValue type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#日期范围></td>
+						<td>
+							<table style="width:100%">
+								<tr>
+									<td style="width:10%;white-space: nowrap;">
+										<label><I18N#日期最小值></label>
+									</td>
+									<td style='width:30%;padding-right:4px;'>
+										<input title="<I18N#格式>：2017-01-01 10:00:00；<I18N#如果控制不能大于最大值可填入另一个日期字段格式其它字段名等于在高级配置里写>{minDate:'$fieldName'}）" type="text" id="minDate" name="minDate" class="awsui-input">
+									</td>
+									<td style="width:10%;white-space: nowrap;">
+										<label><I18N#日期最大值></label>
+									</td>
+									<td style='width:30%;'>
+										<input title="<I18N#格式>：2017-01-01 10:00:00；<I18N#如果控制不能小于最小值可填入另一个日期字段格式其它字段名等于在高级配置里写>{maxDate:'$fieldName'}）" type="text" id="maxDate" name="maxDate" class="awsui-input">
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#显示月份></td>
+						<td>
+							<input type="radio" name="showtype" id="singleCalendar" class="awsui-radio" value='singleCalendar'>
+							<label class="awsui-radio-label" for="separated0"><I18N#单月显示>&nbsp;&nbsp;</label>
+							<input type="radio" name="showtype" id="doubleCalendar" class="awsui-radio" value='doubleCalendar' checked="checked">
+							<label class="awsui-radio-label" for="separated1"><I18N#双月显示></label>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#分秒显示></td>
+						<td>
+							<input type="checkbox" name="fmt" id="minutes" class="awsui-checkbox" value='minutes' checked="checked">
+							<label><I18N#显示分>&nbsp;&nbsp;</label>
+							<input type="checkbox" name="fmt" id="seconds" class="awsui-checkbox" value='seconds' checked="checked">
+							<label><I18N#显示秒></label></td>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#显示星期></td>
+						<td>
+							<input type="checkbox" name="showDayOfWeek" id="showDayOfWeek" class="awsui-radio">
+							<label class="awsui-radio-label" for="showDayOfWeek"><I18N#只读时候显示星期></label>
+						</td>
+					</tr>
+					<tr id="dwfmtTr" style="display:none;">
+						<td width="18%"><I18N#星期格式></td>
+						<td>
+							<span class="required">
+								<input placeholder="EE<I18N#代表星期>，<I18N#可以包括空格>" type="text" id="dwfmt" name="dwfmt" class="awsui-input" style='width:97.7%' value="(EE)">
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#高级配置></td>
+						<td>
+							<textarea class="awsui-textarea" name="advSetting" id="advSetting"
+							title="<I18N#请按照>API<I18N#文档进行配置>,<I18N#例>：{isShowClear:false,readOnly:true}" style="width:97.7%;overflow:auto;height:100px;" rows="3"></textarea>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="2">
+							<a  target="_blank" href="http://www.my97.net/demo/index.htm"><I18N#点击查看API文档></a>
+						</td>
+					</tr>
+					<tr>
+						<td width="100%" colspan="2">
+							<b><I18N#注意由于移动端使用的机制不一样以上参数暂不支持移动端需要业务判断处理></b>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</form>
+		<input type="hidden" id='sid' name='sid' value='<#sid>' />
+	</body>
+</html>

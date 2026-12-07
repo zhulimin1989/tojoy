@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>AWS PaaS基础门户</name>  
+  <version>6.4</version>  
+  <buildNo>1</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" url="http://www.actionsoft.com.cn" tablePrefix="ACT">北京炎黄盈动科技发展有限责任公司</developer>  
+  <productId/>  
+  <categoryVisible>false</categoryVisible>  
+  <releaseDate>2013-08-01</releaseDate>  
+  <description><![CDATA[为最终用户访问PaaS应用提供的通用基础服务，主要用户是平台专业人员和最终用户]]></description>  
+  <details><![CDATA[
+<b>主要服务</b>
+- 用户身份服务，包括普通用户的身份验证、密码管理
+- 单点登录服务，包括集成第三方SSO服务设施(如CAS、AD、OAuth2)及提供自身的SSO服务
+- 通用页面服务，包括个人信息、流程处理等
+
+<br/><b>**特别说明</b>
+- 本应用是所有PaaS微应用的常规父应用
+- 本应用随平台版本自动升级
+- 需要从应用商店选择安装门户主题风格，评估最终用户交互风格方案
+- 从应用商店安装"SSO单点登录管理"可提供SSO服务
+- 从应用商店安装"SSO单点登录管理"可提供SSO服务
+- 从应用商店安装"XPages"可为门户开发人员提供强大模板服务
+- 从应用商店安装"企业微信集成"、"钉钉集成"、"飞书集成"等可安全打通第三方访问入口
+- 从应用商店安装"移动设备"可为最终用户提供安全可控的移动门户
+
+  ]]></details>  
+  <installDate>2015-08-01 15:08:08</installDate>  
+  <upgradeDate/>  
+  <installListener/>  
+  <pluginListener/>  
+  <startListener/>  
+  <stopListener/>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <reloadable>true</reloadable>  
+  <depend versions="6.3">_bpm.platform</depend>  
+  <properties> 
+    <property action="edit" group="移动端" name="addressOrder" title="手机地址簿人员排序方式" type="combox" isSystem="false" desc="控制地址簿的排序方式，【组织结构】使用组织服务中设置的排序，【字母表】按照人员姓名，默认使用【组织结构】方式排序" ref="组织结构:org|字母表:alphabet">org</property>
+    <property action="edit" group="移动端" name="alphabetby" title="手机地址簿排序字母表排序时依据字段" type="input" isSystem="false" desc="字母表排序时所依据的字段，默认值username，注意：这些值只能是ORGUSER表中某个字段" ref="">username</property>
+    <property action="edit" group="移动端" name="saveGridHold" title="手机子表保存后是否留在当前界面" type="combox" isSystem="false" desc="针对移动端，设置为true，子表保存后留在当前界面；设置为false，有下一条进入下一条，没有下一条返回主表" ref="true|false">true</property>
+    <property action="edit" group="AWSUI组件控制" name="userRange" title="地址簿界面人员显示范围" type="combox" isSystem="false" desc="针对PC界面，控制地址组织结构树的显示范围" ref="全部展示:all|仅所在部门:ownerdept">all</property>
+    <property action="edit" group="AWSUI组件控制" name="teamUserSort" title="地址簿群组下人员排序方式" type="combox" isSystem="false" desc="针对PC界面，地址簿群组下人员排序方式，可以选择群组自身对人员的顺序排序、或者是组织架构对人员的排序" ref="群组自身顺序:team|组织架构顺序:org">team</property>
+    <property action="edit" group="AWSUI组件控制" name="isDisplayMapText" title="地址簿界面兼职人员是否显示“兼”字" type="combox" isSystem="false" desc="地址簿界面中如果是一个兼职人员，控制人员后面是否显示兼职字样信息" ref="显示:true|隐藏:false">true</property>
+    <property action="edit" group="AWSUI组件控制" name="onlineIcon" title="地址簿界面是否显示在线标识" type="combox" isSystem="false" desc="地址簿界面是否显示在线标识" ref="显示:true|隐藏:false">true</property>
+    <property action="edit" group="AWSUI组件控制" name="addressAdvModeCustomCallback" title="地址簿高级模式自定义回填内容" type="textarea" isSystem="false" desc="地址簿高级模式自定义回填内容，如果目前的回填内容不能满足，可在此位置定义内容：&lt;br&gt;一个JSONArray结构，显示顺序按照数组的顺序展示；内部是一个text/value的JSON结构，text是配置界面显示的内容；fieldName是要存储的字段名（确保不同于地址簿的现有回填字段名，自定义多个时不能重复）；type属性决定这个自定义信息用于叶子节点是用户的回填，还是部门的回填，值为user是用户，dept是部门；value是具体要回填的值，支持@公式（不支持流流程定义、流程执行、表单类），其中一定要使用#user#来控制userid，即地址簿所选的人，否则@公式不能正确被解析，避免包含正在使用的分隔符；如果是回填部门时，使用#dept#控制所选部门&lt;br&gt;" ref=""></property>
+    <property action="hidden" group="AWSUI组件控制" name="radioHiddenReadonly" title="单选组只读隐藏按钮" type="combox" isSystem="false" desc="单选组只读隐藏按钮，控制单选组组件只读状态是否显示按钮" ref="隐藏:true|显示:false">false</property>
+    <property action="edit" group="AWSUI组件控制" name="searchShowUserId" title="地址簿搜索人员是否显示用户ID" type="combox" isSystem="false" desc="地址簿搜索人员是否显示账户" ref="显示:true|隐藏:false">true</property>
+    <property action="edit" group="AWSUI组件控制" name="searchShowUserRoleName" title="地址簿搜索人员是否显示用户角色/岗位" type="combox" isSystem="false" desc="地址簿搜索人员是否显示角色/岗位" ref="显示:true|隐藏:false">false</property>
+    <property action="hidden" group="表单运行" name="isShowGroupchat" title="是否显示手机群聊图标" type="combox" isSystem="false" desc="需要安装微信相关App，true显示群聊，false不显示" ref="true|false">false</property>
+    <property action="edit" group="表单运行" name="trackOpenStyle" title="流程跟踪图打开的方式" type="combox" isSystem="false" desc="流程跟踪图打开的方式，默认窗口内切换页面.inner:窗口内切换页面,newwindow:新窗口打开" ref="窗口内切换页面:inner|新窗口打开:newwindow|标签页打开（IE8不支持）:newTab">inner</property>
+    <property action="edit" group="表单运行" name="formRuntimeParam" title="表单运行时刻参数" type="textarea" isSystem="false" desc="表单运行时刻的参数设置：&lt;br&gt;&quot;isAutoSend&quot;：是否控制自动发送，符合自动发送条件时（节点参与者勾选“默认选中”时），会根据时间设置自动发送&lt;br&gt;&quot;autoSendTime&quot;：办理窗口自动发送的等待时间，单位秒，默认1秒；&lt;br&gt;&quot;commentMaxLength&quot;：各种审核意见的字数最大长度，注意这个字数是实际字数，如果数据库支持NVarchar类型，则设置为数据库实际值即可，默认1000；&lt;br&gt;&quot;notAlertProcessDefIdArray&quot;：不提示办理成功的流程定义ID，用户根据需求自行定义，一个形如[&quot;xxx&quot;,&quot;xxx&quot;]的数组；&lt;br&gt;&quot;awsFormSideTopBGColor&quot;:表单普通子表侧边栏打开时的颜色定义，默认#39A773；&lt;br&gt;&quot;commentSettingInheritParent&quot;：沟通页面的意见和附件是否继承节点设置的是否必填，默认true&lt;br&gt;&quot;userProfile&quot;：办理界面人员信息是否显示浮动名片信息，默认为true&lt;br&gt;&quot;readonlyAllowImport&quot;：子表在导入时只读字段是否允许导入，默认false，不允许导入&lt;br&gt;&quot;commentFilter&quot;：根据审批记录的操作来配置是否显示，多个使用英文半角竖线分隔；默认留空则不控制。如果节点没有审核菜单，审批记录的操作会显示“-”，则将“-”配置进去。例：退回|驳回|-&lt;br&gt;&quot;singleUserSelected&quot;：办理界面当只有一个候选人时是否自动选中。将忽略节点设置的是否默认选中的选项。&lt;br&gt;&quot;toolbarPosition&quot;：表单工具条位置，默认值&quot;top&quot;，可使用&quot;bottom&quot;设置全局表单工具条放在表单下方,仅针对PC端有效。&lt;br&gt;&quot;isCheckMultiForm&quot;：多表单时，是否检查其他表单是否有必填字段且未保存数据，默认值&quot;false&quot;&lt;br&gt;&quot;notFindUserManualSelect&quot;：当路由方案无法找到人的时候，是否提供手动选择的地址簿组件，默认值&quot;true&quot;&lt;br&gt;&quot;isUIFileSecurityLevel&quot;：未开启三员的情况下，控制文件名是否验证带有密级字样；如果开启三员的情况下，使用三员的机制。&lt;br&gt;&quot;ajaxGridValidataAll&quot;：如果开启此选项并且该子表分页情况下，其他页的数据会在保存当前页数据后校验（此校验不会阻止表单保存，但会阻止流程办理）&lt;br&gt;" ref="">{"isAutoSend":true,"autoSendTime":1,"commentMaxLength":1000,"notAlertProcessDefIdArray":["xxx","xxx"],"awsFormSideTopBGColor":"#FFFFFF","commentSettingInheritParent":true,"userProfile":true,"readonlyAllowImport":false,"commentFilter":"","singleUserSelected":true,"toolbarPosition":"top","isCheckMultiForm":true,"notFindUserManualSelect":true,"isUIFileSecurityLevel":true,"ajaxGridValidataAll":false}</property>
+    <property action="hidden" group="表单运行" name="pcCommentStyle" title="审核菜单：PC端显示样式" type="combox" isSystem="true" desc="针对表单内，执行窗口的审核菜单展示起作用，工具栏不支持。 已作废" ref="一行内显示:normal|每行一个菜单:wrap">normal</property>
+    <property action="edit" group="工作箱" name="newProcessInstOpenStyle" title="任务打开方式(包括新建)" type="combox" isSystem="false" desc="新建流程实例打开的方式，默认窗口内打开.inner:窗口内打开,newwindow:新窗口打开" ref="主工作区:inner|新窗口(浏览器标签页):newwindow">inner</property>
+    <property action="edit" group="工作箱" name="todo-CLAIM-show" title="待办任务是否显示认领任务" type="combox" isSystem="false" desc="工作箱中，是否显示认领任务" ref="true|false">true</property>
+    <property action="edit" group="工作箱" name="todo-SUSPEND-show" title="待办任务是否显示挂起任务" type="combox" isSystem="false" desc="工作箱中，是否显示挂起任务" ref="true|false">true</property>
+    <property action="edit" group="工作箱" name="displayCheckBox" title="列表界面任务不可删除时是否显示复选框" type="combox" isSystem="false" desc="列表界面任务不可删除时是否显示复选框" ref="true|false">true</property>
+    <property action="edit" group="工作箱" name="taskTitle-isHasTaskname" title="任务标题是否显示节点名称" type="combox" isSystem="false" desc="任务标题是否显示节点名称" ref="显示:true|隐藏:false">true</property>
+    <property action="edit" group="工作箱" name="isHideRepetitiveHistoryTask" title="同一节点重复的已办是否隐藏" type="combox" isSystem="false" desc="同一节点重复的已办是否隐藏（优先级高于参数：同一流程重复的已办是否隐藏）" ref="true|false">false</property>
+    <property action="edit" group="工作箱" name="isHideRepetitiveHistoryTaskOfProcess" title="同一流程重复的已办是否隐藏" type="combox" isSystem="false" desc="同一流程重复的已办是否隐藏（优先级低于参数：同一节点重复的已办是否隐藏）" ref="true|false">false</property>
+    <property action="edit" group="工作箱" name="displayDesignVersionProcess" title="是否显示设计版本的流程" type="combox" isSystem="false" desc="工作箱新建列表是否显示设计版本的流程模型。&lt;br&gt;如果设置为true：除了停用的流程不显示，其余全部显示。&lt;br&gt;如果设置为false：当前是DEV开发环境时，优先显示设计版本，其次显示运行版本；当前是PRD生产环境、QAS测试环境、TEST压测环境时，仅显示运行版本的流程&lt;br&gt;同时会影响移动端的发起流程列表。" ref="true|false">true</property>
+    <property action="edit" group="工作箱" name="displaySubProcessTask" title="是否显示流程中的子流程任务" type="combox" isSystem="false" desc="工作箱待办任务、已办任务中是否显示流程组中的流程中设计的子流程的相应任务。如果子流程和主流程所属同一流程组，不受此参数控制，将会一直显示子流程的任务。该参数不受流程属性-引擎控制-流程级别属性值的影响。" ref="true|false">false</property>
+    <property action="edit" group="工作箱" name="isValidateTaskCancel" title="是否验证发起任务可撤销" type="combox" isSystem="false" desc="根据该参数值，再发起的数据层上判断一下是否要显示该撤销按钮，发起的数据如果频繁查询任务表，则会导致性能下降，增加该参数由使用者决定。" ref="false|true">false</property>
+    <property action="edit" group="工作箱" name="isApplyDefaultQueryCondition" title="是否应用默认查询条件" type="combox" isSystem="false" desc="是否应用待办、已办、发起三类的默认查询条件" ref="true|false">false</property>
+    <property action="edit" group="工作箱" name="todo-DefaultQueryCondition" title="待办默认查询条件" type="textarea" isSystem="false" desc="默认查询条件（和界面查询条件以及自定义查询条件，均是And关系，请不用配置相同字段的条件），查询时根据参数isApplyDefaultQueryCondition设置是否应用。【字段类型】type包含文本、数值、日期，对应的值为：text,number,date。 fieldName【字段名称】值必须是对应数据表中存在的字段名。通知查询、已办任务对应wfh_task表，未读通知、待办任务对应wfc_task表，发起跟踪对应wfc_process表。compare【比较运算符】的值为：&quot;&gt;&quot;,&quot;&lt;&quot;,&quot;=&quot;,&quot;%&quot;。value【默认值】为该条件的默认值。每个查询条件封装成一个json对象,多个查询条件之间用英文','隔开&lt;br&gt;格式示例：[{&quot;fieldName&quot;:&quot;EXT1&quot;,&quot;type&quot;:&quot;text&quot;,&quot;compare&quot;:&quot;=&quot;,&quot;value&quot;:&quot;1&quot;}]" ref=""></property>
+    <property action="edit" group="工作箱" name="history-DefaultQueryCondition" title="已办默认查询条件" type="textarea" isSystem="false" desc="默认查询条件（和界面查询条件以及自定义查询条件，均是And关系，请不用配置相同字段的条件），查询时根据参数isApplyDefaultQueryCondition设置是否应用。【字段类型】type包含文本、数值、日期，对应的值为：text,number,date。 fieldName【字段名称】值必须是对应数据表中存在的字段名。通知查询、已办任务对应wfh_task表，未读通知、待办任务对应wfc_task表，发起跟踪对应wfc_process表。compare【比较运算符】的值为：&quot;&gt;&quot;,&quot;&lt;&quot;,&quot;=&quot;,&quot;%&quot;。value【默认值】为该条件的默认值。每个查询条件封装成一个json对象,多个查询条件之间用英文','隔开&lt;br&gt;格式示例：[{&quot;fieldName&quot;:&quot;EXT1&quot;,&quot;type&quot;:&quot;text&quot;,&quot;compare&quot;:&quot;=&quot;,&quot;value&quot;:&quot;1&quot;}]" ref=""></property>
+    <property action="edit" group="工作箱" name="track-DefaultQueryCondition" title="发起默认查询条件" type="textarea" isSystem="false" desc="默认查询条件（和界面查询条件以及自定义查询条件，均是And关系，请不用配置相同字段的条件），查询时根据参数isApplyDefaultQueryCondition设置是否应用。【字段类型】type包含文本、数值、日期，对应的值为：text,number,date。 fieldName【字段名称】值必须是对应数据表中存在的字段名。通知查询、已办任务对应wfh_task表，未读通知、待办任务对应wfc_task表，发起跟踪对应wfc_process表。compare【比较运算符】的值为：&quot;&gt;&quot;,&quot;&lt;&quot;,&quot;=&quot;,&quot;%&quot;。value【默认值】为该条件的默认值。每个查询条件封装成一个json对象,多个查询条件之间用英文','隔开&lt;br&gt;格式示例：[{&quot;fieldName&quot;:&quot;EXT1&quot;,&quot;type&quot;:&quot;text&quot;,&quot;compare&quot;:&quot;=&quot;,&quot;value&quot;:&quot;1&quot;}]" ref=""></property>
+    <property action="edit" group="表单运行" name="transactDialogDisplayTitle" title="办理界面是否显示标题" type="combox" isSystem="false" desc="办理界面的对话框中是否显示标题元素，设置true：显示；设置false：隐藏" ref="true|false">true</property>
+    <property action="edit" group="表单运行" name="transactDialogDisplayPriority" title="办理界面是否显示优先级" type="combox" isSystem="false" desc="办理界面的对话框中是否显示优先级元素，设置true：显示；设置false：隐藏" ref="true|false">true</property>
+    <property action="edit" group="表单运行" name="pcCommentSignature" title="审批记录电子签名显示职位名称／角色/岗位名称" type="input" isSystem="false" desc="参数值范围：&lt;br&gt;职位名称：positionName&lt;br&gt;角色/岗位名称：roleName&lt;br&gt;自定义内容：/@departmentName(taskTarget,@taskId())(@if(@equals(@len(@userPositionName),0),@roleName(taskTarget,@taskId()),@userPositionName))&lt;br&gt;&lt;br&gt;如果设置职位名称，如果该账户职位不为空，显示职位内容；否则显示角色/岗位名称&lt;br&gt;如果设置角色/岗位名称，则不判断是否存在职位名称&lt;br&gt;上述示例中给出的自定义为即为平台默认的样式，可根据需要自定义展示内容支持@公式。" ref="">positionName</property>
+    <property action="edit" group="表单运行" name="gridMaxPageSize" title="子表未设置分页时每页显示的最大记录数" type="input" isSystem="false" desc="为了不影响表单的性能，当子表如果未设置分页，该值将作为每页最大的展示数据，其余分页显示。默认显示300条记录。建议不要设置过大，否则会影响表单加载速度。" ref="">300</property>
+    <property action="hidden" group="表单运行" name="IE8ChromeSupport" title="**已经作废**IE8时启用谷歌插件支持流程跟踪图" type="combox" isSystem="false" desc="该参数已经作废，IE8的跟踪图方案，请使用任务轨迹跟踪图应用。" ref="作废">作废</property>
+    <property action="edit" group="表单运行" name="isFiltrateRepeatParticipant" title="是否过滤重复参与者" type="combox" isSystem="false" desc="当参与者重复时，是否过滤，过滤规则如下：&lt;br&gt;1、当有主职和兼职时，只保留主职&lt;br&gt;2、当只有兼职时，保留第一个兼职" ref="过滤:true|不过滤:false">false</property>
+    <property action="edit" group="表单运行" name="transactValidateParticipant" title="办理是否校验参与者合法性" type="combox" isSystem="false" desc="办理请求时，校验参与者，是否在路由算法计算结果范围" ref="true|false">false</property>
+    <property action="edit" group="表单运行" name="processStartUserMapCheckProcessPermission" title="起草时兼任角色/岗位应用流程启动权限" type="combox" isSystem="false" desc="流程新建时，如果当前账户有兼任角色/岗位，兼任列表中的角色/岗位是否检查当前流程的启动权限" ref="true|false">true</property>
+    <property action="edit" group="表单运行" name="formToolbarQRCode" title="表单工具条手机表单二维码显示" type="combox" isSystem="false" desc="表单工具条更多菜单中，是否展示手机表单二维码" ref="true|false">true</property>
+    <property action="edit" group="表单运行" name="potentialOwnerDisplay" title="办理界面是否显示第二候选人" type="combox" isSystem="false" desc="流程办理界面，如果路由方案找到N个人，不显示第二候选人；如果没有找到人，再提供候选人" ref="隐藏:false|显示:true">false</property>
+    <property action="edit" group="表单运行" name="urlTokenValidateDay" title="邮件通知令牌有效天数" type="input" isSystem="false" desc="邮件通知中，令牌有效天数。默认3天。按照24小时制计算，支持小数。" ref="">3</property>
+    <property action="edit" group="表单运行" name="isIgnoreActivityLogs" title="是否记录有忽略跳过的节点到审批日志" type="combox" isSystem="false" desc="如果有忽略跳过的节点，是否记录到审批日志，供企业合规审计" ref="true|false"></property>
+    <property action="edit" group="表单运行" name="multipleTemplateList" title="导入模板多选是否显示下拉列表" type="combox" isSystem="false" desc="导入模板多选是否显示下拉列表" ref="true|false">false</property>
+    <property action="edit" group="表单运行" name="dwTemplateListType" title="DW导入数据源列表显示名称" type="combox" isSystem="false" desc="DW导入的模板中的下拉列表显示内容,true显示名称&lt;br&gt;false显示代码" ref="true|false">false</property>
+    <property action="hidden" group="表单运行" name="isAllowSigningAgain" title="沟通任务是否允许再次进行沟通" type="combox" isSystem="false" desc="已经是沟通的任务，是否允许再次进行沟通操作。&lt;br&gt;默认true" ref="true|false">true</property>
+    <property action="hidden" group="表单运行" name="isAllowDelegateAgain" title="任务是否允许再次进行转办" type="combox" isSystem="false" desc="已经转办的任务，是否允许再次进行转办操作。&lt;br&gt;默认true" ref="true|false">true</property>
+    <property action="hidden" group="表单运行" name="isAllowAddAgain" title="任务是否允许再次进行增加人员操作" type="combox" isSystem="false" desc="并签或者串签的任务，是否允许再次进行增加人员操作。&lt;br&gt;默认true" ref="true|false">true</property>
+    <property action="hidden" group="表单运行" name="IfShowAdhocComment" title="沟通任务是否显示审核菜单" type="combox" isSystem="false" desc="沟通类任务的页面是否显示审核菜单，默认false" ref="false|true">false</property>
+    <property action="hidden" group="表单运行" name="isAdhocSecondaryConfirm" title="沟通类任务发送是否需要二次确认" type="combox" isSystem="false" desc="沟通任务，转办任务，增加人员如果有活动的任务是否需要二次确认，不需要重复发送。&lt;br&gt;注意：该场景控制，仅限于“沟通任务是否允许再次进行沟通”、“任务是否允许再次进行转办”、“任务是否允许再次进行增加人员操作”这三个参数开启后，本功能才有效。&lt;br&gt;该需求不做后续扩展。&lt;br&gt;默认false，不控制" ref="true|false">false</property>
+    <property action="hidden" group="表单运行" name="instanceControl" title="**已经作废，使用节点配置**人工任务-多例控制-实例控制" type="input" isSystem="false" desc="人工任务开启顺序多实例或者并行多实例后，该参数控制是否允许添加或者删除办理人。&lt;br&gt;可根据实际情况设置。&lt;br&gt;isSupport是否显示实例控制按钮；&lt;br&gt;add是否支持添加办理人；&lt;br&gt;remove是否支持删除办理人。&lt;br&gt;默认值{isSupport:false,add:true,remove:true}" ref="">{isSupport:false,add:true,remove:true}</property>
+    <property action="edit" group="用户profile信息" name="userProfileData" title="用户profile信息配置项" type="textarea" isSystem="false" desc="用户profile信息配置项，控制profile信息的显示 其中isOpen为true时代表显示，isOpen为false时代表不显示。&lt;br&gt;目前可进行配置的profile项如下：userPhoto、detail(profile详细需要安装并启动个人主页应用)、online、userName、departmentName、positionName、mobile、officeTel、email&lt;br&gt;如需扩展profile的的其他JS信息，请修改aws.userprofile.js 并压缩" ref="">[{"name":"用户头像","item":"userPhoto","isOpen":true},{"name":"profile详细","item":"detail","isOpen":true},{"name":"是否在线","item":"online","isOpen":true},{"name":"用户名","item":"userName","isOpen":true,"showUserId":true},{"name":"职位名","item":"positionName","isOpen":true},{"name":"部门名","item":"departmentName","isOpen":true},{"name":"手机","item":"mobile","isOpen":true},{"name":"电话","item":"officeTel","isOpen":true},{"name":"邮件","item":"email","isOpen":false}]</property>
+    <property action="edit" group="工作箱" name="isAutoDeleteNoBoDataProcessInst" title="是否自动删除无BO数据的流程实例" type="combox" isSystem="false" desc="设置true，不过滤，但表单新建后点击返回会触发自动删除机制。&lt;br&gt;设置false，会标记垃圾数据状态，工作箱/流程中心的待办不显示该类数据，注意API场景启动的流程实例，只要调用了创建BO数据的API即标记为非垃圾数据；如果未同步初始化BO数据时，工作箱和流程中心会不显示该类数据，可以使用API设置：&lt;br&gt;SDK.getProcessAPI().setTrash(&quot;流程实例ID&quot;,false);&lt;br&gt;SDK.getTaskAPI().setTrash(&quot;任务实例ID&quot;,false);&lt;br&gt;" ref="true|false">true</property>
+    <property action="edit" group="国际化" name="processTitleI18NKeys" title="流程标题固定词汇国际化" type="textarea" isSystem="false" desc="配置流程标题中出现的固定词汇国际化翻译，包括流程节点名称，节点名称不用配置。&lt;br&gt;自行填写的内容不做处理。&lt;br&gt;固定词汇的内容部署到“AWS Portal门户”应用的i18n文件夹的资源中。注意把中括号或者小括号也作为国际化文件中key的一部分。" ref="">[流程通知],[任务通知],(收回),(重新激活),(撤销重办)</property>
+    <property action="edit" group="数据窗口" name="NoUseDWSearcherLikeWildcard" title="查询条件Like使用通配符" type="combox" isSystem="false" desc="" ref="使用:false|不使用:true">false</property>
+    <property action="edit" group="工作箱" name="trackShowUserId" title="跟踪图tip显示用户账户" type="combox" isSystem="false" desc="" ref="显示:true|不显示:false">false</property>
+    <property action="edit" group="表单运行" name="showCurrentActivityComment" title="是否显示当前任务正在办理的人员信息" type="combox" isSystem="false" desc="打开的任务（不限任务类型）审批记录最下方显示正在办理的人员信息，显示的包括沟通任务、并签所有任务、串签正在办理的任务" ref="true|false">true</property>
+    <property action="edit" group="AWSUI组件控制" name="addressDisplayMap" title="地址薄显示兼职人员" type="combox" isSystem="false" desc="表单中地址簿组件以及流程办理选人地址簿是否显示兼职人员统一控制参数，&lt;br&gt;不控制：兼职信息是否展示仅根据用户表单地址簿组件自定义配置，以及流程节点配置中的地址簿参数配置中的兼职参数值判断，&lt;br&gt;显示：显示兼职人员 ，  &lt;br&gt;关闭： 不显示兼职人员。&lt;br&gt;默认不控制。" ref="不控制:0|显示:true|关闭:false">0</property>
+    <property action="edit" group="表单运行" name="processDesignerOpenByTab" title="流程设计器Tab页签展示" type="combox" isSystem="false" desc="true 流程设计器以Tab页签打开，页签包含设计  监控 分析，false 原始样式，只有流程设计器页面" ref="true|false">true</property>
+    <property action="edit" group="表单运行" name="processFormStateLogoCSS" title="流程表单状态LOGO样式配置" type="textarea" isSystem="false" desc="根据参数配置将流程状态的水印LOGO显示到表单中。参数设置：&lt;br&gt;&quot;showProcessLogo&quot;：控制显示流程状态水印LOGO的开关，true 显示流程状态水印，false 不显示。默认false 不显示。  常规待办和打印状态的流程表单不显示这个状态。仅在显示流程水印LOGO时以下参数配置生效。&lt;br&gt;&quot;logoPosition&quot;:logo相对于页面的位置。默认图片的起点位置是左上角。图片位置坐标格式：{&quot;x&quot;:&quot;&quot;,&quot;y&quot;:&quot;&quot;},x/y的值可以是数字，或者是百分比，参数值正负表示相对位置的起点，具体位置配置请参考如下示例：&lt;br&gt;相对于左上角，向下向右移动20像素/20% {&quot;x&quot;:20,&quot;y&quot;:&quot;20&quot;}/{&quot;x&quot;:&quot;20%&quot;,&quot;y&quot;:&quot;20%&quot;};&lt;br&gt;相对于右上角，向下向左移动20像素/20% {&quot;x&quot;:20,&quot;y&quot;:&quot;-20&quot;}/{&quot;x&quot;:20%,&quot;y&quot;:&quot;-20%&quot;};&lt;br&gt;相对于右下角，向上向左移动20像素/20% {&quot;x&quot;:&quot;-20&quot;,&quot;y&quot;:&quot;-20&quot;}/{&quot;x&quot;:20%,&quot;y&quot;:&quot;-20%&quot;};&lt;br&gt;相对于左下角，向上向右移动20像素/20% {&quot;x&quot;:&quot;-20&quot;,&quot;y&quot;:&quot;20&quot;}/{&quot;x&quot;:&quot;20%&quot;,&quot;y&quot;:&quot;-20%&quot;}。&lt;br&gt;&quot;logoStyle&quot;:水印logo的宽高配置，&quot;width&quot; 图片宽度，&quot;height&quot; 图片高度，参数值可以是数值和百分比,不允许为负数，例如：{&quot;width&quot;:&quot;30&quot;,&quot;height&quot;:&quot;40%&quot;}。图片最大宽高为120像素。&lt;br&gt;&quot;stateCss&quot;:流程不同状态下的logo图片链接，默认为空，使用平台统一提供的图标。对应状态说明：“active” 活动，“suspend” 挂起（暂停），&quot;end&quot; 结束，“terminate” 终止，&quot;cancel&quot; 取消&lt;br&gt;" ref="">{"showProcessLogo":false,"logoPosition":{"x":"0","y":"0"},"logoStyle":{"width":"","height":""},"stateCss":{"active":{"imgSrc":""},"suspend":{"imgSrc":""},"end":{"imgSrc":""},"terminate":{"imgSrc":""},"cancel":{"imgSrc":""}}}</property>
+    <property action="edit" group="表单运行" name="AsyncaServiceTaskWaitPage" title="人工任务、异步系统任务办理后自动打开自己的任务页面" type="combox" isSystem="false" desc="人工任务办理后如果后续任务仍是自己的任务则根据参数控制自动打开&lt;br&gt;异步系统任务则展示执行等待页面，系统任务执行完成后，自动打开后续自己的任务" ref="false|true">false</property>
+    <property action="edit" group="表单运行" name="mobileCommentOpenDialog" title="移动端审批留言Dialog展示" type="combox" isSystem="false" desc="移动端审批留言展示效果，表单内：展示在表单中，弹出框：点击审批按钮，先弹出审批意见框。弹出框效果需要在审核按钮展示状态为菜单按钮时才生效。默认是表单内" ref="表单内:1|弹出框:2">1</property>
+    <property action="edit" group="数据窗口" name="XlsxExportMax" title="Xlsx格式excel最大导出条数" type="input" isSystem="false" desc="包括数据视图，报表，图形报表的Xlsx格式的数据导出配置。&lt;br&gt;请填写正整数，不能大于2147483647。" ref="">50005</property>
+    <property action="edit" group="数据窗口" name="DSXlsxExportMax" title="仪表盘Xlsx格式excel最大导出条数" type="input" isSystem="false" desc="仪表盘中交叉表、统计图的Xlsx格式的数据导出配置。&lt;br&gt;请填写正整数，不能大于2147483647。" ref="">50005</property>
+    <property action="edit" group="AWSUI组件控制" name="commonAddressUISourceDataImpl" title="地址簿高级模式全局数据源实现类" type="input" isSystem="false" desc="地址簿高级模式全局数据源实现类，格式：应用ID:实现类全路径，注意使用英文冒号分隔。" ref=""></property>
+    <property action="edit" group="数据窗口" name="DW_USE_HIDE_SYS_COLUMN" title="使用系统字段" type="combox" isSystem="false" desc="使用 ID 和 BINDID" ref="关闭:false|开启:true">false</property>
+    <property action="edit" group="AWSUI组件控制" name="processDefScopeUIFilterAppId" title="流程范围组件appId过滤" type="textarea" isSystem="false" desc="json格式&lt;br&gt;排除属性 exclude 对应appId（多个用英文逗号隔开） &lt;br&gt;包含属性 include 对应appId（多个用英文逗号隔开）&lt;br&gt;At公式属性 atFormula 返回false则排除此项 " ref=""></property>
+    <property action="hidden" group="工作箱" name="history-COSTTIME-hidden" title="已作废(已办任务耗时列是否显示)" type="combox" isSystem="false" desc="" ref="true|false">false</property>
+    <property action="hidden" group="AWSUI组件控制" name="aMapKey" title="自定义高德Key" type="input" isSystem="false" desc="" ref=""></property>
+    <property action="hidden" group="AWSUI组件控制" name="securityJsCode" title="自定义高德的密钥" type="input" isSystem="false" desc="" ref=""></property>
+    <property action="hidden" group="表单运行" name="isDeferSequence" title="是否启用Auto Sequence" type="combox" isSystem="false" desc="延迟生成序列号。发起时不生成sequence，可以减少作废等场景下序列号浪费。已作废" ref="关闭:false|开启:true">true</property>
+    <property action="edit" group="表单运行" name="changeTaskKeepRecords" title="转办任务是否保留已办记录" type="combox" isSystem="false" desc="任务转办后，在原始办理人的已办里保留记录。“保留”已办记录后，原始办理人会认为是历史参与者，参与“历史优先”的运算" ref="保留:true|不保留:false">false</property>
+    <property action="edit" group="表单运行" name="saveReadonlyField" title="是否保存只读字段" type="combox" isSystem="false" desc="是否保存只读字段" ref="保存:true|不保存:false">true</property>
+    <property action="edit" group="数据窗口" name="DWTitleAlignLeft" title="窗口切换列表居左" type="combox" isSystem="false" desc="运行时窗口切换列表的位置" ref="居左:true|居右:false">false</property>
+    <property action="edit" group="易鲸云" name="SPSICloud" title="川海云" type="combox" isSystem="false" desc="" ref="否:0|是:1">1</property>
+    <property action="edit" group="易鲸云" name="functionShow" title="钉钉功能隐藏" type="combox" isSystem="false" desc="" ref="展示:0|隐藏:1">1</property>
+    <property action="edit" group="易鲸云" name="wpsCooperation" title="WPS 云协作" type="combox" isSystem="false" desc="" ref="否:false|是:true">false</property>
+    <property action="edit" group="易鲸云" name="LogoCopywriting" title="LOGO文案替换机制" type="input" isSystem="false" desc="针对易鲸云在不同场景下需要修改名称和logo的场景统一做处理&lt;br&gt;示例 {&quot;name&quot;:&quot;易鲸云&quot;,&quot;logo&quot;:&quot;&quot;}" ref="">{"name":"","logo":""}</property>
+    <property action="edit" group="易鲸云" name="HidePrefileClick" title="禁止头像触发菜单" type="combox" isSystem="false" desc="" ref="禁止:true|触发:false">true</property>
+    <property action="edit" group="易鲸云" name="Wps2t" title="WPS2T" type="combox" isSystem="false" desc="" ref="WPS:true|OTHER:false">false</property>
+    <property action="edit" group="易鲸云" name="theme" title="主题切换" type="combox" isSystem="false" desc="" ref="新:true|旧:false">false</property>
+    <property action="edit" group="易鲸云" name="mode" title="菜单位置切换" type="combox" isSystem="false" desc="" ref="左侧:vertical|上方:horizontal">vertical</property>
+    <property action="edit" group="AWSUI组件控制" name="addressbook-limit" title="地址薄树分页每页条数" type="input" isSystem="false" desc="" ref="">500</property>
+  </properties> 
+</app>

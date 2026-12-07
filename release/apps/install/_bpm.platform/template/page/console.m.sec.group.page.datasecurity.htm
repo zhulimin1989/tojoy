@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>数据权限</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<!--codemirror js css-->
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords =<#boExpressKeywords>;
+	</script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.util.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/formula/addon/edit/matchbrackets.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/formula/addon/edit/closebrackets.js"></script>
+<!--codemirror js css-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.datasecurity.js"></script>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.sec.group.page.datasecurity.css">
+<script type="text/javascript">
+var baseData = <#data>;
+var isSuperMaster = <#isSuperMaster>;
+	var boIdList = "<#boIdList>";
+</script>
+	<style>
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+		pre.CodeMirror-line{
+			line-height: 15px !important;
+		}
+		.rightDiv{
+			top: 1px !important;
+		}
+		span.boSet .CodeMirror {
+			display: inline-block;
+			width: 180px;
+			top: 10px;
+		}
+	</style>
+</head>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class='awsui-toolbar fixed' style="position:fixed;">
+		<span class="awsui-iconfont refreshbtn" id="btnRefresh">&#58999;</span>
+		<div class="awsui-btn-group" style="display:<#readonly_display>;">
+			<button onclick="openTreeAdd()" type="button" class="awsui-btn awsui-btn-blue">添加</button>
+			<button onclick="deleteBoNodes()" type="button" class="awsui-btn awsui-btn-danger">删除</button>
+			<button onclick="saveData()" type="button" class="awsui-btn">保存</button>
+		</div>
+		<span style="line-height: 30px;color: #C2C2C2;">强制该权限组的用户在相关场景隐藏/只读数据</span>
+	</div>
+	<div id = "context" class="context"></div>
+	<div class="awsui-message-page" style="display:none;height:130px;position: absolute;top:50%;margin-top: -65px;" id="no-security">
+		<div class="content">
+			<span class="icon" message-type="no_content"></span>
+			<span class="title">无数据</span>
+		</div>
+	</div>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=groupId value='<#groupId>'>
+	<#sid>
+	<div id="dlg" style="width:440px;display:none;">
+		    <div  style="height:110px; padding-left: 15px;" class="dlg-content awsui-ux">
+		    		<span style="font-size: 15px;">为[<span id="dlgname"></span>]的字段批量设置<span id="dlgtype"></span>条件</span>
+		        <textarea class="awsui-textarea" placeholder="自定义条件，结果返回true/false" style="width: 400px;height: 70px;margin-top:7px;" id="batchText"></textarea>
+		    </div>
+	</div>
+</form>
+</body>
+</html>

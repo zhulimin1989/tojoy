@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#组织结构图></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.dataview.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dataview.open.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+
+		<script type="text/javascript">
+			var subpageurl = "<#subpageurl>";
+			var scaleSelect = "<#scaleSelect>";
+			var rootNodeType = "<#rootNodeType>";
+			var nodeId = "<#nodeId>";
+			var sessionId = "<#sessionId>";
+		</script>
+	</head>
+	<body >
+		<form action="./w" id="frmMain" name="frmMain">
+			<div id="NorthPanel" style="padding-left:10px;height: 35px">
+				<div >
+					<div style='float:left;padding:8px;'>
+						<I18N#比例>:
+					</div><div id="slider" class="ui-slider" style='float:left;'></div>
+					<div style='float:left;padding:6px 0 0 10px;'>
+						<input type="text" readonly id="amount" value='100%' style="border:0;color:#f6931f;font-weight:bold;">
+					</div>
+				</div>
+			</div>
+			<div id="CenterPanel">
+				<iframe name="DataViewFrame" id="DataViewFrame" frameborder=0 style="width:100%;height: 100%" src="../commons/js/jquery/themes/default/ui/images/loading.gif"></iframe>
+			</div>
+			<#sid>
+			<input type="hidden" name="cmd" value="">
+			<input type="hidden" name='ImgSize' id='ImgSize' value='100' readonly style='width:25px;text-align:center;'/>
+			<input type="hidden" name="rootNodeType" value="">
+			<input type="hidden" name="id" value="">
+			<input type="hidden" name="width" value="">
+			<input type="hidden" name="height" value="">
+			<input type="hidden" name="margin" value="">
+			<input type="hidden" name="vHeight" value="">
+		</form>
+	</body>
+</html>
+<!-- 编码更新为UTF8 -->

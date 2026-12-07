@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>权限模型工具</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<!--添加grid样式和js start-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.home.js"></script>
+<style type="text/css">
+
+A:LINK{color:53709A; text-decoration:none;}
+A:VISITED{color:53709A; TEXT-DECORATION: none;}
+A:HOVER{color:53709A}
+.titleColor{color:gray;}
+
+</style>
+
+<script type="text/javascript">
+//全局变量
+var sessionId='<#sessionId>';
+var homeURL = encodeURI("<#homeURL>");
+var isAdmin = <#isAdmin>;
+</script>
+<style>
+ .awsui-tabs-container{
+              padding-left:0px !important;
+              left:0px !important;
+              /*height:40px !important;*/
+            }
+            .awsui-tabs-items.top{
+              margin-top:6px !important;
+              margin-left:-1px !important;
+              height:30px !important;
+              line-height:30px !important;
+            }
+            .awsui-tabs{
+              /*height:40px !important;*/
+            }
+            .awsui-toolbar{
+               border-bottom:0px !important;
+               box-shadow:none !important;
+               border:0px !important;
+               padding-right:0px !important;
+				padding-left: 8px;
+            }
+            #buttoneditLiveSearch{
+              height:20px !important;
+            }
+            .awsui-buttonedit-wrap{
+              height:31px !important;
+            }
+            #left .awsui-buttonedit-search{
+                width:30px !important;
+                height:30px !important;
+                 background: url(../commons/js/jquery/themes/default/ui/images/forms.png) 9px -24px no-repeat !important;
+            }
+            #left .awsui-linkbutton{
+				    border:0px !important;
+				    padding-left: 0px !important;
+				    padding-right: 3px !important;
+				    margin-right: 0px;
+				margin-top:1px;
+            }
+ .aws-grid-top.ui-widget-header{
+	 height: 25px;
+ }
+ .pq-header-outer table td{
+	 background:#f1f4f6;
+ }
+ div.pq-cont{
+	 overflow: hidden !important;
+	 border-right: 1px solid #c5c5c5;
+ }
+	.aws-grid-right{
+		border-left: 1px solid #c5c5c5;
+		border-right: 1px solid #c5c5c5;
+	}
+	.aws-grid-inner{
+		border-top: 1px solid #c5c5c5;
+	}
+	#liveSecSearchGrid{
+		/*padding: 15px 24px 16px 24px;*/
+		padding: 40px 26px 12px 26px;
+		top:33px !important;
+	}
+	.aws-grid-bottom{
+		padding-top: 11px !important;
+		text-align: right;
+	}
+	.awsui-iconfont.awsui-iconfont-buttonedit-search{
+		margin-top:1px;
+	}
+
+
+</style>
+</head>
+
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div id="head"></div>
+	<div id="left" >
+		<div style='height:40px'>
+			<div class="awsui-toolbar" style='height:40px'>
+	            <a class="awsui-linkbutton" title="刷新" id="add" onclick="reloadTree();return false;">
+					<!--<img onclick="reloadTree();return false;" src="../apps/_bpm.platform/img/iae/refresh2.gif"/>-->
+					<span>
+						<i class="awsui-iconfont" style="font-size:16px;color:#304258">&#58999;</i>
+					</span>
+				</a>
+       			<input type="text" placeholder="快速搜索" style="width:194px;" id="buttoneditLiveSearch" class="txt">
+       		</div>
+       </div>
+	    <ul id="SecurityTree"></ul>
+	</div>
+	<div id="layout-separater"></div>
+	
+	<div id="right">
+		<div id="tabs"></div>
+		<div id="awsui-tabs-content" class="awsui-tabs-panel"></div>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	 <ul id="contextMenu1" class="awsui-menu">
+            </ul>
+</form>
+<div id='liveSecSearchGrid' style="cursor: pointer;z-index: 9999;display:none;" ></div>
+</body>
+</html>

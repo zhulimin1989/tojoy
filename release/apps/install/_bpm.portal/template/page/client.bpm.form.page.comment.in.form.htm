@@ -1,0 +1,104 @@
+<!-- 审核菜单 -->
+<style type="text/css">
+	#parentOpinionDiv{
+		-moz-user-select: -moz-none;
+		-khtml-user-select: none;
+		-webkit-user-select: none;
+		-ms-user-select: none;
+		user-select: none;
+	}
+	#parentOpinionDiv .awsui-popbox-arrow-inner.top {
+		border-bottom: 10px solid #E8E7E7;
+	}
+	#parentOpinionDiv .awsui-popbox-arrow-inner.bottom {
+		border-top: 10px solid #E8E7E7;
+	}
+	#DOM_AWS_OPINION_MSG_FilesTable td{
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	textarea#msg {
+    	min-height: 60px;
+		overflow: initial;
+		word-break: break-all;
+		/*white-space: normal;*/
+	}
+	.aws-form-file-comment-btn {
+		border: 1px solid #ccc;
+		padding: 3px 9px;
+		border-radius: 2px;
+		color: #666 !important;
+		font-size: 13px;
+	}
+</style>
+<script>
+	var 序号 = "<i18n#序号>";
+	var 节点名称 = "<i18n#节点名称>";
+	var 电子签名 = "<i18n#电子签名>";
+	var 签名日期 = "<i18n#签名日期>";
+	var 操作 = "<i18n#操作>";
+	var 留言 = "<i18n#留言>";
+	var 文件名 = "<i18n#文件名>";
+	var 留言 = "<i18n#留言>";
+	var 大小 = "<i18n#大小>";
+	var 上传人 = "<i18n#上传人>";
+	var 上传时间 = "<i18n#上传时间>";
+	var 留言 = "<i18n#留言>";
+</script>
+<div id="ActionsoftCommentZone" class="aws-form-ux-comment">
+	<fieldset>
+		<legend>
+			<I18N#审核菜单>
+		</legend>
+		<table style="width:100%;">
+			<tbody>
+			<tr style="display: <#commentDisplay>">
+				<td width="100" height="30"  style="display: <#commentDisplay>"><span class='requiredAudit' style="display: <#commentDisplay>"><I18N#请选择>
+						</span></td>
+				<td style="width: 100%;">
+					<span id="commentList" style="display: <#commentDisplay>"><#commentList></span>
+					<#commentsBtn>
+				</td>
+				<td class="commentLibOp setCommentcls" style="display: none;">
+					<div  style="width: 100px;float: right;text-align: right;padding-right: 10px">
+						<input class="awsui-checkbox" id="setCommon" value="123456" type="checkbox" >
+						<label class="awsui-checkbox-label" for="setCommon"><I18N#设为常用></label>
+					</div>
+				</td>
+			</tr>
+			<tr style="display: <#opinionDisplay>">
+				<td colspan="3"><#opinionRequired1><#msg><#opinionRequired2></td>
+			</tr>
+			<tr class="commentLibOp commentLibSel" style="display: none;">
+				<td colspan="3">
+					<div id='select_comment' style='margin-top:15px'>
+						<select id='selectBasic1'></select>
+					</div>
+				</td>
+			</tr>
+			<tr id="opinionFile" style="display: <#opinionFileDisplay>">
+				<td colspan="3">
+					<table width="100%" border="0" cellpadding="0" cellspacing="0">
+						<tbody>
+							<tr>
+								<td><#opinionRequiredFile1><span id="commentFilesBtn" class="aws-form-file-comment-btn" style="cursor:pointer !important;"><span  class='awsui-iconfont' onclick="return false;" style="margin-right:4px;">&#xe6c3;</span>上传</span><#opinionRequiredFile2></td>
+							</tr>
+							<tr>
+								<td id="DOM_AWS_OPINION_MSG_Files" style="padding-top:5px;"><#files></td>
+							</tr>
+						</tbody>
+					</table></td>
+			</tr>
+
+			</tbody>
+		</table>
+	</fieldset>
+	<input type="hidden" id="isOldCommentApp" name="isOldCommentApp" value="<#isOldCommentApp>" />
+	<input type="hidden" id="commentId" name="commentId" value="<#commentId>" />
+	<input type="hidden" id="isCommentCreate" name="isCommentCreate" value="<#isCommentCreate>" />
+	<input type="hidden" id="commentFiles" name="commentFiles" value="<#commentFiles>" />
+</div>
+
+
+

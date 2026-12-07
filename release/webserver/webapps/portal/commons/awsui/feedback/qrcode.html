@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="基于AWSUI-Qrcode的主流前端响应式框架">
+	<meta name="keywords" content="生成二维码 - AWSUI">
+	<title>qrcode</title>
+	<link rel="stylesheet" href="../../css/awsui.css">
+	<link rel="stylesheet" href="../css/bootstrap.css">
+	<link rel="stylesheet" href="../css/uidoc.css?v=1">
+	<link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+</head>
+<body>
+<div class="awsui-wrapper">
+	<div class="col-sm-12 col-md-12 col-xs-12 awsui-border-bottom">
+		<div class="awsui-markdown">
+			<h1 class="title2" id="qrcode">生成二维码</h1>
+			<p class="awsui-margin-bottom-14">生成二维码组件，主要是通过获取 DOM 的标签,再通过 HTML5 Canvas 绘制而成。</p>
+			<ul>
+				<li>主要用它来实现图形渲染，其实就是画图（支持canvas和table两种方式）默认是canvas，canvas方式还支持右键图片下载，table方式渲染，比较有局限性，不能渲染中间带图片、带文字描述的情况，最好选用canvas方式。</li>
+			</ul>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-markdown">
+			<div class="awsui-code-title">
+				API
+			</div>
+			<ul>
+				<li>$(el).qrcode(config)</li>
+			</ul>
+			<p>config 参数如下：</p>
+		</div>
+		<table class="awsui-table awsui-margin-bottom-24">
+			<thead>
+			<tr>
+				<th width="20%">参数</th>
+				<th width="40%">说明</th>
+				<th width="20%">类型</th>
+				<th>默认值</th>
+			</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>render</td>
+					<td>设置渲染方式</td>
+					<td>string</td>
+					<td>canvas</td>
+				</tr>
+				<tr>
+					<td>text</td>
+					<td>扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接</td>
+					<td>string</td>
+					<td>-</td>
+				</tr>
+				<tr>
+					<td>width</td>
+					<td>设置宽度</td>
+					<td>string/number</td>
+					<td>256</td>
+				</tr>
+				<tr>
+					<td>height</td>
+					<td>设置高度</td>
+					<td>string/number</td>
+					<td>256</td>
+				</tr>
+				<tr>
+					<td>src</td>
+					<td>设置二维码中间的图片</td>
+					<td>string</td>
+					<td>-</td>
+				</tr>
+				<tr>
+					<td>background</td>
+					<td>设置二维码的后景色</td>
+					<td>string</td>
+					<td>#ffffff</td>
+				</tr>
+				<tr>
+					<td>foreground</td>
+					<td>设置二维码的前景色</td>
+					<td>string</td>
+					<td>#000000</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event1">
+			引入文件
+		</div>
+		<p class="awsui-margin-top-5">务必确保路径正确</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;script src="../commons/js/jquery/scripts/ui/aws.qrcode.js"&gt;&lt;/script&gt;</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event2">
+			基本
+		</div>
+		<p class="awsui-margin-top-5">最基本的用法。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeCanvas"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeCanvas"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#qrcodeCanvas").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "https://www.actionsoft.com.cn/",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200              //二维码的高度，string/number
+        });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event3">
+			中间带图片二维码
+		</div>
+		<p class="awsui-margin-top-5">设置<code>src</code>字段，生成的二维码中间带有图片。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeImage"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeImage"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#qrcodeImage").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "https://www.actionsoft.com.cn/",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200,              //二维码的高度，string/number
+		    src: 'https://img.kanzhun.com/images/logo/20140812/a8ac7238dbfbd4979d40ce081fcf815c.jpg'             //二维码中间的图片
+        });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event4">
+			带颜色的二维码
+		</div>
+		<p class="awsui-margin-top-5">设置<code>background（二维码的后景色）和foreground（二维码的前景色）</code>字段，生成的带有颜色二维码。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeGround"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeGround"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#qrcodeGround").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "https://www.actionsoft.com.cn/",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200,              //二维码的高度，string/number
+			background : "#ffffff",       //二维码的后景色
+            foreground : "#000000",        //二维码的前景色
+        });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event5">
+			二维码内容间距
+		</div>
+		<p class="awsui-margin-top-5"><code>text</code>字段中设置间距样式，来改变二维码内容的风格。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeText"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeText"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#qrcodeText").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "&lt;span style='line-height: 20px;'&gt;https://www.actionsoft.com.cn/&lt;/span&gt;",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200              //二维码的高度，string/number
+	    });
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event6">
+			带文字描述的二维码
+		</div>
+		<p class="awsui-margin-top-5">带文字描述的二维码。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeDescription"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeDescription"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    //二维码宽高
+	    var qrcodewidth = 200;
+	    var qrcodeheight = 200;
+	    //canvas宽高
+	    var canvaswidth = qrcodewidth;
+	    var canvasheight = qrcodeheight + 20;
+	    //logo宽高
+	    var logowidth = 60;
+	    var logoheight = 60;
+	    //文字描述位置
+	    var textleft = qrcodewidth / 2;
+	    var texttop = qrcodeheight + 15;
+	    var qrcode = $('#qrcodeDescription').qrcode({
+		    render : 'canvas',
+		    text : "&lt;span style='line-height: 20px;'&gt;https://www.actionsoft.com.cn/&lt;/span&gt;",
+		    width : qrcodewidth,
+		    height : qrcodeheight,
+		    src: 'https://img.kanzhun.com/images/logo/20140812/a8ac7238dbfbd4979d40ce081fcf815c.jpg'
+	    });
+	    var canvas = qrcode.find('canvas').get(0);
+	    var img = new Image();
+	    img.src = canvas.toDataURL('image/png');
+	    img.onload = function() {
+		    canvas.width = canvaswidth;
+		    canvas.height = canvasheight;
+		    var ctx = canvas.getContext('2d');
+		    //设置画布背景
+		    ctx.fillStyle = '#ffffff';
+		    ctx.fillRect(0, 0, canvas.width, canvas.height);
+		    //设置文字样式
+		    ctx.fillStyle = 'red';
+		    ctx.font = 'bold ' + 14 + 'px Arial';
+		    ctx.textAlign = 'center';
+		    //文字描述
+		    ctx.fillText("炎黄盈动", textleft, texttop);
+		    //绘制二维码
+		    ctx.drawImage(img, 0, 0);
+	    }
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event7">
+			table渲染方式
+		</div>
+		<p class="awsui-margin-top-5">table渲染，比较有局限性，不能渲染中间带图片、带文字描述的情况。</p>
+		<div class="awsui-code-demo">
+			<div id="qrcodeTable"></div>
+			<br/>
+			<div id="qrcodeTable1"></div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-html">&lt;div id="qrcodeTable"&gt;&lt;/div&gt;
+&lt;div id="qrcodeTable1"&gt;&lt;/div&gt;</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+			<pre><code class="language-js">&lt;script type="text/javascript"&gt;
+	$(document).ready(function() {
+	    $("#qrcodeTable").qrcode({
+			width : 140,
+			height : 150,
+			render: "table",
+			text: "http://192.168.0.202:8088/portal/r/w?sid=8100bbc8-73c3-4828-9792-3fdd94a12937&cmd=com.actionsoft.apps.formui.hwsignature_mobile_page&info=eyJmaWxlTmFtZSI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmY0NPTlRFTlQiLCJwZW5TaXplIjoiMiIsImJvSWQiOiJlYWRhNDEwNC0yY2U3LTQzMTEtOTEzNS0yYjA3NGMxNWVmZjUiLCJhcHBJZCI6ImNvbS5hY3Rpb25zb2Z0LmFwcHMuZmxwdGVzdCIsInByb2Nlc3NJbnN0SWQiOiI1MTY3ODJjNC04Yjk0LTRhNjAtYTUwYi01ZmU1NDFlNjYzZTIiLCJwZW5Db2xvciI6IjAwMDAwMCIsImJvSXRlbU5hbWUiOiJDT05URU5UIiwidGFza0luc3RJZCI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmYyIsImh3U2lkIjoiOWJlNjE0M2YtMzQzYS00MTgxLTg3NzEtZTQ2NGM5ZjZmZTY0In0="
+		});
+		$("#qrcodeTable1").qrcode({
+			width : 120,
+			height : 120,
+			render: "table",
+			text:"http://192.168.0.202:8088/portal/form/1eadb76e-965f-49e3-a685-fad49d90ecef/id/8c13c9c1-77c8-4246-b44c-796f2085140e"
+		});
+    });
+&lt;/script&gt;
+</code></pre>
+		</div>
+	</div>
+</div>
+<div class="section_right">
+	<div class="nav">
+		<!-- 右侧导航 -->
+	</div>
+</div>
+<div class="navTop">
+	<img src="../img/top.png" alt=""/>
+</div>
+<script src="../../js/jquery/scripts/jquery.js"></script>
+<script src="../../js/awsui.js"></script>
+<script src="../prism/prism.js"></script>
+<script src="../js/public.js?v=1"></script>
+<script src="../../js/jquery/scripts/ui/excanvas.js"></script>
+<script src="../../js/jquery/scripts/ui/aws.qrcode.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+	    $("#qrcodeCanvas").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "http://192.168.0.202:8088/portal/r/w?sid=8100bbc8-73c3-4828-9792-3fdd94a12937&cmd=com.actionsoft.apps.formui.hwsignature_mobile_page&info=eyJmaWxlTmFtZSI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmY0NPTlRFTlQiLCJwZW5TaXplIjoiMiIsImJvSWQiOiJlYWRhNDEwNC0yY2U3LTQzMTEtOTEzNS0yYjA3NGMxNWVmZjUiLCJhcHBJZCI6ImNvbS5hY3Rpb25zb2Z0LmFwcHMuZmxwdGVzdCIsInByb2Nlc3NJbnN0SWQiOiI1MTY3ODJjNC04Yjk0LTRhNjAtYTUwYi01ZmU1NDFlNjYzZTIiLCJwZW5Db2xvciI6IjAwMDAwMCIsImJvSXRlbU5hbWUiOiJDT05URU5UIiwidGFza0luc3RJZCI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmYyIsImh3U2lkIjoiOWJlNjE0M2YtMzQzYS00MTgxLTg3NzEtZTQ2NGM5ZjZmZTY0In0=",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200              //二维码的高度，string/number
+        });
+	    $("#qrcodeImage").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "https://www.actionsoft.com.cn/",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200,              //二维码的高度，string/number
+		    src: 'https://img.kanzhun.com/images/logo/20140812/a8ac7238dbfbd4979d40ce081fcf815c.jpg'             //二维码中间的图片
+	    });
+	    $("#qrcodeGround").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "https://www.actionsoft.com.cn/",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200,              //二维码的高度，string/number
+		    background : "#3983de",       //二维码的后景色
+		    foreground : "#f8f8f8",        //二维码的前景色
+	    });
+
+	    $("#qrcodeText").qrcode({
+		    render : "canvas",    //设置渲染方式
+		    text : "<span style='line-height: 20px;'>https://www.actionsoft.com.cn/</span>",    //扫描二维码后显示的内容,可以直接填一个网址，扫描二维码后自动跳向该链接
+		    width : 200,               //二维码的宽度,string/number
+		    height : 200              //二维码的高度，string/number
+	    });
+
+	    //二维码宽高
+	    var qrcodewidth = 200;
+	    var qrcodeheight = 200;
+	    //canvas宽高
+	    var canvaswidth = qrcodewidth;
+	    var canvasheight = qrcodeheight + 20;
+	    //logo宽高
+	    var logowidth = 60;
+	    var logoheight = 60;
+	    //文字描述位置
+	    var textleft = qrcodewidth / 2;
+	    var texttop = qrcodeheight + 15;
+	    //logo位置
+	    var logoleft = (qrcodewidth - logowidth) / 2;
+	    var logotop = (qrcodeheight - logoheight) / 2;
+	    var qrcode = $('#qrcodeDescription').qrcode({
+		    render : 'canvas',
+		    text : "<span style='line-height: 20px;'>https://www.actionsoft.com.cn/</span>",
+		    width : qrcodewidth,
+		    height : qrcodeheight,
+		    src: 'https://img.kanzhun.com/images/logo/20140812/a8ac7238dbfbd4979d40ce081fcf815c.jpg'
+	    });
+	    var canvas = qrcode.find('canvas').get(0);
+	    var img = new Image();
+	    img.src = canvas.toDataURL('image/png');
+	    img.onload = function() {
+		    canvas.width = canvaswidth;
+		    canvas.height = canvasheight;
+		    var ctx = canvas.getContext('2d');
+		    //设置画布背景
+		    ctx.fillStyle = '#ffffff';
+		    ctx.fillRect(0, 0, canvas.width, canvas.height);
+		    //设置文字样式
+		    ctx.fillStyle = 'red';
+		    ctx.font = 'bold ' + 14 + 'px Arial';
+		    ctx.textAlign = 'center';
+		    //文字描述
+		    ctx.fillText("炎黄盈动", textleft, texttop);
+		    //绘制二维码
+		    ctx.drawImage(img, 0, 0);
+		    // //设置logo
+		    // var logo = new Image(logowidth, logoheight);
+		    // logo.src = 'https://img.kanzhun.com/images/logo/20140812/a8ac7238dbfbd4979d40ce081fcf815c.jpg';
+		    // logo.onload = function() {
+			//     ctx.drawImage(logo, logoleft, logotop, logowidth, logoheight);
+		    // }
+	    }
+
+		$("#qrcodeTable").qrcode({
+			width : 140,
+			height : 150,
+			render: "table",
+			text: "http://192.168.0.202:8088/portal/r/w?sid=8100bbc8-73c3-4828-9792-3fdd94a12937&cmd=com.actionsoft.apps.formui.hwsignature_mobile_page&info=eyJmaWxlTmFtZSI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmY0NPTlRFTlQiLCJwZW5TaXplIjoiMiIsImJvSWQiOiJlYWRhNDEwNC0yY2U3LTQzMTEtOTEzNS0yYjA3NGMxNWVmZjUiLCJhcHBJZCI6ImNvbS5hY3Rpb25zb2Z0LmFwcHMuZmxwdGVzdCIsInByb2Nlc3NJbnN0SWQiOiI1MTY3ODJjNC04Yjk0LTRhNjAtYTUwYi01ZmU1NDFlNjYzZTIiLCJwZW5Db2xvciI6IjAwMDAwMCIsImJvSXRlbU5hbWUiOiJDT05URU5UIiwidGFza0luc3RJZCI6IjMzNzEyM2E4LTI1ZTAtNGIxNi1iMTg2LTgwOWM3NThmNzdmYyIsImh3U2lkIjoiOWJlNjE0M2YtMzQzYS00MTgxLTg3NzEtZTQ2NGM5ZjZmZTY0In0="
+		});
+		$("#qrcodeTable1").qrcode({
+			width : 120,
+			height : 120,
+			render: "table",
+			text:"http://192.168.0.202:8088/portal/form/1eadb76e-965f-49e3-a685-fad49d90ecef/id/8c13c9c1-77c8-4246-b44c-796f2085140e"
+		});
+	});
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>日志文件</title>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/log/console.log.rt.js"></script>
+<style>
+.title {
+	color:gray;
+	font-size:16px;
+	font-weight:bold;
+	width:100%;
+	height:40px;
+	line-height:40px;
+}
+.main {
+	width:100%;
+	border:1px solid #999999;
+	height:100%;
+}
+.nuv {
+	border:1px solid #666666;
+	margin-left:30px;
+	margin-right:30px;
+	margin-top:20px;
+	margin-bottom:20px;
+	line-height:22px;
+	font-size:12px;
+}
+.content {
+	margin-left:30px;
+	margin-right:30px;
+	border:1px solid #666666;
+	*width:100%;
+	height:auto;
+}
+table, tr, td {
+    font-size: 12px;
+}
+</style>
+</head>
+<body style="background-color:D4D4D4; background-image:url(../apps/_bpm.platform/img/sla/bg.gif);background-repeat: repeat-x;overflow:hidden;">
+<form action="./w" method=post name=frmMain >
+  <div class="main">
+    <div class="nuv">
+      <table cellpadding="3" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td nowrap><I18N#文件>：</td>
+          <td colspan='5'><#logFile></td>
+        </tr>
+        <tr>
+          <td nowrap><I18N#上次修改日期>：</td>
+          <td nowrap width="48%"><span><#modifyDate></span></td>
+          <td nowrap><I18N#行>：</td>
+          <td nowrap>
+			  <table cellpadding="0" cellspacing="0" border="0"  >
+				  <tr>
+					  <td>
+						  <select name="lines" size="1" onchange="changeNum(this);">
+							  <option value="50" selected>50</option>
+							  <option value="500">500</option>
+							  <option value="2000">2000</option>
+							  <option value="20000">20000</option>
+						  </select>&nbsp;
+					  </td>
+					  <td>
+						  <I18N#刷新>：
+					  </td>
+					  <td>
+						  <select size="1" name="refresh" onChange="changeMode(this);">
+							  <option value="无"><I18N#无>
+							  <option value="10000">10</option>
+							  <option value="30000">30</option>
+							  <option value="60000">60</option>
+							  <option value="90000">90</option>
+						  </select>
+					  </td>
+					  <td>
+						  <I18N#(秒)>
+					  </td>
+				  </tr>
+			  </table>
+            </td>
+           	<td nowrap><I18N#顺序>：</td>
+          	<td nowrap >
+				<table cellpadding="0" cellspacing="0" border="0"  >
+					<tr>
+						<td>
+							<input type="radio" name="mode" value="asc" checked onclick="changeSort(this);" id="rb01">
+						</td>
+						<td>
+							<label for="rb01"><I18N#流水></label>
+						</td>
+						<td>
+							<input type="radio" name="mode" value="desc" onclick="changeSort(this);" id="rb02">
+						</td>
+						<td>
+							<label for="rb02"><I18N#颠倒></label>
+						</td>
+						<td>
+							<a id='doDownLogs' href='#' onclick='downLogs();return false;' style='font-size: 13px;margin-left:6px;cursor:pointer;'><b><I18N#日志下载></b></a>
+							<a id='logs' href='#' style='display:none;'><I18N#打包中请稍后>...</a>
+						</td>
+					</tr>
+				</table>
+          </td>
+        </tr>
+        
+      </table>
+    </div>
+    <div class="content">
+      <iframe width="100%"  marginheight="0" marginwidth="0" frameborder="0" id="pageFrame" name="pageFrame" src="<#src>" height="200"></iframe>
+    </div>
+  </div>
+  <#sid>
+  <input type="hidden" name="file" value="<#file>" />
+  <input type="hidden" name="type" value="<#type>" />
+  <input type="hidden" name="sort" value="asc" />
+  <input type="hidden" name="cmd" value="" />
+  <input type="hidden" name="pageSize" value="50" />
+  <script> 
+	window.onresize=setSize;
+	function setSize(){
+		try{
+			document.getElementById('pageFrame').style.height=document.body.clientHeight-105;//-toolbar的高度
+			$('#pageFrame').height($(window).height()-$(".nuv").outerHeight()-60);
+			//document.all['pageFrame'].style.width=document.body.clientWidth-60;
+		}catch(e){}
+	}
+ setSize();
+
+</script>
+
+</form>
+</body>
+</html>

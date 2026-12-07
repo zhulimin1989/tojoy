@@ -1,0 +1,215 @@
+<script>
+	var 主表 = "<I18N#主表>";
+	var 导入导出  = "<I18N#导入导出>";
+</script>
+<div id="toolbar-data" class="toolbar-items-container" style="overflow:auto;display:none;">
+	<form action="./w" method="post" name="frmMain3" id="frmMain3">
+		<div class="properties-toolbar" id="FormToolbar">
+			<table border='0' cellspacing='0' cellpadding='0' width="100%">
+				<tr>
+					<td height='34' align='left' width='55'></td>
+					<td align='left' valign='middle' nowrap="nowrap" ></td>
+					<td align='left' valign='middle' style="width:100%;padding-left:10px">
+						<div id="FormBtn" style="cursor: pointer;color:#5092e3;" onclick="openForms('frmMain2');return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+					</td>
+					<td nowrap="nowrap" valign='middle'></td>
+					<td align='right' valign='middle' nowrap="nowrap">
+
+					</td>
+				</tr>
+			</table>
+		</div>
+		<div id="FormContent" style="margin: 0; padding: 0;">
+			<div style='padding:0px 10px 5px 10px;'>
+			</div>
+			<table  id="formListHtml" border="0" cellpadding="0" cellspacing="0" width="100%">
+				<#formList>
+			</table>
+		</div>
+		<div class="awsui-message-page" id = "no-form-data" style="height:400px;">
+			<div class="content">
+				<span class="icon" message-type="no_data"></span>
+				<span class="description">暂无内容，点击&nbsp;<span style="color:#2196F3;cursor:pointer" onclick="openForms()" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</span></span>
+			</div>
+		</div>
+		<#sid>
+		<input type="hidden" name='processDefId' id='processDefId' value='<#processDefId>'>
+		<input type="hidden" name='elementId' id='elementId' value='<#elementId>'>
+		<input type="hidden" name='cmd' id='cmd'>
+		<input type="hidden" name='idList' id='idList'>
+		<input type="hidden" name='formId' id='formId'>
+		<input type="hidden" name='formSets' id='formSets' value='<#formSets>'>
+		<input type="hidden" name='mainFormId' value='<#mainFormId>'>
+		<input type="hidden" name='activityType' id='activityType'>
+		<input type="hidden" name='formModelId' id='formModelId'>
+		<input type="hidden" name='isMain' id='isMain'>
+        <input type="hidden" name='isFormModify' id='isFormModify'>
+        <input type="hidden" name='isDw' id='isDw'>
+		<input type="hidden" name=metaDataId value="">
+		<input type="hidden" name=fieldName value="">
+		<input type="hidden" name=sReportId value="">
+		<input type="hidden" name=resourceId>
+		<input type="hidden" name=userTaskModelVersionId>
+		<input type="hidden" name=userTaskProcessActivityId>
+		<input type="hidden" name=resourceType>
+		<input type="hidden" name='extendParamJson' id='extendParamJson'>
+		<input type="hidden" name='opa' id='opa'>
+		<input type="hidden" name='copyOrHistoryType' id='copyOrHistoryType'>
+	</form>
+
+	<!-- 选择表单对话框开始 -->
+	<div id="selectFormDialog" style="width:530px;display:none;" title="<I18N#表单库>">
+		<div id="selectFormDialog_content" class="dlg-content">
+			<iframe id="selectFormIframe" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+	</div>
+	<!-- 选择表单对话框结束-->
+	
+	<!-- 选择字段权限设置对话框开始 -->
+	<div id="rDialog"  style="width:530px; display:none;" title="<I18N#字段权限设置>">
+		<div id="rDialog_content" class="dlg-content">
+			<iframe id="rIframe" name="rIframe" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+	</div>
+	<!-- 选择字段权限设置对话框结束-->
+	
+	<!-- 导入导出对话框开始 -->
+	<div id="eDialog"  style=" display:none;" title="<I18N#导入导出>">
+			<div id="toolbar-impExp" class="" style="overflow:auto;height:100%;">
+				<form action="./w" method="post" name="frmMain5" id="frmMain5">
+					<div class="console-main" style="height:70px;margin-top:10px">
+						<div class="awsui-col-md-12 awsui-col-md-12 awsui-col-xs-12"  style="margin-right:10px;">
+										<span class="console-title">
+											<I18N#数据模型>
+										</span>
+
+							<div></div>
+							<div style="position:relative">
+
+								<select style='width:100%;display:none' name='sourceRef'  id='sourceRef' class=actionsoftSelect>
+									<#source>
+								</select>
+								<span class="required" style="position:absolute;left:0px;bottom: 25px;"></span>
+								<select style='width:100%;' name='source' id='source'></select>
+							</div>
+						</div>
+					</div>
+					<div class="console-item"  style="cursor:auto;">
+						<div class="console-main">
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="required"></span>
+										<span class="console-opt-title">
+										  <I18N#动作>
+										</span>
+							</div>
+							<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9" style="width:83.33333333%">
+								<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+									<span style="font-size:12px;color: #999;">选择数据处理方式</span>
+								</div>
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+									<div class="console-menu" id="actionSelectDown">
+								</div>
+								</div>
+							</div>
+							<div style="display:none">
+								<select style='width:100%;' name='action' id='action' class=actionsoftSelect>
+									<#action>
+								</select>
+								<select style='width:100%;' name='dataType' id='dataType' class=dataType>
+									<#dataType>
+								</select>
+							</div>
+						</div>
+					</div>
+					<table class="awsui-ux" width='100%'>
+					<!--	<tr>
+							<td width="10%"><I18N#数据模型></td>
+							<td >
+							<span class="required"></span><select style='width:100%;' name='source' id='source' class=actionsoftSelect>
+								<#source>
+							</select>
+							</td>
+						</tr>
+						<tr>
+							<td><I18N#动作></td>
+							<td>
+							<span class="required"></span><select style='width:100%;' name='action' id='action' class=actionsoftSelect>
+								<#action>
+							</select></td>
+						</tr>
+						<tr>
+							<td><I18N#数据格式></td>
+							<td>
+							<span class="required"></span><select style='width:100%;' name='dataType' id='dataType' class=dataType>
+								<#dataType>
+							</select></td>
+						</tr>-->
+						<tr>
+							<td colspan="2">
+								<div class="properties-toolbar" style="line-height:30px">
+									<span id="createButton1" onClick="doAdd(frmMain5);return false;" style="display:inline-block;color:#2196F3;cursor:pointer"><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i><I18N#添加></span>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<table id="impExpListTable"  class="table table-bordered" width="100%" cellspacing="0">
+									<thead>
+										<tr>
+											<th width="30%">
+												<I18N#表单模型>
+											</th>
+											<th width="30%">
+												<I18N#数据模型>
+											</th>
+											<th width="15%">
+												<I18N#动作>
+											</th>
+											<th width="15%">
+												<I18N#数据格式>
+											</th>
+											<th width="10%" nowrap>
+												<I18N#操作>
+											</th>
+										</tr>
+									</thead>
+									<tbody><#listImpExp></tbody>
+								</table>
+							</td>
+						</tr>
+					</table>
+					<!--<input type=hidden name=sid value="<#sid>">-->
+					<input type=hidden name=cmd value="">
+					<input type=hidden name=processDefId value='<#processDefId>'>
+					<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+					<input type=hidden name=idList value="">
+					<input type=hidden name=nowFormId id=nowFormId>
+				</form>
+              </div>
+	</div>
+	<!-- 导入导出对话框结束-->
+
+	<!-- 选择身份权限对话框开始 -->
+	<div id="sDialog"  style="width:530px; display:none;" title="<I18N#身份权限>">
+		<div id="sDialog_content" class="dlg-content" style="overflow-y: auto;overflow-x: hidden;">
+			<iframe id="sIframe" name="sIframe" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+	</div>
+	<!-- 选择身份权限对话框结束-->
+	
+	<!-- 身份权限 开始 -->
+	<div id="sfDialog"  style="width:530px; display:none;" title="<I18N#身份权限>">
+		<div id="sfDialog_content" class="dlg-content" style="overflow-y: auto;overflow-x: hidden;">
+			<iframe id="sfIframe" name="sfIframe" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+	</div>
+	<!-- 身份权限 对话框结束-->
+	<!-- 表单复制开始 -->
+	<div id="copyDialog"  style="width:530px; display:none;" title="<I18N#表单复制>">
+		<div id="copyDialog_content" class="dlg-content">
+			<iframe id="copyIframe" name="copyIframe" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+	</div>
+	<!-- 表单复制结束-->
+</div>
+

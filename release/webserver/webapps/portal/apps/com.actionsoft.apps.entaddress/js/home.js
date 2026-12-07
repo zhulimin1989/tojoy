@@ -1,0 +1,357 @@
+$(document).ready(function() {
+	initData();		//初始化单位联系人列表
+	// 当标题列表滚动条发生变化时
+	$('#contactsContentDiv').scroll(function(){
+		if(($(this).height() + $(this)[0].scrollTop + 2 >= $(this)[0].scrollHeight) && paggingParam['curCounts'] < paggingParam['counts'] && _loaded) {
+			_loaded = false;
+			findEntAddressList();
+		}
+	});
+	//绑定导出事件
+	$("#entExpBtn").bind("click",function(){
+		expBtnOnClick();
+	});
+	//绑定打印事件
+	$("#entPrintBtn").bind("click",function(){
+		printBtnOnClick();
+	});
+	$('#updateBtn').unbind('click').bind('click', function(e){
+		var userId = $('#userId').val(); // 用户ID
+        var mobile = $('#mobile').val(); // 手机号码
+        var email = $('#email').val();  // 邮箱
+        var officeTel = $('#officeTel').val();  // 办公电话
+        var officeFax = $('#officeFax').val();  // 办公传真
+        if (requiredMobile && $.trim(mobile) == '') {
+			$.simpleAlert(手机号码不允许为空, 'info');
+            return false;
+        }
+        if ($.trim(mobile) != '' && validate_mobile(mobile)) {  // 验证手机号码
+            $.simpleAlert(手机格式不正确, 'info');
+            return false;
+        }
+        if (requiredEmail && $.trim(email) == '') {
+			$.simpleAlert(邮箱不允许为空, 'info');
+            return false;
+        }
+        if ($.trim(email) != "" && validate_email(email)) { // 验证外网邮件
+            $.simpleAlert(邮箱格式不正确, 'info');
+            return false;
+        }
+        if (email.length > 36) {
+            $.simpleAlert(邮箱超长最大长度为36, 'info');
+            return false;
+        } 
+         if (requiredOfficeTel && $.trim(officeTel) == '') {
+			 $.simpleAlert(办公电话不允许为空, 'info');
+            return false;
+        }
+        if ($.trim(officeTel) != '' && validate_telephone(officeTel)) { // 验证办公电话
+            $.simpleAlert(电话格式不正确, 'info');
+            return false;
+        }
+        if ($.trim(officeFax) != '' && validate_fax(officeFax)) {   // 验证办公传真
+            $.simpleAlert(传真格式不正确, 'info');
+            return false;
+        }
+        $.post('./jd?sid=' + sessionId + '&cmd=com.actionsoft.apps.entaddress_update', 
+                {userId: userId, mobile: mobile, email: email, officeTel: officeTel, officeFax: officeFax}, 
+                function(responseObject) {
+                    if(responseObject['result'] == 'ok') {
+                        $.simpleAlert(个人信息修改成功, responseObject['result'], 200, {callback: function(){
+                        	$('#unitAddressMessage-dlg').hide();
+                            reloadEntAddressList();//查询数据
+                        }});
+                        $("#unitAddressMessage-dlg").dialog('close');
+                    } else {
+                        $.simpleAlert(responseObject['msg'], responseObject['result']);
+                    }
+                }, 'json');
+    });
+	// 关闭查看窗口
+	$('#viewCloseBtn').bind('click', function(e){
+	    $('#unitAddressMessage-dlg').hide();
+	});
+	resizeDiv();//自适应DIV高度
+	// 当改变窗口大小时自适应DIV高度
+	$(window).off("resize.main").on("resize.main", function(){
+		resizeDiv();
+	});
+	$('#searchValue').bind('textchange', function(e) {//搜索框文本改变事件
+		addressParams['searchValue']=$("#searchValue").val();
+		reloadEntAddressList();
+	});
+	$('#searchValue').focus();//获取焦点事件
+});
+
+var addressParams = {};
+var paggingParam = {};
+addressParams['containSubDept'] = 0;
+paggingParam['curCounts'] = 0;
+paggingParam['counts'] = 0;
+paggingParam['limit'] = rowLimit;
+var departmentTree;
+var __firstLoad;
+
+// 重新加载数据
+var reloadEntAddressList = function() {
+	paggingParam['curCounts'] = 0;
+	$("#contactsContentDiv").empty();
+	findEntAddressList();
+};
+//查询单位联系人列表信息
+function findEntAddressList(){
+	addressParams['start'] = paggingParam['curCounts'];
+	addressParams['limit'] = paggingParam['limit'];
+	$.post(	'./jd?sid=' + sessionId + '&cmd=com.actionsoft.apps.entaddress_loaddata', addressParams, function(data) {
+		if (data['result'] == 'ok') {
+			var userModelList = data['data']['userModelList'];
+			//渲染单位联系人列表
+			// 序号
+			var _no = addressParams['start'];
+			var _table = $('<table class="ea-contacts-list" id="entaddress_tbl"></table>');
+			var len = userModelList.length;
+			for(var i=0; i<len; i++){
+				var model = userModelList[i];
+				var _tr = $('<tr id="'+model['uniqueId']+'" userMapId="' + (model['userMapId'] == undefined ? "" : model['userMapId']) + '"></tr>');
+				var _tr_td_xh = $('<td style="width:35px; text-align:center;">' + (++_no) + '</td>');
+				var _tr_td_name = $('<td style="width:115px; text-align:left;"></td>');
+				var _tr_td_work_status = $('<span class="ea-work-status" title="'+离线+'"></span>');
+				var userid = model['UID'];
+				if (model['UID'] == undefined) {
+					userid = model['uID'];
+				}
+				var _tr_td_username = $('<span class="ea-contacts-list-username awsui-user-profile" userid="' + userid + '">' + model['userName'] + '</span>');
+				if(model['workStatus']){
+					_tr_td_work_status.addClass('working').attr('title', 在线);
+				}
+				_tr_td_username.click(function(e) {
+					loadEntAddressInfo($(this).parent(), e);
+				});
+				var _tr_td_dept = $('<td style="width:140px; text-align:left;" title="' + model['departmentFullName'] + '">'+model['departmentName']+'</td>');
+				var _tr_td_email = $('<td style="width:140px; text-align:left;">'+model['email']+'</td>');
+				var _tr_td_tel = $('<td style="width:100px; text-align:left;">'+model['officeTel']+'</td>');
+				var _tr_td_phone = $('<td style="width:100px; text-align: center;">'+model['mobile']+'</td>');
+				var _tr_td_editable = $('<span class="ea-work-editable" title="'+编辑+'"></span>');
+				if(model['editable']){
+					_tr_td_editable.click(function(e) {
+						//loadEntAddressInfo($(this).parent(), e);
+					});
+				} else {
+					_tr_td_editable.removeAttr('title').addClass('none');
+				}
+				_tr_td_editable.removeAttr('title').addClass('none');
+				_tr_td_name.append(_tr_td_editable).append(_tr_td_work_status).append(_tr_td_username);
+				_tr.append(_tr_td_xh).append(_tr_td_name).append(_tr_td_dept).append(_tr_td_email).append(_tr_td_tel).append(_tr_td_phone);
+				_table.append(_tr);
+				
+				if (positionNameDisplay) {
+					var _tr_td_position = $('<td style="width:12%; text-align:left;">'+model['positionName']+'</td>');
+					_tr_td_dept.after(_tr_td_position);
+				}
+				if (officeFaxDisplay) {
+					var _tr_td_office_fax = $('<td style="width:12%; text-align:left;">'+model['officeFax']+'</td>');
+					_tr_td_tel.after(_tr_td_office_fax);
+				}
+			}
+			$("#contactsContentDiv").append(_table).show();
+			// 设置分页信息
+			paggingParam['counts'] = data['data']['counts'];
+			paggingParam['curCounts'] = paggingParam['curCounts'] + len;
+			_loaded = true;
+		}else{
+			$.simpleAlert(data['msg'], data['result'], {model: true});
+		}
+	}, 'json');
+}
+// 自适应DIV高度
+var resizeDiv = function() {
+	// 编辑面板
+	$('#simple-left,#simple-layout-separater,#simple-right').stop().animate({
+		height: '100%'
+	}, 100);
+	
+	var width = $(window).width();
+	if (width > 1024) {
+		$('.ea-letter-card').removeClass('smaller');
+	} else{
+		$('.ea-letter-card').addClass('smaller');
+	}
+	$('.ea-letter-card').removeClass('smaller');	
+};
+function showABCTab(obj) {
+	$('#ABC_CARD').children('.select').removeClass('select');
+	$(obj).addClass('select');
+}
+// 列表点击行事件
+function loadEntAddressInfo(obj, e) {
+	// 设置行样式
+	var _table = $(obj).parent().parent();
+	var _tr = $(obj).parent();
+	var id = _tr.attr('id');
+	var userMapId = _tr.attr('userMapId');
+	_table.find('tr.current').removeClass('current');
+	$(obj).addClass('current');
+	//getEntAddressById(id, userMapId, e);	// 加载联系人详细信息
+}
+// 单位通讯录详细信息
+function getEntAddressById(id, userMapId, e){
+	$.post(	'./jd?sid=' + sessionId + '&cmd=com.actionsoft.apps.entaddress_get',{"id":id, "userMapId": userMapId}, function(data) {
+		if (data['result'] == 'ok') {
+			var editable = data['data']['editable'];
+			var model = eval("(" +data['data']['userModel'] + ")");
+			if (data['data']['departmentName'] != null && data['data']['departmentName'] != '') {
+				$("#userName").val(model['data']['userName'] + '<'+兼+'>');
+				$("#company").val(data['data']['companyName']);
+				$("#departmentName").val(data['data']['departmentName']);
+			} else {
+				$("#userName").val(model['data']['userName']);
+				$("#company").val(model['data']['companyName']);
+				$("#departmentName").val(model['data']['departmentName']);
+			}
+			$("#userId").val(model['data']['userId']);
+			$("#positionName").val(model['data']['positionName']);
+			$("#mobile").val(model['data']['mobile']);
+			$("#email").val(model['data']['email']);
+			$("#officeTel").val(model['data']['officeTel']);
+			$("#officeFax").val(model['data']['officeFax']);
+			var src = data['data']['userPhoto'];//清除图片缓存
+			//src = src + "&v=" + new Date().getTime();//清除图片缓存
+			$("#userPicture").attr("src",src);//渲染头像
+			// 可以编辑
+			if (editable) {
+				// 需要用户必须完善的信息
+				if (requiredEmail) {
+				    $('#saveAddressForm').find('#email').parent().addClass('required');
+				} 
+				if (requiredOfficeTel) {
+		            $('#saveAddressForm').find('#officeTel').parent().addClass('required');
+				}
+				if (requiredMobile) {
+		            $('#saveAddressForm').find('#mobile').parent().addClass('required');
+				}
+				$('#eaEditTable').find('input').each(function(i) {
+					$(this).removeAttr('readonly');
+					$(this).css(
+						'background','#FFFFFF'
+					);
+				});
+				$('.pic').css('cursor', 'pointer');
+				//绑定上传头像
+				$("#upfile").unbind("click").bind("click",function(){
+					//$('#unitAddressMessage-dlg').hide();
+					addressParams['user_uid']= model['data']['userId'];//账户信息
+			        openUploadLogoDialog(model['data']['userId'],model['data']['id'],data['data']['userPhotoTmp']);//打开上传头像对话框
+					e.stopPropagation();	// 阻止事件冒泡
+				});
+	            // 显示详细信息窗口
+	            $('#viewUserName').text(model['data']['userName']);
+	            $("#unitAddressMessage-dlg").fadeIn();
+	            // 设置窗口显示位置
+	            var win_width = $(window).width();
+	            var win_height = $(window).height();
+	            var dlg_width = $('#unitAddressMessage-dlg').width();
+	            var dlg_height = $('#unitAddressMessage-dlg').height();
+	            var x = e.clientX + 5;
+	            var y = e.clientY + 5;
+	            $("#unitAddressMessage-dlg").css({'top': 'auto', 'bottom': 'auto', 'left': 'auto', 'right': 'auto'});
+	            // 在右侧，往左移动
+	            if (win_width - x < dlg_width + 10) {
+	                $("#unitAddressMessage-dlg").css('right', 10);
+	            } else {
+	                $("#unitAddressMessage-dlg").css('left', x);
+	            }
+	            // 在下面，往上移
+	            if (win_height - y < dlg_height + 10) {
+	                $("#unitAddressMessage-dlg").css('bottom', 10);
+	            } else {
+	                $("#unitAddressMessage-dlg").css('top', y);
+	            }
+	            
+	            $(document).off("click.close").on("click.close", function(e){
+	                $("#unitAddressMessage-dlg").hide();
+	            });
+	            
+	            $(".awsui-dialog").off('click').on('click', function(e){
+	                e.stopPropagation();    // 阻止事件冒泡
+	            });
+			} 
+		}else{
+			$.simpleAlert(data['msg'], data['result'], {model: true});
+		}
+	}, 'json');
+}
+//打印界面
+function printBtnOnClick() {
+	var sFeatures = "scrollbars=yes,fullscreen=yes,status=yes,resizable=yes";
+	window.open('./w?sid=' + sessionId + '&cmd=com.actionsoft.apps.entaddress_print&'+jQuery.param(addressParams), '_black', sFeatures);
+}
+//导出文件
+function expBtnOnClick(){
+	$.post(	'./jd?sid=' + sessionId + '&cmd=com.actionsoft.apps.entaddress_exp', addressParams, function(data) {
+		if (data['result'] == 'ok') {
+			var url = data['data']['url'];
+			$('#fileName').val(data['data']['fileName']);
+			window.location.href = url; // 打开下载链接
+		}else{
+			$.simpleAlert(data['msg'], data['result'], {model: true});
+		}
+	}, 'json');
+}
+
+ // ABC选项卡
+function showABCTab(obj, abcKey) {
+	//改变样式
+	$('#ABC_CARD').children('.select').removeClass('select');//去除上次选择样式
+	$(obj).addClass('select');//默认选中样式
+	//渲染数据
+	if (abcKey && abcKey == '*') {
+		addressParams['pyIndex']='';
+	} else {
+		addressParams['pyIndex']=abcKey;
+	}
+	reloadEntAddressList(); //查询数据	
+}
+//判断是否包含下级部门
+function changeContainSubDept(){
+	if($("#isCheck").prop('checked')){
+		$("#containSubDept").val("1");
+	}else{
+		$("#containSubDept").val("0");
+	}
+	addressParams['containSubDept'] = $("#containSubDept").val();
+	reloadEntAddressList();
+}
+//初始化数据
+function initData() {
+	if (positionNameDisplay) {
+		var _th_dept = $('.ea-contacts-list-header').find('th[fieldName="dept"]');
+		_th_dept.after('<th class="reportTitle" style="width:12%; text-align: left;">' + positionName + '</th>');
+	}
+	if (officeFaxDisplay) {
+		var _th_phone = $('.ea-contacts-list-header').find('th[fieldName="phone"]');
+		_th_phone.after('<th class="reportTitle" style="width:12%; text-align: left;">' + officeFaxName + '</th>');
+	}
+	addressParams['companyId'] = "";
+	addressParams['departmentId'] = "";
+	addressParams['containSubDept'] = $("#containSubDept").val();
+	reloadEntAddressList();	//查询数据
+}
+// 校验--办公电话
+var validate_telephone = function(value) {
+	var reg = /^([\d-]+-)?(\d{3,4}-)?\d{7,8}(-\d{3,4})?$/;
+	return !reg.test(value);
+};
+// 校验--电子邮件
+var validate_email = function(value) {
+	var reg = /^([a-zA-Z0-9_\-\.])+\@[a-zA-Z0-9_\-]+(\.[a-zA-Z0-9_\-]+)+$/;
+	return !reg.test(value);
+};
+// 校验--手机号码
+var validate_mobile = function(value) {
+	var reg = /^(1[3458]\d{1})\d{8}$/;
+	return !reg.test(value);
+};
+// 校验--办公传真
+var validate_fax = function(value) {
+	return validate_telephone(value);
+};

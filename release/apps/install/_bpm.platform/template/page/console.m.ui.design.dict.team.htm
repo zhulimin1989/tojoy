@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#UI组件团队></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/team/css/console.m.ui.design.dict.team.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/team/js/console.m.ui.design.dict.team.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+		<script>
+			$(function(){ 
+				$("#sourceField").prev().css("width",$("#sourceField").width()-17);
+				$("#targetField").prev().css("width",$("#targetField").width()-17);
+			});
+		</script>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain'>
+			<table id="init" style="width:100%;" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr id='userAdvancedChoice'>
+						<td ><I18N#选择模式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="choiceType" id="single" value="single">
+						<label class="awsui-radio-label" for="single"><I18N#单选>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="choiceType" id="multiple" value="multiple" >
+						<label class="awsui-radio-label" for="multiple"><I18N#多选></label></td>
+					</tr>
+					<tr id="userAdvancedSeparated" >
+						<td><label><I18N#分隔符></label></td>
+						<td>
+						<input type="radio" name="delimiter" id='delimiter0' class="awsui-radio" value=' '>
+						<label class="awsui-radio-label" for="delimiter0"><I18N#空格></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<input type="radio" name="delimiter"  id='delimiter1' class="awsui-radio" value=',' checked>
+						<label class="awsui-radio-label" for="delimiter1"><I18N#逗号></label>&nbsp;&nbsp; </td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 设置角色 = "<I18N#设置角色>";
+			var 设置角色岗位 = "<I18N#设置角色岗位>";
+			var 设置部门 = "<I18N#设置部门>";
+			var 确定 = "<I18N#确定>";
+			var 请选择部门节点 = "<I18N#请选择部门节点>";
+			var 关闭 = "<I18N#关闭>";
+			var 设置虚拟部门 = "<I18N#设置虚拟部门>";
+			var 固定参与者 = "<I18N#固定参与者>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 上个任务的 = "<I18N#上个任务的>";
+			var 该任务的 = "<I18N#该任务的>";
+			var 任务 = "<I18N#任务>";
+			var 节点 = "<I18N#节点>";
+			var 该流程的 = "<I18N#该流程的>";
+			var 匹配范围 =  "<I18N#匹配范围>";
+			var 匹配范围中 = "<I18N#匹配范围中>";
+			var 第 = "<I18N#第>";
+			var 行 = "<I18N#行>";
+			var 组织 = "<I18N#组织>";
+			var 不允许包含英文双引号 = "<I18N#不允许包含英文双引号>";
+			var 角色 = "<I18N#角色>";
+			var 角色岗位 = "<I18N#角色岗位>";
+			var 公式 = "<I18N#公式>";
+			var 字段名称 = "<I18N#字段名称>";
+			var 流程变量 = "<I18N#流程变量>";
+			var 添加范围 = "<I18N#添加范围>";
+			var 优先角色 = "<I18N#优先角色>";
+			var 部门中 = "<I18N#部门中>";
+			var 部门 = "<I18N#部门>";
+			var 单位中 = "<I18N#单位中>";
+			var 单位 = "<I18N#单位>";
+			var 可以选择多个 = "<I18N#可以选择多个>";
+			var 团队 = "<I18N#团队>";
+			var 参数 = "<I18N#参数>";
+			var 类名称 = "<I18N#类名称>";
+			var 自定义路由方案未实现方法 = "<I18N#自定义路由方案未实现方法>";
+			var 实体单位 = "<I18N#实体单位>";
+			var 实体部门 = "<I18N#实体部门>";
+			var 虚拟单位 = "<I18N#虚拟单位>";
+			var 虚拟部门 = "<I18N#虚拟部门>";
+			var 本部门 = "<I18N#本部门>";
+			var 本部门及以上 = "<I18N#本部门及以上>";
+			var 本部门及以上找到即退出 = "<I18N#本部门及以上找到即退出>";
+			var 本部门及以下 = "<I18N#本部门及以下>";
+			var 本部门及以下找到即退出 = "<I18N#本部门及以下找到即退出>";
+			var 角色范围 = "<I18N#角色岗位范围>";
+			var 与上个任务参与者相同时 = "<I18N#与上个任务参与者相同时>";
+			var 与下一节点路由方案参与者相同 = "<I18N#与下一节点路由方案参与者相同>";
+			var 找不到办理者时 = "<I18N#找不到办理者时>";
+			var 自定义策略 = "<I18N#自定义策略>";
+			var 与 = "<I18N#与>";
+			var 节点任务参与者相同时 = "<I18N#节点任务参与者相同时>";
+			var 节点路由方案参与者相同时 = "<I18N#节点路由方案参与者相同时>";
+			var 请选择策略 = "<I18N#请选择策略>";
+			var 表单库 = "<I18N#表单库>";
+			var 请选择表单 = "<I18N#请选择表单>";
+			var 此表单已绑定请重新选择 = "<I18N#此表单已绑定请重新选择>";
+			var 绑定成功 = "<I18N#绑定成功>";
+			var 提示 = "<I18N#提示>";
+			var 确认删除绑定的这个表单吗 = "<I18N#确认删除绑定的这个表单吗>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 请点击右上方 = "<I18N#请点击右上方>";
+			var 按钮绑定一个表单 = "<I18N#按钮绑定一个表单>";
+			var 字段权限设置 = "<I18N#字段权限设置>";
+			var 表单不可修改 = "<I18N#表单不可修改>";
+			var 取消 = "<I18N#取消>";
+			var 访问权限 = "<I18N#访问权限>";
+			var 添加 = "<I18N#添加>";
+			var 请选择或输入颜色值 = "<I18N#请选择或输入颜色值>";
+			var 白色 = "<I18N#白色>";
+			var 蓝色 = "<I18N#蓝色>";
+			var 红色 = "<I18N#红色>";
+			var 青色 = "<I18N#青色>";
+			var 授权 = "<I18N#授权>";
+			var 执行动作 = "<I18N#执行动作>";
+			var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 抽象类 = "<I18N#抽象类>";
+			var 源码代码使用双引号例 = "<I18N#源码代码使用双引号例>";
+			var 执行动作代码不允许包含单引号 = "<I18N#执行动作代码不允许包含单引号>";
+			var 名称 = "<I18N#名称>";
+			var 窗口外观 = "<I18N#窗口外观>";
+			var 的高度请填写正整数 = "<I18N#的高度请填写正整数>";
+			var 的宽度请填写正整数 = "<I18N#的宽度请填写正整数>";
+			var 请求出错 = "<I18N#请求出错>";
+			var 保存 = "<I18N#保存>";
+			var 执行 = "<I18N#执行>";
+			var 执行前保存表单 = "<I18N#执行前保存表单>";
+			var 执行前不保存表单 = "<I18N#执行前不保存表单>";
+			var 上移一个位置 = "<I18N#上移一个位置>";
+			var 下移一个位置 = "<I18N#下移一个位置>";
+			var 未授予访问权限 = "<I18N#未授予访问权限>";
+			var 提交 = "<I18N#提交>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 数据模型 = "<I18N#数据模型>";
+			var 动作 = "<I18N#动作>";
+			var 数据格式 = "<I18N#数据格式>";
+			var 表单模型已存在 = "<I18N#表单模型已存在>";
+			var 选择 = "<I18N#选择>";
+			var 允许用户复制该记录 = "<I18N#允许用户复制该记录>";
+			var 动作时 = "<I18N#动作时>";
+			var 请在 = "<I18N#请在>";
+			var 中选择一个子表 = "<I18N#中选择一个子表>";
+			var 中选择 = "<I18N#中选择>";
+			var 数据记录 = "<I18N#数据记录>";
+			var 数据格式时 = "<I18N#数据格式时>";
+			var 存储 = "<I18N#存储>";
+			var 子表 = "<I18N#子表>";
+			var 表单 = "<I18N#表单>";
+			var 文件 = "<I18N#文件>";
+			var 任务超时监控 = "<I18N#任务超时监控>";
+			var 应用已启动 = "<I18N#应用已启动>";
+			var 已启动 = "<I18N#已启动>";
+			var 邮件通知 = "<I18N#邮件通知>";
+			var 执行时间 = "<I18N#执行时间>";
+			var 请选择节点 = "<I18N#请选择节点>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 请选择邮件模板 = "<I18N#请选择邮件模板>";
+			var 请选择通知模板 = "<I18N#请选择通知模板>";
+			var 计时方案业务数据不允许为空 = "<I18N#计时方案业务数据不允许为空>";
+			var 绩效扣分必须是正整数 = "<I18N#绩效扣分必须是正整数>";
+			var 计时方案不允许包含 = "<I18N#计时方案不允许包含>";
+			var 计时方案 = "<I18N#计时方案>";
+			var 业务条件 = "<I18N#业务条件>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 正在处理请求请稍候 = "<I18N#正在处理请求请稍候>";
+			var 不是数值类型 = "<I18N#不是数值类型>";
+			var 小时必填 = "<I18N#小时必填>";
+			var 分钟必填 = "<I18N#分钟必填>";
+			var 每周设置 = "<I18N#每周设置>";
+			var 每月设置 = "<I18N#每月设置>";
+			var 必须为逗号分割的数字 = "<I18N#必须为逗号分割的数字>";
+			var 每周天数字必须在 = "<I18N#每周天数字必须在>";
+			var 到 = "<I18N#到>";
+			var 之内 = "<I18N#之内>";
+			var 请从小到大录入 = "<I18N#请从小到大录入>";
+			var 沟通完毕 = "<I18N#沟通完毕>";
+			var 的沟通任务 = "<I18N#的沟通任务>";
+			var Java类名 = "<I18N#Java类名>";
+			var 办理完毕 = "<I18N#办理完毕>";
+			var 任务通知 = "<I18N#任务通知>";
+			var 已办理完毕 = "<I18N#已办理完毕>";
+			var 通知范围 = "<I18N#通知范围>";
+			var 邮件模板 = "<I18N#邮件模板>";
+			var 短信模板 = "<I18N#短信模板>";
+			var 发送至 = "<I18N#发送至>";
+			var 通知标题 = "<I18N#通知标题>";
+			var 请选择要清除令牌的连线 = "<I18N#请选择要清除令牌的连线>";
+			var 审核菜单已经存在 = "<I18N#审核菜单已经存在>";
+			var 审核菜单 = "<I18N#审核菜单>";
+			var 否 = "<I18N#否>";
+			var 指定节点 = "<I18N#指定节点>";
+			var 指定节点号 = "<I18N#指定节点号>";
+			var 必须是数字 = "<I18N#必须是数字>";
+			var 指定节点号必须介于1至999之间 = "<I18N#指定节点号必须介于1至999之间>";
+			var 是 = "<I18N#是>";
+			var 确认删除审核菜单吗 = "<I18N#确认删除审核菜单吗>";
+			var 指定节点目点任务完后直跳回当前点 = "<I18N#指定节点目点任务完后直跳回当前点>";
+			var 跳转到指定节点结束指定任务 = "<I18N#跳转到指定节点结束指定任务>";
+			var 办理过程手动选退回当前节点前节点 = "<I18N#办理过程手动选退回当前节点前节点>";
+			var 按历史执行轨迹退回到上个人工任务节点 = "<I18N#按历史执行轨迹退回到上个人工任务节点>";
+			var 按首次到达该节点的历史执行轨迹退回到上个节点 = "<I18N#按首次到达该节点的历史执行轨迹退回到上个节点>";
+			var 流程是子流程场景时适用说明1 = "<I18N#流程是子流程场景时适用说明1>";
+			var 该流程是子流程场景时适用说明2 = "<I18N#该流程是子流程场景时适用说明2>";
+			var 通常用于并行包容分支的退回选中说明 = "<I18N#通常用于并行包容分支的退回选中说明>";
+			var 人工任务自然结束说明 = "<I18N#人工任务自然结束说明>";
+			var 人工任务终止结束说明 = "<I18N#人工任务终止结束说明>";
+			var 可以参与该节点后继网关的条件判断 = "<I18N#可以参与该节点后继网关的条件判断>";
+			var 请选择指定节点 = "<I18N#请选择指定节点>";
+			var 全部 = "<I18N#全部>";
+			var 知识管理应用已启动 = "<I18N#知识管理应用已启动>";
+			var 类名 = "<I18N#类名>";
+			var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+			var 确认要卸载这个类吗 = "<I18N#确认要卸载这个类吗>";
+			var 清除 = "<I18N#清除>";
+			var 天数必须999之间的数值 = "<I18N#天数必须999之间的数值>";
+			var 小时必须为24之间的数值 = "<I18N#小时必须为24之间的数值>";
+			var 分钟必须为60之间的数值 = "<I18N#分钟必须为60之间的数值>";
+			var 秒必须为60之间的数值 = "<I18N#秒必须为60之间的数值>";
+			var 毫秒必须为1000之间的数值 = "<I18N#毫秒必须为1000之间的数值>";
+			var 可选参与者 = "<I18N#可选参与者>";
+			var 请选择节点 = "<I18N#请选择节点>";
+			var 支持除查询外的语句 = "<I18N#支持除查询外的语句>";
+			var 无特殊动作 = "<I18N#无特殊动作>";
+			var 的审核菜单在连线条件中设置该菜单 = "<I18N#的审核菜单在连线条件中设置该菜单>";
+			var 选中 = "<I18N#选中>";
+			var 时被触发 = "<I18N#时被触发>";
+			var 其余的特殊动作类型的菜单补偿处理 = "<I18N#其余的特殊动作类型的菜单补偿处理>";
+
+			var 请选择表单字段 = "<I18N#请选择表单字段>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<!--页面元素样式及插件-->
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+		<link type= 'text/css' rel= 'stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.extend.css'/>
+		<!--jQuery及JSON-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link href="../commons/css/awsui.css" rel="stylesheet">
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/diagraming/schema/schema.js?1374663265'></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+		<!--属性页公共样式-->
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+		<!--公共插件-->
+		<script type="text/javascript">
+			var 取消关注 = "<I18N#取消关注>";
+			var 关注中 = "<I18N#关注中>";
+			var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+			var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+			var 检测用户时 = "<I18N#检测用户时>";
+			var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+			var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+			var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+			var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+		</script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+		<!--其余业务相关-->
+		<script type="text/javascript">
+			var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+			var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+			var 不允许出现 = "<I18N#不允许出现>";
+			var 字符 = "<I18N#字符>";
+			var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+			var 不是一个数值 = "<I18N#不是一个数值>";
+			var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+			var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+			var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+			var 流程名称 = "<I18N#流程名称>";
+			var 流程管理员 = "<I18N#流程管理员>";
+			var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+			var 短信催办模板 = "<I18N#短信催办模板>";
+			var 模板 = "<I18N#模板>";
+			var 不允许含有引号 = "<I18N#不允许含有引号>";
+			var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+			var 重试间隔 = "<I18N#重试间隔>";
+			var 必须为正整数 = "<I18N#必须为正整数>";
+			var 任务完成率必须为数字 = "<I18N#任务完成率必须为数字>";
+			var 节点名称 = "<I18N#节点名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 节点序号 = "<I18N#节点序号>";
+			var 应为正整数 = "<I18N#应为正整数>";
+			var 办理按钮名称 = "<I18N#办理按钮名称>";
+			var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+			var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+			var 任务完成率 = "<I18N#任务完成率>";
+			var 打印次数限制 = "<I18N#打印次数限制>";
+			var 格式不正确 = "<I18N#格式不正确>";
+			var 不限制请输入 = "<I18N#不限制请输入>";
+			var 知识目录 = "<I18N#知识目录>";
+			var 知识名称 = "<I18N#知识名称>";
+			var 知识创建人 = "<I18N#知识创建人>";
+			var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+			var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+			var 部门层级 = "<I18N#部门层级>";
+			var 请选择 = "<I18N#请选择>";
+			var 业务参数 = "<I18N#业务参数>";
+			var AT公式 = "<I18N#AT公式>";
+			var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+			var 描述 = "<I18N#描述>";
+			var 开发商 = "<I18N#开发商>";
+			var 版本号 = "<I18N#版本号>";
+			var 请选择事件类型 = "<I18N#请选择事件类型>";
+			var 请选择一个类 = "<I18N#请选择一个类>";
+			var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+			var 表单复制 ="<I18N#表单复制>";
+			var 请选择指定参与者 = "<I18N#请选择指定参与者>";
+		</script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.properties.common.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.select.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+		<style type='text/css'>
+			<#css>
+			.ux-width {
+				width: 220px;
+			}
+			.ux-width1 {
+				width: 220px;
+			}
+			.ux-width2 {
+				width: 220px;
+			}
+			.printConfig {
+				display: none;
+			}
+			.select2-container--default .select2-selection--multiple .select2-selection__rendered .select2-search.select2-search--inline input {
+				width: 178px !important;
+			}
+			table.awsui-ux{
+				table-layout: auto;
+			}
+			#checkModelDlg .dialog-wrap.dlg-content{
+				overflow: hidden;
+				overflow-y: auto;
+			}
+			label,td{
+				word-break: break-word;
+			}
+			#constTable tr:hover{
+				background-color:#f9fcff;
+			}
+			#constTable tr:hover .datas_list_btn_edit,#constTable tr:hover .datas_list_btn_del{
+				display:inline-block;
+				line-height: 16px;
+			}
+			#check_dialog_content td{
+				border-top:0px !important;
+				height: 35px;
+				border-bottom: 1px solid #e9e9e9;
+			}
+           .CodeMirror-lines{
+			   padding: 5px 0px !important;
+		   }
+			.address #openFormulaDialog,.formula_css4 #openFormulaDialog{
+				font-size: 14px !important;
+				color: #2196F3 !important;
+			}
+			.address .rightDiv{
+				line-height: 26px;
+				top: 2px !important;
+				right: 4px !important;
+			}
+			.address.CodeMirror,.address .CodeMirror-gutters,.formula_css4.CodeMirror,.formula_css4 .CodeMirror-gutters{
+				border:0px;
+			}
+			.address .CodeMirror-scroll{
+				overflow: hidden !important;
+			}
+			.awsui-container-menu{
+				position: absolute;
+				right: 2px;
+				top:0px;
+			}
+			pre.CodeMirror-line{
+				line-height: 15px !important;
+			}
+			.formula_css2 .rightDiv{
+				top: 1px !important;
+			}
+			.formula_css3 .rightDiv,.formula_css4 .rightDiv{
+				top: 6px !important;
+			}
+			#claimRoleDiv .awsui-container-menu{
+				top:0px;
+			}
+		</style>
+		<script>
+			var isBatchComplete = <#isBatchComplete>;
+			var listImpExpTRMaxNum = <#listImpExpTRMaxNum>;
+			var buttonModelResource = '<#resource>';
+			var buttonListNum = '';
+			var routeExt = <#routeExt>;
+			var sessionId = "<#sessionId>";
+			var role = "owner";
+			var operateType = "<#operateType>";
+			var STYLE_FORM = "Form<I18N#提交>";
+			var count = <#auditMenusSize>;
+			var isCCTask = <#isCCTask>;
+			var isClaimTask = <#isClaimTask>;
+			var isDelegateTask = <#isDelegateTask>;
+			var isDynamicJump = <#isDynamicJump>;
+			var isDynamicTask = <#isDynamicTask>;
+			var isHiddenFormToolbar = <#isHiddenFormToolbar>;
+			var isIgnoreTask = <#isIgnoreTask>;
+			var isPrintForm = <#isPrintForm>;
+			var isShareOpinion = <#isShareOpinion>;
+			var isShortMessageNotify = <#isShortMessageNotify>;
+			var isSupplyComment = <#isSupplyComment>;
+			var isSupplyUnusualTransfer = <#isSupplyUnusualTransfer>;
+			var isTraceOpinion = <#isTraceOpinion>;
+			var isSequential = <#isSequential>;
+			var elementId = '<#elementId>';
+			var processDefId = "<#processDefId>";
+			var userTaskIdsData = <#userTaskIdsData>;
+			var dynamicJumpIUserTaskIdsData = <#dynamicJumpIUserTaskIdsData>;
+			var dynamicJumpVal = "<#dynamicJumpVal>";
+			var descriptionObject = <#descriptionObject>;
+			var isTaskTimeoutAppActive = <#isTaskTimeoutAppActive>;
+			var isMailAppActive = <#isMailAppActive>;
+			var isCommentsLibCkbox = <#isCommentsLibCkbox>;
+			var commentsLibFilterData = <#commentsLibFilterData>;
+			var isCommentsLib = <#isCommentsLib>;
+			var commentsLibFilter = "<#commentsLibFilter>";
+			var commentsCycleCoverRule = "<#commentsCycleCoverRule>";
+			var commentsStyle = "<#commentsStyle>";
+			var isKMSAppActive = <#isKMSAppActive>;
+			var formToKMSOptionOption = "<#formToKMSOptionOption>";
+			var formToKMSOptionDimensionIdJA = <#formToKMSOptionDimensionIdJA>;
+			var formReadonly = <#formReadonly>;
+			var ignoreDataUserTaskIds = <#ignoreDataUserTaskIds>;
+			var templateCommArr = <#templateCommArr>;
+			var isHighSecurity = <#isHighSecurity>;
+			var filterScheme = <#filterScheme>;
+			var printFormObj = <#printFormObj>;
+			var printFormMaxTimes = "<#printFormMaxTimes>";
+			var printFormName = "<#printFormName>";
+			var commentPostionVal = <#commentPostionVal>;
+			var opinionOptionVal = <#opinionOptionVal>;
+			var formToKMSOptionDimensionNames = "<#formToKMSOptionDimensionNames>";
+			var buttonOpType = '<#buttonOpType>';
+			var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+			var formulaLabelMap = parent.formulaLabelMap;
+			var boExpressKeywords = parent.boExpressKeywords;
+		</script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.participants.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.form.data.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.button.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.impExp.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.monitoring.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.notifyPolicy.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.comment.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.js"></script>
+
+		<title><#title></title>
+	</head>
+	<body style="overflow-y:hidden;">
+		<div id="propertiesMaker" class="propertiesMask"><div class="loadingContent"><img src="../commons/img/waiting.gif"/></div></div>
+		<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0">
+			<tr height="23px">
+				<td>
+				<div class="toolbar-tab-box">
+					<ul class="toolbar-tabs">
+						<li name="toolbartab" toolbarId="toolbar-start" class="tab-active" style="<#type>" id='li1'>
+							<I18N#基本属性>
+						</li>
+						<li name="toolbartab" toolbarId="toolbar-view" class="tab-normal" style="<#type>" id='li2'>
+							<I18N#参与者>
+						</li>
+						<li name="toolbartab" toolbarId="toolbar-data" class="tab-normal"  id='li3'>
+							<I18N#表单应用>
+						</li>
+						<li name="toolbartab" toolbarId="toolbar-button" class="tab-normal" style="<#extendButtontype>"  id='li4'>
+							<I18N#扩展按钮>
+						</li>
+                       <!-- <li  name="toolbartab" toolbarId="toolbar-impExp" class="tab-normal" id='li5'>
+							<I18N#导入导出>
+						</li>-->
+						<li name="toolbartab" toolbarId="toolbar-event" class="tab-normal" id='li6'>
+							<I18N#事件触发器>
+						</li>
+						<li name="toolbartab" toolbarId="toolbar-monitoring" class="tab-normal" style="<#type>;" id='li7'><!--暂时关闭页签-->
+							<I18N#时限>
+						</li>
+						<li name="toolbartab" toolbarId="toolbar-notifyPolicy" class="tab-normal" style="<#type>;" id='li8'><!--暂时关闭页签-->
+							<I18N#通知>
+						</li>
+                        <!--<li name="toolbartab" toolbarId="toolbar-gateway" class="tab-normal" style="<#type>" id='li9'>
+                            <I18N#隐形网关>
+                        </li>-->
+						<li name="toolbartab" toolbarId="toolbar-extendAttr" class="tab-normal" style="<#type>;" id='li10'>
+							<I18N#扩展属性>
+						</li>
+						<!--<li name="toolbartab" toolbarId="toolbar-manageFactoryProperties" class="tab-normal" style="<#manageFactoryPropertiesStyle>;" id='li11'>
+							<I18N#管理要素>
+						</li>-->
+					</ul>
+				</div></td>
+			</tr>
+			<script>
+				//执行标签显隐
+				attrScheme.hideTab(filterScheme,"userTaskTabs");
+			</script>
+			<tr>
+				<td>
+				<div id="toolbar-area" style="background:#FFFFFF;overflow: auto;">
+					<!-- 基本信息 -->
+					<#toolbar-start>
+					<!-- 参与者-->
+					<#toolbar-view>
+					<!-- 表单应用 -->
+					<#toolbar-data>
+					<!-- 扩展按钮 -->
+					<#toolbar-button>
+					<!-- 导入导出 -->
+					<!-- 事件触发器 -->
+					<#toolbar-event>
+					<!-- 时限 -->
+					<#toolbar-monitoring>
+					<!-- 通知 -->
+					<#toolbar-notifyPolicy>
+					<!-- 隐形网关 -->
+					<div id="toolbar-gateway" class="toolbar-items-container" style="display:none; overflow:hidden">
+					<#toolbar-gateway>
+					</div>
+					<!-- 扩展属性 -->
+					<#toolbar-extendAttr>
+					<!--<#toolbar-manageFactoryProperties>-->
+					<div id="toolbar-run" class="toolbar-items-container" style="display:none; overflow-x:hidden;overflow-y: auto;">
+						<iframe id="runFrame" name="runFrame" src="../commons/wait.htm" width="99.7%" height="98%" frameborder="0"></iframe>
+					</div>
+				</div></td>
+			</tr>
+		</table>
+
+		<!--扩展按钮编辑页面开始-->
+		<div id="extendBtnDlgPanel" title="<I18N#编辑>" style="display: none">
+			<div style="height: 100%;overflow: hidden;overflow-y: auto">
+				<div class="console-warpper">
+					<div class="console-classify">
+						<div class="console-type">
+							<I18N#名称>
+						</div>
+						<div class="console-content" style="border: 0px;padding-bottom: 0px;padding-top: 0px;">
+							<div>
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+								<span class="awsui-input-wrapper">
+									 <span class="required"><input placeholder="<I18N#请输入名称>" style="width: 100%" class ='awsui-input' name="butName" id = "butName" type="text" value = ""/></span>
+								</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="console-warpper "  id="initisSaveForm" >
+					<div class="console-content" style="padding:0;border: 0px;">
+						<div class="console-item" style="padding-top: 2px;">
+							<div class="console-main" style="padding-left: 3px;padding-right: 4px;">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title" style="padding-top: 4px;">
+									<I18N#执行动作>
+								</span>
+								</div>
+								<div class="awsui-col-sm-3 awsui-col-md-3 awsui-col-xs-3">
+									<div id="btnActionTypeContent" ></div>
+									<div id="btnActionType-console-menu" class="console-menu" style="margin-right: 8px;display: block;padding-top: 2px;">
+									</div>
+								</div>
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="float: right">
+									<input class='txt' style="width: 98%;height: 18px;line-height: 18px !important;" name="butExec" id="butExec" type="text" placeholder="<I18N#抽象类>:com.actionsoft.bpms.bpmn.engine.listener.ValueListener" value="" />
+								</div>
+							</div>
+						</div>
+
+						<div class="console-item java_op" style="cursor: default">
+							<div class="console-main" style="padding-left: 3px;padding-right: 4px;">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">
+									<I18N#执行前回调>
+								</span>
+								</div>
+								<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9" style="float: right;text-align: right;">
+									<span awsui-qtip="<I18N#可在表单实现该函数>">btclickBefore(buttonName)</span>
+
+								</div>
+							</div>
+						</div>
+
+						<div class="console-item java_op"  checkboxid="isSaveForm">
+							<div class="console-main" style="padding-left: 3px;padding-right: 4px;">
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+									<span class="console-opt-title">
+										<I18N#执行前先保存表单>
+									</span>
+								</div>
+								<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox" name="isSaveForm" class="js_hide" id="isSaveForm" />
+									</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="console-item java_op" >
+							<div class="console-main" style="padding-left: 3px;padding-right: 4px;">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">
+									<I18N#交互风格>
+								</span>
+								</div>
+								<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="float: right">
+									<div class="console-menu">
+										<div id="btnStyleContent" ></div>
+										<div id="btnStyle-console-menu" class="console-menu" style="padding-top: 6px;">
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="console-item java_ajax" style="border-bottom: 1px solid #e9e9e9;cursor: default">
+							<div class="console-main" style="padding-left: 3px;padding-right: 4px;">
+								<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+								<span class="console-opt-title">
+									<I18N#执行后回调函数>
+								</span>
+								</div>
+								<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9" style="float: right;text-align: right;">
+									<span awsui-qtip="<I18N#可以在表单上定义这两个函数><br/><I18N#成功后回调>：btclickSuccess(buttonName,response)<br/><I18N#失败后回调>：btclickFailure(buttonName,response)">btclickSuccess；btclickFailure</span>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="console-warpper widnow_style">
+					<div class="console-classify">
+						<div class="console-type" >
+							窗口外观
+						</div>
+						<div class="console-main" style="padding: 0px;padding-top: 3px;">
+
+							<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7" style="margin-right:30px;">
+									<span class="awsui-input-wrapper">
+										<span class="required"><input class ='awsui-input' style='width:98%;line-height: 18px' name="t" id = "t" type="text" value = "" placeholder="<I18N#标题>"/></span>
+									</span>
+							</div>
+
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2" >
+									<span class="awsui-input-wrapper">
+										<span class="required"><input title="仅支持正整数,单位px" class ='awsui-input' style='width:100%;line-height: 18px' name="h" id = "h" type="text" value = "400" placeholder="<I18N#高度>"/></span>
+									</span>
+							</div>
+
+							<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2" style="float: right">
+									<span class="awsui-input-wrapper">
+										<span class="required"><input title="仅支持正整数,单位px" class ='awsui-input' style='width:100%;line-height: 18px' name="w" id = "w" type="text" value = "300" placeholder="<I18N#宽度>"/></span>
+									</span>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+
+				<div class="console-warpper" id="processState" style="margin-top: 3px;">
+					<div class="console-classify">
+						<div class="console-type">
+							<I18N#关联流程状态>
+						</div>
+						<div class="console-content" style="padding:0;">
+
+							<div class="console-item"  checkboxid="doOrdinary">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#普通待办>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于普通待办状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox" text="<I18N#普通待办>" id="doOrdinary" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="done">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#已办>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于已办状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox" text="<I18N#已办>" id="done" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="addSign">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#沟通>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于沟通状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#沟通>" id="addSign" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="cirRead">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#传阅>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于传阅状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#传阅>" id="cirRead" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="btnNotice">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#通知>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于通知状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#通知>" id="btnNotice" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="afterOverPro">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#流程结束后>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于流程结束后状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#流程结束后>" id="afterOverPro" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="sharePro">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#共享状态>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于待认领状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#共享状态>" id="sharePro" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-item"  checkboxid="allStatus">
+								<div class="console-main">
+									<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+									<span class="console-opt-title">
+										<I18N#全部状态>
+									</span>
+									</div>
+									<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+										<span class="console-type console-desc-close">
+											<I18N#处于流程任一状态的任务>
+										</span>
+									</div>
+									<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1" style="float: right">
+									<span class="console-switchbutton">
+										<input type="checkbox"  text="<I18N#全部状态>" id="allStatus" />
+									</span>
+									</div>
+								</div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+		<div id="colorContent" style="display: none;">
+			<input class="awsui-radio" name="radiox1" id="colorWhite" value="#fff" type="radio" checked>
+			<label class="awsui-radio-label" for="colorWhite">白色</label><br>
+			<input class="awsui-radio" name="radiox1" id="colorBlue" value="#3383da" type="radio">
+			<label class="awsui-radio-label" for="colorBlue">蓝色</label><br>
+			<input class="awsui-radio" name="radiox1" id="colorRed" value="#dc4f39" type="radio" >
+			<label class="awsui-radio-label" for="colorRed">红色</label><br>
+			<input class="awsui-radio" name="radiox1" id="colorGreen" value="#009b52" type="radio">
+			<label class="awsui-radio-label" for="colorGreen">青色</label><br>
+			<input class="txt" name="butColorShow" placeholder="<I18N#请输入颜色值>" title="<I18N#可输入的颜色值格式为十六进制值例紫色>'#8d4bbb'"  type="text" id="butColorShow" style="width: 90%" value=""  />
+			<input class="txt" name="butColor"type="hidden" id="butColor" value="#fff"  />
+		</div>
+		<input type='hidden' name='ModifybutID' id='ModifybutID' value='' />
+		<input type=hidden name=idList value="" />
+		<input type=hidden name=butRef id="butRef" />
+		<input type=hidden name=butIsSave id="butIsSave" />
+		<input type=hidden name=cmd id="cmd" value="WorkFlow_Flex_Design_Step_But_Save" />
+		<!--<input id="elementId" name="elementId" type="hidden" value="<#elementId>" />-->
+		<!--扩展按钮编辑页面结束-->
+
+		<div id='checkModelDlg'  style="width:800px;display:none" title='<I18N#模板>'>
+		    <div id="check_dialog_content" class="dlg-content" style="overflow-y: auto;overflow-x: hidden;border: 0px;">
+		      <table width="100%" border="0" cellpadding="3" id="checkTable" class='table'>
+				  <#templateCommentHtm>
+		      </table>
+		    </div>
+		</div>
+		<div id="dlg_title" style="width:512px;height:290px;display:none" title='<I18N#审核菜单>'>
+			<div id="dialog_audit_content" class="dlg-content" style="overflow-y: auto;overflow-x: hidden;">
+				<form id="auditMenuForm" name="auditMenuForm" style="padding: 0 5px">
+					<input type="hidden" value="" id='commentId' name='commentId'>
+					<input type="hidden" value="" id='commentIndex' name='commentIndex'>
+					<table width="100%" border="0" cellpadding="5" id="auditMenuTable">
+						<tr height="26">
+							<td align="left">
+							<span class="required"><input type="text" class="awsui-input" placeholder="<I18N#名称>" id="optionName" style="width: 200px;" maxlength="256"/></span>
+							<span class="aws-grid" style="line-height: 24px;margin-left: 6px;position: relative;top: 7px;">
+								<input type="checkbox" id="isDefault" style="vertical-align: text-bottom"/> <label for="isDefault"><I18N#默认></label>
+								<input type="checkbox" id="isValidateForm" style="vertical-align: text-bottom"/> <label for="isValidateForm"><I18N#校验表单></label>
+							</span>
+							<span style="vertical-align: bottom;"><select id="msgRequired" style="width:130px">
+								<option value="-1">审核意见不控制</option>
+								<option value="0">审核意见非必填</option>
+								<option value="1">审核意见必填</option>
+							</select></span>
+							</td>
+						</tr>
+
+						<tr height="26">
+							<td align="left">
+								<select id="actionType" title="<I18N#特殊动作>" style="width: 451px;" onchange="changeActivityType(this, true);return false;">
+									<#actionTypeList>
+								</select>
+								<img src="../commons/img/help_16.png" id="actionTypeTip" style="float: right;margin-top:6px;">
+							</td>
+						</tr>
+						<tr height="26" id="trTip" style="display: none;">
+							<td align="center" id="tdTip">
+								<div id="tipInfo" style="height: 35px;line-height:35px; width: 366px;border: 1px solid #F38F0E;box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);border-radius: 3px;background-color: #FCFDD9;opacity: 0.5;"></div></td>
+						</tr>
+						<tr height="26" id="trTargetId">
+							<td align="left" class="required">
+								<select id="targetId" title="请选择指定节点" name="targetId"  style="width: 451px;">
+									<#targetDefIdList>
+								</select>
+							</td>
+
+						</tr>
+						<tr height="26" id="trTargetDefId" >
+							<td align="left">
+							<select id="targetDefId" name="targetDefId"  style="width: 451px;">
+								<#targetDefIdList>
+							</select>
+							</td>
+						</tr>
+						<tr height="26" id="trRemindType">
+							<td align="left" title="<I18N#通知范围>">
+							<input type="checkbox" value="true" name="remindType" id="remindType"/>
+							<label for="remindType"><I18N#全部通知></label></td>
+						</tr>
+						<tr height="26" id="trRemindClazz">
+							<td align="left">
+							<input type="text" placeholder="<I18N#通知事件>" title="<I18N#通知事件>" class="awsui-input" id="remindClazz" name="remindClazz" style="width: 95%;"/>
+							</td>
+						</tr>
+						<tr height="26" id="trTargetNo" style="display: none;">
+							<td align="left">
+								<input type="text" placeholder="<I18N#指定父流程节点ID>" title="<I18N#指定父流程节点ID>" class="awsui-input" id="targetNo" name="targetNo" style="width: 451px;"/>
+							</td>
+						</tr>
+						<tr height="26" id="trParallelGatewaySequenceFlow" style="display: none;">
+							<td align="left">
+								<select id="parallelGatewaySequenceFlowId" name="parallelGatewaySequenceFlowId"  style="width: 451px;">
+								<#parallelGatewayIdList>
+								</select>
+								<img style="float: right;margin-top:6px;" src="../commons/img/help_16.png" title="<I18N#节点退回>：<br/>1.<I18N#并行分支内退回选择并行网关事项说明><br/>2.<I18N#并行分支外退回将并行网关调为包容网关>">
+							</td>
+						</tr>
+						<tr height="26" id="sql">
+							<td align="left">
+								<textarea id="compensateSQL" name="compensateSQL" class="txt awsui-textarea" style="width: 98%;height: 77px;"></textarea>
+								<script>var tip =支持除查询外的语句+ "“"+无特殊动作+"”"+的审核菜单在连线条件中设置该菜单+"“"+选中+"”"+时被触发+其余的特殊动作类型的菜单补偿处理;$("#compensateSQL").attr("placeholder", tip)</script>
+							</td>
+						</tr>
+					</table>
+				</form>
+			</div>
+			<div class="dialog-button-wrap" style="text-align:right">
+				<div class="dlg-button">
+					<button class="button blue" onClick="createAuditList();return false;"><I18N#确定></button>
+					<button class="button" onClick="jQuery('#dlg_title').dialog('close');parent.enableAll();return false;"><I18N#关闭></button>
+				</div>
+			</div>
+		</div>
+		<div id="previewMailTemplateDiv" style="display: none;"></div>
+		<input type="hidden" value="<#type>" id='type' name='type'>
+        <#hiddenInput>
+        <input type="hidden" value="" id='bussess' name='bussess' >
+	</body>
+	<script>
+		//执行属性显隐
+		attrScheme.hideProps(filterScheme,"userTaskProps");
+	</script>
+</html>

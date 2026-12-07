@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title><I18N#表单外链></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link href="../commons/css/awsui.css" rel="stylesheet">
+
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.tools.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.form.sharelink.js"></script>
+	<!--<link href="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.form.sharelink.css" rel="stylesheet">-->
+	<style>
+		#shareLinkDialog_content{
+			height: 100%;
+			overflow: hidden;
+		}
+		.ShareLinkFieldsPanel{
+			width:100%;
+			height:calc(100% - 119px);
+			overflow-y: auto;
+		}
+		#ShareLinkFieldsSecurityTable{
+			border-top:0;
+		}
+
+		#ShareLinkFieldsSecurityTable>tbody>tr>td{
+			padding: 0px 0 0 10px !important;
+			line-height: 10px !important;
+		}
+		.TitleColor{
+			background-color:#f9f9f9;
+			height: 30px;
+		}
+		.openAC{
+			cursor:pointer;
+			color:#D9422F;
+		}
+		.noAC{
+			cursor:pointer;
+			color:green;
+			padding-right:10px;
+		}
+		.haveAC{
+			cursor:pointer;
+			color:#f0bd3d;
+		}
+		.txtCenter{
+			text-align: center;
+		}
+	</style>
+	<script>
+		var sid = "<#sid>";
+		var formDefId = "<#formDefId>";
+		var isSubmitAC = <#isSubmitAC>;
+		var isQueryAC = <#isQueryAC>;
+		var isFormAC = <#isFormAC>;
+	</script>
+</head>
+<body>
+<div id="shareLinkDialog_content">
+	<div class="console-item" itemname="acTypeSubmitDataCheckbox" propsTag="acTypeSubmitData">
+		<div class="console-main">
+			<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+				<span class="console-opt-title">
+				<I18N#外链填单>
+				</span>
+			</div>
+			<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+				<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+					<span class="console-type">
+					外部人员无需登录即可填写表单
+					</span>
+				</div>
+				<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+					<div id="acTypeSubmitDataPanel"   class="console-menu"></div>
+				</div>
+			</div>
+			<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+				<span class="console-switchbutton">
+					<input type="checkbox" name="acTypeSubmitDataCheckbox" id="acTypeSubmitDataCheckbox" />
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="console-item" itemname="acTypeQueryDataCheckbox" propsTag="acTypeQueryData">
+		<div class="console-main">
+			<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+				<span class="console-opt-title">
+				<I18N#外链查询>
+				</span>
+			</div>
+			<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+				<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+					<span class="console-type">
+					外部人员无需登录即可查询数据
+					</span>
+				</div>
+				<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+					<div id="acTypeQueryDataPanel"   class="console-menu"></div>
+				</div>
+			</div>
+			<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+				<span class="console-switchbutton">
+					<input type="checkbox" name="acTypeQueryDataCheckbox" id="acTypeQueryDataCheckbox" />
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="console-item" itemname="acTypeFormDataCheckbox" propsTag="acTypeFormData">
+		<div class="console-main">
+			<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+				<span class="console-opt-title">
+				<I18N#外链分享>
+				</span>
+			</div>
+			<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+				<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+					<span class="console-type">
+					外部人员无需登录即可查看/修改表单
+					</span>
+				</div>
+				<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+					<div id="acTypeFormDataPanel"   class="console-menu"></div>
+				</div>
+			</div>
+			<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+				<span class="console-switchbutton">
+					<input type="checkbox" name="acTypeFormDataCheckbox" id="acTypeFormDataCheckbox" />
+				</span>
+			</div>
+		</div>
+	</div>
+
+	<!--字段-->
+	<div class="ShareLinkFieldsPanel">
+		<table class="table table-bordered" id="ShareLinkFieldsSecurityTable" cellpadding="0" cellspacing="0">
+			<colgroup>
+				<col style="width:60%">
+				<col style="width:20%">
+				<col style="width:20%">
+				<!--<col style="width:14%">-->
+			</colgroup>
+			<thead class="copy_head">
+				<tr>
+					<th align="center"><I18N#参数></th>
+					<th align="center" colspan="2"><I18N#权限></th>
+				</tr>
+			</thead>
+			<tbody>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<div class="awsui-hide">
+	<div id="sharelink_bo_data"><#shareLinkFields></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/sla/sla.css'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.risk.js"></script>
+		<script type="text/javascript">
+			var LEVEL_INFO = 0;
+			var LEVEL_WARN =1 ;
+			var LEVEL_ERR =2 ;
+			var NAV_NOW = "SecurityRisk";
+		</script>
+		<style type="text/css">
+			body{background-color: #2f343b;font-size: 13px;color:white;}
+			.table-row td{border-bottom: 2px solid #727D8E;padding:2px 6px 12px 6px;cursor: pointer;}
+			.evt-current{border-bottom-color: #ff7969!important;}
+			.chart-current{border-bottom-color: #75d0ff!important;}
+			.noborder{border:0!important;}
+			.evt-col-date{width:120px;white-space:nowrap;font-size: 13px;cursor: pointer;}
+			.evt-col-info{width:270px;height: 32px;font-size: 13px;cursor: pointer;}
+			.evt-tb-info tr{border-bottom: 1px solid #727d8e;}
+		</style>
+</head>
+	<body>
+		<table style='width:100%;'>
+			<tr>
+				<td><#navtree></td>
+				<td style="width:100%;vertical-align: top;padding-left:37px;padding-top:28px;padding-right:34px;">
+					<table style="width:100%;">
+					 	<tr>
+					 		<td style="vertical-align: top;width:100%;">
+					 			<div>
+							 			<div>
+											<div><span class="icon icon-warnevt"></span></div>
+											<div style="float:left;"><span class="title-main">告警事件</span><br><span class="font-style title-sub">当前AWS实例发生的有关告警</span></div>
+											<div style='float:right;'>
+												<table id='evt-list-header' class="table-row"><tr><td class="font-style" typeId="all">全部</td><td class="evt-current" typeId="err">紧急</td><td class="font-style" typeId="warn">重要</td><td class="font-style" typeId="notify">通知</td></tr></table>
+											</div>
+											<div style="clear: both;"></div>
+										</div>
+										<div style="margin-top:15px;padding-left:20px;height:180px;">
+												<table id='evt-list' class='evt-tb-info' style="width:100%; border-collapse: collapse;table-layout: fixed;">
+												</table>
+										</div>
+								</div>
+					 		</td>
+					 		<td></td>
+					 		<td style="width:100%;vertical-align: top;"></td>
+					 	</tr>
+	 				 	<tr style='height:20px;'></tr>
+					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-onlineuser"></span></div>
+									<div style="float:left;"><span class="title-main">账户冻结</span><br><span class="font-style title-sub">回放当前AWS实例冻结账户的情况</span></div>
+									<div style='float:right;'>
+										<table id='table-SecurityRisk.accountLocked-header' class="table-row"><tr><td slaMetric='SecurityRisk.accountLocked' slaDimension='m' class="chart-current">24小时</td><td slaMetric='SecurityRisk.accountLocked' slaDimension='h'  class="font-style">15天</td><td slaMetric='SecurityRisk.accountLocked' slaDimension='d'  class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_SecurityRisk.accountLocked" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+					 	<tr style='height:20px;'></tr>
+					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-comm"></span></div>
+									<div style="float:left;"><span class="title-main">越权访问</span><br><span class="font-style title-sub">回放当前AWS实例拦截越权访问的情况</span></div>
+									<div style='float:right;'>
+										<table id='table-SecurityRisk.unauthorizedAccess-header' class="table-row"><tr><td slaMetric='SecurityRisk.unauthorizedAccess' slaDimension='m' class="chart-current">24小时</td><td  slaMetric='SecurityRisk.unauthorizedAccess' slaDimension='h'  class="font-style">15天</td><td  slaMetric='SecurityRisk.unauthorizedAccess' slaDimension='d'  class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_SecurityRisk.unauthorizedAccess" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+					</table>
+		</td></tr></table>
+	<#sid>
+	<input type=hidden name=cmd>
+	</body>
+</html>

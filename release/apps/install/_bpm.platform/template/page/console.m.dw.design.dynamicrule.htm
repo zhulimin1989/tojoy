@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 等于 = "<I18N#等于>";
+			var 不等于 = "<I18N#不等于>";
+			var 大于 = "<I18N#大于>";
+			var 大于等于 = "<I18N#大于等于>";
+			var 小于 = "<I18N#小于>";
+			var 小于等于 = "<I18N#小于等于>";
+			var 包含 = "<I18N#包含>";
+			var 不包含 = "<I18N#不包含>";
+			var 通过公式显示一个值 = "<I18N#通过公式显示一个值>";
+			var 通过显示一个值 = "<I18N#通过显示一个值>";
+			var 转换为图标 = "<I18N#转换为图标>";
+			var 显示其他字段的值 = "<I18N#显示其他字段的值>";
+			var 显示原字段值 = "<I18N#显示原字段值>";
+			var 公式不允许为空 = "<I18N#公式不允许为空>";
+			var 语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 图标代码不允许为空 = "<I18N#图标代码不允许为空>";
+			var 第 = "<I18N#第>";
+			var 条规则 = "<I18N#条规则>";
+			var 个结果 = "<I18N#个结果>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除此规则 = "<I18N#确定要删除此规则>";
+			var 删除此规则 = "<I18N#删除此规则>";
+			var 添加一个条件 = "<I18N#添加一个条件>";
+			var 如果 = "<I18N#如果>";
+			var 添加一个结果 = "<I18N#添加一个结果>";
+			var 那么 = "<I18N#那么>";
+			var 更改外观 = "<I18N#更改外观>";
+			var 确定 = "<I18N#确定>";
+			var 影响此行 = "<I18N#影响此行>";
+			var 此行 = "<I18N#此行>";
+			var 影响此行的列 = "<I18N#影响此行的列>";
+			var 隐藏选择框 = "<I18N#隐藏选择框>";
+			var 公式 = "<I18N#公式>";
+			var 输入一个查询结果只有唯一一个数据的语句  = "<I18N#输入一个查询结果只有唯一一个数据的语句 >";
+			var 图片预览效果如果显示不正确请检查是否符合库代码格式或是否存在库中 = "<I18N#图片预览效果如果显示不正确请检查是否符合库代码格式或是否存在库中>";
+			var 请选择一个库的图标代码  = "<I18N#请选择一个库的图标代码 >";
+			var 配置外观 = "<I18N#配置外观>";
+			var 输入一个值 = "<I18N#输入一个值>";
+			var 列表 = "<I18N#列表>";
+			var 编辑 = "<I18N#编辑>";
+			var JavaScript脚本不允许为空 = "<I18N#JavaScript脚本不允许为空>";
+			var 编写JavaScript脚本需要返回boolean类型的值 = "<I18N#编写JavaScript脚本需要返回boolean类型的值>";
+			var 例如 = "<I18N#例如>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 如果判断空请输入空 = "<I18N#如果判断空请输入空>";
+
+		</script>
+	<title></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.datagrid.dynamicrule.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+	<script type='text/javascript' src='../commons/js/public.js'></script>
+	<style>
+		body{
+			width: calc(100% - 2px);
+		}
+		 select {
+				border: 1px solid #d2d2d2;
+				border-top: 1px solid silver;
+				padding: 2px 4px;
+				width: 180px;
+				background-color: #FFFFFF;
+				width: 146px;
+				height: 25px;
+				padding-left: 5px;
+				vertical-align: middle;
+				-webkit-border-radius: 1px;
+				-moz-border-radius: 1px;
+				-o-border-radius: 1px;
+				border-radius: 1px;
+		}
+		.colorSelect{
+			position: absolute;
+			width: 195px;
+			padding: 6px 7px 15px 7px;
+			border-radius: 3px;
+			border: 1px solid #f1f1f1;
+			background-color: #fff;
+			height: 95px;
+			z-index: 325;
+			display:none;
+		}
+		.colorSelect .colorBlock{
+			float: left;
+			margin-left: 14px;
+			position: relative;
+			width: 16px;
+			height: 16px;
+			margin-top: 14px;
+			border-radius: 3px;
+			overflow: visible;
+			cursor: pointer;
+		}
+		.colorSelect .colorBlock .mbar{
+			width: 26px;
+			padding: 2px 2px 4px;
+			height: 244px;
+			overflow: hidden;
+			background-color: #fff;
+			border: 1px solid #f1f1f1;
+			border-radius: 3px;
+			position: absolute;
+			bottom: -7px;
+			left: -8px;
+			display:none;
+		}
+		.colorSelect .mbarc{
+			position:absolute;
+			top:1px;
+		}
+		.colorSelect .colorBlock .members{
+			width: 16px;
+			height: 16px;
+			border-radius: 3px;
+			margin-left: 5px;
+			margin-right: 5px;
+			margin-top: 6px;
+			cursor: pointer;
+		}
+		.colorSelect .colorBlock .members:hover {
+			transform: scale(1.1, 1.1);
+		}
+		#color-mask{
+			position:fixed;
+			top: 0;
+			left:0;
+			width:99%;
+			height:99%;
+			z-index: 315;
+			display:none;
+		}
+		@keyframes colorHeight {
+			0% {
+				height: 24px;
+			}
+			100% {
+				height: 244px;
+			}
+		}
+		@keyframes colorHeight2 {
+			0% {
+				top: -218px;
+			}
+			100% {
+				top: 1px;
+			}
+		}
+
+
+		#di_content{
+			padding:5px;
+			overflow: auto;
+			height:100%;
+			user-select: none;
+			box-sizing: border-box;
+		}
+		.choose_icons{
+			display: inline-block;
+			margin: 13px;
+			text-align: center;
+			cursor: pointer;
+			width: 65px;
+		}
+		.choose_icons:hover .choose_icon{
+			color:#2196F3;
+			transform: scale(1.2,1.2);
+		}
+		.choose_icons:hover .choose_title{
+			font-weight: bolder;
+		}
+		.choose_icon{
+			font-size: 29px;
+		}
+		.choose_title{
+			margin-top: 8px;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			word-break: keep-all;
+		}
+
+		.awsui-iconfont{
+			user-select: none;
+		}
+		.ruleremove{
+			user-select: none;
+			cursor: pointer;
+			color: red;
+			display:none;
+			float: right;
+		}
+		[name=if_table],[name=then_table] {
+			width:100%;
+		}
+		.dynamicRule_if{
+			padding: 5px 9px 5px 10px;
+		}
+		.dynamicRule_then{
+			padding: 0px 9px 9px 10px;
+		}
+		.if_title,.then_title{
+			padding: 5px;
+		}
+		 [name=dynamicRule]:first-child{
+			 border-top: 1px solid #e4e4e4;
+		 }
+		[name=dynamicRule]{
+			border-bottom: 1px solid #e4e4e4;
+			position:relative;
+		}
+
+		 [name=dynamicRule]:hover{
+			 background-color: #e3fbff52;
+		 }
+		[name=dynamicRule] input[type=text]{
+			width:100%;
+			box-sizing: border-box;
+		}
+		div[name=then_check_span] label{
+			user-select: none;
+		}
+		.ruleDel{
+			position: absolute;
+			top: 9px;
+			right: 3px;
+			cursor: pointer;
+			font-size: 18px;
+			border-radius: 2px;
+			display: none;
+			color:red;
+		}
+
+		.ruleadd{
+			user-select: none;
+			cursor : pointer;
+			margin-right: 3px;
+			font-size: 14px;
+		}
+		.ruleadd .awsui-iconfont{
+			color:#4197f3;
+			font-size: 13.5px;
+		}
+		.handleTable{
+			border:0;
+			margin:0;
+			border-collapse:collapse;
+			border-spacing:0;
+			width:100%;
+		}
+		.handleTable td{padding:0;}
+		.centerSelect{
+			width : 164px;
+		}
+		.addrule{
+			margin-top: 4px;
+			margin-left: 12px;
+		}
+		.chooseIcon{
+			padding: 3px 0px;
+			position: absolute;
+
+			right: 2px;
+			color: #2196F3;
+			cursor: pointer;
+			font-size: 21px;
+		}
+		.preview{
+			padding: 3px 0px;
+			position: absolute;
+
+			left: 0px;
+			cursor: pointer;
+			font-size: 21px;
+		}
+		 .awsui-at {
+			 color: rgb(0, 136, 0);
+		 }
+		.iconInput {
+			margin-left: 23px;
+			width: calc(100% - 27px) !important;
+		}
+		 .ruleEdit{
+			 user-select: none;
+			 cursor : pointer;
+			 padding-right: 8px;
+			 font-size: 14px;
+		 }
+		 .ruleEditi{
+			 color:#2196f3;
+		 }
+		 .ruleListi{
+			 color:#2196f3;
+		 }
+		textarea[name=if_text]{
+			width: 100%;
+			height: 90px;
+			background: white;
+		}
+		.dynamicRuleContent-toolbar{
+			height:45px;
+			line-height:45px;
+			width:100%;
+
+		}
+		.dynamicRuleContent-items{
+			overflow-y: auto;
+			overflow-x: hidden;
+		}
+		.ruleindex{
+			/*position: absolute;*/
+			top: 13px;
+			left: 0px;
+			font-size: 12px;
+			color:#888888;
+			width: 15px;
+			/* height: 15px; */
+			/* line-height: 15px; */
+			text-align: center;
+ 		}
+
+		 .propertiesMask {
+			 position: absolute;
+			 top: 0px;
+			 left: 0px;
+			 height: 100%;
+			 width: 100%;
+			 background-color: #fff;
+			 z-index: 789;
+			 user-select: none;
+		 }
+		 .propertiesMask .loadingContent {
+			 position: absolute;
+			 top: 45%;
+			 left: 47%;
+		 }
+		 .propertiesMask .loadingContent img {
+			 width: 60px;
+		 }
+		.CodeMirror-code{
+			text-align: left !important;
+		}
+		.ruleremove{
+			display: none;
+		}
+
+	</style>
+	<script type="text/javascript">
+		var dynamicrule = "<#dynamicrule>";
+		var dwViewId = "<#dwViewId>";
+		var boId = "<#boId>";
+	</script>
+</head>
+<body>
+<div id="propertiesMaker" class="propertiesMask"><div class="loadingContent"><img src="../commons/img/waiting.gif"></div></div>
+	<div style="overflow:hidden;" id="dynamicRuleContent"  name="seriesDiv">
+		 <div class="dynamicRuleContent-toolbar">
+			 <a href="#rulebottom" style="padding-left: 10px;">
+				 <span style="color: #4197f3" onclick="DWDynamicRule.createRule()"><span class="awsui-iconfont" style="font-size: 12px;margin-right: 2px;">&#xe623;</span><span>添加</span></span>
+				 <!--<button type="button" class="awsui-btn awsui-btn-green addrule"  onclick="DWDynamicRule.createRule()"><I18N#添加规则></button>-->
+			 </a>
+		 </div>
+		<div id="dynamicRuleContent-items" class="dynamicRuleContent-items">
+			<a name="rulebottom" id="rulebottom"></a>
+		</div>
+
+	</div>
+	<div id="dynamicRule_icons_dg"    style="width:600px;display:none" title='<I18N#选择图标>'  style="display:none;" >
+		<div  id='di_content'></div>
+	</div>
+	<div id="dynamicRule_changeShow"    style="width:600px;display:none" title='<I18N#外观>'  style="display:none;" >
+		<div  id='ds_content'>
+			<table width="100%">
+				<tr>
+					<td><I18N#背景色></td>
+					<td style="text-align: right;">
+						<input class="awsui-input" id="dynamicRule_bgColor" type="text" autocomplete="off"/>
+					</td>
+				</tr>
+				<tr>
+					<td><I18N#字体颜色></td>
+					<td style="text-align: right;">
+						<input class="awsui-input" id="dynamicRule_fontColor"type="text" autocomplete="off"/>
+					</td>
+				</tr>
+				<tr>
+					<td><I18N#字体大小></td>
+					<td style="text-align: right;">
+						<input class="awsui-input" id="dynamicRule_fontSize"  type="text"/>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div id="colorSelect" class="colorSelect"></div>
+	<input type="hidden" name="sid" id="sid" value='<#sid>'>
+	<input type="hidden" name="appId" id="appId" value='<#appId>'>
+</body>
+</html>

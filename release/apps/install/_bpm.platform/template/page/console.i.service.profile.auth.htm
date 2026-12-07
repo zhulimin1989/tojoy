@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title><#title></title>
+<style type="text/css">
+<!--
+.profile_icon {background-image: url("../aws_img/unknown.gif") !important;}
+.log_icon {background-image: url("../aws_img/warning.gif") !important;}
+-->
+</style>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<link rel="stylesheet" type="text/css" href="../aws_css/public.css" />
+<link rel="stylesheet" type="text/css" href="..../aws_js/wdatePicker/skin/WdatePicker.css"  />
+<script type="text/javascript" src="../aws_js/wdatePicker/WdatePicker.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript">
+	var sDate,eDate;
+	Ext.onReady(function() {
+		Ext.util.CSS.swapStyleSheet('theme', '../aws_js/extjs2/css/xtheme-gray.css');
+		Ext.QuickTips.init();
+		var viewport = new Ext.Viewport({
+			layout : 'border',
+			border : false,
+			items : [{
+					region:"north",
+					layout : 'fit',
+					collapsible: true,
+					//autoHeight: true,
+					height:60,
+					contentEl: 'north'
+				},{
+					region:"center",
+					layout : 'fit',
+					iconCls: 'profile_icon',
+					width:'50%',
+					autoScroll:true,
+					split:true,
+					contentEl: 'centerArea'
+				}
+			  ]
+		});
+		
+		sDate = new Ext.form.DateField({
+			renderTo :'sdateArea',
+			format :'Y-m-d',
+			<#sDate>
+			listeners:{
+				change:function(v){
+							if(!Ext.isEmpty(eDate.getValue()) && Date.parse(v.getValue()) > Date.parse(eDate.getValue())){
+								Ext.MessageBox.alert('校验不通过','开始日期不能大于结束日期,本次更改不生效!');
+								return;
+							}
+							
+							var updateNode = "{id:" + <#profileId> + ",beginDate:'" + (Ext.isEmpty(v.getValue()) ? "":v.getValue().format('Y-m-d')) +"'}";
+							ajaxUpdateNode(updateNode);
+				   		}
+			}
+			});
+		eDate = new Ext.form.DateField({
+			renderTo:'edateArea',
+			format :'Y-m-d',
+			<#eDate>
+			listeners:{
+				change:function(v){
+							if(!Ext.isEmpty(sDate.getValue()) && Date.parse(sDate.getValue()) > Date.parse(v.getValue())){
+								Ext.MessageBox.alert('校验不通过','开始日期不能大于结束日期,本次更改不生效!');
+								return;
+							}
+							var updateNode = "{id:" + <#profileId> + ",endDate:'" + (Ext.isEmpty(v.getValue()) ? "":v.getValue().format('Y-m-d')) +"'}";
+							ajaxUpdateNode(updateNode);
+				   		}
+			}
+		});
+	});
+	function selectList(id){
+		if(id.indexOf("_")==0){
+			var q = Ext.query("input[id$='" + id + "']");
+			for(var i =0;i<q.length;i++){
+				if(!q[i].disabled){
+					q[i].checked = !q[i].checked;
+				}
+			}
+		}else if(id.lastIndexOf("_")==(id.length -1)){
+			var q = Ext.query("input[id^='" + id + "']");
+			for(var i =0;i<q.length;i++){
+				if(!q[i].disabled){
+					q[i].checked = !q[i].checked;
+				}
+			}
+		}
+		ajaxUpdateSelect();
+	}
+	function ajaxUpdateSelect(){
+		var all = Ext.query("input:checked");
+		var content = "";
+		for(var i=0;i<all.length;i++){
+			if(all[i].id.indexOf("ext-comp")!=0){
+				content = content + all[i].id + ",";
+			}
+		}
+		ajaxUpdateNode("{id:" + <#profileId> + ",profileContent:'" + content +"'}");
+		return;
+	}
+	
+	function ajaxUpdateNode(updateNode){
+		Ext.Ajax.request({
+				url: '../ajax',
+				method :'POST',
+				params: {
+					sid : '<#sid>',
+					cmd : 'CONSOLE_I_SERVICE_PROFILE_REMOVE',
+					updateNode:updateNode
+				},//end params
+				failure:function(response,options){
+					alert('保存失败:' + response.responseText);
+					return false;
+				},//end failure block    
+				success:function(response,options){
+					if(response.responseText.indexOf('OK')==0){	
+						return true;
+					}else{		
+						alert('保存失败，可能授权项过多，建议去掉无效授权');
+						return false;
+					}
+				}//end success block                                     			  
+			});
+	}
+</script>
+</head>
+<body>
+<form action="./message.wf" method=post name=frmMain>
+<table id = "north" width='100%' border='0' cellpadding='0' cellspacing='0'
+	bordercolorlight='#FFFFFF' bordercolordark='#cccccc' style = "position:fixed;">
+	<tr>
+		<td width=210 rowspan=2 align=center><img
+			src="../apps/_bpm.platform/img/integration/cone.gif"></td>
+		<td height=27px align=center>策略唯一标识：</td>
+		<td style="padding-left: 6px"><b><#uuid></b></td>
+	</tr>
+	<tr>
+		<td width=92px align=center>策略有效日期：</td>
+		<td height=33px>
+		<table border=0 cellspacing=0 cellpadding=0 width=100%>
+			<tr>
+				<td align=center width=33px>从：</td>
+				<td width=100px id="sdateArea"></td>
+				<td width=28px>到：</td>
+				<td width=100px id="edateArea"></td>
+				<td>*-不设置表示永久有效</td>
+			</tr>
+		</table>
+		</td>
+	</tr>
+</table>
+<div id="centerArea">
+<div id=policyZone> 
+<table border='1' cellpadding='0' cellspacing='0' width = "100%" 
+	bordercolorlight='#FFFFFF' bordercolordark='#cccccc'>
+	<#profileSetting>
+</table>
+</div>
+</div>
+<input type=hidden name=sid value='<#sid>'> <input type=hidden
+	name=cmd> <input type=hidden name=id value='<#profileId>'>
+</form>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<!--jQuery及JSON-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/json.js'></script>
+		<!--属性页公共样式-->
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+		<!--页面元素样式及插件-->
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+		<!--公共插件-->
+		<script type="text/javascript">
+			var 取消关注 = "<I18N#取消关注>";
+			var 关注中 = "<I18N#关注中>";
+			var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+			var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+			var 检测用户时 = "<I18N#检测用户时>";
+			var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+			var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+			var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+			var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+		</script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+		<!--属性页工具类-->
+		<script type="text/javascript">
+			var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+			var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+			var 不允许出现 = "<I18N#不允许出现>";
+			var 字符 = "<I18N#字符>";
+			var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+			var 不是一个数值 = "<I18N#不是一个数值>";
+			var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+			var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+			var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+			var 流程名称 = "<I18N#流程名称>";
+			var 流程管理员 = "<I18N#流程管理员>";
+			var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+			var 短信催办模板 = "<I18N#短信催办模板>";
+			var 不允许含有引号 = "<I18N#不允许含有引号>";
+			var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+			var 重试间隔 = "<I18N#重试间隔>";
+			var 必须为正整数 = "<I18N#必须为正整数>";
+			var 节点名称 = "<I18N#节点名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 节点序号 = "<I18N#节点序号>";
+			var 应为正整数 = "<I18N#应为正整数>";
+			var 办理按钮名称 = "<I18N#办理按钮名称>";
+			var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+			var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+			var 任务完成率 = "<I18N#任务完成率>";
+			var 打印次数限制 = "<I18N#打印次数限制>";
+			var 格式不正确 = "<I18N#格式不正确>";
+			var 不限制请输入 = "<I18N#不限制请输入>";
+			var 知识目录 = "<I18N#知识目录>";
+			var 知识名称 = "<I18N#知识名称>";
+			var 知识创建人 = "<I18N#知识创建人>";
+			var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+			var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+			var 部门层级 = "<I18N#部门层级>";
+			var 请选择 = "<I18N#请选择>";
+			var 业务参数 = "<I18N#业务参数>";
+			var AT公式 = "<I18N#AT公式>";
+			var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+			var 描述 = "<I18N#描述>";
+			var 开发商 = "<I18N#开发商>";
+			var 版本号 = "<I18N#版本号>";
+			var 请选择事件类型 = "<I18N#请选择事件类型>";
+			var 请选择一个类 = "<I18N#请选择一个类>";
+			var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.properties.common.js"></script>
+		<!--其余业务相关-->
+		<title><#title></title>
+	</head>
+	<body>
+		<form id= "frmMain" name= "frmMain" action= "./w">
+			<#sid>
+			<input id= "propertyType" name= "propertyType" type= "hidden" value="<#propertyType>"/>
+			<input id= "operateType" name= "operateType" type= "hidden" value="<#operateType>"/>
+			<input id= "processDefId" name= "processDefId" type= "hidden" value="<#processDefId>"/>
+			<input id= "elementId" name= "elementId" type= "hidden" value="<#elementId>"/>
+			<input id= "appId" name= "appId" type= "hidden" value="<#appId>"/>
+			<input id= "processVersion" name= "processVersion" type= "hidden" value="<#processVersion>"/>
+			<input type= "hidden" name= "cmd" id= "cmd"/>
+			<input type='hidden' name='incomingGatewayType' id='incomingGatewayType' value='<#incomingGatewayType>'>
+			<input type='hidden' name='branchGatewayType' id='branchGatewayType' value='<#branchGatewayType>'>
+		</form>
+		<#toolbar-extendAttr>
+			<script>
+				$("#toolbar-extendAttr").show();
+			</script>
+	</body>
+</html>

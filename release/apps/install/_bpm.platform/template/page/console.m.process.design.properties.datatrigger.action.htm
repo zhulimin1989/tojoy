@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<!--<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>-->
+	<link type='text/css' rel='stylesheet' href="../commons/css/awsui.css">
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/uuid.js'></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.tools.js"></script>
+	<!--数据触发器Tab-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.datatrigger.action.css'/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.properties.datatrigger.action.js?v=213123123"></script>
+	<script>
+		var processDefId = "<#processDefId>";
+		var actionId = "<#actionId>";
+		var actionType = "<#actionType>";
+		var index = "<#index>";
+		var pageFlag = "<#pageFlag>";
+		var boDefIds = "<#boDefIds>";
+		var boDefIds_noSubBo = "<#boDefIds_noSubBo>";
+		var messageType_disableMail = "<#messageType_disableMail>";
+		var messageType_disableSMS = "<#messageType_disableSMS>";
+		var messageType_disableWechat = "<#messageType_disableWechat>";
+		var messageType_disableDingDing = "<#messageType_disableDingDing>";
+		var messageType_disableFeishu = "<#messageType_disableFeishu>";
+		var currentBOItemData = <#currentBOItemData>;
+		var appId = "<#appId>";
+
+	</script>
+</head>
+<div style="padding:15px;height:90%;overflow-y: auto;overflow-x: hidden;">
+	<!--修改当前表单对话框start-->
+	<div id="dataTrigger_updateCurrentForm" class="awsui-hide ContentHeight" sidebar-title="修改当前表单">
+		<div class="dlg_content">
+			<div class="addFormField" id="addFormFieldBtn" style="display: none;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加字段</div>
+			<div class="fieldremark"><div class="fieldremark_left" style="width: 51%">字段</div><div class="fieldremark_right">值</div></div>
+			<div class="formFieldItems"></div>
+			<div id="updateCurrentFormNoData" class="awsui-message-page" style="height: 90%;display: none">
+				<div class="content">
+					<span class="icon" message-type="no_data"  width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无数据</span>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<!--修改当前表单对话框end-->
+
+	<!--新增数据对话框start-->
+	<div id="dataTrigger_addNewData" class="awsui-hide ContentHeight" sidebar-title="新增数据">
+		<div id="addNewDataContent" class="dlg_content">
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">目标表单</div>
+					<div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5 awsui-form-parent">
+						<select id="addNewData_input"></select>
+						<input type="hidden" id="targetBODefId_cr_hidden" value=""/>
+					</div>
+					<div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5 awsui-form-parent">
+						<div class="awsui-col-xs-6 awsui-col-sm-6 awsui-col-md-6 awsui-col-lg-6" style="text-align: right;">
+							<input class="awsui-radio" name="createInsType" id="createNewInstance" value="createNewInstance" type="radio"/>
+							<label class="awsui-radio-label" for="createNewInstance">同步创建新实例</label>
+						</div>
+						<div class="awsui-col-xs-6 awsui-col-sm-6 awsui-col-md-6 awsui-col-lg-6" style="text-align: center;">
+							<input class="awsui-radio" name="createInsType" id="addInExistingInstance" value="addInExistingInstance" type="radio"/>
+							<label class="awsui-radio-label" for="addInExistingInstance">在已有实例新增</label>
+						</div>
+					</div>
+				</div>
+				<div class="awsui-row" id="processCreater">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">实例选项</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<div class="awsui-col-xs-4 awsui-col-sm-4 awsui-col-md-4 awsui-col-lg-4" style="">
+							<input class="awsui-radio" name="creater" id="isMyself" value="0" type="radio"/>
+							<label class="awsui-radio-label" for="isMyself">发起人是自己</label>
+						</div>
+						<div class="awsui-col-xs-3 awsui-col-sm-3 awsui-col-md-3 awsui-col-lg-3" style="text-align: left;">
+							<input class="awsui-radio" name="creater" id="isDesignatedaccount" value="1" type="radio"/>
+							<label class="awsui-radio-label" for="isDesignatedaccount">指定账户</label>
+						</div>
+						<div class="awsui-col-xs-5 awsui-col-sm-5 awsui-col-md-5 awsui-col-lg-5">
+							<span class="required"><input type="text" id="addnewdata_creater_address" class="awsui-input " style="width:200px;display:none;"/></span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div id="addInstanceCondition_createData" style="margin-top: 30px;display: none;">
+				<div class="add_new_data_p">
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" style="width:100px;">
+							<div class="addFormField" onclick="addInstance();" style="padding-left: 0px;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加过滤条件</div>
+						</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<p class="trigger_txt">符合以下条件的表单实例,该表单各BO表的BINDID数据范围</p>
+						</div>
+					</div>
+				</div>
+				<div class="fieldremark" id="existins"><div class="fieldremark_left">字段</div><div class="fieldremark_right">值</div></div>
+				<div class="create_instance_container"></div>
+			</div>
+			<div class="fieldremark" id="createins"><div class="fieldremark_left">字段</div><div class="fieldremark_right">值</div></div>
+			<div class="bo_fields_container" style=""></div>
+			<div id="addNewDataNoData" class="awsui-message-page" style="height: 80%;display: none">
+				<div class="content">
+					<span class="icon" message-type="no_data"  width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无数据</span>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<!--新增数据对话框end-->
+
+	<!--修改数据对话框start-->
+	<div id="dataTrigger_updateData" class="awsui-hide ContentHeight" sidebar-title="修改数据">
+		<div id="updateDataContent" class="dlg_content">
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">目标表单</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<select id="updateData_input"></select>
+					</div>
+				</div>
+			</div>
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" style="width:82px;">
+						<div class="addFormField" id="addBOBtn_updateData" style="padding-left: 0px;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加BO表</div>
+						<ul id="addBOBtnMenu_updateData" class="awsui-menu"></ul>
+					</div>
+					<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+						<p class="trigger_txt">以下默认根据表单数据给出相关BO表，可自定义增删</p>
+					</div>
+				</div>
+			</div>
+			<div class="fieldremark"><div class="fieldremark_left">字段</div><div class="fieldremark_right">值</div></div>
+			<div class="update_bo_fields_container"></div>
+			<div id="updateDataNoData" class="awsui-message-page" style="height: 80%;display: none">
+				<div class="content">
+					<span class="icon" message-type="no_data"  width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无数据</span>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<!--修改数据对话框end-->
+
+	<!--删除数据对话框start-->
+	<div id="dataTrigger_deleteData" class="awsui-hide ContentHeight" sidebar-title="删除数据">
+		<div id="deleteDataContent" class="dlg_content">
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">目标表单</div>
+					<div class="awsui-col-xs-6 awsui-col-sm-6 awsui-col-md-6 awsui-col-lg-6" style="padding-right: 35px;">
+						<select id="deleteData_input"></select>
+						<input type="hidden" id="targetBODefId_hidden" value=""/>
+					</div>
+					<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2">
+						<input class="awsui-radio" name="radioGroup" id="instanceCk" value="instanceCk" type="radio" >
+						<label class="awsui-radio-label" for="instanceCk">表单实例数据</label>
+					</div>
+					<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2">
+						<input class="awsui-radio" name="radioGroup" id="conditionCk" value="conditionCk" type="radio" >
+						<label class="awsui-radio-label" for="conditionCk">符合条件的记录</label>
+					</div>
+				</div>
+			</div>
+			<div id="addInstanceTools" style="display:none;" >
+				<div class="add_new_data_p">
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" style="width:100px;">
+							<div class="addFormField" onclick="addInstance();" style="padding-left: 0px;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加过滤条件</div>
+						</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<p class="trigger_txt">符合以下条件的表单实例相关记录将被删除，即该表单各BO表的BINDID数据范围</p>
+						</div>
+					</div>
+				</div>
+				<div class="fieldremark"><div class="fieldremark_left">字段</div><div class="fieldremark_right">值</div></div>
+				<div class="delete_instance_container"></div>
+			</div>
+			<div id="addBOTools" style="display:none;">
+				<div class="add_new_data_p">
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" style="width:82px;">
+							<div id="addBOBtn_deleteData" class="addFormField" style="padding-left: 0px;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加BO表</div>
+							<ul id="addBOBtnMenu_deleteData" class="awsui-menu"></ul>
+						</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<p class="trigger_txt">以下默认根据表单数据给出相关BO表，可自定义增删</p>
+						</div>
+					</div>
+				</div>
+				<div class="fieldremark"><div class="fieldremark_left">字段</div><div class="fieldremark_right">值</div></div>
+				<div class="delete_bo_fields_container"></div>
+			</div>
+			<div id="deleteDataNoData" class="awsui-message-page" style="height: 80%;display: none">
+				<div class="content">
+					<span class="icon" message-type="no_data"  width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无数据</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--删除数据对话框end-->
+
+	<!--新增/修改对话框start-->
+	<div id="dataTrigger_addOrUpdateData" class="awsui-hide ContentHeight" sidebar-title="修改/新增数据">
+		<div id="addOrUpdateDataContent" class="dlg_content">
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-1 awsui-col-sm-1 awsui-col-md-1 awsui-col-lg-1 awsui-text">目标表单</div>
+					<div class="awsui-col-xs-10 awsui-col-sm-10 awsui-col-md-10 awsui-col-lg-10 awsui-form-parent">
+						<select id="addOrUpdateData_input"></select>
+						<input type="hidden" id="targetBODefId_addOrUp_hidden" value=""/>
+					</div>
+				</div>
+			</div>
+			<div class="add_new_data_p">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text" style="width:82px;">
+						<div id="addBOBtn_addOrUpdateData" class="addFormField" style="padding-left: 0px;"><i class="addBtnIconFont awsui-iconfont">&#xe623;</i>添加BO表</div>
+						<ul id="addBOBtnMenu_addOrUpdateData" class="awsui-menu"></ul>
+					</div>
+					<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+						<p class="trigger_txt">以下默认根据表单数据给出相关BO表，可自定义增删</p>
+					</div>
+				</div>
+			</div>
+			<div class="addorupdate_bo_fields_container"></div>
+			<div id="addOrUpdateDataNoData" class="awsui-message-page" style="height: 80%;display: none">
+				<div class="content">
+					<span class="icon" message-type="no_data"  width="100" height="100"></span>
+					<span class="title"></span>
+					<span class="description">暂无数据</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--新增/修改对话框end-->
+
+	<!--发送通知对话框start-->
+	<div id="dataTrigger_sendNotice" class="awsui-hide" sidebar-title="发送通知">
+		<div id="sendNoticeContent" class="dlg_content">
+			<div id="dataTrigger-notifyPanel">
+				<div >
+					<input class="awsui-checkbox" id="dataTrigger_notifyMail" name="dataTrigger-messageType" value="mail"  type="checkbox" <#messageType_disableMail>>
+					<label class="awsui-checkbox-label" for="dataTrigger_notifyMail" <#messageType_disableTitleMail>><I18N#邮件></label>
+					<input class="awsui-checkbox" name="dataTrigger-messageType" id="dataTrigger_notifysms" value="message" type="checkbox" <#messageType_disableSMS>>
+					<label class="awsui-checkbox-label" for="dataTrigger_notifysms" <#messageType_disableTitleSMS>><I18N#短信></label>
+					<input class="awsui-checkbox" name="dataTrigger-messageType" id="dataTrigger_notifyWechat" value="enterpriseWechat" type="checkbox" <#messageType_disableWechat>>
+					<label class="awsui-checkbox-label" for="dataTrigger_notifyWechat" <#messageType_disableTitleWechat>><I18N#企业微信></label>
+					<input class="awsui-checkbox" name="dataTrigger-messageType" id="dataTrigger_notifydingTalk" value="dingTalk" type="checkbox" <#messageType_disableDingDing>>
+					<label class="awsui-checkbox-label" for="dataTrigger_notifydingTalk" <#messageType_disableTitleDingDing>><I18N#阿里钉钉></label>
+					<input class="awsui-checkbox" name="dataTrigger-messageType" id="dataTrigger_feishu" value="feishu" type="checkbox" <#messageType_disableFeishu>>
+					<label class="awsui-checkbox-label" for="dataTrigger_feishu" <#messageType_disableTitleFeishu>><I18N#飞书></label>
+					<div id="dataTrigger-notifyTpl" style="overflow:auto">
+						<#dataTrigger-notifyTplHtml>
+					</div>
+				</div>
+			</div>
+			<div class="dataTriggerDivider"></div>
+			<div class="awsui-container-fluid">
+				<div class="awsui-row">
+					<div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">接收对象 <span style="color:#dedede">(输入返回用户账号的@公式，多个用空格隔开)</span></div>
+				</div>
+				<div class="awsui-row">
+					<div class="awsui-col-xs-11 awsui-col-sm-11 awsui-col-md-11 awsui-col-lg-11 awsui-form-parent" style="width: 98%;">
+						<div class="required" id="dataTrigger_uids_user_div" style="width:100%"></div>
+					</div>
+				</div>
+				<div class="awsui-row awsui-hide" id="sendNotice_ContentRow">
+					<div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text">发送内容 <span style="color:#dedede">(适用于企业微信、阿里钉钉、飞书)</span></div>
+					<div class="awsui-col-xs-11 awsui-col-sm-11 awsui-col-md-11 awsui-col-lg-11 awsui-form-parent" style="width: 98%;">
+						<span style="width:100%;"><input id="sendContent" name="sendContent" class="awsui-input awsui-at"></input></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!--发送通知对话框end-->
+</div>
+<div class="dataTrigger_action_btns_container">
+	<button id="dataTrigger_action_canelBtn" onclick="canelActionEvent();" type="button" class="awsui-btn"  style="margin-right:30px;float:right;"><I18N#取消></button>
+	<button id="dataTrigger_action_saveAllData" onclick="saveActionData();" type="button" class="awsui-btn awsui-btn-blue" style="margin-right:20px;float:right;"><I18N#保存></button>
+</div>
+<div class="awsui-hide">
+	<input id="sid" name="sid" value=""/>
+	<input id="isProcess" name="isProcess" value="true">
+	<div id="sidebar_boArr"><#boArr></div>
+	<div id="actionSets"><#actionSets></div>
+	<div id="formsArr"><#formsArr></div>
+</div>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 单位名称不允许为空 = "<I18N#单位名称不允许为空>";
+			var 单位代码不允许为空 = "<I18N#单位代码不允许为空>";
+			var 单位名称不允许包含特殊符号不能包含 = "<I18N#单位名称不允许包含特殊符号不能包含>";
+			var 单位代码不允许包含特殊符号不能包含 = "<I18N#单位代码不允许包含特殊符号不能包含>";
+			var 单位类型不允许包含特殊符号不能包含 = "<I18N#单位类型不允许包含特殊符号不能包含>";
+			var 单位类型 = "<I18N#单位类型>";
+			var 单位描述 = "<I18N#单位描述>";
+			var 工作日历 = "<I18N#工作日历>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var language = "<#language>";
+			var 请选择 = "<I18N#请选择>";
+			var 扩展属性 = "<I18N#扩展属性>";
+			var 管理扩展属性 = "<I18N#管理扩展属性>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 不允许为空 = "<I18N#不允许为空>";
+		</script>
+<title><I18N#组织单元信息></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.company.form.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<script type="text/javascript">
+	var defaultValue = '<#defaultValue>';
+	var isComManager = '<#isComManager>';
+  $(document).ready(function(){
+     	if(isComManager!='true'){
+			$(".awsui-toolbar").hide();
+     		$(".awsui-toolbar").next().hide();
+		}
+
+		$("#accordion").accordion({active:0,autoHeight:true});
+		if(frmMain.companyId.value.length==0 ){
+			$(".awsui-toolbar").css({
+				display:"none"
+			});
+			// 隐藏fix的
+			$(".awsui-toolbar").next().hide();
+			$("#canlendar").css({
+				display:"none"
+			});
+		}
+		debugger;
+		var workcal = $('#workcanlendar').select2({
+		    multiple:false,
+		    width:'100%', 
+		    data:<#datas>});
+	  	$('#workcanlendar').val(defaultValue).trigger("change");
+		$("#workcanlendar_Tip").width($("input[name=companyNo]").width()+18);
+		$(window).on('resize', function(e) {
+			$("#workcanlendar_Tip").width($("input[name=companyNo]").width()+18);
+			$("#workcanlendar").next().css("width", $("#companyType").width() + 10);
+			$("#BeginDate,#EndDate").css("width", $("input#extend5").width() + 10);
+		});
+	  $("#workcanlendar").next().css("width", $("#companyType").width() + 10);
+	  try {
+		  if($("input#extend5").width() < 50){
+			  $("#BeginDate,#EndDate").css("width", 572);
+		  }else {
+			  $("#BeginDate,#EndDate").css("width", $("input#extend5").width()  + 10);
+		  }
+	  }catch (e) {
+		  
+	  }
+
+	});
+</script>
+</head>
+<body >
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed" style='position:fixed;'>
+		<span id="save" onClick="saveCompany();" type='button' class='awsui-btn' style='display:<#saveBtnDisplay>;margin-right:0px'><I18N#保存></span>
+	</div>
+	<table class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<fieldset>
+					<legend><I18N#常规信息></legend>
+					<table class="awsui-ux">
+						<colgroup>
+							<col class="awsui-ux-title" />
+							<col style="width: 50.0%;" />
+							<col class="awsui-ux-title" />
+							<col style="width: 50.0%;" />
+						</colgroup>
+						<tbody>
+						<tr>
+							<td class="awsui-ux-title"><I18N#单位名称></td>
+							<td colspan="3" class="required">
+								<#companyName>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><I18N#单位代码></td>
+							<td colspan="3" class="required">
+								<#companyNo>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><I18N#单位类型></td>
+							<td colspan="3">
+								<#companyType>
+							</td>
+						</tr>
+						<tr id='canlendar'>
+							<td class="awsui-ux-title"><I18N#工作日历></td>
+							<td colspan="3" height="28">
+								<#workcanlendar>
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><I18N#单位描述></td>
+							<td colspan="3">
+								<#companyDesc>
+							</td>
+						</tr>
+						<tr style="<#dateDisplay>">
+							<td class='awsui-ux-title'><I18N#创建日期></td>
+							<td><input id="CreateDate" name="CreateDate" readonly="readonly" class="txt awsui-datepicker" value="<#CreateDate>"/></td>
+							<td class='awsui-ux-title' ><I18N#更新日期></td>
+							<td><input id="UpdateDate" name="UpdateDate" readonly="readonly" class="txt awsui-datepicker" value="<#UpdateDate>"/></td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+
+		<td>
+			<fieldset>
+				<legend><I18N#标记>
+				<div id="orgExtend"></div>
+				</legend>
+				<table class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title'><#extend1Label></td>
+						<td ><#extend1></td>
+						<td class='awsui-ux-title'><#extend2Label></td>
+						<td ><#extend2></td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title'><#extend3Label></td>
+						<td ><#extend3></td>
+						<td class='awsui-ux-title'><#extend4Label></td>
+						<td ><#extend4></td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title'><#extend5Label></td>
+						<td ><#extend5></td>
+						<td class='awsui-ux-title'></td>
+						<td ></td>
+					</tr>
+				</table>
+			</fieldset>
+			<script>orgExtendParams.init({
+				target: $("#orgExtend"),
+				params : "<#orgExtendParams>"
+			})</script>
+		</td>
+		</tr>
+		<!--有效性相关属性-->
+		<#validity>
+		<tr style="display:none;">
+			<td>
+				<fieldset>
+					<legend><I18N#效果类型></legend>
+					<table class="awsui-ux">
+						<tr>
+
+							<td width="15%"><I18N#效果类型></td>
+							<td width="85%">
+								<#lookAndFeel>
+							</td>
+
+						</tr>
+						<tr>
+							<td>
+								<#preview>
+									<#sid>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=t1 value="">
+	<input type=hidden name=companyId value='<#companyId>'>
+	<input type=hidden name=openstyle value='<#openstyle>'>
+	</div>
+	</div>
+	<div id="displayArea"></div>
+</form>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>URL注册中心-注册URL</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/urlmanager.css"/>
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.url.create.page.js"></script>
+
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+  <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+    <tbody>
+      <tr>
+        <td colspan="2">&nbsp;</td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center" valign="middle" height="200"  width="100%"><table align=center border=0 cellpadding=0 cellspacing=0 width="90%">
+            <tr>
+              <td colspan="2" align="center" width="100%"><fieldset>
+                  <legend>基本信息</legend>
+                  <table width="90%" border="0" height="100%">
+                    <tr>
+                      <td width="9%" height="25" align="right" valign="middle" nowrap="nowrap">位  置:</td>
+                      <td width="91%" align="left"><span ><#location></span></td>
+                    </tr>
+                   <#uuidDisplay>
+                    <tr>
+                      <td height="25" align="right" valign="middle" nowrap="nowrap">页面名称(<font color="red">*</font>):</td>
+                      <td align="left"><input type="text"  name="urlName" id=urlName value='<#urlName>' class="awsui-input"></td>
+                    </tr>
+                    <tr>
+                      <td height="25" align="right" valign="middle" nowrap="nowrap">URL地址(<font color="red">*</font>):</td>
+                      <td align="left"><input type="text"  name="url" id=url value="<#url>" class="awsui-input" size=76 maxlength='200'></td>
+                    </tr>
+                  </table>
+                </fieldset></td>
+            </tr>
+            <tr>
+            <td colspan="2">&nbsp;</td>
+            </tr>
+            <tr>
+              <td><fieldset>
+                  <legend>运行</legend>
+                  <table width="90%" border="0" height="100%">
+                  	<tr>
+                      <td width="20%" height="25" align="right" valign="middle" nowrap="nowrap">状态:(<font color="red">*</font>):</td>
+                      <td  width="80%" align="left"><#status></td>
+                    </tr>
+                    <tr>
+                      <td height="25" align="right" valign="middle" nowrap="nowrap">处理方式(<font color="red">*</font>):</td>
+                      <td align="left"><#pageType></td>
+                    </tr>
+                  </table>
+                </fieldset></td>
+            </tr>
+          </table></td>
+      </tr>
+    </tbody>
+  </table>
+  <#sid>
+  <input type=hidden name=cmd value="">
+  <input type=hidden name=uuid id=uuid value="<#uuid>">
+  <input type=hidden name=groupUUID id=groupUUID value="<#groupUUID>">
+</form>
+</body>
+</html>

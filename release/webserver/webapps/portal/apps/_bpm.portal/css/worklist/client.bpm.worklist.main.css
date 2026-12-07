@@ -1,0 +1,569 @@
+@CHARSET "UTF-8";
+
+body {
+	margin: 0px;
+	padding: 0px;
+	/*-moz-user-select: none;
+	-webkit-user-select: none;*/
+}
+/**导航栏  */
+#navDiv {
+	width: 200px;
+}
+
+ul {
+	font-size: 14px;
+	list-style: none;
+}
+ul li {
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#lTask {
+	border-top: 1px solid #d5d5d5;
+}
+#navDiv ul li {
+	color: #666666;
+	padding-left: 15px;
+}
+.normal li {
+	border-bottom: 1px solid #d5d5d5;
+	line-height: 42px;
+}
+.ul-simple li {
+	line-height: 60px;
+}
+#navDiv ul li .nav-right {
+	/*float: right;*/
+	margin-right: 2px;
+	position: absolute;
+	right: 0px;
+}
+.nav-left {
+	float: left;
+}
+.normal .active {
+	background-color: #CEF2E6;
+	font-weight: bold;
+}
+.ul-simple .active {
+	background-color: #7C7777;
+	font-weight: bold;
+}
+
+a {
+	text-decoration: none;
+	color: black;
+	cursor: pointer;
+}
+li a {
+	color: #4183C4;
+}
+.awsui-menu li {
+	padding: 0px 26px 0px 26px;
+}
+
+a:hover, a:active {
+	text-decoration: none;
+}
+/*导航栏展开时  鼠标hover样式*/
+#navDiv .normal li:hover {
+	background-color: #F2FBF8;
+}
+/*导航栏收起时  鼠标hover样式*/
+#navDiv .ul-simple li:hover {
+	background-color: #8F8C8C;
+}
+/*li 导航栏隐藏时的样式*/
+.simple {
+	border: 0px;
+}
+/**导航栏 end */
+iframe {
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: hidden;
+	margin-left: 1px;
+}
+/** 待办任务气泡提示  */
+.operation {
+	display: inline-block;
+	margin: 0 2px 0 0px;
+	padding: 5px;
+	line-height: 10px;
+	text-align: center;
+	vertical-align: middle;
+	border-radius: 10px;
+	font-weight: normal;
+	color: white;
+	background-color: #df5555;
+	font-size: 10px;
+	min-width: 10px;
+	height: 10px;
+}
+.operation-simple {
+	line-height: 12px;
+	vertical-align: text-top;
+	font-weight: normal;
+	color: white;
+	font-size: 12px;
+	position: absolute;
+	right: 2px;
+	top: 2px;
+}
+
+/** 工具栏 标题  */
+.mainTitle {
+	width: 200px;
+	font-size: 18px;
+	font-weight: normal;
+	height: 40px;
+	text-align: center;
+}
+.mainTitle span {
+	margin-top: 8px;
+	max-width: 195px;
+	display: inline-block;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+/** 工具栏  搜索  */
+#searchDiv {
+	position: absolute;
+	right: 15px;
+}
+#searchTitle {
+	position: absolute;
+	top: 6px;
+	right: 0px;
+	background: url('../../../../commons/img/worklist/taskevent/search.png') no-repeat 0px 0px !important;
+}
+.searchMenu {
+	position: absolute;
+	top: 0px;
+	left: 5px;
+	background: url('../../../../commons/img/worklist/taskevent/search-menu.png') no-repeat 0px 0px !important;
+	float: left;
+	vertical-align: middle
+}
+#barTitle {
+	width: 410px;
+	padding-left: 30px;
+	/** 设置四角弧度
+	 -webkit-border-radius:36px;
+	 -moz-border-radius:36px;
+	 border-radius:36px; */
+}
+/*覆盖toolbar的样式，去除下边框*/
+.awsui-toolbar {
+	height: 32px;
+	font-size: 12px;
+	border: 0px solid #e0e0e0;
+	border-bottom: 0px solid #d5d5d5;
+	box-shadow: 0px 0px 0px #efefef;
+	background: #fefefe;
+	FILTER: progid:DXImageTransform.Microsoft.Gradient(gradientType=0,startColorStr=#ffffff,endColorStr=#fefefe);
+	background: -ms-linear-gradient(top, #fff, #fefefe);
+	background: -moz-linear-gradient(top,#fff,#fefefe);
+	background: -webkit-gradient(linear, 0% 0%, 0% 100%,from(#fff), to(#fefefe));
+	padding: 8px 10px 0px 10px;
+	border-top: 0px;
+	border-left: 0px;
+	border-right: 0px;
+}
+/*覆盖布局中上部分的样式，去除下边框*/
+.awsui-layout-head {
+	position: absolute;
+	height: 85px;
+	width: 100%;
+	border-bottom: 0px solid #d5d5d5;
+	border-collapse: collapse;
+}
+/** 搜素框 */
+#processSearchTable {
+	width: 445px;
+	position: relative;
+	background-color: white;
+	z-index: 20;
+	border: 1px solid #c5c5c5 !important;
+	box-shadow: 0px 2px 10px rgba(0, 0, 0, .2);
+	display: none;
+	padding-top: 10px;
+	padding-bottom: 10px;
+}
+#td-button {
+	text-align: right;
+	padding-right: 12px;
+}
+#tool {
+	float: left;
+	padding-left: 5px;
+}
+/*返回*/
+#taskReturnButton{
+	padding: 3px 13px;
+	position: absolute; 
+	top: 2px;
+	left:15px;
+}
+/*内容框-包含iframe*/
+#contentDiv {
+	overflow: hidden;
+}
+hr {
+	margin-top: 0px;
+	margin-right: 15px;
+	margin-left: 15px;
+	border: 1px solid #dddddd;
+}
+/*表格 表头栏*/
+#table-top {
+	margin-left: 15px;
+	margin-right: 15px;
+	border-bottom: 1px solid #dddddd;
+}
+#listDiv {
+	margin-left: 15px;
+	margin-right: 15px;
+	position: relative;
+	height: 500px;
+	overflow: auto;
+	-moz-user-select: text;
+	-webkit-user-select: text;
+}
+#headerDiv {
+	min-width: 900px;
+}
+.tdata {
+	vertical-align: middle;
+	cursor: pointer;
+}
+#dataForm {
+	display: none;
+	overflow:hidden;
+	position: absolute;
+}
+#dataList {
+	position: absolute;
+	width: 100%;
+}
+#contentDiv {
+	min-width: 660px;
+}
+/* 导航栏下的显示/隐藏按钮*/
+#left-toggle {
+	text-align: center;
+	padding-top: 10px;
+	position: absolute;
+	bottom: 6px;
+	width: 100%;
+	height: 32px;
+	cursor: pointer;
+	color: white;
+}
+
+/*表格下的分页栏*/
+#table-bottom {
+	margin-left: 15px;
+	margin-right: 15px;
+	margin-bottom: 2px;
+	height: 35px;
+	/*background-color: #ebebeb;*/
+	border-bottom: 1px solid #dddddd;
+	border-top: 1px solid #dddddd;
+	vertical-align: middle;
+}
+#Pagination {
+	float: left;
+	margin-top: 5px;
+}
+.report-navigation-time-interval {
+	left: -150px;
+}
+/*文字溢出*/
+.ellipsis {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#innerTable td {
+	border: solid #DBD4D4;
+	border-width: 0 0 1px 0;
+	white-space: nowrap;
+}
+#listDiv tr td, #listDiv tr th {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.listTable {
+	margin-top: 5px;
+	height: 40px;
+	line-height: 40px;
+	border-spacing: 0px;
+	width: 100%;
+	min-width: 750px;
+}
+
+.listToolbar {
+	height: 29px;
+	margin-left: 20px;
+	margin-right: 12px;
+	margin-top: 10px
+}
+/*表格   end */
+#more-contextmenu {
+	width: auto;
+	max-width: 800px;
+	display: block;
+}
+/*重写 表格 中的checkbox  */
+/*.awsui-checkbox-inner {
+ display: inline-block;
+ line-height: 1.428571429;
+ margin: 0px;
+ width: 16px;
+ height: 16px;
+ cursor: pointer;
+ border-color: #b3b3b3;
+ border-style: solid;
+ border-width: 1px;
+ -webkit-border-radius: 3px;
+ -moz-border-radius: 3px;
+ border-radius: 3px;
+ user-select: none;
+ vertical-align: middle;
+ }*/
+
+/** 新建按钮选择框*/
+#processMenu {
+	position: absolute;
+	top: 35px;
+	float: left;
+	background-color: white;
+	z-index: 2;
+	box-shadow: 0px 2px 10px rgba(0, 0, 0, .2);
+	width: 190px;
+}
+
+.content_layout_version_gorup {
+	/*float: left;
+	 overflow: auto;*/
+	border: 1px solid #C6C8CC;
+	margin: 5px 5px 10px;
+	padding-top: 10px;
+	padding-left: 2px;
+	-moz-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-webkit-box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+	-o-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-ms-box-shadow: inset 1px 10px 0 rgba(0, 0, 0, 0.2);
+	box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+	-moz-border-radius: 6px;
+	-webkit-border-radius: 6px;
+	-o-border-radius: 6px;
+	border-radius: 6px;
+}
+
+.content_layout_gorup {
+	/*float: left;
+	 overflow: auto;*/
+	border: 1px solid #C6C8CC;
+	margin: 5px 15px 10px 0;
+	padding: 2px;
+	-moz-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-webkit-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-o-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-ms-box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	box-shadow: 0 1px 10px 0 rgba(0, 0, 0, 0.2);
+	-moz-border-radius: 6px;
+	-webkit-border-radius: 6px;
+	-o-border-radius: 6px;
+	border-radius: 6px;
+}
+.owner {
+color: black !important;
+}
+.task-index {
+	font-weight: normal;
+	color: #000000;
+}
+.task-num {
+	width: 30px;
+	min-width: 30px;
+	max-width: 30px;
+}
+.task-check {
+	width: 30px;
+	min-width: 30px;
+	max-width: 30px;
+	padding: 0px;
+}
+/* 表格数据中第一行不显示上边框*/
+#tr0 .task {
+	border-top-width: 0px;
+}
+.task-owner {
+	width: 80px;
+	min-width: 80px;
+	max-width: 80px;
+}
+.task-title {
+	max-width: 600px;
+}
+.task-title .navBox {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.task-date {
+	width: 110px;
+	min-width: 110px;
+	max-width: 110px;
+}
+
+.task-read_no {
+	font-weight: bold;
+}
+.task-gg {
+	color: #3399FF;
+}
+/* 委托任务*/
+.task-wt {
+	color: #5BB75B;
+}
+.process-active {
+	/*background: #ccff8f;*/
+}
+.process-design {
+	/*background: #ffed80;*/
+}
+#tableData {
+	border-top-width: 0px;
+}
+/* 导航栏选项*/
+.navBox {
+	vertical-align: middle;
+}
+/**导航栏列表的图标 */
+.icon-20 {
+	width: 20px;
+	height: 20px;
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 5px;
+}
+.icon-16 {
+	width: 16px;
+	height: 16px;
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 5px;
+}
+.simple .icon-20, .icon-big {
+	width: 26px;
+	height: 26px;
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 5px;
+}
+/*导航栏展开时各任务选项按钮图标*/
+.normal li .icon-task {
+	background: url('../../img/worklist/nav-task.png') no-repeat 0px 0px !important;
+}
+
+.normal li .icon-task:before {
+	content: "" !important;
+}
+.normal li .icon-send {
+	background: url('../../img/worklist/nav-send.png') no-repeat 0px 0px !important;
+}
+.normal li .icon-history {
+	background: url('../../img/worklist/nav-history.png') no-repeat 0px 0px !important;
+}
+.normal li .icon-document {
+	background: url('../../img/worklist/nav-document.png') no-repeat 0px 0px !important;
+}
+/*导航栏展开时各任务选项按钮图标----end*/
+/*导航栏收起时各任务选项按钮图标*/
+.simple .icon-task {
+	background: url('../../img/worklist/nav-task-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-task:before {
+	content: "" !important;
+}
+
+.simple .icon-send {
+	background: url('../../img/worklist/nav-send-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-history {
+	background: url('../../img/worklist/nav-history-low.png') no-repeat 0px 0px !important;
+}
+
+.simple .icon-document {
+	background: url('../../img/worklist/bulb.png') no-repeat 0px 0px !important;
+}
+/*导航栏收起时各任务选项按钮图标---end*/
+/*导航栏收起按钮图标*/
+.icon-toggle {
+	background: url('../../../../commons/img/left2_32.png') no-repeat 0px 0px !important;
+}
+/*导航栏展开按钮图标*/
+.icon-toggle-low {
+	background: url('../../img/worklist/arrow-right.png') no-repeat 0px 0px !important;
+}
+/*导航栏报表选项图标*/
+.icon-bb {
+	background: url('../../img/worklist/nav-document.png') no-repeat 0px 0px !important;
+}
+/*导航栏选项图标*/
+.icon-nav {
+	background: url('../../../../commons/img/forward_16.png') no-repeat 0px 2px !important;
+}
+/*任务优先级-低*/
+.icon-priority0 {
+	background: url('../../../../commons/img/worklist/taskevent/task-priority0.png') no-repeat 0px 0px !important;
+}
+/*任务优先级-无*/
+.icon-priority1 {
+	background: url('../../../../commons/img/worklist/taskevent/task-priority1.png') no-repeat 0px 0px !important;
+}
+/*任务优先级-中*/
+.icon-priority2 {
+	background: url('../../../../commons/img/worklist/taskevent/task-priority2.png') no-repeat 0px 0px !important;
+}
+/*任务优先级-高*/
+.icon-priority3 {
+	background: url('../../../../commons/img/worklist/taskevent/task-priority3.png') no-repeat 0px 0px !important;
+}
+/*任务收回*/
+.icon-revoke {
+	background: url('../../../../commons/img/worklist/taskevent/task-undo.png') no-repeat 0px 0px !important;
+}
+/*流程跟踪*/
+.icon-track {
+	background: url('../../../../commons/img/worklist/taskevent/process-track.png') no-repeat 0px 0px !important;
+}
+/*流程撤销*/
+.icon-revocation {
+	background: url('../../../../commons/img/worklist/taskevent/process-undo.png') no-repeat 0px 0px !important;
+}
+.icon-lock {
+	background: url('../../../../commons/img/worklist/taskevent/lock.png') no-repeat 0px 0px !important;
+}
+/*任务催办-email*/
+.icon-email {
+	background: url('../../../../commons/img/worklist/taskevent/task-email.png') no-repeat 0px 0px !important;
+}
+/*任务催办-短信*/
+.icon-sms {
+	background: url('../../../../commons/img/worklist/taskevent/task-sms.png') no-repeat 0px 0px !important;
+}
+

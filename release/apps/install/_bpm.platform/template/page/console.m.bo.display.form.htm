@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<!--
+		<link rel="stylesheet" href=".../apps/_bpm.platform/css/model/console.m.bo.display.form.css">-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script>
+			var formulaLabelMap= parent.formulaLabelMap;
+			var boExpressKeywords= parent.boExpressKeywords;
+		</script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.display.form.js"></script>
+	</head>
+	<style type="text/css">
+		.awsui-textarea {
+			padding: 4px !important;
+		}
+		.awsui-textbox-u {
+			border: 1px solid #ccc;
+			color: #444;
+			height: 16px;
+			outline: none;
+			padding: 4px;
+			font-size: 13px;
+		}
+		td {
+			padding: 2px 0px;height: 27px;
+		}
+		.CodeMirror-lines {
+			padding: 3px 0px !important;
+		}
+	</style>
+	<script>
+		var componentName = "<#ui_title>";
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		try{
+			if(isReadOnlyAppAuth){
+				document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+			}
+		}catch(e){}
+
+		$(document).ready(function() {
+			var wid = $("#componentExtendCode").width() - 53;
+			$span = $("#orgsel").parent();
+			$span.css("width", wid);
+			$span.children("select").css("width", wid + 10);
+			$span.children("span").css("width", wid - 11);
+		});
+
+
+	</script>
+	<body>
+		<form action="./w" method=post name=frmMain id=frmMain>
+			<div style="width:100%; height:100px;display:none;" id="DisplayTable" ></div>
+			<table style="padding:5px 10px;width:100%; border:0px;table-layout:auto;" id="uiDeployTable" cellpadding="0" cellspacing="0">
+				<colgroup>
+					<col style="width:18%;"/>
+					<col style="width:32%;"/>
+					<col style="width:18%;"/>
+					<col style="width:32%;"/>
+				</colgroup>
+				<tbody>
+					<tr id='baseInfo'>
+						<td colspan=4>
+						<fieldset>
+							<legend style="margin-bottom: 5px;">
+								<I18N#基本属性>
+							</legend>
+						</fieldset></td>
+					</tr>
+					<tr id='prefix_tr' style="display: <#prefix_tr>;">
+						<td style="width:18%;"><I18N#前缀></td>
+						<td style="width:32%;">
+						  <input id='prefix' class="awsui-input" value="<#prefix>"/>
+						</td>
+						<td style="width:18%;padding-left: 5px;"><I18N#后缀></td>
+						<td style="width:32%;">
+						  <input id='suffix' class="awsui-input" value="<#suffix>"/>
+						</td>
+					</tr>
+					<tr>
+						<td style="width:18%;"><I18N#查询列宽></td>
+						<td style="width:82%;" colspan="3">
+						    <div style="width:99.5%;height:27px;line-height:27px; border: 1px solid #d2d2d2;">
+						        <span class="required"><input type='text' class='txt' name='columnWidth' style="width:355px;border: transparent;line-height: 13px;margin-top:0px;" <#columnWidthDisabled> maxlength='3' value='<#columnWidthValue>'></span>
+                                <span style="float:right;padding-right: 3px;"><I18N#像素>(px)</span>
+						    </div>
+                        </td>
+					</tr>
+					<tr style="display:<#isDisplayRule>">
+						<td style="width:18%;"><span title="<I18N#该显示规则仅在字段只读时有效>"><I18N#显示规则></span></td>
+						<td style="width:82%" colspan="3">
+							<table border="0" cellspacing="0" cellpadding="0" width="100%"><!--该布局后期增加映射的时候可调整-->
+								<tbody>
+									<tr>
+										<td style="width:60px;" nowrap="nowrap"><I18N#组织映射></td>
+										<td><select style="width: 100%;height: 28px;"  class="awsui-select" id="orgsel">
+			                                <option value=""><I18N#请选择></option>
+			                                <option value="user"><I18N#人员></option>
+			                                <option value="role"><I18N#角色岗位></option>
+			                                <option value="team"><I18N#团队></option>
+			                                <option value="dept"><I18N#部门></option>
+			                                <option value="deptPath"><I18N#部门全路径></option>
+			                                <option value="company"><I18N#单位></option>
+			                            </select></td>
+									</tr>
+								</tbody>
+							</table>
+                 		<script>$("#orgsel").customSelect("<#orgtype>");</script>
+                    </td>
+					</tr>
+					<#tooltip>
+					<tr style="display:<#isSetExtendCode>">
+						<td style="width:18%;"><span title="JavaScript/CSS"><I18N#扩展代码></span></td>
+						<td style="width:82%" colspan=3><#componentExtendCode></td>
+					</tr>
+					<tr style="display:<#isDisplaySetting>">
+						<td colspan=4>
+						<fieldset>
+							<legend style="margin-bottom: 5px;margin-top:5px;">
+								<I18N#扩展属性>
+							</legend>
+						</fieldset></td>
+					</tr>
+					<tr id="FrameZone" style="display:<#FrameZone>">
+						<td colspan=4 style="width:100%"><#displayIframe></td>
+					</tr>
+					<tr id="InputZone" style="display:<#InputZone>">
+						<td style="display:none;"><I18N#配置></td>
+						<td style="display:none;"><#needDisplay>&nbsp;<#xmlName>
+						<input type='text' id='componentSetting' name='componentSetting' class ='txt' size='71' maxlength='2000' value=""/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=name id=name value="<#name>">
+			<input type=hidden name=boDefId value='<#boDefId>'>
+			<input type=hidden name=mapId value='<#mapId>'>
+			<input type=hidden name=appId value='<#appId>'>
+			<input type=hidden name=componentId id=componentId value='<#componentId>'>
+			<#iframe>
+		</form>
+	</body>
+</html>

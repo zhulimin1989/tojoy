@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>BPMMonitorPerformance</title>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script language="JavaScript" src="../aws_js/charts/FusionCharts.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.log.client.server.js"></script>
+
+<style type="text/css">
+<!--
+td {
+	line-height: 18px;
+	font-size: 12px;
+	color: #666666;
+}
+.padding {
+	margin-top: 5px;
+}
+.title {
+	color: #000000;
+}
+body {
+	font-size: 12px;
+	line-height: 23px;
+}
+.title_bg {
+	height: 40px;
+	line-height: 40px;
+	font-size: 14px;
+	text-align: center;
+	border: 1px solid #999999;
+	background-color: #F5F5F5;
+	font-weight: bold;
+}
+.online_man {
+	background: url(../aws_img/online_man.jpg) no-repeat center top;
+	height: 48px;
+	text-align: center;
+	padding-left: 18px;
+	padding-top: 15px;
+}
+.data {
+	background: url(../aws_img/license_data.jpg) no-repeat center top;
+	text-align: center;
+}
+.jincheng_xiancheng {
+	background: url(../aws_img/thread_process.jpg) no-repeat center top;
+	text-align: center;
+	height: 42px;
+	line-height: 42px;
+	padding-top: 10px;
+	padding-left: 20px;
+}
+.warn {
+	border: 1px solid #999999;
+	background-color: #F5F5F5;
+}
+.warn_main {
+	width: 280px;
+	margin-left: 10px;
+	margin-top: 0px;
+}
+.warn_title {
+	font-size: 12px;
+	color: #FF0000;
+	font-weight: normal;
+	background: url(../aws_img/performance_warn.gif) no-repeat left 2px;
+	height: 22px;
+	line-height: 22px;
+	padding-left: 20px;
+	margin-top: 5px;
+	margin-left: 10px;
+}
+.warn_main li {
+	line-height: 22px;
+	height: 22px;
+	margin-left: 10px;
+}
+.warn_main span {
+	float: right;
+	margin-right: 5px;
+	color: #999999;
+}
+-->
+</style>
+</head>
+<body>
+<form action="./w" method=post name=frmMain >
+		<table width="97%" border="1" align="center" cellpadding="3" cellspacing="0" bordercolor="#999999" style="border-collapse:collapse">
+		  <tr><td colspan="2" align="left" bgcolor="#DBDBDB" class="title">&nbsp;<input type="text" value="<#BPMCilentServer>" disabled/>&nbsp;&nbsp;<a href="#"  title="服务器运行历史" onclick="openASH(); return false;">服务器运行历史</a>&nbsp;&nbsp;<a href="#"  title="服务器运行历史报告" onclick="downASH(); return false;">服务器运行历史报告</a></td>
+		  </tr>
+		  <tr>
+		    <td width="50%" align="center" valign="top" class="title"><div id="cpuUsageChart" style="width:100%;height:280px;"></div></td>
+		    <td width="50%" align="center" valign="top" class="title"><div id="memoryUsageChart" style="width:100%;height:280px;"></div></td>
+		  </tr>
+		  <tr>
+		    <td width="100%" colspan="2" align="center" valign="top" class="title"><div id="sessionUsageChart" style="width:100%;height:280px;"></div></td>
+		  </tr>
+		  <tr>
+		    <td width="50%" align="center" valign="top" class="title"><div id="dbUsageChart" style="width:100%;height:280px;"></div></td>
+		    <td align="center" valign="top" class="title"><div id="threadUsageChart" style="width:100%;height:280px;"></div></td>
+		  </tr>
+		</table>
+		<table width="98%" border="1" align="center" cellpadding="3" cellspacing="0" bordercolor="#547498" class="padding" style="border-collapse:collapse">
+		  <tr> 
+		    <td align="left" bgcolor="#DBDBDB" class="title" height="26"><div style="float:left">&nbsp;<select onchange="changeMonitorList(this.options[this.options.selectedIndex].value)"><option value="cpu" >服务器运行状态(CPU)</option><option value="memory" >服务器运行状态(内存)</option><option value="dbConn">数据库连接池状态</option><option value="thread">服务器线程状态</option></select></div><div style="float:right"><input type=button value=' 刷新列表'  class ='actionsoftButton' onClick="refreshMonitorList();return false;"  border='0'>&nbsp;</div></td>
+		  </tr>
+		  <tr>
+		    <td align="center" valign="top" class="title"><iframe name="SERVER_PERFORMANCE_MONITOR_FRAME" id="SERVER_PERFORMANCE_MONITOR_FRAME" width="100%" height="300"></iframe></td>
+		  </tr>
+		</table>
+		<br>
+		<br>
+		<div id="activeDlg"></div>
+		<script type="text/javascript">
+			<#SID_THREAD>
+			<#BPMHostName>
+			creaeSWFMonitorChart();
+			monitorList('cpu');
+			startIntervalProcess(<#start>);
+			</script>
+			<#sid>
+			 <input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

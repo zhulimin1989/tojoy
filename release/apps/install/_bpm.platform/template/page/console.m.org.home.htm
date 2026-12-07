@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 列表 = "<I18N#列表>";
+			var 组织结构图 = "<I18N#组织结构图>";
+			var 位置无效 = "<I18N#位置无效>";
+			var 确定要移动该节点吗 = "<I18N#确定要移动该节点吗>";
+			var 正在排序 = "<I18N#正在排序>";
+			var 更多账户 = "<I18N#更多账户>";
+			var 选择角色 = "<I18N#选择角色>";
+			var 更多部门 = "<I18N#更多部门>";
+			var 组织机构 = "<I18N#组织机构>";
+			var 快速搜索 = "<I18N#快速搜索>";
+			var 搜索组织模型 = "<I18N#搜索组织模型>";
+			var 组织模型 = "<I18N#组织模型>";
+			var 描述 = "<I18N#描述>";
+			var 参数 = "<I18N#参数>";
+			var 关闭  = "<I18N#关闭 >";
+			var 搜索 = "<I18N#搜索>";
+			var 业务模型 = "<I18N#业务模型>";
+			var 已刷新 = "<I18N#已刷新>";
+			var 版本管理 = "<I18N#版本管理>";
+			var 已刷新 = "<I18N#已刷新>";
+		</script>
+<title><I18N#组织结构></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript">
+    //全局变量
+    var sessionId='<#sessionId>';
+	 var companyId='<#companyId>';
+	 var userDepartmentIds='<#userDepartmentIds>';
+    var orgList = <#orgList>;
+    <#orgNavTreeData>
+    var homeURL = encodeURI("<#homeURL>");
+    var departmentFullId = "<#departmentFullId>";
+    var departmentId = "<#departmentId>";
+    var isAdmin = <#isAdmin>;
+    var searchInput = "<div id='searchInput' style='margin:-10px 0px -10px 0px;'><input type='text' id='search' onblur='blurField(this);return false;' onfocus='focusField(this)' value='<I18N#快速搜索>'/></div>";
+    var treeDraggable = <#treeDraggable>;
+	var isHigh3PAuditor = <#isHigh3PAuditor>;
+</script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"> </script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.open.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.search.js"> </script>
+<!--添加grid样式和js start-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+		<!--添加grid样式和js end-->
+
+        <style type="text/css">
+            A:LINK {
+                color: #53709A;
+                text-decoration: none;
+            }
+
+            A:VISITED {
+                color: #53709A;
+                TEXT-DECORATION: none;
+            }
+
+            A:HOVER {
+                color: #53709A
+            }
+            #liveOrgSearchGrid td[pq-col-indx='0'] {
+            	word-break: break-all;
+            }
+            .awsui-tabs-container{
+              padding-left:0px !important;
+              /*left:0px !important;
+              height:40px !important;*/
+            }
+            .awsui-tabs-items.top{
+              margin-top:6px !important;
+              margin-left:-1px !important;
+              height:30px !important;
+              line-height:30px !important;
+            }
+            .awsui-tabs{
+              /*height:40px !important;*/
+            }
+            #left .awsui-buttonedit-search{
+                width:30px !important;
+                height:30px !important;
+                 background: url(../commons/js/jquery/themes/default/ui/images/forms.png) 9px -24px no-repeat !important;
+            }
+            #left .awsui-linkbutton{
+				    border:0px !important;
+				    padding-left: 0px !important;
+				    padding-right: 5px !important;
+				    margin-right: 0px;
+            }
+            #buttoneditLiveSearch{
+                height:20px !important;
+            }
+            #liveOrgSearchGrid{
+                /*width: 753px !important;*/
+                padding: 40px 26px 22px 26px;
+                top:33px !important;
+            }
+            #liveOrgSearchGrid .aws-grid-inner{
+             /*border-top:1px solid #d0d0d0;*/
+             /*border-left:1px solid #d0d0d0;*/
+             border:1px solid #d0d0d0;
+            }
+			#liveOrgSearchGrid td.aws-grid-cell[pq-col-indx="1"]{
+				border-right:  0;
+			}
+			div.pq-cont{
+				overflow: hidden !important;
+				border-right: 1px solid #c5c5c5;
+			}
+			#liveOrgSearchGrid table{
+               border-color:#d0d0d0 !important;
+             }
+             div.aws-grid-footer{
+                top:10px;
+             }
+             div.aws-grid-bottom{
+               text-align:right;
+             }
+             .pq-header-outer table td{
+               background:#f1f4f6;
+             }
+             .pq-header-outer{
+               border-color:#dedede !important;
+             }
+             div.aws-grid-bottom{
+               border:0px !important;
+             }
+             .aws-grid-td-border-right, .aws-grid-td-border-bottom{
+               border-color:#dedede !important;
+             }
+             .awsui-toolbar{
+                 padding-right:0px !important;
+             }
+			#org_version_div{
+				user-select: none;
+				height: 20px;
+				padding: 4px 6px;
+				font-size: 13px;
+			}
+			#org_version_div.design{
+				background-color:#FFB800;
+			}
+			#org_version_div.history{
+				background-color:#EEEEEE;
+			}
+			#org_version_div.release{
+				background-color:#5FB878;
+			}
+			.settingVersion{
+				font-size: 18px;
+				cursor: pointer;
+				margin-left:4px;
+			}
+			.changeVersion{
+				cursor: pointer;
+				font-size: 18px;
+			}
+			.changeVersion.release{
+				color: #FFB800;
+			}
+			.changeVersion.design{
+				color: #5FB878;
+			}
+			.ui-checkbox {
+				-webkit-appearance: none;
+				appearance: none;
+				outline: 0;
+				width: 13px;
+				height: 13px;
+				margin: 0;
+				padding: 0;
+				cursor: pointer;
+				vertical-align: middle;
+				background: #fff;
+				border: 1px solid #dcdcdc;
+				border-radius: 1px;
+				box-sizing: border-box;
+				position: relative;
+			}
+			.ui-checkbox:focus {
+				outline: 0;
+				border-color: #4d90fe;
+			}
+
+			.ui-checkbox:checked {
+				background: #fff;
+			}
+			.ui-checkbox:checked::after {
+				content: url(../commons/js/jquery/themes/default/ui/images/forms/checkmark.png);
+				display: block;
+				position: absolute;
+				top: -6px;
+				left: -5px;
+			}
+			#checkDcontent table th{
+				border-bottom: 0;
+			}
+			.awsui-table > thead > tr > th, .awsui-table > tbody > tr > td{
+				padding:6px 7px;
+			}
+			#versionStateMsg {
+				top:-500px;
+				left:-500px;
+				height: 55px;
+				width: 220px;
+				width: auto;
+				padding:22px;
+			}
+			#versionStateMsg .state_title{
+				float: none;
+				font-size: 17px;
+				font-weight: 600;
+				width: auto;
+				margin-bottom: 22px;
+			}
+			#versionStateMsg .state_content{
+				font-size: 14px;
+			}
+			#versionMask {
+				display: none;
+				width:120%;
+				height:120%;
+				background: #fff;
+				position: fixed;
+				top: 0px;
+				left: 0px;
+				opacity: 0.6;
+				filter: alpha(opacity=60);
+				z-index: 150;
+			}
+			#dif_tbody .sel {
+				background-color: #B3E5FC;
+			  }
+			#org_tree_menu{
+				position:absolute;
+				display:none;
+				background: white;
+				border-color: #eee;
+				border: 1px solid #eee;
+				padding: 5px 8px;
+				width: 132px;
+				border-radius: 2px;
+				box-shadow: 2px 4px 8px 0px #a7a7a7;
+				z-index: 99;
+			}
+			#org_tree_menu li[tit=bindingRole]{
+				cursor:pointer;
+				padding-top:4px;
+			}
+			#org_tree_menu li[tit=bindingRole]:first-child{
+				padding-top:0px;
+			}
+			#org_tree_menu li[tit=bindingRole]:hover{
+					color:#2196F3;
+			}
+        </style>
+    </head>
+    <body>
+		<ul id="org_tree_menu"></ul>
+        <form action="./w" method=post id="frmMain" name="frmMain">
+            <div id="head"></div>
+            <div id="org_left">
+				<div id="left" style='height:40px'>
+					 <div class="awsui-toolbar" >
+						   <a class="awsui-linkbutton"  title="<I18N#刷新>" id="add" onclick="reloadTree();return false;" >
+							   <!--<img style='position:relative;right:2px;' onclick="reloadTree();return false;" src="../apps/_bpm.platform/img/iae/refresh2.gif"/>-->
+								<span>
+									<i class="awsui-iconfont" style="font-size:16px;color:#304258">&#58999;</i>
+								</span>
+						   </a>
+						  <input type="text" class="txt" placeholder="<I18N#快速搜索>" style="width:194px;padding-left:3px;" id="buttoneditLiveSearch">
+					 </div>
+				</div>
+				<div id="org_tree_div">
+					<ul id="org_tree"></ul>
+				</div>
+				<div id="org_version_div" class="release" style="<#openVersion>">
+					<table cellpadding="0" cellspacing="0" style="width:100%;">
+						<tr>
+							<td id="versionDesc" align="left">当前组织结构为“正式版”</td>
+							<td align="right">
+								<i class="awsui-iconfont changeVersion release" style="display:<#hasDesign>" awsui-qtip="切换到设计版视图">&#xe65e;</i>
+								<i class="awsui-iconfont settingVersion" style="display:<#isSuper>" >&#xe67c;</i>
+							</td>
+						</tr>
+					</table>
+				</div>
+            </div>
+            <div id="simple-layout-separater"> </div>
+            <div id="org_right">
+                <div id="awsui-tabs"> </div>
+                <div id="awsui-tabs-content" class="awsui-tabs-panel">
+                    <iframe name="OrgListZone" index="OrgList" id="OrgListZone" class="awsui-layout-iframe" frameborder=0 style="width:100%;" height=100% src='../commons/wait.htm'></iframe>
+                    <iframe name="OrgDataViewZone" index="OrgDataViewZone" id="OrgDataViewZone" class="awsui-layout-iframe" frameborder=0 style="width:100%;" height=100% src=''></iframe>
+                </div>
+            </div>
+            <div id="bottom"></div>
+            <#sid><input type=hidden name=cmd value=""><input type=hidden name=companyId value=""><input type=hidden name=parentId value=""><input type=hidden name=departmentId value=""><input type=hidden name=userId value=""><input type=hidden name=role_id value=""><input type=hidden name=select_company value=""><input type=hidden name=select_dept value=""><input type=hidden name=user_id value="">
+            <ul id="contextMenu1" class="awsui-menu"></ul>
+        </form>
+        <div id='liveOrgSearchGrid' style="cursor: pointer;z-index: 9999" >
+        	<div class="dlg-close" style="display: block;"></div>
+        </div>
+		<input type="hidden" id="isSecUser" name="isSecUser" value="<#isSecUser>"/>
+		<input type="hidden" id="designCreateDate" name="designCreateDate" value="<#designCreateDate>"/>
+		<input type="hidden" id="hasVersionChange" name="hasVersionChange" value="<#hasVersionChange>"/>
+		<input type="hidden" id="versionState" name="versionState" value="<#versionState>"/>
+		<input type="hidden" id="showDepartmentRole" name="showDepartmentRole" value="<#showDepartmentRole>"/>
+		<div id="setVersionByDialog" style="width:600px;display:none" title='<I18N#版本管理>'>
+		</div>
+		<div id="displayArea"></div>
+		<div id="versionStateMsg" class="simplealert radius4 info awsui-public-box">
+			<div class="state_title"></div>
+			<div class="state_content"></div>
+		</div>
+		<div id="versionMask"></div>
+		<div id="checkDifferences" style="width:600px;display:none" title='<I18N#差异同步>'>
+			<div id="checkDcontent" style="overflow: auto;height:calc(100% - 25px);padding:12px;">
+				<table class="awsui-table">
+					<thead>
+						<tr>
+							<th style="width:4%;text-align: center;"><input type="checkbox" class="ui-checkbox" name="dif_all"></th>
+							<th style="width:4%;text-align: center;">序号</th>
+							<th style="width:13%;">账户</th>
+							<th style="width:12%;">所在单位</th>
+							<th style="width:25%;">所在部门</th>
+							<th style="width:13%;">所属角色/岗位</th>
+							<th style="width:7%;text-align: center;">状态</th>
+						</tr>
+					</thead>
+					<tbody id="dif_tbody"></tbody>
+				</table>
+			</div>
+		</div>
+    </body>
+</html>

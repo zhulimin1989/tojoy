@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title><I18N#工作箱></title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<link rel="stylesheet"href="../apps/_bpm.portal/css/worklist/client.bpm.worklist.main.css" />
+		<script type="text/javascript"src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript"src="../commons/js/jquery/scripts/ui/datepicker/aws.datepicker-zh-CN.js"></script>
+		<script>
+			var navList = "<#navList>";
+			var navSimple = "<#navSimple>";
+			var titleTask = "<I18N#待办>";
+			var titleHistory = "<I18N#已办>";
+			var titleSend = "<I18N#发起>";
+			var titleDocument = "<I18N#说明>";
+			var 正在加载数据请稍候 = "<I18N#正在加载数据请稍候>";
+			var taskState1 = '<I18N#常规任务>';
+			var taskState2 = '<I18N#传阅任务>';
+			var taskState3 = '<I18N#常规任务>';
+			var taskState4 = '<I18N#等待任务>';
+			var taskState9 = '<I18N#通知任务>';
+			var taskState11 = '<I18N#加签任务>';
+			var pool = '<I18N#待认领任务>';
+			var priority0 = '<I18N#低>';
+			var priority1 = '<I18N#无>';
+			var priority2 = '<I18N#中>';
+			var priority3 = '<I18N#高>';
+			var 上一页="<I18N#上一页>";
+			var 下一页="<I18N#下一页>";
+			var 刷新="<I18N#刷新>";
+			var 删除="<I18N#删除>";
+			var iobdData = <#iobdData>;
+			var iorData = <#iorData>;
+			var iosData = <#iosData>;
+			var iocData = <#iocData>;
+			var isShowNav = <#isShowNav>;
+			var displayCheckBox = <#displayCheckBox>;
+			var  newProcessInstOpenStyle = '<#newProcessInstOpenStyle>';
+		</script>
+		<script type="text/javascript"src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.main.js"></script>
+		<script type="text/javascript"src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.datepicker.js"></script>
+	</head>
+	<body>
+		<form id="fMain" name="fMain">
+			<div id="navDiv">
+				<#boxTitle>
+				<div id="nav">
+					<#navList>
+				</div>
+				<div id="left-toggle">
+					<span class="icon-big icon-toggle"> </span>
+				</div>
+			</div>
+			<div id="contentDiv">
+				<div id="toolbar" class="awsui-toolbar">
+
+					<div id="tool">
+						<span id="new"> <#new> </span>
+						<span id="group" class="button-group"> </span>
+						<div id="processMenu" style="display: none">
+							<#processMenu>
+						</div>
+					</div>
+					<div id="searchDiv">
+						<div>
+							<input type="text" style="width:450px;" id="buttoneditSuperior" class="txt" placeholder="<I18N#搜索标题、摘要>">
+						</div>
+						<div>
+							<table id="processSearchTable" class="searchTable">
+								<tr id="searchOwner">
+									<td class="awsui-ux-title"><I18N#来自></td>
+									<td>
+									<div id="owner" class="awsui-superinput" style="width:266px;">
+										<input id='userinput' name="userinput" placeholder="<I18N#查询>" value="" type="text" class="awsui-textbox awsui-combobox-input" autocomplete="off" onblur="WorklistContentEvent.contentEvent.removeUserinput();"/>
+									</div></td>
+								</tr>
+								<tr>
+									<td class="awsui-ux-title"><I18N#标题></td>
+									<td>
+									<input type='text' name='title' id="title"
+									class="awsui-textbox" value="" style="width:272px;">
+									</td>
+								</tr>
+								<tr class="iox_search iobd">
+									<td class="awsui-ux-title"><I18N#业务域></td>
+									<td>
+									<input type='text' name='iobd' id="iobd"
+									class="awsui-textbox" value="" style="width:264px;">
+									</td>
+								</tr>
+								<tr class="iox_search ior">
+									<td class="awsui-ux-title"><I18N#组织区域></td>
+									<td>
+									<input type='text' name='ior' id="ior"
+									class="awsui-textbox" value="" style="width:264px;">
+									</td>
+								</tr>
+								<tr class="iox_search ios">
+									<td class="awsui-ux-title"><I18N#系统></td>
+									<td>
+									<input type='text' name='ios' id="ios"
+									class="awsui-textbox" value="" style="width:264px;">
+									</td>
+								</tr>
+								<tr class="iox_search ioc">
+									<td class="awsui-ux-title"><I18N#自定义></td>
+									<td>
+									<input type='text' name='ioc' id="ioc"
+									class="awsui-textbox" value="" style="width:264px;">
+									</td>
+								</tr>
+								<tr>
+									<td class="awsui-ux-title"><I18N#时间区间></td>
+									<td><div id="datepickerRange"></div></td>
+								</tr>
+								<#SADArchive>
+								<tr>
+									<td colspan="2" id="td-button">
+									<button id="searchOk" type="button" class="button blue">
+										<I18N#确定>
+									</button>
+									<button id="searchReset" type="button" class="button">
+										<I18N#重置>
+									</button></td>
+								</tr>
+
+							</table>
+						</div>
+					</div>
+				</div>
+				<span id="taskReturnButton" class="button" onclick="WorklistContentEvent.contentEvent.returnTaskListPage();"> 
+					<span style="width: 16px;height: 16px;margin-right: -3px;margin-top: -3px;padding-right:5px; display: inline-block;vertical-align: middle;background: url(../commons/img/back.png) no-repeat !important;"></span>
+					<I18N#返回>
+				</span>
+				<iframe id="dataFrame" name="dataFrame" frameborder="0" src="../commons/wait.htm"></iframe>
+			</div>
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+			<input type="hidden" id="appId" name="appId" value="<#appId>" />
+			<input type="hidden" id="processGroupId" name="processGroupId" value="<#processGroupId>" />
+			<input type="hidden" id="isAvailableIOBD" name="isAvailableIOBD" value="<#isAvailableIOBD>"/>
+			<input type="hidden" id="isAvailableIOR" name="isAvailableIOR" value="<#isAvailableIOR>"/>
+			<input type="hidden" id="isAvailableIOS" name="isAvailableIOS" value="<#isAvailableIOS>"/>
+			<input type="hidden" id="isAvailableIOC" name="isAvailableIOC" value="<#isAvailableIOC>"/>
+			<input type="hidden" id="boxType" name="boxType" value="<#boxType>" />
+		</form>
+	</body>
+</html>

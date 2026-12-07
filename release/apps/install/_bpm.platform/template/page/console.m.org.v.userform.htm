@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>人员信息</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/./jquery/scripts/ui/livesearch.js"></script>
+
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.v.userform.js"></script>
+	<script type="text/javascript">
+		var 角色岗位="<I18N#角色岗位>";
+		var aws_portal_保存 = '<I18N#aws.portal_保存>';
+		var user_id = '<#user_id>';
+		var isDeptWriteMaster = "<#isDeptWriteMaster>";
+		var isNew =<#isNew>;
+	</script>
+	<style>
+		.styleContent {
+			padding-left: 3px;
+			border-bottom: 0px solid #EAEAEA;
+			cursor: pointer;
+			left: 10px;
+			margin-top: 100px;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div id="tool" class="awsui-toolbar fixed">
+		<span class="awsui-btn" type="button" id="save" style="display:<#readOnlyDisplay>" onclick="saveVoUser();">保存</span>
+	</div>
+	<table class="awsui-ux">
+		<tr>
+			<td>
+				<fieldset>
+					<legend>常规信息</legend>
+
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title' height="30px">部门</td>
+							<td><span class="required"><#departmentId></span></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>帐户</td>
+							<td><span class="required" style='display:inline-block;width:100%;'><#uid></span></td>
+						</tr>
+						<tr id="entryTr" style="<#entryDisplay>">
+							<td class='awsui-ux-title' height="30px">实际组织</td>
+							<td><#entry></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>部门管理者</td>
+							<td><span class="required"><#isManager></span></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title roleTypeLabel'>角色</td>
+							<td>
+								<span class='required'>
+									<input type='text' readonly class='awsui-input' style='width:100%;' id='roleName' name='roleName' value='<#roleName>'/>
+								</span>
+							</td>
+						</tr>
+					</table>
+
+				</fieldset>
+				<fieldset>
+					<legend>扩展信息</legend>
+
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'>扩展属性1</td>
+							<td><#ext1></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>扩展属性2</td>
+							<td><#ext2></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>扩展属性3</td>
+							<td><#ext3></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>扩展属性4</td>
+							<td><#ext4></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'>扩展属性5</td>
+							<td><#ext5></td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+	</table>
+	<#sid>
+	<div id="awsui-tabs-content" class="awsui-tabs-panel"></div>
+	<div id='displayArea'></div>
+	<input type=hidden name=cmd id=cmd value="">
+	<input type=hidden name=userId id=userId value="">
+	<input type=hidden name=openstyle id=openstyle value='<#openstyle>'>
+	<input type=hidden name=companyId id=companyId value='<#companyId>'>
+	<input type=hidden name=user_id id=user_id value='<#user_id>'>
+	<input type="hidden" name="securityUserType" id='securityUserType' value="<#securityUserType>"/>
+	<input type="hidden" name="roleId" value="<#roleId>"/>
+	<input type="hidden" name="roleType" value="<#roleType>"/>
+</form>
+</body>
+</html>

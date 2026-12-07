@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>多级表头设置</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript">
+		var 字段 = "<I18N#字段>";
+		var 表头 = "<I18N#表头>";
+		var 标题 = "<I18N#标题>";
+		var 居中 = "<I18N#居中>";
+		var 居左 = "<I18N#居左>";
+		var 居右 = "<I18N#居右>";
+		var 选择字段 = "<I18N#选择字段>";
+		var 添加同级节点 = "<I18N#添加同级节点>";
+		var 删除节点 = "<I18N#删除节点>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 出现了相同的值 = "<I18N#出现了相同的值>";
+		var 至少添加一个子节点 = "<I18N#至少添加一个子节点>";
+		var 提示 = "<I18N#提示>";
+		var 此操作会删除所有子节点 = "<I18N#此操作会删除所有子节点>";
+		var 是否继续 = "<I18N#是否继续>";
+		var 不交换位置 = "<I18N#不交换位置>";
+		var 让 = "<I18N#让>";
+		var 移动到 = "<I18N#移动到>";
+		var 的前方 = "<I18N#的前方>";
+		var 的后方 = "<I18N#的后方>";
+		var 与 = "<I18N#与>";
+		var 互换名称 = "<I18N#互换名称>";
+		var 互换位置 = "<I18N#互换位置>";
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.multiHeader.desgin.js"></script>
+	<script type="text/javascript">
+		var MRule = <#MRule>;
+		$(document).ready(function() {
+			multiHeader.setSelectColumn = function() {
+				//需要实现获取字段数据方法
+				var selectColumn = [];
+				//TODO  parent里需要加入新的属性 ，标准
+				//{iconFontColor:'',iconFontCode:'&#xe871;',columnType:'TEXT',text:'a',id:'A',label:'A(a)',value:'A'}
+				setColumn(selectColumn,parent.$("#showC li"));
+				setColumn(selectColumn,parent.$("#hideC li"));
+				return selectColumn;
+			}
+			multiHeader.init("multiHeaderTable");
+		});
+		function saveMultiHeader() {
+			return multiHeader.getJson();
+		}
+		function setColumn(selectColumn,data){
+			for (var i = 0, size = data.length; i < size; i++) {
+				var tfield = data.eq(i).attr("field");
+				var tlabel = data.eq(i).text();
+				selectColumn.push({
+					iconFontColor:'',
+					iconFontCode:'',
+					columnType:'',
+					text:tlabel,
+					id:tfield,
+					label:tlabel+'('+tfield+')',
+					value:tfield
+				});
+			}
+		}
+	</script>
+	<style>
+		body{
+			width: calc(100% - 2px);
+		}
+		.showText {
+			padding: 3px;
+			min-width: 100px;
+			width: calc(100% - 6px);
+			cursor: pointer;
+		}
+		td.columntd{
+			border-top: 0px !important;
+		}
+		td.columntd:first-child{
+			border-left: 0px !important;
+		}
+		td.columntd:last-child,tr .titletd:last-child{
+			border-right: 0px !important;
+		}
+		#multiHeaderTable tr:first-child .titletd{
+			border-top: 0px !important;
+		}
+		.showText.column {
+			color: #0055e2;
+		}
+		.showText.title {
+
+		}
+		.columntd {
+
+		}
+		.titletd {
+			background-color: #f7f7f7
+		}
+		.editDiv {
+			white-space: nowrap;
+			padding: 3px;
+		}
+		.editDiv img {
+			vertical-align: top;
+			margin-top: 5px;
+		}
+		#mousetip {
+			position: absolute;
+			padding: 4px 6px;
+			white-space: nowrap;
+			border: 1px solid rgba(216,216,216,0.3);
+			background-color: rgba(239,239,239,0.7);
+			-moz-box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.3);
+			-webkit-box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.3);
+			-o-box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.3);
+			-ms-box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.3);
+			box-shadow: 2px 2px 6px 0px rgba(0, 0, 0, 0.3);
+			-moz-border-radius: 3px;
+			-webkit-border-radius: 3px;
+			-o-border-radius: 3px;
+		}
+	</style>
+</head>
+<body style="overflow: auto;height:98%">
+<form action="./w" method="post" name="frmMain">
+	<table id="multiHeaderTable" class="table table-bordered" style="width:100%;border-top:0px;margin:0px;border-left:0px;border-right:0px;">
+	</table>
+	<div class="awsui-scoped-notifications awsui-scoped-notifications-info" style="position: absolute;width: calc(100% - 27px);bottom: 0px;margin: 0px;">
+		<div class="main">
+			<span class="content" style="line-height: 15px;text-align: center;"><I18N#提示字段顺序以此配置为准不在此设置的字段会依据字段列表的的顺序追加到此表头设置的后边></span>
+		</div>
+	</div>
+</form>
+</body>
+</html>

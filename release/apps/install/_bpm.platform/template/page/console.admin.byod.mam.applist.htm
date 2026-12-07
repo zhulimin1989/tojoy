@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 上传成功 = "<I18N#上传成功>";
+			var 此应用程序文件已存在请重新上传 = "<I18N#此应用程序文件已存在请重新上传>";
+			var iOS应用程序文件 = "<I18N#iOS应用程序文件>";
+			var 上传的apk文件不正确 = "<I18N#上传的apk文件不正确>";
+			var Android应用程序文件 = "<I18N#Android应用程序文件>";
+			var 编辑应用 = "<I18N#编辑应用>";
+			var 保存 = "<I18N#保存>";
+			var 获取权限失败 = "<I18N#获取权限失败>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择父应用 = "<I18N#请选择父应用>";
+			var 父应用不存在请重新填写 = "<I18N#父应用不存在请重新填写>";
+			var 确定卸载吗 = "<I18N#确定卸载吗>";
+			var 提示 = "<I18N#提示>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 确定暂停吗 = "<I18N#确定暂停吗>";
+			var 暂停成功 = "<I18N#暂停成功>";
+			var 确定启动吗 = "<I18N#确定启动吗>";
+			var 启动成功 = "<I18N#启动成功>";
+			var 卸载成功 = "<I18N#卸载成功>";
+		</script>
+		<title>移动应用列表</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-slide.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-drop.js"></script>
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/reference/jquery-ui.css">
+		
+		<!-- jquery jcrop -->
+		<link rel="stylesheet" type="text/css" href="../commons/js/jquery/scripts/ui/jquery.jcrop/css/jquery.Jcrop.css" />	
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/jquery.jcrop/js/jquery.Jcrop.js"></script>
+		
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.apps.css'/>
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script src="../commons/js/jquery/scripts/ui/aws.wizard.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/datepicker/aws.datepicker-zh-CN.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/appstore/appstoreMD5.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/uuid.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/console.admin.byod.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.management.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.js"></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.addapp.security.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.security.js"></script>
+		
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.public.css" />
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.applist.css"/>
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.applist.installationstatistics_new.css"/>
+
+		<style>
+			html,body{height:99%; }
+			.icon-edit {
+				background: url(../commons/img/back.png) no-repeat !important;
+			}
+			.icon {
+				width: 16px;
+				height: 16px;
+				margin-right: -3px;
+				margin-top: -3px;
+				display: inline-block;
+				vertical-align: middle;
+			}
+			.input-icon {
+			padding-right:0px; 
+			background:url("../commons/img/popup.png") no-repeat scroll right top transparent;
+			}
+		</style>
+		<script>
+			var sid="<#sid>";
+			var deviceType = "<#deviceType>";
+			var byodComboxData = <#data>;
+			var categories = <#categories>;
+			var actionAppId='<#actionAppId>';
+			var action ='<#action>';
+		</script>
+	</head>
+	<body>
+		<div id="mainDiv" class="mainDiv" style="height: 100%;">
+			<div  class="awsui-toolbar" style="border-bottom-width: 0px;margin-left: 12px;"> 
+				<div class="align-right" style="height:33px;">
+					<input id='searchText' type="text" class="txt" placeholder="搜索本地已安装的应用" value="" style="width: 300px">
+			 		<span class="selectSpan" style="line-height: 25px; margin-left:5px;">应用类型 </span>
+					<select id="apptype" style="height: 30px;" class="awsui-select">
+					    <option value="-1">全部</option>
+					    <option value="1">iTunes</option>
+					    <option value="2">Android原生</option>
+					    <option value="3">iOS原生</option>
+					    <option value="4">H5</option>
+<!-- 					    <option value="5">H5+</option> -->
+<!-- 					    <option value="6">Weex</option> -->
+					</select>	
+				    <span class="selectSpan" style="line-height: 25px; margin-left:5px;">SSO </span>
+					<select id="SSO" style="height: 30px;" class="awsui-select">
+					    <option value="-1">全部</option>
+					    <option value="1">支持</option>
+					    <option value="2">不支持</option>
+					</select>								
+					<span class="selectSpan" style="line-height: 25px; margin-left:5px;">适用设备 </span>
+					<select id="SE" style="height: 26px;" class="awsui-select">
+					    <option value="-1">全部</option>
+					    <option value="1">手机</option>
+					    <option value="2">平板</option>
+					    <option value="3">通用</option>
+					</select>
+					<span class="selectSpan" style="line-height: 25px; margin-left:5px;">应用分类 </span>
+					<select id="selectCategory" style="height: 26px;" class="awsui-select">
+					   <#categoryOption>
+					</select>
+			</div>
+			</div>
+			<div id="listDiv" style="width: 100%;height: 84%;margin-left: 5px;" >
+				<input type="hidden" id="selectVal" />
+				<div>
+					<table id="listTable" class="listTable">
+						<tbody>
+							<tr>
+								<th style="width: 20%;">应用名称</th>
+								<th style="width: 10%;">应用分类</th>
+								<th style="width: 10%;">版本号</th>
+								<th style="width: 15%;">应用类型</th>
+								<th style="width: 10%;">支持SSO</th>
+								<th style="width: 10%;">安装次数</th>
+								<th style="width: 10%;">状态</th>
+								<th style="width: 15%;text-align:center;">操作</th>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div id='tableDiv'>
+					<table class="table-thin table-striped table-hover" width=100% height="100%" cellspacing=0 cellpadding=0 id='innerTable'>
+					</table>
+				</div>
+			</div>
+		</div>
+		<div id="detailDiv" style="display: none;">
+			<div class="wiz-buttons" style="margin-left:-4px;">
+				<a id="right" class="awsui-btn"  onclick="ApplicationManagement.showList();return false;" style="float: left;margin: 0px 2px 2px 15px;background-color: #eaeaea;">
+					<span class="icon icon-edit"></span>
+					<span class="title" style="line-height: 26px;">返回</span>
+				</a>
+			</div>
+			<div style="margin-left:10px;" class="titleHead">
+				&nbsp;应用列表&nbsp;><span style="margin: 0px;" class="titleHead" id="tit"></span>
+			</div>
+			<div class="search" style="margin-left:10px;margin-top:10px;">
+				<input type="text" id="searchText2" placeholder="搜索本地已安装的应用" style="width:350px;" class="awsui-input"/>
+			</div>
+			<table id="maintable" border="0" cellpadding="0" cellspacing="0">
+				<tr>
+					<td>
+					<div id="toolbar-tab" class="toolbar-tab-box">
+						<ul class="toolbar-tabs">
+							<li name="toolbartab" toolbarId="toolbar-basicinfo" id='toolbarOverview' class="tab-normal" active="true">
+								基本信息
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-access" class="tab-normal">
+								安装权限
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-equptlist" class="tab-normal">
+								设备清单
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-statistics" id='toolbarInfo' style='height: 100%;' class="tab-active">
+								安装统计
+							</li>
+						</ul>
+					</div></td>
+				</tr>
+				<tr>
+					<td>
+					<div id="toolbar-area" style="width:100%; background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+						<div id="toolbar-basicinfo" class="toolbar-items-container" style="display:none;overflow:hidden">
+						</div>
+						<div id="toolbar-access" class="toolbar-items-container" style="display:none;overflow:hidden">
+						</div>
+						<div id="toolbar-equptlist" class="toolbar-items-container" style="display:none;overflow:hidden;">
+						</div>
+						<div id="toolbar-statistics" class="toolbar-items-container" style="display:none;overflow:hidden">
+						</div>
+					</div></td>
+				</tr>
+			</table>
+		</div>
+		<form id="frmMain1" name="frmMain1">
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+			<input type="hidden" id="appId" name="appId" value="" />
+			<input type="hidden" id="deviceType" name="deviceType" value="<#deviceType>" />
+			<input type="hidden" id="isShowDetial" name="isShowDetial" value="" />
+			<input type="hidden" id="tz" name="tz" value="<#param>" />
+		</form>
+		<div title="提示" style="width:300px; height:135px;display:none;z-index: 9999;" id="confirmDialog">
+				<div id='content' style='margin:10px;height:45px;'>
+					<div style="float: left;width: 70px;height: 70px;background: #f8f8f8;text-align: center;line-height: 63px;border-radius: 5px;margin-left: -5px;">
+						<img src="" width="50" height="50" id='appImg'style="display:none;"/>
+						<i id="appIconFont" class="awsui-iconfont" style="font-size:35px;line-height: 70px;color:#ffffff;"></i>
+					</div>
+					  <div style="margin-left: 70px;">
+					  	<div id='appIdDiv' style='font-size:14px;'>APPID</div>
+					  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+					  </div>
+				</div>
+		</div>
+		<div id="iTunesDialog" style="width:820px;height:495px;display: none;z-index: 9999;" title="添加iTunes应用商店应用">
+			<div class="addapp-dlg-transverse"> </div>
+			<div id="itunes-searchtext" style="height:405px;">
+				<div class='ituns-app-content'>
+				<span style="line-height: 35px;padding: 10px;">应用名称</span>
+				<span class="required"><input id="appname_itunes" class="awsui-input" style="width: 50%;"/></span>
+				</div>
+			</div>
+		</div>
+		<div id="AndroidDialog" style="width:820px;height:495px;display: none;z-index: 999;" title="添加Android应用程序文件">
+			<div class="addapp-dlg-transverse"> </div>
+			<form id="androidfrm" style="height:405px;">
+				<table style="height: 435px;text-align: center;display: inline-block;">
+					<tr style="height: 50px;">
+						<td class="awsui-ux-title">应用程序文件</td>
+						<td class="required">
+							<input id="appname_android" class="awsui-textbox" style="width:300px;" disabled="disabled"/>
+							<span id="attachment_androidfile" class="attachment_file">上传</span>
+						</td>
+					</tr>
+					<!--<tr>
+						<td class="awsui-ux-title">应用图标</td>
+						<td>
+							<div style="float: left;">
+								<img id="icon96_android" class="img" alt="" style="width: 96px;height: 96px;" src="">
+							</div>
+							<span id="attachment_androidicon" class="attachment_icon">上传</span>
+						</td>
+					</tr>-->
+				</table>
+			</form>
+		</div>
+		<div id="iOSDialog" style="width:820px;height:495px;display: none;z-index: 999;" title="添加iOS应用程序文件">
+			<div class="addapp-dlg-transverse"> </div>
+			<form id="iosfrm" style="height:405px;">
+				<table style="height: 435px;text-align: center;display: inline-block;">
+					<tr style="height: 50px;">
+						<td class="awsui-ux-title">应用程序文件</td>
+						<td class="required">
+							<input id="appname_ios" class="awsui-textbox" style="width:300px;" disabled="disabled"/>
+							<span id="attachment_iosfile" class="attachment_file">上传</span>
+						</td>
+					</tr>
+				<!--	<tr>
+						<td class="awsui-ux-title">应用图标</td>
+						<td>
+							<div style="float: left;">
+								<img id="icon96_ios" class="img" alt="" style="width: 96px;height: 96px;" src="">
+							</div>
+							<span id="attachment_iosicon" class="attachment_icon">上传</span>
+						</td>
+				</tr>-->
+				</table>
+			</form>
+		</div>
+		<div id="iTunesSearchDialog" style="width:820px;height:520px;display: none;z-index: 999;" title="搜索">
+			<div class="addapp-dlg-transverse"> </div>
+			<form id="itunesfrm" style="height:405px;">
+				<table id="iTunesSearchTable" style="width:100%;height:375px;text-align: center;display: inline-block;padding-left: 10px;overflow: auto;">
+					
+				</table>
+			</form>
+		</div>
+		<#editAppDialog>
+    <div id="wizard-dig" style="display:none;" title="添加应用">
+				<div id="awsui-wizard" class="awsui-wizard">
+					<div class="awsui-wizard-content" style="width:100%;">
+						<div class="awsui-wizard-content-item">
+							<div style="width:100%;text-align:center;">
+								<div style="width: 100%;height:360px;">
+									<form>
+										<input type="hidden" id="trackId" />
+										<table class="awsui-ux byod-table-cls">
+											<tr>
+												<td class="awsui-ux-title">应用图标</td>
+												<td>
+													<div style="float: left;">
+														<span class="required" style="line-height: 87px;"></span>	
+														<input id="icon96name_hidden" type="hidden"/>
+														<input id="icon64name_hidden" type="hidden"/>
+														<input id="icon16name_hidden" type="hidden"/>
+														<img id="icon96_wizard" alt="" style="width: 96px;height: 96px;vertical-align: bottom;" src="">
+														<span style="vertical-align: bottom;">(96*96)</span>
+														<img id="icon64_wizard" alt="" style="width: 64px;height: 64px;vertical-align: bottom;margin-left: 50px;" src="">
+														<span style="vertical-align: bottom;">(64*64)</span>
+														<img id="icon16_wizard" alt="" style="width: 16px;height: 16px;vertical-align: bottom;margin-left: 50px;" src="">
+														<span style="vertical-align: bottom;">(16*16)</span>
+													</div>
+													<span id="attachment_icon" class="attachement" awsui-qtip="text:'请上传3张宽高分别为96*96,64*64,16*16的图片',position:'right'">上传图标</span>
+												</td>
+											</tr>
+											<tr id="urltr">
+												<td class="awsui-ux-title">URL</td>
+												<td style="text-align: left;">
+												    <input class="awsui-input" style="width: 100%;" id="resourceURI" value="" placeholder="cmd= 或 http://" type="text">
+													<a href="#" id="appurl" target="_blank" style="display:none; padding: 6px; vertical-align: bottom;"></a>
+												</td>
+											</tr>
+											<tr id="appfiletr" style="display: none;">
+												<td class="awsui-ux-title">应用程序文件</td>
+												<td style="text-align: left;">
+													<span class="required"><input id="appfileupload" class="awsui-input" style="width: 87%;" disabled="disabled"/></span>
+													<span id="attachment_edit" class="attachement_android">上传文件</span>
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">应用名称</td>
+												<td style="text-align: left;">
+													<span class="required"><input id="appnameofsearch" class="awsui-input" style="width:100%;"  /></span>
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">PaaS应用ID</td>
+												<td style="text-align: left;">
+													<input type="hidden" value="命名规范1：前缀必须以下划线、英文字母、阿拉伯数字开头 <br> 命名规范2：全部小写 <br> 命名规范3：只允许出现a.(英文字母)、b.(.)、c.(0-9阿拉伯数字)和d.(中划线和下划线)<br> 命名规范4：最大64个字符长度(完整App名称)" id='appIdTip' />
+
+													<span class="required"><span id="appSuffix" style="line-height: 30px;">com.actionsoft.apps.</span><input id="apppaasid" style="width: 80%;" class="awsui-textbox awsui-qtip" awsui-qtip="text:$('#appIdTip').val(),maxWidth:'400',positon:'right'"/></span>
+												</td>
+											</tr>
+											<tr id="trRealAppId">
+												<td class="awsui-ux-title">实际应用ID</td>
+												<td style="text-align: left;">
+													<span id="appactualid"></span>
+												</td>
+											</tr>
+										
+											<tr>
+												<td class="awsui-ux-title">版本号</td>
+												<td style="text-align: left;">
+												 <input class="awsui-input" style="width: 100%;" id="appversionofsearch" value="1.0.0" type="text" disabled="disabled">
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">应用类型</td>
+												<td style="text-align: left;">
+													<span id="apptypeofsearch"></span>
+												</td>
+											</tr>
+											<tr id="ssotr">
+												<td class="awsui-ux-title">支持SSO</td>
+												<td style="text-align: left;">
+													<input class="awsui-checkbox large" id="sso" type="checkbox" checked="checked"/>
+													<label class="awsui-checkbox-label" for="sso"> </label>
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">支持的设备类型</td>
+												<td style="text-align: left;">
+													<select id="supportdevicetype" style="width:200px;height: 30px;">
+													    <option value="universal">通用</option>
+													    <option value="phone">手机</option>
+													    <option value="pad">平板</option>
+													</select>	
+												</td>
+											</tr>
+											<tr style="line-height: 22px;">
+												<td class='awsui-ux-title' for='appcategory' >应用分类</td>
+												<td style="text-align: left;">
+													<select name="appcategory" id="appcategory"></select>
+												</td>
+											</tr>
+										</table>
+									</form>
+								</div>	
+							</div>
+						</div>
+						<div style="display:none;" class="awsui-wizard-content-item">
+							<div style="margin:10px;height: 90%;">
+								<div style="height: 100%;">
+									<form style="height: 100%;">
+										<table class="awsui-ux byod-table-cls" style="height: 100%; padding: 0;">
+											<tr style="height: 130px;">
+												<td class="awsui-ux-title">应用简要介绍</td>
+												<td>
+													<textarea id="_edit_desc" class="awsui-textarea" style="height: 100px;"></textarea>
+												</td>
+											</tr>
+											<tr>
+												<td class="awsui-ux-title">应用详细信息</td>
+												<td>
+													<textarea id="_edit_details" class="awsui-textarea" style="height: 138px;"></textarea>
+												</td>
+											</tr>
+										</table>
+									</form>
+								</div>
+							</div>
+						</div>
+						<div id="wizardItemDeploy" style="display:none;" class="awsui-wizard-content-item">
+							<div style="margin:10px;height: 90%;">
+								<div style="height:100%;">
+									<form>
+										<table class="awsui-ux byod-table-cls">
+											<tr id="editiosonlyshow" style="line-height: 35px;">
+												<td class="awsui-ux-title" style="width:300px;">禁止将数据备份到iCloud</td>
+												<td>
+													<input class="awsui-checkbox large" id="_edit_nobackup" value="123456" type="checkbox" checked="checked"/>
+													<label class="awsui-checkbox-label" for="_edit_nobackup"> </label>
+												</td>
+											</tr>
+											<tr style="line-height: 35px;">
+												<td class="awsui-ux-title">设备注销时移除</td>
+												<td>
+													<input class="awsui-checkbox large" id="_edit_remove" value="123456" type="checkbox" checked="checked"/>
+													<label class="awsui-checkbox-label" for="_edit_remove"> </label>
+												</td>
+											</tr>
+											<tr style="line-height: 35px; display:none"">
+												<td class="awsui-ux-title" style="width:300px;">自动安装</td>
+												<td>
+													<input class="awsui-checkbox large" id="_edit_autoinstall" type="checkbox"/>
+													<label class="awsui-checkbox-label" for="_edit_autoinstall"> </label>
+												</td>
+											</tr>
+										</table>
+									</form>
+								</div>					
+							</div>
+						</div>
+						<div style="display:none;" class="awsui-wizard-content-item">
+							<div id="_securityDiv" style="width:100%;height:100%;">
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+	</body>
+</html>

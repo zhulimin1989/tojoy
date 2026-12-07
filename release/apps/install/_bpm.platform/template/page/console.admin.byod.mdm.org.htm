@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mdm/console.admin.byod.mdm.orginazation.js"></script>
+<script type="text/javascript">
+ var 提示 = "<I18N#提示>";
+ var 确认要移走这个权限吗 = "<I18N#确定要移走这个权限吗？>";
+ var aws_portal_请填写检索信息 = "<I18N#请填写检索信息>";
+ var aws_portal_请首先在目录树中勾选要授权的对象再点击此按钮 = "<I18N#请首先在目录树中勾选要授权的对象再点击此按钮>";
+ var datas = <#treeList>;
+</script>
+<style type="text/css">
+img, body, html {
+border: 0;
+height: 100%;
+}
+.x-tree-node-department{background:transparent url(../apps/_bpm.platform/img/model/folder.gif) no-repeat!important;}
+.x-tree-node-user{background:transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat!important;}
+.x-tree-node-manager{background:transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat!important;}	
+.x-tree-node-root{background:transparent url(../apps/_bpm.platform/img/model/add.gif) no-repeat!important;}
+.x-tree-node-role{background:transparent url(../apps/_bpm.platform/img/model/mans.gif) no-repeat!important;}
+.x-tree-node-roleGroup{background:transparent url(../apps/_bpm.platform/img/model/folder.gif) no-repeat!important;}
+.x-tree-node-team{background:transparent url(../apps/_bpm.platform/img/model/mans.gif) no-repeat!important;}
+.x-tree-node-not{background:transparent url(../apps/_bpm.platform/img/model/bullet2.gif) no-repeat!important;}
+.x-tree-node-company{background:transparent url(../apps/_bpm.platform/img/model/home_nav.gif) no-repeat!important;}	
+.active {	background-color: #eaecee;color: #005a9e;font-weight: bold;}
+.groupStyle:hover { background-color: #DCDCDC;}
+.groupStyle {  text-align: center;height: 40px;line-height: 40px;  padding-top: 5px;cursor: pointer; color: #666666;border-bottom-width: 1px;border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204);}
+.group{border-left-width: 1px;border-left-style: solid; border-left-color: rgb(204, 204, 204);border-right-width: 1px;border-right-style: solid; border-right-color: rgb(204, 204, 204)}
+</style>
+<title>权限</title></head>
+<body style="background:#FFF;height: 100%;overflow: hidden;">
+<form action="./w" method=post name=frmMain style="height:100%">
+<table width="100%" border="0" cellpadding=3 cellspacing=0 style='padding-left:12px;padding-right:12px;'>
+     <tr>
+       <td height=25  colspan="2">
+       	    <table border="0" cellpadding=0 cellspacing=0 width="100%">
+       	    	<tr>
+       	    		<td style='white-space: nowrap;width: 100%;  line-height: 17px;'>
+       	    			<input type="text" class="awsui-input" onkeypress="if(event.keyCode==13){return false;}" style='width:300px;' name="search" id="buttonedit" placeholder='<I18N#模糊检索>' value='<#search>'>
+       	    		</td>
+					<td style='white-space: nowrap;width: 100%;'  > <#companyList></td>
+				</tr>
+       	    </table>       		
+       </td>	   
+     </tr>
+     <tr>
+       <td height="100%;">
+       	<ul id="AWSAddressTreeDiv" style='width:680px;height:270px;'></ul>
+ 	   </td>
+     </tr>	
+</table>
+
+<input type=hidden name=cmd value=""> 
+<#sid>
+<input type=hidden name=accessMode value='<#type>'> 
+<input type=hidden name=acOrgId value=''>
+<input type=hidden name=orgType value='0'>
+<input type=hidden name=id>
+<input type=hidden name=type value='<#type>'>
+<#hiddenValue>
+</form>
+</body>
+</html>

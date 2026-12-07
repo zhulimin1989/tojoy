@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IMP Configuration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/exp.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript"> 
+ 
+<!-- 
+var ie5 = (document.all&&document.getElementsByTagName); 
+var step = 0; 
+function setSB(v, el, inforEl, message) { 
+if (ie5 || document.readyState == "complete") { 
+filterEl = el.children[0]; 
+valueEl = el.children[1]; 
+if (filterEl.style.pixelWidth > 0) { 
+var filterBackup = filterEl.style.filter; 
+filterEl.style.filter = ""; 
+filterEl.style.filter = filterBackup; 
+} 
+filterEl.style.width = v + "%"; 
+valueEl.innerText = v + "%"; 
+inforEl.innerText = message; 
+} 
+} 
+function setSBByStep(v, el, inforEl, message) { 
+if (ie5 || document.readyState == "complete") { 
+step = step + v; 
+filterEl = el.children[0]; 
+valueEl = el.children[1]; 
+if (filterEl.style.pixelWidth > 0) { 
+var filterBackup = filterEl.style.filter; 
+filterEl.style.filter = ""; 
+filterEl.style.filter = filterBackup; 
+} 
+filterEl.style.width = step + "%"; 
+valueEl.innerText = step + "%" 
+inforEl.innerText = message; 
+} 
+} 
+window.onload = new Function("setSB(100,sb,infor,\'页面加载完毕\')") 
+function fakeProgress(v, el) { 
+if (v >= 100){ 
+	setSB(100, el, infor, "数据回滚完成！"); 
+}else if(v==0){
+	setSB(0, el, infor, "准备导入[数据模型]对象.......");
+}
+else { 
+setSB(v, el, infor, "Loading ...");
+if(v<20&&v>1){
+	setSB(v, el, infor, "正在初始化数据......");
+}else if(v<80&&v>20){
+	if(v<40&&v>20){
+		setSB(v, el, infor, "正在回滚数据......");
+	}else if(v>=40&&v<60){
+	   
+	    setSB(v, el, infor, "正在回滚数据......");
+		
+	}else if(v>=60&&v<70){
+		setSB(v, el, infor, "正在回滚数据......");
+		
+		
+	}else if(v>=70&&v<80){
+		
+		setSB(v, el, infor, "正在回滚数据......");
+		
+	}
+    
+	
+	
+}else if(v<90&&v>80){
+	setSB(v, el, infor, "正在刷新系统缓存......");
+}else if(v<100&&v>90){
+	setSB(v, el, infor, "正在结束回滚动作......");
+}
+window.setTimeout("fakeProgress(" + (v + 1) + ", document.all[\'" + el.id + "\'])", 100); 
+} 
+} 
+//--> 
+</script>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onload="fakeProgress(<#progress>, sb)">
+<form action="./w" method=post name=frmMain>
+	<table width="100%" border="1" cellspacing="0" cellpadding="0" align="center" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF">
+          <tr><td class="actionsoftPageIndex"> <div id="infor" style="font-size: 12px; width: 100%; color: black; font-family: arial;
+        				position: relative; text-align: center"> </div>
+		 </td></tr>
+		  <tr><td><div id="sb" style="border-right: white 2px inset; border-top: white 2px inset; background: white;
+        border-left: white 2px inset; width: 100%; border-bottom: white 2px inset; height: 20px;
+        text-align: left">
+        <div id="sbChild1" style="filter: Alpha(Opacity=0, FinishOpacity=100, Style=1, StartX=0, StartY=0, FinishX=100, FinishY=0);
+            width: 0%; position: absolute; height: 16px">
+            <div style="font-size: 1px; background: highlight; width: 100%; height: 100%">
+            </div>
+        </div>
+        <div style="font-size: 12px; width: 100%; color: black; font-family: arial; position: absolute;
+            text-align: center">
+            0%</div>
+    </div></td></tr>
+    </table>
+	 <#sid> 
+	<input type=hidden name=cmd value="">
+		<input type=hidden name=pageType value='<#pageType>'>
+</form>
+</body>
+</html>

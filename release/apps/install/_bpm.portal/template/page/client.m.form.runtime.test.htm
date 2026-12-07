@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>NoForm</title>
+		<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/aws.slider.css">
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/ui/client.ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.slider.js"></script>
+	</head>
+	<script type="text/javascript">
+		$(document).ready(function(){
+			var config=UIInit.initUIComponentText('BBB',{"data":{"id":"bb7a3576-e659-4b04-b0a3-1380d6284731","sql":"select * from orguser"},"dataType":"ccJDBC","mapping":{"source":"ID","target":"this"},"pageSize":"20","search":"1"});
+			UIInit.initUIComponentText("BBB",config);
+			UIValidate.validateUIComponentText('BBB','单行(支持键盘参考)',{"length":"20","isNullable":false})
+		})
+	</script>
+	<body>
+		<form method="post" name="frmMain" action="./w" id='frmMain'>
+			<br>
+			<br>
+			<table width="90%" align=center border="0" cellspacing="5" cellpadding="0" class="awsui-ux">
+				<#boItemList>
+			</table>
+			<br>
+			<br>
+			<br>
+			[@Actionsoft]
+			<input type="hidden" name=sid id=sid value="<#sid>">
+		</form>
+	</body>
+</html>

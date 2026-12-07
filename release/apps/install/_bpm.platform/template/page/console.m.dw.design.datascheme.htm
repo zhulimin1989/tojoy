@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 确定 = "<I18N#确定>";
+			var 数据方案名称 = "<I18N#数据方案名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 等字符 = "<I18N#等字符>";
+			var 关闭 = "<I18N#关闭>";
+			var 当前设计窗口不支持该操作 = "<I18N#当前设计窗口不支持该操作>";
+			var 正在提交数据请稍候 = "<I18N#正在提交数据请稍候>";
+			var 添加成功 = "<I18N#添加成功>";
+			var 最后一个数据方案不能删除 = "<I18N#最后一个数据方案不能删除>";
+			var 提示 = "<I18N#提示>";
+			var 是否删除所选的数据方案 = "<I18N#是否删除所选的数据方案>";
+			var 请选择要删除的数据方案 = "<I18N#请选择要删除的数据方案>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 模型分类已存在 = "<I18N#模型分类已存在>";
+			var 取消 = "<I18N#取消>";
+			var 属性配置 = "<I18N#属性配置>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 名称 = "<I18N#名称>";
+			var 不允许包含英文单引号和双引号 = "<I18N#不允许包含英文单引号和双引号>";
+			var 流程管理员 = "<I18N#流程管理员>";
+			var 次数限制 = "<I18N#次数限制>";
+			var 不允许输入非整数 = "<I18N#不允许输入非整数>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 请输入数字 = "<I18N#请输入数字>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><I18N#设计器></title>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script src="../commons/js/awsui.js"></script>
+		<script>
+			var formulaLabelMap = <#formulaLabelMap>;
+			var boExpressKeywords = <#boExpressKeywords>;
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.datascheme.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript">
+			var defaultSelectedId = '<#defaultSelectedId>';
+			var viewTitle = '<#titleLabel>';
+			var nodelist = '';
+			var selId = "<#selId>";
+			var nodename = '<#nodeName>';
+			var cmd = '<#cmds>';
+			var uuid = '<#uuid>';
+			var elementsPropertiess = <#elementsProperties>;
+			var processProperties = <#processProperties>;
+			var nodeUserTaskList = '<#nodeList>';
+			var processDefTitle = "<#processDefTitle>";
+			var categoryName = "<#categoryName>";
+			var processGroupName = "<#processGroupName>";
+			var processGroupId = "<#processGroupId>";
+			var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+			if (isReadOnlyAppAuth){
+				document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+			}
+			function fixSelectWidth(wid,$span){
+				$span.css("width", wid);
+				$span.children("select").css("width", wid + 10);
+				$span.children("span").css("width", wid - 11);
+			}
+		</script>
+		<style>
+			.xboxcontent {
+				border: 1px solid #C6C8CC;
+				margin: 17px 15px 10px;
+				padding: 2px;
+				-moz-border-radius: 4px;
+				-webkit-border-radius: 4px;
+				-o-border-radius: 4px;
+				border-radius: 4px;
+				background-color:#F8F8F8;
+			}
+			.xboxcontent textarea{
+                    width: 192px;
+                    height: 46px;
+                    overflow: auto;
+                    border-radius: 4px;
+                    background-color:#fff;
+			}
+            .xboxcontent .ttd{
+                text-align: center;
+            }
+			.xboxcontent .deleteimg{
+			    margin: 0px 4px 0px 0px;
+			    cursor:pointer;
+			}
+			
+			.selected {
+                -moz-box-shadow: 0px 0px 13px 1px rgba(0, 0, 0, 0.3);
+                -webkit-box-shadow: 0px 0px 13px 1px rgba(0, 0, 0, 0.3);
+                -o-box-shadow: 0px 0px 13px 1px rgba(0, 0, 0, 0.3);
+                -ms-box-shadow: 0px 0px 13px 1px rgba(0, 0, 0, 0.3);
+                box-shadow: 0px 0px 13px 1px rgba(0, 0, 0, 0.3);
+			}
+.bottomBtn {
+    border: 1px solid #66A1E1;
+    border-radius: 2px;
+    width: 150px;
+    height: 28px;
+    line-height: 27px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #66A1E1;
+    margin-top: 16px;
+    text-align: center;
+    cursor: pointer;
+}
+.bottomBtn img {    
+    height: 10px;
+    vertical-align: top;
+    margin-top: 9px;
+    margin-right: 3px;
+}
+.bottomBtn label {
+    font-size: 14px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+.nodeDiv{
+    max-height: 500px;
+    overflow: auto;
+    padding: 1px;
+}
+		</style>
+	</head>
+	<body style="overflow: hidden;">
+		<form action="./w" method="post" id="frmMain" name="frmMain">
+			<div id="headDiv">
+				<div class="awsui-toolbar">
+					<span> 
+                        <button type="button" id="saveDataSchemeBtn" class="button green" style="margin-top: 2px;"><I18N#保存></button>
+                        <button type="button" id="openProcessPropertyBtn" class="button" style="margin-top: 2px;"><I18N#属性></button>
+					<a id="debugBtn" style="display:none;" class="awsui-linkbutton" ><span class="icon icon-simulate"></span><span class="title"><I18N#调试></span></a> </span>
+					<span id="workFlowTypeTBDiv" style="display: none;"> <a id="enterDWBtn" class="awsui-linkbutton" style="display: none;"><span class="icon icon-dataView"></span><span class="title"><I18N#进入数据窗口模型></span></a> </span>
+				</div>
+			</div>
+			<div id="leftDiv" style="width:280px;overflow: auto;">
+			    <div class="nodeDiv">
+				<#nodeNames>
+				</div>
+                <div id="addDataSchemeBtn" class="bottomBtn">
+                    <img src="../commons/js/jquery/themes/default/ui/images/add_dw.png"><label><I18N#添加></label>
+                </div>
+			</div>
+			<div id="rightDiv">
+				<iframe id='properties_frame' name='properties_frame' frameborder="0" style="width:100%;height:100% "></iframe>
+			</div>
+			<!--<I18N#添加数据方案窗口>-->
+			<div id="addDataScheme_Dialog" style="width:390px;height:212px;display:none" title='<I18N#添加数据方案>'>
+				<table class="awsui-ux">
+					<tr>
+						<td width="100px"><I18N#数据方案名称></td><td><span class="required">
+							<input type='text' maxlength="100" id='dataplan' class="awsui-input">
+						</span></td>
+					</tr>
+					<tr>
+						<td><I18N#表达式内容></td>
+						<td>						<textarea id='expressioncontent' style='overflow:hidden' class="awsui-textarea"></textarea></td>
+					</tr>
+				</table>
+			</div>
+			<input type="hidden" name="cmd" id="cmd" />
+			<!-- 			<input type="hidden" name="nodeName" id="nodeName" value='<#nodeName>'/> -->
+			<input type="hidden" name="processGroupName" id="processGroupName" value='<#processGroupName>'/>
+			<input type="hidden" name="processGroupName_b64" id="processGroupName_b64" value='<#processGroupName_b64>'/>
+			<input type="hidden" name="titleId" id="titleId" value='<#titleId>'/>
+			<input type="hidden" name="dwViewId" id="dwViewId" value='<#defaultSelectedId>'/>
+			<input type="hidden" name="defaultDwViewId" id="defaultDwViewId" value='<#defaultSelectedId>'/>
+			<input type="hidden" name="toolBarId" id="toolBarId" value='<#toolBarId>'/>
+			<input type="hidden" name="dataGridId" id="dataGridId" value='<#dataGridId>'/>
+			<input type="hidden" name="searcherId" id="searcherId" value='<#searcherId>'/>
+			<input type="hidden" name="nodeNo" id="nodeNo" value='<#nodeNo>'/>
+			<input type="hidden" name="processDefId" id="processDefId" value='<#processDefId>'/>
+			<input type="hidden" name="engineType" id="engineType" value='<#engineType>'/>
+			<input type="hidden" name="activityDefId" id="activityDefId" value='<#activityDefId>'/>
+			<input type="hidden" name="mulitTableHeadId" id="mulitTableHeadId" />
+			<input type="hidden" name="bunisEventId" id="bunisEventId" />
+			<input type="hidden" name="resourceId" id="resourceId" value=''/>
+			<input type="hidden" name="resourceType" id="resourceType" value=''/>
+			<input type="hidden" name="delid" id="delid" value=''>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+			<#sid>
+		</form>
+		<!--<I18N#全局属性窗口>-->
+		<div id="processPropertyp_Dialog"  style="width:860px;display:none;" class="dialog-wrap">
+			<iframe name="processPropertyp_iframe" id="processPropertyp_iframe" style="width:100%;height:100%;border:0;"></iframe>
+		</div>
+	</body>
+</html>

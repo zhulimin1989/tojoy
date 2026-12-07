@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <title>UI组件自定义权限</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/adv/boac/js/console.m.ui.design.adv.boac.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+        <style type="text/css">
+            .required {
+                position: relative;
+            }
+            
+            .required:before {
+                content: '*';
+                margin-top: 5px;
+                margin-left: -9px;
+                position: absolute;
+                color: #ff0000;
+            }
+            td{
+            	padding: 2px 0px;height: 27px;
+            }
+        </style>
+    </head>
+    <body >
+        <form id='frmMain' name='frmMain' >
+           <table style="width:100%;border:0px;" cellpadding="0" cellspacing="0">
+                   <tbody>
+                    <tr>
+                    	<td width="18%"></td>
+                    	<td  >
+							
+                         	代码中可调用SDK.getPermAPI().havingACPermission(uid,resourceType,resourceId,accessMode)方法判断当前用户是否有访问权限。</br>
+                          	参数说明:</br>
+					        uid：待鉴权的用户UID</br>
+				            resourceType：固定值："platform.process"</br>
+					        resourceId：当前boId(记录ID)</br>
+					        accessMode：固定值：0</br>
+					       </td>
+					</tr>
+                </tbody>
+            </table>
+
+        </form>
+		<input type="hidden" id='sid' name='sid' value='<#sid>' />
+    </body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/theme/theme.css" />
+    <link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.page.comment.css" />
+    <style>
+        #ActionsoftCommentZone legend {
+            padding-left: 6px;
+            width: 98%;
+            margin: 0px;
+            border-bottom: 0px;
+            border-left: 5px solid rgb(45, 129, 221);
+        }
+    </style>
+    <script>
+        var commentSize = <#commentSize>;
+        var opinionOptionRequired = "<#opinionOptionRequired>";
+        var formRuntimeParam = <#formRuntimeParam>;
+        var isCommentsLibAval = <#isCommentsLibAval>;
+        var isOldCommentApp = <#isOldCommentApp>;
+        var fileSizeMax = <#fileSizeMax>;
+        var isMobile = <#isMobile>;
+    </script>
+    <script>
+        var 请为审核意见上传附件 = "<I18N#请为审核意见上传附件>";
+        var 意见留言不允许超过 = "<I18N#意见留言不允许超过>";
+        var 字 = "<I18N#字>";
+        var 请选择审核菜单 = "<I18N#请选择审核菜单>";
+        var 意见留言不允许为空 = "<I18N#意见留言不允许为空>";
+        var 下一步 = "<I18N#下一步>";
+    </script>
+    <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.page.comment.js"></script>
+    <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.page.comment.util.js"></script>
+    <script>
+        jQuery(document).ready(function(){
+            parent.$("#dialog_toolbar_action").show();
+            parent.$("#BTN_Default_Action").text(下一步);
+            parent.$("#BTN_Default_Close").hide();
+            parent.$("#dialog_toolbar_action").find(".awsui-public-box-close").hide();
+            parent.$("#BTN_Default_Action").off("click").on("click", function () {
+                try {
+                    parent.window.frames['dialog_toolbar_action_page_frame'].saveCommentInfo();
+                } catch (e) {
+                    parent.window.frames['dialog_toolbar_action_page_frame'].contentWindow.saveCommentInfo();
+                }
+                return false;
+            });
+            // 计算高度
+            var textareaobj = $("textarea#msg");
+            if (textareaobj.length > 0) {
+                var fileHeight = $("#opinionFile").length ? $("#opinionFile").height() : 0;
+                var firstTrHeight = textareaobj.parent().parent().parent().parent().find("tr:first").height();
+                textareaobj.height($(window).height() - fileHeight - firstTrHeight - 82);
+            }
+            if ($(".commentLibOp").length > 0) {
+                parent.$("#dialog_toolbar_action #dialog_toolbar_action_area").height(297);
+            }
+            $("#msg").css("width","100%");
+            $("#ActionsoftCommentZone").css("right","-6px");
+            $("#ActionsoftCommentZone").css("width","98%");
+        });
+
+        function saveCommentInfo() {
+            if (checkCommentAndFiles()) {
+                var commentInfo = getCommentInfo("#ActionsoftCommentZone");
+                parent.disableAll();
+                awsui.ajax.request({
+                    url: './jd',
+                    type: 'POST',
+                    dataType: 'text',
+                    alert: false,
+                    data: {
+                        sid: $("#sid").val(),
+                        cmd: 'CLIENT_BPM_TASK_SAVE_COMMENT_SEND',
+                        processInstId: $("#processInstId").val(),
+                        taskInstId: $("#taskInstId").val(),
+                        commentInfo: awsui.encode(commentInfo)
+                    },
+                    success: function (r) {
+                        document.write(r);
+                    }
+                });
+            }
+        }
+
+        function checkCommentAndFiles() {
+            var container = isMobile == "true" ? parent : window;
+            var opinionOptionRequired = $("#msg").parent().hasClass("required");
+            var msg = $.trim($("#msg").val());
+            var opinionFileRequired = $("#commentFilesBtn").parent().hasClass("required");
+            var hasFiles = $("#DOM_AWS_OPINION_MSG_FilesTable .comment_file_item").length > 0;
+            if (opinionOptionRequired == true && msg != undefined && msg.length == 0) {
+                container.$.simpleAlert("close");
+                if (typeof (WebOffice2015) == "function") {
+                    $("#msg").focus();
+                    $.simpleAlert("意见留言不允许为空", "info", {model: true});
+                } else {
+                    $("#msg").focus();
+                    $.simpleAlert("意见留言不允许为空", "info");
+                }
+                enableAll();
+                return false;
+            }
+            if (opinionFileRequired == true && !hasFiles) {
+                container.$.simpleAlert("close");
+                if (typeof (WebOffice2015) == "function") {
+                    container.$.simpleAlert("请为审核意见上传附件", "info", {model: true});
+                } else {
+                    container.$.simpleAlert("请为审核意见上传附件", "info");
+                }
+                enableAll();
+                return false;
+            }
+            return true;
+        }
+
+        var AWSFormMainUtil = {
+            checkExtendBtn : function (){
+                return false;
+            }
+        };
+    </script>
+</head>
+<body>
+<form action="./w" method="post" name="frmMain" id='frmMain'>
+    <table class="awsui-ux" id="Comment_Exec_Window" style="padding: 0;">
+        <tbody>
+        <tr>
+            <td><#commentHtml></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <input type="hidden" id="sid" name="sid" value="<#sid>">
+    <input type="hidden" id="cmd" name="cmd">
+    <input type="hidden" id="appId" name="appId" value="<#appId>">
+    <input type="hidden" id="processInstId" name="processInstId" value="<#processInstId>">
+    <input type="hidden" id="taskInstId" name="taskInstId" value="<#taskInstId>">
+    <input type="hidden" id="commentSize" name="commentSize" value="<#commentSize>">
+    <input type="hidden" id="commentPositionType" name="commentPositionType" value="<#commentPositionType>">
+</form>
+</body>
+</html>

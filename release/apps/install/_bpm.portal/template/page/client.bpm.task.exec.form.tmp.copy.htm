@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>模板复制</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<!--<style type="text/css">
+		.user {
+    		background: transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat !important;
+		}
+        .manager {
+            background: transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat !important;
+        }
+        #AWS_OPINION_MSG_Files td{
+			/*white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;*/
+			cursor: pointer;
+		}
+		.department {
+		    background: transparent url(../apps/_bpm.platform/img/model/org-1.gif) no-repeat !important;
+		}
+		.sid{
+			display: block;		
+			background-color: #e0eeff;	
+			margin-bottom: 5px;
+		}
+		</style>-->
+		<!--<script>
+			var 阅办 = "<i18n#阅办>";
+			var 会签 = "<i18n#会签>";
+			var 加签 = "<i18n#加签>";
+			var 协同 = "<i18n#协同>";
+			var activeType = <#activeType>;
+		</script>-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<!--<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/Base64.js"></script>-->
+		<!--<script>
+			function send(){
+				return createAdHocTask(frmMain,'CLIENT_BPM_TASK_ADHOC_TASK');
+			}
+			$(function(){IEOrEdgeScroll($("#contentDiv"));});
+		</script>-->
+	</head>
+	<body style="height:100%">
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<div border="0" class="awsui-toolbar">
+				<table width="100%">
+					<tr>
+						<#addParticipantsType>
+						<td width="40%" align="center" valign="middle" nowrap></td>
+					</tr>
+				</table>
+			</div>
+			<div id="contentDiv" style="overflow-y: auto;height:380px;">
+				<table width="100%" style="table-layout: fixed;" cellspacing="5px">
+					<tr >
+						<td  >
+							<legend style="padding-left:5px"><I18N#人员列表></legend>
+							<div id="personList" style="padding-left:5px;height:140px;display: none;">
+									<div class="companyTree" style="width:60%;border:1px #c5c5c5 solid;height:200px;overflow: auto ;float:left;">
+										<ul id="tree"></ul>
+										<select name="selectMail" id="selectMail" class="awsui-input" multiple style="display:none;"></select>
+									</div>
+									<div style="width:20px;height:200px;line-height:200px;float:left;vertical-align: middle;text-align: center">-></div>
+									<div style="border:1px #c5c5c5 solid;float:left; width:36%;height:200px;overflow: auto ;" id="personDiv" ></div>
+							</div>
+						</td>
+					</tr>
+					<tr >
+						<td>
+							<table style="table-layout: fixed;" border="0" cellpadding="0" cellspacing="0" width="100%" >
+								<tr id="receivePerson" height="28" style="display:none;">
+									<td style="width:90px;padding: 0 5px;" ><span ><I18N#接收人></span></td>
+									<td id="participantId" style="padding: 0 5px;"> </td>
+								</tr>
+								<tr  >
+									<td colspan="2" style="padding: 0 5px;">
+										<legend><I18N#留言></legend>
+										<textarea name=msg class='txt awsui-textarea' placeholder='<I18N#意见留言>' style="width: 100%;height:100px;" id='msg'><#textarea></textarea>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class="adhocFiles">
+						<td>
+								<table width="100%"> 
+									<tr>
+										<td>
+											<span style="font-size:16px;"><I18N#附件><img src="../commons/img/down16.png"  onclick="showFile(this);" style="cursor: pointer;"></span>
+										</td>
+										<td align="right">
+											<span id="commentFiles" class="button green"  onclick="return false;"><I18N#上传></span>
+							                <input type="hidden" id="files" name="files" value="<#files>">
+										</td>
+									</tr>
+								</table>
+						</td>
+					</tr>
+					<tr class="adhocFiles">
+						<td>
+							<div id="DOM_AWS_OPINION_MSG_Files" ><#attachments></div>	
+						</td>
+					</tr>
+				</table>
+			</div>
+
+			<#sid>
+			<input type="hidden" id="cmd" name="cmd">
+			<input type="hidden" id="commentId" name="commentId" value="<#commentId>">
+			<input type="hidden" name="commentInfo" value=''>
+			<input type="hidden" id="appId" name="appId" value="<#appId>">
+			<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+			<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+			<input type="hidden" name="title" id="title"  value='<#title>' />
+			<input type="hidden" name="titleType" id="titleType" value='<#titleType>'/>
+			<input type="hidden" id="isCreate" name="isCreate" value="<#isCreate>" />
+			<input type="hidden" id="type" name="type" value="" />
+			<input type="hidden" id="addressConfig" name="addressConfig" value="<#addressConfig>" />
+			<input type="hidden" id="filterClass" name="filterClass" value="<#filterClass>" />
+			<input type="hidden" id="fileSizeMax" name="fileSizeMax" value="<#fileSizeMax>" />
+		</form>
+	</body>
+</html>

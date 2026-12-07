@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>创建一个新的流程模型...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<style type="text/css">
+	.awsui-combobox li img {
+	   	width: 16px;
+	    height: 16px;
+	    top: 6px;
+	    left: 8px;
+	    position: static;
+	    padding-right: 2px;
+	    opacity: 1;
+	    filter: alpha(opacity = 60);
+	}
+	#select2-appid_select-results {
+		max-height : 150px;
+	}
+	#select2-type_select-results {
+		max-height : 120px;
+	}
+	#select2-group_select-results {
+		max-height : 100px;
+	}
+</style>
+<script type="text/javascript">
+	var 请选择一个应用 = "<I18N#请选择一个应用>";
+	var 请选择或输入一个业务模型分类 = "<I18N#请选择或输入一个业务模型分类>";
+	var 建议和流程名称一致 = "<I18N#建议和流程名称一致>";
+	var 请选择或输入一个流程组 = "<I18N#请选择或输入一个流程组>";
+	var 流程名称不允许为空 = "<I18N#流程名称不允许为空>";
+	var sessionId = "<#sid>";
+	var processDefGroupNames=[];
+	var type,appid,value;
+	var versionId = "<#versionId>";
+	var processName = "<#name>";
+	var isPalManage = <#isPalManage>;
+	var isSubmit=false;
+	function submitBtn() {
+		if($("#appid_select").val() == null || $("#appid_select").val() == '') {
+			$.simpleAlert(请选择一个应用, "info", 2000);
+			return;
+		}
+		if($("#type_select").val() == null || $("#type_select").val() == '') {
+			$.simpleAlert(请选择或输入一个业务模型分类, "info", 2000);
+			return;
+		}
+		if($("#group_select").val() == null || $("#group_select").val() == '') {
+			$.simpleAlert(请选择或输入一个流程组, "info", 2000);
+			return;
+		}
+		if($("#processName").val().trim() == '') {
+			$.simpleAlert(流程名称不允许为空, "info", 2000);
+			return;
+		}
+		if ($('#qdbtn').hasClass('awsui-btn-disabled')) {
+			return;
+		}
+		disableButton();
+		var param = {
+				"cmd":"CONSOLE_OPEN_COE_PAL_MARK_DISTRIBUTION_SSC_SAVE",
+				"sid":encodeURIComponent($("input[name='sid']").val()),
+				"versionId":versionId,
+				"appid":$("#appid_select").val(),
+				"processType":$("#type_select").val(),
+				"processGroup":$("#group_select").val(),
+				"processName":$("#processName").val()};
+		awsui.ajax.request({
+		    url : "./jd",
+		    method : "POST",
+		    data : param,
+		    ok : function(r) {
+		    	if (r.data.message == "分配成功") {
+					$.simpleAlert(r.data.message, "ok", 2000, {callback:function(){
+					        var isEnableBut = false;
+							if (parent.$("a[child-list]").length > 1) {
+								parent.$("a[child-list].current").remove();
+								parent.$("a[child-list]:visible:first").trigger('click');
+                                isEnableBut = true;
+							} else {
+                                try {
+                                    parent.parent.FrmDialog.close("iflowlist");
+                                } catch (e) {
+                                    parent.$("a[child-list].current").remove();
+                                    isEnableBut = false;
+                                }
+							}
+							if(isEnableBut){
+                                enableButton();
+							}
+						}});
+				} else {
+					parent.parent.$.simpleAlert(r.data.message, "error");
+					enableButton();
+				}
+
+		    },
+		    err:function(r){
+		    	enableButton();
+		    }
+		});
+	}
+
+	function enableButton() {
+		$('#qdbtn').removeClass('awsui-btn-disabled')
+		$('#qdbtn').addClass('awsui-btn-blue');
+	}
+
+	function disableButton() {
+		$('#qdbtn').removeClass('awsui-btn-blue')
+		$('#qdbtn').addClass('awsui-btn-disabled');
+	}
+
+    function getCurrentAppIdList() {
+        var data = null;
+        awsui.ajax.request({
+            url: './jd',
+            type: 'GET',
+            async: false,
+            data: {
+                sid: $("#sid").val(),
+                cmd: 'CONSOLE_M_GET_APPLIST'
+            },
+            error: function (XMLHttpRequest, textStatus, errorThrown) {
+            },
+            success: function (r) {
+                data = r.data;
+            }
+        });
+        return data;
+    }
+
+	$(document).ready(function(){
+		var appList = $.extend(true, [], getCurrentAppIdList());
+		appList.shift();
+		initSelect('app', appList);
+		initSelect('type', []);
+		initSelect('group', []);
+		if (isPalManage) {// 不可编辑
+			$('#processName').attr('disabled', 'disabled');
+		}
+		//判断流程图片imgdata是否为空
+		var imgData = "<#imgdata>";
+		if (imgData.trim() == "") {
+			$("#imgTd").css("display", "none");
+		}
+	});
+
+	function initSelect(type, data) {
+		if (type == 'app') {
+			var apphtml = "<span class='required'><select id='appid_select' style='width:100%;'></select></span>";
+			$("#appContent").html(apphtml);
+		    var options = {
+		    		placeholder: 请选择一个应用,
+		    		allowClear: true,
+		    		data: data
+		    };
+		    $("#appid_select").select2(options);
+		    $('#appid_select').val("").trigger("change");
+			$('#appid_select').on('select2:select', function (evt) {
+				var data = evt.params.data;
+				valueonchange('0', data.id);
+			});
+		}
+		if (type == 'type') {
+			var typehtml = "<span class='required'><select id='type_select' style='width:100%;'></select></span>";
+			$('#processType').html(typehtml);
+			var options = {
+		    		placeholder: 请选择或输入一个业务模型分类,
+		    		allowClear: true,
+		    		data: data,
+		    		tags: true
+		    };
+			$("#type_select").select2(options);
+		    $('#type_select').val("").trigger("change");
+			$('#type_select').on('select2:select', function (evt) {
+				var data = evt.params.data;
+				valueonchange('1', data.id);
+			});
+		}
+		if (type == 'group') {
+			if (isPalManage) {
+				data = [
+					{id:processName,text:processName}
+				]
+			}
+			var grouphtml = "<span class='required'><select id='group_select' style='width:100%;'></select></span>";
+
+			$('#groupName').html(grouphtml);
+			var options = {
+		    		placeholder: 建议和流程名称一致,
+		    		allowClear: true,
+		    		data: data,
+		    		tags: true
+		    };
+			if (isPalManage) {
+				$("#group_select").prop("disabled", true);
+			}
+			$("#group_select").select2(options);
+			if (isPalManage) {
+				$("#group_select").addClass('select2-container--disabled');
+			} else {// 不能修改
+				$('#group_select').val("").trigger("change");
+			}
+		    $('#group_select').on('select2:select', function (evt) {
+				// var data = evt.params.data;
+			});
+		}
+	}
+
+	function valueonchange(t,v){
+		var type = t;
+		var value = v;
+		appid = $('#appid_select').val();
+		if(type == "2"){//分组处理
+			var tempGroup = {};
+			for(var uuid in groups){
+				tempGroup[groups[uuid]] = uuid;
+			}
+			value = tempGroup[v];
+		}
+		awsui.ajax.request({
+		    url : "./jd",
+		    method : "POST",
+		    data : {"sid": $("#sid").val(),
+		    		"cmd": "CONSOLE_OPEN_COE_PAL_MARK_DISTRIBUTION_SSC",
+		    		"type":type,
+		    		"appid":appid,
+		    		"value":value},
+		    ok : function(r) {
+		        if(r.data.type=="0") {
+		        	// 初始化分类
+		        	initSelect('type', r.data.data);
+	        	} else if(r.data.type=="1") {
+	        		// 初始化流程组名称
+	        		initSelect('group', r.data.data);
+	        	} else if(r.data.type=="2") {
+	        	}
+	        	return false;
+		    },
+		    err:function(r){
+		    	console.log(r);
+		    }
+		});
+
+	   return false;
+	}
+
+	function formatState(state) { // select2的前缀实现方法
+		if (!state.id) {
+			return state.text;
+		}
+		var $state = $('<span>' + state.imgs + state.text + '</span>');
+		return $state;
+	};
+</script>
+</head>
+<body>
+<form action="../r/w" method=post id="frmMain" name=frmMain>
+	<div id="northPanel">
+	<table width="98%" border="0" cellspacing="2" cellpadding="2" bordercolorlight="#4A9FB5" bordercolordark="#FFFFFF" align="center" style="margin-bottom:3px;">
+		<tr>
+			<td valign="top">
+					<br/><br/><br/><br/>
+					<table border="0" cellspacing="2" cellpadding="2">
+						<tr>
+							<td width="140"><table border="0" align="center" cellpadding="5" cellspacing="5">
+								<tr>
+								<td id="imgTd">
+								<img src="<#imgdata>" style="height:150px">
+								</tr></td><tr><td>
+								</table>
+							</td>
+							<td align="left">
+								<table class="awsui-ux">
+									<tr>
+										<td class="awsui-ux-title" style="padding-left:0px;">App应用</td>
+										<td id="appContent"></td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title" style="padding-left:0px;">模型分类</td>
+										<td id="processType"></td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title" style="padding-left:0px;">流程组名称</td>
+										<td id="groupName"></td>
+									</tr>
+									<tr>
+										<td class="awsui-ux-title" style="padding-left:0px;">流程名称</td>
+										<td><span class='required'><input name="processName" value="<#name>" type="text" class="awsui-input" id="processName" maxlength="100" style="width: 100%;" ></span></td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table>
+			</td>
+		</tr>
+	</table>
+	<a style="position: absolute; right: 25px; bottom: 20px;" class="awsui-btn awsui-btn-blue" onclick="submitBtn()" id='qdbtn' style='margin-left:190px'>确定</a>
+	</div>
+	<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+	<input type="hidden" name="data" value=""/>
+	<input type="hidden" name="appId" value="_bpm.platform"/>
+	<input type="hidden" name="isContinueNew" value=""/>
+	<input type="hidden" name="processGroupId" id='processGroupId' value=""/>
+</form>
+</body>
+</html>

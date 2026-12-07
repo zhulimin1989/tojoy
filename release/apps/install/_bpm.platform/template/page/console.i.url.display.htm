@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><#title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+ 
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<link rel="stylesheet" type="text/css" href="../aws_css/ext-all-patch.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+ 
+<!-- skin resource of AWS-->
+<link rel=Stylesheet type='text/css' media=all href='../aws_skins/_def51/css/public.css'>
+ 
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<style type="text/css"> 
+.cls-executeTask {background-image:url(../aws_img/admin.gif) !important;}
+.cls-attach {background-image:url(../aws_img/attach.gif) !important;}
+.cls-entrust2Other {background-image:url(../aws_img/d-method.gif) !important;}
+</style>
+<script type="text/ecmascript">
+	function SetCwinHeight(){
+	  var iframeid=document.getElementById("pageFrame"); //iframe id
+	  if (document.getElementById){
+		   if (iframeid && !window.opera){
+			    if (iframeid.contentDocument && iframeid.contentDocument.body.offsetHeight){
+			     		iframeid.height = document.body.clientHeight - 30;
+			    }else if(iframeid.Document && iframeid.Document.body.scrollHeight){
+			     		iframeid.height = document.body.scrollHeight - 30;
+			    }
+		   }
+	  }
+ }
+</script>
+</head>
+<body style="overflow:hidden" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" bgcolor="#FFFFFF"  >
+<form action="./message.wf" method=post name=frmMain >
+<div class=Noprint>
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+	<tr><td class=actionsoftPageButtonBlank>&nbsp;</td>
+ 
+</tr>
+</table>
+              
+<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center" bordercolorlight="#5FADC5" bordercolordark="#FFFFFF">
+<tr style="display:<#ishiddenToolbar>;"> 
+<td width=100% class="actionsoftToolBar" align="right">
+	<span id=securityOption></span>
+&nbsp;&nbsp;&nbsp;&nbsp;<input type=button name=ENTRUSTB value='委托办理' disabled=true  class ='actionsoftButton'  border='0'>&nbsp;<input  name=SAVEB disabled=true  type=button value='暂存' class ='actionsoftButton'   border='0'>&nbsp;<input name=TRANB id=TRANB disabled=true type=button value='办  理'  class ='actionsoftButton' border='0'>&nbsp; 
+</td>
+</tr>
+</table>
+ 
+<#sid>
+</div>
+<iframe  name="pageFrame" marginheight="0"  marginwidth="0" frameborder="0" onload="Javascript:SetCwinHeight()"  src="<#url>" align=center width=100% height=500></iframe>
+</form>
+<script type="text/ecmascript">
+	SetCwinHeight();
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

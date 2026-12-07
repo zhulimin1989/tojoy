@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>设备列表Tab-应用列表</title>
+	<meta name="decorator" content="none"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/byod/mdm/console.admin.byod.mdm.equipmentlist.applist.css" type="text/css"/>
+	<script>
+		var osType = '<#osType>';
+		var deviceId = '<#deviceId>';
+		$(document).ready(function() {
+			$(window).resize(function() {
+		      	$("#applist_panel").width($("#toolbar-applist").width()-120).height($("#toolbar-applist").height());
+		      	$("#applist_div").width($("#applist_panel").width()-20).height($("#applist_panel").height());
+			});
+			$(window).trigger('resize');
+		});
+	</script>
+</head>
+<div id="deleteappdiv" style="margin-top: 14px;float: right;"><button class="awsui-btn awsui-btn-blue" onclick="Equipment.deleteApp(deviceId,osType);" >删除选中</button></div>
+<div id="applist_panel" style="top:140px;">
+			<div id="applist_div" unitnumel="5" style="width: 1060px; height: 220px;">
+				<#htmlList>
+		</div>
+</div>
+<div title="提示" style="width:272px; height:106px;display:none;z-index: 9999;" id="confirmDialog">
+			<div id='content' style='margin:10px;height:20px;'>
+				  <div class="msg">
+				  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+				  </div>
+			</div>
+</div>
+</html>

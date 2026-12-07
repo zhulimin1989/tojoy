@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+	<head>
+        <title>图片标识上传</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/awsui.js"></script>
+		<style>
+			.awsui-select-span{
+				top:3px;
+			}
+			.file_item{
+				margin-top: 5px;
+			}
+
+			.aws-form-ui-file-item-info, .aws-form-comment-info {
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				color: #CECECE;
+				min-width: 268px;
+				position: absolute;
+				right: 0px;
+				text-align: right;
+			}
+
+			.aws-form-ui-file-item-editor {
+				position: absolute;
+				right: 0px;
+				display: none;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+			}
+
+			.aws-form-ui-file-item-name {
+				display: inline-block;
+				max-width: 90%;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				margin-right: 3px;
+			}
+
+
+			.filename_panel {
+				position: absolute;
+			}
+
+			.aws-form-ui-file-filename span {
+				white-space: nowrap;
+				overflow: hidden;
+				max-width: 90%;
+				text-overflow: ellipsis;
+				display: inline-block;
+			}
+
+			.aws-form-ui-file-filename img {
+
+			}
+
+			.filename_panel a {
+				padding-left: 2px;
+				/*position: fixed;*/
+				/*float: right;*/
+			}
+
+
+			.aws-form-ui-file-remark {
+				color: #aaa;
+				font-size: 12px;
+				min-width: 50px;
+				position: absolute;
+				float: right;
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				padding-left: 2px;
+
+			}
+			.aws-form-ui-file-addComment i {
+				color: #666 !important;
+			}
+
+			.aws-form-ui-file-remark {
+				color: #aaa;
+				font-size: 12px;
+				min-width: 50px;
+				position: absolute;
+				float: right;
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				padding-left: 2px;
+				max-width: 16% !important;
+
+			}
+			#commonFiles{
+				font-size: 13px;
+				color: rgb(102, 102, 102) !important;
+				border-width: 1px;
+				border-style: solid;
+				border-color: rgb(204, 204, 204);
+				border-image: initial;
+				padding: 3px 9px;
+				border-radius: 2px;
+			}
+			.downloadfile{
+				top: 4px;
+				cursor: pointer;
+				position: relative;
+				display: none;
+				border: 1px solid #ccc;
+				padding: 3px 8px;
+				border-radius: 2px;
+				color: #666 !important;
+				font-size: 13px;
+			}
+			.aws-form-ui-file-filename .awsui-iconfont {
+				margin-right: 2px;
+				font-size: 13px;
+			}
+			.aws-form-ui-file-addComment{
+				margin-right: 10px;
+			}
+		</style>
+  		<script type="text/javascript">
+			var 上传成功同名文件被覆盖 = "<I18N#上传成功同名文件被覆盖>";
+			var boDefId = '<#boDefId>';
+            var boId = '<#boId>';
+            var uiSetting = <#uiSetting>;
+            var boItemDefName = '<#boItemName>';
+            var rowIndx = '<#rowIndx>';
+            var boDefName = '<#boDefName>';
+            var fileNames = '<#fileNames>';
+			var readonly=<#readonly>;
+			var showSecurityLevel=<#showSecurityLevel>;
+			var AWSFormMainUtil = {
+				changeLevel: function (obj, fid) {
+					parent.AWSFormMainUtil.changeLevel(obj, fid);
+				}
+			}
+
+        </script>
+		<script src="../apps/_bpm.portal/js/client.common.file.js"></script>
+	</head>
+	<body style="background:#FFF;overflow-x:hidden;width: 100vw;">
+		<form action="./w" method="post" name="frmMain">
+			<div  style="padding: 5px;">
+				<span style='position:relative;left:2px;top: 4px;font-size:13px;margin-right:4px; cursor:pointer;color:#2d7ace;display: <#displayCss>' id="commonFiles"><span class="awsui-iconfont">&#xe6c3;</span>&nbsp;<I18N#上传></span>
+				<#downLoadBtn>
+				<span class="security_panel" style="display: none;position: relative;top: 3px;">
+					<#selHtm>
+				</span>
+				<div style="display: inline-block;float: right;"><#groupNameList></div>
+				<span id="labelauty_ajax_file" style="position: relative;display:none">
+				  <input type="checkbox" class="awsui-checkbox" checked="checked" id="compress_ajax_file" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;">
+				  <label style="margin:0 5px;font-size:16px;position:relative;top: 2px;"><I18N#压缩></label>
+				  <input type="checkbox" class="awsui-checkbox" checked="checked" id="watermark_ajax_file" style="position: absolute; top: -20%; left: -20%; display: block; width: 140%; height: 140%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;">
+				  <label style="margin:0 5px;font-size:16px;position:relative;top: 2px;"><I18N#水印></label>
+				</span>
+				<div width="100%" height="100%"  style="margin-top: 15px;" id="file_tab" >
+					<!--<#headHtml>-->
+					<#fileHtml>
+				</div>
+			</div>
+			<#fileInput>
+			<input type="hidden" id='sid' name="sid" value="<#sid>"/>
+			<input type="hidden" id='manualSort' name="manualSort" value="<#manualSort>"/>
+		</form>
+	</body>
+</html>

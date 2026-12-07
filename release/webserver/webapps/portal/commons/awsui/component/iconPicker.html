@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="content" content="基于AWSUI-iconPicker的主流前端响应式框架">
+	<meta name="keywords" content="图标选择器 - AWSUI">
+	<title>iconPicker</title>
+	<link rel="stylesheet" href="../css/bootstrap.css">
+	<link rel="stylesheet" href="../../css/awsui.css">
+	<link rel="stylesheet" href="../css/uidoc.css?v=1">
+	<link rel="stylesheet" type="text/css" href="../prism/prism.css"/>
+	<style type="text/css">
+		.awsui-circle{
+			width: 80px;
+			height: 80px;
+			line-height: 80px;
+			display: inline-block;
+			background: #009b52;
+			border-radius: 50%;
+			margin-top:5px;
+		}
+	</style>
+</head>
+<body>
+<div class="awsui-wrapper">
+	<div class="col-sm-12 col-md-12 col-xs-12 col-lg-12 awsui-border-bottom">
+		<div class="awsui-markdown">
+			<h1 class="title2" id="button">图标选择器</h1>
+			<p class="awsui-margin-bottom-14">图标选择器，支持手动选择字体图标风格、点击渲染成功后回调等功能，有2种方式可选。</p>
+			<ul>
+				<li>改变图标本身。</li>
+				<li>改变图标外部区域风格，图标为白色。</li>
+			</ul>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-markdown">
+			<div class="awsui-code-title">
+				API
+			</div>
+			<ul>
+				<li>$(el).iconPicker(config)</li>
+			</ul>
+			<p>config 参数如下：</p>
+		</div>
+		<table class="awsui-table awsui-margin-bottom-24">
+			<thead>
+			<tr>
+				<th width="20%">参数</th>
+				<th width="30%">说明</th>
+				<th width="20%">类型</th>
+				<th>默认值</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td>height</td>
+				<td>设置图标选择器高度</td>
+				<td>string/number</td>
+				<td>400</td>
+			</tr>
+			<tr>
+				<td>position</td>
+				<td>设置图标选择器显示位置，可选值：top、bottom、left、right、top-right、top-left、bottom-right、bottom-left</td>
+				<td>string</td>
+				<td>auto</td>
+			</tr>
+			<tr>
+				<td>pId</td>
+				<td>设置iframe父级dialog元素的id。</td>
+				<td>string</td>
+				<td>—</td>
+			</tr>
+			<tr>
+				<td>type</td>
+				<td>图标选择器展示风格，type为background时，改变图标背景颜色; type为icon时,改变图标颜色。</td>
+				<td>string</td>
+				<td>icon</td>
+			</tr>
+			<tr>
+				<td>icon</td>
+				<td>默认选中的字体图标</td>
+				<td>string</td>
+				<td>&#xe615;</td>
+			</tr>
+			<tr>
+				<td>color</td>
+				<td>默认选中的字体图标的颜色(type为icon时生效)，可选值（红: "#dc4f39", 橙: "#ff9421", 绿: "#009b52", 蓝: "#3383da", 青: "#009688", 紫: "#6600d5", 深蓝: "#0b0e7b", 灰: "#666666",白："#f8f8f8"）</td>
+				<td>string</td>
+				<td>#fff</td>
+			</tr>
+			<tr>
+				<td>background</td>
+				<td>默认选中字体图标的背景颜色(type为background时生效)，可选值（红: "#dc4f39", 橙: "#ff9421", 绿: "#009b52", 蓝: "#3383da", 青: "#009688", 紫: "#6600d5", 深蓝: "#0b0e7b", 灰: "#666666",白："#f8f8f8"）</td>
+				<td>string</td>
+				<td>#f8f8f8</td>
+			</tr>
+			<tr>
+				<td>iconList</td>
+				<td>需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&amp;#xe68c;"],["主页", "&amp;#xe601;"]]。</td>
+				<td>array</td>
+				<td>—</td>
+			</tr>
+			<tr>
+				<td>callback</td>
+				<td>点击事件的回调函数</td>
+				<td>function</td>
+				<td>—</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event1">
+			改变图标颜色
+		</div>
+		<p class="awsui-margin-top-5">基本的改变图标颜色，设置<code>color:""</code>来实现，color的可选值为：（红: "#dc4f39", 橙: "#ff9421", 绿: "#009b52", 蓝: "#3383da", 青: "#009688", 紫: "#6600d5", 深蓝: "#0b0e7b", 灰: "#666666",白："#f8f8f8"）。</p>
+		<div class="awsui-code-demo">
+                <span class="awsui-input-group">
+                    <span class="awsui-input-group-addon" id="iconPickerBasic" style="cursor:pointer;color:#dc4f39;">
+                        <span class="awsui-iconfont">&#xe6a8;</span>
+                    </span>
+                    <input type="text" class="awsui-input" value="请输入内容"/>
+                </span>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+                    <pre><code class="language-html">   &lt;div class="awsui-code-demo"&gt;
+        &lt;span class="awsui-input-group"&gt;
+            &lt;span class="awsui-input-group-addon" id="iconPickerBasic" style="cursor:pointer; color:#dc4f39;"&gt;
+                &lt;span class="awsui-iconfont"&gt;&amp;#xe6a8;&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;input type="text" class="awsui-input" value="请输入内容"/&gt;
+        &lt;/span&gt;
+    &lt;/div&gt;
+</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    $('#iconPickerBasic').iconPicker({
+        height:100,
+        icon:'&amp;#xe6a8;', //默认选中的字体图标
+        color:'#dc4f39', //选中的字体图标颜色
+        iconList:iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&amp;#xe68c;"],["主页", "&amp;#xe601;"]]
+        callback:function(item,options){ //点击图标回调函数
+            item.find(".awsui-iconfont").html(options.icon); //选中的图标
+            item.find(".awsui-iconfont").css("color",options.color); //选中的图标颜色
+        }
+    });
+});
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event2">
+			改变图标背景颜色
+		</div>
+		<p class="awsui-margin-top-5">改变图标背景颜色，设置<code>type:background，background:""</code>来实现，background的可选值为：（红: "#dc4f39", 橙: "#ff9421", 绿: "#009b52", 蓝: "#3383da", 青: "#009688", 紫: "#6600d5", 深蓝: "#0b0e7b", 灰: "#666666",白："#f8f8f8"）。</p>
+		<div class="awsui-code-title">
+			<code>注意</code>
+		</div>
+		<p class="awsui-margin-top-5" style="margin-bottom: 0;">
+			<code>
+				<span class="awsui-iconfont"></span>
+				<span>背景颜色值必须选择上面所提供的9种色值。</span>
+			</code>
+		</p>
+		<div class="awsui-code-demo">
+			<div class="awsui-layout-box awsui-public-box">
+				<div class="awsui-public-box-main" style="text-align: center;">
+					<div class="awsui-public-box-title">改变背景</div>
+					<div class="awsui-public-box-content" style="width:100px; text-align: center;">
+                            <span class="awsui-circle" id="iconPickerBackground" style="cursor:pointer;">
+                                <i class="awsui-iconfont" style="color:#fff;">&#xe836;</i>
+                            </span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+                <pre><code class="language-html">   &lt;div class="awsui-layout-box awsui-public-box"&gt;
+        &lt;div class="awsui-public-box-main"&gt;
+            &lt;div class="awsui-public-box-title"&gt;改变背景&lt;/div&gt;
+            &lt;div class="awsui-public-box-content" style="width:100px; text-align: center;"&gt;
+                &lt;span class="awsui-circle" id="iconPickerBackground" style="cursor:pointer;"&gt;
+                    &lt;i class="awsui-iconfont" style="color:#fff;"&gt;&amp;#xe836;&lt;/i&gt;
+                &lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    $('#iconPickerBackground').iconPicker({
+        height:400,
+        type:'background', //type为background时，改变图标背景颜色; type为icon时,改变图标颜色,默认为icon;
+		background:'#009b52', //选中的背景色
+        icon:'&amp;#xe836;', //默认选中的字体图标
+        iconList:iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&amp;#xe68c;"],["主页", "&amp;#xe601;"]]
+        callback:function(item,options){ //点击图标回调函数
+            item.find('.awsui-iconfont').html(options.icon); //选中的图标,icon图标颜色为白色
+            item.css('background', options.background); //选中的背景色
+        }
+    });
+});
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title title2" id="event3">
+			dialog弹出框嵌入的iframe中使用
+		</div>
+		<p class="awsui-margin-top-5">iframe中使用，设置iframe父级dialog元素的<code>pId</code>来实现。</p>
+		<div class="awsui-code-demo">
+			<div class="awsui-align-center" style="width:100px; text-align: center;">
+				<span class="awsui-circle" id="iconPickerDialog" style="cursor:pointer;">
+					<i class="awsui-iconfont" style="color:#fff; font-size: 32px;">&#xe836;</i>
+				</span>
+			</div>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">HTML 代码</p>
+		<div class="awsui-code-info">
+                <pre><code class="language-html">   &lt;div style="width:100px; text-align: center;"&gt;
+		&lt;span class="awsui-circle" id="iconPickerDialog" style="cursor:pointer;"&gt;
+			&lt;i class="awsui-iconfont" style="color:#fff; font-size: 32px;"&gt;&amp;#xe836;&lt;/i&gt;
+		&lt;/span&gt;
+	&lt;/div&gt;
+</code></pre>
+		</div>
+		<p class="awsui-margin-top-5" style="padding:0;">JavaScript 代码</p>
+		<div class="awsui-code-info">
+                    <pre><code class="language-js">$(document).ready(function() {
+    $('#iconPickerDialog').iconPicker({
+		pId:'id-awsui-win-frm-2013',//父级对话框的id
+		type: 'background', //type为background时，改变图标背景颜色; type为icon时,改变图标颜色,默认为icon;
+		background:'#009b52', //选中的背景色
+		icon: '&amp;#xe836;', //默认选中的字体图标
+		iconList: iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&#xe68c;"],["主页", "&#xe601;"]]
+		callback: function(item, options) { //点击图标回调函数
+			item.find('.awsui-iconfont').html(options.icon); //选中的图标
+			item.css('background', options.background); //选中的背景色
+		}
+	});
+});
+</code></pre>
+		</div>
+	</div>
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="awsui-code-title">
+			canvas画布中使用
+		</div>
+		<p class="awsui-margin-top-5">canvas画布中使用图标。</p>
+		<div class="awsui-code-demo" style="height: 200px;">
+			<canvas style="width:100%;height:100%;box-shadow:0 0 2px rgba(255,255,255,0.5);" id="canvas"></canvas>
+		</div>
+	</div>
+</div>
+<div class="section_right">
+	<div class="nav">
+		<!-- 右侧导航 -->
+	</div>
+</div>
+<div class="navTop">
+	<img src="../img/top.png" alt=""/>
+</div>
+<script src="../../js/jquery/scripts/jquery.js"></script>
+<script src="../../js/awsui.js"></script>
+<script src="../prism/prism.js"></script>
+<script src="../js/public.js?v=1"></script>
+<script src="../js/icon.array.js?v=3"></script>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$('#iconPickerBasic').iconPicker({
+			height: 100,
+			icon: '&#xe6a8;', //默认选中的字体图标
+			color:'#dc4f39', //选中的字体图标颜色
+			iconList: iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&#xe68c;"],["主页", "&#xe601;"]]
+			callback: function(item, options) { //点击图标回调函数
+				item.find('.awsui-iconfont').html(options.icon); //选中的图标
+				item.find('.awsui-iconfont').css('color', options.color); //选中的图标颜色
+			}
+		});
+		$('#iconPickerBackground').iconPicker({
+			height: 100,
+			type: 'background', //type为background时，改变图标背景颜色; type为icon时,改变图标颜色,默认为icon;
+			background:'#009b52', //选中的背景色
+			icon: '&#xe836;', //默认选中的字体图标
+			iconList: iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&#xe68c;"],["主页", "&#xe601;"]]
+			callback: function(item, options) { //点击图标回调函数
+				item.find('.awsui-iconfont').html(options.icon); //选中的图标
+				item.css('background', options.background); //选中的背景色
+			}
+		});
+		$('#iconPickerDialog').iconPicker({
+			pId:'id-awsui-win-frm-2013-frm',//父级元素id
+			height: 100,
+			type: 'background', //type为background时，改变图标背景颜色; type为icon时,改变图标颜色,默认为icon;
+			background:'#009b52', //选中的背景色
+			icon: '&#xe836;', //默认选中的字体图标
+			iconList: iconfontArray, //需要展示的字体库图标数组，数组结构参照：icon.array.js文档，如：var iconfontArray = [["公司", "&#xe68c;"],["主页", "&#xe601;"]]
+			callback: function(item, options) { //点击图标回调函数
+				item.find('.awsui-iconfont').html(options.icon); //选中的图标
+				item.css('background', options.background); //选中的背景色
+			}
+		});
+		//  首先从页面上获取字体内容，直接绘制无效，能实现的关键点1
+		let content =eval('("'+'&#xe6e9;'.replace('&#x','\\u').replace(';','')+'")');
+		//  获取画布
+		let context = document.getElementById('canvas').getContext('2d');
+		//  设置填充与描边
+		context.fillStyle = '#008F36';
+		//  设置字体，能实现的关键点2
+		context.font = '16px awsui-iconfont';
+		//  绘制内容
+		context.fillText(content, 16, 16);
+	});
+</script>
+</body>
+</html>

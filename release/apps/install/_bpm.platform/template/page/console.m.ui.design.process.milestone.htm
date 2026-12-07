@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>流程里程牌</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript">
+	//全局变量
+	var sid = '<#sid>';
+	var componentSetting = <#componentSetting>;
+	var processList = <#processList>;
+</script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/ui/common/switchbutton/js/lib/jscolor.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/ui/process/milestone/js/console.m.ui.design.processmilestone.js"></script>
+<style>
+td {
+	padding: 2px 0px;
+	height: 27px;
+}
+.colorLabel{
+	display: inline-block;
+	margin: 5px 8px 0 0;
+}
+#taskTbody td {
+	padding : 0px;
+}
+.icon {
+	text-align: right;
+}
+.required{
+	display: block;
+}
+</style>
+</head>
+<body>
+	<form id='frmMain' name='frmMain'>
+		<table style="border: 0px; padding: 0px; width: 100%;" cellpadding="0"
+			cellspacing="0" id="tab">
+			<tbody>
+				<tr>
+					<td style='width: 18%;'>背景颜色</td>
+					<td style="width: 82%;">
+						<input type="text" style="width: 14%;" class="txt color" id="overCol" name="overCol" value="1CB789" />
+						<label class="colorLabel" for="overCol">已完成</label>
+						<input type="text" style="width: 14%;" class="txt color" id="curCol" name="curCol" value="0494D1" />
+						<label class="colorLabel" for="curCol">进行中&nbsp;&nbsp;</label>
+						<input type="text" style="width: 14%;" class="txt color" id="notStartCol" name="notStartCol" value="E0E0E0" />
+						<label lass="colorLabel" for="notStartCol">未进行&nbsp;&nbsp;</label>
+					</td>
+				</tr>
+				<tr>
+					<td style='width: 18%;'>字体颜色</td>
+					<td style="width: 82%;">
+						<input type="text" style="width: 14%;" class="txt color" id="overFontCol" name="overFontCol" value="FFFFFF" />
+						<label class="colorLabel" for="overFontCol">已完成</label>
+						<input type="text" style="width: 14%;" class="txt color" id="curFontCol" name="curFontCol" value="FFFFFF" />
+						<label class="colorLabel" for="curFontCol">进行中&nbsp;&nbsp;</label>
+						<input type="text" style="width: 14%;" class="txt color" id="notStartFontCol" name="notStartFontCol" value="000000" />
+						<label lass="colorLabel" for="notStartFontCol">未进行&nbsp;&nbsp;</label>
+					</td>
+				</tr>
+				<tr>
+					<td style="width: 18%;">最大显示个数</td>
+					<td style="width: 82%;">
+						<span class="required">
+							<input id="showMaxNum" type="text" class="txt" style="width: 97.7%;"/>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<td style='width: 18%; line-height: 28px;'>流程</td>
+					<td>
+						<span class="required">
+							<select id="processDefId"></select>
+						</span>
+					</td>
+				</tr>
+				<tr>
+					<td style='width: 18%; line-height: 28px;' valign="top">
+						里程碑
+						<img title="增加" src="../commons/img/add1_16.png" onclick="addRow()" style="cursor: pointer;margin-left: 5px;position: relative;top:-2px;">
+					</td>
+					<td>
+						<table style="table-layout: fixed;width: 100%;">
+							<colgroup>
+								<col style="width: 45%;">
+								<col style="width: 45%;">
+								<col style="width: 10%;min-width: 30px;">
+							</colgroup>
+							<tbody id="taskTbody">
+							</tbody>
+						</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+			<tbody>
+			<tr>
+				<td style="width: 100%;">
+					<font color="green">/**</font><br/>
+					<font color="green">&nbsp;&nbsp;* 点击事件</font><br/>
+					<font color="green">&nbsp;&nbsp;* </font><br/>
+					<font color="green">&nbsp;&nbsp;* @param {String} boItemName 字段名</font><br/>
+					<font color="green">&nbsp;&nbsp;* @param {Object} val 被点击里程碑的值<br/>
+					<font color="green">&nbsp;&nbsp;* @param {String} name 被点击里程碑的显示值</font><br/>
+					<font color="green">&nbsp;&nbsp;*/</font><br/>
+					<font color="blue">function</font> <span style="font-weight:bold;">onMilestoneClickEvent</span>(<span style="font-style: italic;">boItemName, val, name</span>) {<br/>
+					<font color="green">&nbsp;&nbsp;//事件处理代码</font><br/>
+					}<br/>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+		<input type="hidden" id='sid' name='sid' value='<#sid>' />
+	</form>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<script type='text/javascript'>
+try{
+    //ie6、7不允许使用表单
+    var ua = navigator.userAgent.toLowerCase();
+    if(ua.indexOf("msie 6") > -1 || ua.indexOf("msie 7") > -1){//ua检测
+        window.location.href = "../version.jsp";
+    }
+    if(ua.indexOf("msie") > -1){//如果是ie
+        if (!document.documentMode || document.documentMode < 8) {//特性检测
+            window.location.href = "../version.jsp";
+        }
+    }
+}catch(e){}
+//表单事件的错误信息
+var beforeLoadEventErrorMsg = <#beforeLoadEventErrorMsg>;
+var afterLoadEventErrorMsg = <#afterLoadEventErrorMsg>;
+//表单banner警告信息
+var bannerMsg = <#bannerMsg>;
+//是否手机表单
+var isMobile = <#isMobile>;
+//子表级联需要使用的
+var tempCascadeDataSource = {};
+//表单校验的变量
+var formValidateRule = {};
+var formRuntimeParam = <#formRuntimeParam>;
+var commentPosition = "<#commentPosition>";
+var transactDialogDisplayTitle = <#transactDialogDisplayTitle>;
+var transactDialogDisplayPriority = <#transactDialogDisplayPriority>;
+if (transactDialogDisplayTitle == false && transactDialogDisplayPriority == false && formRuntimeParam.opDlgHeight_BTN_TRANSACT && commentPosition != "1") {//执行窗口无效
+	formRuntimeParam.opDlgHeight_BTN_TRANSACT = formRuntimeParam.opDlgHeight_BTN_TRANSACT - 100;
+}
+var ruleControl = <#ruleControl>;
+var parsedRuleControl = <#parsedRuleControl>;
+var hasCalcRules = '<#hasCalcRules>';
+var calcRules = <#calcRules>;
+</script>

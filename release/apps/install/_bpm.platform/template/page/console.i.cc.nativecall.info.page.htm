@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/integration/cc.css" />
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/Math.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>Native Call连接配置</title>
+
+<script type="text/javascript">
+	var separatorVal = "<#separatorVal>";
+	var charsetVal = "<#charsetVal>";
+	var charsetArr = "<#charsetArr>";
+	var commandArr = "<#commandArr>";
+	var commandVal = "<#commandVal>";
+$(document).ready(function(){
+  	//buildGrid("diyGrid",<#diyData>);
+	var debugOpt ={
+		swheight:20
+	};
+  	var onsw=$(".js-switch-on").switchButton(debugOpt);
+  	onsw.changeStatus(<#debug>);
+	$(".testbtn").off("click").on("click",function(){
+		test();
+	});
+	$(".showlistbtn").off("click").on("click",function(){
+		showList();
+	});
+
+	var select2W = "100%";
+	//separator
+	var separatorDatas = [];
+	var space = {id: "space", text: "用空格分割参数( )"};
+	var comma = {id: "comma", text: "用逗号分割参数(,)"};
+	separatorDatas.push(space);
+	separatorDatas.push(comma);
+ 	var opt = {
+		width: select2W,
+		placeholder: "请选择...",
+		data: separatorDatas
+	};
+	var storetypeSelect2 = $("#separator").select2(opt);
+	$("#separator").val(separatorVal).trigger("change");
+
+	//编码
+ 	var charsets = charsetArr.split(",");
+	var charsetopt = {
+		width: select2W,
+		placeholder: "请选择...",
+		data: charsets
+	};
+	var charsetSelect2 = $("#charset").select2(charsetopt);
+	$("#charset").val(charsetVal).trigger("change");
+	//command
+	var commands = commandArr.split(",");
+	var commandopt = {
+		width: select2W,
+		placeholder: "请选择...",
+		data: commands
+	};
+	var commandSelect2 = $("#command").select2(commandopt);
+	$("#command").val(commandVal).trigger("change");
+});
+// 校验方法
+function isValid(){
+	var valid = true;
+	var ps = ["name","command"];
+	var psTip = ["名称","命令"];
+	for(var i=0;i<ps.length;i++){
+		var id=ps[i];
+		var datas=getVal(id);
+		if (datas.length == 0) {
+				$.simpleAlert("[" + psTip[i] + "]" + "不允许为空", "info");
+				valid = false;
+				return false;
+			}
+		}
+
+		if (!valid) {
+			return false;
+		}
+
+		return true;
+	}
+	function trim(str) {
+		return str.replace(/(^\s*)|(\s*$)/g, "");
+	}
+
+	function getVal(r) {
+		var value = $("#" + r).val();
+		return trim(value);
+	}
+	// 获得当前配置信息
+	function getProfile() {
+		var profile = {};
+		var ps = [ "command", "args", "workingdDirectory", "separator", "group", "desc", "charset"];
+		for (var i = 0; i < ps.length; i++) {
+			profile[ps[i]] = $("#" + ps[i]).val();
+		}
+		profile["diyData"] = "";
+		return awsui.encode(profile);
+	}
+	
+function showList(){
+	FrmDialog.open({
+		title : "模拟列表",
+		width : 600,
+		height : 400,
+		url : "./w",
+		data : {
+			sid : parent.sid,
+			cmd : 'CONSOLE_I_CC_DESIGN_SIMULATE_NC_EXELIST',
+			id : '<#id>'
+		}
+	});
+};
+	
+function test() {
+	FrmDialog.open({
+			url : "./w",
+			title : "模拟",
+			width : 600,
+			height : 400,
+			onClose : function() {
+				var proc_id = getProcId();
+				if (proc_id != null) {
+					destroy(proc_id);
+				}
+				return true;
+			},
+			data : {
+				sid : parent.sid,
+				cmd : 'CONSOLE_I_CC_DESIGN_SIMULATE_NC',
+				id : $("#id").val(),
+				proId : ""
+			}
+		});
+	};
+
+	function getProcId() {
+		var procId = FrmDialog.win ? FrmDialog.win().proc_id : null;
+		return procId;
+	}
+
+	function destroy(proId) {
+		awsui.ajax.request({
+			url : './jd',
+			loading : true,
+			data : {
+				sid : parent.sid,
+				cmd : 'CONSOLE_I_CC_DESIGN_SIMULATE_NC_DESTROYNC',
+				id : $("#id").val(),
+				proId : proId
+			}
+		});
+	}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+
+<form action="./w" method=post id = frmMain name=frmMain>
+	<!--<div id='tools' class="awsui-toolbar fixed" style="display:none;">
+	    <a class="awsui-linkbutton" id="save" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+        <span class="separator"></span>
+    	<a class="awsui-linkbutton" id="test" onclick="test();"><span class="icon icon-test"></span><span class="title">模拟调用</span></a>
+    	<a class="awsui-linkbutton" id="showList" onclick="showList();" style="display:none;"><span class="icon icon-test"></span><span class="title">模拟列表</span></a>
+	</div>-->
+	<table class="awsui-ux">
+    <tbody><tr><td>
+	  <fieldset>
+	  	<legend>基本信息</legend>
+	  <table class="awsui-ux">
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'><span class='ccrequired'>名称</span></td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/>
+ 			  </td>
+		  </tr>
+	    <!--<tr>
+	      <td class='awsui-ux-title'>名称</td>
+	      <td colspan=3> <span class="required"><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></span></td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'><span class='ccrequired'>命令</span></td>
+		  </tr>
+		  <tr>
+			  <td colspan='2' class="commandtr">
+				  <select name="command"  id="command">
+				  </select>
+			  </td>
+		  </tr>
+
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>参数</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <input type="text" name="args" id="args" class="awsui-input"  value = "<#args>"/>
+			  </td>
+		  </tr>
+	   <!-- <tr>
+	      <td class='awsui-ux-title'>参数</td>
+	      <td colspan="3">
+		      <input type="text" name="args" id="args" class="awsui-input"  value = "<#args>"/>
+	      </td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>参数分隔符</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <select name="separator"  id="separator">
+				  </select>
+ 			  </td>
+		  </tr>
+
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>编码</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2' class="charsettr">
+				  <select id="charset" name="charset">
+				  </select>
+ 			  </td>
+		  </tr>
+
+ 	   <!-- <tr>
+	      <td class='awsui-ux-title'>编码</td>
+		  <td colspan="3"><#charset></td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>工作目录</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <input type="text" name="workingdDirectory" id="workingdDirectory" class="awsui-input"  value = "<#workingdDirectory>"/>
+			  </td>
+		  </tr>
+	   <!-- <tr>
+	      <td class='awsui-ux-title'>工作目录</td>
+	      <td colspan="3">
+		      <input type="text" name="workingdDirectory" id="workingdDirectory" class="awsui-input"  value = "<#workingdDirectory>"/>
+	      </td>
+	    </tr>-->
+	    <tr style="display:none;">
+	    	<td class='awsui-ux-title cc-grid-title'>扩展属性</td>
+	    	<td colspan="3" align = "left"><div class="awsui-toolbar" style="width:100%;">
+										<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a> 
+										<span class="separator"></span> 
+										<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									</div><div id = "diyGrid"></div></td>
+	    </tr>
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>描述</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea>
+			  </td>
+		  </tr>
+
+	   <!-- <tr>
+	      <td class="awsui-ux-title">描述</td>
+	      <td colspan="3"><textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea></td>
+	    </tr>-->
+	    <tr style="display:none;">
+	      <td class='awsui-ux-title'>分组</td>
+	      <td colspan="3"><input type="text" name="group" id="group" class="awsui-input" value = "<#group>"/></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	    </td></tr>
+    <tr><td> 
+ <fieldset style="display:none;">
+	  	<legend>运行</legend>
+	  <table class="awsui-ux">
+	    <tr>
+	   <td class='awsui-ux-title'>出站日志</td>
+		<td align="left" colspan='3'><input  id="debug"  type="checkbox" class="js-switch-on" checked="checked"></td>
+	    </tr>
+	  </table>
+	  </fieldset>
+	    </td></tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+</tbody></table> 
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+	<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+ 	<div class="button ccleftbtn testbtn">模拟调用</div>
+	<div class="button  ccleftbtn showlistbtn" style="display:none;">模拟列表</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<style type="text/css">
+
+body {
+    <#printPageSize>
+}
+.aws-form-common-grid {
+    box-shadow: none;
+}
+.aws-form-ux-container {
+	box-shadow: none !important;
+}
+.aws-form-opinion-history-list-delegator {
+	font-weight: initial;
+	color: initial;
+}
+
+@media print {
+	.Noprint {
+		display: none;
+	}
+}
+.selection{
+	text-align:left;
+}
+</style>
+<script type="text/javascript" src="../commons/js/wpsnps/aws.page.import.wps.nps.js"></script>
+<div class="Noprint">
+	<script>
+		var taskTitle = "<#taskTitle>";
+		var printCommentControl = "<#printCommentControl>";
+		var isFormSelectShow = "<#isFormSelectShow>";
+		jQuery(document).ready(function() {
+			if(isFormSelectShow ==""){
+				try {
+					var opt = {
+						width: $("#formId").width() + 20
+					};
+					$("#formId").select2(opt);
+				} catch (e) {}
+			}
+            //隐藏“显示父流程审批记录”按钮
+            $('#parentOpinionDiv').hide();
+			$("#showOpinionList").on("ifChanged",function(){
+				$("#ActionsoftHistoryOpinionList").toggle();
+			});
+			var printTemplateFormDefId = "<#printTemplateFormDefId>";
+			if (printTemplateFormDefId != "") {
+				// printReport();
+			}
+			setTimeout(function () {
+				if (window.AWSGrid) {
+					for (var i = 0; i < AWSGrid.list.length; i++) {
+						var gridName = AWSGrid.list[i];
+						var c = $("div[id='" + gridName + "']");
+						c.removeAttr("style");
+					}
+				}
+				$("div.awsui-textarea").css("width","");
+				$("div.awsui-textarea").css("height","auto");
+			},500);
+			setTimeout(function () {
+				$("div.readonly-html-div").css("width","");
+				$("label[id$=_Readonly]").css("width","");
+			},200);
+			try {
+				window.addEventListener('afterprint', function () {
+					$("div.awsui-textarea").css("width", "");
+					$("div.awsui-textarea").css("height", "auto");
+					$("div.readonly-html-div").css("width", "");
+				});
+			} catch (e) {
+			}
+		});
+		function setIsPrintAuditList(isPrint) {
+			try {
+				var setP = document.getElementById("setPrinterVisible");
+				if (setP.value == 1) {
+					$("#ActionsoftHistoryOpinionList").hide();
+				} else {
+					$("#ActionsoftHistoryOpinionList").show();
+				}
+			} catch(e) {
+			}
+		}
+
+		function openReportForm() {
+			printForm.sid.value = $("#sid").val();
+			printForm.cmd.value = "CLIENT_BPM_FORM_PAGE_PRINT";
+			printForm.processInstId.value = $("#processInstId").val();
+			printForm.taskInstId.value = $("#taskInstId").val();
+			printForm.formDefId.value = $("#formId").val();
+			printForm.tagert = '_self';
+			printForm.submit();
+			return false;
+		}
+
+		//调用jatoolsPrinter控件,输出到预览窗口
+		function printReport() {
+			window.print();
+            try {
+                wpsNpsEvent('print','',wpsNpsFuncParam,'','',wpsNpsModuleParam,wpsNpsKey2Param);
+            } catch (e) {
+            }
+			return false;
+		}
+	</script>
+	<div class="awsui-toolbar" style="text-align: right;">
+		<form name="printForm" style="display: none;">
+			<input type="hidden" name="cmd"/>
+			<input type="hidden" name="sid"/>
+			<input type="hidden" name="processInstId"/>
+			<input type="hidden" name="taskInstId"/>
+			<input type="hidden" name="formDefId"/>
+			<input type="hidden" name="appId" id="appId"/>
+		</form>
+		<select name="formId" id="formId"   style=" display: <#isFormSelectShow>;" onchange="openReportForm();">
+			<#subForm>
+		</select>
+		<span style="margin: 0px 8px 0 12px; vertical-align: middle; display: <#isShow>;"><input class="awsui-checkbox" id="showOpinionList" value="1" type="checkbox" checked="checked">
+			<label class="awsui-checkbox-label" for="showOpinionList"><I18N#审核信息></label>
+		</span>
+		<button type="button" id="BTN_PRINT_PAGE" name="BTN_PRINT_PAGE" class="button blue" onclick="printReport();return false;"><I18N#打印></button>
+	</div>
+</div>

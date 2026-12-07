@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<script type="text/javascript">
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 不是数值类型 = "<I18N#不是数值类型>";
+		var 天数必须为之间的数值 = "<I18N#天数必须为之间的数值>";
+		var 小时必须为之间的数值 = "<I18N#小时必须为之间的数值>";
+		var 分钟必须为之间的数值 = "<I18N#分钟必须为之间的数值>";
+		var 秒必须为之间的数值 = "<I18N#秒必须为之间的数值>";
+		var 毫秒必须为之间的数值 = "<I18N#毫秒必须为之间的数值>";
+		var AC授权 = "<I18N#AC授权>";
+		var 添加 = "<I18N#添加>";
+		var Java类名 = "<I18N#Java类名>";
+		var 不允许包含 = "<I18N#不允许包含>";
+		var 等字符 = "<I18N#等字符>";
+		var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+		var 提示 = "<I18N#提示>";
+		var 确定要删除吗 = "<I18N#确定要删除吗>";
+		var 授权 = "<I18N#授权>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 关闭 = "<I18N#关闭>";
+		var 变量名称 = "<I18N#变量名称>";
+		var 不以 = "<I18N#不以>";
+		var 开头 = "<I18N#开头>";
+		var 不允许包含空格 = "<I18N#不允许包含空格>";
+		var 已经存在如果需要修改请先删除后再添加 = "<I18N#已经存在如果需要修改请先删除后再添加>";
+		var 信号名称 = "<I18N#信号名称>";
+		var 消息名称 = "<I18N#消息名称>";
+	</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1' />
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/intro.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script>
+		var formulaLabelMap = parent.formulaLabelMap;
+		var boExpressKeywords = parent.boExpressKeywords;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<!--<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>-->
+	<link type='text/css' rel='stylesheet' href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../commons/css/introjs.css">
+	<!--属性页公共样式-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css' />
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 流程说明 = "<I18N#流程说明>";
+		var 长度不允许超过120个字符 = "<I18N#长度不允许超过120个字符>";
+		var 数字 = "<I18N#数字>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+	</script>
+	<script type="text/javascript" src="../commons/awsui/js/icon.array.js"></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.process.properties.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.process.support.js"></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<!--公共插件-->
+	<script type="text/javascript">
+		var 取消关注 = "<I18N#取消关注>";
+		var 关注中 = "<I18N#关注中>";
+		var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+		var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+		var 检测用户时 = "<I18N#检测用户时>";
+		var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+		var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+		var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+		var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+	</script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+	<!--script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script-->
+	<title><I18N#流程模型></title>
+	<script type="text/javascript">
+		var modelManager = <#modelManager> ;
+		var modelRoleManager = <#modelRoleManager> ;
+		var matrixActive = <#matrixActive> ;
+		var isAC = <#isAC> ;
+		var filterScheme = <#filterScheme>;
+
+
+		var isDraftRemove = <#isDraftRemove>;
+		var isCancelProcess = <#isCancelProcess>;
+		var isCancelTask = <#isCancelTask>;
+		var isTrackForm = <#isTrackForm>;
+		//var isReminderTask = <#isReminderTask>;
+
+		var isSecurityLayer = <#isSecurityLayer>;
+		var accessSecurityType = <#accessSecurityType>;
+		//var isDataTamperProof = <#isDataTamperProof>;
+		//var isTaskTamperProof = <#isTaskTamperProof>;
+		//var isApprovalTamperProof = <#isApprovalTamperProof>;
+		var isTimeDurationComplex = <#isTimeDurationComplex>;
+		var isWariningTimeDurationComplex = <#isWariningTimeDurationComplex>;
+
+		var isQuickStart = <#isQuickStart>;
+		var isFormSummary = <#isFormSummary>;
+		var formSummary = <#formSummary>;
+		var formSummaryMeta = <#formSummaryMeta>;
+		var isMobileStart = <#isMobileStart>;
+		var isMapRoleSelectAtStart = <#isMapRoleSelectAtStart>;
+		var isIgnoreMapRoleSelect = <#isIgnoreMapRoleSelect>;
+
+		var durationDays = <#durationDays>;
+		var durationHours = <#durationHours>;
+		var durationMinutes = <#durationMinutes>;
+		var durationSeconds = <#durationSeconds>;
+		var durationMilliseconds = <#durationMilliseconds>;
+
+		var durationWarningDays = <#durationWarningDays>;
+		var durationWarningHours = <#durationWarningHours>;
+		var durationWarningMinutes = <#durationWarningMinutes>;
+		var durationWarningSeconds = <#durationWarningSeconds>;
+		var durationWarningMilliseconds = <#durationWarningMilliseconds>;
+
+		var initSecurityLayer = <#initSecurityLayer>;
+		var isMatrixDistributed = <#isMatrixDistributed>;
+
+		var isResetLostHistory = <#isResetLostHistory>;
+		var isTransferPriority = <#isTransferPriority>;
+
+		var store = <#cancelProcessExclusiveActivitiesHtml> ;
+		var selectArray = "<#cancelProcessExclusiveActivitiesArray>";
+
+		var trackDiagramType = "<#trackDiagramType>";
+		var processLevelType = "<#processLevelType>";
+		var messageType_disableMail = "<#messageType_disableMail>";
+		var messageType_disableSMS = "<#messageType_disableSMS>";
+		var messageType_disableWechat = "<#messageType_disableWechat>";
+		var messageType_disableDingDing = "<#messageType_disableDingDing>";
+		var messageType_disableFeishu = "<#messageType_disableFeishu>";
+		var iconFontCode = '<#iconFontCode>';
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		var notify_appOpenState = <#notify_appOpenState>;
+		if(isReadOnlyAppAuth){
+			document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+		}
+		var activeTabId = "<#activeTabId>";
+		jQuery(document).ready(function() {
+			try{
+				if (parent.PALProcessLockState){
+					$("#processName").attr('disabled', 'disabled');
+				}
+				if(isReadOnlyAppAuth){
+					$('.readonlyHide,.messagebtn,.delButton,.refreshButton').remove();
+					$("#greenBallImg,#yellowBallImg").removeAttr("onclick");
+				}
+			}catch(e){}
+
+			var url = './w';
+			var data = "<#extendParamJson>";
+			var html = '<form action="' + url + '" method="post" target="_self" id="postData_form">' +
+				'<input id="sid" name="sid" type="hidden" value="' + document.getElementById('sid').value + '"/>' +
+				'<input id="cmd" name="cmd" type="hidden" value="CONSOLE_M_PROCESS_DESIGNER_PROPERTIES_PAGE"/>' +
+				'<input id="propertyType" name="propertyType" type="hidden" value="<#propertyTypeStart>"/>' +
+				'<input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>' +
+				'<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>' +
+				'<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>' +
+				'<input id="extendParamJson" name="extendParamJson" type="hidden" value=\'' + data + '\'/>' +
+				'</form>';
+
+
+			$("#isWorklistPopMini").check("option", "checked", <#isWorklistPopMini>);
+
+			if(!matrixActive){
+				$("#matrixtd1").remove();
+			}
+			// new LiveSearch('processAdministrator', $('#sid').value);
+
+			//初始化ac按钮
+			if ('<#isProcessSaved>' == 'true') {
+				jQuery('#greenBallImg').show();
+			} else if ('<#isProcessSaved>' == 'false') {
+				jQuery('#grayBallImg').show();
+			}
+
+			// 流程模版
+			if ($("#tplApp").val() == "true") {
+				if($("#isTpl").val() == "true" || $("#tplSource").val() != ""){
+					$("li[toolbarId=toolbar-template]").show();
+				}
+				// 派生流程隐藏
+				if($("#tplSource").val() && $("#subAdminPower").val()) {
+					$("li[toolbarId=toolbar-startup]").click();
+					$("li[toolbarId=toolbar-start]").hide();
+					$("li[toolbarId=toolbar-data]").hide();
+					$("li[toolbarId=toolbar-signal]").hide();
+					$("li[toolbarId=toolbar-message]").hide();
+					$("li[toolbarId=toolbar-view]").hide();
+					$("li[toolbarId=toolbar-extendAttr]").hide();
+					$("#frmStartup").find("fieldset:first").hide();
+				}
+			}
+			if(activeTabId!=''&&$("li[toolbarId="+activeTabId+"]").length>0){
+				$("li[toolbarId="+activeTabId+"]").click();
+			}
+		});
+	</script>
+	<style>
+		.awsui-circle{
+			width: 80px;
+			height: 80px;
+			line-height: 80px;
+			display: inline-block;
+			background: #f8f8f8;
+			border-radius: 50%;
+			margin: 5px auto;
+		}
+		.rightDiv{
+			top: 2px !important;
+		}
+		.CodeMirror-lines{
+			padding: 5px 0px !important;
+		}
+		.CodeMirror pre.CodeMirror-line,.pre {
+			line-height: 17px !important;
+		}
+		.formula_panel{
+			display: inline-table;
+			width: 100%;
+		}
+		.animate-pulse23{
+			position: relative;
+			display: inline-block;
+			padding: 5px;
+		}
+	</style>
+</head>
+
+<body style=" overflow: hidden; ">
+<div id="propertiesMaker" class="propertiesMask"><div class="loadingContent"><img src="../commons/img/waiting.gif"/></div></div>
+
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0">
+	<tr>
+		<td>
+			<div id="toolbar-tab" class="toolbar-tab-box">
+				<ul class="toolbar-tabs">
+					<li name="toolbartab" toolbarId="toolbar-start" class="tab-active" active="true">
+						<I18N#常规设置>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-startup" class="tab-normal" propstag="toolbar-startup">
+						<I18N#启动设置>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-data" class="tab-normal" propstag="toolbar-data">
+						<I18N#流程变量>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-signal" class="tab-normal" propstag="toolbar-signal">
+						<I18N#信号>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-message" class="tab-normal" propstag="toolbar-message">
+						<I18N#消息>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-dataview" class="tab-normal" propstag="toolbar-dataview">
+						<I18N#数据触发器>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-view" class="tab-normal" propstag="toolbar-view">
+						<I18N#事件触发器>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-extendAttr" class="tab-normal" propstag="toolbar-extendAttr">
+						<I18N#扩展属性>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-template" style="display: none;" class="tab-normal" propstag="toolbar-template">
+						<I18N#模版>
+					</li>
+					<!--<li name="toolbartab" toolbarId="toolbar-manageFactoryProperties" class="tab-normal" style="<#manageFactoryPropertiesStyle>;" id='li11'>
+						<I18N#管理要素>
+					</li>-->
+				</ul>
+			</div>
+		</td>
+	</tr>
+	<script>
+		//执行标签显隐
+		attrScheme.hideTab(filterScheme,"processTabs");
+	</script>
+	<tr>
+		<td>
+			<div id="toolbar-area" style="background:#FFFFFF; overflow:none;">
+				<div id="toolbar-start" class="toolbar-items-container" style="overflow:auto;">
+					<form id="frmMain" name="frmMain" action="./w" style="overflow-x: hidden;">
+						<!--20190826属性页改造：新UI中没有的一些属性-->
+						<div style="display:none;">
+							<div class="prop-container" propsTag="versionNo">
+								<div class="prop item-left"><I18N#版本号></div>
+								<div class="prop item-right">
+									<input name="versionNo" type="text" id="versionNo" value="<#versionNo>" class='txt disable' disabled="disabled">
+								</div>
+							</div>
+							<div class="prop-container" propsTag="processAdministrator" style="display:none;">
+								<div class="prop item-left"><I18N#流程管理员></div>
+								<div class="prop item-right">
+									<span class="required">
+										<span id="createUserText" title="<I18N#创建者>"><#createUser></span>
+										<span id='processAdministratorTeam'><#processAdministratorTeam></span>
+										<span id="processAdministratorRole"><#processAdministratorRole></span>
+										<input name="processAdministrator" type="hidden" id="processAdministrator" value="<#processAdministrator>">
+									 </span>
+								</div>
+							</div>
+							<div class="prop-container" propsTag="isWorklistPopMini" style="display: none;">
+								<div class="prop item-left"><I18N#显示迷你窗口></div>
+								<div class="prop item-right">
+									<input type="checkbox" class="awsui-radio" name="isWorklistPopMini" id="isWorklistPopMini">
+								</div>
+							</div>
+
+							<div name="wholeLine">
+								<div class="prop-container" style="display:none;" propsTag="shortMessageNotifyTemplate">
+									<div class="prop item-left"><I18N#短信催办模板></div>
+									<div class="prop item-right">
+										<input name="shortMessageNotifyTemplate" class='txt' type="text" id="shortMessageNotifyTemplate" value="<#shortMessageNotifyTemplate>">
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--20190826属性页改造：旧属性结束-->
+						<div class="console-warpper">
+							<div class="console-classify">
+								<div class="console-type">基本信息</div>
+								<div class="console-content" style="padding-bottom: 14px;">
+
+									<div class="left" style="width: 85%">
+										<div class="console-main">
+											<div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" propsTag="processName">
+											<span class="console-title">
+												<I18N#流程名称>
+											</span>
+												<span class="awsui-input-wrapper">
+												<input name="processName" type="text" id="processName" value="<#processName>" class='awsui-input' style="width: 97%;">
+											</span>
+											</div>
+											<div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" propsTag="processLevelType">
+											<span class="console-title">
+												<I18N#流程级别>
+											</span>
+												<span class="awsui-input-wrapper">
+												<select name="processLevelType" id="processLevelType">
+
+												</select>
+											</span>
+											</div>
+											<div class="awsui-col-sm-4 awsui-col-md-4 awsui-col-xs-4" propsTag="categoryName">
+												<span class="console-title">
+													<I18N#模型分类>
+												</span>
+												<select name="categoryName" id="categoryName">
+													<#categoryName>
+												</select>
+											</div>
+											<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" propsTag="processName" style="margin-top: 10px;">
+											<span class="console-title">
+												<I18N#流程说明>
+											</span>
+												<span class="awsui-input-wrapper">
+												<input name="description" placeholder="不超过120个文字" type="text" id="description" value="<#description>" class='awsui-input' style="width: 100%;">
+											</span>
+											</div>
+										</div>
+									</div>
+									<div class="right" style="width: 14%;float: right;text-align: center;position: absolute;top: 20px;right: 0px;">
+										<input  name="iconFontCode" type="hidden" id="iconFontCode" value="<#iconFontCode>" class='awsui-input'>
+										<input  name="iconFontColor" type="hidden" id="iconFontColor" value="<#iconFontColor>" class='awsui-input'>
+										<div id="proccont" class="awsui-align-center">
+											<span class="awsui-circle" id="proIcon" style="cursor:pointer;">
+												<i class="awsui-iconfont" style="color:#fff; font-size: 32px;"><#iconFontCode></i>
+											</span>
+											<div style="font-size: 13px;position: relative;color: #999">点击设置图标</div>
+										</div>
+										<!--<div id="proccont" class="awsui-layout-box awsui-public-box" style="height: 95px;padding: 0px;border-radius: 50%;">
+											<div class="awsui-public-box-main">
+												<div class="awsui-public-box-title" style="font-size: 13px;position: relative;bottom: -102px;color: #999">点击设置图标</div>
+												<div class="awsui-public-box-content" style="width:100px; text-align: center;line-height: 1.4">
+													<span class="awsui-circle" id="proIcon" style="cursor:pointer;">
+														<i class="awsui-iconfont" style="font-size: 48px;color:#ffffff"><#iconFontCode></i>
+													</span>
+												</div>
+											</div>
+										</div>-->
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="console-warpper" id="commonOp">
+							<div class="console-classify">
+								<div class="console-type"><I18N#常规操作></div>
+								<div id="operat" class="console-content" style="padding:0;">
+									<div class="console-item" itemname="isDraftRemove" propsTag="isDraftRemove">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#作废>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													任务处于启动流程的首个节点时，发起人可以作废（删除相关数据）
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isDraftRemove" id="isDraftRemove">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isCancelProcess" propsTag="isCancelProcess">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#撤销>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<span class="console-type">
+													申请人可将任务重置到启动该流程的首个节点
+													</span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div id="cancelDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+												<div class="originalHidden">
+													<!--经过、到达-->
+													<select id="cancelProcessExclusiveRule" name="cancelProcessExclusiveRule" readonly style="width:100%;" >
+														<#cancelProcessExclusiveRuleList>
+													</select>
+													<!--经过、到达end-->
+
+													<!--无条件撤销节点-->
+													<select id="cancelProcessExclusiveActivitiesInput" name="cancelProcessExclusiveActivitiesInput" style="width:200px;" ></select>
+													<!--无条件撤销节点end-->
+
+													<!--保留历史审批记录-->
+													<input type="checkbox" name="isResetLostHistory" id="isResetLostHistory" checked="checked">
+													<!--保留历史审批记录end-->
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isCancelProcess" id="isCancelProcess" onclick="isCancelProcessListener(this)" />
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isCancelTask" propsTag="isCancelTask">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#收回>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+												   如果任务尚未完成，任务发送人可以取消该任务重新提交
+													</span>
+												</div>
+
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isCancelTask" id="isCancelTask">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isTrackFormSwitch" propsTag="trackTag">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#跟踪>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<span class="console-type">
+													跟踪流程执行过程
+													</span>
+												</div>
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<div id="trackDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+												<div class="originalHidden">
+													<select name="trackDiagramType" id="trackDiagramType" style="width: 88%;">
+														<#trackTypeList>
+													</select>
+													<input type="checkbox" name="isTrackForm" id="isTrackForm">
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isTrackFormSwitch" id="isTrackFormSwitch">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isReminderTask" propsTag="mailNotifyTemplate">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#催办>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<span class="console-type">
+													向当前流程执行人发送催办通知
+													</span>
+												</div>
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<div id="reminderDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+												<div class="originalHidden">
+													<select name="mailNotifyTemplate"  id="mailNotifyTemplate" style="width:100%">
+														<#mailNotifyTemplate>
+													</select>
+													<div id="process-notifyPanel" style="display: none;width:500px;">
+														<div >
+															<span style="<#messageTypeDisplayNone> ">
+															<input class="awsui-checkbox" id="process_notifyMail" name="process-messageType" value="mail"  type="checkbox"  <#messageType_disableMail>>
+															<label class="awsui-checkbox-label" for="process_notifyMail" <#messageType_disableTitleMail>  "><I18N#邮件></label>
+															</span >
+															<span style="<#messageTypeDisplayNone> ">
+																<input class="awsui-checkbox" name="process-messageType" id="process_notifysms" value="message" type="checkbox" <#messageType_disableSMS>>
+															<label class="awsui-checkbox-label" for="process_notifysms" <#messageType_disableTitleSMS> ><I18N#短信></label>
+																</span>
+															<span style="<#messageTypeDisplayNone> ">
+																<input class="awsui-checkbox" name="process-messageType" id="process_notifyWechat" value="enterpriseWechat" type="checkbox" <#messageType_disableWechat>>
+															<label class="awsui-checkbox-label" for="process_notifyWechat" <#messageType_disableTitleWechat>><I18N#企业微信></label>
+															</span>
+															<span style="<#messageTypeDisplayNone> ">
+															<input class="awsui-checkbox" name="process-messageType" id="process_notifydingTalk" value="dingTalk" type="checkbox" <#messageType_disableDingDing>>
+															<label class="awsui-checkbox-label" for="process_notifydingTalk" <#messageType_disableTitleDingDing>><I18N#阿里钉钉></label>
+															</span>
+															<span style="<#messageTypeDisplayNone> ">
+															<input class="awsui-checkbox" name="process-messageType" id="feishu" value="feishu" type="checkbox" <#messageType_disableFeishu>>
+															<label class="awsui-checkbox-label" for="feishu" <#messageType_disableTitleFeishu>><I18N#飞书></label>
+															</span>
+															<input class="awsui-checkbox" name="process-messageType" id="systemNotice" value="systemNotice" type="checkbox" >
+															<label class="awsui-checkbox-label" for="systemNotice" ><I18N#通知类任务></label>
+															<div id="process-notifyTpl" style="overflow:auto">
+																<#process-notifyTplHtml>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isReminderTask" id="isReminderTask" />
+												</span>
+											</div>
+										</div>
+									</div>
+
+									<div class="console-item" itemname="isTransferPriority" propsTag="isTransferPriority">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#传递>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													提交任务时，用户选定的优先级默认传递到后续任务中
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isTransferPriority" id="isTransferPriority">
+												</span>
+											</div>
+										</div>
+									</div>
+
+									<div class="console-item" itemname="istaskOpenType" propsTag="taskOpenType">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#链接>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<span class="console-type">
+														任务打开方式，默认使用工作台/工作箱/DW配置
+													</span>
+												</div>
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<div id="taskOpenTypeDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+												<div class="originalHidden">
+													<select name="taskOpenType" id="taskOpenType" style="width: 100%;">
+														<#taskOpenTypeList>
+													</select>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="istaskOpenType" id="istaskOpenType">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" id="matrixtd1"  itemname="isMatrixDistributed" propsTag="isMatrixDistributed">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#分布式受管>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isMatrixDistributed" id="isMatrixDistributed">
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--常规操作结束-->
+
+						<!--安全控制-->
+						<div class="console-warpper" id="okControl">
+							<div class="console-classify">
+								<div class="console-type"><I18N#安全控制></div>
+								<div id="security" class="console-content" style="padding:0;">
+									<div class="console-item" itemname="isSecurityLayer" propsTag="isSecurityLayer">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#保密级别>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<span class="console-type">
+													高密级任务不允许向低密级人员流动和访问
+													</span>
+												</div>
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<div id="securityLayerDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+
+												<div class="originalHidden">
+													<select name="initSecurityLayer" id="initSecurityLayer" class="init-securityLayer" style="width: 100%;margin-left: 0px;">
+														<#initSecurityLayerHtml>
+													</select>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isSecurityLayer" id="isSecurityLayer">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="accessSecurityTypeCheckbox" propsTag="accessSecurityType">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#加固表单访问>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<span class="console-type">
+													仅允许该流程相关参与者和特定人员可访问
+													</span>
+												</div>
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<div id="acTypeDownSelectBtnsPanel"   class="console-menu"></div>
+												</div>
+												<div class="originalHidden">
+													<select name="accessSecurityType" id="accessSecurityType" onChange="accessSecurityTypeChangeListener(this)" style="display: none;">
+														<option value="0"><I18N#常规></option>
+														<option value="1"><I18N#仅参与者可访问></option>
+													</select>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="accessSecurityTypeCheckbox" id="accessSecurityTypeCheckbox" />
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item originalHidden" itemname="isDataTamperProof" propsTag="isDataTamperProof">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#数据防篡改>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													对表单只读字段，提交前后进行二次验证，防止非法篡改
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isDataTamperProof" id="isDataTamperProof">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item originalHidden" itemname="isTaskTamperProof" propsTag="isTaskTamperProof">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#任务防篡改>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													对系统指定的路由参与者，提交前后进行二次验证，防止非法篡改
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isTaskTamperProof" id="isTaskTamperProof">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item originalHidden" itemname="isApprovalTamperProof" propsTag="isApprovalTamperProof">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#审批防篡改>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													对流转的审批日志进行签名加密，防止非法篡改
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isApprovalTamperProof" id="isApprovalTamperProof" />
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--安全控制结束-->
+
+						<!--流程完成期限开始-->
+						<div class="console-warpper"propsTag="processPerformance">
+							<div class="console-classify">
+								<div class="console-type"><I18N#流程期限></div>
+								<div id="processPerformance" class="console-content" style="padding:0;">
+									<div class="console-item" itemname="isTimeDurationComplex" propsTag="isTimeDurationComplex">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#合理完成时限>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<span class="console-type">
+													<I18N#用于BPA计算合理期限>
+													</span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div class="console-menu">
+														<div class="datePanel" id="tdcDatePanel">
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name='durationDays' id='durationDays' size=1 maxlength=3 onchange="checkRange('Days',this)" value="<#durationDays>"/>
+																<span class="awsui-input-suffix">天</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationHours id='durationHours' size=1 maxlength=2 onchange="checkRange('Hours',this)"  value="<#durationHours>"/>
+																<span class="awsui-input-suffix">时</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationMinutes id='durationMinutes' size=1 maxlength=2 onchange="checkRange('Minutes',this)"  value="<#durationMinutes>"/>
+																<span class="awsui-input-suffix">分</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationSeconds id='durationSeconds' size=1 maxlength=2  onchange="checkRange('Seconds',this)" value="<#durationSeconds>"/>
+																<span class="awsui-input-suffix">秒</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationMilliseconds id='durationMilliseconds' size=1 maxlength=2  onchange="checkRange('Milliseconds',this)" value="<#durationMilliseconds>"/>
+																<span class="awsui-input-suffix">毫秒</span>
+															</span>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isTimeDurationComplex" id="isTimeDurationComplex">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isWariningTimeDurationComplex" propsTag="isWariningTimeDurationComplex">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#宽延警告时限>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<span class="console-type">
+													<I18N#用于BPA计算宽延期限>
+													</span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div class="console-menu">
+														<div class="datePanel" id="warnTdcDatePanel">
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationWarningDays id=durationWarningDays size=1 maxlength=3 onchange="checkRange('Days',this)"  value="<#durationWarningDays>"/>
+																<span class="awsui-input-suffix">天</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationWarningHours id=durationWarningHours size=1 maxlength=2 onchange="checkRange('Hours',this)"  value="<#durationWarningHours>"/>
+																<span class="awsui-input-suffix">时</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationWarningMinutes id=durationWarningMinutes size=1 maxlength=2  onchange="checkRange('Minutes',this)"  value="<#durationWarningMinutes>"/>
+																<span class="awsui-input-suffix">分</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationWarningSeconds id=durationWarningSeconds size=1 maxlength=2  onchange="checkRange('Seconds',this)" value="<#durationWarningSeconds>"/>
+																<span class="awsui-input-suffix">秒</span>
+															</span>
+															<span class="awsui-input-wrapper">
+																<input type="text" class="awsui-input" name=durationWarningMilliseconds id='durationWarningMilliseconds' size=1 maxlength=2  onchange="checkRange('Milliseconds',this)" value="<#durationWarningMilliseconds>"/>
+																<span class="awsui-input-suffix">毫秒</span>
+															</span>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isWariningTimeDurationComplex" id="isWariningTimeDurationComplex" />
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--流程完成期限结束-->
+
+						<#managedInfo>
+						<#sid>
+						<input name="cancelProcessExclusiveActivities" type="hidden" id="cancelProcessExclusiveActivities" value="<#cancelProcessExclusiveActivities>">
+						<input name="checkedUserTaskIdsInput" type="hidden" id="checkedUserTaskIdsInput" value="">
+						<input name="extendProperty" type="hidden" id="extendProperty">
+						<input name="processType" type="hidden" id="processType" value="<#processType>">
+						<input name="isClosed" type="hidden" id="isClosed" value="<#isClosed>">
+						<input name="isExecutable" type="hidden" id="isExecutable" value="<#isExecutable>">
+						<input name="isDataShare" type="hidden" id="isDataShare" value="<#isDataShare>">
+						<input name="processGroupId" type="hidden" id="processGroupId" value="<#processGroupId>">
+						<input name="processGroupName" type="hidden" id="processGroupName" value="<#processGroupName>">
+						<input name="timeDuration" type="hidden" id="duration" value="<#timeDuration>">
+						<input name="wariningTimeDuration" type="hidden" id="durationWarning" value="<#wariningTimeDuration>">
+						<input name="timeDurationText" type="hidden" id="timeDurationText" value="<#timeDurationText>">
+						<input name="wariningTimeDurationText" type="hidden" id="wariningTimeDurationText" value="<#wariningTimeDurationText>">
+						<input name="engineType" type="hidden" id="engineType" value="<#engineType>">
+						<input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>" />
+						<input id="operateType" name="operateType" type="hidden" value="<#operateType>" />
+						<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>" />
+						<input id="elementId" name="elementId" type="hidden" value="<#elementId>" />
+						<!--部署模型相关信息-->
+						<input id="versionId" name="versionId" type="hidden" value="<#versionId>" />
+						<input id="createTime" name="createTime" type="hidden" value="<#createTime>">
+						<input id="createUser" name="createUser" type="hidden" value="<#createUser>">
+						<input id="updateUser" name="updateUser" type="hidden" value="<#updateUser>">
+						<input id="updateTime" name="updateTime" type="hidden" value="<#updateTime>">
+						<input id="releaseUser" name="releaseUser" type="hidden" value="<#releaseUser>">
+						<input id="releaseTime" name="releaseTime" type="hidden" value="<#releaseTime>">
+						<input id="messageDigest" name="messageDigest" type="hidden" value="<#messageDigest>">
+						<input id="historyMaxVersion" name="historyMaxVersion" type="hidden" value="<#historyMaxVersion>">
+						<input id="versionStatus" name="versionStatus" type="hidden" value="<#versionStatus>">
+						<input id="leanStandard" name="leanStandard" type="hidden" value="<#leanStandard>">
+						<!--触发器hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="executionListeners" name="executionListeners" value="" type="hidden" />
+						<!--流程变量hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="processVars" name="processVars" value="" type="hidden" />
+						<input id="signals" name="signals" value="" type="hidden" />
+						<input id="messages" name="messages" value="" type="hidden" />
+						<input type="hidden" name="IOBD" id="IOBD" value="<#IOBD>" />
+						<input type="hidden" name="IOR" id="IOR" value="<#IOR>" />
+						<input type="hidden" name="IOS" id="IOS" value="<#IOS>" />
+						<input type="hidden" name="IOC" id="IOC" value="<#IOC>" />
+						<!--流程模版相关 -->
+						<input type="hidden" name="tplApp" id="tplApp" value="<#tplApp>" />
+						<input type="hidden" name="isTpl" id="isTpl" value="<#isTpl>" />
+						<input type="hidden" name="tplSource" id="tplSource" value="<#tplSource>" />
+						<input type="hidden" name="tplLockedInfo" id="tplLockedInfo" value="<#tplLockedInfo>" />
+						<input type="hidden" name="subAdminPower" id="subAdminPower" value="<#subAdminPower>" />
+						<textarea  name="notifyConfig" id="notifyConfig" style="display: none;"><#notifyConfig></textarea>
+
+						<!--触发器hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="dataTrigger" name="dataTrigger" value="" type="hidden" />
+					</form>
+				</div>
+				<div id="toolbar-startup" class="toolbar-items-container" style="display:none;overflow:auto">
+					<form id="frmStartup" name="frmStartup" action="./w">
+						<div class="console-warpper">
+							<div class="console-classify">
+								<div class="console-type"><I18N#常规选项></div>
+								<div id="startup-itemcontaint" class="console-content" style="padding:0;">
+									<div class="console-item" itemname="isQuickStart" style="padding: 5px 0 4px;">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#任务标题>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<span class="console-type">
+													提取关键信息易于任务提醒信息阅读和查询
+													</span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div class="console-menu" style="text-align: left !important;">
+														<input class=' awsui-textbox' style=" width: 95%;height:24px;line-height:16px;" title="<I18N#设置时不限制长度解析公式后的值长度不能超过255个字符>" name="defaultInstanceTitle" type="text" id="defaultInstanceTitle" value="<#defaultInstanceTitle>" placeholder="<I18N#请设置默认标题>">
+													</div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isQuickStart" id="isQuickStart">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isFormSummary" style="padding: 5px 0 4px;">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#任务摘要>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+													<span class="console-type">
+													<I18N#提取表单字段，参与任务查询和通知>
+													</span>
+												</div>
+												<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+													<div id='fsct'  class="console-menu">
+														<select class="awsui-select-lg" name="formSummary"  id="formSummary"></select>
+													</div>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isFormSummary" id="isFormSummary">
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isMobileStart" propsTag="mobileStart" style="padding: 5px 0 4px;">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#手机启动>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													可以在移动端发起流程
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isMobileStart" id="isMobileStart" />
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isMapRoleSelectAtStart" style="padding: 5px 0 4px;">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#启动流程选身份>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													启动人若存在兼任，可以在启动流程时选择
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isMapRoleSelectAtStart" id="isMapRoleSelectAtStart" />
+												</span>
+											</div>
+										</div>
+									</div>
+									<div class="console-item" itemname="isIgnoreMapRoleSelect" style="padding: 5px 0 4px;">
+										<div class="console-main">
+											<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title">
+												<I18N#办理任务选身份>
+												</span>
+											</div>
+											<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+												<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+													<span class="console-type">
+													办理人若存在兼任，在办理任务时忽略选择兼任身份
+													</span>
+												</div>
+											</div>
+											<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+												<span class="console-switchbutton">
+													<input type="checkbox" name="isIgnoreMapRoleSelect" id="isIgnoreMapRoleSelect" />
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="console-warpper">
+							<div class="console-classify">
+								<div class="console-type"><I18N#启动权限></div>
+								<div class="console-content" style="padding:0;">
+									<iframe id="startupFrame" name="startupFrame" src="" width="100%" height="100%" frameborder="0"></iframe>
+								</div>
+							</div>
+						</div>
+
+					</form>
+				</div>
+				<div id="toolbar-data" class="toolbar-items-container" style="display:none; overflow:auto;">
+					<form action="./w" method="post" name="frmMain3" id="frmMain3">
+						<!--流程变量页面改版 20190905 start-->
+						<div class="console-content view-tab" style="">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+									<span class="console-type">
+										<I18N#变量名称>
+									</span>
+									<span class="awsui-input-wrapper">
+										<span class="required"><input type='text' name='variableName' id='variableName' class ='awsui-input' style="width:100%;"></span>
+									</span>
+								</div>
+							</div>
+							<div class="console-main">
+								<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6" style="margin-top: 10px;">
+									<span class="console-type">
+										<I18N#变量类型>
+									</span>
+									<span class="awsui-input-wrapper">
+										<select name='variableType' id="variableType" style="width: 98%;">
+										<option value='String'><I18N#字符串></option>
+										<option value='Number'><I18N#整数值></option>
+										<option value='Double'><I18N#浮点数></option>
+										<option value='File'><I18N#附件></option>
+									</select>
+									</span>
+								</div>
+								<div id="defaultVDiv" class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6" style="margin-top: 10px;">
+									<span class="console-type">
+										<I18N#默认值>
+									</span>
+									<span class="awsui-input-wrapper">
+										<input type='text' name='defaultValue' id='defaultValue' value='' class="awsui-textbox" style="width:100%;height: 28px;border: 1px solid #e9e9e9;">
+									</span>
+								</div>
+							</div>
+						</div>
+						<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="createVariable();return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table border='0' cellspacing='0' cellpadding='0' id='varTable' width="100%">
+								<#listVars>
+							</table>
+						</div>
+
+						<div class="noVariableContent" style="width: 100%; height: 220px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description"><I18N#暂无变量></span>
+								</div>
+							</div>
+						</div>
+						<!--流程变量页面改版 20190905 end-->
+						<#sid>
+						<input type=hidden name=cmd value="">
+						<input type=hidden name=processDefId value='<#processDefId>'>
+						<input type=hidden name=modelId value="">
+					</form>
+				</div>
+				<div id="toolbar-signal" class="toolbar-items-container" style="display:none; overflow:auto;">
+					<form action="./w" method="post" name="frmMain4" id="frmMain4">
+						<!--信号名称页面改版 20190905 start-->
+						<div class="console-content view-tab">
+							<div class="console-main">
+								<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6">
+									<span class="console-type">
+										<I18N#信号名称>
+									</span>
+									<span class="awsui-input-wrapper">
+										<span class="required"><input type='text' name='signalName' id='signalName' class ='awsui-input' style="width: 95%;"></span>
+									</span>
+								</div>
+								<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6">
+									<span class="console-type">
+										<I18N#数据类型>
+									</span>
+									<span class="awsui-input-wrapper">
+										<#signalType>
+									</span>
+								</div>
+							</div>
+						</div>
+						<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="createSignal();return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table border='0' cellspacing='0' cellpadding='0' id='signalTable' width="100%">
+								<#listSignals>
+							</table>
+						</div>
+
+						<div class="noSignalContent" style="width: 100%; height: 275px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description">暂无信号</span>
+								</div>
+							</div>
+						</div>
+						<!--信号名称页面改版 20190905 end-->
+						<#sid>
+						<input type=hidden name=cmd value="">
+						<input type=hidden name=processDefId value='<#processDefId>'>
+						<input type=hidden name=modelId value="">
+					</form>
+				</div>
+				<div id="toolbar-message" class="toolbar-items-container" style="display:none; overflow:auto;">
+					<form action="./w" method="post" name="frmMain5" id="frmMain5">
+						<!--消息页面改版 20190905 start-->
+						<div class="console-content view-tab">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+									<span class="console-type">
+										<I18N#消息名称>
+									</span>
+									<span class="awsui-input-wrapper">
+										<span class="required"><input type='text' name='messageName' id='messageName' class ='awsui-input' style="width: 100%;"></span>
+									</span>
+								</div>
+								<div class="originalHidden"><#messageType></div>
+							</div>
+						</div>
+						<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="createMessage();return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table border='0' cellspacing='0' cellpadding='0' id='messageTable' width="100%">
+								<#listMessages>
+							</table>
+						</div>
+
+						<div class="noMessageContent" style="width: 100%; height: 275px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description">暂无消息</span>
+								</div>
+							</div>
+						</div>
+						<!--消息页面改版 20190905 end-->
+						<#sid>
+						<input type=hidden name=cmd value="">
+						<input type=hidden name=processDefId value='<#processDefId>'>
+						<input type=hidden name=modelId value="">
+					</form>
+				</div>
+				<div id="toolbar-dataview" class="toolbar-items-container" style="display: none;overflow: auto">
+					<#dataTriggerEventHtml>
+				</div>
+				<div id="toolbar-view" class="toolbar-items-container" style="display:none; overflow:auto;">
+					<form action="./w" method="post" name="frmMain2" id="frmMain2">
+						<!--事件触发器页面改版 20190903 start-->
+						<div class="console-content view-tab">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+									<span class="console-type">
+										<I18N#事件类型>
+									</span>
+									<span class="awsui-input-wrapper">
+										<select id="rtType" name='rtType' style="width: 100%;"><#rtType></select>
+									</span>
+								</div>
+							</div>
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-top: 10px;margin-right:20px;">
+									<span class="console-type">
+										Java<I18N#类名>
+									</span>
+									<span class="required"><select id="className" name='className' style="width: 100%;" ></select></span>
+								</div>
+							</div>
+						</div>
+						<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="validateRT('frmMain2');return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table  id="rtListTable" style="border-collapse:separate; border-spacing:0px;" cellspacing="0" cellpadding="0" width="100%">
+								<tr>
+									<td>
+										<#classInfo>
+									</td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="noViewContent" style="width: 100%; height: 220px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description">暂无事件</span>
+								</div>
+							</div>
+
+						</div>
+						<!--事件触发器页面改版 20190903 end-->
+						<#sid>
+						<input type="hidden" name="cmd" value="">
+						<input type="hidden" name="processDefId" value='<#processDefId>'>
+						<input type="hidden" name="appId" id="appId" value='<#appId>'>
+					</form>
+				</div>
+				<!-- <I18N#扩展属性> -->
+				<#toolbar-extendAttr>
+				<!--<#toolbar-manageFactoryProperties>-->
+				<div id="toolbar-template" class="toolbar-items-container" style="display:none; overflow-x:hidden;overflow-y: auto;">
+					<iframe id="templateFrame" name="templateFrame" src="" width="99.7%" height="98%" frameborder="0"></iframe>
+				</div>
+				<div id="toolbar-run" class="toolbar-items-container" style="display:none; overflow-x:hidden;overflow-y: auto;">
+					<iframe id="runFrame" name="runFrame" src="../commons/wait.htm" width="99.7%" height="98%" frameborder="0"></iframe>
+				</div>
+			</div>
+		</td>
+	</tr>
+</table>
+<form id="frmMain1" name="frmMain1" action="./w">
+	<#sid>
+	<input type=hidden name=resourceId>
+	<input type=hidden name=resourceType>
+	<input type=hidden name=cmd value="">
+</form>
+<input type="hidden" value="24" id="WORKDAY" />
+<!-- AC授权对话框开始 -->
+<div id="acDialog" title="<I18N#授权>" style="width:700px;height:400px;display:none;" class="dialog-wrap">
+	<div id="dialog_area" class="content-wrap" style="border:1px solid #CEDAE1;margin-top:20px;height:260px;text-align:center; width:100%;border-radius:4px;background-color:#FFF">
+		<iframe id="acIframe" src='' marginheight="0" marginwidth="0" frameborder="0" align="center" width="100%" height="100%"></iframe>
+	</div>
+</div>
+<!-- AC授权对话框结束-->
+<div id="previewMailTemplateDiv" style="display: none;"></div>
+</body>
+<script>
+	//执行属性显隐
+	attrScheme.hideProps(filterScheme,"processProps");
+</script>
+</html>

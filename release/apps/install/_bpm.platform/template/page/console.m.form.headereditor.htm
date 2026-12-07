@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+		<script type="text/javascript">
+			var 子表实现类不允许为空 = "<I18N#子表实现类不允许为空>";
+			var 请添加字段配置 = "<I18N#请添加字段配置>";
+			var 请选择配置行显示字段 = "<I18N#请选择配置行显示字段>";
+			var 模板不允许为空 = "<I18N#模板不允许为空>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 字段名称 = "<I18N#字段名称>";
+			var 字体颜色 = "<I18N#字体颜色>";
+			var 格式 = "<I18N#格式>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 背景颜色 = "<I18N#背景颜色>";
+			var 一级表头 = "<I18N#一级表头>";
+			var 二级表头 = "<I18N#二级表头>";
+			var 三级表头 = "<I18N#三级表头>";
+			var 表头列名 = "<I18N#表头列名>";
+			var 表头层级 = "<I18N#表头层级>";
+			var 表头所跨列数 = "<I18N#表头所跨列数>";
+			var 请输入宽度 = "<I18N#请输入宽度>";
+			var 对话框宽度必须为数字 = "<I18N#对话框宽度必须为数字>";
+			var 对话框宽度必须大于等于 = "<I18N#对话框宽度必须大于等于>";
+			var 请输入对话框高度 = "<I18N#请输入对话框高度>";
+			var 对话框高度必须为数字 = "<I18N#对话框高度必须为数字>";
+			var 对话框高度必须大于等于 = "<I18N#对话框高度必须大于等于>";
+			var 宽度必须为数字 = "<I18N#宽度必须为数字>";
+			var 宽度必须大于等于 = "<I18N#宽度必须大于等于>";
+			var 高度必须为数字 = "<I18N#高度必须为数字>";
+			var 高度必须大于等于 = "<I18N#高度必须大于等于>";
+			var 请输入高度 = "<I18N#请输入高度>";
+			var 每行内第 = "<I18N#每行内第>";
+			var 行 = "<I18N#行>";
+			var 清除  = "<I18N#清除>";
+			var 多级表头   = "<I18N#多级表头>";
+		</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>
+		<#title>
+	</title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!--CodeMirror-->
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+	<link rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css">
+	<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/eclipse.css" />
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/css/css.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/xml/xml.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/vbscript/vbscript.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/htmlmixed/htmlmixed.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.headereditor.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.iColorPicker.js"></script>
+	<script type="text/javascript">
+		var sessionId  = "<#sessionId>";
+		var totalCols = <#totalCols> ;
+		var fieldsInfo = <#jsonFields> ;
+		var selectRow = 0;
+		var content = "<#sheetHead>";
+		var html = '<#sheetHtml>';
+		var gridFontColorData = <#gridFontColorData> ;
+		var gridColColorData = <#gridColColorData> ;
+		var treeFontColorData = <#treeFontColorData> ;
+		var treeColColorData = <#treeColColorData> ;
+		var isAjaxAndFieldTable = <#isAjaxAndFieldTable> ;
+		var code = "<#code>";
+		//普通子表
+		var commonGridTitle = "";
+		var commonGridDesc ="<I18N#默认的一种子表增刪改弹出对话框>";
+		var commonGridImg = "../apps/_bpm.platform/img/model/form_designer/grid/grid_common.png";
+		var commonGridWidthTitle = "<I18N#子表宽度格式>";
+		var commonGridHeightTitle = "<I18N#表格高度格式>";
+		//Ajax<I18N#子表>
+		var gridGridTitle = "";
+		var gridGridDesc = "<I18N#交互技术的网格组件>";
+		var gridGridImg = "../apps/_bpm.platform/img/model/form_designer/grid/grid_ajax.png";
+		var ajaxGridWidthTitle = "<I18N#支持百分比格式>";
+		var ajaxGridHeightTitle = "<I18N#仅支持不支持百分比>";
+		var openModeTitle = "<I18N#用于控制子表字段子表时打开方式>";
+		var dlgConfigTip = "<I18N#用于控制子表字段子表时对话框大小>";
+		//折列子表
+		var multicolumnGridTitle = "";
+		var multicolumnGridDesc = "<I18N#实现子表自定义列的一种模式不支持分页展示>";
+		var multicolumnGridImg = "../apps/_bpm.platform/img/model/form_designer/grid/grid_multicolumn.png";
+		//tree子表
+		var treeGridTitle = "";
+		var treeGridDesc = "<I18N#一种基于Ajax交互技术的树状网格组件>";
+		var treeGridImg = "../apps/_bpm.platform/img/model/form_designer/grid/grid_tree.png";
+		//custom子表
+		var customGridTitle = "";
+		var customGridDesc = "<I18N#抽象类实现更具有个性化的子表风格>";
+		var customGridImg = "../apps/_bpm.platform/img/model/form_designer/grid/grid_custom.png";
+		var groupingData =<#groupingData>;
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>
+			if(isReadOnlyAppAuth){
+				document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+			}
+	</script>
+	<style>
+		.fieldsetMargin {
+			margin-top: 9px;
+		}
+		.titleTip {
+			margin: 2px 0px;
+			vertical-align: middle;
+		}
+		.awsui-ux-title {
+			width: 120px;
+			vertical-align: middle;
+			padding: 0px;
+			white-space: normal;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			text-align: left;
+			min-height: 27px;
+		}
+		.awsui-combobox {
+			position: absolute;
+			border: 1px solid #ccc;
+			display: inline-block;
+			border-radius: 2px;
+		}
+		.settingBlock {
+			border : 0px;
+			width : 355px;
+			height : 27px;
+			float : left;
+			margin-bottom : 5px;
+		}
+		.settingLabel {
+			border : 0px;
+			width : 130px;
+			height : 27px;
+			line-height : 27px;
+			float : left;
+		}
+		.settingInput {
+			border : 0px;
+			width : 220px;
+			height : 27px;
+			float : left;
+		}
+		.settingBlockBig {
+			border : 0px;
+			width : 720px;
+			height : 27px;
+			float : left;
+			margin-bottom : 5px;
+		}
+		.settingLabelBig {
+			border : 0px;
+			width : 130px;
+			height : 27px;
+			line-height : 27px;
+			float : left;
+		}
+		.settingInputBig {
+			border : 0px;
+			width : 590px;
+			height : 27px;
+			float : left;
+		}
+		.settingInput.checkbox {
+			padding-top: 3px;
+		}
+		/*折列子表使用*/
+		.filedItem {
+			margin: 4px 0px;
+			height: 32px;
+			overflow: hidden;
+		}
+		.rowTitle {
+			float: left;
+			height: 27px;
+			width: 130px;
+			line-height: 27px;
+		}
+		.rowField {
+			float: left;
+			width: 575px;
+			height: 27px;
+		}
+		.rowDel {
+			float: left;
+			height: 27px;
+			width: 20px;
+			padding-top: 6px;
+		}
+	</style>
+</head>
+
+<body style="height: 98%">
+<div align="center" width="100%" id='contenter'>
+	<table width="95%" cellpadding="0" cellspacing="0" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF" style="margin-top:6px; table-layout:fixed;" >
+		<tr>
+			<td style="padding-bottom:6px">
+				<table width="100%" cellpadding="0" cellspacing="0">
+					<tr>
+						<td valign="top">
+							<select name="selectType" id="selectType" style='width: 130px;' class="awsui-select" onchange="showOfType(this.value);">
+								<option value="common"><I18N#普通子表></option>
+								<option value="grid">Ajax<I18N#表格></option>
+								<option value="multicolumn"><I18N#折列子表></option>
+								<option value="custom"><I18N#自定义子表></option>
+								<!--option value="3">Tree表格</option-->
+							</select>
+							<div id="gridDesc" style="color:gray;margin-top: 5px;"></div>
+						</td>
+						<td width="300" height="90"><img id="gridImg" style="width: 480px;height: 120px;" src='../apps/_bpm.platform/img/model/form_designer/grid/grid_common.png'></td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<fieldset class="commonConfig">
+					<legend>
+						<I18N#配置>
+					</legend>
+					<table width="100%" cellspacing="5" cellpadding="0" style="table-layout: fixed;">
+						<tr>
+							<td>
+								<div class="settingBlockBig custom" style="display: none;">
+									<div class="settingLabelBig"><I18N#子表实现类></div>
+									<div class="settingInputBig">
+										<span class='required'><input id="renderClass" class='txt' style="width:520px;" type="text" title="" value="" placeholder="<I18N#实现>AbstFormGridBehavior<I18N#抽象类>"/></span>
+									</div>
+								</div>
+								<div class="settingBlock">
+									<div class="settingLabel"><I18N#宽度></div>
+									<div class="settingInput">
+										<span class='norequired'><input id="width" class='txt' type="text" title="<I18N#子表宽度格式设置提示>" value="" maxlength="4" /></span>
+									</div>
+								</div>
+								<div class="settingBlock">
+									<div class="settingLabel"><I18N#高度></div>
+									<div class="settingInput">
+										<input id="height" class='txt' type="text" title="<I18N#表格自身高度格式提示>" placeholder="<I18N#留空高度会自适应>" value="" maxlength="4" />
+									</div>
+								</div>
+								<div class="settingBlock">
+									<div class="settingLabel"><I18N#样式></div>
+									<div class="settingInput">
+										<select id="gridStyle" name="gridStyle" class="awsui-select" style="width:170px;">
+											<option value="thin"><I18N#简洁表格></option>
+											<option value="bordered"><I18N#边框表格></option>
+										</select>
+									</div>
+								</div>
+								<div class="settingBlock multiColumn">
+									<div class="settingLabel" id="openModeLabel"><I18N#打开方式></div>
+									<div class="settingInput">
+										<table height="30" cellpadding="0" cellspacing="0" border="0">
+											<td style="padding-right: 2px;">
+												<select id="gridOpenMode" name="gridOpenMode" class="awsui-select awsui-select-nofit" style="width:65px;min-width: 65px;" onchange="changeOpenMode(this.value);return false;">
+													<option value="dialog"><I18N#对话框></option>
+													<option value="side"><I18N#侧边栏></option>
+												</select>
+											</td>
+											<td class="side" style="padding-right: 2px;">
+												<input id="sideWidth" name="sideWidth" class="awsui-input" style="width:40px;" placeholder="<I18N#宽度>" title="<I18N#支持>：700，80%<I18N#格式>" value="80%" />
+											</td>
+											<td class="side">
+												<input id="sideMode" name="sideMode" class="awsui-checkbox" type="checkbox" />
+												<label for="sideMode" class="awsui-checkbox-label"><I18N#遮罩></label>
+												<span id="AjaxSideModeTxt"></span>
+											</td>
+										</table>
+									</div>
+								</div>
+								<div class="settingBlock multiColumn">
+									<div class="settingLabel"><I18N#显示表格标题></div>
+									<div class="settingInput checkbox">
+										<input id="displayTitle" class="awsui-checkbox" type="checkbox" />
+									</div>
+								</div>
+								<!--移动到表单控制页签 <div class="settingBlock mobile">
+									<div class="settingLabel"><I18N#移动端子表实现类></div>
+									<div class="settingInput"><input id="mobileRenderClass" class='txt' type="text" title="<I18N#自定义移动端实现类>，<I18N#可实现>AbstFormGridBehavior<I18N#抽象类>，<I18N#留空则使用系统默认的样式>" placeholder="<I18N#实现>AbstFormGridBehavior<I18N#抽象类>" value="" /></div>
+								</div> -->
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#分组></div>
+									<div class="settingInput">
+										<select id='grouping' style='width:152px;'>
+											<!--<#option>-->
+										</select>
+										<img src="../commons/img/help_16.png" style="cursor: help;vertical-align: initial;" awsui-qtip='<I18N#分组后高级选项排序字段排序>' />
+									</div>
+								</div>
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#冻结列></div>
+									<div class="settingInput">
+										<select class="awsui-select" style="width:171px;" id="freezeCols" title="0 <I18N#为不冻结任何列>">
+											<#freezeColsOptions>
+										</select>
+									</div>
+								</div>
+								<!--新添加属性开始-->
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#换行></div>
+									<div class="settingInput checkbox">
+										<input id="isWrap" class="awsui-checkbox" type="checkbox" />
+									</div>
+								</div>
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#拖动列宽></div>
+									<div class="settingInput checkbox">
+										<input id="columnResizable" class="awsui-checkbox" type="checkbox" />
+									</div>
+								</div>
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#新建数据位置></div>
+									<div class="settingInput checkbox"  title="<I18N#数据默认会按时间倒序排序><br><I18N#数据默认会按时间正序排序>">
+										<select class="awsui-select" id='addSort' style='width:171px;'>
+											<option value ="top"><I18N#顶部></option>
+											<option value ="bottom" selected><I18N#底部></option>
+										</select>
+									</div>
+								</div>
+								<div class="settingBlock ajaxConfig">
+									<div class="settingLabel"><I18N#多级表头></div>
+									<div class="settingInput checkbox">
+										<button type="button" class="awsui-btn" onclick="openMultiHeader()"><I18N#配置></button>
+									</div>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+				<fieldset class="dialog">
+					<legend>
+						<I18N#子表对话框><span id="dlgConfigTip" style="font-size: 12px"><I18N#子表中有字段子表时的对话框大小></span>
+					</legend>
+					<table width="100%" cellspacing="5" cellpadding="0" style="table-layout: fixed;">
+						<tr>
+							<td>
+								<div class="settingBlock">
+									<div class="settingLabel"><I18N#子表对话框宽度></div>
+									<div class="settingInput">
+									        <span class='required'>
+												<input id="dlgWidth" class='txt'   type = "text"  title="<I18N#支持>：700px；90% <I18N#格式>" value="90%"   maxLength="4" />
+											</span>
+									</div>
+								</div>
+								<div class="settingBlock">
+									<div class="settingLabel"><I18N#子表对话框高度></div>
+									<div class="settingInput">
+									        <span class='required'>
+												<input id="dlgHeight" class='txt'    type = "text"   title="<I18N#支持>：700px；90% <I18N#格式>" value="90%"  maxLength="4"/>
+											</span>
+									</div>
+								</div>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+		<tr id="sheetArea">
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#自定义表头>
+					</legend>
+					<textarea id='headHtmlValue' class="awsui-textarea" style="width:200px; height:100px;" placeholder="<I18N#请输入自定义表头>html<I18N#片段>"></textarea>
+					<I18N#自定义表头示例>：<br />
+					<textarea id="simpleCode" style="width:100%; height:100px;"><!--[#FormItemId]<I18N#为固定格式运行时刻程序会替换>-->
+		<tr>
+			<th align='center' width='50' style='max-width:50px;'><I18N#序号></th>
+			<th align='center' width='50' style='max-width:50px;' class='checkboxcolumn'><!--<I18N#注意checkboxcolumn样式为必须的>-->
+				<input type='checkbox' class='awsui-checkbox check-all' id='check-all-[#FormItemId]' callback="AWSCommonGrid.checkCallback(this, '[#FormItemId]');" group='[#FormItemId]'/>
+			</th>
+			<th><I18N#字段>1</th>
+			<th><I18N#字段>2</th>
+			<th><I18N#字段>3</th>
+			<th><I18N#字段>4</th>
+		</tr></textarea>
+		</fieldset>
+		</td>
+		</tr>
+		<tr id="gridArea">
+			<td>
+				<fieldset class="fieldsetMargin">
+					<legend style='margin-bottom: 0px'>
+						<I18N#字体颜色>
+					</legend>
+					<div style="padding:0px">
+						<div id="font-grid-toolbar"></div>
+						<div id="font-grid"></div>
+					</div>
+				</fieldset>
+				<fieldset class="fieldsetMargin">
+					<legend style="margin-bottom: 0px">
+						<I18N#背景颜色>
+					</legend>
+					<div style="padding:0px">
+						<div id="bg-grid-toolbar"></div>
+						<div id="bg-grid"></div>
+					</div>
+				</fieldset>
+			</td>
+		</tr>
+		<tr id="treeGridArea">
+			<td>
+				<fieldset>
+					<legend>
+						<I18N#配置>
+					</legend>
+					<div>
+						<table width="100%" cellspacing="5" cellpadding="0" style="table-layout: fixed;">
+							<colgroup>
+								<col style="width: 130px;padding-left:10px;"/>
+								<col style="width:50%"/>
+								<col style="width: 130px;padding-left:10px;"/>
+								<col style="width:50%"/>
+							</colgroup>
+							<tr>
+								<td style="padding-left:24px"><I18N#树状列></td>
+								<td>
+									<!--input type = "text" id = "tg-master" style="width: 160px;" /-->
+									<select id="tg-master" class="awsui-select" style="width: 171px;">
+										<#option>
+									</select>
+								</td>
+								<td style="padding-left:15px;"><I18N#排序></td>
+								<td>
+									<!--input type = "text" id = "tg-sort" style="width: 160px;"/-->
+									<select id='tg-sort' class="awsui-select" style="width: 171px;">
+										<#option>
+									</select>
+								</td>
+								<td>
+									<select id="tg-sortOrder" class="awsui-select">
+										<option value="asc"><I18N#升序></option>
+										<option value="desc"><I18N#降序></option>
+									</select>
+								</td>
+							</tr>
+							<tr>
+								<td><I18N#宽度></td>
+								<td><span class='required'>
+										<input id = "tg-width" class='txt' title='<I18N#支持>：700px；90%<I18N#格式>' value="800" type = "text" maxLength="4"/>
+									</span></td>
+								<td><I18N#高度></td>
+								<td align="left" colspan="3"><span class='required'>
+										<input id = "tg-height" class='txt' title='<I18N#仅支持>px，<I18N#不支持百分比>' value="400" type = "text" maxLength="4"/>
+									</span></td>
+							</tr>
+							<tr>
+								<td><I18N#打开方式></td>
+								<td>
+
+								</td>
+								<td></td>
+								<td align="left" colspan="3"></td>
+							</tr>
+						</table>
+					</div>
+				</fieldset>
+				<fieldset class="fieldsetMargin">
+					<legend style='margin-bottom: 0px'>
+						<I18N#字体颜色>
+					</legend>
+					<div style="padding:6px">
+						<div id="tg-font-grid-toolbar"></div>
+						<div id="tg-font-grid"></div>
+					</div>
+				</fieldset>
+				<fieldset class="fieldsetMargin">
+					<legend style='margin-bottom: 0px'>
+						<I18N#背景颜色>
+					</legend>
+					<div style="padding:6px">
+						<div id="tg-bg-grid-toolbar"></div>
+						<div id="tg-bg-grid"></div>
+					</div>
+				</fieldset>
+			</td>
+		</tr>
+		<tr id="multiColumnArea">
+			<td>
+				<fieldset class="fieldsetMargin">
+					<legend style='margin-bottom: 0px'>
+						<I18N#行显示>
+					</legend>
+					<table width="100%" cellspacing="5" cellpadding="0" style="table-layout: fixed;">
+						<colgroup>
+							<col style="width: 125px;padding-left:10px;"/>
+							<col style="width:auto;"/>
+						</colgroup>
+						<tbody>
+						<tr>
+							<td><I18N#选择类型></td>
+							<td>
+								<select class="awsui-select" style="width:567px;" onchange="changeSelect();" id='configType'>
+									<option value="0"><I18N#配置字段></option>
+									<option value="1"><I18N#配置模板></option>
+								</select>
+							</td>
+						</tr>
+						<!--模板区域-->
+						<tr id='templateTr' style="display: none;">
+							<td><I18N#模板></td>
+							<td><span class="required">
+										<input type="text" class="awsui-input" id="template" name="template" value="" />
+									</span>
+								<br/>
+								<div style="margin-top:3px;">
+									<I18N#自定义每行模版文件命名为>“XXXX.htm”
+									<br/><I18N#部署到>%AWS_HOME%/apps/install/%AppId%/template/form<I18N#目录>
+								</div>
+							</td>
+						</tr>
+						<!--字段区域-->
+						<tr id='filedsTr'>
+							<td colspan="2">
+								<div id="heightChild">
+									<a href="#" id="addContions" style="color: #83D1E4; text-decoration: none;" onclick="addFiled();return false;"><I18N#添加配置></a>
+								</div>
+								<div id='fileds' style="width: 100%;"></div>
+							</td>
+						</tr>
+						<!--<I18N#样式区域>-->
+						<tr id='templateCss'>
+							<td><I18N#模板样式></td>
+							<td>
+										<textarea id='cssArea' style="border: 1px solid gray;">
+											<#code>
+										</textarea>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+	</table>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<title><I18N#基本信息></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.basedata.js"></script>
+<style>
+	.error{
+	  	border:1px solid red;
+	}
+	#createUserText {
+		color: #0092EA;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border-left: 1px solid #ccc;
+		border-top: 1px solid #ccc;
+		border-bottom: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: center;
+		padding-left: 4px;
+	}
+	#processAdministrator {
+		color: #000000;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border-right: 1px solid #ccc;
+		border-top: 1px solid #ccc;
+		border-bottom: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: left;
+		padding-left: 4px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	#processMangeRole {
+		color: #000000;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: left;
+		padding-left: 4px;
+	}
+</style>
+<script type="text/javascript">
+var modelManager = <#modelManager>;
+var modelRoleManager = <#modelRoleManager>;
+var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+	var 微软雅黑 = "<I18N#微软雅黑>";
+</script>
+</head>
+<body style="overflow:hidden;">
+<form action="./w" method=post name=frmMain id='mfrmMain' style="margin:5px 5px;">
+        <div style="width:100%;height:260px; overflow: auto;" id='container' class="popbox-devops-container">
+				<fieldset>
+					<legend>
+						<I18N#基本信息>
+					</legend>
+				</fieldset>
+				<table class="awsui-ux" style='margin-top:0px;'>
+					<tr>
+						<td class='awsui-ux-title'><I18N#表单名称></td>
+						<td><span class='required'><input type='text' id='formTitle' name='formTitle'  class ='awsui-input' style="width:100%;"  maxlength='80' value='<#title>'/></span></td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title'><I18N#模型分类></td>
+						<td><select class='awsui-select'  name=groupName id='groupName' style="width:578px;"><#selectGroupName></select></td>
+					</tr>
+					<tr style='display:none'>
+						<td class='awsui-ux-title'><I18N#模型管理员></td>
+						<td style="height: 62px;">
+							<span class='required'>
+								<span id="createUserText" title="<I18N#创建者>"><#createUser></span>
+								<span id='processAdministrator' title="<#processAdministrator>"><#processAdministrator></span>
+							</span>
+							<br>
+							<span id="processMangeRole"><#processMangeRole></span>
+							<br>
+							<input name="master" type="hidden" id="master" value="<#master>">
+						</td>
+					</tr>
+					<tr id='formUrlTr' style="<#urlDisplay>">
+						<td class='awsui-ux-title'><I18N#表单>URL</td>
+						<td><input id='formUrl' name='formUrl' class="awsui-input" value="<#formURL>"/></td>
+					</tr>
+					<tr id='urlHeightTr' style="<#urlDisplay>">
+						<td class='awsui-ux-title'><I18N#表单>URL<I18N#高度></td>
+						<td><span class='required'><input id='urlHeight' name='urlHeight' class="awsui-input" title='<I18N#默认为支持>:100px 100%' value="<#urlHeight>"/></span></td>
+					</tr>
+				</table>
+				<fieldset>
+					<legend>
+						<I18N#模板页面>
+					</legend>
+					<table class="awsui-ux">					
+						<tr>
+							<td class="awsui-ux-title" ><I18N#大小></td>
+							<td colspan="3">
+							<input name='width' id='width' autocomplete="false" placeholder="<I18N#宽>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<select id='wUnit' style="width:56px;">
+								<option value='px'>px</option>
+								<option value='cm'>cm</option>
+								<option value='%'>%</option>
+							</select>
+							<input name='height' id='height' autocomplete="false" placeholder="<I18N#高>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<select id='hUnit' style="width:56px;">
+								<option value='px'>px</option>
+								<option value='cm'>cm</option>
+								<option value='%'>%</option>
+							</select>
+							<img src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#不设置时表单模板提供默认效果>" />
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title" ><I18N#内边距></td>
+							<td colspan="3">
+							<input name='paddingTop' id='paddingTop' autocomplete="false" placeholder="<I18N#上>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input name='paddingBottom' id='paddingBottom' autocomplete="false" placeholder="<I18N#下>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input  id='paddingLeft' name='paddingLeft' autocomplete="false" placeholder="<I18N#左>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input name="paddingRight" id='paddingRight' autocomplete="false" placeholder="<I18N#右>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<img src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#不设置时表单模板提供默认效果>" />
+							<td>						
+						</tr>	
+						<tr>
+							<td class="awsui-ux-title" ><I18N#外边距></td>
+							<td colspan="3">
+							<input id='marginTop' name='marginTop' autocomplete="false" placeholder="<I18N#上>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input id='marginBottom' name='marginBottom' autocomplete="false" placeholder="<I18N#下>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input name='marginLeft' id='marginLeft' autocomplete="false" placeholder="<I18N#左>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<input name='marginRight' id='marginRight' autocomplete="false" placeholder="<I18N#右>" style="width:50px;" oninput="styleChangeFun();return false;">
+							<img src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#不设置时表单模板提供默认效果>" />
+							<td>						
+						</tr>													
+					</table>
+				</fieldset>
+				<#managedInfo>
+			</div>
+<#sid> 
+<input type=hidden name=cmd value="">
+<input type=hidden name=formDefId value='<#formDefId>'> 
+<input type=hidden name=groupstyle value=0>
+<input type=hidden name=groupstylevalue value="">
+<input type=hidden name=mail_target value="">
+<input type=hidden name=mail_user value="">
+<input type=hidden id=createUser value="<#createUser>">
+	<input type=hidden name="appId" id='appId' value="<#appId>">
+</form>
+</body>
+</html>

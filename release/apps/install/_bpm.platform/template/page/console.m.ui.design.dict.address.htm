@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 请选择 = "<I18N#请选择>";
+			var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 回填字段不允许为空 = "<I18N#回填字段不允许为空>";
+			var 取值字段和回填字段必须相对应 = "<I18N#取值字段和回填字段必须相对应>";
+			var 取值字段非法叶子节点为用户时不允许包含群组信息 = "<I18N#取值字段非法叶子节点为用户时不允许包含群组信息>";
+			var 取值字段非法叶子节点为群组时不允许包含用户信息 = "<I18N#取值字段非法叶子节点为群组时不允许包含用户信息>";
+		</script>
+		<title><I18N#UI组件地址簿></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var fields=<#fields>; // 回填字段列表
+			var userFields=<#userFields>;
+			var deptFields=<#deptFields>;
+			var companySource=<#companySource>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/address/css/console.m.ui.design.dict.address.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/address/js/console.m.ui.design.dict.address.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+			.select2-selection__clear{
+				margin-bottom: 4px;
+			}
+		</style>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain'>
+			<table id="init" style="width:100%;table-layout:fixed;" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;'><I18N#地址簿类型></td>
+						<td style="width: 82%;">
+						<input onclick="UIConfig.isSetCascade('user');" type="radio" class="awsui-radio" checked="checked"  name="addressType" id="addressType1" value="user">
+						<label class="awsui-radio-label" for="addressType1"><I18N#人员地址簿></label>
+						<input onclick="UIConfig.isSetCascade('dept');" type="radio" class="awsui-radio"   name="addressType" id="addressType0" value="dept">
+						<label class="awsui-radio-label" for="addressType0"><I18N#部门地址簿></label>
+							<input class="awsui-checkbox" id="islivesearch" name="islivesearch"  checked value="islivesearch" type="checkbox">
+							<label class="awsui-checkbox-label" for="islivesearch"><I18N#支持快速搜索></label>
+						</td>
+
+					</tr>
+					<tr id='userAdress'>
+						<td ><I18N#模式></td>
+						<td >
+						<input onclick="UIConfig.isSetCascadeType('userCommon');" type="radio" class="awsui-radio" checked="checked" name="mode" id="mode0" value="normal">
+						<label class="awsui-radio-label" for="mode0"><I18N#普通模式>&nbsp;&nbsp;&nbsp;</label>
+						<input  onclick="UIConfig.isSetCascadeType('userAdvanced');" type="radio" class="awsui-radio"    name="mode" id="mode1" value="advanced" >
+						<label class="awsui-radio-label" for="mode1"><I18N#高级模式></label>
+						</td>
+					</tr>
+					<tr id='userAdvancedLeaf'>
+						<td ><I18N#叶子节点类型></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="leafType" id="leafType0" value="user">
+						<label class="awsui-radio-label" for="leafType0"><I18N#用户>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio" name="leafType" id="leafType1" value="dept" >
+						<label class="awsui-radio-label" for="leafType1"><I18N#部门>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio" name="leafType" id="leafType2" value="team" >
+						<label class="awsui-radio-label" for="leafType2"><I18N#群组>&nbsp;&nbsp;&nbsp;</label>
+						</td>
+					</tr>
+					<tr id='userAdvancedRange'>
+						<td ><I18N#分类方式></td>
+						<td >
+						<input type="checkbox" class="awsui-checkbox" checked="checked" name="department" id="department" value="department">
+						<label  for="department">&nbsp;&nbsp;<I18N#组织>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" name="position" id="position" value="position" >
+						<label for="position">&nbsp;&nbsp;<I18N#岗位>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" name="role" id="role" value="role" >
+						<label for="role">&nbsp;&nbsp;<I18N#角色>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" checked="checked" name="team" id="team" value="team" >
+						<label for="team">&nbsp;&nbsp;<I18N#群组>&nbsp;&nbsp;&nbsp;</label></td>
+					</tr>
+					<tr id='userAdvancedMap'>
+						<td ><I18N#兼任></td>
+						<td >
+						<input type="checkbox" class="awsui-checkbox" name="isDisplayMap" id="isDisplayMap" value="true" checked="checked">
+						<label for="isDisplayMap">&nbsp;&nbsp;<I18N#显示>&nbsp;&nbsp;&nbsp;</label>
+					</tr>
+					<tr id='userMap'>
+						<td ><I18N#兼任回填格式></td>
+						<td >
+							<input type="checkbox" class="awsui-checkbox" name="isMapFormat" id="isMapFormat" value="true">
+							<label for="isMapFormat">&nbsp;&nbsp;<I18N#含身份信息>&nbsp;&nbsp;&nbsp;</label>
+					</tr>
+					<tr id='userAdvancedChoice'>
+						<td ><I18N#选择模式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="choiceType" id="single" value="single">
+						<label class="awsui-radio-label" for="single"><I18N#单选>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio" name="choiceType" id="multiple" value="multiple" >
+						<label class="awsui-radio-label" for="multiple"><I18N#多选></label></td>
+					</tr>
+					<tr id="userAdvancedSeparated" >
+						<td><I18N#分隔符></td>
+						<td>
+						<input type="radio" name="delimiter" id='delimiter0' class="awsui-radio" value=' ' checked>
+						<label class="awsui-radio-label" for="delimiter0"><I18N#空格>&nbsp;<span class="awsui-iconfont helpclshidden" title="<I18N#用户姓名中存在空格请不要使用空格作为分隔符>" style="cursor: pointer;">&#58933;</span>&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input type="radio" name="delimiter"  id='delimiter1' class="awsui-radio" value=','>
+						<label class="awsui-radio-label" for="delimiter1"><I18N#逗号></label>&nbsp;&nbsp; </td>
+					</tr>
+					<tr id="userAdvancedSourceField">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#取值字段></td>
+						<td style="width: 82%;"><span class="required" style="display:block;">
+							<input type="text"  class='awsui-input' style="width:98%;" name="sourceField" id="sourceField" value="" >
+						</span></td>
+					</tr>
+					<tr id="userAdvancedTargetField">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#回填字段></td>
+						<td style="width: 82%;"><span class="required">
+							<input type="text" class='awsui-input' style="width:98%;"  name="targetField" id="targetField" value="" >
+						</span></td>
+					</tr>
+					<tr id='userAdvancedFilter'>
+						<td ><I18N#过滤范围></td>
+						<td >
+						<table width="100%" border="0" cellpadding="0" cellspacing="0">
+							<tr>
+								<td style="width:20%"><I18N#根部门>ID</td>
+								<td colspan="4" style="width: 80%;">
+								<input type="text" class='txt' placeholder="<I18N#支持>@<I18N#公式>" name="rootDetpId" title='<I18N#只显示指定的根部门及下级部门多个根部门用隔开配置之后隐藏单位列表>' id="rootDetpId" style="width:97%;">
+								</td>
+							</tr>
+							<tr>
+								<td style="width: 18%"><I18N#部门层级></td>
+								<td style="width: 6%"><I18N#从></td>
+								<td style="width: 35%">
+								<input type="text" placeholder="<I18N#请输入正整数>" class='txt' name="layerFrom" style="width:95%;" id="layerFrom" >
+								</td>
+								<td style="width: 6%">&nbsp;&nbsp;<I18N#到></td>
+								<td style="width: 35%">
+								<input  type="text" placeholder="<I18N#请输入正整数>" class='txt'  style="width:93%;"  name="layerTo" id="layerTo" >
+								</td>
+							</tr>
+							<tr>
+								<td style="width:20%"><I18N#群组>ID</td>
+								<td colspan="4" style="width: 80%;">
+									<input type="text" class='txt' placeholder="<I18N#支持>@<I18N#公式>" name="teamId" title='<I18N#只显示指定的群组多个群组用|隔开配置之后隐藏单位列表>' id="teamId" style="width:97%;">
+								</td>
+							</tr>
+							<tr>
+								<td colspan="4">
+									<input type="checkbox" class="awsui-checkbox"   name="hideSubDeptAsCompany" id="hideSubDeptAsCompany"  value="true">
+									<label  for="hideSubDeptAsCompany"><I18N#隐藏作为公司的子部门></label>
+									<img src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#在HR组织管理App中设立的部门级单位同步到平台组织机构中这些部门是否在地址簿中显示>" />
+								</td>
+							</tr>
+						</table></td>
+					</tr>
+					<tr id='userAdvancedSourceDataEvent'>
+						<td ><I18N#数据源接口></td>
+						<td >
+							<input type="text" class="awsui-input"  name="sourceDataClass" id="sourceDataClass" style="width:97.7%;" title='<I18N#自定义Java程序控制树节点的内容，需继承AddressUISourceDataAbs>'>
+						</td>
+					</tr>
+					<tr id='userAdvancedEvent'>
+						<td ><I18N#过滤事件></td>
+						<td >
+						<input type="text" class="awsui-input"  name="filterClass" id="filterClass" style="width:97.7%;" title='<I18N#自定义Java程序控制树节点的显示需实现AddressUIFilterInterface接口>'>
+						</td>
+					</tr>
+					<tr id="userAdvancedCompanyList">
+						<td style="width: 18%;">
+							<I18N#单位列表>
+							<img style="top:-1px;position: relative;" src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#如果不配置该属性默认显示自己所在实体单位及有权限访问的实体单位如果配置该属性显示配置的并且有权限的单位>" />
+						</td>
+						<td style="width: 82%;">
+							<input type="text" class='awsui-input' style="width:98%;"  name="companyList" id="companyList" value="" >
+						</td>
+					</tr>
+
+					<tr id="deptRange">
+						<td ><I18N#分类方式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="range" id="all" value="all">
+						<label  for="all"><I18N#全部部门></label>
+						<input  type="radio" class="awsui-radio"    name="range" id="ownerDept" value="ownerDept" >
+						<label for="ownerDept"><I18N#操作者所在部门及兼任部门></label>
+						<input  type="radio" class="awsui-radio"    name="range" id="vDept" value="vDept" >
+						<label for="vDept"><I18N#操作者所在虚拟部门></label></td>
+					</tr>
+					<tr id="deptAdvancedSourceField">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#取值字段></td>
+						<td style="width: 82%;"><span class="required" style="display:block;">
+							<input type="text"  class='txt' style="width:100%;" name="deptSourceField" id="deptSourceField" value="" >
+						</span></td>
+					</tr>
+					<tr id="deptAdvancedTargetField">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#回填字段></td>
+						<td style="width: 82%;"><span class="required">
+							<input type="text" class='txt' style="width:100%;"  name="deptTargetField" id="deptTargetField" value="" >
+						</span></td>
+					</tr>
+					<tr id='deptAdvancedChoice'>
+						<td ><I18N#选择模式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="deptChoiceType" id="deptSingle" value="deptSingle" checked>
+						<label class="awsui-radio-label" for="deptSingle"><I18N#单选>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio" name="deptChoiceType" id="deptMultiple" value="deptMultiple" >
+						<label class="awsui-radio-label" for="deptMultiple"><I18N#多选></label></td>
+					</tr>
+					<tr id="deptAdvancedSeparated">
+						<td><label><I18N#分隔符></label></td>
+						<td>
+						<input type="radio" name="deptDelimiter" id='delimiter3' class="awsui-radio" value=' '>
+						<label class="awsui-radio-label" for="delimiter3"><I18N#空格></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<input type="radio" name="deptDelimiter"  id='delimiter4' class="awsui-radio" value=',' checked>
+						<label class="awsui-radio-label" for="delimiter4"><I18N#逗号></label>&nbsp;&nbsp; </td>
+					</tr>
+					<tr>
+						<td style='width: 100%;' colspan="2">
+						<I18N#地址簿选择信息之后回调事件开发人员可以在表单里实现如下JS函数>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 100%;' colspan="2">
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#选中事件></font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val <I18N#地址簿的当前字段选择的值></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Object} jsonVal <I18N#地址簿回填多个字段时的一个json结构></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onAddressSelectedEvent</span>(<span style="font-style: italic;">boItemName, val, jsonVal</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 位活跃用户 = "<I18N#位活跃用户>";
+			var AWS_MAIN_并发 = "<I18N#AWS_MAIN_并发>";
+			var 分钟之前有 = "<I18N#分钟之前有>";
+			var 此时此刻有 = "<I18N#此时此刻有>";
+			var 详细说明 = "<I18N#详细说明>";
+			var AWS_MAIN_人 = "<I18N#AWS_MAIN_人>";
+			var 上限是 = "<I18N#上限是>";
+			var 运行状况 = "<I18N#运行状况>";
+			var AWS_MAIN_个 = "<I18N#AWS_MAIN_个>";
+			var 启动 = "<I18N#启动>";
+			var 停用 = "<I18N#停用>";
+			var 脱机 = "<I18N#脱机>";
+			var 应用 = "<I18N#应用>";
+			var 活动 = "<I18N#活动>";
+			var 挂起 = "<I18N#挂起>";
+			var 结束 = "<I18N#结束>";
+			var 流程实例 = "<I18N#流程实例>";
+			var 任务实例 = "<I18N#任务实例>";
+			var 闲置 = "<I18N#闲置>";
+			var 数据库连接 = "<I18N#数据库连接>";
+			var 池 = "<I18N#池>";
+			var 剩余可用 = "<I18N#剩余可用>";
+			var 占用 = "<I18N#占用>";
+			var 其他占用 = "<I18N#其他占用>";
+			var 内存 = "<I18N#内存>";
+		</script>
+		<title><I18N#概览></title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/echarts/echarts.min.js"></script>
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/dashboard/console.dashboard.common.js"></script>
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/dashboard/console.dashboard.common.css"/>
+		<script type="text/javascript">
+
+			var totalApps = parseInt('<#totalApps>');
+			//已安装的应用个数
+			var activeAppSize = parseInt('<#activeAppSize>');
+			//已启动的应用个数
+			var suspendAppSize = parseInt('<#suspendAppSize>');
+			//已停止的应用个数
+			var offLineAppsSize = parseInt('<#offLineAppsSize>');
+			//已脱机的应用个数
+
+			var totalProcess = 0;
+			//流程总数
+			var activeProcess = 0;
+			//活动个数
+			var suspendProcess = 0;
+			//挂起个数
+			var finishedProcess = 0;
+			//结束个数
+			var totalTask = 0;
+			//任务总数
+			var activeTask = 0;
+			//活动个数
+			var suspendTask = 0;
+			//挂起个数
+			var finishedTask = 0;
+			//结束个数
+
+			var totalPool = parseInt('<#totalPool>');
+			//连接池总数
+			var activePool = parseInt('<#activePool>');
+			//活动个数
+			var idlePool = parseInt('<#idlePool>');
+			//闲置个数
+
+			//物理内存总大小
+			var totalMemSize = parseFloat('<#totalMemSize>');
+			//JVM占用大小
+			var usedMemSize = parseFloat('<#usedMemSize>');
+			//闲置大小
+			var freeMemSize = parseFloat('<#freeMemSize>');
+			//其他系统占用
+			var otherMemSize = parseFloat('<#otherMemSize>');
+
+			var maxDefSize = parseInt('<#maxDefSize>');
+			//流程模型上限
+			var activeDefSize = parseInt('<#activeDefSize>');
+			//有效流程模型数
+
+			var mdSize = parseInt('<#mdSize>');
+			//资源中移动设备数限制
+			var mobileSize = parseInt('<#mobileSize>');
+			//手机设备数
+			var tabletSize = parseInt('<#tabletSize>');
+			//平板设备数
+
+			var maxUser = parseInt('<#maxUser>');
+			//控制注册用户限制
+			var userSize = parseInt('<#userSize>');
+			//未注销的注册用户
+		</script>
+	</head>
+	<body style="background-color: #f1f4f6" >
+		<form id="frmMain" name="frmMain" method="post">
+		<div style="height:215px;background:#fff;font-size:12px;padding:12px;margin-bottom:16px;min-width: 716px;">
+		   <div class="topStyle">
+		            <I18N#常用>
+		   </div>
+		   <div class='always_used_div' id="contentDiv" style="width:100%; margin-top:3px;height: 201px;position:relative;overflow:hidden;">
+		      <table style='width:100%;height:100%' cellpadding="0" cellspacing="0">
+		        <tr>
+		          <td >
+		            <div class='item_div' navIndex=2 tit='obj_bcc9b728ffef41f1a12d81da2249493c' op='createApp'>
+		               <div class='img_div'>
+		                  <span class='circle_white'>
+							  <i class="awsui-iconfont" style="color:#fa807f;font-size: 24px;">&#58900;</i>
+<!--
+							  <img src='../console/images/app.png'>
+-->
+						  </span>
+		               </div>
+		               <div class='op_name'><I18N#新建应用></div>
+		            </div>
+		          </td>
+		          <td>
+		            <div class='item_div' param="createProcessFlag_KK_Click" tit='obj_adb6dc511f7642bda0e71cc803ecf45b' op='createProcess'>
+		               <div class='img_div'>
+		                  <span class='circle_white'>
+							   <i class="awsui-iconfont" style="color:#73abec;font-size: 24px;">&#58981;</i>
+<!--
+							  <img src='../console/images/process.png'>
+-->
+						  </span>
+		               </div>
+		               <div class='op_name'><I18N#新建流程></div>
+		            </div>
+		          </td>
+		           <td>
+		            <div class='item_div' param="createFormFlag_KK_Click" tit='obj_adb6dc511f7642bda0e71cc803ecf45b' op='createForm'>
+		               <div class='img_div'>
+		                   <span class='circle_white'>
+							   <i class="awsui-iconfont" style="color:#57c6bc;font-size: 28px;">&#xe706;</i>
+<!--
+							   <img src='../console/images/form.png'>
+-->
+						   </span>
+		               </div>
+		               <div class='op_name'><I18N#新建表单></div>
+		            </div>
+		          </td>
+		          <td>
+		            <div class='item_div' param="createBoFlag_KK_Click" tit='obj_adb6dc511f7642bda0e71cc803ecf45b' op='createBo'>
+		               <div class='img_div'>
+		               		<span class='circle_white'>
+								<i class="awsui-iconfont" style="color:#f5bd5e;font-size: 28px;">&#58898;</i>
+<!--
+								<img src='../console/images/bo.png'>
+-->
+							</span>
+		               </div>
+		               <div class='op_name'><I18N#新建存储></pre></div>
+		            </div>
+		          </td>
+		           <td>
+		            <div class='item_div' param="createDwFlag_KK_Click" tit='obj_adb6dc511f7642bda0e71cc803ecf45b' op='createDw'>
+		               <div class='img_div'>
+		               		<span class='circle_white'>
+
+								<i class="awsui-iconfont" style="color:#5bc376;font-size: 28px;">&#59804;</i>
+<!--
+								<img src='../console/images/dw.png'>
+-->
+							</span>
+		               </div>
+		               <div class='op_name'><I18N#新建数据窗口></div>
+		            </div>
+		          </td>
+		          <td>
+		            <div class='item_div' op='createTime' tit='obj_a589651192ab4697af04be46b79412ff'>
+		               <div class='img_div'>
+		               		<span class='circle_white'>
+								<i class="awsui-iconfont" style="color:#56cecd;font-size: 28px;">&#58978;</i>
+<!--
+								<img src='../console/images/time.png'>
+-->
+							</span>
+		               </div>
+		               <div class='op_name'><I18N#新建定时器></div>
+		            </div>
+		          </td>
+		           <td>
+		            <div class='item_div' op='createUrl' tit='obj_a48df516fbff483e87b9271e746f2cba'>
+		               <div class='img_div'>
+		               		<span class='circle_white'>
+								<i class="awsui-iconfont" style="color:#f98281;font-size: 28px;">&#58993;</i>
+<!--
+								<img src='../console/images/connect.png'>
+-->
+							</span>
+		               </div>
+		               <div class='op_name'><I18N#新建连接></div>
+		            </div>
+		          </td>
+		          <td>
+		            <div class='item_div' navIndex=4 tit='obj_d6da5ecc355e460682e3d50f09eb8f47' op='distApp'>
+		               <div class='img_div'>
+		               		<span class='circle_white'>
+								<i class="awsui-iconfont" style="color:#42c885;font-size: 28px;">&#58975;</i>
+<!--
+								<img src='../console/images/dist_app.png'>
+-->
+							</span>
+		               </div>
+		               <div class='op_name'><I18N#分发应用></div>
+		            </div>
+		          </td>
+		        </tr>
+		      </table>
+		   </div>
+		</div>
+		<div style="height:200px;background:#fff;font-size:12px;padding:12px;margin-bottom:16px;min-width: 716px;">
+				<div class="topStyle" >
+					<I18N#概览><span style="float: right"><#AWSName></span>
+				</div>
+				<div id="contentDiv" style="width:100%; margin-top:3px;height: 185px;">
+					<div id="userCountInfo" style="width:300px;height:100%;border-right:2px solid #e5e5e5;float:left;">
+						<table width="100%" height="100%">
+							<tr height="20px">
+								<td align="center"><span style="font-size: 20px;font-weight: 3px" id="labSpan"><I18N#此时此刻有></span></td>
+							</tr>
+							<tr height="60px">
+								<td align="center"><span style="font-size: 76px;line-height: 60px;" weight="2" id="totalOnline"></span>
+								<br>
+								<span><I18N#位活跃用户></span></td>
+							</tr>
+							<tr>
+								<td align="center" valign="bottom"><!--div id='statisticalChart'  style=" width:420px;height:150px;">
+								<div class='awsui-chart-main'></div>
+								</div-->
+								<table >
+									<tr>
+										<td><span style="width: 20px;height:15px;background-color: rgb(0,204,102);display: inline-block;"></span></td>
+										<td><I18N#台式机和笔记本></td>
+										<td><span style="width: 20px;height:15px;background-color: #006400;display: inline-block;"></span></td>
+										<td><I18N#平板电脑></td>
+										<td><span style="width: 20px;height:15px;background-color: #9400D3;display: inline-block;"></span></td>
+										<td><I18N#手机></td>
+									</tr>
+									<tr>
+										<td colspan="6">
+										<div id="mainD" class="barStyle" style="width: 100%">
+											<div id="pcD" class="divStyle" style="background-color: rgb(0,204,102);"></div>
+											<div id="tabletD" class="divStyle"  style="background-color: #006400;"></div>
+											<div id="mobileD" class="divStyle" style="background-color: #9400D3;cursor: pointer"></div>
+										</div></td>
+									</tr>
+								</table></td>
+							</tr>
+						</table>
+					</div>
+					<table id="tableId"  style="height: 182px;">
+						<tr align="center">
+							<td >
+							<div id='statisticalChart1'  class='awsui-chart statisticalChart'>
+								<div class='awsui-chart-main' style="max-height: 180px"></div>
+							</div></td>
+							<td >
+							<div id='statisticalChart2' class='awsui-chart statisticalChart'>
+								<div class='awsui-chart-main' style="max-height: 180px"></div>
+							</div></td>
+							<td >
+							<div id='statisticalChart3'  class='awsui-chart statisticalChart'>
+								<div class='awsui-chart-main' style="max-height: 180px"></div>
+							</div></td>
+							<td >
+							<div id='statisticalChart4' class='awsui-chart statisticalChart'>
+								<div class='awsui-chart-main' style="max-height: 180px"></div>
+							</div></td>
+							<td style="<#memDisplay>">
+							<div id='statisticalChart5'  class='awsui-chart statisticalChart'>
+								<div class='awsui-chart-main' style="max-height: 180px"></div>
+							</div></td>
+						</tr>
+					</table>
+
+				</div>
+		</div>
+		<div id="resourceSla" style="height:<#resourceSlaHeight1>;background:#fff;font-size:12px;padding:12px;margin-bottom:16px;min-width: 716px;">
+					<div id="resourceD" style="width:50%;display: inline-block;float: left;padding-right: 10px">
+						<div class="topStyle">
+							<I18N#资源>
+						</div>
+						<div id="contentDiv" style="width:100%; margin-top:3px;height: 100%">
+							<table cellpadding="5" width="100%" style="table-layout: fixed">
+								<colgroup>
+							        <col class="tdWidth">
+							        <col style="width:50%">
+							        <col class="tdWidth">
+							        <col style="width:50%">
+							    </colgroup>
+								<tr>
+									<td > <I18N#流程模型> </td>
+									<td colspan="3">
+									<div class="barStyle" id="processDIV" >
+										<div id="processD" class="divStyle blueColor" >
+											<#activeDefSize>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td > <I18N#表单模型> </td>
+									<td> <#formSize> </td>
+									<td > <I18N#数据窗口模型> </td>
+									<td> <#dwSize> </td>
+								</tr>
+								<tr>
+									<td > <I18N#存储模型> </td>
+									<td> <#boSize> </td>
+									<td > <I18N#字典模型> </td>
+									<td> <#xmlDictionarySize> </td>
+								</tr>
+								<tr>
+									<td > <I18N#多语言项> </td>
+									<td> <#i18nSize> </td>
+									<td > <I18N#导航菜单> </td>
+									<td> <#menuSize> </td>
+								</tr>
+								<tr>
+									<td > <I18N#注册用户> </td>
+									<td colspan="3">
+									<span id="userSpan" style="display: none"><#userSize></span>
+									<div class="barStyle" id="regDIV" style="display: none;cursor: pointer" >
+										<div id="regD" class="divStyle blueColor" >
+											<#userSize>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td > <I18N#部门> </td>
+									<td> <#departmentSize> </td>
+									<td > <I18N#角色> </td>
+									<td> <#rolesSize> </td>
+								</tr>
+								<tr>
+									<td > <I18N#小组> </td>
+									<td> <#groupSize> </td>
+									<td > <I18N#权限组> </td>
+									<td> <#permissionSize> </td>
+								</tr>
+								<tr style="display:<#BYODService>">
+									<td > <I18N#移动设备> </td>
+									<td colspan="3">
+									<div class="barStyle" id="moveDIV" >
+										<div id="moveD" class="divStyle blueColor" ></div>
+									</td>
+								</tr>
+								<tr style="display:<#BYODService>">
+									<td > <I18N#其中手机设备> </td>
+									<td> <#mobileSize> </td>
+									<td > <I18N#其中平板设备> </td>
+									<td> <#tabletSize> </td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div style="width:16px;height:<#resourceSlaHeight2>;background-color:#f1f4f6 ;margin-top:-12px;margin-bottom:-12px;display: inline-block; float: left;"></div>
+					<div id="slaD" style="display: inline-block;float: left;padding-left: 10px">
+						<div class="topStyle">
+							SLA<I18N#告警><span style="float: right;font-weight: normal;font-size: 13px"><a href="#" style="display:none;"><I18N#查看全部></a></span>
+						</div>
+						<div id="contentDiv" class="content" style="width:100%; margin-top:3px;height: <#resourceSlaHeight3>;overflow-y: auto">
+							<article id="SLA" style="width:100%;margin-top: 8px ">
+
+							</article>
+						</div>
+					</div>
+		</div>
+		<div id="serviceLasted" style="max-height:1087px;background:#fff;font-size:12px;padding:12px 12px 0px 12px;margin-bottom:16px;min-width: 716px;overflow-y:hidden;">
+			   <div id="serverD" style="width:50%;height:167px; display: inline-block;float: left;padding-right: 10px">
+					<div style="height: 110px;">
+						<div class="topStyle">
+							<I18N#服务>
+						</div>
+						<div>
+							<table cellpadding="5" width="100%" style="table-layout: fixed">
+								<colgroup>
+							        <col class="tdWidth2">
+							        <col style="width:50%">
+							        <col class="tdWidth2">
+							        <col style="width:50%">
+							    </colgroup>
+								<tr>
+									<td ><I18N#定时调度></td>
+									<td><#timeScheduleCount></td>
+									<td ><I18N#技术适配器></td>
+									<td><#techCount></td>
+								</tr>
+								<tr>
+									<td ><I18N#应用适配器></td>
+									<td><#appCount></td>
+									<td ><I18N#轮询检查></td>
+									<td><#pollCount></td>
+								</tr>
+								<tr>
+									<td ><I18N#服务编排></td>
+									<td><#serviceChoreCount></td>
+									<td ><I18N#服务发布></td>
+									<td><#serviceSendCount></td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div id="dividerC" style="height:16px;background-color:#f1f4f6 ; margin-left:-12px; display: inline-block;"> </div>
+			        <div  style="height: 234px;padding-top: 10px">
+						<div class="topStyle">
+							<I18N#高级账户><span style="font-size: 12px;font-weight: normal;padding-left:5px;" id="userCount"></span>
+						</div>
+						<div id='advancedUser'style="margin-top:3px;width:61%;max-height:293px;height:293px;border-right:2px solid #e5e5e5;float:left;">
+							<div style="font-size: 13px;font-weight: bold;height: 14px;line-height: 28px;">
+							</div>
+							<ul style="list-style:none;max-height:270px;overflow-y: auto;" id="userUl" >
+							</ul>
+						</div>
+						<div style="float:left;margin-top:3px;margin-left: 5px;width: 35%">
+							<div style="font-size: 13px;font-weight: bold;height: 11px;line-height: 28px">
+							</div>
+							<ul style="max-height: 277px;height: 277px;overflow-y: auto" id="groupUl"></ul>
+						</div>
+					</div>
+					<div id="dividerD" style="height:16px;background-color:#f1f4f6 ; margin-left:-12px; display: inline-block;"> </div>
+					<div style="height: 234px;padding-top: 10px">
+						<div class="topStyle">
+							<I18N#开发者新闻><span style="font-size: 12px;font-weight: normal;padding-left:5px;" id="userCount"></span>
+						</div>
+					    <div id='newsContent' style='width:100%;height:100%;'>
+					       <ul style='width:100%;height:100%;'>
+					       </ul>
+					    </div>
+					</div>
+				</div>
+				<div class='div_blank' style="width:16px;max-height:1191px;height:1014px;background-color:#f1f4f6 ;margin-top:-12px;display: inline-block; float: left;"> </div>
+				<div id="optionD" style="display: inline-block;float: left;padding-left: 10px">
+						<div class="topStyle">
+							<I18N#最近运维>
+						</div>
+						<div class='content' style="margin:0px auto;width:101%">
+							<article id="operat" style="width:100%;margin-top: 8px;position:relative;min-width:385px; ">
+
+							</article>
+						</div>
+				</div>
+		</div>
+
+		<div style="height:16px;width: 100%;"></div>
+		<#sid>
+		<div id="dialog_toolbar_action" style="width:600px;display:none;" title='<I18N#详细说明>'>
+				<iframe id="dialog_toolbar_action_page_frame" name="dialog_toolbar_action_page_frame" width="100%" height="100%"  frameborder="0" ></iframe>
+		</div>
+		</form>
+	</body>
+</html>

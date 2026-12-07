@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 节点文字不允许为空 = "<I18N#节点文字不允许为空>";
+			var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+			var 回填字段不允许为空 = "<I18N#回填字段不允许为空>";
+			var 配置不允许为空 = "<I18N#配置不允许为空>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 叶子节点标识不允许为空 = "<I18N#叶子节点标识不允许为空>";
+			var 取值字段和回填字段必须相对应 = "<I18N#取值字段和回填字段必须相对应>";
+			var 模糊查询条件语句填写完整的SQL = "<I18N#模糊查询条件语句填写完整的SQL>";
+			var 支持获取表单数据 = "<I18N#支持获取表单数据>";
+			var 过滤条件字段名 = "<I18N#过滤条件字段名>";
+			var 等于 = "<I18N#等于>";
+			var 不等于 = "<I18N#不等于>";
+			var 大于 = "<I18N#大于>";
+			var 小于 = "<I18N#小于>";
+			var 包含 = "<I18N#包含>";
+			var 不包含 = "<I18N#不包含>";
+			var 支持获取表单数据配置字段名的格式获取不包括双引号 = "<I18N#支持获取表单数据配置字段名的格式获取不包括双引号>";
+			var 删除 = "<I18N#删除>";
+			var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+			var URL参数格式不正确 = "<I18N#URL参数格式不正确>";
+			var 关系定义格式不正确 = "<I18N#关系定义格式不正确>";
+			var 关系定义不允许为空 = "<I18N#关系定义不允许为空>";
+			var 根节点参数不允许为空 = "<I18N#根节点参数不允许为空>";
+			var 根节点参数格式不正确 = "<I18N#根节点参数格式不正确>";
+			var 仅支持查询当前应用及关联应用的BO表 = "<I18N#仅支持查询当前应用及关联应用的BO表>";
+		</script>
+		<title><I18N#UI组件树形数据字典></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<style>
+			.tableCenter{
+				width: 100%;
+				border: 0;
+				margin: 0;
+				border-collapse: collapse;
+				border-spacing: 0;
+			}
+			.tree.CodeMirror{
+				display: inline-table;
+				margin-left: 3px;
+			}
+			.CodeMirror-sizer{
+				top: 3px;
+			}
+		</style>
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var boItemName = '<#boItemName>';
+			var componentSetting=<#componentSetting>;
+			var formulaLabelMap = parent.parent.formulaLabelMap;
+			var boExpressKeywords = parent.parent.boExpressKeywords;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+		<script type="text/javascript">
+
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/treedictionary/js/console.m.ui.design.dict.treedictionary.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+		<script>
+			$(document).ready(function(){
+				initPage();
+			});
+		</script>
+	</head>
+	<body style="overflow: hidden;height: auto">
+		<form id='frmMain' name='frmMain' class="frmMainText">
+			<table  style="width: 100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr id="placeholderTr">
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr style="display: none;">
+						<td style="width:18%;"><I18N#窗口名称></td>
+						<td style="width: 82%"><input type="text" name='dialogName' id='dialogName' class="awsui-input" style="width:97.7%;">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:18%;"><I18N#数据源></td>
+						<td><#dataSource></td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#配置></td>
+						<td><span class="required"></span>
+							<#dictKey>
+						</td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#数据过滤></td>
+						<td id="dictKeyFilter">
+							<#dictKeyFilter>
+						</td>
+					</tr>
+
+					<!-- http配置 -->
+					<tr class="httpInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#根节点参数></td>
+						<td>
+							<span class="required">
+								<input type="text" style="width:97.7%;" id="rootParams" class="txt" name="rootParams" placeholder="<I18N#请填写JSON格式>"/>
+							</span>
+						</td>
+					</tr>
+					<tr class="httpInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#关系定义></td>
+						<td>
+							<span class="required">
+								<table class="tableCenter">
+									<tr>
+										<td style="width: 10%;"><I18N#子记录></td>
+										<td style="width: 32%;"><input type="text"  id='http_pid' name="http_pid" value='' class='txt' style="width:94%;"/></td>
+										<td style="width: 26%;">&nbsp;&nbsp;&nbsp;<I18N#的值等于父记录></td>
+										<td style="width: 32%;"><input type="text"  id='http_dId' name="http_dId" value='' class='txt' style="width:92.8%;"/></td>
+									</tr>
+								</table>
+							</span>
+						</td>
+					</tr>
+					<tr class="httpInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#URL参数></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="URLParams" class="txt" name="URLParams" placeholder="<I18N#请填写JSON格式>"/>
+						</td>
+					</tr>
+					<tr class="httpInfo" style="display: none;">
+						<td   style=""><I18N#叶子节点标识></td>
+						<td style="width: 82%">
+							<span class="required">
+								<input type="text" name='leafField_http' id='leafField_http' class="awsui-input" style="width:39%;" placeholder="<I18N#叶子节点标识的字段名>">
+								<select name="leafS_http" id="leafS_http" class="awsui-select awsui-select-nofit" style="width:30px;">
+									<option value="eql"><I18N#等于></option>
+									<option value="notEql"><I18N#不等于></option>
+									<option value="gt"><I18N#大于></option>
+									<option value="lt"><I18N#小于></option>
+									<option value="contain"><I18N#包含></option>
+									<option value="notContain"><I18N#不包含></option>
+								</select>
+								<input type="text" name='leafValue_http' id='leafValue_http' class="awsui-input" style="width:30%;float:right;"></span>
+						</td>
+					</tr>
+					<tr class="httpInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#数据路径></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonRoot" class="txt" name="jsonRoot" placeholder="<I18N#默认从根获取；如果指定key，语法格式：>/data"/><br/>
+							<b><I18N#注意如果从根获取需要将JSON结构返回一个JSON数组以便列表有序如果存在路径可以为一个JSON对象指定的路径下面的格式还需要是JSON数组></b>
+						</td>
+					</tr>
+					<tr class="httpInfo_other" style="display: none;">
+						<td style='width: 18%;'><I18N#构建数据事件></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="dataUIBuilderClass" class="txt" name="dataUIBuilderClass" placeholder="<I18N#实现接口DataUIBuilderInterface>"/>
+						</td>
+					</tr>
+					<!-- http配置结束 -->
+
+					<tr class='dbsource'>
+						<td   style="width:18%;">
+							<I18N#SQL语句><br/><#runtest><br/>
+							<span class="awsui-iconfont helpclshidden" onclick="UIConfig.isSetEaxmple();return false;" style="cursor: pointer;letter-spacing: 2px;float: left;">&#58933;</span><span style=" float: left; margin-top: -1px;">(<I18N#示例>)</span>
+						</td>
+						<td>
+							<table class="tableCenter">
+								<tr>
+									<td>
+										<span class="required">
+										<input type="text" id="sql" class='txt' style="width:425px;" name="sql"  value="">
+										<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+									</span>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class='dbsource'>
+
+						<td  style="width:18%;">
+							<span class="awsui-iconfont" id="getformTip" title='<I18N#模糊查询条件SQL语句填写完整的SQL支持获取表单数据配置字段名的格式获取>' style="cursor: help;letter-spacing: 2px;">&#58889;</span><span style=" float: left;margin-top: -1px;"><I18N#查询SQL></span>
+						</td>
+						<td><input type="text" id="rootSql"  class='txt' style="width:425px;" name="rootSql"  value="" >
+							<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+						</td>
+					</tr>
+					<tr class='dbsource'>
+						<td style="width:18%;"><I18N#关系定义></td>
+						<td style="width: 82%;">
+							<table class="tableCenter">
+								<tr>
+									<td style="width: 10%;"><I18N#子记录></td>
+									<td style="width: 32%;"><input type="text"  id='pId' name="pId" value='' class='txt' style="width:94%;"/></td>
+									<td style="width: 26%;">&nbsp;&nbsp;&nbsp;<I18N#的值等于父记录></td>
+									<td style="width: 32%;"><input type="text"  id='dId' name="dId" value='' class='txt' style="width:92.8%;"/></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					<tr class='dbsource'>
+						<td   style=""><I18N#叶子节点标识></td>
+						<td style="width: 82%">
+							<span class="required"><input type="text" name='leafField' id='leafField' class="awsui-input" style="width:39%;" placeholder="<I18N#叶子节点标识的字段名>">
+							<input name="leafS" id="leafS"  style="width:30px;">
+								<!--<option value="eql"><I18N#等于></option>
+								<option value="notEql"><I18N#不等于></option>
+								<option value="gt"><I18N#大于></option>
+								<option value="lt"><I18N#小于></option>
+								<option value="contain"><I18N#包含></option>
+								<option value="notContain"><I18N#不包含></option>-->
+							</input>
+							<input type="text" name='leafValue' id='leafValue' class="awsui-input" style="width:30%;float:right;"></span>
+						</td>
+					</tr>
+					<tr class='dbsource' id="filterTr_0">
+						<td>
+							<I18N#数据过滤>
+							<img class="helpclshidden" title="<I18N#增加>" src="../commons/img/add1_16.png" onclick="addRow();" style="cursor: pointer;margin-left: 5px;position: relative;top:-2px;">
+						</td>
+						<td style="width: 82%">
+							<span>
+								<table cellpadding="0">
+									<tr>
+									<td ><input type="text" name='filterField' id='filterField' class="txt filterField" placeholder="<I18N#过滤条件字段名>"></td>
+									<td><input name="filterS" id="filterS" class="filterS" style="width:30px;"></td>
+									<td><input type="text" name='filterValue' id='filterValue' class="txt awsui-at filterValue" style="float:right;" awsui-qtip="<I18N#模糊查询条件SQL语句填写完整的SQL支持获取表单数据配置字段名的格式获取>">
+</td></tr>
+								</table>
+
+
+									<!--<option value="eql"><I18N#等于></option>
+									<option value="notEql"><I18N#不等于></option>
+									<option value="gt"><I18N#大于></option>
+									<option value="lt"><I18N#小于></option>
+									<option value="contain"><I18N#包含></option>
+									<option value="notContain"><I18N#不包含></option>-->
+							</span>
+						</td>
+					</tr>
+					<tr id="searchRangeTr" style="display:none;">
+						<td style=""><I18N#查询范围></td>
+						<td >
+							<input class="awsui-checkbox"  id="searchShowTree" name = "searchShow" type="radio" checked value="table"/>
+							<label class="awsui-checkbox-label" for="searchShowTree"><I18N#全部层级数据过滤>(表格展示结果)</label>
+							<input class="awsui-checkbox"  id="searchShowTree2" name = "searchShow" type="radio"  value = "tree"/>
+							<label class="awsui-checkbox-label" for="searchShowTree2"><I18N#仅第一层级数据过滤>(树形展示结果)</label>
+						</td>
+					</tr>
+					<tr id="ckTr">
+						<td style=""><I18N#回填策略></td>
+						<td >
+							<input class="awsui-checkbox" checked id="ckParent" value="123456" type="checkbox" title="<I18N#支持父节点回填>"/>
+							<label class="awsui-checkbox-label" for="ckParent"><I18N#非叶子节点></label>
+							<input class="awsui-checkbox" checked id="ckLeaf" value="123456" type="checkbox" title="<I18N#支持叶子节点回填>"/>
+							<label class="awsui-checkbox-label" for="ckLeaf"><I18N#叶子节点></label>
+
+							<input class="awsui-textbox" name="ckCondition" id="ckCondition" style="width:32%;float:right;" type="text" title = "<I18N#格式为字段值字段满足指定的值时可以回填>">
+							<span class="toolbarText" style="float:right;"><I18N#条件约束></span>
+						</td>
+					</tr>
+                    <tr>
+                        <td   style=""><I18N#多选></td>
+                        <td >
+                            <input class="awsui-checkbox"  id="multiselect"  type="checkbox"/>
+                            <span id="multiselectsep" style="margin-left:4px;display:none;"><I18N#分隔符号>&nbsp;
+                            <input type="radio" name="separator" id="separated2" class="awsui-radio" value=' '>
+                            <label class="awsui-radio-label" for="separated2"><I18N#空格>&nbsp;&nbsp;</label>
+                            <input type="radio" name="separator" id="separated0" class="awsui-radio" value=',' checked>
+                            <label class="awsui-radio-label" for="separated0"><I18N#逗号>&nbsp;&nbsp;</label>
+                            <input type="radio" name="separator" id="separated1" class="awsui-radio" value='|'>
+                            <label class="awsui-radio-label" for="separated1"><I18N#竖线></label>
+                            <input class="awsui-checkbox"  id="checkInherit"  type="checkbox" checked/>
+                           	<label class="awsui-checkbox-label" for="checkInherit"><I18N#勾选继承></label>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr id="allPathTr">
+                        <td   style=""><I18N#显示全路径></td>
+                        <td >
+                            <input class="awsui-checkbox"  id="allPath"  type="checkbox"/>
+                            <span id="allPathsep" style="margin-left:4px;display:none;"><I18N#分隔符号>&nbsp;
+                            <input type="radio" name="pathSep" id="allPathsep2" class="awsui-radio" value=' '>
+                            <label class="awsui-radio-label" for="allPathsep2"><I18N#空格>&nbsp;&nbsp;</label>
+                            <input type="radio" name="pathSep" id="allPathsep0" class="awsui-radio" value=',' checked>
+                            <label class="awsui-radio-label" for="allPathsep0"><I18N#逗号>&nbsp;&nbsp;</label>
+                            <input type="radio" name="pathSep" id="allPathsep1" class="awsui-radio" value='|'>
+                            <label class="awsui-radio-label" for="allPathsep1"><I18N#竖线></label>
+                            </span>
+                        </td>
+                    </tr>
+					<tr>
+						<td    style=""><I18N#节点图标样式></td>
+						<td >
+						<input name="iconCls" id = "iconCls" type="text" class='txt' value=""  style="width:97.7%;" title="parent:{<I18N#非叶子节点图标>};leaf:{<I18N#叶子节点图标>}"/>
+						</td>
+					</tr>
+					<tr>
+						<td    style=""><I18N#节点文字样式></td>
+						<td >
+						<input name="advCls" id = "advCls" type="text" class='txt'  value="" style="width:97.7%;" title="parent:{<I18N#样式>};leaf:{<I18N#样式>}"/>
+						</td>
+					</tr>
+					<tr>
+						<td   style=""><I18N#节点文字></td>
+						<td><span class="required">
+							<input type="text" class='txt' style="width:97.7%;"  name="fileName" id="fileName" value="" title='<I18N#可自行定义节点文字内容>'>
+						</span></td>
+					</tr>
+					<tr>
+						<td   style=""><I18N#取值字段></td>
+						<td  ><span class="required">
+							<input type="text"  class='txt' style="width:97.7%;" name="getFields" id="getFields" value="" title='<I18N#多个用竖线分开>'>
+						</span></td>
+					</tr>
+					<tr>
+						<td   style=""><I18N#展示字段></td>
+						<td  ><span>
+							<input type="text"  class='txt' style="width:97.7%;" name="displayField" id="displayField" value="">
+						</span></td>
+					</tr>
+					<tr>
+						<td style=""><I18N#回填字段></td>
+						<td ><span class="required">
+							<input type="text" class='txt' name="fillBackFields" style="width:97.7%;" id="fillBackFields" value="" title='<I18N#多个用竖线分开>'>
+						</span></td>
+					</tr>
+				</tbody>
+			</table>
+			<#commonHtm>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+			<input type="hidden" id='isDW' name='isDW' value='<#isDW>' />
+		</form>
+	</body>
+</html>

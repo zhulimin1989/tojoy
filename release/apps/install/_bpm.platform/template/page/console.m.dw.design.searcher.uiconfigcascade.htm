@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 文本 = "<I18N#文本>";
+			var 日期 = "<I18N#日期>";
+			var 数值 = "<I18N#数值>";
+			var 等于 = "<I18N#等于>";
+			var 不等于 = "<I18N#不等于>";
+			var 小于 = "<I18N#小于>";
+			var 大于 = "<I18N#大于>";
+			var 小于等于 = "<I18N#小于等于>";
+			var 大于等于 = "<I18N#大于等于>";
+			var 包含于 = "<I18N#包含>";
+			var 模糊匹配 = "<I18N#模糊匹配>";
+			var 不包含于 = "<I18N#不包含>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 查看示例 = "<I18N#查看示例>";
+			var 注 = "<I18N#注>";
+			var 保存会覆盖当前配置 = "<I18N#保存会覆盖当前配置>";
+			var 连接符 = "<I18N#连接符>";
+			var 查询字段 = "<I18N#查询字段>";
+			var 不参与查询 = "<I18N#不参与查询>";
+			var 类型 = "<I18N#类型>";
+			var 比较方式 = "<I18N#比较方式>";
+			var 数据配置 = "<I18N#数据配置>";
+			var 配置 = "<I18N#配置>";
+			var 修改 = "<I18N#修改>";
+			var 默认值 = "<I18N#默认值>";
+			var 宽度 = "<I18N#宽度>";
+			var 请选择要删除的行 = "<I18N#请选择要删除的行>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+			var 确定 = "<I18N#确定>";
+			var 显示字段 = "<I18N#显示字段>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var SQL语句 = "<I18N#SQL语句>";
+			var 关闭 = "<I18N#关闭>";
+			var 请填写一条数据 = "<I18N#请填写一条数据>";
+			var 不允许为非整数 = "<I18N#不允许为非整数>";
+		</script>
+        <title>范围ui规则配置</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.cascadeRule.js"></script>
+
+        <script>
+            var uiRef = "<#uiRef>";
+        </script>
+    </head>
+    <body  class="awsui-layout">
+        <form action="./w" method="post" name="frmMain">
+            <div id='rules'></div>
+            <#sid>
+        </form>
+        <div id="cascadeDataDialog" title='<I18N#级联数据配置>' style="display:none;">
+            <div id='cascadeContent' style='padding: 11px;'>
+                 <table class="awsui-ux"  >
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#显示字段></td>
+                                <td><span class="required">
+                                    <input  type="text" id='showField' name="showField" class="awsui-textbox" value=''/>
+                                </span></td>
+                               </tr>
+                               <tr>
+                                <td class="awsui-ux-title"><I18N#取值字段></td>
+                                <td>
+                                <input type="text" id="getField" name="getField" class="awsui-textbox" value=''/>
+                                </td>
+                            </tr>
+                               <!--
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#条件字段></td>
+                                <td><span class="required">
+                                    <input type="text" id="conField" name="conField" class="awsui-textbox" value=''/>
+                                </span></td>
+                            </tr>
+                            -->
+                            <tr>
+                                <td class="awsui-ux-title"><I18N#SQL语句></td>
+                                <td ><span class="required"></span><textarea name="sql" class="awsui-textarea awsui-at" id='sql' style="height:127px;width:484px" ></textarea></td>
+                            </tr>
+                        </table>
+            </div>
+        </div>
+    </body>
+</html>

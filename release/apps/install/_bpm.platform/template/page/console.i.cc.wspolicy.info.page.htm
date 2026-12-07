@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.wspolicy.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<style>
+	.awsui-select{width:100%;}
+	.txt{padding: 4px 0;text-indent:4px;}
+</style>
+<title>服务策略</title>
+<script type="text/javascript">
+var  id= '<#id>';
+var properties = <#properties>;
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+
+<form action="./w" method=post name=frmMain id = "frmMain">
+<!--<div class="awsui-toolbar fixed" style="display:none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+</div>-->
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				<table style='width:100%'  class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title nametdcls' colspan='2'>名称</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="awsui-input"  value="<#name>">
+						</td>
+					</tr>
+					<!--<tr>
+				      <td class="awsui-ux-title">名称</td>
+				      <td><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>策略类型</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<select   name='serviceType' id = 'serviceType' onchange="changePolicyType();">
+								<option value='publish'>服务发布</option>
+								<option value='call'>服务调用</option>
+							</select>
+						</td>
+					</tr>
+				    <!--<tr>
+				      <td class="awsui-ux-title">策略类型</td>
+				      <td>	
+				      		<select class='awsui-select'  name='serviceType' id = 'serviceType' onchange="changePolicyType();">
+					      		<option value='publish'>服务发布</option>
+					      		<option value='call'>服务调用</option>
+						    </select>
+	    			  </td>
+				    </tr>-->
+					<tr class="serverSysIdTr">
+						<td class='awsui-ux-title' colspan='2'>发布身份</td>
+					</tr>
+					<tr class="serverSysIdTr">
+						<td colspan='2'>
+							<#serverSysId>
+						</td>
+					</tr>
+
+				 <!--   <tr id='serverSysIdTr'>
+				      <td class="awsui-ux-title">发布身份</td>
+				      <td><#serverSysId></td>
+				    </tr>-->
+					<tr class="clientSysIdTr">
+						<td class='awsui-ux-title' colspan='2'>调用身份</td>
+					</tr>
+					<tr class="clientSysIdTr">
+						<td colspan='2'>
+							<#clientSysId>
+						</td>
+					</tr>
+				   <!-- <tr id='clientSysIdTr'>
+				      <td class="awsui-ux-title">调用身份</td>
+				      <td><#clientSysId></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>验证策略</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<select  name='secType' id = 'secType'>
+								<option value='UsernameToken' >用户名密码</option>
+								<option value='Certificates' >X.509证书</option>
+								<option id="op_http_" value='HTTPSec' >HTTP验证</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="keystoretr">
+						<td class='awsui-ux-title' colspan='2'>私钥库</td>
+					</tr>
+					<tr class="keystoretr">
+						<td colspan='2'>
+							<#keystore>
+						</td>
+					</tr>
+					<tr class="truststoretr">
+						<td class='awsui-ux-title' colspan='2'>公钥库</td>
+					</tr>
+					<tr class="truststoretr">
+						<td colspan='2'>
+							<#truststore>
+						</td>
+					</tr>
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" class ="awsui-input" style='height:48px;'><#desc></textarea>
+						</td>
+					</tr>
+			    </table>
+			  </fieldset>
+	      </td>
+	</tr>
+
+
+    <tr id="http_tr">
+    	<td>
+ 	<fieldset>
+		<legend>HTTP协议</legend>
+	  	<!--<span onclick="showtab('tab1','img1')"  style="font: initial;margin-left: 25px;"><img id="img1"  src="../apps/_bpm.platform/img/integration/cc_show.png" style="margin-left: -20px" > HTTP协议</span>-->
+    	<table id="tab1" class="awsui-ux" style="margin: 10px 0px 0px 12px;">
+			  <tr>
+			    <td class='awsui-ux-title' style='width:160px;'><input type="checkbox" class='awsui-checkbox' id="http_basic"><label class="awsui-checkbox-label" for="http_basic">HTTP基本身份验证</label></td>
+			    <td style="display: none"><table><tr id = 'ssl_tb'><td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="http_SSL"><label class="awsui-checkbox-label" for="http_SSL">Http SSL</label></td></tr></table></td>
+			  </tr>
+			</table>
+   </fieldset>
+  </td>
+  </tr>
+  <tr id="in_area">
+  <td>
+  <fieldset>
+	  <legend>入站安全</legend>
+<!--
+	  	<span  onclick="showtab('tab3','img3')" style="font: initial;margin-left: 25px;"> <img id="img3"  src="../apps/_bpm.platform/img/integration/cc_show.png" style="margin-left: -20px" >  入站安全</span>
+-->
+        <table id="tab3" class="awsui-ux" style="margin: 10px 0px 0px 12px;" >
+        	 <tr id="in_crtl_ut">
+			    <td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="R_useUT" ><label class="awsui-checkbox-label" for="R_useUT">用户认证</label></td>
+			    <td><table><tr><td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="R_ut_digest" /><label class="awsui-checkbox-label" for="R_ut_digest">密码加密</label></td></tr></table></td>
+			  </tr>
+			  <tr >
+			    <td  class='awsui-ux-title' id="in_crtl_cert1"><input type="checkbox" class='awsui-checkbox' id="R_useX509"><label class="awsui-checkbox-label" for="R_useX509">解密</label></td>
+			    <td   id="in_crtl_cert2"><input type="checkbox" class='awsui-checkbox' id="R_useX509Sign" /><label class="awsui-checkbox-label" for="R_useX509Sign" style="font-weight: bold;">验证签名</label></td>
+			  </tr>
+  			  <tr id="in_crtl_cert3">
+			    <td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="useTimestampOut" value = "ss_timeoutTab" /><label class="awsui-checkbox-label" for="useTimestampOut">时间戳</label></td>
+			    <td><table class="awsui-ux">
+			      <tr>
+			        <td  nowrap class='awsui-ux-title'>有效期 </td>
+			        <td><input type="text" class="awsui-input"   id="timeToLiveOut" value="300"/><span style='vertical-align: -webkit-baseline-middle;margin-left:5px;'>秒</span></td>
+			      </tr>
+			    </table></td>
+			  </tr> 
+        </table>
+  </fieldset>
+  </td>
+  </tr>
+<tr id="out_area">
+  <td>
+  <fieldset>
+	  <legend>出站安全</legend>
+<!--
+	  	<span onclick="showtab('tab4','img4')"  style="font: initial;margin-left: 25px;"> <img id="img4" src="../apps/_bpm.platform/img/integration/cc_show.png" style="margin-left: -20px" >  出站安全</span>
+-->
+        <table id="tab4" class="awsui-ux" style="margin: 10px 0px 0px 12px;">
+			  <tr id="out_crtl_ut">
+			    <td class='awsui-ux-title' ><input type="checkbox" class='awsui-checkbox' id="useUT" /><label class="awsui-checkbox-label" for="useUT">用户认证</label></td>
+			    <td class='chktop'><table><tr><td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' name="ut_digest" id="ut_digest" /><label class="awsui-checkbox-label" for="ut_digest">密码加密</label></td></tr></table></td>
+			  </tr>
+		  	  <tr id="out_crtl_cert1">
+			    <td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="useX509" /><label class="awsui-checkbox-label" for="useX509">加密</label></td>
+			    <td><table class="awsui-ux" id="ss_X509EncryptTab" >
+			      <tr>
+			        <td class='awsui-ux-title'>证书方式</td>
+			        <td >
+			        	<select id ='enc_keyIdentifier'>
+								<option value = ''>请选择...</option>
+								<option value = 'IssuerSerial'>IssuerSerial</option>
+								<option value = 'DirectReference'>DirectReference</option>
+								<option value = 'X509KeyIdentifier'>X509KeyIdentifier</option>
+							</select>
+			        </td>
+			      </tr>
+			      <tr id="out_crtl_cert2">
+			        <td class='awsui-ux-title'>加密部位</td>
+			        <td ><textarea id='enc_parts' name = 'enc_parts'  class="awsui-textarea"></textarea>
+			        <a href ='' onclick = '$.simpleAlert("格式：{Element|Content}{namespaceURI}TagName\n示例：{Element}{http://schemas.xmlsoap.org/soap/envelope/}Body\n说明：Element表示加密整个元素，Content加密元素内容；多个加密元素用“;”分割");return false;'>
+						<i class="awsui-iconfont" style="font-size:14px;color:#333;">&#58921;</i>
+					</a>
+			        </td>
+			      </tr>
+			    </table></td>
+			  </tr>
+			  <tr id="out_crtl_cert3">
+			    <td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="useX509Sign" /><label class="awsui-checkbox-label" for="useX509Sign">签名</label></td>
+			    <td><table class="awsui-ux" id="ss_X509SignTab">
+			      <tr>
+			        <td class='awsui-ux-title'>证书方式</td>
+			        <td >
+			        		<select   id ='sig_keyIdentifier'>
+								<option value = ''>请选择...</option>
+								<option value = 'IssuerSerial'>IssuerSerial</option>
+								<option value = 'DirectReference'>DirectReference</option>
+							</select>
+			        </td>
+			      </tr>
+			      <tr id="out_crtl_cert4">
+			        <td class='awsui-ux-title' >签名部位</td>
+			        <td ><textarea id='sig_parts' name = 'sig_parts'  class="awsui-textarea"><#sig_parts></textarea>
+			        <a href ='' onclick = '$.simpleAlert("格式：{Element|Content}{namespaceURI}TagName\n示例：{Element}{http://schemas.xmlsoap.org/soap/envelope/}Body\n说明：Element表示加密整个元素，Content加密元素内容；多个签名元素用“;”分割");return false;'>
+						<i class="awsui-iconfont" style="font-size:14px;color:#333;">&#58921;</i>
+					</a>
+			        </td>
+			      </tr>
+			    </table></td>
+			  </tr>
+			  <tr id="in_crtl_ts">
+			    <td class='awsui-ux-title'><input type="checkbox" class='awsui-checkbox' id="useTimestamp" value = "ss_timeoutTab" /><label class="awsui-checkbox-label" for="useTimestamp">时间戳</label></td>
+			    <td><table class="awsui-ux" id="ss_timeoutTab">
+			      <tr>
+			        <td  nowrap class='awsui-ux-title'>有效期 </td>
+			        <td><input type="text" class="awsui-input" id="timeToLive" value="300"/><span style='vertical-align: -webkit-baseline-middle;margin-left:5px;'>秒</span></td>
+			      </tr>
+			    </table></td>
+			  </tr> 
+			</table>
+		</fieldset>
+		</td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+<input type="hidden" name="profile" id="profile" value="" />
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+ 	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

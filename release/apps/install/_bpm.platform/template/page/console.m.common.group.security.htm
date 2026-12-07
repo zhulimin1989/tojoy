@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 流程模型 = "<I18N#流程模型>";
+			var 数据报表设计 = "<I18N#数据报表设计>";
+			var 快速部署到导航菜单 = "<I18N#快速部署到导航菜单>";
+			var 移动应用列表 = "<I18N#移动应用列表>";
+			var 已刷新 = "<I18N#已刷新>";
+			var 组织范围 = "<I18N#组织范围>";
+			var 添加 = "<I18N#添加>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var AC授权组织 = "<I18N#AC授权组织>";
+			var 分类 = "<I18N#分类>";
+			var 对象 = "<I18N#对象>";
+			var 部门 = "<I18N#部门>";
+			var 说明 = "<I18N#说明>";
+			var 角色 = "<I18N#角色>";
+			var 岗位 = "<I18N#岗位>";
+			var 角色岗位 = "<I18N#角色岗位>";
+			var 岗位角色 = "<I18N#岗位类角色>";
+			var 用户 = "<I18N#用户>";
+			var 组织角色 = "<I18N#组织角色>";
+			var 组织岗位 = "<I18N#组织岗位>";
+			var 权限类型 = "<I18N#权限类型>";
+			var 启动权限 = "<I18N#启动权限>";
+			var 增删权限 = "<I18N#增删权限>";
+		</script>
+<title><I18N#权限组></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<link rel="stylesheet" type="text/css" href="../commons/css/introjs.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/intro.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.common.group.security.js"></script>
+<script>
+	var sid="<#sessionId>";
+	var roleType="<#roleType>";
+</script>
+<style>
+  .icon-empower{
+    background:url(../apps/_bpm.platform/img/model/empower.png) no-repeat;
+  }
+  .refreshbtn{
+	  display: inline-block;
+	  font-size: 16px;
+	  cursor: pointer;
+	  color: #333333;
+	  width: 34px;
+	  height: 26px;
+	  line-height: 26px;
+	  border: 1px solid #e8e8e8;
+	  margin: 0px 0px 0px 0px;
+	  text-align: center;
+	  border-radius: 2px;
+	  outline: none !important;
+  }
+  .content .title{
+	  font-size: 14px !important;
+  }
+  .introjs-tooltipReferenceLayer{
+	  width: 320px!important;
+	  height: 90px!important;
+  }
+</style>
+</head>
+<body style="overflow: hidden; position: relative;">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class='awsui-toolbar fixed' style="position:fixed;">
+		<span class="awsui-iconfont refreshbtn" id="btnResfresh" >&#58999;</span>
+		<div class="awsui-btn-group" style="position: fixed;margin-left: 3px;">
+			<span id="btnAdd"  style="<#hasBtnAdd>" type="button" class="awsui-btn awsui-btn-blue"><I18N#添加权限></span>
+			<!--<span id="btnEmpowerOrg"  type="button" style="display:none;" class="awsui-btn awsui-btn-blue"><I18N#添加组织></span>-->
+			<span id="btnEmpowerOrg" style="display:none;">
+				<span type="button" class="awsui-btn awsui-btn-blue" style="border-left: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0 2px 2px 0;"><I18N#添加组织></span>
+			</span>
+			<span id="btnRemove" type="button" class="awsui-btn awsui-btn-danger" style="display:none"><I18N#删除></span>
+		</div>
+	</div>
+	
+	<div id="secGrid" style="margin-top:10px;border: 1px solid #f1f1f1;box-shadow: none;"></div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=securityList>
+	<input type=hidden name=groupId>
+	<input type=hidden name=id value='<#id>'>
+	<input type=hidden id="permissionType" name=permissionType value='<#permissionType>'>
+</form>
+<script>
+	window.onload = function() {
+		if (parent.parent.parent.guide){
+			$('.awsui-toolbar').css('z-index','2100');
+			$('#btnEmpowerOrg').css({
+				margin: '-3px',
+				padding: '3px'
+			});
+			setTimeout(()=>{
+				if (parent.parent.openDeploy9521===undefined) {
+					introJs().exit();
+					introJs().refresh().setOptions({
+						hidePrev:true,
+						exitOnEsc: false,/* 是否使用键盘Esc退出 */
+						exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+						showStepNumbers: false,/* 是否显示说明的数据步骤*/
+						keyboardNavigation: false,/* 是否允许键盘来操作 */
+						showBullets:false,
+						showProgress: false,
+						steps: [
+							{
+								title: '点击添加组织',
+								element: '#btnEmpowerOrg',
+								intro: '<div class="introjs-stepnumber" style="margin-top:-10px;">第20步（共37步）</div>',
+								tooltipClass: 'intro-default-tooltip intro-no-tooltext',
+								highlightClass: 'intro-dialog-default-highlight',
+								position: 'bottom-middle-aligned'
+							}
+						]
+					}).onbeforechange((targetElement) => {
+						$(window.parent.parent.document).find("#shape_panel").removeClass();
+						$(window.parent.parent.document).find("#not_start_permission_tip").hide();
+						$(window.parent.parent.document).find("#not_start_permission_tip").removeClass();
+						$(window.parent.parent.document).find(".introjs-tooltipReferenceLayer").hide();
+						$(window.parent.parent.document).find(".introjs-overlay").hide();
+						if(targetElement.id === 'btnEmpowerOrg') {
+							$("#btnEmpowerOrg").addClass('animate-pulse');
+						}
+					}).onexit(() => {
+						$(window.parent.parent.document).find("#not_start_permission_tip").hide();
+						$(window.parent.parent.document).find("#not_start_permission_tip").removeClass();
+						$(window.parent.parent.document).find(".introjs-tooltipReferenceLayer").hide();
+						$(window.parent.parent.document).find(".introjs-overlay").hide();
+						$("#btnEmpowerOrg").removeClass('animate-pulse');
+						// 点击跳过按钮后执行的事件
+					}).onbeforeexit(()=>{
+						let toolTip = document.querySelector(".introjs-tooltip");
+						$("#btnEmpowerOrg").removeClass('animate-pulse');
+						if (toolTip) {
+							toolTip.style.display = 'none';
+						}
+						if (window.parent.parent.parent['closeIntro']) {
+							window.parent.parent.parent['closeIntro'](function (){
+								$("#btnEmpowerOrg").addClass('animate-pulse');
+								toolTip.style.display='block';
+							},function(){
+								$('.introjs-overlay').css('display','none');
+								$(window.parent.parent.document).find("#not_start_permission_tip").hide();
+								$(window.parent.parent.document).find("#not_start_permission_tip").removeClass();
+								$(window.parent.parent.document).find(".introjs-tooltipReferenceLayer").hide();
+								$(window.parent.parent.document).find(".introjs-overlay").hide();
+								$("#btnEmpowerOrg").removeClass('animate-pulse');
+							});
+						}
+						return false;
+					}).start();
+				}
+			},100);
+		}
+		$('body').click(function(e){
+			let intro = $('.animate-pulse.introjs-showElement');
+			if(e.target.className==='introjs-overlay'){
+				if (intro!==null) {
+					intro.addClass("animate-shake-horizontal");
+					setTimeout(()=>{
+						intro.removeClass('animate-shake-horizontal');
+					},1000);
+				}
+			}
+		});
+	}
+</script>
+</body>
+</html>

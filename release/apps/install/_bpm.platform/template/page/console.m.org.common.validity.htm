@@ -1,0 +1,52 @@
+		<tr>
+			<td>
+				<fieldset>
+					<legend><I18N#有效性></legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'><I18N#有效起始日期></td>
+							<td><input id="BeginDate" name="BeginDate" class="awsui-input" onclick="WdatePicker({lang: getLang(),maxDate:'#F{$dp.$D(\'EndDate\')}'})" value="<#BeginDate>"/></td>
+							<td class='awsui-ux-title'><I18N#有效截止日期></td>
+							<td><input id="EndDate" name="EndDate" class="awsui-input" onclick="WdatePicker({lang: getLang(),minDate:'#F{$dp.$D(\'BeginDate\')}'})" value="<#EndDate>"/></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18N#是否注销></td>
+							<td><input type='checkbox' id="Closed" name="Closed" <#ClosedCheck> value='<#Closed>'/></td>
+							<td style="<#closeDisplay>" class='awsui-ux-title'><I18N#注销日期></td>
+							<td style="<#closeDisplay>"><input id="CloseDate" name="CloseDate" readonly class="txt awsui-datepicker" value="<#CloseDate>"/></td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+<script>
+	function getLang() {
+		var langStr = "zh-cn";
+		try {
+			if (language != undefined) {
+				if (language == "cn") {
+					langStr = "zh-cn";
+				} else if (language == "big5") {
+					langStr = "zh-tw";
+				} else if (language == "en") {
+					langStr = "en";
+				} else {
+					langStr = "zh-cn";
+				}
+			} else {
+				langStr = "zh-cn";
+			}
+		} catch (e) {
+		}
+		return langStr;
+	}
+	awsui.parse();
+	var closed = $("#Closed").switchButton({
+		color: "red",
+		secondaryColor: "green",
+		ontext: "<I18N#注销>",
+		offtext: "<I18N#有效>",
+		onColor: "#ffffff",
+		offColor: "#ffffff"
+	});
+</script>

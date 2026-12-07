@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 访问和管理权限 = "<I18N#访问和管理权限>";
+			var 添加 = "<I18N#添加>";
+			var 关闭 = "<I18N#关闭>";
+			var 提示 = "<I18N#提示>";
+			var 确定 = "<I18N#确定>";
+			var 注销 = "<I18N#注销>";
+			var 激活 = "<I18N#激活>";
+			var 该虚拟组织吗 = "<I18N#该虚拟组织吗>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 虚拟组织 = "<I18N#虚拟组织>";
+			var 已存在部门不允许删除 = "<I18N#已存在部门不允许删除>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 新建虚拟单元 = "<I18N#新建虚拟单元>";
+			var 名称 = "<I18N#名称>";
+			var 操作 = "<I18N#操作>";
+			var 唯一标识 = "<I18N#唯一标识>";
+			var 数据已刷新 = "<I18N#数据已刷新>";
+			var 二级管理员 = "<I18N#二级管理员>";
+		</script>
+		<title><I18N#组织单元列表></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.v.companylist.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.batchaddac.js"></script>
+		<script type="text/javascript">
+						var orgNumber = <#orgNumber>;
+						var resourceType = '<#resourceType>';
+			var orgIdentityManagedByThird = <#orgIdentityManagedByThird>;
+		</script>
+		<style>
+		.awsui-toolbar{
+			box-shadow:none !important;
+			border-bottom:0px !important;
+			height: 36px !important;
+		    padding-top: 10px !important;
+		    padding-bottom:0px !important;
+		}
+		div.aws-grid{
+		  box-shadow:none !important;
+		}
+		 .awsui-toolbar>a{
+		   margin-left:10px;
+		 }
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+		</style>
+	</head>
+	<body class="awsui-layout">
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div class="awsui-toolbar">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+				<div class="awsui-btn-group">
+				<span id="add" onclick="addVoTeam(frmMain,'CONSOLE_M_ORG_V_COMPANY_OPEN','<#groupName>');" style='margin-right:0px;'  type='button' class='awsui-btn awsui-btn-blue'>+&nbsp;&nbsp;<I18N#新建></span>
+				<span id="remove" onclick="delVoTeam(frmMain, 'CONSOLE_M_ORG_V_COMPANY_REMOVE');" style='display:none;margin-right:0px;'  type='button' class='awsui-btn awsui-btn-danger'><I18N#删除></span>
+				</div>
+				<span id="batchAC" onClick="openBatchAc();" type='button' class='awsui-btn' style='display:none;margin-right:0px;'><I18N#权限批量重设></span>
+			</div>
+			<div id="center"></div>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=companyId value="">
+			<input type=hidden name=resourceId>
+			<input type=hidden name=resourceType>
+			<input type=hidden name=groupName value="<#groupName>">
+			<input type=hidden id=actype>
+		</form>
+		<div title="" style="width:600px;display:none;" id="new">
+			<div id='content' style='' class='dlg-content'>
+				<iframe src="" id="new_vcompany" name="new_vcompany" width="100%" height="100%" marginheight="0" marginwidth="0"  frameborder="0"></iframe>
+			</div>
+		</div>
+	</body>
+</html>

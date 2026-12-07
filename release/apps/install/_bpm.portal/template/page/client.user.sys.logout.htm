@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title><i18n#退出系统></title>
+	<style type="text/css">
+		body{
+			background: #25292a;
+		}
+		.con-board{
+			width:600px;
+			height:130px;
+			background:#fff;
+			padding: 20px 30px;
+			-webkit-border-radius: 5px;
+			-moz-border-radius: 5px;
+			border-radius: 5px;
+			position:absolute;
+			left:50%;
+			top:30%;
+			margin-left:-300px;
+			-webkit-transition: top 0.2s ease-in-out;
+			-moz-transition: top 0.2s ease-in-out;
+			-o-transition: top 0.2s ease-in-out;
+			transition: top 0.2s ease-in-out;
+		}
+	</style>
+</head>
+<body >
+<div class="con-board">
+	<img src="../console/images/info.png" style="width:133px;float:left;"/>
+	<div style="display:inline-block;width:400px;float:left;margin-top:20px;margin-left:20px;font-size:14px;">
+		<div style="font-size:29px;"><I18N#您已经安全退出系统></div>
+		<div style="margin-top:10px;"><I18N#您可以安全离开计算机或关闭浏览器窗口></div>
+	</div>
+	<div style="position:absolute;bottom:6px;right:10px;"><a id="logoutLink" href="<#loginUrl>" style="color:#57b382;font-size:14px;text-decoration:none;"><I18N#重新登录></a></div>
+	<script>document.getElementById("logoutLink").focus();</script>
+</div>
+<script type="javascript/text">
+		window.history = 0;
+	</script>
+</body>
+</html>

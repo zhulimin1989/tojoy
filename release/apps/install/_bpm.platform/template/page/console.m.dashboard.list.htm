@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type"
+          content="text/html; charset=UTF-8">
+    <title><I18N#图表模型库></title>
+    <style scoped>
+        #app {
+            height: 100%;
+        }
+
+        .el-message-box {
+            margin: 0 auto;
+        }
+    </style>
+    <script src="../commons/js/vue/vue@3.0.11/vue.global.prod.js"></script>
+    <script src="../commons/awsui/js/icon.array.js"></script>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+    <script>
+        var isShowCreateDlg = "<#isShowCreateDlg>";
+        const settingParam = {
+            sessionId: "<#sessionId>",
+            appId: "<#appId>",
+            appName: "<#appName>",
+            categoryName: "<#categoryName>"
+        };
+        const axiosBaseUrl = "./";
+        var 新图表名称 = "<I18N#新图表名称>";
+        var 图表名称 = "<I18N#图表名称>";
+        var 正在保存 = "<I18N#正在保存>";
+        var 修改成功 = "<I18N#修改成功>";
+        var 不允许为空 = "<I18N#不允许为空>";
+        var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+        var 不能包含 = "<I18N#不能包含>";
+    </script>
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <link rel="stylesheet" href="../commons/js/vue/element-plus/index.css">
+    <link rel="stylesheet" href="../commons/js/vue/awsui/awsui.css">
+    <link rel="stylesheet" href="../apps/_bpm.platform/js/model/components/model-list/model-list.css"></link>
+</head>
+
+<body>
+<div id="app">
+</div>
+<script type="text/x-template" id="tempApp">
+    <model-list ref="ModelList" :modelTypes="modelTypes"
+                :buttonLists="buttonLists"
+                :buttonListsBottom="buttonListsBottom"
+                :tableInfos="tableInfos"
+                :detailsList="detailsList"
+                :detailTitle="detailTitle"
+                :menuList="menuList"
+                :modelId="modelId"
+                :axiosParams="axiosParams"
+                :newForm = "visible"
+                modelType="dashboard"
+                @changeNewForm = "changeNewForm"
+                @methodsWords="methodsWords"
+                @getCheckData="getCheckData"
+                @updataDetailList="updataDetailList"
+                @menuItemClick="menuItemClick"
+                @updateTitleName="updateTitleName"
+                @getTableData="getTableData"
+                @categoryNameClick="categoryNameClick"
+                @groupClick="groupClick"
+                @popMenu="popMenu"
+                @imgClick="imgClick"
+                @handleIconFont="handleIconFont"
+                @groupNameEdit="groupNameEdit">
+    </model-list>
+</script>
+<!-- 引入组件库 -->
+<script src="../commons/js/vue/element-plus/ele.js"></script>
+<script type="module">
+    const apps = {
+        template: "#tempApp",
+        data() {
+            return {
+                visible:false,
+                modelTypes: "BMDSCategory",
+                buttonLists: [ // 头部按钮组合
+                    {name: "新建", type: "primary", methods: "addBtn"}
+                ],
+                buttonListsBottom: [//底部按钮组合
+                    {name: "删除", type: "danger", methods: "batchDeleteBtn", groups: false}//,
+                ],
+                tableInfos: [],
+                detailsList: {},
+                detailTitle: {},
+                checkData: [],
+                menuList: [
+                    {
+                        id: 2,
+                        children: [
+                            {
+                                id: "previewBMDSModel",
+                                label: "预览",
+                                methods: 'previewModelItem'
+                            }
+                        ]
+                    },
+                    {
+                        id: 4,
+                        children: [
+                            {
+                                id: "deleteBNDSItem",
+                                label: "删除",
+                                icon: "&#xe626;",
+                                color: "#dc4f39",
+                                methods: 'deleteItemBtn'
+                            }
+                        ]
+                    }
+                ],
+                menuItem: {},
+            };
+        },
+        methods: {
+            getTableData(tableItem) {
+                this.detailsList = tableItem;
+                this.createDetail();
+            },
+            methodsWords(val) {
+                this[val.methods]();
+            },
+            getCheckData(val) {
+                this.checkData = val;
+            },
+            addBtn() {
+                createFormInstance1.proxy.appId = settingParam.appId;
+                createFormInstance1.proxy.categoryName = settingParam.categoryName;
+                createFormInstance1.proxy.visible = true;
+            },
+            changeNewForm(val) {
+                createFormInstance1.proxy.visible =val;
+            },
+            checkBtn() {
+                console.log("点击了结构检查按钮", this.checkData);
+            },
+            loadingBtn() {
+                console.log("点击了加载中...", this.checkData);
+            },
+            batchDeleteBtn() {
+                this.deleteBtn(this.checkData.join(" "));
+            },
+            deleteItemBtn() {
+                this.deleteBtn(this.detailsList.id)
+            },
+            deleteBtn(ids) {
+                let that = this;
+                if (!that.awsuiTools.isNotNull(ids)) {
+                    return;
+                }
+                this.$confirm("确定要删除吗?", "提示", {
+                    confirmButtonText: "确定",
+                    cancelButtonText: "取消",
+                    type: "waning"
+                }).then(() => {
+                    const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                    urlAxios.post({
+                        url: "jd",
+                        data: {
+                            cmd: "CONSOLE_M_DASHBOARD_DEF_REMOVE",
+                            dashboardIds: ids,
+                        },
+                    }).then(function (response, options) {
+                        that.checkData = [];
+                        window.location.reload(true);
+                        that.$refs.ModelList.refreshBtn();
+                        try {
+                            parent.parent.refreshNavAndList();
+                        }catch (e) {}
+                        try {
+                            parent.parent.setDSTabNameByIndex(dashboardId, titleName);
+                        }catch (e) {}
+                    });
+                }).catch(() => {
+                    that.checkData = [];
+                });
+            },
+            exportBtn() {
+                console.log("点击了导出MDN按钮", this.checkData);
+            },
+            updataDetailList(data) {
+                this.detailsList = data;
+                this.createDetail();
+            },
+            //构建详细信息的list  示例：[{name: "组件数", infos: 123}]
+            createDetail() {
+                this.detailTitle = [{name: "模型ID", infos: this.detailsList.id}];
+            },
+            //按钮点击事件
+            menuItemClick(item) {
+                this.menuItem = item;
+            },
+            //menu触发的方法
+            doThings() {
+                console.log("点击了在新标签打开按钮", this.menuItem);
+            },
+            updateTitleName(titleName) {
+                let that = this;
+                if (titleName == '') {
+                    $.simpleAlert("[" + 图表名称 + "]" + 不允许为空, "info", 2000);
+                    return false;
+                }
+                if (checkSymbols(titleName)) {
+                    $.simpleAlert("[" + 新图表名称 + "]" + 不允许包含特殊符号 + "<br/>" + 不能包含 + "|'\"。、，+*/%^=\\!&:;~`#<>$", "info", 2000);
+                    return false;
+                }
+                $.simpleAlert(正在保存 + "...", "loading");
+                let appId = settingParam.appId
+                let dashboardId = this.detailsList.id
+                const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                urlAxios.post({
+                    url: "jd",
+                    data: {
+                        cmd: "CONSOLE_M_DASHBOARD_DESIGNER_ICON_FONT_SAVE",
+                        dashboardId: dashboardId,
+                        appId: appId,
+                        dashboardName: titleName,
+                    },
+                }).then((response, options) =>  {
+                    $.simpleAlert("close");
+                    $.simpleAlert(修改成功, "ok", 2000);
+                    that.$refs.ModelList.refreshBtn();
+                    try {
+                        parent.parent.refreshNavAndList();
+                    }catch (e) {}
+                    try {
+                        parent.parent.setDSTabNameByIndex(dashboardId, titleName);
+                    }catch (e) {}
+                }).catch(() =>  {
+                    $.simpleAlert("close");
+                });
+            },
+            //列表name点击事件
+            categoryNameClick(item) {
+                console.log(item)
+                parent.openDashboardCard(item.id, item.name, item.appId, "");
+            },
+            //分组列表 运行点击事件
+            groupClick(item) {
+                console.log(item);
+            },
+            //触发popMenu自定义按钮自定义的方法
+            popMenu(methodsWords, data) {
+                this[methodsWords]();
+            },
+            previewModelItem(val) {
+                let url = parent.location.origin + parent.location.pathname + '?sid=' + settingParam.sessionId + '&cmd=CLIENT_DASHBOARD_EXEC_HOME&dashboardId=' + this.detailsList.id
+                window.parent.open(url)
+            },
+            iconFun() {
+                console.log('iconFun')
+            },
+            handleIconFont(iconObj, item, modelObj) {
+                let that = this;
+                let iconFontCode = iconObj.icon
+                let iconFontColor = iconObj.color
+                let appId = modelObj.appId
+                let dashboardId = modelObj.id
+                const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                urlAxios.post({
+                    url: "jd",
+                    data: {
+                        cmd: "CONSOLE_M_DASHBOARD_DESIGNER_ICON_FONT_SAVE",
+                        dashboardId: dashboardId,
+                        appId: appId,
+                        iconFontColor: iconFontColor,
+                        iconFontCode: iconFontCode,
+                    },
+                }).then(function (response, options) {
+                    that.$refs.ModelList.refreshBtn();
+                });
+            },
+            changeModelItemIcon() {
+                console.log('changeModelItemIcon')
+            }
+        }
+    };
+    import {createApp} from "../commons/js/vue/vue@3.2.23/vue.esm-browser.js";
+    import awsui from "../commons/js/vue/awsui/awsui.es.js"; //注意awsui组件库根据情况指定路径
+    import modelList from "../apps/_bpm.platform/js/model/components/model-list/model-list.es.js";
+    const app = createApp(apps);
+    app.use(awsui);
+    app.use(modelList);
+    var axiosapp = app.use(app);
+    const mountApp = () => {
+        var createFormInstance = app.mount('#app');
+        window.createFormInstance1 = createFormInstance._;
+        if (typeof (isShowCreateDlg) != 'undefined' && 'true' == isShowCreateDlg) {
+            createFormInstance1.proxy.appId = settingParam.appId;
+            createFormInstance1.proxy.categoryName = settingParam.categoryName;
+            createFormInstance1.proxy.visible = true;
+        }
+    }
+    const getSid = awsui.getSid;
+    if (app.config.globalProperties.AWSPageContext.production) {
+        mountApp();
+    } else {
+        getSid.exec(app).then(() => {
+            mountApp();
+        });
+    }
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 上传成功 = "<I18N#上传成功>";
+			var 此应用程序文件已存在请重新上传 = "<I18N#此应用程序文件已存在请重新上传>";
+			var iOS应用程序文件 = "<I18N#iOS应用程序文件>";
+			var 上传的apk文件不正确 = "<I18N#上传的apk文件不正确>";
+			var Android应用程序文件 = "<I18N#Android应用程序文件>";
+			var 编辑应用 = "<I18N#编辑应用>";
+			var 保存 = "<I18N#保存>";
+			var 获取权限失败 = "<I18N#获取权限失败>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择父应用 = "<I18N#请选择父应用>";
+			var 父应用不存在请重新填写 = "<I18N#父应用不存在请重新填写>";
+			var 确定卸载吗 = "<I18N#确定卸载吗>";
+			var 提示 = "<I18N#提示>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 确定暂停吗 = "<I18N#确定暂停吗>";
+			var 暂停成功 = "<I18N#暂停成功>";
+			var 确定启动吗 = "<I18N#确定启动吗>";
+			var 启动成功 = "<I18N#启动成功>";
+			var 卸载成功 = "<I18N#卸载成功>";
+		</script>
+		<title>BYOD必备应用</title>
+		<meta name="decorator" content="none"/>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.core.js"></script>
+		
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-slide.js"></script>
+		<script src="../commons/js/jquery/scripts/jquery.ui.effect-drop.js"></script>
+		
+		<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/reference/jquery-ui.css">
+
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.public.css" />
+		<link  type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.applist.css" />
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/byod/mam/console.admin.byod.mam.applist.installationstatistics_new.css"/>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/console.admin.byod.util.js"></script>
+		<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.management.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.recommendapplication.js"></script>
+		
+		
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/byod/mam/console.admin.byod.mam.applist.security.js"></script>
+		<style>
+			.icon-edit {
+				background: url(../commons/img/back.png) no-repeat !important;
+			}
+			.icon {
+				width: 16px;
+				height: 16px;
+				margin-right: -3px;
+				margin-top: -3px;
+				display: inline-block;
+				vertical-align: middle;
+			}
+			.input-icon {
+				padding-right: 0px;
+				background: url("../commons/img/popup.png") no-repeat scroll right top transparent;
+			}
+		</style>
+		
+		<script>
+// 			var navIndex = "<#navIndex>";
+// 			//var sid = "<#sid>";
+// 			var osType = "<#osType>";
+// 			var deviceType = "<#deviceType>";
+			var sid="<#sid>";
+			var byodComboxData = <#data>;
+			var categories = <#categories>;
+		</script>
+	</head>
+	<body style="height:94%;overflow-y: hidden;">
+		<div id="mainDiv" style="height:100%;margin-left:10px;margin-top:15px;">
+			<div style="width:100%;height:100%;">
+				<span id="appMes" style="font-size:14px;color:gray;">设置全体员工必备的应用，首次登录移动门户时显示在【我的应用】里</span>
+				<div  class="awsui-toolbar" style="border-bottom: none;background-image: none;">
+					<button id="addbutton" type="button" class="awsui-btn awsui-btn-blue" onclick="Portal.AddNecessaryAppList();">
+						添加
+					</button>
+					<div class="align-right" style="max-width:530px;">
+						<span style="font-size:14px;color:gray;display:inline-block;height:27px;line-height:27px;">操作系统 </span>
+						<select id="OS" style="height: 26px;" class="awsui-select">
+							<option id="opt_ios" value="1">iOS</option>
+							<option id="opt_android" value="2"  >Android</option>
+						</select>
+						<!-- <#OSType> -->
+						<span style="font-size:14px;color:gray;display:inline-block;height:27px;line-height:27px; ">适用设备 </span>
+						<select id="SE" style="height: 26px;" class="awsui-select">
+							<option id="opt_phone" value="1">手机</option>
+							<option id="opt_pad"  value="2">平板</option>
+						</select>
+						<!-- <#DeviceType> -->
+					</div>
+				</div>
+				<div style="margin-top:2px;">
+					<table style="border-top:solid 1px #333333;border-bottom:solid 1px #333333;line-height: 40px;width: 100%;min-width: 500px;" cellpadding="0" cellspacing="0">
+						<tr>
+							<th style="width: 35%">应用名称</th><th>应用简介</th><th style="width: 10%">操作</th>
+						</tr>
+					</table>
+				</div>
+				<div id="listDiv" style="width:100%;height:90%;margin-top:1px;overflow: auto">
+					<table style="line-height: 40px;width: 100%;min-width: 500px;" id='innerTable' cellpadding="0" cellspacing="0">
+					<#htmlList>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<div id="detailDiv" style="display: none;">
+			<div class="wiz-buttons" style="margin-left:-4px;">
+				<a id="right" class="button"  onclick="Portal.showList();return false;" style="float: left;margin: 0px 2px 2px 15px;background-color: #eaeaea;"> <span class="icon icon-edit"></span> <span class="title">返回</span> </a>
+			</div>
+			<div style="margin-left:10px;" class="titleHead">
+				&nbsp;应用列表&nbsp;><span style="margin: 0px;" class="titleHead" id="tit"></span>
+			</div>
+			<div class="search" style="margin-left:10px;margin-top:10px;">
+				<input type="text" id="searchText2" placeholder="搜索本地已安装的应用" style="width:350px;" class="awsui-input"/>
+			</div>
+			<table id="maintable" border="0" cellpadding="0" cellspacing="0">
+				<tr>
+					<td>
+					<div id="toolbar-tab" class="toolbar-tab-box">
+						<ul class="toolbar-tabs">
+							<li name="toolbartab" toolbarId="toolbar-basicinfo" id='toolbarOverview' class="tab-normal" active="true">
+								基本信息
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-access" class="tab-normal">
+								安装权限
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-equptlist" class="tab-normal">
+								设备清单
+							</li>
+							<li name="toolbartab" toolbarId="toolbar-statistics" id='toolbarInfo' style='height: 100%;' class="tab-active">
+								安装统计
+							</li>
+						</ul>
+					</div></td>
+				</tr>
+				<tr>
+					<td>
+					<div id="toolbar-area" style="width:100%; background:#FFFFFF; overflow:auto;border:1px solid #C3C3C3;">
+						<div id="toolbar-basicinfo" class="toolbar-items-container" style="display:none;overflow:hidden"></div>
+						<div id="toolbar-access" class="toolbar-items-container" style="display:none;overflow:hidden"></div>
+						<div id="toolbar-equptlist" class="toolbar-items-container" style="display:none;overflow:hidden;"></div>
+						<div id="toolbar-statistics" class="toolbar-items-container" style="display:none;overflow:hidden"></div>
+					</div></td>
+				</tr>
+			</table>
+		</div>
+		<form id="frmMain1" name="frmMain1">
+			<input type="hidden" id="sid" name="sid" value="<#sid>" />
+			<input type="hidden" id="appId" name="appId" value="" />
+			<input type="hidden" id="deviceType" name="deviceType" value="<#deviceType>" />
+			<input type="hidden" id="isShowDetial" name="isShowDetial" value="" />
+		</form>
+		<div title="提示" style="width:300px; height:135px;display:none;z-index: 9999;" id="confirmDialog">
+				<div id='content' style='margin:10px;height:45px;'>
+					<div style="float: left;width: 70px;height: 70px;background: #f8f8f8;text-align: center;line-height: 63px;border-radius: 5px;margin-left: -5px;">
+						<img src="" width="50" height="50" id='appImg'style="display:none;"/>
+						<i id="appIconFont" class="awsui-iconfont" style="font-size:35px;line-height: 70px;color:#ffffff;"></i>
+					</div>
+					  <div style="margin-left: 70px;">
+					  	<div id='appIdDiv' style='font-size:14px;'>APPID</div>
+					  	<span id='textMes' style='font-size:14px;padding: 2px;'></span>
+					  </div>
+				</div>
+		</div>
+		<#editAppDialog>
+	</body>
+</html>

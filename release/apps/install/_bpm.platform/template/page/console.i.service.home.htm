@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>[@title]</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../aws_css/public.css" />
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<style type="text/css">
+<!--
+.root {background-image:url("../aws_img/notify.gif")!important;}
+.ws_profile {background-image:url("../apps/_bpm.platform/img/model/process.form.group.gif")!important;}
+.profile {background-image:url("../apps/_bpm.platform/img/integration/wsdl_file_des_obj.gif")!important;}
+.query {background-image:url(../aws_img/search3.gif)!important;}
+.services {background-image:url(../aws_img/notify.gif)!important;}
+.iconHome{background-image: url("../apps/_bpm.platform/img/integration/webservices.gif") !important;}
+.wl {background-image: url("../apps/_bpm.platform/img/model/process.form.group.gif") !important;}
+.wf {background-image: url("../aws_img/process.gif") !important;}
+.bo {background-image: url("../aws_img/process.bo.gif") !important;}
+.xbus {background-image: url("../apps/_bpm.platform/img/integration/df.gif") !important;}
+.im {background-image: url("../aws_img/offlock.gif") !important;}
+.sso {background-image: url("../apps/_bpm.platform/img/integration/sso.gif") !important;}
+.md {background-image: url("../aws_img/metadata_rel.gif") !important;}
+.org {background-image: url("../aws_img/org-1.gif") !important;}
+.sec {background-image: url("../aws_img/security.group.gif") !important;}
+-->
+h1 {
+	font-weight: bold;
+	font-size: 19px;
+	background-color: #ffffff;
+	font-family: Arial, Helvetica, Geneva, sans-serif;
+	color: #336699;
+}
+</style>
+<script type="text/javascript">
+	var tabs = new Ext.TabPanel({
+	    region:'center',
+	    //autoScroll:false,
+		layoutConfig:{
+	        animate:true
+	    }
+	});
+   var viewport;
+   Ext.onReady(function() {
+	Ext.BLANK_IMAGE_URL = '../aws_js/extjs2/images/default/s.gif';
+	Ext.util.CSS.swapStyleSheet('theme', '../aws_js/extjs2/css/xtheme-gray.css');
+	Ext.QuickTips.init();
+	Ext.state.Manager.setProvider(new Ext.state.CookieProvider());
+	viewport = new Ext.Viewport({
+				layout : 'border',
+				items : [{
+							region : 'west',
+							title:'导航设计',
+							layoutConfig:{
+		                        animate:true
+		                    },
+							split : true,
+							width :240,
+							minSize :175,
+							maxSize :400,
+							autoScroll : true,
+							collapsible : true,
+							contentEl: 'westPanel'
+						},tabs
+					]
+			});
+	var root = new Ext.tree.TreeNode({
+				id : "root",
+				iconCls :'iconHome',
+				text : "SOAP/REST Web服务策略",
+				expanded : true
+			});
+	var add = new Ext.Action({
+		id:"tb_add",
+		text:"",
+		iconCls:"iconAdd",
+		tooltip:"新增"
+	});
+	
+	var del = new Ext.Action({
+		disabled:true,
+		id:"tb_del",
+		iconCls:"iconDelete",
+		text:"",
+		tooltip:"删除"
+	});
+	mytree = new Ext.tree.TreePanel({
+				applyTo : "treePanel",
+				animate : true,
+				height : 1200,
+				collapsible : true,
+				autoScroll : true,
+				tbar:[{
+					id:'tb_add',
+					text : '',
+					disabled:true,
+					iconCls:'add',
+					handler : function() {
+						ajaxAdd(mytree.selModel.getSelectedNode());
+					}
+				},{
+					id:'tb_remove',
+					disabled:true,
+					text : '',
+					iconCls :'remove',
+					handler : function() {
+							Ext.MessageBox.confirm("删除提示","确定删除该配置文件吗？",function(btn){
+							if(btn == 'yes') {
+								ajaxRemove(mytree.selModel.getSelectedNode());
+							}
+						});
+					}
+				},"<input type=\"text\" name=\"uuidField\" alt='uuid value' width=18 id=\"uuidField\" />",{
+					text:"",
+					iconCls:"query",
+					handler:searchProfile
+				}],
+				root : root
+			});
+	addChild(root,<#childNodes>);
+	root.expandChildNodes();
+	
+	// menu
+	var addmenu = new Ext.menu.Menu({
+				id : 'addmenu',
+				items : [{
+							text : '新增',
+							iconCls:'add',
+							handler : function() {
+								ajaxAdd(contextNode);
+							}
+						}]
+			});
+	var delmenu = new Ext.menu.Menu({
+				id : 'delmenu',
+				items : [{
+							text : '删除',
+							iconCls :'remove',
+							handler : function() {
+									Ext.MessageBox.confirm("删除提示","确定删除该配置文件吗？",function(btn){
+									if(btn == 'yes') {
+										ajaxRemove(contextNode);
+									}
+								});
+							}
+						}]
+			});
+			
+	var contextNode = null;
+	// show menu
+	mytree.on('contextmenu', function(node, e) {
+			e.preventDefault();
+			node.select();
+			if (node.getDepth() == 1) {
+				contextNode = node;
+				addmenu.showAt(e.getXY());
+			}else if(node.getDepth() > 1){
+				contextNode = node;
+				delmenu.showAt(e.getXY());
+			}
+	});
+	mytree.on("click",function(node, e){
+		if(node.getDepth() ==1){
+			Ext.getCmp("tb_add").enable();
+		}else{
+			Ext.getCmp("tb_add").disable();
+		}
+		if(node.getDepth() > 1){
+			Ext.getCmp("tb_remove").enable();
+		}else{
+			Ext.getCmp("tb_remove").disable();
+		}
+		
+		if(node.getDepth() > 1){
+			loadProfile(node);
+		}
+	});
+ 
+	var treeEditer = new Ext.tree.TreeEditor(mytree);
+	treeEditer.on("beforestartedit", function(treeEditer) {
+				return treeEditer.editNode.getDepth() > 1;
+			});
+	treeEditer.on("complete", function(treeEditer) {
+				if (Ext.isEmpty(treeEditer.editNode.text)) {
+					alert("请输入策略名称");
+					treeEditer.editNode.select();
+				} else {
+					// 打开右边编辑区域
+					ajaxUpdate(treeEditer.editNode);
+				}
+			});
+	function addChild(node,childNodes){
+		for(var i = 0;i<childNodes.length;i++){
+			var curNode = new Ext.tree.TreeNode(childNodes[i]);
+			node.appendChild(curNode);
+			if(childNodes[i]["children"]){
+				addChild(curNode,childNodes[i]["children"]);
+			}
+		}
+	}
+		function ajaxUpdate(node){
+			var updateNode = "{id:" + node.id + ",text:'" + node.text + "',ptype:'"+ node.parentNode.attributes.id +"'}";
+			Ext.Ajax.request({
+					url: '../ajax',
+					method :'POST',
+					params: {
+						sid : '<#sid>',
+						cmd : 'CONSOLE_I_SERVICE_PROFILE_REMOVE',
+						updateNode:updateNode
+					},//end params
+					failure:function(response,options){
+						Ext.MessageBox.alert('保存策略名称失败',response.responseText);
+						return false;
+					},//end failure block    
+					success:function(response,options){
+						if(response.responseText.indexOf('OK')==0){	
+							loadProfile(node);
+							return true;
+						}else{		
+							alert('保存失败，可能授权项过多，建议去掉无效授权');
+							return false;
+						}
+					}//end success block                                     			  
+				});
+		}
+		
+		function ajaxAdd(node){
+			Ext.MessageBox.buttonText.ok="确定";
+			Ext.MessageBox.buttonText.cancel="取消";
+			Ext.Msg.prompt('新建策略配置', '策略名称：', function(btn, text){
+			    if (btn == 'ok' && nameCheck(text)){
+					var parentNode = "{id:'" + node.id + "'}";
+					Ext.Ajax.request({
+							url: '../ajax',
+							method :'POST',
+							params: {
+								sid : '<#sid>',
+								cmd : 'CONSOLE_I_SERVICE_WEBSERVICE_PROFILE_CREATE',
+								parentNode:parentNode,
+								name: text
+							},//end params
+							failure:function(response,options){
+								Ext.MessageBox.alert('新增失败',response.responseText);
+								node.remove();
+								return false;
+							},//end failure block    
+							success:function(response,options){
+								if(response.responseText.indexOf('OK')==0){
+									var curNode = new Ext.tree.TreeNode({iconCls:'profile',text:text});
+									curNode.id = response.responseText.substring(3);
+									node.appendChild(curNode);
+									if(!node.isExpanded()){
+										node.expand();
+									}
+									curNode.select();
+									loadProfile(curNode);
+									return true;
+								}else{		
+									alert('警告:无法添加新的配置!返回信息：['+response.responseText+']');
+									return false;
+								}
+							}//end success block                                     			  
+						});
+			    }
+			});
+		}
+		
+		function ajaxRemove(node){
+			var delNode = "{id:" + node.id + "}";
+			Ext.Ajax.request({
+				url: '../ajax',
+				method :'POST',
+				params: {
+					sid : '<#sid>',
+					cmd : 'EAI_WEBSERVICE_PROFILE_DELETE',
+					deleteNode:delNode
+				},//end params
+				failure:function(response,options){
+					Ext.MessageBox.alert('删除失败',response.responseText);
+					return false;
+				},//end failure block    
+				success:function(response,options){
+					if(response.responseText.indexOf('OK')==0){	
+						var p = tabs.getItem('tabs_' + node.id);
+						if(p!=null){
+							tabs.remove(p);
+						}
+						node.remove();
+						return true;
+					}else{		
+						alert('警告:无法删除策略配置!返回信息：['+response.responseText+']');
+						return false;
+					}
+				}//end success block                                     			  
+			});
+		}
+		 tabs.add({
+			  id:'welcome',
+	          title: '欢迎...',
+	          iconCls:'iconHome',
+	          contentEl:'welcome',
+	          closable:false
+	      }).show();
+		 tabs.add({
+			  id:'wsdk',
+	          title: 'Available Services',
+	          iconCls:'services',
+	          html: '<iframe frameborder=0 src="/services" width=100% height=100% scolling="no"></iframe>',
+	          closable:true
+	      });	      
+	      
+		 viewport.doLayout();
+	});
+	function loadProfile(node){
+		tabId = 'tabs_' + node.id;
+		var p = tabs.getItem(tabId);
+		var src = "./w?sid=<#sid>&cmd=CONSOLE_I_SERVICE_PROFILE_LOAD_OPEN&profileId=" + node.id;
+		if(p==null){
+			tabs.add({
+				id: tabId,
+				title: node.text,
+				autoScroll:false,
+				closable: true,
+				iconCls:'profile',
+				html: "<iframe src='"+src+"' width='100%' height='100%' scolling='no'></iframe>"
+			}).show();
+			viewport.doLayout();
+		}else{
+			p.setTitle(node.text);
+			p.show();
+		}
+	}
+	
+	function searchProfile(){
+		var uuid = Ext.getDom("uuidField").value;
+		if(Ext.isEmpty(uuid)){
+			alert("请输入：【策略唯一标识】");
+			return;
+		}
+		
+		Ext.Ajax.request({
+			url: '../ajax',
+			method :'POST',
+			params: {
+				sid : '<#sid>',
+				cmd : 'CONSOLE_I_SERVICE_PROFILE_SEARCH_JSON',
+				profileUUID:uuid
+			},//end params
+			failure:function(response,options){
+				Ext.MessageBox.alert('查找策略失败',response.responseText);
+				return false;
+			},//end failure block    
+			success:function(response,options){
+				if(response.responseText.indexOf('OK')==0){	
+					loadProfile(new Ext.tree.TreeNode(Ext.decode(response.responseText.substring(3))));
+					return true;
+				}else{		
+					alert('警告:无法查找到策略配置!返回信息：['+response.responseText+']');
+					return false;
+				}
+			}//end success block                                     			  
+		});
+	}
+	/**
+	 *使用window文件名称校验
+	 */
+	function nameCheck(name){
+		if(name==null || name==''){
+			Ext.Msg.alert('输入不支持', '请确认已经输入名称！');
+			return false;
+		}
+		
+		var ichar = "\\/:?\"<>*|";
+		for(var i=0;i<ichar.length;i++){
+			if(name.indexOf(ichar[i]) > -1){
+				Ext.Msg.alert('输入不支持', '名称不允许包含：' +　ichar);
+				return false;
+			}
+		}
+		
+		return true;
+	}
+	</script>
+</head>
+<body>
+<div id="westPanel">
+<div id="treePanel"></div>
+<table id = "welcome" width = "96%" height="100%" style = "margin-left:12px;margin-right:12px;margin-top:12px;" align = "center" cellpadding="0" cellspacing="0">
+	<tr><td><em><h1>欢迎使用Web服务策略管理中心</h1></em><hr/></td></tr>
+    <tr>
+    	<td valign="top">
+		    <table border=0 width = 100%>
+			    <tr>
+			    	<td valign = "top">
+			    		<div style = "line-height: 1.5;">AWS平台为开发者提供了SDK开发包来调用AWS平台流程引擎、存储、安全等服务，一种是基于本地local模式的java API，另外一种是可以通过Web服务调用的Service API。当外部系统通过SOAP Web服务或REST Web服务调用API方法时，须通过本工具对其方法名进行安全签名
+			    			<br><br>点击上方'Available Services'选项卡，可查看当前AWS平台的可用服务规格描述（SOAP Services和RESTful Services）
+			    			
+			    			</div>
+			    	</td>
+			    	<td width = "50%"><img width = "385px" src='../apps/_bpm.platform/img/integration/webservice_policy_bg.png'></td>
+				</tr>
+		    </table>
+		    <br><hr/>
+    	<td>
+    </tr>
+   </table>
+</div>
+</body>
+</html>

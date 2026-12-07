@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title><I18N#发起流程></title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.util.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<!-- 自定义 -->
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.startup.start.tab.css" >
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.startup.box.css" >
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.start.tab.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.util.js"></script>
+	<script>
+		var 请输入流程名称或者分类名称 = "<I18N#请输入流程名称或者分类名称>";
+		var 回车搜索 = "<I18N#回车搜索>";
+		var 发起 = "<I18N#发起>";
+		var 草稿 = "<I18N#草稿>";
+		var 搜索结果 = "<I18N#搜索结果>";
+		var 提示 = "<I18N#提示>";
+		var 确定从常用流程中移除吗 = "<I18N#确定从常用流程中移除吗>";
+		var 流程说明 = "<I18N#流程说明>";
+		var 正在加载 = "<I18N#正在加载>";
+		var 猜一猜 = "<I18N#猜一猜>";
+	</script>
+	<script type="text/javascript">
+		var sid = "<#sid>";
+		var uid = "<#uid>";
+		var isManager = <#isManager>;
+	</script>
+</head>
+<body>
+	<!--常用流程-->
+	<div class="commonPanel">
+		<div class="awsui-panel awsui-size-full	 awsui-panel-docked awsui-panel-docked-left">
+			<div class="awsui-panel-header">
+				<span class="awsui-panel-header-title awsui-ellipsis header_title"><I18N#常用流程></span>
+				<span class="awsui-panel-header-title awsui-ellipsis guess">
+					<i class="awsui-iconfont ">&#xe839;</i><I18N#猜一猜>
+				</span>
+			</div>
+			<div id="favoriteDataContainer" class="awsui-panel-body" style="display: none;"></div>
+			<!---->
+			<div id="nofavorite_content" style="height:200px;">
+				<div class="awsui-message-page">
+					<div class="content">
+						<span class="icon" message-type="no_data"></span>
+						<span class="title"><I18N#暂无常用流程></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--分组-->
+	<div class="allPanel">
+		<div class="awsui-panel awsui-size-full	 awsui-panel-docked awsui-panel-docked-left">
+			<div class="awsui-panel-header">
+				<span class="awsui-panel-header-title awsui-ellipsis header_title"><I18N#全部流程></span>
+				<!--<span class="awsui-panel-header-title awsui-ellipsis managerSetting refreshCache" style="width:85px;">
+					<i class="awsui-iconfont ">&#xe677;</i>刷新缓存
+				</span>-->
+				<span class="awsui-panel-header-title awsui-ellipsis managerSetting">
+					<i class="awsui-iconfont ">&#xe67c;</i><I18N#设置>
+				</span>
+			</div>
+			<div id="groupDataContainer" class="awsui-panel-body"></div>
+		</div>
+	</div>
+
+
+	<div id="start_page_favoriteData" style="display:none;"><#favoriteData></div>
+	<div id="start_page_data" style="display:none;"><#data></div>
+
+</body>
+</html>

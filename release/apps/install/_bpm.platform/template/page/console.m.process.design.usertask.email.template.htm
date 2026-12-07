@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+l>
+<head>
+<title>AWS Email Template</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<#aws:css>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../aws_js/wf_flex_design_email_template.js"></script>
+<link rel="Stylesheet" type="text/css" href="../aws_css/public.css" media="all"/>
+<style type="text/css">
+A:LINK{color:53709A; text-decoration:none;}
+A:VISITED{color:53709A; TEXT-DECORATION: none;}
+A:HOVER{color:53709A}
+.title {
+color:gray;
+font-size:16px;
+font-weight:bold;
+width:100%;
+height:40px;
+line-height:40px;
+}
+.main {
+width:100%;
+height:100%;
+border:1px solid #999999;
+padding-bottom:30px;
+}
+.nuv {
+margin-left:30px;
+margin-right:30px;
+margin-top:20px;
+margin-bottom:20px;
+height:30px;
+line-height:22px;
+font-size:12px;
+}
+.content {
+height:320px;
+margin-left:30px;
+margin-right:30px;
+border:1px solid #666666;
+}
+</style>
+</head>
+<body style="margin-left:30px;background-color:#D4D4D4; margin-right:30px;);background-repeat: repeat-x;">
+<form action="./w" method=post name=frmMain>
+  <div class="title">
+  <I18N#邮件模板管理>
+  </div>
+  <div class="main">
+      <div class="nuv">
+       <I18N#邮件模板管理>
+      </div>
+      <div class="content">	
+					<div id="toolbar"></div>
+					<table width='100%' align='center' cellpadding='2' cellspacing=1 bgcolor='#999999'>
+						<table cellspacing="1" cellpadding="0" width="100%" border="0"><tr>
+							<td class="actionsoftToolbar" style="text-align:left;width:70%" height='16'>&nbsp;<input type="button" class ='actionsoftButton'  value="<I18N#新建>" onClick="createTemplate();return false;" /> &nbsp;<input type="button" class ='actionsoftButton' id='delBut' name='delBut' value="<I18N#删除>" onClick="removeTemplate();" /> &nbsp;<input type="button"  value="<I18N#保存>" class ='actionsoftButton'  onClick="saveTemplate();return false;"/> 
+								 &nbsp;<input type="button" class ='actionsoftButton'  id='saveOtherBut' name='saveOtherBut' value="<I18N#另存为>"  onClick="saveOtherTemplate();return false;" /><span id='mailListSpan'><#list></span></td>
+							<td class="actionsoftToolbar"  style="text-align:right;width:30%" height='16'>&nbsp;<input type="button" class ='actionsoftButton'  id='simulationsBut' name='simulationsBut' value="<I18N#模拟测试>"  onClick="simulationsButTemplate();return false;" /> &nbsp;&nbsp;<input type="button" class ='actionsoftButton'  id='overViewBut' name='overViewBut' value="<I18N#预览正文>"  onClick="overviewTemplete();return false;" />&nbsp;</td></tr></table>
+<div><iframe  name="pageFrame" id="pageFrame" marginheight="0"  marginwidth="0" frameborder="0"  src='../aws_html/load.htm' width='100%' height='75%'></iframe></div>
+					</table>
+				<div id="groupConfig"></div>
+	 </div>
+  </div>		
+	<br>
+<#sid>
+ 
+<input type=hidden name=openstate value='0'>
+ 
+<input type=hidden name=cmd >
+ 
+<input type=hidden name=pageNow value='1'>
+ 
+<input type=hidden name=id value='<#bindid>'>
+ 
+<input type=hidden name=meId value='0'> 
+ 
+<input type=hidden name=task_id value='0'> 
+ 
+<input type=hidden name=selectId value="<#selectId>">
+ 
+<input type=hidden name=bindValue value="">
+ 
+<input type=hidden name=RTClass>
+ 
+<input type=hidden name=subSheetId value='<#subSheetID>'>
+ 
+<input type=hidden name=xmlFile>
+ 
+<input type=hidden name=dbFilter>
+<input type=hidden name=fn value=' '>
+<input type=hidden name=metaDataMapId value=" ">
+<input type=hidden name=dataId value=" ">
+<input type=hidden name=cachetNo value=''>
+<input type=hidden name=viewType>
+<input type=hidden name=btid>
+<input type=hidden name=metaDataMapModelId value=''>
+<input type=hidden name=workflowInstanceId value=''>
+<input type=hidden name=upFileType value=''>
+<input type=hidden name=nstepNo value=1>
+<input type=hidden name=emailTemplateNo value=''>
+<script>
+	 	openTemplate();
+	 	<#sessionId>
+	 	<#costTextNumber>
+</script>
+</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

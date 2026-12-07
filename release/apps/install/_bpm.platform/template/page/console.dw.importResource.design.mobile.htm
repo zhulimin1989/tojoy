@@ -1,0 +1,46 @@
+<div id="dw-mobile-preview-div">
+	<div class="mobile-preview-left">
+	</div>
+	<div class="mobile-preview-center">
+		<div class="mobile-preview-phone-tip">如需配置查询条件，切换PC</div>
+		<div class="mobile-preview-phone">
+			<select onchange="DWDesigner.preview.changeSize()" id="mobile-preview-phone-btn">
+				<option value="read">自定义尺寸</option>
+				<option value="360~640">Galaxy S5</option>
+				<option value="375~667" selected>iphone6/7/8</option>
+				<option value="414~736">iphone6/7/8 Plus</option>
+				<option value="375~812">iphone X</option>
+			</select>
+		</div>
+		<div class="mobile-preview-px">
+			<input type="input" class="awsui-input" id="mobile-preview-px-x"/>
+			<i class="awsui-iconfont" style="font-size: 13px;cursor: default;">&#xec7b;</i>
+			<input type="input" class="awsui-input" id="mobile-preview-px-y"/>
+		</div>
+		<div class="mobile-preview-isH">
+			<i class="awsui-iconfont" style="font-size: 15px;" data="v" id="mobile-preview-isH-btn" onclick="DWDesigner.preview.changeH()" >&#xe8f4;</i>
+		</div>
+	</div>
+	<div class="mobile-preview-right">
+		<div class="mobile-preview-test">
+			<i class="awsui-iconfont" style="color:#3380e6;font-size: 19px;margin-right: 8px;">&#xe77f;</i>
+			扫码测试
+		</div>
+	</div>
+</div>
+<div id="consoleSetting"></div>
+<script type="text/x-template" id="console-setting-template-menu">
+	<div>
+		<popListDom :menuList="menuList" :transmit="nextTransmit" @liClick="liClick" @openState="openState"/>
+	</div>
+</script>
+<style>
+</style>
+<script src="../commons/js/vue/vue@2.6.11.min.js"></script>
+<#buildScript>
+<link rel="stylesheet" href="../apps/_bpm.platform/dw/designer/designcss/console.m.dw.design.exec.public.css">
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.exec.public.js"></script>
+<#importJSAndCss>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.exec.vue.js"></script>
+<script src="../commons/js/jquery/scripts/ui/aws.qrcode.js"></script>
+<script src="../commons/js/jquery/scripts/ui/aws.popBox.js"></script>

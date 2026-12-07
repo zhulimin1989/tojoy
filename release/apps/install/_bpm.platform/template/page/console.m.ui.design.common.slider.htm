@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 最小值不允许为空 = "<I18N#最小值不允许为空>";
+			var 最小值必须是数字类型 = "<I18N#最小值必须是数字类型>";
+			var 最大值不允许为空 = "<I18N#最大值不允许为空>";
+			var 最大值必须是数字类型 = "<I18N#最大值必须是数字类型>";
+			var 最大值不能小于最小值 = "<I18N#最大值不能小于最小值>";
+			var 最小移动量必须是数字类型 = "<I18N#最小移动量必须是数字类型>";
+			var 单位字体大小必须是数字类型 = "<I18N#单位字体大小必须是数字类型>";
+			var 最小移动量不能大于最大值与最小值之间的间值 = "<I18N#最小移动量不能大于最大值与最小值之间的间值>";
+		</script>
+		<title><I18N#UI组件滑杆></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/slider/js/console.m.ui.design.common.slider.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/switchbutton/js/lib/jscolor.js"></script>
+		<style>
+			td{
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+	</head>
+	<body style="overflow-x:hidden;">
+		<form id='frmMain' name='frmMain'>
+		<table  style="width:100%; table-layout:fixed;" border="0" cellpadding="0" cellspacing="0">
+			<tbody>
+				<tr>
+					<td  style="width: 18%;"><I18N#方向></td>
+					<td colspan=3 style="width: 82%;">
+						<input  type="radio" checked="checked" class="awsui-radio" name="direction" id="direction0" value="h">
+						<label class="awsui-radio-label" for="direction0"><I18N#水平SLIDER></label>
+						<input  type="radio" class="awsui-radio"    name="direction" id="direction1" value="v">
+						<label class="awsui-radio-label" for="direction1"><I18N#垂直> </label>
+					</td>
+				</tr>
+				<tr>
+					<td  style="width: 18%;"><I18N#最小值></td>
+					<td style="width: 32%;"><span class="required"><input type="text"  class='txt' style="width:93%;" name='min' id="min"  value='0'></span></td>
+					<td  style="width: 18%;">&nbsp;&nbsp;&nbsp;<I18N#最大值></td>
+					<td style="width: 32%;"><span class="required"><input type="text"  class='txt' name='max' id="max" style="width:93%;" value='100'></span></td>
+				</tr>
+				<tr >
+					<td  style="width: 18%;"><I18N#最小移动量></td>
+					<td style="width: 32%;"><input type="text"  class='txt' name='minIncrement' id="minIncrement" style="width:93%;" value=''></td>
+					<td  style="width: 18%;padding-left:10px;white-space: nowrap"><I18N#单位SLIDER></td>
+					<td style="width: 32%;"><input type="text"  class='txt' name='unit' id="unit" style="width:93%;" value=''></td> 
+				</tr>
+				<tr >
+					<td  style="width: 18%;"><I18N#单位字体大小></td>
+					<td style="width: 32%;"><input type="text"  class='txt' name='unitFontsize' id="unitFontsize" style="width:93%;" value='1' placeholder = ""></td>
+					<td  style="width: 18%;padding-left:10px;white-space: nowrap"><I18N#单位字体颜色></td>
+					<td style="width: 32%;"><input type="text"  class='color' name='unitColor' id="unitColor" style="width:94%;" value=''></td>
+				</tr>
+				<tr style="display: none">
+					<td  style="width: 18%;"><I18N#风格></td>
+					<td colspan=3 style="width: 82%;">
+						<select name="defaultStyle" id="defaultStyle" class ='awsui-select'style="width:82.3%;">
+		   					<option value = '../commons/js/jquery/scripts/ui/slider/css/ext/ext.css' selected="selected">../commons/js/jquery/scripts/ui/slider/css/ext/ext.css</option>
+                            <option value = '../commons/js/jquery/scripts/ui/slider/css/luna/luna.css' >../commons/js/jquery/scripts/ui/slider/css/luna/luna.css</option>
+		   					<option value = '../commons/js/jquery/scripts/ui/slider/css/curve/curve.css'>../commons/js/jquery/scripts/ui/slider/css/curve/curve.css</option>
+		   					<option value = '../commons/js/jquery/scripts/ui/slider/css/swing/swing.css'>../commons/js/jquery/scripts/ui/slider/css/swing/swing.css</option>
+						</select>
+						</td>
+				</tr>
+				<tr style="display: none">
+					<td  style="width: 18%;"><I18N#自定义风格></td>
+					<td colspan=3 style="width:82%"><input type=text  class='txt' name='customStyle' id="customStyle" style="width:97.7%;" value='' title="<I18N#自定义风格的css路径>"></td>
+				</tr>
+				<tr>
+				    <td style="width: 18%;" valign="top"><I18N#滑块消息></td>
+				    <td colspan="3" style="width:82%;">
+						<input type="checkbox" class='awsui-checkbox' name="isEvent" id="isEvent"><label for="isEvent" class="awsui-checkbox-label"><I18N#提供消息事件></label><br><I18N#在表单>HTML<I18N#模板中实现如下>JavaScript<I18N#函数>：<br>
+						<font color="green">/**</font><br/>
+						<font color="green">&nbsp;&nbsp;* @param {Object} boItemName <I18N#字段名></font><br/>
+						<font color="green">&nbsp;&nbsp;* @param {Object} sliderVal <I18N#滑杆值></font><br/>
+						<font color="green">&nbsp;&nbsp;*/</font><br/>
+						<font color="blue">function</font> <span style="font-weight:bold;">onSliderChangeEvent</span>(<span style="font-style: italic;">boItemName, sliderVal</span>) {<br/>
+						<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><font color="red">(<I18N#不能有>alert)</font><br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#子表页面获取元素写法></font><br/>
+							<font color="green">&nbsp;&nbsp;//$("#grid_data_open_frame_mobile").contents().find("#<I18N#字段>ID");</font><br/>
+						}<br/>
+					</td>
+			 	 </tr>
+			</tbody>
+		</table>
+	<input type="hidden" id='sid' name='sid' value='<#sid>' />
+	</form>
+	</body>
+</html>

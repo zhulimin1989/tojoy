@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+	<head>
+			<script type="text/javascript">
+				var osType = '<#osType>';
+				var deviceType = '<#deviceType>';
+				var deviceModel='<#deviceModel>';
+				var deviceId = '<#deviceId>';
+				var warnId = '<#warnId>';
+				var equipmentpagenow = '<#equipmentpagenow>';
+				$('#owner').change(function(){
+                    var opt_selected=$(this).children('option:selected').val();//这就是selected的值
+                    var opt_selected_text=$(this).children('option:selected').text();//这就是selected的值
+					var url = './jd?sid=' + sid + '&cmd=CONSOLE_BYOD_MDM_EQUIPMENTLIST_SAVE_OWNER&t='+Math.random();
+					awsui.ajax.post(url, {deviceId:deviceId,opt_selected:opt_selected}, function(responseObject) {
+						if(responseObject['result'] == 'ok'){
+						    $(".even[id='"+deviceId+"']").find(".userof").html(opt_selected_text);
+						   $.simpleAlert( "保存成功","ok",2000);
+						}else{
+							$.simpleAlert( responseObject['result'],"error");
+						}
+					}, 'json');
+				});
+			</script>
+	</head>
+	<div id="overview-left-div" style="width:100%;margin:10px;white-space:nowrap;   float:left;">
+		<div id="device_pic" style="float:left;margin-right:5px;max-width: 20%;min-width:20%;">
+			<#src>
+		</div>
+		<div style="width: 76%;float: right;margin-top: 23px;">
+			<table style="color:#696969;line-height: 26px;">
+				 <tr>
+				    <th colspan="3"></th>
+				  </tr>
+				<tr>
+					<td style="width:60px;">设备型号</td><td>:</td><td><#deviceModel></td>
+				</tr>
+				<tr>
+					<td>操作系统</td><td>:</td><td><#OsName></td>
+				</tr>
+				<tr>
+					<td>已越狱/已Root</td><td>:</td><td><#isRoot></td>
+				</tr>
+				<tr>
+					<td>注册人</td><td>:</td><td><#reuid></td>
+				</tr>
+				<tr>
+					<td>注册时间</td><td>:</td><td><#reTime></td>
+				</tr>
+				<tr>
+					<td>资产类型</td><td>:</td>
+					<!--<td><#owner></td>-->
+					<td>
+						<select id="owner" style="height: 25px;font-size: 12px;background: #fff;">
+						    <#owner>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>使用者</td><td>:</td><td><#user></td>
+				</tr>
+				<tr>
+					<td>所在部门</td><td>:</td><td><#dept></td>
+				</tr>
+				<tr style="color:blue;font-size: large;">
+					<td >当前状态</td><td>:</td><td><#deviceStatus></td>
+				</tr>
+			</table>
+		<!--<hr>-->
+		<div id="operate_device"  style='width: 34%;margin: 25px 20px 5px 0px;text-align: center;'>
+			<#status>
+			<button class="awsui-btn awsui-btn-blue" onclick="Equipment.lockScreen('',-1,-1,warnId,-1,'',deviceId,1,equipmentpagenow);"id="lockscreen_button">锁屏</button>
+			<button class="awsui-btn awsui-btn-blue" onclick="Equipment.dataErasure('',-1,-1,warnId,-1,'',deviceId,1,equipmentpagenow);"id="dataerasure_button">数据擦除</button>
+			<button class="awsui-btn awsui-btn-blue" onclick="Equipment.deleteDevice('',-1,-1,warnId,-1,'',deviceId,1,equipmentpagenow);"id="del_button">注销</button>
+		</div>
+		</div>
+</div>
+</html>

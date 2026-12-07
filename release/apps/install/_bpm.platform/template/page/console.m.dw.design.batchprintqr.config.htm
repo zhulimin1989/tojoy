@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>批量打印二维码设置页面</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.batchprintqr.js"></script>
+
+		<script>
+			var 请选择表单 = "<I18N#请选择表单>";
+			var 已存在 = "<I18N#已存在>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+		</script>
+ 		<script type="text/javascript">
+			var sessionId = "<#sid>";
+ 			var processGroupName = '<#processGroupName>';
+			var processGroupId = '<#processGroupId>';
+			var appId = '<#appId>';
+			var btnName = '<#btnName>';
+			var engineType = "<#engineType>";
+			var formDefId = "<#formDefId>";
+			var formDefName = "<#formDefName>";
+			var defaultFormId = "<#defaultFormId>";
+			var defaultFormName = "<#defaultFormName>";
+			var msgInfo = "<#msgInfo>";
+			var isBo = <#isBo>;
+			var isSql = <#isSql>;
+			var config = <#config>;
+			var formList = <#formList>;
+			var columnList = <#columnList>;
+			var formListForSql = <#formListForSql>;
+
+
+  		</script>
+		<style>
+			.batchPrintTable td.awsui-ux-title{
+				padding-left:0px !important;
+				font-weight: normal;
+				width:85px;
+			}
+			#select2-batchPrintQrformIdForBo-results, #select2-batchPrintQrformId-results{
+				height:120px;
+			}
+			#select2-bindIdColumn-results{
+				height:80px;
+			}
+
+
+		</style>
+	</head>
+	<body style="overflow:hidden;height:198px;">
+		<table class="awsui-ux batchPrintTable" style="width: 100%;">
+			<tr  class="isSqlShow">
+				<td class='awsui-ux-title' >选择表单</td>
+				<td>
+					<select id="batchPrintQrformId"></select>
+					<!--
+					<input id="batchPrintQrform" type="text" class="awsui-input" readonly placeholder="请选择表单"/>
+					<input id="batchPrintQrformId" type="hidden" />
+					-->
+				</td>
+			</tr>
+			<tr  class="isBoShow">
+				<td class='awsui-ux-title' >选择表单</td>
+				<td>
+  					<select id="batchPrintQrformIdForBo"></select>
+				</td>
+			</tr>
+			<tr  class="isBindidShow">
+				<td class='awsui-ux-title'>选择BINDID列</td>
+				<td>
+					<select id="bindIdColumn"></select>
+				</td>
+			</tr>
+
+		</table>
+		<!-- 选择表单对话框开始 -->
+		<div id="selectFormDialog" style="width:530px;display:none;" title="<I18N#表单库>">
+			<div id="selectFormDialog_content" class="dlg-content">
+				<iframe id="selectFormIframe" frameborder="0" width="100%" height="100%"></iframe>
+			</div>
+		</div>
+
+		<div id="tip" style="display:none; width:100%;position: absolute;bottom: 0;" class="awsui-scoped-notifications awsui-scoped-notifications-info">
+			<div class="main">
+				<span class="content" style="line-height: 28px;">自动匹配表单内容，</span>
+			</div>
+		</div>
+		<!-- 选择表单对话框结束-->
+		<input type="hidden" id="sid" name="sid" value='<#sid>'/>
+		<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+		<input type="hidden" name="processDefId" id="processDefId" value="<#processDefId>"/>
+		<input type="hidden" name="userTaskId" id="userTaskId" value="<#userTaskId>"/>
+		<input type="hidden" name="defaultFormId" id="defaultFormId" value="<#defaultFormId>"/>
+		<input type="hidden" name="defaultFormName" id="defaultFormName" value="<#defaultFormName>"/>
+	</body>
+</html>

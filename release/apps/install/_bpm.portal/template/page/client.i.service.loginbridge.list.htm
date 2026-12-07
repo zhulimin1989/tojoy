@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>连接桥定义列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/utils.js"></script>
+<script>
+var 确认要删除选中的应用系统连接桥吗 = "<I18N#确认要删除选中的应用系统连接桥吗>";
+var 请选中您要删除的应用系统连接桥 = "<I18N#请选中您要删除的应用系统连接桥>";
+var 请输入登录连接桥名称 = "<I18N#请输入登录连接桥名称>";
+var 请填登录连接桥名称 = "<I18N#请填登录连接桥名称>";
+</script>
+<script type="text/javascript" src="../apps/_bpm.portal/js/client.i.service.loginbridge.list.js"></script>
+</head>
+<body >
+<form action="./w" method=post name=frmMain>
+  <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+    <tbody > 
+    <tr> 
+        <td> 
+         <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr height="90" class=actionsoftPage-BG> 
+              <td clospan=2 width="100%" class="actionsoftTitle" ><img src="../aws_img/nav-icon/public.security.gif" alt="模块导航标题" ><#page_title></td>             
+            </tr>
+            <tr> 
+              <td colspan="2" class="actionsoftBottom" ></td>
+            </tr>
+            <tr> 
+              <td colspan="2" class="actionsoftToolBar" ><#button1>&nbsp;<#button2></td>
+            </tr>
+          </table></td>
+      </tr>
+    <tr> 
+      <td colspan="2"> 
+        <table id="PowerTable" width="100%" border="1" cellspacing="0" cellpadding="3" align="center" bordercolorlight="#CCCCCC" bordercolordark="#FFFFFF">
+            <tr> 
+              <td width="5%"  class="actionsoftReportTitle"><b><a href="" onclick="AutoSelectList(frmMain);return false;"><font color="#FF0000" B> 
+                <div align="center">√</div>
+                </font></a></b></td>
+              <td width="95%"  class="actionsoftReportTitle"> <div align="center" >应用系统--自动登录连接桥名称</div></td>
+            </tr>
+            <#list> </table>
+      </td>
+    </tr>
+    <#sid> 
+    <input type=hidden name=cmd>
+    <input type=hidden name=loginBridgeId>
+	<input type=hidden name=loginBridgeName>
+    </tbody> 
+  </table>
+  <table width="100%" border="0" cellspacing="0" cellpadding="1" align="center" >
+    <tr> 
+      <td height="25" >&nbsp; </td>
+    </tr>
+  </table>
+     </form>    
+</body>
+</html>

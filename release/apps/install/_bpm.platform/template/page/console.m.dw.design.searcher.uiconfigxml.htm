@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 获取字典信息失败请刷新页面 = "<I18N#获取字典信息失败请刷新页面>";
+			var XML数据字典编辑 = "<I18N#XML数据字典编辑>";
+		</script>
+        <title></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/griddictionary/css/console.m.ui.design.dict.griddictionary.css"> 
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.xmlRule.js"></script>
+        <script type="text/javascript">
+            var dicts = <#dicts>;
+        </script>
+    </head>
+    <body class="awsui-layout">
+        <form action="./w" method="post" name="frmMain">
+                    <table style="border:0px;width:100%;" class = "awsui-ux">
+                        <tbody>
+                            <tr id="nomal" >
+                                <td  width="100%" ><input type="text" style="width:100%" name="dictionryName" id="dictionryName"></td>
+                            </tr>
+                            <tr>
+                                <td >
+                                    <input type="checkbox" class="awsui-checkbox" name="multiple" id="multiple" /><label for="multiple"> <I18N#允许行多选></label>
+                                    <!--<input type="checkbox" class="awsui-checkbox" name="validate" id="validate"/><label for="validate"><I18N#数据效验></label>
+                                    <input type="checkbox" class="awsui-checkbox" name="clearData" id="clearData"/><label for="clearData"><I18N#允许清空></label>-->
+
+                                </td>
+                            </tr>
+                            <tr id="separatedTr" style="display:none">
+                                <td><label><I18N#行多选分隔符></label></td>
+                                    <td nowrap="nowrap" >
+                                        <input type=radio name=separated class="awsui-radio" value=' '> (<I18N#空格>)&nbsp;&nbsp;
+                                        <input type=radio name=separated class="awsui-radio" value=',' checked><font color="red"><b>,</b></font>(<I18N#逗号>)&nbsp;&nbsp;
+                                        <input type=radio name=separated class="awsui-radio" value='|'><font color="red"><b>|</b></font>(<I18N#竖线>)
+                                    </td>
+                             </tr>
+                            <tr>
+                                <td style="word-wrap:break-word"><a href="#" onclick="openDictionary();return false;"><img src="../commons/img/model/biz/dd16.png" width='16'> <span><I18N#新建数据字典></span></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            <#sid>
+            <input type="hidden" name="uiRef" id="uiRef" value='<#uiRef>'/>
+        </form>
+    </body>
+</html>

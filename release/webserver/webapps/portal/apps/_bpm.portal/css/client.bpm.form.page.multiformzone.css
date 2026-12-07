@@ -1,0 +1,233 @@
+body {
+	/*overflow-x: hidden;*/
+}
+
+#multiFormZone {
+	position: fixed;
+}
+
+.multiFormZoneMenuBar, .multiFormZoneMenuBar ul {
+	list-style: none;
+	padding: 3px;
+	margin: 0px;
+	/*可自定义其他样式 */
+}
+
+.multiFormZoneMenuBar {
+	position: absolute;
+	left: 0px;
+	background: #ebebeb;
+	overflow: auto;
+	width: 196px;
+	border: 1px solid #ccc;
+	margin-right: 2px;
+}
+
+.multiFormZoneMenuBar div {
+	line-height: 18px;
+	cursor: pointer;
+}
+
+.multiFormZoneMenuBar ul div {
+	padding-left: 15px;
+	padding: 1px;
+	margin: 0px;
+}
+
+.multiFormZoneMenuBar ul ul div {
+	padding-left: 30px;
+	padding: 1px;
+	margin: 0px;
+}
+
+.multiFormZoneMenuBar ul ul ul div {
+	padding-left: 45px;
+	padding: 1px;
+	margin: 0px;
+}
+
+.multiFormZoneMenuBar div:hover {
+	background-color: #FAFAFA;
+}
+
+/* 节点选中样式 */
+.multiFormZoneMenuBar div.selected {
+	background-color: #D9E8FB;;
+}
+
+.multiFormZoneMenuBar div.selected:hover {
+	background-color: #D9E8FB;
+}
+
+.multiFormZoneMenuBar .indent {
+	display: inline-block;
+	width: 16px;
+	height: 18px;
+	vertical-align: middle;
+}
+
+.multiFormZoneMenuBar .expanded {
+	background: url('../img/mform_arrows.gif') no-repeat -18px -2px;
+}
+
+.multiFormZoneMenuBar .expanded:hover {
+	background: url('../img/mform_arrows.gif') no-repeat -50px -2px;
+}
+
+.multiFormZoneMenuBar .collapsed {
+	background: url('../img/mform_arrows.gif') no-repeat 0px -2px;
+}
+
+.multiFormZoneMenuBar .collapsed:hover {
+	background: url('../img/mform_arrows.gif') no-repeat -32px -2px;
+}
+
+/* 默认icon样式 */
+.multiFormZoneMenuBar .icon-folder {
+	background: url('../img/mform_folders.png') no-repeat;
+}
+
+.multiFormZoneMenuBar .icon-function {
+	background: url('../img/mform_function.png') no-repeat;
+	padding: 1px;
+	margin: 0px;
+}
+
+.multiFormZoneMenuBar .icon-no-record {
+	background: url('../img/mform_no_record.png') no-repeat;
+	padding: 1px;
+	margin: 0px;
+}
+
+#multiFormZoneTab .indent {
+	display: inline-block;
+	width: 16px;
+	height: 18px;
+	vertical-align: middle;
+}
+
+#multiFormZoneTab .expanded {
+	background: url('../img/mform_arrows.gif') no-repeat -18px -2px;
+}
+
+#multiFormZoneTab .expanded:hover {
+	background: url('../img/mform_arrows.gif') no-repeat -50px -2px;
+}
+
+#multiFormZoneTab .collapsed {
+	background: url('../img/mform_arrows.gif') no-repeat 0px -2px;
+}
+
+#multiFormZoneTab .collapsed:hover {
+	background: url('../img/mform_arrows.gif') no-repeat -32px -2px;
+}
+
+.multiFormZoneTab {
+	background-color: #ffffff;
+	position: fixed;
+	left: 0px;
+	width: 100%;
+	top: 40px;
+	z-index: 100;
+	border-top: 1px solid rgb(233, 233, 233);
+}
+
+.formlist-show {
+	position: absolute;
+	bottom: 35px;
+	left: -0px;
+	top: 33px;
+	display: none;
+	background-color: rgba(255, 255, 255, 1);
+	box-shadow: 0px 5px 10px #C7C6CB;
+}
+
+a.active[layer="first"] {
+	border-bottom: #3080D9 0px solid !important;
+	font-weight: bold;
+}
+
+.formlist-show ul {
+	max-height: 500px;
+	width: 250px;
+	overflow-y: auto;
+	padding: 0px;
+	margin: 0px;
+	border: 1px solid #dedede;
+	border-radius: 2px;
+	-webkit-box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.22);
+	-moz-box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.22);
+	box-shadow: 0px 1px 10px rgba(0, 0, 0, 0.22);
+	list-style: none;
+	background: #fff;
+	border-radius: 0px 0px 3px 3px;
+}
+
+.formlist-show ul li {
+	border-bottom: 1px solid #fefefe;
+	list-style: none;
+	cursor: pointer;
+	color: #686d71;
+	height: 28px;
+	overflow: hidden;
+}
+
+
+/* 默认icon样式 */
+#multiFormZoneTab .icon-folder {
+	background: url('../img/mform_folders.png') no-repeat;
+}
+
+#multiFormZoneTab .icon-function {
+	background: url('../img/mform_function.png') no-repeat;
+	padding: 1px;
+	margin: 0px;
+}
+
+#multiFormZoneTab .icon-no-record {
+
+}
+
+.mobileMultiSel {
+	/*position: absolute;*/
+	color: #666;
+	font-family: Muiicons;
+	font-size: 15px;
+	font-weight: normal;
+	font-style: normal;
+	top: 3px;
+}
+
+.second.selected {
+	color: #3080D9;
+	cursor: default;
+	background-color: white;
+	filter: none;
+	background: #fff;
+}
+
+#multiFormZoneTab .hoverf:hover {
+	background-color: #f3f3f3;
+	color: #000;
+}
+
+#multiFormZoneTab span.formTab {
+	font-size: 12px;
+	line-height: 28px;
+	display: inline-block;
+	padding: 0px 0px 0px 25px;
+	cursor: pointer;
+	width: 210px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	-o-text-overflow: ellipsis;
+
+}
+
+#multiFormZoneTab span.formTab.selected {
+	color: #3080D9;
+	cursor: default;
+	filter: none;
+
+}

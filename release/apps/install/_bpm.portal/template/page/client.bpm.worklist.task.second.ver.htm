@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+	<script>
+	  if(window.navigator.userAgent.indexOf('MSIE') > -1 || window.navigator.userAgent.indexOf('Trident') > -1){
+		  window.location.replace("../not_support_vue.htm");
+	  }
+	</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="../apps/_bpm.portal/worklist/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title></title>
+	<script>
+
+    if (typeof globalThis === "undefined") {
+      window.globalThis = window;
+    }
+    var settingParam = <#settingParam>;
+    var axiosBaseUrl = "./";
+    const production = true;
+    const devUserInfo = {};
+    if (!production) {
+      settingParam.appId = 'com.actionsoft.apps.saas100';
+      //settingParam.processGroupId='obj_d94433163eab4aca94b13ed5527a7189';
+      settingParam.processGroupId = 'obj_d94433163eab4aca94b13ed5527a7189';
+      settingParam.boxType = '2';
+      settingParam.newProcessInstOpenStyle = 'inner'; // inner
+      settingParam.isWps2t = false; //是否isWps2t环境
+    }
+	</script>
+	<link type='text/css' rel='stylesheet' href='../commons/css/font/iconfont.css'/>
+<script type='text/javascript' src='../commons/awsui/js/icon.array.js'></script>
+	<!-- 企业微信开发环境时打开，生产环境要注释 -->
+	<!-- <script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js" referrerpolicy="origin"></script>
+	<script src="https://open.work.weixin.qq.com/wwopen/js/jwxwork-1.0.0.js" referrerpolicy="origin"></script>
+	<script type='text/javascript' src='/AWSDEVURL/apps/_bpm.portal/js/client.tools.wechat.yijing.config.js'></script> -->
+		<style>
+        .worklist-skeleton{
+					width:100vw;
+					height:100vh;
+					display:flex;
+					flex-direction: column;
+					background-color:#f1f4f6;
+					position:absolute;
+					top:0;
+					left:0;
+					z-index:9999;
+        }
+        .worklist-header{
+            width:100%;
+            background-color:#fff;
+        }
+				.header1,.header2{
+						height:40px;
+            padding:0 8px;
+            box-sizing:border-box;
+            display:flex;
+            align-items: center;
+						border-bottom:1px solid #f9f9f9;
+				}
+        .header2{
+						height:30px;
+				}
+        .worklist-content{
+            flex:1;
+            width:100%;
+            display:flex;
+        }
+				.workList-table{
+            table-layout: fixed;
+						width: 100%;
+				}
+				.workList-table td{
+						background:#fff;
+						padding:3px 8px;
+						border-right:1px solid #f9f9f9;
+						border-bottom:1px solid #f9f9f9;
+            height: 24px;
+				}
+				.tr-odd td{
+						background:#fafafa;
+				}
+        .worklist-skeleton-item{
+            width: 100%;
+            height:20px;
+            margin:2px 0;
+            border-radius: 4px;
+            background: linear-gradient(90deg,#f0f2f5 25%,#e6e8eb 37%,#f0f2f5 63%);
+            background-size: 400% 100%;
+            animation: el-skeleton-loading 1.4s ease infinite;
+        }
+        @keyframes worklist-skeleton-loading {
+            0%{
+                background-position: 100% 50%;
+            }
+            100%{
+                background-position: 0 50%;
+            }
+        }
+		</style>
+    <script type="module" crossorigin src="../apps/_bpm.portal/worklist/js/entry-index-5d2b216c.js"></script>
+    <link rel="stylesheet" href="../apps/_bpm.portal/worklist/assets/asset-style-2c204af2.css">
+  </head>
+  <body>
+    <div id="app"></div>
+		<div id="worklist-skeleton" class="worklist-skeleton">
+			<div class="worklist-header">
+				<div class="header1">
+					<div class="worklist-skeleton-item" style="width:100%;height:20px"></div>
+				</div>
+				<div class="header2">
+					<div class="worklist-skeleton-item" style="width:100%;height:20px"></div>
+				</div>
+			</div>
+			<div class="worklist-content">
+				<table id="workList-table" class="workList-table" cellspacing="0" cellpadding="0" border="0">
+				</table>
+			</div>
+		</div>
+		<script>
+			let table = document.getElementById('workList-table');
+			for (var i=0; i<20; i++) {
+				var dTr = document.createElement('tr');
+				if (i%2==0){
+					dTr.setAttribute('class','tr-odd')
+				}
+				var dTd1 = document.createElement('td');
+				dTd1.setAttribute('width','40');
+				var div1 = document.createElement('div');
+				div1.setAttribute('class','worklist-skeleton-item');
+		  	dTd1.appendChild(div1);
+		  	dTr.appendChild(dTd1);
+
+				var dTd2 = document.createElement('td');
+				dTd2.setAttribute('width','40');
+				var div2 = document.createElement('div');
+				div2.setAttribute('class','worklist-skeleton-item');
+		  	dTd2.appendChild(div2);
+			  dTr.appendChild(dTd2);
+
+		  	var dTd3 = document.createElement('td');
+		    dTd3.setAttribute('width','100');
+		  	var div3 = document.createElement('div');
+		  	div3.setAttribute('class','worklist-skeleton-item');
+				dTd3.appendChild(div3);
+				dTr.appendChild(dTd3);
+
+				var dTd4 = document.createElement('td');
+				var div4 = document.createElement('div');
+				div4.setAttribute('class','worklist-skeleton-item');
+				dTd4.appendChild(div4);
+				dTr.appendChild(dTd4);
+
+				var dTd5 = document.createElement('td');
+				dTd5.setAttribute('width','120');
+				var div5 = document.createElement('div');
+				div5.setAttribute('class','worklist-skeleton-item');
+				dTd5.appendChild(div5);
+				dTr.appendChild(dTd5);
+
+				var dTd6 = document.createElement('td');
+				dTd6.setAttribute('width','180');
+				var div6 = document.createElement('div');
+				div6.setAttribute('class','worklist-skeleton-item');
+				dTd6.appendChild(div6);
+				dTr.appendChild(dTd6);
+
+		  	table.appendChild(dTr);
+			}
+		</script>
+    
+  </body>
+</html>
+

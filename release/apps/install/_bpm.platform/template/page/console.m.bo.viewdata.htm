@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><I18N#基本数据></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script>
+		var 正在提交数据请稍候 = "<I18N#正在提交数据请稍候>";
+		var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+	</script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.viewdata.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var boDefId = "<#boDefId>";
+
+$(function() {
+	try{
+		if(parent.isReadOnlyAppAuth){
+			$("select,textarea").addClass("disable").attr('disabled','disabled');
+			$("select").parent().addClass("disable");
+
+			$("#viewdata_toobar").remove();
+		}
+	}catch (e) {
+
+	}
+	$(".awsui-textarea").height($(document).height() - $(".awsui-toolbar").outerHeight(true) - 150);
+});
+</script>
+</head>
+<body>
+<form action="./w" method=post id=frmMain name=frmMain>
+	<div class="awsui-toolbar" id="viewdata_toobar">
+		<span type="button" class="button" onclick="viewSyntaxCheck();" style="margin-right:10px;"><I18N#语法检查></span>
+		<span type="button" class="button" onclick="saveViewData();" style="margin-right:10px;"><I18N#保存></span>
+	</div>
+	<br/>
+	<table class="awsui-ux">
+			<colgroup>
+				<col class="awsui-ux-title">
+				<col style="width:70%">
+				<col style="width:45px">
+			</colgroup>
+			<tr>
+				<td class="awsui-ux-title"><I18N#视图类型></td>
+				<td><#viewType></td>
+			</tr>
+			<tr>
+				<td colspan="2" style="padding-left: 24px;padding-top:6px;">SQL<I18N#语句><strong style="color:#FF0000;">（<I18N#只需填写SELECT语句部分>）</strong></td>
+			</tr>
+			<tr>
+				<td colspan="2" style="padding-left: 24px;padding-top:6px;"><#viewSql></td>
+			</tr>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=boDefId value='<#boDefId>'>
+	<input type=hidden name=groupstyle value=0>
+	<input type=hidden name=groupstylevalue value="">
+	<input type=hidden name=mail_target value="">
+	<input type=hidden name=mail_user value="">
+</form>
+<iframe id="viewOprator" name="viewOprator" width="0" height="0"></iframe>
+</body>
+</html>

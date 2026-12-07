@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>AWS&reg; 服务等级协议(SLA)</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/sla/sla.css'/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/chart/echarts-plain.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/sla/sla.database.js"></script>
+		<style type="text/css">
+			body{background-color: #2f343b;font-size: 13px;color:white;}
+			#tab_metrics{ width:100%; border-collapse: collapse;table-layout: fixed;}
+			.table-header{background-color: #5f656c;font-size: 13px;line-height: 32px;}
+			.evt-tb td{border-bottom: 2px solid #727D8E;padding:2px 6px 12px 6px;cursor: pointer;}
+			.evt-current{border-bottom-color: #ff7969!important;}
+			.table-row td{border-bottom: 2px solid #727D8E;padding:2px 6px 12px 6px;cursor: pointer;}
+			.bottom-color-2{border-bottom-color: #75d0ff!important;}
+			.noborder{border:0!important;}
+			.evt-col-date{width:120px;white-space:nowrap;font-size: 13px;cursor: pointer;}
+			.evt-col-info{width:270px;height: 32px;font-size: 13px;cursor: pointer;}
+			.thread-col{width:270px;height: 32px;font-size: 13px;}
+			.evt-tb-info tr{border-bottom: 1px solid #727d8e;}
+            #infolist::-webkit-scrollbar-corner{
+                background-color: #2f343b;
+            }
+		</style>
+		<script type="text/javascript">
+			var LEVEL_INFO = 0;
+			var LEVEL_WARN =1 ;
+			var LEVEL_ERR =2 ;
+			var NAV_NOW = "LocalDatabase";
+			var cluster_nodes = <#cluster_nodes>;
+		</script>
+</head>
+	<body>
+		<table style='width:100%;'>
+			<tr>
+				<td><#navtree></td>
+				<td style="width:100%;vertical-align: top;padding-left:37px;padding-top:20px;padding-right:20px;">
+					<table style="width:100%;">
+						<tr style='height:50px;'>
+							<td style="vertical-align: top;width:390px;">
+					 			<div style='width:390px;'>
+							 			<div>
+											<div><span class="icon icon-warnevt"></span></div>
+											<div style="float:left;"><span class="title-main">告警事件</span><br><span class="font-style title-sub">当前AWS实例发生的有关告警</span></div>
+											<div style='float:right;'>
+												<table id='evt-list-header' class="table-row"><tr><td class="font-style" typeId="all">全部</td><td class="evt-current" typeId="err">紧急</td><td class="font-style" typeId="warn">重要</td><td class="font-style" typeId="notify">通知</td></tr></table>
+											</div>
+											<div style="clear: both;"></div>
+										</div>
+										<div style="margin-top:15px;padding-left:20px;height:180px;">
+												<table id='evt-list' class='evt-tb-info' style="width:100%; border-collapse: collapse;table-layout: fixed;">
+												</table>
+										</div>
+								</div>
+					 		</td>
+					 		<td><div style="width:40px;"></div></td>
+							<td style="width:100%;vertical-align: top;">
+								<div>
+									<div><span class="icon icon-report"></span></div>
+									<div style="float:left;"><span class="title-main">数据库连接</span><br><span class="font-style title-sub">抓取当前AWS实例的数据库连接占用情况（Connection处于未Close状态）</span></div>
+									<div style='float:right;'>
+<!--										<button id = "bt_refresh" type="button" class="button blue">刷新</button>-->
+										<table id='info-list-header' class="table-row"><tr>
+											<td typeId="database-connect" class="bottom-color-2">连接</td>
+											<td typeId="database-transactions" class="font-style">事务</td>
+											<td class="noborder"><button type="button" class="button blue">刷新</button></td>
+											<td class="noborder" style='display:none;'><#clusterNodes></td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id='infolist' style="margin-top:12px;padding-left:20px;max-height:180px;overflow: auto;">
+									<table id='tab_metrics' class='evt-tb-info' style="width:100%; border-collapse: collapse;table-layout: fixed;">
+									</table>
+								</div>
+							</td>
+						</tr>
+					 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title1></span><br><span class="font-style title-sub">回放当前AWS实例的SQL执行耗时情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_execute-header' class="table-row"><tr><td id="db_execute_swith_m" class="bottom-color-2">24小时</td><td id="db_execute_swith_h" class="font-style">15天</td><td id="db_execute_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_execute" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+ 					 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title2></span><br><span class="font-style title-sub">回放当前AWS实例的SQL执行出错情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_failing-header' class="table-row"><tr><td id="db_failing_swith_m" class="bottom-color-2">24小时</td><td id="db_failing_swith_h" class="font-style">15天</td><td id="db_failing_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_failing" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+		 			 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title3></span><br><span class="font-style title-sub">回放当前AWS实例的数据库连接池的活动连接情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_activeSize-header' class="table-row"><tr><td id="db_activeSize_swith_m" class="bottom-color-2">24小时</td><td id="db_activeSize_swith_h" class="font-style">15天</td><td id="db_activeSize_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_activeSize" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+	 				 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title4></span><br><span class="font-style title-sub">回放当前AWS实例的数据库连接池的空闲连接情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_idleSize-header' class="table-row"><tr><td id="db_idleSize_swith_m" class="bottom-color-2">24小时</td><td id="db_idleSize_swith_h" class="font-style">15天</td><td id="db_idleSize_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_idleSize" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+ 					 	<tr style='height:20px;'></tr>
+ 					 	<tr>
+					 		<td colspan="3">
+			 		 			<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title5></span><br><span class="font-style title-sub">回放当前AWS实例的数据库连接池大小情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_poolSize-header' class="table-row"><tr><td id="db_poolSize_swith_m" class="bottom-color-2">24小时</td><td id="db_poolSize_swith_h" class="font-style">15天</td><td id="db_poolSize_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_poolSize" style="height:182px;"></div>
+				 			</td>
+					 	</tr>
+						<tr style='height:20px;'></tr>
+						<tr>
+							<td colspan="3">
+								<div>
+									<div><span class="icon icon-reqtime"></span></div>
+									<div style="float:left;"><span class="title-main"><#sla_title6></span><br><span class="font-style title-sub">回放当前AWS实例的查询SQL返回条数情况</span></div>
+									<div style='float:right;'>
+										<table id='table-db_selectCount-header' class="table-row"><tr><td id="db_selectCount_swith_m" class="bottom-color-2">24小时</td><td id="db_selectCount_swith_h" class="font-style">15天</td><td id="db_selectCount_swith_d" class="font-style">1年</td></tr></table>
+									</div>
+									<div style="clear: both;"></div>
+								</div>
+								<div id="chart_db_selectCount" style="height:182px;"></div>
+							</td>
+						</tr>
+					</table>
+		</td></tr></table>
+	<#sid>
+	<input type=hidden name=cmd>
+	</body>
+</html>

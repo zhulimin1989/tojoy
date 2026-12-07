@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 初始化失败 = "<I18N#初始化失败>";
+	</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.userTask.prop.route.ref.js"></script>
+	<script>
+		function addRoleFuction() {
+			saveSourceObj(<#index>);
+		}
+		var reflist = <#list>;
+	</script>
+	<style>
+		.refTitleDiv{
+			padding: 7px 20px;
+			height: 20px;
+		}
+		.refTitle{
+			cursor: pointer;
+			user-select: none;
+			display: inline-block;
+		}
+		.rightBtn{
+			float:right;
+		}
+		.leftBtn{
+			float:left;
+		}
+		.active{
+			color:#2196f3;
+		}
+		#OPT_1 th{
+			color: #767676;
+			font-weight: 500;
+			font-size: 13px;
+		}
+		.rangeDel{
+			color:red;
+			line-height: 16px;
+			cursor: pointer;
+			float:right;
+			user-select: none;
+		}
+		.name_text{
+			display: inline-block;
+		}
+	</style>
+</head>
+<body >
+<form action="./w" method=post name=frmMain id="frmMain">
+	<div class="refTitleDiv">
+		<div class="refTitle leftBtn active" onClick="changeOPT(this,0);">
+			<span>管理列表</span>
+		</div>
+		<div class="refTitle rightBtn"  onClick="changeOPT(this,1);">
+			<span>添加角色/岗位</span>
+		</div>
+	</div>
+	<!--
+		&nbsp;&nbsp;<b><I18N#管理列表></b> <I18N#不勾选相关角色点击保存移走>-->
+	<div id=OPT_1 name=OPT_1>
+		<table class="table table-bordered">
+			<thead>
+			<tr>
+				<th width=30%><I18N#分类></th>
+				<th width=65%><I18N#角色名称></th>
+			</tr>
+			</thead>
+			<tbody id="OPT_1_tbody">
+			</tbody>
+		</table>
+		<div class="no-content-wrap" id="no-content-wrap" style="display:none;">
+			<div class="awsui-message-page" id="no-content">
+				<div class="content">
+					<span class="icon" message-type="no_content"></span>
+					<span class="title">无数据</span>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<div id=OPT_2 name=OPT_2 style='display:none;overflow:hidden;'>
+		<div id="roleTree" style="height:auto;overflow:hidden;border-top: 1px solid #dadada;padding-top: 13px;padding-left: 17px;"></div>
+	</div>
+
+	<input type="hidden" name="cmd" id="cmd">
+	<input type="hidden" name="sourceId" id="sourceId">
+	<input type="hidden" name="sid" id="sid" value="<#sid>">
+	<input type="hidden" name="selectRouteType" id="selectRouteType" value="<#selectRouteType>">
+	<input type="hidden" name="processDefId" id="processDefId" value="<#processDefId>">
+	<input type="hidden" name="elementId" id="elementId" value="<#elementId>">
+	<input type="hidden" name="index" id="index" value="<#index>"/>
+	<input type="hidden" name="routeRef" id="routeRef" value="<#routeRef>"/>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			<I18N#我的工作台>
+				-<I18N#数据列表>
+		</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<!-- JQuery -->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<!-- AWS UI -->
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../commons/css/instance-worklist-icons.css">
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.workbench.css">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		<script src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.task.js"></script>
+		<script>
+			var 你选中了清空委托记录 = "<I18N#你选中了清空委托记录>";
+			var 委托说明不允许为空 = "<I18N#委托说明不允许为空>";
+			var 失效时间不能小于生效时间 = "<I18N#失效时间不能小于生效时间>";
+			var 你选中了删除一条委托记录 = "<I18N#你选中了删除一条委托记录>";
+			var 提示 = "<I18N#提示>";
+			var 你选中了已办任务收回 = "<I18N#你选中了已办任务收回>";
+			var 你选中了增加一条委托记录 = "<I18N#你选中了增加一条委托记录>";
+			var 委托说明 = "<I18N#委托说明>";
+			var 收回原因不允许为空 = "<I18N#收回原因不允许为空>";
+			var 流程不允许为空 = "<I18N#流程不允许为空>";
+			var 代理人不允许为空 = "<I18N#代理人不允许为空>";
+			var 发起部门不允许为空 = "<I18N#发起部门不允许为空>";
+			var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+			var 撤销原因不允许为空 = "<I18N#撤销原因不允许为空>";
+			var 请检查工作台全局属性打开方式参数设置 = "<I18N#请检查工作台全局属性打开方式参数设置>";
+			var 撤销 = "<I18N#撤销>";
+			var 收回 = "<I18N#收回>";
+			var 确认要催办当前的办理者吗 = "<I18N#确认要催办当前的办理者吗>";
+			var 添加委托设置 = "<I18N#添加委托设置>";
+			var 失效时间不允许为空 = "<I18N#失效时间不允许为空>";
+			var 修改委托设置 = "<I18N#修改委托设置>";
+			var 生效时间不允许为空 = "<I18N#生效时间不允许为空>";
+			var 任务创建者 = "<I18N#任务创建者>";
+			var 任务创建者部门 = "<I18N#任务创建者部门>";
+			var 任务类型 = "<I18N#任务类型>";
+			var 实例名称 = "<I18N#实例名称>";
+			var 任务优先级 = "<I18N#任务优先级>";
+			var 任务状态 = "<I18N#任务状态>";
+			var 共0条任务 = "<I18N#共0条任务>";
+		</script>
+		<script src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.event.js"></script>
+		<script>
+			var 我的工作台 = '<I18N#我的工作台>';
+			var firstPageData = <#firstPageData>;
+			var thIndex = awsui.decode('<#thIndex>');
+			var complete = "<I18N#完成>";
+			var cancel = "<I18N#取消>";
+			var compensate = "<I18N#补偿被触发>";
+			var deletestate = "<I18N#删除>";
+			var terminate = "<I18N#终止结束>";
+			var year = "<I18N#年>";
+			var month = "<I18N#月>";
+			var day = "<I18N#日>";
+			var hour = "<I18N#时>";
+			var minute = "<I18N#分>";
+			var second = "<I18N#秒>";
+			var titleTrack = "<I18N#跟踪>";
+			var titleRevoke = "<I18N#收回>";
+			var titleTrack = "<I18N#跟踪>";
+			var titleEmail = "<I18N#邮件>";
+			var titleNotify = "<I18N#通知>";
+			var titleSMS = "<I18N#短信>";
+			var 正在加载数据请稍候 = "<I18N#正在加载数据请稍候>";
+			var taskState1 = '<I18N#常规任务>';
+			var taskState2 = '<I18N#传阅任务>';
+			var taskState3 = '<I18N#常规任务>';
+			var taskState4 = '<I18N#等待任务>';
+			var taskState9 = '<I18N#通知任务>';
+			var taskState11 = '<I18N#沟通任务>';
+			var pool = '<I18N#待认领任务>';
+			var priority0 = '<I18N#低>';
+			var priority1 = '<I18N#无>';
+			var priority2 = '<I18N#中>';
+			var priority3 = '<I18N#高>';
+			var titleRevocation = "<I18N#撤销>";
+			var titleLock = "<I18N#该任务不能撤销>";
+            var deleteWarning = '<I18N#请选择要删除的记录>';
+            var batchWarning = '<I18N#请选择要批量处理的记录>';
+			var tips = '<I18N#提示>';
+			var deleteSure = '<I18N#确定要删除吗>';
+			var isClosed=false;
+			var iobdLabel='<#iobdLabel>';
+			var iorLabel='<#iorLabel>';
+			var iosLabel='<#iosLabel>';
+			var iocLabel='<#iocLabel>';
+			var 暂无记录='<i18n#暂无记录>';
+			var 暂无要处理的任务="<I18N#暂无要处理的任务>";
+			var 暂无要阅读的通知="<I18N#暂无要阅读的通知>";
+			var 暂无已处理的任务="<I18N#暂无已处理的任务>";
+			var 暂无已阅读的通知="<I18N#暂无已阅读的通知>";
+			var 暂无已申请的流程="<I18N#暂无已申请的流程>";
+			var 暂无委托事项="<I18N#暂无委托事项>";
+			var overdue = '<i18n#overdue>';//已逾期
+			var within = '<i18n#within>';//内
+			var goingoverdue = '<i18n#goingoverdue>';//即将逾期
+            var justoverdue = '<i18n#justoverdue>';//刚刚逾期
+		</script>
+	</head>
+	<body>
+	<!--改版之后草稿Tab的工具栏end-->
+	<div id="draft_toolbar" class="awsui-toolbar" style="display: none;">
+		<div id="draft_tool">
+			<span id="draft_group" class="button-group">
+				<span type="button" id="startup_draft_refreshButton" class="button" onclick="parent.parent.WorkbenchContentEvent.contentEvent.refreshTask();">
+					<span class="icon-16 icon-refresh" title='<I18N#刷新>'> </span>
+				</span>
+			</span>
+			<span type="button" id="draft_deleteButton" class="button red" onclick="WorkbenchContentEvent.contentEvent.deleteTask();" style="display: none;"><I18N#删除></span>
+		</div>
+
+	</div>
+	<!--改版之后草稿Tab的工具栏end-->
+		<div id="dataList">
+			<form id="frmMain" name="frmMain">
+				<div id="contentDiv">
+					<div id="table-top" >
+						<table id="titleTb" class="table table-thin table-condensed" style="table-layout: fixed;">
+							<#col>
+							<tr id="thTitle">
+								<#titleTh>
+							</tr>
+						</table>
+					</div>
+					<div id="listDiv">
+						<table id="tableData" class="table table-thin table-striped table-hover table-condensed" style="table-layout: fixed;">
+							<#col>
+							<colgroup style="display:none;">
+								<col align="center" style="width:40px;min-width:40px;max-width:40px">
+								<col align="center" style="width:auto;min-width:auto;max-width:auto">
+							</colgroup>
+						</table>
+					</div>
+					<div id="table-bottom">
+						<div id="Pagination"></div>
+						<div id="repeativeTaskCountDiv" style="display:none;margin-top: 5px;padding-left: 10px; font-size: 80%;display: block;float: left;padding: .3em .5em;margin-right: 5px;margin-bottom: 5px;min-width: 1em;text-align: center;"></div>
+					</div>
+				</div>
+				<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+				<input type="hidden" id="boxName" name="boxName" value="<#boxName>"/>
+				<input type="hidden" id="cmd"name="cmd" />
+				<input type="hidden" id="processInstId"name="processInstId" value="<#processInstId>"/>
+				<input type="hidden" id="taskInstId"name="taskInstId" value="<#taskInstId>"/>
+				<input type="hidden" id="openState"name="openState" value="<#openState>"/>
+				<input type="hidden" id="menuID"name="menuID" value="<#menuID>"/>
+			</form>
+		</div>
+		<div id="dataForm" style="width: 100%">
+			<iframe id="formFrame" name="formFrame" frameborder="0" src="../commons/wait.htm" style="overflow:hidden;"></iframe>
+		</div>
+		<div id="undoTask" style="width:800px;display:none;">
+			<div id="content" class="dlg-content awsui-ux">
+				<table class="awsui-ux delegation">
+					<tbody>
+						<tr>
+							<td class="awsui-ux-title"><i18n#任务标题></td>
+							<td>
+								<input id="undoTaskTitle" class="awsui-textbox txt" type="text" disabled="disabled" value="">
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><i18n#收回原因></td>
+							<td><span class="required"><textarea id="undoReason" class="txt awsui-textarea"></textarea> </span></td>
+						</tr>
+						<br/>
+					</tbody>
+					<input type="hidden" id="undoTaskId" name="undoTaskId" value=""/>
+				</table>
+			</div>
+			<div class="dlg-button" style="text-align:right;">
+				<button id="BTN_Default_Action" class="button blue" onclick="WorkbenchTaskEvent.okRevoke();return false;"><i18n#确定></button>
+				<button class="button last" onclick="WorkbenchTaskEvent.cancelRevoke();return false;"><i18n#取消></button>
+			</div>
+		</div>
+		<div id="revocationProcess" style="width:800px;display:none;">
+			<div id="content" class="dlg-content awsui-ux">
+				<table class="awsui-ux delegation">
+					<tbody>
+						<tr>
+							<td class="awsui-ux-title"><i18n#流程标题></td>
+							<td>
+								<input id="revocationProcessTitle" class="awsui-textbox txt" type="text" disabled="disabled" value="">
+							</td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><i18n#撤销原因></td>
+							<td><span class="required"><textarea id="revocationReason" class="txt awsui-textarea"></textarea> </span></td>
+						</tr>
+						<br/>
+					</tbody>
+					<input type="hidden" id="revocationProcessInstId" name="revocationProcessInstId" value=""/>
+				</table>
+			</div>
+			<div class="dlg-button" style="text-align:right;">
+				<button id="BTN_Default_Action" class="button blue" onclick="WorkbenchTaskEvent.okRevocation();return false;"><i18n#确定></button>
+				<button class="button last" onclick="WorkbenchTaskEvent.cancelRevocation();return false;"><i18n#取消></i18n#取消></button>
+			</div>
+		</div>
+	</body>
+</html>

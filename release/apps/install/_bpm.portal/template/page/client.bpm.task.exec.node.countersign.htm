@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<script type="text/javascript">
+	var isMobile = parent.$("#isMobile").val() == "true";
+</script>
+<html>
+	<head>
+		<title><I18N#实例控制></title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript">
+		if(isMobile){
+			document.write("<link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.send.css'/>");
+		}
+		</script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+		<script type="text/javascript">
+		if(isMobile){
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'><\/script>");
+			document.write("<script type='text/javascript' src='../apps/_bpm.portal/js/client.bpm.form.mobile.adhoc.js'><\/script>");
+ 			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.indexedlist.js'><\/script>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.indexedlist.css'/>");
+ 		}
+		</script>
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+		<style>
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options {
+				height: 150px !important;
+				max-height: 150px !important;
+				overflow-y: auto;
+			}
+			.mailappcanusecls{
+				display:inline-block;
+				width:auto;
+			}
+		</style>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/Base64.js"></script>
+		<script type="text/javascript">
+			var mailAppCanUse = "<#mailAppCanUse>";
+			var addFlag = "<#addFlag>";
+			var removeFlag = "<#removeFlag>";
+			var userId = "<#userId>";
+			var 确定 = "<I18N#确定>";
+			var 请输入接收人地址 = "<I18N#请输入接收人地址>";
+			var 留言不允许为空 = "<I18N#留言不允许为空>";
+			var 增加人员 = "<I18N#增加人员>";
+			var 减少人员 = "<I18N#减少人员>";
+			/*var isCounterSignPage = true;*/
+			if(isMobile){
+				document.write('<style>.awsui-ux .required:before {  z-index: 1; margin-left: 11px;  }  .awsui-ux .required.spe:before { margin-top: 3px; } td { width: 100%  } .thisTitle {  padding: 5px 0px 5px 12px; }</style>');
+				document.write('<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css">');
+			}
+			var sequentialFlag = parent.$("#sequential").val();
+			var sequential;
+			var globalTargets="";
+			var addressConfig;
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.addremoveuser.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.transfer.js"></script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	</head>
+	<body  style="background:#ffffff;">
+		<form action="./w" method="post" name="frmMain" id="frmMain" class="counersignForm">
+			<#sid>
+			<input type="hidden" name="cmd">
+			<input type="hidden" name="taskInstId" value="<#taskInstId>">
+			<input type="hidden" name="processInstId" value="<#processInstId>">
+			<input type="hidden" name="addressSetting" id="addressSetting" value="<#addressSetting>">
+			<input type="hidden" name="filterClass" id="filterClass" value="<#filterClass>">
+			<input type="hidden" name="appId" id="appId" value="">
+			<input type="hidden" id="isAdhocSecondaryConfirm" name="isAdhocSecondaryConfirm" value="<#isAdhocSecondaryConfirm>">
+			<div id="boItemNameSearch_div" class="mui-search-div" style="display: none;"></div>
+
+			<div id="taskControlDialog" name = "pc" style="height:150px;">
+				<table class="awsui-ux">
+					<tr class="optiontrcls" style="display:none;">
+						<!--<td class="awsui-ux-title" style="width:70px;"><I18N#操作></td>-->
+						<td>
+							<input class="awsui-radio addradiocls"  name="targetcontrol" checked id="addtarget" value="add" type="radio">
+							<label class="awsui-radio-label addradiocls" for="addtarget">添加办理人</label>
+							<input class="awsui-radio removeradiocls" name="targetcontrol" id="deletetarget" value="delete" type="radio">
+							<label class="awsui-radio-label removeradiocls" for="deletetarget">删除办理人</label>
+						</td>
+					</tr>
+					<tr class="add" >
+						<!--<td style="width:70px;"></td>-->
+						<td style="white-space: normal;color: #A2A2A2"><I18N#顺序多实例时，只能在已经创建的任务之后创建新的调度任务></td>
+					</tr>
+					<tr id="targetaddresstr" class="add" >
+						<!--<td class="awsui-ux-title" style="width:70px;">办理人</td>-->
+						<td><div style="max-height:60px;overflow-y:auto;overflow-x:hidden" class="addresspanel"><input type="text" id="targetaddress" placeholder="请选择办理人" style="width:490px" class="awsui-input"></div></td>
+					</tr>
+					<tr class="delete" style="display:none">
+						<!--<td style="width:70px;"></td>-->
+						<td style="white-space: normal;">只能删除未办理的任务实例；注意最终至少保留一个任务实例</td>
+					</tr>
+					<tr id="targetcheckboxtr" class="delete" style="display:none;color: #666;">
+						<!--<td class="awsui-ux-title" style="width:70px;">办理人</td>-->
+						<td><div id="targetcheckboxtd" style="max-height:60px;overflow-x:hidden;overflow-y:auto" class="deleteaddresspanel"></div ></td>
+					</tr>
+					<!--添加人员时填写意见-->
+					<tr id="targetadvice" class="advice add_advice">
+						<!--<td class="awsui-ux-title" style="width:70px;">意见</td>-->
+						<td style="padding-top: 8px;">
+							<span class="required">
+									<textarea id='targetadvice_input'type="textarea" rows="3" placeholder='<I18N#意见留言>' class="awsui-input" style="min-width: 342px"></textarea>
+								</span>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<script>
+				var title = $("input[name=title]").val();
+				if(isMobile){
+					$("#taskControlDialog").remove();
+				}
+			</script>
+			<div   style="position:absolute;" class="mui-scroll-wrapper">
+				<div  id = "mobileDiv"  style="background:#ffffff;" class="mui-scroll">
+					<div class="mui-input-row" style='line-height:40px;background:#EFEFF4;padding-left:12px;'>
+						<div style='float:left;'><I18N#实例控制></div>
+					</div>
+
+						<div class="mui-content optiontrcls">
+							<h5 class="mui-content-padded" style="margin: 12px 12px 12px 12px;">操作</h5>
+							<div class="mui-card" style="box-shadow:none;">
+								<form class="mui-input-group">
+									<div class="mui-input-row mui-radio mui-left addradiocls">
+										<label>添加办理人</label>
+										<input name="targetcontrol" checked id="addtarget" value="add" type="radio">
+									</div>
+									<div class="mui-input-row mui-radio mui-left removeradiocls">
+										<label>删除办理人</label>
+										<input name="targetcontrol" id="deletetarget" value="delete" type="radio">
+									</div>
+
+								</form>
+							</div>
+						</div>
+
+						<div class="add">
+							<div class="mui-content-padded" style='margin-top: 3px;'>
+								<div class="mui-input-row" align="left" style='font-size:13px;line-height:40px;'>
+									<I18N#顺序多实例时，只能在已经创建的任务之后创建新的调度任务>
+								</div>
+								<h5 class="mui-content-padded" style="margin: 12px 12px 12px 0px;">办理人<span id='deleteTitle' style="color: #AFAFAF;font-size: 13px;">(点击头像可删除)</span></h5>
+								<div class="mui-input-row">
+									<div id='personsSpan' style='min-height: 71px;'>
+										<div style='float:left;'>
+									<span class="mui-icon mui-icon-plus" id="addPerson" style='font-size:60px;'>
+
+									</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="mui-input-row" style='display:none;'>
+							<input type='text' name='participant' id='participant'  value='' />
+						</div>
+
+						<div class="delete" style="display:none">
+							<div class="mui-content-padded" style='margin-top: 3px;'>
+								<div class="mui-input-row" align="left" style='font-size:13px;line-height:40px;'>
+									只能删除未办理的任务实例；注意最终至少保留一个任务实例
+								</div>
+								<h5 class="mui-content-padded" style="margin: 12px 12px 12px 0px;">办理人</h5>
+								<div class="mui-input-row">
+									<div id='personsSpan' style='min-height: 71px;'>
+										<div id="targetcheckboxtr">
+											<div id="targetcheckboxtd" style=""></div >
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--添加人员时填写意见-->
+						<div class="add_advice">
+							<div class="form-grid-mobile-separator"></div>
+							<div class="mui-input-row" >
+								<#requiredMsg1>
+								<textarea  name='targetadvice_input' class='mui-input-clear' placeholder='<I18N#增加人员意见>' style="height:120px;width:100%;padding:12px;" id='targetadvice_input'></textarea>
+								<#requiredMsg2>
+							</div>
+						</div>
+					<input type="hidden" id="isMobile" name="isMobile" value="true">
+
+
+
+				</div>
+
+			</div>
+
+			<script>
+				if(!isMobile){
+					$("#mobileDiv").remove();
+				}
+			</script>
+		</form>
+	<script>
+		if(isMobile) {
+			mui.init();
+			//初始化单页的区域滚动
+			mui('.mui-scroll-wrapper').scroll({
+					indicators: false,
+					deceleration: 0.0005
+				}
+			);
+			mui.os.plus = false;
+		}
+
+	</script>
+	</body>
+</html>

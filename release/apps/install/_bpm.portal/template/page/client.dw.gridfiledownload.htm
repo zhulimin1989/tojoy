@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html >
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <title>附件下载</title>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/awsui.js"></script>
+        <script type='text/javascript' src='../commons/js/public.js'></script>
+        <script type='text/javascript' src='../apps/_bpm.portal/js/client.dw.file.js'></script>
+		<script>
+			var 请选择要下载的文件 = "<I18N#请选择要下载的文件>"
+		</script>
+		<style>
+			.aws-form-ui-file-item-info, .aws-form-comment-info {
+				max-width: 39%;
+				display: inline-block;
+				float: right;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				color: #CECECE;
+				margin-right: 10px;
+				/*min-width: 268px;*/
+			}
+
+			.aws-form-ui-file-item-editor {
+				max-width: 39%;
+				position: absolute;
+				right: 0px;
+				display: none;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+			}
+
+			.aws-form-ui-file-item-name {
+				display: inline-block;
+				max-width: 90%;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				margin-right: 3px;
+			}
+
+			.aws-form-ui-file-remark {
+				color: #aaa;
+				font-size: 12px;
+				min-width: 50px;
+				position: absolute;
+				float: right;
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				padding-left: 2px;
+				max-width: 16% !important;
+
+			}
+
+			.filename_panel {
+                position: absolute;
+				width: 55% !important;
+			}
+
+			.aws-form-ui-file-filename span {
+				white-space: nowrap;
+				overflow: hidden;
+				max-width: 90%;
+				text-overflow: ellipsis;
+				display: inline-block;
+			}
+
+			.aws-form-ui-file-filename img {
+				vertical-align: text-bottom !important;
+			}
+
+
+			.filename_panel a {
+				padding-left: 2px;
+				/*position: fixed;*/
+				/*float: right;*/
+			}
+
+			.aws-form-ui-file-addComment {
+				position: relative;
+				margin-right: 10px;
+			}
+
+			.aws-form-ui-file-remark {
+				color: #aaa;
+				font-size: 12px;
+				min-width: 50px;
+				position: absolute;
+				float: right;
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				padding-left: 2px;
+
+			}
+			.aws-form-ui-file-addComment i {
+				color: #666 !important;
+			}
+			.aws-form-ui-file-remark{
+				max-width: 16%;
+			}
+
+
+			.aws-form-ui-file-item-info, .aws-form-comment-info {
+				max-width: 38%;
+				display: inline-block;
+				position: absolute;
+				right: 0px;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				color: #CECECE;
+				min-width: 268px;
+				text-align: right;
+			}
+
+			.aws-form-ui-file-item-editor {
+				max-width: 38%;
+				position: absolute;
+				right: 0px;
+				display: none;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+			}
+
+			.aws-form-ui-file-item-name {
+				display: inline-block;
+				max-width: 90%;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				margin-right: 3px;
+			}
+
+			.file_item, .downloadfile {
+				font-size: 13px;
+			}
+
+			.filename_panel {
+				position: relative;
+			}
+
+			.aws-form-ui-file-upfile-btn {
+				margin-right: 10px;
+				cursor: pointer;
+				position: relative;
+				top: 2px;
+				font-size: 13px;
+				vertical-align: auto;
+				/*margin-left: 4px;*/
+			}
+
+			.aws-formui-file-download-all-btn {
+				/*vertical-align: auto;*/
+				/*color: #2d7ace;*/
+				cursor: pointer;
+				position: relative;
+				/*margin-right: 10px;*/
+				top: 2px;
+				display: none;
+				border: 1px solid #ccc;
+				padding: 3px 8px;
+				border-radius: 2px;
+				color: #666 !important;
+				font-size: 13px;
+			}
+
+			.aws-form-ui-file-upfile-btn .awsui-iconfont, .aws-form-file-comment-btn .awsui-iconfont {
+				position: relative;
+				top: 1px;
+			}
+			.aws-form-ui-file-upfile-btn, .aws-form-file-comment-btn {
+				border: 1px solid #ccc;
+				padding: 3px 9px;
+				border-radius: 2px;
+				color: #666 !important;
+				font-size: 13px;
+			}
+
+			.aws-form-ui-file-filename span {
+				white-space: nowrap;
+				overflow: hidden;
+				max-width: 90%;
+				text-overflow: ellipsis;
+				display: inline-block;
+			}
+
+			.aws-form-ui-file-addComment i {
+				color: #666 !important;
+			}
+
+			.aws-form-ui-file-filename .aws-form-ui-file-remark {
+				max-width: 16%;
+			}
+
+			.aws-form-ui-file-filename {
+				height: 35px;
+				padding-left: 4px;
+			}
+
+			.aws-form-ui-file-filename .awsui-iconfont {
+				margin-right: 2px;
+				font-size: 13px;
+			}
+
+			.aws-form-ui-file-label span {
+				vertical-align: middle;
+				margin-right: 2px;
+				font-size: 13px;
+			}
+
+			.filename_panel a {
+				/*padding-left: 2px;*/
+				/*position: fixed;*/
+				/*float: right;*/
+			}
+
+			.aws-form-ui-file-addComment {
+				position: relative;
+				margin-right: 10px;
+				color: #4999d7;
+			}
+
+			.aws-form-ui-file-remark {
+				color: #aaa;
+				font-size: 12px;
+				min-width: 50px;
+				position: absolute;
+				float: right;
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				padding-left: 4px;
+
+			}
+
+			.comment_file_name {
+				display: inline-block;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				overflow: hidden;
+				margin-right: 3px;
+			}
+
+			.aws-form-ui-file-upfile-btn div[id^=upfileupfile_up] {
+				height: 20px !important;
+				width: 64px !important;
+			}
+			.file_item:hover .aws-form-ui-file-item-editor{
+				display: inline-block;
+			}
+		</style>
+    </head>
+    <body>
+        <form method="post" name="frmMain" >
+            <input type='hidden' name='sid'  id='sid' value='<#sid>'/>
+            <input type='hidden' name='boId'  id='boId' value='<#boId>'/>
+            <input type='hidden' name='appId'  id='appId' value='<#appId>'/>
+            <input type='hidden' name='processInstId'  id='processInstId' value='<#processInstId>'/>
+            <input type='hidden' name='taskInstId'  id='taskInstId' value='<#taskInstId>'/>
+            <table class="awsui-ux">
+                <tr>
+                    <td> <#downlist> </td>
+                </tr>
+            </table>
+        </form>
+    </body>
+</html>

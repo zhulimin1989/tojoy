@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title><I18N#发起流程></title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+	<!-- 自定义 -->
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.startup.start.tab.css" >
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.startup.box.css" >
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.search.result.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.util.js"></script>
+	<script>
+		var 最多设置12条常用流程 = "<I18N#最多设置12条常用流程>";
+		var 提示 = "<I18N#提示>";
+		var 确定从常用流程中移除吗 = "<I18N#确定从常用流程中移除吗>";
+		var 流程说明 = "<I18N#流程说明>";
+		var 正在加载 = "<I18N#正在加载>";
+	</script>
+	<script type="text/javascript">
+		var sid = "<#sid>";
+		var uid = "<#uid>";
+	</script>
+</head>
+<body>
+<!--常用流程-->
+<div class="commonPanel">
+	<div class="awsui-panel awsui-size-full	 awsui-panel-docked awsui-panel-docked-left">
+		<div class="awsui-panel-header">
+			<span class="awsui-panel-header-title awsui-ellipsis header_title"><I18N#流程></span>
+		</div>
+		<div id="searchProcessDataContainer" class="awsui-panel-body"></div>
+	</div>
+</div>
+
+<!--分组-->
+<div class="allPanel" style="padding-top:10px;">
+	<div class="awsui-panel awsui-size-full	 awsui-panel-docked awsui-panel-docked-left">
+		<div class="awsui-panel-header">
+			<span class="awsui-panel-header-title awsui-ellipsis header_title"><I18N#分类></span>
+		</div>
+		<div id="searchGroupDataContainer" class="awsui-panel-body"></div>
+	</div>
+</div>
+<!---->
+<div id="nofavorite_content" style="height:500px;">
+	<div class="awsui-message-page">
+		<div class="content">
+			<span class="icon" message-type="no_data"></span>
+			<span class="title"><I18N#暂无搜索记录></span>
+		</div>
+	</div>
+</div>
+<div id="start_page_searchResult" style="display:none;"><#searchResult></div>
+</body>
+</html>

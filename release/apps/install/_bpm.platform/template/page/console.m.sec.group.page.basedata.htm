@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>基本数据</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.page.basedata.js"></script>
+
+<script type="text/javascript">
+var isSystem = <#isSystem>;
+var categorys = <#categorySoures>;
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class='awsui-toolbar fixed' style="position:fixed;">
+		<button id="btnSave" type="button" class="awsui-btn" style="display:<#isManagerDisplay>;margin-right:10px;">保存</button>
+	</div>
+	<table class="awsui-ux">
+		<tr>
+			<td width="30%" valign="top">
+				<img src='../apps/_bpm.platform/img/model/console.m.sec.group.page.basedata.jpg'>
+			</td>
+			<td  valign="top" >
+				<table class="awsui-ux" >
+					<tr>
+						<td class="awsui-ux-title">权限组名称</td>
+						<td><span class="required"><#groupName></span></td>
+					</tr>
+					<tr>
+						<td class="awsui-ux-title">所属分类</td>
+						<td><span class="required"><#categoryName></span></td>
+					</tr>
+					<tr>
+						<td class="awsui-ux-title">说明</td>
+						<td><#groupDesc></td>
+					</tr>
+					<tr>
+						<td colspan="3">&nbsp;</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=groupId value='<#groupId>'>
+</form>
+</body>
+</html>

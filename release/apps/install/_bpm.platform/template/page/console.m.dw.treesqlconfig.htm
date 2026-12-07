@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 树节点SQL = "<I18N#树节点SQL>";
+			var 父字段名 = "<I18N#父字段名>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 节点显示内容 = "<I18N#节点显示内容>";
+			var 子字段名 = "<I18N#子字段名>";
+			var 取值字段 = "<I18N#取值字段>";
+			var 影响数据列表字段 = "<I18N#影响数据列表字段>";
+			var 源表字段 = "<I18N#源表字段>";
+			var 和 = "<I18N#和>";
+			var 长度不等 = "<I18N#长度不等>";
+			var 过滤事件 = "<I18N#过滤事件>";
+			var 格式不正确 = "<I18N#格式不正确>";
+			var 秒懂 = "<I18N#秒懂>";
+			var 勾选此选项后单击事件点击任何节点都会触发并提供layer参数 = "<I18N#勾选此选项后单击事件点击任何节点都会触发并提供layer参数>";
+		</script>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+        <!--语法高亮-->
+        <!--<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>-->
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <!--<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>-->
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.sqltreerules.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+        <script type="text/javascript">
+			var clickjs = '<#clickjs>';
+            var conditionArray = <#conditions>;
+        </script>
+        <style>
+            img {
+                vertical-align: top;
+            }
+        </style>
+    </head>
+    <body style="overflow-y: scroll;overflow-x:hidden;">
+        <form action="./w" method="post" name="frmMain" id="frmMain">
+            <div class="awsui-toolbar fixed" style="z-index: 889">
+                <button  id="right" class="button green" type="button"  onClick="saveSqlTree();">
+                    <I18N#保存>
+                </button>
+            </div>
+            <table class="awsui-ux">
+                <tr>
+                    <td class="awsui-ux-title"><I18N#数据源></td>
+                    <td colspan="3" ><#datasource></td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title" style="vertical-align: initial;"><I18N#树节点SQL><br/><a class="readonlycls" href='#' onClick="sqlhelp()" style="font-size:12px;float: right;margin-top:4px"><img src=../commons/js/jquery/themes/default/ui/images/help_dw.png border=0><I18N#示例></a></td>
+                    <td colspan="3" ><span class="required"><textarea name="AWS_COMBOX_SQLSELECT" id="AWS_COMBOX_SQLSELECT" class="awsui-textarea awsui-at"><#rootsql></textarea></span></td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#父字段名>(<I18N#唯一值>)</td>
+                    <td><span class="required">
+                        <input type="text" class ='awsui-textbox' id="did" name="did" value="<#did>"/>
+                    </span></td>
+                    <td class="awsui-ux-title"><I18N#节点显示内容></td>
+                    <td><span class="required">
+                        <input type="text" class ='awsui-textbox' name="AWS_COMBOX_SQLSHOW" id="AWS_COMBOX_SQLSHOW"  value="<#showtext>"/>
+                    </span></td>
+
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#子字段名>(<I18N#值可重复>)</td>
+                    <td  ><span class="required">
+                        <input type="text" class ='awsui-textbox' name="pid" id='pid' value='<#pid>'/>
+                    </span></td>
+                    <td class="awsui-ux-title"><I18N#取值字段></td>
+                    <td><span class="required">
+                        <input name="dataField"  id ="dataField" type="text" value="<#dataField>" class ='awsui-textbox' />
+                    </span></td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title" ><I18N#影响数据列表字段></td>
+                    <td colspan=""><span class="required">
+                        <input name="conditioncolumn"  id ="conditioncolumn" type="text" value="<#conditioncolumn>" class ='awsui-textbox'/>
+                    </span></td>
+                    <td class="awsui-ux-title"><!-- <I18N#事件加强><a href='#' onClick="eventStrengthenInfo()" style="font-size:12px;float: right;margin-top:4px"><img src=../commons/js/jquery/themes/default/ui/images/help_dw.png border=0></a> --></td>
+                    <td >
+						<div style = "display: none;">
+                        <input name="eventStrengthen"  id ="eventStrengthen" type="checkbox"  checked="checked" <#eventStrengthen> class ='awsui-checkbox' /></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#节点图标></td>
+                    <td>
+                    <input name="iconCls" id = "iconCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#节点文本样式></td>
+                    <td>
+                    <input name="cls" id = "cls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#节点展开图标></td>
+                    <td>
+                    <input name="iconOpenCls" id = "iconOpenCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#节点关闭图标></td>
+                    <td>
+                    <input name="iconCloseCls" id = "iconCloseCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#子节点图标></td>
+                    <td>
+                    <input name="iconChildCls" id = "iconChildCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#子节点文本样式></td>
+                    <td>
+                    <input name="childrencls" id = "childrencls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#单击事件></td>
+                    <td colspan="3">
+                    <input type="text" class ='awsui-textbox'  name="treeclick" id='treeclick' value="<#click>"  placeholder="testCall()"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#单击事件调用></td>
+                    <td colspan="3">
+                        <div id="javaScriptArea" class="javaScriptArea">
+                            <div class="leftDiv">
+                            <textarea   id="clickjs"  placeholder="<I18N#返回false不触发查询方法>。<br><I18N#示例>:<br>function testCall(){<br>&nbsp;&nbsp;&nbsp;&nbsp;$.simpleAlert('<I18N#点击树节点>'+item.name,'info',2000);<br>&nbsp;&nbsp;&nbsp;&nbsp;return true;<br>}"><#clickjs></textarea>
+                        </div>
+                    </div></td>
+                </tr>
+                <!--
+                <tr>
+                <td class="awsui-ux-title">javascript<I18N#双击事件></td>
+                <td colspan="3">
+                <input name="dbclick" onFocus="emptydbStrAndCss();" onBlur="addStrdbAndCss();" id = "dbclick" type="text" value="<#dbclick>"  class ='awsui-textbox'  style="<#dbstyle>" />
+                </td>
+                </tr>
+                <tr>
+                <td class="awsui-ux-title">javascript<I18N#双击事件调用></td>
+                <td colspan="3">					<textarea class="awsui-textarea" style="<#dbclickstyle>"  onfocus="emptyStrdbEvnetAndCss();" onBlur="addStrEvnetdbAndCss();"  id='dbclickjs' name='dbclickjs' ><#dbclickjs></textarea></td>
+                </tr>
+                -->
+                <tr>
+                    <td class="awsui-ux-title"><I18N#过滤事件></td>
+                    <td colspan="3">
+                    <input name="treefilter" id = "treefilter" type="text" value="<#treefilter>"  class ='awsui-textbox' onBlur="checkClassName(this.value);"/>
+                    </td>
+                </tr>
+                <tr id="showInfo">
+                    <td></td>
+                    <td colspan="3"><a class="readonlycls" class="readonlycls" href="#" onclick="showUseInfo()" style="font-size:12px;float: left;margin-top:1px"><img src="../commons/js/jquery/themes/default/ui/images/help_dw.png" border="0"><I18N#示例></a></br>
+                </tr>
+            </table>
+            <input type=hidden name=cmd value="">
+            <input type=hidden name=id value='<#id>'>
+            <input type=hidden name=sid id="sid" value='<#sid>'>
+            <input type=hidden name=needDisplay value='<#needDisplay>'>
+            <input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+            <input type=hidden name=processGroupName id=processGroupName value='test'/>
+            <input type=hidden name=scope id=scope value='<#scope>'/>
+            <input type=hidden name=conditions id=conditions value=""/>
+            <input type=hidden name=cid id=cid value='0'/>
+            <input type=hidden name=ordex id=ordex value='<#orderindex>'/>
+            <input type=hidden name=containid id=containid value='<#ccid>'/>
+            <input type=hidden name=className id=className />
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+        <script>
+         var showInfo = [{
+            category: "<I18N#基本方法>",
+            items: [{
+				name: "<I18N#弹出信息>",
+				base: "setTimeout(function(){$.simpleAlert('<I18N#提示信息内容>','info',2000);},1);",
+				title: "$.simpleAlert(messageInfo,msgType,timeNumber,callback)<br><I18N#功能>：<br><I18N#此方法会弹出一个提示框>。<br><I18N#参数>：<br>messageInfo：<I18N#信息内容><br>msgType：<I18N#类型>（info，warning，error）<br>temeNumber：<I18N#持续时间>（<I18N#毫秒>）<br>callback：<I18N#窗口关闭后的回调函数><br><font color=red><I18N#备注视图加载后JavaScript事件需加入延迟显示></font>"
+			}]
+        },
+        {
+            category: "<I18N#示例>",
+            items: [{
+                    name: "<I18N#查询组和标题数据>",
+                    base: "function  testtree(){\n   if(type == 'other'){\n     //<I18N#子节点无特殊需求可以直接返回>\n     return true;\n   }\n   var array = new Array();//<I18N#条件组织多个>\n   //<I18N#默认数据>\n   var field =  item.conditioncolumn;\n   var Compare = '=';\n   var valtype = '文本';\n   var value = item.value;\n   if(type == '1'){ \n   //<I18N#root节点root节点是组名称一个组可能有多个事件配置多个事件加强以第一个为准>\n     field = 'NAME';//<I18N#需要指出新的条件>\n   }\n   if(type == '2'){\n     //<I18N#如果需要查询必须写查询方法>，<I18N#此节点是标题名称>\n     //<I18N#此处无特殊需求可以不做处理>\n   }\n   array.push({\n      'Relationship' : '',\n      'Field' : field,\n      'Type' : valtype,\n      'Compare' : Compare,\n      'ConditionValue' : value,\n      'orderIndex' : 0\n    });\n   doSearch({qk:array},null,true);\n   return false;\n}",
+                    title: "<I18N#事件示例>"
+                }]
+        }]
+        </script>
+    </body>
+</html>

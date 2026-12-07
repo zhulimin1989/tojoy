@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 保存成功 = "<I18N#保存成功>";
+		</script>
+        <title><I18N#条件查询布局配置></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.searcher.layout.js"></script>
+        <style>
+            .showInfo{
+                    vertical-align: top;
+                    margin-top: 2px;
+            }
+        </style>
+    </head>
+    <body >
+        <form action="./w" method="post" name="frmMain">
+            <table style="border:0px;width:100%;" class="awsui-ux">
+                <tbody>
+                    <tr>
+                        <td style="width : 183px"><I18N#自动查询></td>
+                        <td>
+                            <input <#autoSearch>  class="awsui-checkbox" type="checkbox" id="autoSearch" name="autoSearch"/>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><I18N#条件查询展示></td>
+                        <td >
+							<input type="radio" class="awsui-radio" checked=checked onclick="isSetCascade('1');return false;" name="layoutType" id="chk1" value="tile"/>
+							<label class="label" for="chk1"><I18N#平铺></label>
+                        <input type="radio" class="awsui-radio" onclick="isSetCascade('0');return false;" name="layoutType" id="chk0" value="list"/>
+                        <label class="label" for="chk0"><I18N#弹出列表></label></td>
+                    </tr>
+                 </tbody>
+                <tbody id="listSupport" style="display:none;">
+                    <tr>
+                        <td><I18N#范围查询文字样式>
+                            <img show="1.<I18N#在css文件中加入样式代码><br/>.dwQseacherSel .customName{<br/>&nbsp;&nbsp;&nbsp;width: auto;<br/>&nbsp;&nbsp;&nbsp;padding-left: 6px;<br/>&nbsp;&nbsp;&nbsp;padding-right: 4px;<br/> }<br/>2.<I18N#并通过引入外部资源中引入该文件><br/>3.<I18N#在此处填写>customName。" class="showInfo" src="../commons/js/jquery/themes/default/ui/images/help_dw.png" onclick="exampleFun(this,event)"></td>
+                        <td >
+                            <input type="text" style="width:180px" class="awsui-input" id="textCls" value="<#textCls>"/>
+                        </td>
+                    </tr>
+                </tbody>
+                <tbody id="keyboardSupport" style="display:none;">
+                    <tr>
+                        <td><I18N#列数></td>
+                        <td >
+                        <select type="text" style="width:192px;" id="tdGroup"  class="awsui-select"   >
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                         </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><I18N#条件区加载时></td>
+                        <td><input type="radio" <#open> name="tileOpen" class="awsui-radio" id="o_open"><label for="o_open">&nbsp;<I18N#展开></label>
+                            &nbsp;&nbsp;<input type="radio" <#hide> name="tileOpen" class="awsui-radio" id="o_close"><label for="o_close">&nbsp;<I18N#收起></label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td ><I18N#条件文字样式>
+                            <img show="1.<I18N#在css文件中加入样式代码><br/>.dwSenTdL .stext.customName1{<br/>&nbsp;&nbsp;&nbsp;color: red;<br/> }<br/>2.<I18N#并通过引入外部资源中引入该文件><br/>3.<I18N#在此处填写>customName1。" class="showInfo" src="../commons/js/jquery/themes/default/ui/images/help_dw.png" onclick="exampleFun(this,event)"></td>
+                        </td>
+                        <td>
+                            <input type="text" style="width:180px" class="awsui-input" id="dwLeftCls" value="<#dwLeftCls>">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><I18N#输入框样式>
+                            <img show="1.<I18N#在css文件中加入样式代码><br/>.dwSenTdL .inputDiv.customName2{<br/>&nbsp;&nbsp;&nbsp;/*<I18N#输入框容器样式>（<I18N#必写此样式>）*/<br/>&nbsp;&nbsp;&nbsp;<br/> }<br/> <br/>.dwSenTdL .inputDiv.customName2 input{<br/>&nbsp;&nbsp;&nbsp;/*<I18N#输入框样式>*/<br/>&nbsp;&nbsp;&nbsp;width : 100px;<br/> }<br/> <br/>.dwSenTdL .inputDiv.customName2 select{<br/>&nbsp;&nbsp;&nbsp;/*<I18N#选择框样式>*/<br/>&nbsp;&nbsp;&nbsp;width : 100px;<br/> }<br/>2.<I18N#并通过>[<I18N#引入外部资源>]<I18N#中引入该文件>。<br/>3.<I18N#在此处填写>customName2。" class="showInfo" src="../commons/js/jquery/themes/default/ui/images/help_dw.png" onclick="exampleFun(this,event)"></td>
+                        <td nowrap="nowrap" >
+                            <input type="text"  class="awsui-input" style="width:180px" id="dwRightCls" value="<#dwRightCls>">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <input type="hidden" id=layoutType  value="<#layoutType>"/>
+            <input type="hidden" id=tdGroup2  value="<#tdGroup>"/>
+        </form>
+    </body>
+</html>

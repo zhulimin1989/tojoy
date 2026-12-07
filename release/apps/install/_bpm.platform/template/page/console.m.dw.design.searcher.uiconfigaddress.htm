@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 请选择 = "<I18N#请选择>";
+			var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 回填字段不允许为空 = "<I18N#回填字段不允许为空>";
+			var 取值字段和回填字段必须相对应 = "<I18N#取值字段和回填字段必须相对应>";
+			var 取值字段非法叶子节点为用户时不允许包含群组信息 = "<I18N#取值字段非法叶子节点为用户时不允许包含群组信息>";
+			var 取值字段非法叶子节点为群组时不允许包含用户信息 = "<I18N#取值字段非法叶子节点为群组时不允许包含用户信息>";
+		</script>
+		<title>UI组件地址簿</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			//全局变量
+			var isDw = true;
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var fields=<#fields>;
+			var userFields=[{"id":"COMPANYNAME","text":"<I18N#单位名称>"},{"id":"COMPANYID","text":"<I18N#单位ID>"},{"id":"COMPANYNO","text":"<I18N#单位编码>"},{"id":"DEPTNAME","text":"<I18N#部门名称>"},{"id":"DEPTID","text":"<I18N#部门ID>"},{"id":"DEPTFULLPATHID","text":"<I18N#部门全路径ID>"},{"id":"DEPTFULLPATHNAME","text":"<I18N#部门全路径名称>"},{"id":"DEPTFULLPATHNAMEWITHCOMPNAY","text":"<I18N#部门全路径名称>(<I18N#含单位>)"},{"id":"DEPTNO","text":"<I18N#部门编码>"},{"id":"USERID","text":"<I18N#用户ID>"},{"id":"UID","text":"<I18N#用户帐号>"},{"id":"USERNAME","text":"<I18N#用户姓名>"},{"id":"USERNAMEALIAS","text":"<I18N#用户全名>"},{"id":"USERNO","text":"<I18N#员工代码>"},{"id":"ROLEID","text":"<I18N#角色ID>"},{"id":"POSITIONNAME","text":"<I18N#职位名称>"},{"id":"POSITIONNO","text":"<I18N#职位编码>"},{"id":"POSITIONLAYER","text":"<I18N#职位等级>"},{"id":"EMAIL","text":"<I18N#邮箱>"},{"id":"OFFICETEL","text":"<I18N#电话>"},{"id":"MOBILE","text":"<I18N#手机>"},{"id":"OFFICEFAX","text":"<I18N#传真>"},{"id":"EXT1","text":"<I18N#扩展标记1>"},{"id":"EXT2","text":"<I18N#扩展标记2>"},{"id":"EXT3","text":"<I18N#扩展标记3>"},{"id":"EXT4","text":"<I18N#扩展标记4>"},{"id":"EXT5","text":"<I18N#扩展标记5>"}];
+			var deptFields=[{"id":"COMPANYNAME","text":"<I18N#单位名称>"},{"id":"COMPANYID","text":"<I18N#单位ID>"},{"id":"COMPANYNO","text":"<I18N#单位编码>"},{"id":"DEPTNAME","text":"<I18N#部门名称>"},{"id":"DEPTID","text":"<I18N#部门ID>"},{"id":"DEPTFULLPATHID","text":"<I18N#部门全路径ID>"},{"id":"DEPTFULLPATHNAME","text":"<I18N#部门全路径名称>"},{"id":"DEPTNO","text":"<I18N#部门编码>"},{"id":"DEPTZONE","text":"<I18N#区域划分>"},{"id":"EXT1","text":"<I18N#扩展标记A>"},{"id":"EXT2","text":"<I18N#扩展标记B>"},{"id":"EXT3","text":"<I18N#扩展标记C>"},{"id":"EXT4","text":"<I18N#扩展标记D>"},{"id":"EXT5","text":"<I18N#扩展标记E>"}];
+			var companySource=[{"label":"<I18N#北京炎黄盈动科技发展有限责任公司>","value":"8911e732-b42a-4556-853f-ad32761bcbee"},{"label":"fsdwwffffff","value":"c982ddf3-3ca5-4e43-92cb-43a5be9fda01"},{"label":"<I18N#虚拟单位>（<I18N#虚拟单位>）","value":"91438b67-9d0c-4428-80b9-4378bb0740b3"}];
+			var companySource =[{}];
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/address/css/console.m.ui.design.dict.address.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/address/js/console.m.ui.design.dict.address.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script>
+			sourceFieldOptions.multiple = false;
+			sourceFieldOptions.selectListHeight = 120;
+			//sourceFieldValue = $("#sourceField").combobox(sourceFieldOptions);
+			deptSourceFieldOptions.multiple = false;
+			deptSourceFieldOptions.selectListHeight = 120;
+			//deptSourceFieldValue = $("#deptSourceField").combobox(deptSourceFieldOptions);
+			function getAddressConfig(){
+			    if($("#mode1:checked").length > 0){
+					if($("#addressType1:checked").length > 0){
+					    	if($("#sourceField").val() == ""){
+								return "{\"error\":\"<I18N#取值字段不能为空>\"}"
+				    		}
+					}
+			    }
+			    if($("#addressType0:checked").length > 0){
+			    	if($("#deptSourceField").val() == ""){
+						return "{\"error\":\"<I18N#取值字段不能为空>\"}"
+	    			}
+				}
+			    return  UIConfig.getConfigJson();
+			}
+			$(function(){
+				$("#targetField").val("not");
+				$("#deptTargetField").val("not");
+			})
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+		<script>
+			$(function(){
+				$("#sourceField").prev().css("width",$("#sourceField").width()-17);
+				$("#targetField").prev().css("width",$("#targetField").width()-17);
+			});
+		</script>
+	</head>
+	<body style="overflow: ;">
+		<form id='frmMain' name='frmMain'>
+			<table id="init" style="width:100%;" border="0" cellpadding="0" cellspacing="0" class="awsui-ux">
+				<tbody>
+					<tr style="display:none;">
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;'><I18N#地址簿类型></td>
+						<td style="width: 82%;">
+						<input onclick="UIConfig.isSetCascade('user');" type="radio" class="awsui-radio" checked="checked"  name="addressType" id="addressType1" value="user">
+						<label class="awsui-radio-label" for="addressType1"><I18N#人员地址簿></label>
+						<input onclick="UIConfig.isSetCascade('dept');" type="radio" class="awsui-radio"   name="addressType" id="addressType0" value="dept">
+						<label class="awsui-radio-label" for="addressType0"><I18N#部门地址簿></label>
+							<div id="addressFastSearch"><input class="awsui-checkbox" id="islivesearch" name="islivesearch" checked value="islivesearch" type="checkbox">
+								<label class="awsui-checkbox-label" for="islivesearch">
+									<I18N#支持快速搜索>
+								</label>
+							</div>
+						</td>
+					</tr>
+					<tr id='userAdress'>
+						<td ><I18N#模式></td>
+						<td >
+						<input onclick="UIConfig.isSetCascadeType('userCommon');" type="radio" class="awsui-radio" checked="checked" name="mode" id="mode0" value="normal">
+						<label class="awsui-radio-label" for="mode0"><I18N#普通模式>&nbsp;&nbsp;&nbsp;</label>
+						<input  onclick="UIConfig.isSetCascadeType('userAdvanced');" type="radio" class="awsui-radio"    name="mode" id="mode1" value="advanced" >
+						<label class="awsui-radio-label" for="mode1"><I18N#高级模式></label></td>
+					</tr>
+					<tr id='userAdvancedLeaf'>
+						<td ><I18N#叶子节点类型></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="leafType" id="leafType0" value="user">
+						<label class="awsui-radio-label" for="leafType0"><I18N#用户>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="leafType" id="leafType1" value="dept" >
+						<label class="awsui-radio-label" for="leafType1"><I18N#部门></label></td>
+					</tr>
+					<tr id='userAdvancedRange'>
+						<td ><I18N#分类方式></td>
+						<td >
+						<input type="checkbox" class="awsui-checkbox" checked="checked" name="department" id="department" value="department">
+						<label  for="department">&nbsp;&nbsp;<I18N#组织>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" name="position" id="position" value="position" >
+						<label for="position">&nbsp;&nbsp;<I18N#岗位>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" name="role" id="role" value="role" >
+						<label for="role">&nbsp;&nbsp;<I18N#角色>&nbsp;&nbsp;&nbsp;</label>
+						<input  type="checkbox" class="awsui-checkbox" checked="checked" name="team" id="team" value="team">
+						<label for="team">&nbsp;&nbsp;<I18N#群组>&nbsp;&nbsp;&nbsp;</label></td>
+					</tr>
+					<tr id='userAdvancedMap'>
+						<td ><I18N#兼任></td>
+						<td >
+						<input type="checkbox" class="awsui-checkbox"  name="isDisplayMap" id="isDisplayMap" value="true">
+						<label  for="isDisplayMap">&nbsp;&nbsp;<I18N#显示>&nbsp;&nbsp;&nbsp;</label>
+						<!--<input  type="checkbox" class="awsui-checkbox"       name="isDisplayOtherMap" id="isDisplayOtherMap" value="true" >
+						<label for="isDisplayOtherMap">&nbsp;&nbsp;<I18N#显示其他单位兼职>&nbsp;&nbsp;&nbsp;</label></td>-->
+					</tr>
+					<tr id='userMap'>
+						<td ><I18N#兼任回填格式></td>
+						<td >
+							<input type="checkbox" class="awsui-checkbox" name="isMapFormat" id="isMapFormat" value="true">
+							<label for="isMapFormat">&nbsp;&nbsp;<I18N#含身份信息>&nbsp;&nbsp;&nbsp;</label>
+					</tr>
+					<tr id='userAdvancedChoice'>
+						<td ><I18N#选择模式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="choiceType" id="single" value="single">
+						<label class="awsui-radio-label" for="single"><I18N#单选>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="choiceType" id="multiple" value="multiple" >
+						<label class="awsui-radio-label" for="multiple"><I18N#多选></label></td>
+					</tr>
+					<tr id="userAdvancedSeparated" >
+						<td><I18N#分隔符></td>
+						<td>
+							<input type="radio" name="delimiter" id='delimiter0' class="awsui-radio" value=' ' checked>
+							<label class="awsui-radio-label" for="delimiter0"><I18N#空格></label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+							<input type="radio" name="delimiter"  id='delimiter1' class="awsui-radio" value=','>
+							<label class="awsui-radio-label" for="delimiter1"><I18N#逗号></label>&nbsp;&nbsp; </td>
+					</tr>
+					<!--<tr id='userAdvancedItemDisplay'>
+						<td ><I18N#选项显示规则></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="itemDisplayType" id="all" value="all">
+						<label class="awsui-radio-label" for="all"><I18N#显示全部信息>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="itemDisplayType" id="name" value="name" >
+						<label class="awsui-radio-label" for="name"><I18N#仅显示用户名或者部门名></label></td>
+					</tr>-->
+					<tr id="userAdvancedSourceField">
+						<td style="width: 18%;padding-top: 5px;" valign="top" nowrap="nowrap"><I18N#取值字段></td>
+						<td style="width: 80%;white-space: normal;"><span class="">
+							<input name="sourceField" id="sourceField"  style="width:100%; " maximumSelectionLength="4"/>
+						</span><br/><b><I18N#注意当取值字段选择用户账号时前端运行时组件将会显示用户姓名但是查询条件使用用户账户查询></b></td>
+					</tr>
+					<tr id='userAdvancedFilter' >
+						<td ><I18N#过滤范围></td>
+						<td >
+						<table width="100%" border="0" cellpadding="0" cellspacing="0">
+							<tr>
+								<td style="width:20%"><I18N#根部门ID></td>
+								<td colspan="4" style="width: 80%;">
+								<input type="text" class='txt'  name="rootDetpId" title='<I18N#只显示指定的根部门及下级部门多个根部门用隔开>' id="rootDetpId" style="width:97%;">
+								</td>
+							</tr>
+							<tr>
+								<td style="width: 18%"><I18N#部门层级></td>
+								<td style="width: 6%"><I18N#从></td>
+								<td style="width: 35%">
+								<input type="text" class='txt' name="layerFrom" style="width:95%;" id="layerFrom" >
+								</td>
+								<td style="width: 6%">&nbsp;&nbsp;<I18N#到></td>
+								<td style="width: 35%">
+								<input  type="text"    class='txt'  style="width:93%;"  name="layerTo" id="layerTo" >
+								</td>
+							</tr>
+							<!--<tr>
+								<td ><I18N#根部门></td>
+								<td colspan="4"  >
+										<input type="checkbox" class="awsui-checkbox"    name="rootHide" id="rootHide" value="true">
+										<label  for="rootHide"><I18N#仅一个根部门时隐藏根部门></label>
+								</td>
+							</tr>-->
+							<tr>
+								<td colspan="5">
+									<input type="checkbox" class="awsui-checkbox" name="hideSubDeptAsCompany" id="hideSubDeptAsCompany" value="true">
+									<label for="hideSubDeptAsCompany"><I18N#隐藏><I18N#作为公司的子部门></label>
+									<img src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#在HR组织管理App中设立的部门级单位同步到平台组织机构中这些部门是否在地址簿中显示>"/>
+								</td>
+							</tr>
+						</table></td>
+					</tr>
+					<!--
+					<tr id="userAdvancedTargetField">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#回填字段></td>
+						<td style="width: 82%;"><span class="required">
+							<input type="text" class='txt' style="width:100%;"  name="targetField" id="targetField" value="" >
+						</span></td>
+					</tr>
+
+					<tr id='userAdvancedEvent'>
+						<td ><I18N#过滤事件></td>
+						<td >
+						<input type="text" class="awsui-input"  name="filterClass" id="filterClass" style="width:97.7%;" title='<I18N#自定义Java程序控制树节点的显示需实现接口>'>
+						</td>
+					</tr>
+					-->
+					<tr id="deptRange">
+						<td ><I18N#分类方式></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="range" id="all" value="all">
+						<label  for="all"><I18N#全部部门></label>
+						<input  type="radio" class="awsui-radio"    name="range" id="ownerDept" value="ownerDept" >
+						<label for="ownerDept"><I18N#操作者所在部门及兼任部门></label>
+						<input  type="radio" class="awsui-radio"    name="range" id="vDept" value="vDept" >
+						<label for="vDept"><I18N#操作者所在虚拟部门></label></td>
+					</tr>
+					<tr id="deptAdvancedSourceField" style="display:none;">
+						<td style="width: 18%;padding-top: 5px;" valign="top" nowrap="nowrap"><I18N#取值字段></td>
+						<td style="width: 82%;white-space: normal;"><span class="">
+							<input name="deptSourceField" style="width:100%;"  id="deptSourceField"/>
+						</span><br/><b><I18N#注意当取值字段选择部门ID时前端运行时组件将会显示部门名称但是查询条件使用部门ID查询></b></td>
+					</tr>
+					<!--
+					<tr id="deptAdvancedTargetField" style="display:none;">
+						<td style="width: 18%;" nowrap="nowrap"><I18N#回填字段></td>
+						<td style="width: 82%;"><span class="required">
+							<input type="text" class='txt' style="width:100%;"  name="deptTargetField" id="deptTargetField" value="" >
+						</span></td>
+					</tr><tr id="deptPath">
+						<td ><I18N#全路径></td>
+						<td >
+						<input type="radio" class="awsui-radio" checked="checked" name="isFullDeptPath" id="yes" value="true">
+						<label  for="yes"><I18N#是>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="isFullDeptPath" id="NO" value="false" >
+						<label for="NO"><I18N#否></label></td>
+					</tr> -->
+					<tr id='deptAdvancedChoice'>
+						<td ><I18N#选择模式></td>
+						<td >
+							<input type="radio" class="awsui-radio" checked="checked" name="deptChoiceType" id="deptSingle" value="deptSingle" checked>
+							<label class="awsui-radio-label" for="deptSingle"><I18N#单选></label>
+							<input  type="radio" class="awsui-radio" name="deptChoiceType" id="deptMultiple" value="deptMultiple" >
+							<label class="awsui-radio-label" for="deptMultiple"><I18N#多选></label></td>
+					</tr>
+				</tbody>
+			</table>
+			<div style= "display:none">
+				<input type="text" class='txt' style="width:100%;"  name="targetField" id="targetField" value="not" >
+				<input type="text" class='txt' style="width:100%;"  name="deptTargetField" id="deptTargetField" value="not" >
+			</div>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

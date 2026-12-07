@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+	version="3.0">
+	<display-name>AWS Web Config </display-name>
+	<listener>
+		<listener-class>com.actionsoft.webframework.listener.ContextDestroyListener</listener-class>
+	</listener>
+	<filter>
+		<filter-name>UTF8Encoding</filter-name>
+		<filter-class>com.actionsoft.webframework.filter.SetCharacterEncodingFilter</filter-class>
+		<async-supported>true</async-supported>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>UTF-8</param-value>
+		</init-param>
+	</filter>
+	<!-- 不启用隐藏sid，csrf攻击可能降低，默认隐藏 
+	<filter>
+		<filter-name>csrf</filter-name>
+		<filter-class>com.actionsoft.webframework.filter.CsrfFilter</filter-class>
+		<async-supported>true</async-supported>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>csrf</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping> 
+	-->
+
+	<filter>
+		<filter-name>xss</filter-name>
+		<filter-class>com.actionsoft.webframework.filter.XSSFilter</filter-class>
+		<async-supported>true</async-supported>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>xss</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>UTF8Encoding</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+	
+	
+	<!-- 
+	<filter>
+		<filter-name>CorsFilter</filter-name>
+		<filter-class>com.actionsoft.webframework.servlet.ActionsoftCorsFilter</filter-class>
+		<async-supported>true</async-supported> 
+		<init-param>
+			<param-name>cors.allowed.origins</param-name>
+			<param-value>*</param-value>
+		</init-param>
+		<init-param>
+			<param-name>cors.support.credentials</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>CorsFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping> 
+	-->
+	
+	<servlet>
+		<servlet-name>initalServlet</servlet-name>
+		<servlet-class>com.actionsoft.webframework.initial.InitalServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet>
+		<servlet-name>DispatcherUpFile</servlet-name>
+		<servlet-class>com.actionsoft.webframework.servlet.DispatcherUpFileServlet</servlet-class>
+		 
+			<init-param>
+				<param-name>maxSize</param-name>
+				<param-value>{"def":1024,"!form-ui-file-":200}</param-value>
+			</init-param>
+		 
+	</servlet>
+	<servlet>
+		<servlet-name>DispatcherDownFile</servlet-name>
+		<servlet-class>com.actionsoft.webframework.servlet.DispatcherDownFileServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>WebOfficeServer</servlet-name>
+		<servlet-class>com.actionsoft.webframework.servlet.OfficeServerServlet</servlet-class>
+	</servlet>
+	<servlet>
+		<servlet-name>EntDriverServlet</servlet-name>
+		<servlet-class>com.actionsoft.apps.mydriver.servlet.EntDriverServlet</servlet-class>
+	</servlet>
+	
+	<servlet>
+		<servlet-name>DispatcherDDAPI</servlet-name>
+		<jsp-file>/dd/dd.jsp</jsp-file>
+	</servlet>
+	
+		<servlet>
+		<servlet-name>DispatcherYIJINGAPI</servlet-name>
+		<jsp-file>/yijing/yijing.jsp</jsp-file>
+	</servlet>
+	
+	<servlet-mapping>
+		<servlet-name>DispatcherYIJINGAPI</servlet-name>
+		<url-pattern>/yijing</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>DispatcherDDAPI</servlet-name>
+		<url-pattern>/dd</url-pattern>
+	</servlet-mapping>
+	
+	<servlet-mapping>
+		<servlet-name>EntDriverServlet</servlet-name>
+		<url-pattern>/driver/*</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>WebOfficeServer</servlet-name>
+		<url-pattern>/r/officeServer</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>DispatcherDownFile</servlet-name>
+		<url-pattern>/r/df</url-pattern>
+	</servlet-mapping>
+	<servlet-mapping>
+		<servlet-name>DispatcherUpFile</servlet-name>
+		<url-pattern>/r/uf</url-pattern>
+	</servlet-mapping>
+	
+	<welcome-file-list>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+	</welcome-file-list>
+	<error-page>
+	<error-code>404</error-code>
+	<location>/notfound.jsp</location>
+	</error-page>	
+</web-app>

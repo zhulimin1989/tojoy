@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 动态列 = "<I18N#动态列>";
+			var 统计值 = "<I18N#统计值>";
+			var 居左 = "<I18N#居左>";
+			var 居中 = "<I18N#居中>";
+			var 居右 = "<I18N#居右>";
+			var 数据源不允许为空 = "<I18N#数据源不允许为空>";
+			var SQL语句补充不允许出现分号 = "<I18N#SQL语句补充不允许出现分号>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var SQL语句必须填写关键字和且要作为查询条件放在关键字后 = "<I18N#SQL语句必须填写关键字和且要作为查询条件放在关键字后>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 列名称 = "<I18N#列名称>";
+			var 列标题 = "<I18N#列标题>";
+			var 外观 = "<I18N#外观>";
+			var 对齐 = "<I18N#对齐>";
+			var 行合并 = "<I18N#行合并>";
+			var 是 = "<I18N#是>";
+			var 列行为 = "<I18N#列行为>";
+			var 修改 = "<I18N#修改>";
+			var 配置 = "<I18N#配置>";
+			var 显示规则 = "<I18N#显示规则>";
+			var 列状态 = "<I18N#列状态>";
+			var 数据类型 = "<I18N#数据类型>";
+			var 在此模型分类下匹配不到数据源信息或请检查该流程是否有任务节点绑定表单 = "<I18N#在此模型分类下匹配不到数据源信息或请检查该流程是否有任务节点绑定表单>";
+			var 提示 = "<I18N#提示>";
+			var 此数据列表已绑定该数据源注重置配置是否重新绑定 = "<I18N#此数据列表已绑定该数据源注重置配置是否重新绑定>";
+			var 获取数据源失败 = "<I18N#获取数据源失败>";
+			var 列宽 = "<I18N#列宽>";
+			var 字体大小 = "<I18N#字体大小>";
+			var 字体颜色 = "<I18N#字体颜色>";
+			var 背景色 = "<I18N#背景色>";
+			var SQL语句发生变化请切换列属性 = "<I18N#SQL语句发生变化请切换列属性>";
+			var 请至少配置一个普通列 = "<I18N#请至少配置一个普通列>";
+			var 表格总宽度必须为数字 = "<I18N#表格总宽度必须为数字>";
+			var 列属性的外观宽度单位出现百分比表格总宽度不允许为空 = "<I18N#列属性的外观宽度单位出现百分比表格总宽度不允许为空>";
+			var 统计值必须为数值类型 = "<I18N#统计值必须为数值类型>";
+			var 普通列不允许出现重复列 = "<I18N#普通列不允许出现重复列>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 确定要删除选定的行吗 = "<I18N#确定要删除选定的行吗>";
+			var 确定 = "<I18N#确定>";
+			var 清除 = "<I18N#清除>";
+			var 确定要清除该配置吗 = "<I18N#确定要清除该配置吗>";
+			var 取消 = "<I18N#取消>";
+			var 显示规则配置 = "<I18N#显示规则配置>";
+			var 不执行列锁 = "<I18N#不执行列锁>";
+			var 锁定前 = "<I18N#锁定前>";
+			var 列 = "<I18N#列>";
+			var 不合并 = "<I18N#不合并>";
+			var 合并前 = "<I18N#合并前>";
+			var 关闭 = "<I18N#关闭>";
+			var 新增行为 = "<I18N#新增行为>";
+			var 请选择要修改的行为 = "<I18N#请选择要修改的行为>";
+			var 修改成功 = "<I18N#修改成功>";
+			var 修改行为 = "<I18N#修改行为>";
+			var 请选择要删除的行为 = "<I18N#请选择要删除的行为>";
+			var 该行为属于系统内置不支持删除 = "<I18N#该行为属于系统内置不支持删除>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 该行为正在被使用是否删除 = "<I18N#该行为正在被使用是否删除>";
+			var 删除成功 = "<I18N#删除成功>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title><I18N#设计器></title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+		<script type="text/javascript">
+         	var dwType = <#dwType>;
+            var dwReportType = <#dwReportType>;
+			var columns = <#columns>; // grid所用字段
+			var fieldSource = <#fieldSource>; // 动态列列表内容
+			var color = '<#color>';
+         	var tableAlign = '<#tableAlign>';
+         	var scheme = '<#scheme>';
+			var subSum = '<#subSum>';
+			var crossSum = '<#crossSum>';
+         	var dataGridBehavior = <#dataGridBehavior>;
+			var dataGridBehaviorTarget = <#dataGridBehaviorTarget>;
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.report.cross.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.datagrid.fontconfig.js"></script>
+		<style>
+			.color {
+				width: 25px;
+				height: 25px;
+				margin: 2px 8px 2px 0px;
+				float: left;
+				cursor: pointer;
+			}
+			.color.select {
+				-webkit-box-shadow: 3px 3px 3px;  
+				-moz-box-shadow: 3px 3px 3px;  
+				box-shadow: 3px 3px 3px;  
+			}
+			.color:hover {
+				-webkit-box-shadow: 4px 4px 4px;  
+				-moz-box-shadow: 4px 4px 4px;  
+				box-shadow: 4px 4px 4px;  
+			}
+			.color.green {
+				background-color: #56B58F;
+			}
+			.color.green2 {
+				background-color: #64A970;
+			}
+			.color.blue {
+				background-color: #6CA4D3;
+			}
+			.color.orange {
+				background-color: #EC916B;
+			}
+			.color.gray {
+				background-color: #647286;
+			}
+			.treeBMCategory {
+			    background: url(../commons/img/model/category16.png) 0% 0% / 16px no-repeat !important;
+			}
+			.treeBMForm {
+				background-image: url("../commons/img/model/biz/form16.png") !important;
+				background-size: 16px !important;
+			}
+			svg.icon{
+			    width: 16px;
+			    height: 16px;
+			    fill: #818181;
+			}
+			svg.icon.icon-compose{    
+				margin-left: -1.5px;
+   				margin-right: 2.5px;
+			    width: 7px;
+			    height: 7px;
+		    	fill: #006bff;
+    		}
+    		.dlg-content{
+				padding-top: 0px !important;
+			}
+		</style>
+	</head>
+	<body>
+		<form action="./w" method="post" name="frmMain">
+			<div>
+				<div class="awsui-toolbar fixed" style="z-index: 10">
+                    <button id="saveBtn" class="button green" style="<#readonlyStyle>" type="button" ><I18N#保存></button>
+					<button  class="button" type="button"  style="float:right" value="<#dwViewId>" onclick="parent.previewDw($(this),true, event, true) "><I18N#移动预览></button>
+					<button  class="button" type="button" style="float:right" value="<#dwViewId>" onclick="parent.previewDw($(this),false, event, true) "><I18N#PC预览></button>
+					<button id="urlBtn" class="button" type="button" style="float:right"><I18N#URL外链></button>
+				</div>
+				<table class="awsui-ux">
+					<tr>
+					<td>
+						<fieldset>
+							<legend >
+								<input type="radio" name="dataSourceType"  <#boCheck> id="dataSourceTypeBO" class="awsui-radio" value="bo"/>
+								<label for="dataSourceTypeBO"><I18N#BO数据源></label>&nbsp;  
+                                <label >
+								    <input type="radio" name="dataSourceType"  <#sqlCheck>  id="dataSourceTypeSQL"  class="awsui-radio" value="sql"/>
+								    <label for="dataSourceTypeSQL"><I18N#SQL数据源></label>
+							     </label>
+							</legend>
+							<table class="awsui-ux" >
+								<tbody id="boParam" style="display:<#hideBo>">
+									<tr>
+										<td class="awsui-ux-title"><I18N#数据源></td>
+										<td>
+											<div id="ds_sql1" style="width: 100%;" class="required">
+												<input type="text" width="100%" class="awsui-input" id="formName" name="formName" value="<#formName>" readonly="readonly"/>
+												<input type="hidden" id="formId" name="formId" value="<#formId>"/>
+												<div style="display:none;">
+													<select id="dataBaseConn" style="width:100%;">
+														<#dataBaseConn>
+													</select>
+												</div>
+											</div>
+										</td>
+									</tr>
+									<tr >
+										<td class="awsui-ux-title"><I18N#SQL语句补充></td>
+										<td style="width: 1120px;">
+										    <textarea name='whereSqlTextArea' id='whereSqlTextArea' class='awsui-textarea awsui-at' style="height: 60px;"><#whereSqlTextArea></textarea>
+											<strong id="whereSqlTextAreaTip" style='color:#C2C2C2;text-decoration: none;display: none'><I18N#注意Where子句开头不用填写WHERE关键字></strong>
+										</td>
+									</tr>
+									<tr id="tr_sql1_1" style="display:<#boDisplayNone>" class="bo">
+										<td class="awsui-ux-title"><I18N#SQL语句参考></td>
+										<td style="white-space: normal" class="sqlReference"><#sqlReference_bo></td>
+									</tr>
+	                            </tbody>
+                                <tbody id="sqlParam"  style="display:<#hideSql>">
+									<tr>
+										<td class="awsui-ux-title"><I18N#数据源></td>
+										<td>
+												<#sqlDatasource>
+										</td>
+									</tr>
+									<tr >
+										<td class="awsui-ux-title"><I18N#SQL语句></td>
+										<td ><span class="required"><!--onclick="initSQL();" onchange='sqlDataSourceChanged=true;compareSQL();'-->
+										    <textarea name='sqlTextArea' style="height: 60px;" id='sqlTextArea'  class='awsui-textarea awsui-at'><#sqlTextArea></textarea>
+											<strong id="sqlTextAreaTip" style='color:#C2C2C2;text-decoration: none;display: none;'><I18N#填写SQL语句时必须包含关键字 WHERE和且要作为查询条件放在WHERE关键字后></strong>
+										    </span>
+										</td>
+									</tr>
+									<tr id="tr_sql1_1" class="sql">
+										<td class="awsui-ux-title"><I18N#SQL语句参考></td>
+										<td style="white-space: normal" class="sqlReference"><#sqlReference_sql></td>
+									</tr>
+								</tbody>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#表格属性>
+							</legend>
+							<table class="awsui-ux" id='tableProperty'>
+								<tr>
+									<td class="awsui-ux-title"><I18N#列锁>&nbsp;&nbsp;<img src="../commons/img/help_16.png" style="cursor: help;" awsui-qtip="<I18N#包含序号列动态列不执行列锁>"></td>
+									<td>
+									    <select style="width:200px;min-width: 98px" class="awsui-select" id="freezeCols" name="freezeCols"><#freezeCols></select>
+									</td>
+                                    <td class="awsui-ux-title"><I18N#配色方案></td>
+                                    <td>
+	                                    <div>
+		                                   	<div class="color green" value="green"></div>
+		                                    <div class="color green2" value="green2"></div>
+		                                    <div class="color blue" value="blue"></div>
+		                                    <div class="color orange" value="orange"></div>
+		                                    <div class="color gray" value="gray"></div>
+	                                    </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="awsui-ux-title"><I18N#行高度></td>
+                                    <td>
+	                                   <select id="scheme" style="width:200px;" class="awsui-select">
+											<option value="normal"><I18N#适中></option>
+											<option value="compact"><I18N#紧凑></option>
+										</select>
+                                    </td>
+                                    <td class="awsui-ux-title"><I18N#数据区域></td>
+                                    <td>
+	                                    <select id="tableAlign" style="width:200px;" class="awsui-select">
+											<option value="left"><I18N#居左></option>
+											<option value="center"><I18N#居中></option>
+										</select>
+                                    </td>
+                                </tr>
+								<tr>
+                                    <td class="awsui-ux-title"><I18N#统计></td>
+                                    <td>
+										<input type="checkbox" class="awsui-checkbox" type="checkbox" id="subSum">
+										<label for="subSum" title="<I18N#包含总计>"><I18N#小计></label>&nbsp;&nbsp;
+										<input type="checkbox" class="awsui-checkbox" type="checkbox" id="crossSum">
+										<label for="crossSum"><I18N#合计></label>
+                                    </td>
+                                    <td class="awsui-ux-title tableWidthTd" style="display: none;"><I18N#表格总宽度></td>
+                                    <td class="tableWidthTd" style="display: none;">
+                                    	<span class="required">
+                                    		<input id="tableWidth" type="text" style="width:170px;" title="<I18N#如果列属性里有宽度为百分比的则表格总宽度为必填>" class="awsui-input" value="<#tableWidth>"/>
+                                    	</span>
+                                    	px
+                                    </td>
+                                </tr>
+								<tr>
+									<td class="awsui-ux-title"><I18N#序号></td>
+									<td>
+										<input <#isShowNumberColChecked> class="awsui-checkbox" type="checkbox" id="isshownumbercol" name="isshownumbercol" />
+										<label for="isshownumbercol"><I18N#显示></label> &nbsp;&nbsp;
+									</td>
+								</tr>
+							</table>
+						</fieldset></td>
+					</tr>
+					<tr>
+						<td>
+						<fieldset>
+							<legend>
+								<I18N#列属性>
+								<img src="../commons/img/help_16.png" style="cursor: help;" awsui-qtip="<I18N#第一个普通列非动态列和统计值将会在表格执行合并>">
+							</legend>
+							<div id = "grid"></div>
+						</fieldset></td>
+					</tr>
+				</table>
+			</div>
+			<!-- 隐藏区域 -->
+			<#columnActionDialog>
+			<div id="dataSourceDialog" style="width:400px;height:480px;display:none;" title="<I18N#数据源>">
+				 <ul id="dataSourceTree" ></ul>
+			</div>
+			<#sid>
+			<input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+			<input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+			<input type="hidden" name="categoryName" id="categoryName" value="<#categoryName>"/>
+			<input type=hidden name=behaviorConfig id=behaviorConfig value='<#behaviorConfig>'/>
+		</form>
+		<svg style="display: none;">  
+			<symbol id="icon-compose" viewBox="0 0 20 20">
+				<title>compose</title>
+				<path d="M18.75 20h-17.5c-0.69 0-1.25-0.559-1.25-1.25v-17.5c0-0.691 0.56-1.25 1.25-1.25h12.5l-2.5 2.5h-8.75v15h15v-8.75l2.5-2.5v12.5c0 0.691-0.56 1.25-1.25 1.25zM5 15v-3.75l11.25-11.25h1.25l2.5 2.5v1.25l-11.25 11.25h-3.75zM10.625 10.625l6.875-6.875-1.25-1.25-6.875 6.875 1.25 1.25zM7.5 11.25l-1.25 1.25v1.25h1.25l1.25-1.25-1.25-1.25z"></path>
+			</symbol>
+		</svg>
+	</body>
+</html>

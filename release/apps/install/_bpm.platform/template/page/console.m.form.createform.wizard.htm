@@ -1,0 +1,388 @@
+<script>
+var items = <#wizardOptionJs> ;
+
+function Hashtable() {
+	this._hash = new Object();
+	this.add = function(key, value) {
+		if (typeof(key) != "undefined") {
+			if (this.contains(key) == false) {
+				this._hash[key] = typeof(value) == "undefined" ? null : value;
+				return true;
+			} else {
+				return false;
+			}
+		} else {
+			return false;
+		}
+	};
+	this.remove = function(key) {
+		delete this._hash[key];
+	};
+	this.count = function() {
+		var i = 0;
+		for (var k in this._hash) {
+			i++;
+		}
+		return i;
+	};
+	this.items = function(key) {
+		return this._hash[key];
+	};
+	this.contains = function(key) {
+		return typeof(this._hash[key]) != "undefined";
+	};
+	this.clear = function() {
+		for (var k in this._hash) {
+			delete this._hash[k];
+		}
+	};
+};
+
+var formTitles = "";
+var sessionId = "<#sessionId>";
+var reportId = "<#formDefId>";
+var metaDatas = <#BoTypeGroupSelect> ;
+var hashStepName = new Hashtable();
+
+	var 数据模型 = '<I18N#数据模型>';
+	var 类型 = '<I18N#类型>';
+	var 请选择实体模型 = '<I18N#请选择实体模型>';
+	var 提示 = "<I18N#提示>";
+var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+var 请选择要删除的数据模型 = "<I18N#请选择要删除的数据模型>";
+var 主表 = "<I18N#主表>";
+var 子表 = "<I18N#子表>";
+var 请设置主表数据模型 = "<I18N#请设置主表数据模型>";
+var 请先设置主表 = "<I18N#请先设置主表>";
+var 请选择数据模型 = "<I18N#请选择数据模型>";
+var 存储 = "<I18N#存储>";
+var 已经存在请重新选择 = "<I18N#已经存在请重新选择>";
+var 不存在请重新选择 = "<I18N#不存在请重新选择>";
+var 请填写表单链接地址 = "<I18N#请填写表单链接地址>";
+var 请填写手机表单链接地址 = "<I18N#请填写手机表单链接地址>";
+var 提示 = "<I18N#提示>";
+var 新增 = "<I18N#新增>";
+var 删除 = "<I18N#删除>";
+var 上传成功 = "<I18N#上传成功>";
+var 请上传电脑表单模板 = "<I18N#请上传电脑表单模板>";
+var 请上传平板表单模板 = "<I18N#请上传平板表单模板>";
+var 请上传手机表单模板 = "<I18N#请上传手机表单模板>";
+var 请选择表单模板 = "<I18N#请选择表单模板>";
+var 网络有问题请求失败 = "<I18N#网络有问题请求失败>";
+var 请选择电脑模板 = "<I18N#请选择电脑模板>";
+var 模型分类不允许为空 = "<I18N#模型分类不允许为空>";
+var 表单名称不允许包含 = "<I18N#表单名称不允许包含>";
+var 等字符 = "<I18N#等字符>";
+var 表单名称长度不能超过20个字符 = "<I18N#表单名称长度不能超过20个字符>";
+var 表单名称不允许为空 = "<I18N#表单名称不允许为空>";
+var 正在创建 = "<I18N#正在创建>";
+var 请选择设备 = "<I18N#请选择设备>";
+var 选择表格 = "<I18N#选择表格>";
+var 请先上传一个平板表单 = "<I18N#请先上传一个平板表单>";
+var 请先上传一个手机表单 = "<I18N#请先上传一个手机表单>";
+var 请先上传一个表单 = "<I18N#请先上传一个表单>";
+var 选择一个平板表单模板 = "<I18N#选择一个平板表单模板>";
+var 选择一个手机表单模板 = "<I18N#选择一个手机表单模板>";
+var 选择一个表单模板 = "<I18N#选择一个表单模板>";
+var 请选择模板 = "<I18N#请选择模板>";
+var 选择一个表单风格 = "<I18N#选择一个表单风格>";
+var 表单名称已存在请重新输入 = "<I18N#表单名称已存在请重新输入>";
+var 新建表单模型 = "<I18N#新建表单模型>";
+var 新建表单模型如采购申请单 = "<I18N#新建表单模型如采购申请单>";
+	var 请选择手机模板 = "<I18N#请选择手机模板>";
+var 请选择平板模板 = "<I18N#请选择平板模板>";
+var 外部数据源 = "<I18N#外部数据源>";
+</script>
+<style>
+.mechanism {
+	margin: 25px 0px;
+}
+.awsui-numberbox{
+	height:20px ;
+}
+.awsui-numberbox-arrow{
+	height: 24px;
+}
+.awsui-wizard-bottom span{
+	/*margin-top: 8px;*/
+}
+	.awsui-wizard-content-item{
+		height: 99%;
+	}
+	.apply .awsui-numberbox{
+		width: 22px !important;
+	}
+	#creatFormDialog #awsui-wizard{
+		overflow: hidden;
+		overflow-y: auto;
+	}
+</style>
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.form.designer.theme.list.css">
+<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.form.designer.wizard.css">
+<div id="creatFormDialog" style="display:none;width:804px;" title="<I18N#新建表单模型>">
+		<div class="modelTitle" style="padding-bottom: 5px;"><table><tr>
+			<td>
+				 <img  id='appIcon' class="titleImg" src=""/>
+				<div id="formIconBg" style="display:none;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+					<i id="formIconCode" class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"></i>
+				</div>
+			</td><td><span class="titleText" id='appNameSpan'></span></td></tr></table></div>
+		<div id="awsui-wizard" class="awsui-wizard">
+			<div class="awsui-wizard-content">
+				<div class="awsui-wizard-content-item">
+					<div <#class>>
+						<div  id='formTop'>
+							<table class="awsui-ux">
+								<colgroup>
+									<col width="15%"/>
+									<col width="30%"/>
+									<col width="10%"/>
+									<col width="15%"/>
+								</colgroup>
+								<tr>
+									<td class="awsui-ux-title"><I18N#表单名称></td>
+									<td colspan="3">
+										<span class='required'>
+											<input name="formName" type="text" placeholder="<I18N#新建表单模型如采购申请单>" class="awsui-input" style="width:  572px" id="formName" maxlength="100" >
+										</span>
+									</td>
+								</tr>
+								<tr>
+									<td class="awsui-ux-title"><span id='groupLabel'><I18N#模型分类></span></td>
+									<td>
+										<span class='required' id='groupNameSpan'>
+											<select id='groupName' style="width:288px"></select>
+										</span>
+									</td>
+									<td class="awsui-ux-title"><I18N#表单类型></td>
+									<td style="text-align: right;padding-right: 9px;">
+										<input class="awsui-checkbox" id="formURLType" type="checkbox" />
+										<label class="awsui-checkbox-label" for="formURLType"><I18N#链接表单></label>
+										<span class="awsui-iconfont" style="cursor:help;" title="<I18N#这类表单不提供数据源和字段绑定设计>">&#58921;</span>
+									</td>
+								</tr>
+							</table>
+						</div>
+						<div id="centerPanel" style='height: 145px;padding-left:16px'>
+							<div id="AWS_MetaData_Map_Grid">
+							</div>
+							<div id="TemplateWin"></div>
+						</div>
+					</div>
+				</div>
+				<div class="awsui-wizard-content-item" style="display:none;">
+					<div style="margin: 0px auto;">
+						<ul class="deviceList">
+							<!--PC-->
+							<li id='li_pc'>
+								<div class="deviceUnSelected" name='deviceItem' ty='pc'>
+									<div name='deviceImg' class="deviceImg">
+										<img src="../apps/_bpm.platform/img/model/form_designer/PC.png" />
+									</div>
+									<div name='selectIcon'></div>
+								</div>
+								<div name='deviceTitle' class="deviceTitle">
+									<div class="ntitle" style="width:60px;margin: 4px 0px 0px 44px;text-align: center"><I18N#电脑表单></div>
+								</div>
+							</li>
+							<!--Mobile-->
+							<li id='li_mobile'>
+								<div class="deviceUnSelected" name='deviceItem' ty='mobile'>
+									<div name='deviceImg' class="deviceImg">
+										<img src="../apps/_bpm.platform/img/model/form_designer/mobile.png" />
+									</div>
+									<div name='selectIcon'></div>
+								</div>
+								<div name='deviceTitle' class="deviceTitle">
+									<div class="ntitle" style="margin-top: 4px;"><I18N#移动表单></div>
+								</div>
+							</li>
+							<!--平板
+								<li id='li_tablet'>
+								<div name='deviceItem' ty='tablet' class="deviceUnSelected">
+									<div name='deviceImg' class="deviceImg">
+										<img  src="../apps/_bpm.platform/img/model/form_designer/tablet.png" />
+									</div>
+									<div name='selectIcon'></div>
+								</div>
+								<div name='deviceTitle' class="deviceTitle" >
+									<div class="ntitle">平板</div>
+								</div>
+								</li>-->
+						</ul>
+					</div>
+				</div>
+				<div id='createMethod' style="display:none;" class="awsui-wizard-content-item">
+					<div style="margin:10px;width:90px;" id='createMethodType'>
+						<br>
+						<div id='designer_div' class="mechanism">
+							<input type='radio' class="awsui-radio" name='mechanism' id='designerRadio' value='designer'>
+							<label class="awsui-radio-label" for="designerRadio"><I18N#空白模板></label>
+						</div>
+						<div id='bo_div' class="mechanism">
+							<input type='radio' class="awsui-radio" name='mechanism' id='bo' value="bo" checked="checked">
+							<label class="awsui-radio-label" for="bo"><I18N#自动生成></label>
+						</div>
+						<div id='upLoadhtml_div' class="awsui-radio" class="mechanism">
+							<input type='radio' name='mechanism' id='upLoadhtmlRadio' value="upLoadhtml">
+							<label class="awsui-radio-label" for="upLoadhtmlRadio"><I18N#上传表单></label>
+						</div>
+						<div id='template_div' class="mechanism">
+							<input type='radio' class="awsui-radio" id='templateRadio' name='mechanism' value='template'>
+							<label class="awsui-radio-label" for="templateRadio"><I18N#共享表单></label>
+						</div>
+					</div>
+					<div id="createMethodSetting" style="margin:0px;width:680px;height:100%;position: absolute;top:0px;right: 0px;overflow: hidden;overflow-y: auto;">
+						<!--空白表单时布局选择-->
+						<div id='formLayout' style="display: none;">
+							<ul class="formLayoutList">
+								<li>
+									<div class="formLayoutUnSelected" name="layoutItem">
+										<div name="formLayoutImg" class="layoutImg formLayoutUnSelected">
+											<img src="../apps/_bpm.platform/img/model/form_designer/PC.png">
+										</div>
+										<div name="layoutSelectIcon" id='columnTwoTable' layoutType="columnN"></div>
+									</div>
+									<div name="layoutTitleDiv" class="layoutTitleDiv">
+										<div class="layoutTitle" style='width: 154px;margin: 0px;'>
+											<select id='row'>
+												<option value="1">1</option>
+												<option value="2">2</option>
+												<option value="3">3</option>
+												<option value="4">4</option>
+												<option value="5">5</option>
+											</select><I18N#行>
+											<select id='column'>
+												<option value="1">1</option>
+												<option value="2">2</option>
+												<option value="3">3</option>
+												<option value="4">4</option>
+											</select><I18N#列>
+										</div>
+									</div>
+								</li>
+								<!--分组容器-->
+								<li>
+									<div class="formLayoutUnSelected" name="layoutItem">
+										<div name="formLayoutImg" class="layoutImg formLayoutUnSelected">
+											<img src="../apps/_bpm.platform/img/model/form_designer/PC.png">
+										</div>
+										<div name="layoutSelectIcon" id='groupTable' layoutType="group"></div>
+									</div>
+									<div name="layoutTitleDiv" class="layoutTitleDiv">
+										<div class="layoutTitle"><I18N#分组容器></div>
+									</div>
+								</li>
+							</ul>
+
+						</div>
+						<!--风格显示部分-->
+						<div id='themes' class="themesList">
+						</div>
+						<!--上传表单部分-->
+						<div id='uploadForm' style='display: none;'>
+							<div class="uploadContent" id='pcUpload'>
+								<img src="../apps/_bpm.platform/img/model/form_designer/upload.gif" />
+								<br>
+								<br>
+								<br>
+								<div class="uploadButton">
+									<label id='fileUpload' class="button blue" for="upload" client='pc' style="width: 54px"><I18N#电脑表单></label>
+									<input type="button" id="upload" style="display :none;position:absolute;" />
+									<span id='pcUploadFileName' class="uploadInfo"></span>
+								</div>
+							</div>
+							<div class="uploadContent" id="mobileUpload">
+								<img src="../apps/_bpm.platform/img/model/form_designer/upload.gif" />
+								<br>
+								<br>
+								<br>
+								<div class="uploadButton">
+									<label id='mobileFileUpload' style='width:74px;' class="button blue" for="uploadMobile" client='mobile'><I18N#手机表单></label>
+									<input type="button" id="uploadMobile" style="display :none;position:absolute;" />
+									<span id='mobileUploadFileName' class="uploadInfo"></span>
+								</div>
+							</div>
+							<div class="uploadContent" id='tabletUpload'>
+								<img src="../apps/_bpm.platform/img/model/form_designer/upload.gif" />
+								<br>
+								<br>
+								<br>
+								<div class="uploadButton">
+									<label id='tabletFileUpload' class="button blue" for="uploadTablet" client='mobile'><I18N#平板表单></label>
+									<input type="button" id="uploadTablet" style="display :none;position:absolute;" />
+									<span id='tabletUploadFileName' class="uploadInfo"></span>
+								</div>
+							</div>
+						</div>
+						<!--平台模板部分-->
+						<div id='formTemplate' class="templateContent" style="display: none;">
+							<fieldset>
+								<legend>
+									<I18N#平台模板>
+								</legend>
+								<div class="templatesItems" style='height: 220px;'>
+									<div class="templateItem" ty='pcTemplateList'>
+										<img class="deviceIcon" src="../apps/_bpm.platform/img/model/form_designer/PC.png" />
+										<div>
+											<input type="text" id="pcFormTemplates" style="width:230px;" name='formTemplates' value="<I18N#请选择电脑模板>">
+										</div>
+									</div>
+									<div class="templateItem" ty='mobileTemplateList'>
+										<img class="deviceIcon" src="../apps/_bpm.platform/img/model/form_designer/mobile.png" />
+										<div>
+											<input type="text" id="mobileFormTemplates" style="width:230px;" name='formTemplates' value="<I18N#请选择手机模板>">
+										</div>
+									</div>
+									<div class="templateItem" ty='tabletTemplateList'>
+										<img class="deviceIcon" src="../apps/_bpm.platform/img/model/form_designer/tablet.png" />
+										<div>
+											<input type="text" id="tabletFormTemplates" style="width:230px;" name='formTemplates' value="<I18N#请选择平板模板>">
+										</div>
+									</div>
+								</div>
+							</fieldset>
+						</div>
+						<!--表单URL地址-->
+						<div id='URLForm_Div' style="display:none;">
+							<fieldset>
+								<legend>
+									<I18N#表单URL地址>
+								</legend>
+								<div class="templatesItems" style='height: 220px;'>
+									<div class="templateItem" ty='pcURLType'>
+										<img class="deviceIcon" src="../apps/_bpm.platform/img/model/form_designer/PC.png" />
+										<div>
+											<input type="text" id="pcURL" class="awsui-input" placeholder="<I18N#请输入URL地址支持AT公式>" style="width:630px;" name='pcURL'>
+										</div>
+									</div>
+									<div class="templateItem" ty='mobileURLType'>
+										<img class="deviceIcon" src="../apps/_bpm.platform/img/model/form_designer/mobile.png" />
+										<div>
+											<input type="text" id="mobileURL" class="awsui-input" placeholder="<I18N#请输入URL地址支持AT公式>" style="width:630px;" name='mobileURL'>
+										</div>
+									</div>
+								</div>
+							</fieldset>
+						</div>
+					</div>
+				</div>
+				<div style="display:none;" class="awsui-wizard-content-item">
+					<div style="margin:10px;">
+						<div>
+							<div class="finishContent">
+								<img style="margin:0 12px auto;" src="../apps/_bpm.platform/img/model/form_designer/wait.png" />
+								<div style="width: 217px;"><I18N#点击完成按钮完成表单创建></div>
+								<!--<div style="width: 217px;"><button onclick="saveNewForm();return false;">新建新设计器表单（别提BUG）</button></div>-->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+</div>
+<input type=hidden name=mapId value="">
+<input type=hidden name=metaDataId value='<#metaDataId>'>
+<script src="../commons/js/jquery/scripts/ui/aws.wizard.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.designer.formwizard.js"></script>

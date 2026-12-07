@@ -1,0 +1,911 @@
+@CHARSET "UTF-8";
+/*此css为当前风格的扩展css*/
+
+body {
+	font-size: 15px !important;
+	background-color: #fff !important;
+}
+
+.form-head-icon-zone mce-item-table {
+	border: 0;
+}
+
+#table_container td {
+	border: 0;
+}
+
+/*输入框隐藏*/
+.input_hidden {
+	border: 1px dashed #CCCCCC;
+}
+
+/*label样式*/
+label {
+	margin-top: 4px;
+	vertical-align: middle;
+	display: inline;
+	margin-right: 66px;
+	white-space: nowrap !important;
+	margin-right: 0px !important;
+}
+
+/*重写默认样式防止设计状态时 光标无法进入*/
+
+#aws-form-maintable {
+	border: 0;
+}
+
+table.awsui-ux {
+	padding: 0px;
+	border: 0;
+	width: 100%;
+	table-layout: fixed;
+	border-collapse: separate !important;
+}
+
+/*字段标题样式*/
+td.awsui-ux-title {
+	width: 31%;
+	height: 50px;
+	min-height: 50px;
+	padding-left: 12px;
+	border-bottom: 1px solid #EAEAEA !important;
+	font-weight: bold;
+	font-size: 15px;
+}
+
+td.awsui-ux-title.updown {
+	padding-right: 12px;
+}
+td.aws-form-ux-content {
+	width: 69%;
+	min-height: 50px;
+	padding-right: 12px;
+	border-bottom: 1px solid #EAEAEA !important;
+}
+
+.awsui-ux .required {
+	position: relative !important;
+	float: left;
+	width: 100%;
+}
+
+.awsui-ux .required:before {
+	top: 1px !important;
+	margin-top: 8px !important;
+}
+
+.awsui-ux .awsui-textbox, .awsui-ux .awsui-textarea, .awsui-ux .txt, .awsui-ux .awsui-pickadate, .awsui-ux .awsui-pickatime {
+	width: 98%;
+	min-width: 120px;
+}
+
+/**
+ *添加按钮样式
+ */
+.addbtn {
+	padding-left: 20px;
+	background: url("../../img/model/form_designer/ui/add.png") 0 2px no-repeat;
+	width: 130px;
+	height: 60px;
+	vertical-align: bottom;
+	margin-left: 5px;
+	line-height: 30px;
+	cursor: pointer;
+	font-size: 15px;
+}
+
+/**
+ *删除按钮样式
+ */
+.delbtn {
+	padding-left: 20px;
+	background: url("../../img/model/form_designer/ui/delete.png") 0 2px no-repeat;
+	width: 130px;
+	height: 60px;
+	vertical-align: bottom;
+	margin-left: -2px;
+	line-height: 30px;
+	cursor: pointer;
+	font-size: 15px;
+}
+
+/**
+ * 子表样式
+ */
+.subReport {
+	background: url("../../img/model/form_designer/ui/grid.png") no-repeat right;
+	border: 1px solid #ccc;
+	width: 92% !important;
+	height: 22px;
+	font-size: 14px;
+	margin-left: 12px;
+}
+
+/*重写平台默认样式*/
+table.awsui-ux {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: auto;
+	table-layout: fixed;
+	border-collapse: collapse;
+}
+
+/**
+ * 	源样式
+ */
+.sourceFocus {
+	border: 1px dashed black !important;
+
+}
+
+/**
+ * 	目标样式
+ */
+.targetFocus {
+	border: 1px dashed red !important;
+	background: #E0ECFF !important;
+}
+
+/**
+ * Tips 样式
+ */
+
+.tips {
+	background: #fff;
+	border: 1px solid #e5e5e5;
+	-webkit-box-shadow: 1px 1px 15px #DDD;
+	box-shadow: 1px 1px 15px #DDD;
+	margin: 10px;
+	overflow: auto;
+	width: 100%;
+	/*height: 200px;*/
+	background-color: #fff467;
+}
+
+.tips .tipsheader {
+	height: 20px;
+	margin: 10px;
+	font-size: 20px;
+	font-weight: bold;
+	color: #cc6600;
+}
+
+.tips .tipcontent {
+	margin: 10px;
+	max-width: 98%;
+}
+
+/**
+ * 使已经存在的ui显示
+ */
+.uiexist {
+	border: 1px solid #007FFF !important;
+
+}
+
+/**
+ * 背景块样式
+ */
+.bgBlock {
+	height: 100px;
+	width: 100%;
+	-moz-box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.44);
+	-webkit-box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.44);
+	box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.44);
+}
+
+/**
+ * 页签中的p标签样式
+ */
+.tabP {
+	padding: 0;
+	margin: 0;
+}
+
+/**
+ * AWS From CSS层次结构
+ * @hel
+ */
+
+/**
+ * 表单body
+ */
+
+/**
+ * 外部div容器 控制全局布局的宽度 高度等
+ */
+
+.aws-form-ux-container {
+	width: 100% !important;
+	background: #FFFFFF;
+	/*overflow-y: auto;
+	overflow-x: hidden;*/
+	margin: 0px auto !important;
+}
+
+/**
+ * 表单外部table
+ */
+.aws-form-ux-maintable {
+	width: 100%;
+}
+
+/**
+ * 表单标题背景样式
+ */
+.aws-form-ux-titlebg {
+
+}
+
+/**
+ * 表单标题样式
+ */
+.aws-form-ux-header {
+	color: #333333;
+	font-size: 24px !important;
+	font-weight: bold;
+	height: 50px;
+	text-align: center;
+}
+
+/**
+ * 表单主体内容区域
+ */
+.aws-form-ux-formcontent {
+	min-width: 100% !important;
+}
+
+/**
+ * 表单每个组件的label样式
+ */
+.aws-form-ux-label {
+	width: 116px;
+	white-space: normal;
+}
+
+/**
+ * 子表背景区域
+ */
+.aws-form-ux-gridbg {
+	background-color: #FFFFFF !important;
+}
+
+/**
+ * 子表样式
+ */
+.aws-form-ux-grid {
+	margin: 0px 0px 12px 0px;
+}
+
+/**
+ *表单底部区域样式
+ */
+.aws-form-ux-bottom {
+	padding-top: 0px;
+}
+
+/**************页签样式区域****************/
+
+/**
+ * 页签区域样式
+ */
+.aws-form-ux-tab {
+	border-bottom: 1px solid #DDD;
+	padding: 0px 10px;
+}
+
+/**
+ * 页签标题区域样式
+ */
+.aws-form-ux-tab a {
+	font-size: 14px;
+	margin: 0px 2px -1px 2px;
+	display: inline-block;
+	padding: 8px 12px;
+	border: 1px solid #ccc;
+	border-bottom-color: #DDD;
+	-webkit-border-radius: 4px 4px 0 0;
+	-moz-border-radius: 4px 4px 0 0;
+	border-radius: 4px 4px 0 0;
+	cursor: pointer;
+	/*/ / 样式 background-color: #f5f5f5;*/
+	background: -webkit-linear-gradient(top, #fefefe 0, #efefef 100%);
+	background: -moz-linear-gradient(top, #fefefe 0, #efefef 100%);
+	background: -o-linear-gradient(top, #fefefe 0, #efefef 100%);
+	background: linear-gradient(to bottom, #fefefe 0, #efefef 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr=#fefefe, endColorstr=#efefef, GradientType=0);
+}
+
+/**
+ * 页签标题区域鼠标放上样式
+ */
+.aws-form-ux-tab a:hover {
+	text-decoration: none;
+	background-color: #EEE;
+	color: #005580;
+}
+
+/**
+ * 页签激活时的样式
+ */
+.aws-form-ux-tab .active {
+	color: #555;
+	cursor: default;
+	background-color: white;
+	filter: none;
+	background: #fff;
+	border: 1px solid #DDD;
+	border-bottom-color: transparent;
+}
+
+/**
+ * 页签激活时鼠标放上的样式
+ */
+.aws-form-ux-tab .active:hover {
+	background-color: white;
+	color: #555;
+}
+
+/**
+ * 页签内容区域定义
+ */
+.aws-form-ux-tab-content {
+	height: auto;
+	width: 100%;
+	/*border: 1px solid #ddd;*/
+	border-top: 0px;
+}
+
+/**
+ *页签内容子项定义
+ */
+.aws-form-ux-tab-item {
+	padding: 20px;
+	overflow: auto;
+}
+
+/**************页签样式区域****************/
+
+/**************手风琴 样式区域**************/
+
+/**
+ * 手风琴外层容器样式
+ */
+.aws-form-ux-accordion-container {
+	width: 300px;
+	padding: 20px;
+	height: 100%;
+	float: left;
+}
+
+/**
+ *  手风琴样式
+ */
+.aws-form-ux-accordion {
+	border: 1px solid #ddd;
+	font-size: 13px;
+}
+
+/**
+ * 手风琴标题样式
+ */
+.aws-form-ux-accordion-title {
+
+}
+
+/**
+ * 手风琴内容区域
+ */
+.aws-form-ux-accordion-content {
+
+}
+
+/**
+ * 手风琴内容子项定义
+ */
+.aws-form-ux-accordion-item {
+	margin: 10px;
+}
+
+/**************手风琴 样式区域**************/
+
+/**************标题表格******************/
+.aws-form-ux-title-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+	padding: 0px;
+}
+
+/**
+ * fieldset
+ */
+.aws-form-ux-title-table-fieldset {
+	padding: 0;
+	margin: 0 !important;
+	border: 0;
+}
+
+/**
+ *	legend
+ */
+.aws-form-ux-title-table-legend {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 20px;
+	font-size: 19px;
+	line-height: inherit;
+	color: #333333;
+	border: 0;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+/**************标题表格******************/
+
+/**
+ * 1-4列 及简单表格样式
+ */
+
+table.aws-form-ux-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+.div.aws-form-ux-table {
+	border: 0;
+}
+
+.aws-form-ux-table {
+	padding: 10px 20px;
+}
+
+table.aws-form-ux-table > td {
+	padding-top: 4px;
+	padding-bottom: 4px;
+}
+
+.aws-form-ux-title {
+	width: 120px;
+	vertical-align: middle;
+	padding: 0px;
+	white-space: pre-wrap;
+	overflow: hidden; /*text-overflow: ellipsis;*/
+	text-align: left;
+	min-height: 27px;
+}
+
+td.aws-form-ux-title {
+	padding-left: 24px;
+}
+
+.aws-form-ux-table .required {
+	position: relative;
+}
+
+.aws-form-ux-table .required:before {
+	content: '*';
+	margin-top: 5px;
+	margin-left: -9px;
+	position: absolute;
+	color: #ff0000;
+}
+
+table.aws-form-ux-table fieldset {
+	margin: 6px 12px;
+}
+
+table.aws-form-ux-table legend {
+	margin: 0px 12px;
+}
+
+.aws-form-ux-table .awsui-checkbox-inner {
+	margin-left: 0px;
+	vertical-align: middle;
+}
+
+.aws-form-ux-table .awsui-radio-inner {
+	margin-left: 0;
+	vertical-align: middle;
+}
+
+.aws-form-ux-table .label {
+	vertical-align: middle;
+	padding-left: 10px;
+	padding-right: 20px;
+}
+
+.aws-form-ux-table {
+	border: 0;
+	width: 100%;
+	white-space: nowrap;
+	table-layout: fixed;
+}
+
+.aws-form-ux-title {
+    width: 149px;
+    margin-top: 4px;
+    margin-left: 20px;
+    padding-right: 10px;
+    vertical-align: middle;
+    font-family: Tahoma, Helvetica, Arial, "\5b8b\4f53", sans-serif !important;
+    font-size: 12px !important;
+    line-height: 25px;
+    white-space: normal;
+    padding-left: 24px;
+}
+
+/*图片标识 样式 start  zyj*/
+.jcrop-holder .preview-pane {
+	display: block;
+	position: absolute;
+	z-index: 2000;
+	top: 0;
+	right: -150px;
+	padding: 6px;
+	border: 1px rgba(0, 0, 0, .4) solid;
+	background-color: white;
+	-webkit-border-radius: 6px;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	-webkit-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	-moz-box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+	box-shadow: 1px 1px 5px 2px rgba(0, 0, 0, 0.2);
+}
+
+.preview-pane .preview-container {
+	width: 120px;
+	height: 120px;
+	overflow: hidden;
+}
+
+.button.gray {
+	background: #DDDDDD;
+	border: 1px solid #DDDDDD;
+	color: #666666;
+}
+
+/*图片标识 样式 end  zyj*/
+
+/*所有td样式*/
+td {
+	white-space: normal;
+	padding: 0px 0px;
+}
+
+.form-head-icon-zone {
+	border: 0px;
+}
+
+img[name='logoImg'] {
+	border: 1px solid #DDDDDD;
+	width: 90px;
+	height: 50px;
+}
+
+img[name='logoImg']:before {
+	content: "表单Logo,预览或运行时显示";
+	position: absolute;
+	font-size: 12px;
+	width: 90px;
+	line-height: 25px;
+}
+
+.form-hidden-field-content {
+	border: 3px dashed #777777;
+	width: 99%;
+	min-height: 100px;
+	padding-top: 20px;
+	position: relative;
+}
+
+.form-hidden-field-content:before {
+	content: "表单字段隐藏区域,预览或运行时隐藏";
+	position: absolute;
+	font-size: 13px;
+	top: 0;
+	text-align: center;
+	width: 100%;
+}
+
+/**
+ *	legend
+ */
+.out-container {
+	border: 1px solid #d5d5d5;
+}
+
+.aws-form-ux-title-table-legend {
+	display: block;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 20px;
+	font-size: 19px;
+	line-height: inherit;
+	color: #333333;
+	border: 0;
+	border-bottom: 1px solid #e5e5e5;
+	margin: 0px !important;
+	padding-left: 4px;
+}
+
+.aws-form-ux-title-table-fieldset p {
+	border: 1px dashed #e5e5e5;
+
+}
+
+.aws-form-ux-title-table-fieldset p:hover {
+	border-color: #bbb;
+}
+
+.aws-form-ux-title-table-fieldset p {
+	margin: 14px 4px;
+}
+
+.panelHighlight {
+	background-color: #edfeff !important;
+}
+
+.highTd {
+	border-left: 3px solid #3b9ff5 !important;
+}
+
+#hiddenList .hiddenitem {
+	margin-bottom: 20px;
+	height: 40px;
+}
+
+.focus-Hightlight {
+	background-color: #d1f7fb !important;
+}
+
+
+/*----分隔线样式---*/
+.segment-title {
+	font-size: 18px;
+}
+
+.segment-line-null {
+	border: 0px;
+}
+
+.segment-line-solid {
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.segment-line-dashed {
+	border-bottom: 1px dashed #e5e5e5;
+}
+
+.segment-line-solid-high {
+	border-bottom: 2px solid #e5e5e5;
+}
+
+.segmentLineTip .setting {
+	background: url("../../img/model/form_designer/rowactive.png") no-repeat 7px -430px;
+}
+
+.form-segmenting-line {
+	background-color: #f8f8f8;
+	padding-top: 17px;
+}
+
+.container_title {
+	padding-left: 10px;
+	font-size: 21px;
+	color: #169953;
+	font-weight: 700;
+	margin-bottom: 8px;
+
+}
+
+.shadow_panel {
+	box-shadow: 1px 1px 15px #ddd
+}
+
+/*头像区域*/
+.form-head-icon-zone.icon-container {
+	/*width: 80%;*/
+	background-color: #fff;
+	height: 87px;
+	border: 1px solid #e5e5e5;
+	margin: 4px;
+	-webkit-box-shadow: 1px 1px 5px #ddd;
+	box-shadow: 1px 1px 5px #ddd;
+	-moz-box-shadow: 1px 1px 5px #ddd;
+	filter: progid:DXImageTransform.Microsoft.Shadow(color='#ddd', Direction=100, Strength=5); /*for ie6,7,8*/
+}
+
+.form-head-icon-zone .left img {
+	width: 60px;
+	border-radius: 50%;
+	display: none;
+}
+
+.form-head-icon-zone.left {
+	background: url(../../img/model/form_designer/defaultbg.png) no-repeat;
+}
+
+.form-head-icon-zone .left {
+	float: left;
+	padding: 0;
+	margin: 15px 20px 0 27px;
+	width: 60px;
+	height: 60px;
+	border: 1px solid #ccc;
+
+	background-size: 60px;
+	border-radius: 50%;
+}
+
+.form-grid-mobile-separator {
+	height: 10px;
+	background-color: #f8f8f8;
+	margin: 0px 3px;
+	position: relative;
+	top: -2px;
+}
+
+.form-head-icon-zone .right {
+	float: left;
+	width: 64% !important;
+	height: 90px;
+}
+
+.form-head-icon-zone .right .time {
+	width: 100%;
+	color: #9e9e9e;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	font-size: 11px;
+	font-weight: 500 !important;
+	height: 20px;
+	line-height: 20px;
+}
+
+.form-head-icon-zone .right .name {
+	/*margin-top: 8px !important;*/
+	height: 25px !important;
+	font-size: 13px !important;
+	text-overflow: ellipsis;
+	font-weight: bold;
+	overflow: hidden;
+}
+
+.form-head-icon-zone .right .info {
+	height: 22px !important;
+	/*max-height: 45px;*/
+	width: 100%;
+	color: #9e9e9e;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	font-size: 11px !important;
+	padding-top: 2px;
+	font-weight: 500 !important;
+	display: none;
+	line-height: 22px;
+}
+
+.form-head-icon-zone.designer-show-info {
+	height: 22px !important;
+	/*max-height: 45px;*/
+	width: 100%;
+	color: #9e9e9e;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	font-size: 11px !important;
+	padding-top: 2px;
+	font-weight: 500 !important;
+}
+
+/*分隔线*/
+.segment-title {
+	font-size: 15px;
+	min-height: 24px !important;
+	padding-left: 10px;
+	background-color: #fff;
+	padding-top: 6px;
+
+}
+
+.segment-content {
+	min-height: 30px !important;
+	padding-left: 11px;
+	font-size: 11px;
+	font-weight: 400;
+	color: #bbb;
+	padding-top: 5px;
+	background-color: #fff;
+}
+
+.content_desc {
+	padding-left: 10px;
+	margin-bottom: 8px;
+}
+
+
+.content_desc p {
+	border: 0px;
+	margin: 0px;
+}
+
+#tinymce td.aws-form-ux-content {
+	height: 23px !important;
+	min-height: 23px !important;
+	font-size: 12px !important;
+}
+
+#tinymce td.awsui-ux-title {
+	height: 23px !important;
+	min-height: 23px !important;
+	font-size: 13px !important;
+}
+
+.aws-form-ux-gridbg input {
+	height: 37px !important;
+}
+
+/*f分隔样式*/
+.segmenttr {
+	height: 17px;
+	line-height: 17px !important;
+	background-color: #f8f8f8 !important;
+	width: 100%;
+}
+
+div.segmenttr {
+	height: 18px;
+}
+
+/*电子政务表单 antui表单必填*/
+label[flag=labelRequired]:after {
+	content: '*';
+	color: #FF003B;
+}
+
+/*Actionsoft标签*/
+.aws-form-ux-actionsoft {
+	color: transparent;
+	border: 1px solid #C2C2C2 !important;
+	width: 100%;
+	height: 30px;
+	position: relative;
+}
+
+.aws-form-ux-actionsoft:before {
+	content: "\7cfb\7edf\533a\57df\ff0c\8bf7\52ff\5220\9664 (System Area, Don't Delete!)"; /*系统区域，请勿删除*/
+	padding-left: 12px;
+	color: #C2C2C2;
+	font-size: 12px;
+	position: absolute;
+}
+
+/*时间轴*/
+.formDataHistory {
+	background-color: #fafafa;
+	margin: 6px;
+	box-shadow: 0 0 7px #b9bbbd;
+	text-align: center;
+}
+
+.formDataHistory .icon, .formDataHistory .btn {
+	text-align: center;
+}
+
+.formDataHistory > span.desc {
+	display: inline-block;
+	text-align: center;
+}
+
+.qrCodeDataLink {
+	border: 1px dashed #ffffff !important;
+}
+
+.qrCodeDataLink i {
+	color: #888888 !important;
+}

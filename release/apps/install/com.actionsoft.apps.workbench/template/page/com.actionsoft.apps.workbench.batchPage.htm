@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>
+            <I18N#我的工作台>
+                -<I18N#数据列表>
+        </title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <!-- JQuery -->
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script>
+			var 文件名 = "<I18N#文件名>";
+			var 大小 = "<I18N#大小>";
+			var 上传人 = "<I18N#上传人>";
+			var 上传时间 = "<I18N#上传时间>";
+			var 操作 = "<I18N#操作>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 对不起无可批量办理的任务 = "<I18N#对不起无可批量办理的任务>";
+			var 正在办理 = "<I18N#正在办理>";
+			var 办理成功 = "<I18N#办理成功>";
+			var 办理完成 = "<I18N#办理完成>";
+			var 批量处理完成 = "<I18N#批量处理完成>";
+			var 请选择审核菜单 = "<I18N#请选择审核菜单>";
+			var 意见留言 = "<I18N#意见留言>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 意见留言不允许超过 = "<I18N#意见留言不允许超过>";
+			var 字 = "<I18N#字>";
+			var 请为审核意见上传附件 = "<I18N#请为审核意见上传附件>";
+			var 请选择审批意见 = "<I18N#请选择审批意见>";
+			var 输入关键词模糊搜索 = "<I18N#输入关键词模糊搜索>";
+			var 关闭 = "<I18N#关闭>";
+		</script>
+        <!-- AWS UI -->
+        <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+        <link rel="stylesheet" type="text/css" href="../commons/css/instance-worklist-icons.css">
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.page.comment.css" />
+        <link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.workbench.css">
+        <link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.batchTask.css" />
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.batchHandle.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.form.page.comment.util.js"></script>
+		<script>
+			var year = "<I18N#年>";
+			var month = "<I18N#月>";
+			var day = "<I18N#日>";
+			var hour = "<I18N#时>";
+			var minute = "<I18N#分>";
+			var second = "<I18N#秒>";
+			var titleTrack = "<I18N#跟踪>";
+			var doTaskTitle = "<I18N#办理>";
+		</script>
+        <style>
+			.requiredAudit::before {
+				margin-top: 10px;
+			}
+        </style>
+    </head>
+    <body>
+        <div id="FormReturnZone" class="btoolbar">
+            <span id="returnButton" class="button" onclick="parent.parent.WorkbenchContentEvent.contentEvent.returnTaskListPage();"><span class="backbtn" style="background: url(../commons/img/back.png) no-repeat !important;"></span><I18N#返回> </span>
+            <span class="toolbarText title" ><I18N#批量处理任务></span>
+            <button class="button blue" type="button" onclick="saveComment()">
+                <I18N#办理>
+            </button>
+			<span style="display: inline-block;float:right;margin-right: 30px;">
+				<input class="awsui-checkbox" name="multypleTaskUser" id="multypleTaskUser" type="checkbox">
+				<label class="awsui-checkbox-label" for="multypleTaskUser"><I18N#复用任务办理人></label>
+			</span>
+        </div>
+        <div id="dataList">
+                <#list>
+          <input type="hidden" id="sid" name="sid" value="<#sid>"/>
+        </div>
+        <div id="dialog_toolbar_action"  style="width:0px;right: 0px;display:none;">
+            <div class="transactTitle">
+                <span><I18N#正在办理></span><button type="button" class="button blue" style="float:right;margin-top: 4px;margin-right: 6px;" onclick="sendForm();return false;"><I18N#发送></button>
+            </div>
+            <div id="transact_div" class="transact-container">
+                <iframe id="transact_frame" name="transact_frame" src="../commons/wait.htm" frameborder="0" width="100%" height="100%"></iframe>
+            </div>
+        </div>
+	<input id="taskUsers" type="hidden">
+    </body>
+</html>

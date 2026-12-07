@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script>
+	</script>
+<title><I18N#创建一个新的图表模型>...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.model.create_UI.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dashboard.create.page.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var appId = "<#appId>";
+var defaultPgName = "<#processGroupName>";
+</script>
+</head>
+<body>
+<form action="../r/w" method=post id="frmMain" name=frmMain>
+	<div id="northPanel">
+		<div class="modelTitle"><table><tr><td>
+			<img class="titleImg" style="<#imgDisplay>" src="<#appIcon>"/>
+			<div style="<#iconDisplay>background: <#iconColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;">
+				<i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconCode></i>
+			</div>
+		</td><td><span class="titleText" title="<#appName>"><#newAppName></span></td></tr></table></div>
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title"><I18N#图表名称></td>
+				<td id="processNameTd"><span class='required'><input name="dashboardName" placeholder="<I18N#如采购数据统计>" type="text" class="awsui-input" id="dashboardName" maxlength="100" style="width:690px"></span></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#模型分类></td>
+				<td><span class=''><select name="groupName" id="groupName" ><#selectGroupName></select></span></td>
+			</tr>
+		</table>
+	</div>
+	<input type="hidden" name="sid" value="<#sessionId>"/>
+	<input type="hidden" name="cmd" />
+	<input type="hidden" name="data" value=""/>
+	<input type="hidden" name="appId" value="<#appId>"/>
+	<input type="hidden" id='categoryName' name="categoryName" value="<#groupName>"/>
+	<input type="hidden" name="isContinueNew" value=""/>
+</form>
+</body>
+</html>

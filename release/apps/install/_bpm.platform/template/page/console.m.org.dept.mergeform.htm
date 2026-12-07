@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 请选择目标部门 = "<I18N#请选择目标部门>";
+			var 提示 = "<I18N#提示>";
+			var 合并后将删除原部门你确定要合并吗 = "<I18N#合并后将删除原部门你确定要合并吗>";
+			var 正在处理 = "<I18N#正在处理>";
+		</script>
+<title><I18N#部门合并向导></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dept.merge.js"></script>
+<!--<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.comboxboxtree.js"></script>-->
+<script type="text/javascript">
+var canFillBackType = "DEPT";
+var sessionId = "<#sessionId>";
+<#varTags>
+</script>
+	<style>
+		.awsui-buttonedit-wrap{
+			margin-left: 5px;
+			margin-top: 5px;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="moveListPanel">
+		<div class="newTitle"><I18N#将下列部门的人员移动到></div>
+		<div class="sourcePanle">
+			<#deptList>
+		</div>
+	</div>
+	<div class="leftmove_icon">
+		<i class="awsui-iconfont" style="font-size:30px;color: #ccc;">&#xe7f6;</i>
+	</div>
+	<div class="targetPanel">
+		<div class="newTitle"><I18N#目标部门></div>
+		<div class="targetSearch">
+			<input type='text' name='DEPT' id='DEPT' class='txt' placeholder="请选择目标部门" value='' style="width:92%;"/>
+			<input type='text' name='DEPTID' id='DEPTID' class='txt' value='' style="display:none;"/>
+		</div>
+	</div>
+
+
+
+	<!--<table  class="awsui-ux">
+		<tr>
+			<td colspan="2" style="padding-top:5px;"><table width="90%" align="center" cellpadding='2' cellspacing=1 bgcolor='#999999'>
+              <tr>
+                <td width="40%" bgcolor='#F2F2F2' align="center" style="padding:5px 2px 5px 2px"><I18N#将下列部门的人员移动到></td>
+                <td width="20%" bgcolor='#ffffff' rowspan="2" align="center"><img src="../apps/_bpm.platform/img/model/folder311.gif" alt="" name=""></td>
+                <td width="40%" bgcolor='#F2F2F2' align="center" style="padding:5px 2px 5px 2px"><I18N#目标部门></td>
+              </tr>
+              <tr>
+                <td bgcolor='#ffffff' align="center" style="padding:5px 2px 5px 2px;max-width:200px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"><#deptList></td>
+                <td width="40%" bgcolor='#ffffff' align="center" style="padding:5px 0px 5px 0px"><input type='text' name='DEPT' id='DEPT' class='txt' value='' style="width:85%;"/>
+                    <input type='text' name='DEPTID' id='DEPTID' class='txt' value='' style="display:none;"/>
+                </td>
+              </tr>
+            </table></td>
+		</tr>
+	</table>-->
+	<#sid>
+	<input type=hidden name=cmd value="">
+</form>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 部门名称不允许为空 = "<I18N#部门名称不允许为空>";
+			var 部门名称不允许包含特殊符号 = "<I18N#部门名称不允许包含特殊符号>";
+			var 不能包含 = "<I18N#不能包含>";
+			var 部门代码不允许包含特殊符号 = "<I18N#部门代码不允许包含特殊符号>";
+			var 部门类型不允许包含特殊符号 = "<I18N#部门类型不允许包含特殊符号>";
+			var 部门类型 = "<I18N#部门类型>";
+			var 正在保存 = "<I18N#正在保存>";
+			var 扩展属性 = "<I18N#扩展属性>";
+			var 管理扩展属性 = "<I18N#管理扩展属性>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 请选择 = "<I18N#请选择>";
+			var 不允许为空 = "<I18N#不允许为空>";
+		</script>
+	<title><I18n#部门信息></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dept.form.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.extendParams.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<script type="text/javascript">
+var datas = <#datas>;
+var defaultValue =  '<#defaultValue>';
+	var orgIdentityManagedByThird = <#orgIdentityManagedByThird>;
+</script>
+<style>
+ /*table input{
+    height:26px;
+  }
+  .required:before {
+    margin-top:10px !important;
+  }*/
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed" id="tool" style='position:fixed;'>
+		<span id="save" onClick="saveDepartment();return false;" type='button' class='awsui-btn' style='display:inline-block;margin-right:0px'><I18n#保存></span>
+	</div>
+	<table class="awsui-ux">
+		<tbody>
+		<tr>
+			<td>
+				<fieldset style=" position: relative; ">
+					<legend><I18n#常规信息></legend>
+					<table class="awsui-ux">
+						<colgroup>
+							<col class="awsui-ux-title" />
+							<col style="width: 50.0%;" />
+							<col class="awsui-ux-title" />
+							<col style="width: 50.0%;" />
+						</colgroup>
+						<tbody>
+						<tr>
+							<td class='awsui-ux-title'><I18n#上级部门></td>
+							<td colspan="3">
+								<div style='text-overflow:ellipsis;-o-text-overflow:ellipsis; white-space:nowrap; overflow:hidden;'>
+									<#parentDepartmentId>
+								</div>
+							</td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18n#部门名称></td>
+							<td colspan="3"><span class="required"><#departmentName></span></td>
+						</tr>
+						<tr>
+							<td class="awsui-ux-title"><I18n#部门类型></td>
+							<td colspan="3">
+								<#departmentType>
+							</td>
+						</tr>
+						<tr id='canlendar'>
+							<td class="awsui-ux-title" height="28"><I18n#工作日历></td>
+							<td colspan="3">
+								<#workcanlendar>
+							</td>
+						</tr>
+						<tr style="<#dateDisplay>">
+							<td class='awsui-ux-title'><I18n#创建日期></td>
+							<td><input id="CreateDate" name="CreateDate" readonly="readonly" class="txt awsui-datepicker" value="<#CreateDate>"/></td>
+							<td class='awsui-ux-title'><I18n#更新日期></td>
+							<td><input id="UpdateDate" name="UpdateDate" readonly="readonly" class="txt awsui-datepicker" value="<#UpdateDate>"/></td>
+						</tr>
+						</tbody>
+					</table>
+					<!--
+					<div id="workcalendarAppDiv" style="position: absolute;top: 120px; right: -12px;float: right;margin-right: 25px;text-align:center; height: 36px;line-height:36px; width: 260px;border: 1px solid #F38F0E;box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);border-radius: 3px;background-color: #FCFDD9;opacity: 0.8;">
+						<img src="../commons/img/warning2_64.png" style="max-width:28px;max-height:28px;margin-bottom: 4px;"/>
+						<span>[<I18N#工作日历>]<I18N#应用未安装或未启动></span>
+					</div>		 -->
+				</fieldset>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<fieldset>
+					<legend><I18n#标记>
+					<div id="orgExtend"></div>
+					</legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'><I18n#部门代码></td>
+							<td ><#departmentNo></td>
+							<td class='awsui-ux-title'><I18n#区域划分></td>
+							<td ><#departmentZone></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend1Label></td>
+							<td ><#extend1></td>
+							<td class='awsui-ux-title'><#extend2Label></td>
+							<td ><#extend2></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend3Label></td>
+							<td ><#extend3></td>
+							<td class='awsui-ux-title'><#extend4Label></td>
+							<td ><#extend4></td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><#extend5Label></td>
+							<td ><#extend5></td>
+							<td class='awsui-ux-title'></td>
+							<td ></td>
+						</tr>
+					</table>
+				</fieldset>
+				<script>orgExtendParams.init({
+					target: $("#orgExtend"),
+					params : "<#orgExtendParams>"
+				})</script>
+			</td>
+		</tr>
+		<!--有效性相关属性-->
+		<#validity>
+		<tr id="fullId">
+			<td>
+				<fieldset>
+					<legend><I18n#位置></legend>
+					<table class="awsui-ux">
+						<tr>
+							<td class='awsui-ux-title'><I18n#部门ID></td>
+							<td>
+								<#departmentId>
+							</td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18n#部门全路径ID></td>
+							<td>
+								<#departmentFullId>
+							</td>
+						</tr>
+						<tr>
+							<td class='awsui-ux-title'><I18n#部门全路径名称></td>
+							<td>
+								<#departmentFullName>
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden name=departmentId value='<#departmentId>'>
+		<input type=hidden name=companyId value='<#companyId>'>
+		<input type=hidden name=parentId>
+		<input type=hidden name=openstyle value='<#openstyle>'>
+</form>
+</body>
+</html>
+<!--<script type='text/javascript' src='../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js'></script>-->

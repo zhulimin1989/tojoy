@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>业务模型库结构图</title>
+<script language="javascript">
+	var user=<#user>;
+</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bm.dataView.js"></script>
+<style type="text/css">
+<!--
+A:LINK{color:#000000; text-decoration:none;}
+A:VISITED{color:#000000; TEXT-DECORATION: none;}
+A:HOVER{color:#000000}
+.hline {
+	background: url(../apps/_bpm.platform/img/model/hline.gif) repeat-x left top;
+}
+.vline {
+	background: url(../apps/_bpm.platform/img/model/line.gif) no-repeat center top;
+	width: 100px;
+}
+#map {
+	padding: 0px;
+	margin: 0px 0px 0px 65px;
+	list-style-type: none;
+}
+#map ul {
+	padding: 0px;
+	margin: 0px;
+	list-style-type: none;
+}
+#map .normal_node {
+	background-image: url(../apps/_bpm.platform/img/model/list.gif);
+	background-repeat: repeat-y;
+	background-position: left top;
+	width: 180px;
+	height: 43px;
+	padding: 3px 0px 0px 0px;
+	margin-bottom: -3px;
+}
+#map .normal_node_line {
+	width:18px;
+	height:14px;
+	float:left;
+	padding: 25px 0px 0px 0px;
+	background-image: url(../apps/_bpm.platform/img/model/item.gif);
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+#map .normal_node_right {
+	float:left;
+	width:155px;
+	margin-top:0px;
+}
+#map .last_node {
+	width: 175px;
+	height: 50px;
+	padding: 0px 0px 0px 0px;
+	margin-bottom: -3px;
+	height: 43px;
+}
+#map .last_node_line {
+	width:13px;
+	height:22px;
+	margin-left:5px;
+	float:left;
+	border-left: 1px solid black;
+	border-bottom: 1px solid black;
+}
+#map .last_node_right {
+	float:left;
+	width:155px;
+	margin-top:3px;
+}
+#map .wf {
+	cursor:pointer;
+	width:155px;
+	height:39px;
+	background-image: url(../apps/_bpm.platform/img/model/model_view/process.gif);
+	background-repeat: no-repeat;
+}
+#map .wf2 {
+	cursor:pointer;
+	width:155px;
+	height:39px;
+	background-image: url(../apps/_bpm.platform/img/model/model_view/process2.gif);
+	background-repeat: no-repeat;
+}
+#map .block_inner {
+	float: left;
+	margin: 0px 2px 0px 22px;
+	width:125px;
+	height:39px;
+	text-align:left;
+	font-family:Arial;
+	font-size:12px;
+	line-height:38px;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+	overflow:hidden;
+}
+.category_top {
+	margin-left:70px;
+}
+.category_first {
+	float:left;
+	width:70px;
+	height:20px;
+	background-color: #fff;
+}
+.category_last {
+	margin-left:70px;
+	background-color: #fff;
+}
+.category {
+	width:155px;
+	height:39px;
+	background-image: url(../apps/_bpm.platform/img/model/model_view/group.gif);
+	background-repeat: no-repeat;
+	text-align:left;
+	font-family:Arial;
+	font-size:12px;
+	line-height:39px;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+	overflow:hidden;
+	padding-left: 23px;
+}
+.head {
+	margin-left:15px;
+	width:133px;
+	height:50px;
+	background-image: url(../apps/_bpm.platform/img/model/model_view/root.gif);
+	background-repeat: no-repeat;
+}
+.head_inner {
+	padding: 3px 0px 0px 15px;
+	width:133px;
+	height:50px;
+	text-align:left;
+	font-family:Arial;
+	font-size:12px;
+	line-height:50px;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+	overflow:hidden;
+}
+.awsui-toolbar{border:none}
+
+.iconMerage {background-image:url(../apps/_bpm.platform/img/model/domain.gif)!important;}
+-->
+</style>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain" style="padding:0px 10px 10px 0px;">
+	<div class="awsui-toolbar" >
+		<a id="" class="awsui-linkbutton" onclick="createModelCategory()" title="新增一个模型分类">
+			<span class="icon icon-add"></span>
+			<span class="title">新建</span>
+		</a>
+		<a id="" class="awsui-linkbutton" onclick="removeModelCategory()" title="删除指定的模型分类">
+			<span class="icon icon-remove"></span>
+			<span class="title">删除</span>
+		</a>
+		<a id="" class="awsui-linkbutton" onclick="modifyModelCategory()" title="修改模型分类名称">
+			<span class="icon icon-edit"></span>
+			<span class="title">修改</span>
+		</a>
+		<a id="" class="awsui-linkbutton" onclick="mergeModelCategory()" title="合并指定的模型分类">
+			<span class="icon iconMerage"></span>
+			<span class="title">合并</span>
+		</a>
+		<a id="" class="awsui-linkbutton" onclick="authModelCategory()" title="对模型分类进行授权">
+			<span class="icon icon-AC"></span>
+			<span class="title">权限</span>
+		</a>
+	</div>
+	<div style="padding:10px;top:26px;left:0px;position:absolute; z-index:-1000;">
+		<table id='bmDataView' border="0" cellpadding="0" cellspacing="0" onmousemove='f_move(this);' onmousedown='f_down(this);' onMouseUp="f_up(this);">
+			<tr>
+				<td colspan="<#colSpan>" align="center"><div class="head"><div class="head_inner"><input  categoryName='业务模型库' checkDeleteFlags='0' type=checkbox value='root'>&nbsp;业务模型库</div></div></td>
+			</tr>
+			<tr>
+				<td colspan="<#colSpan>" align="center"><img src="../apps/_bpm.platform/img/model/line.gif" width="1" height="20"/></td>
+			</tr>
+			<tr><#r1Line></tr>
+			<tr><#r2Content></tr>
+			<tr><#r3List></tr>
+		</table>
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+    <input type="hidden" name="analysis" value="<#analysis>">
+	<input type="hidden" name="selectList" >
+	<input type="hidden" name="categoryName" >
+	<input type="hidden" name="id" >
+	<input type="hidden" name="selectList" >
+	<input type="hidden" name="groupName" >
+	<input type="hidden" name="resourceId" >
+	<input type="hidden" name="resourceType" >
+</form>
+</body>
+</html>

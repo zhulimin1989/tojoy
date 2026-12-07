@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 显示字段 = "<I18N#显示字段>";
+			var 取值字段 = "<I18N#取值字段>";
+			var SQL语句 = "<I18N#SQL语句>";
+			var 外键字段名 = "<I18N#外键字段名>";
+			var 源表名 = "<I18N#源表名>";
+			var 源表主键字段名 = "<I18N#源表主键字段名>";
+			var 源表外键字段名 = "<I18N#源表外键字段名>";
+			var 数据源 = "<I18N#数据源>";
+			var 组织结构 = "<I18N#组织结构>";
+			var 配置 = "<I18N#配置>";
+			var 转化格式 = "<I18N#转化格式>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 换算表达式 = "<I18N#换算表达式>";
+			var 按钮列表中 = "<I18N#按钮列表中>";
+			var 名称 = "<I18N#名称>";
+			var 不允许填写特殊符号 = "<I18N#不允许填写特殊符号>";
+			var 样式 = "<I18N#样式>";
+			var 显示 = "<I18N#显示>";
+			var 请填写配置信息 = "<I18N#请填写配置信息>";
+			var 数据格式化 = "<I18N#数据格式化>";
+			var 数据映射 = "<I18N#数据映射>";
+			var 组件 = "<I18N#组件>";
+			var 自定义规则 = "<I18N#自定义规则>";
+			var 请选择或输入数值格式 = "<I18N#请选择或输入数值格式>";
+			var 整数 = "<I18N#整数>";
+			var 保留一位小数 = "<I18N#保留一位小数>";
+			var 保留两位小数 = "<I18N#保留两位小数>";
+			var 显示规则 = "<I18N#显示规则>";
+			var 存储模型中已设置显示规则 = "<I18N#存储模型中已设置显示规则>";
+		</script>
+        <title></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+        <!--语法高亮-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.datagrid.showrules.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+        <script type='text/javascript' src='../commons/js/public.js'></script>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+        <style>
+            select {
+                border: 1px solid #d2d2d2;
+                border-top: 1px solid silver;
+                padding: 2px 4px;
+                width: 180px;
+                background-color: #FFFFFF;
+                width: 146px;
+                height: 25px;
+                padding-left: 5px;
+                vertical-align: middle;
+                -webkit-border-radius: 1px;
+                -moz-border-radius: 1px;
+                -o-border-radius: 1px;
+                border-radius: 1px;
+            }
+            select:hover {
+                border: 1px solid #b2b2b2;
+                border-top: 1px solid #A1A1A1;
+            }
+            #b_table tr td{
+                padding:5px 8px;
+            }
+        </style>
+        <script type="text/javascript">
+            var needDisplay = true;
+            var rule = "<#rule>";
+            var isValue = <#isValue>;
+            var reportDataType = "<#dataType>";
+            var length = "<#length>";
+            var isShowKeyVal = <#isShowKeyVal>;
+            var rowIndx = <#rowIndx>;
+        </script>
+    </head>
+    <body style="overflow: hidden;">
+		<form action="./w" method="post" name="frmMain">
+			<div id="awsui-tabs" class="awsui-tabs"></div>
+			<div id="awsui-tabs-content" class="awsui-tabs-panel">
+				<div id="keyvaluediv" style="display:none;"  name="seriesDiv">
+					<table	class="awsui-ux" style="width:100%;">
+						<tr style="display:none;">
+							<td width="100%" class="lightyellow"  colspan="2">                    <textarea name='displayEditor' id='displayEditor' class ='actionsoftInput' cols='80'  rows='5' WRAP='soft' ONSELECT="storeCaret(this);" ONCLICK="storeCaret(this);" ONKEYUP="storeCaret(this);"></textarea></td>
+						</tr>
+						<tr>
+							<td  width="115px"></td>
+							<td  ></td>
+						</tr>
+						<tr>
+							<td  colspan="2" width="110px"><span onClick="visableCombox('upType');" id="AWS_RADIO">
+								<input type="radio"  name="upType" id="upType1" checked="checked" class="awsui-radio" value="NORMAL"/>
+								<label class="label" for="upType1"><I18N#常量></label>
+								<input type="radio" name="upType" id="upType2" class="awsui-radio" value="SQL"/>
+								<label class="label" for="upType2"><I18N#SQL数据></label>
+								<span  style="display:<#reportHide>">
+									<input type="radio" name="upType" id="upType3" class="awsui-radio"    value="FK"/>
+									<label class="label" for="upType3" ><I18N#外键></label>
+								</span>
+								<input type="radio" name="upType"   id="upType31" class="awsui-radio" value="JSON"/>
+								<label class="label" for="upType31"><I18N#JSON数据></label>
+								<input type="radio" name="upType" id="upType4" class="awsui-radio" value="ORG"/>
+								<label class="label" for="upType4"><I18N#组织></label>
+								<input type="radio" name="upType" id="upType5" class="awsui-radio" value="KEYDICT"/>
+								<label class="label" for="upType5"><#dictRadioHtml></label></span></td>
+						</tr>
+						<tr id="consTrea" style="display:none">
+							<td  colspan="2"><textarea type="text" style="height: 91px" name='AWS_COMBOX_CONS' onChange="creatComboxConfig('0','AWS_COMBOX_CONS');" id='AWS_COMBOX_CONS' class ='awsui-textarea awsui-at' value=''></textarea></td>
+						</tr>
+						<tr id="consText" style="display:none" onClick="insertAtCaret(frmMain.AWS_COMBOX_CONS,'1:<I18N#男>|0:<I18N#女>');creatComboxConfig('0','AWS_COMBOX_CONS');">
+							<td colspan="2"  style="white-space: normal;"><span title="<I18N#点击填入简单的示例>" style="cursor:help"><I18N#语法格式>：<I18N#值>1:<I18N#显示>1|<I18N#值>2:<I18N#显示>2...</span>
+							<br>
+							<I18N#当列中出现冒号前面的值时将显示冒号后面配置的值如果列值不在配置的范围内则显示原始值></td>
+						</tr>
+						<tbody id="sqlTrea"  style="display:none">
+							<tr>
+								<td><I18N#数据源> </td>
+								<td><div style="width:100%"><#dataSource></div></td>
+							</tr>
+							<tr>
+								<td><I18N#显示字段></td>
+								<td>
+									<span class="required"></span><input type='text'  class ='awsui-textbox awsui-at'  name='AWS_COMBOX_SQLSHOW' id='AWS_COMBOX_SQLSHOW' >
+								</td>
+							</tr>
+							<tr>
+								<td><I18N#取值字段></td>
+								<td>
+									<span class="required"></span><input type='text' class ='awsui-textbox awsui-at'   name='AWS_COMBOX_SQLGET' id='AWS_COMBOX_SQLGET'>
+								</td>
+							</tr>
+							<tr>
+								<td><I18N#SQL语句> </td>
+								<td >
+									<span class="required"></span><textarea type='text'  class ='awsui-textarea' style="height: 100px" name='AWS_COMBOX_SQLSELECT' id='AWS_COMBOX_SQLSELECT'></textarea>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2" style="white-space: normal;" ><I18N#通过SQL语句查询出结果集当列中出现结果集中取值字段的字段值时将显示结果集中显示字段的字段值如果列值不在结果集中则显示原始值></td>
+							</tr>
+						</tbody>
+						<tbody style="display:none" id="ForeignKey" >
+							<tr>
+								<td><I18N#外键字段名></td>
+								<td>
+									<span class="required"></span><input type='text'  class ='awsui-textbox'  name='fkFieldName' id='fkFieldName'>
+								</td>
+							</tr>
+							<tr>
+								<td ><I18N#源表名></td>
+								<td>
+									<span class="required"></span><input type='text'  class ='awsui-textbox'  name='pkTableName' id='pkTableName'>
+								</td>
+							</tr>
+							<tr>
+								<td ><I18N#源表主键字段名></td>
+								<td>
+									<span class="required"></span><input type='text'  class ='awsui-textbox'  name='pkFieldName' id='pkFieldName'>
+								</td>
+							</tr>
+							<tr>
+								<td ><I18N#显示字段名></td>
+								<td>
+									<span class="required"></span><input type='text'  class ='awsui-textbox'  name='pkField' id='pkField'>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2" style="white-space: normal;"><I18N#运行时查询源表名的源表主键字段名的值等于此表的外键字段名的值的数据集并提取源表名的显示字段名的字段值显示在该字段上></td>
+							</tr>
+						</tbody>
+						<tbody id="json" style="display:none">
+						<tr>
+							<td><I18N#数据源></td>
+							<td>
+								<span class="required"></span>
+								<#jsonDataSource>
+							</td>
+						</tr>
+						<tr>
+							<td><I18N#显示键名></td>
+							<td>
+								<input type="text" id="jsonKey" class="awsui-textbox" name="jsonKey" placeholder="<I18N#默认为key>"/>
+							</td>
+						</tr>
+						<tr>
+							<td><I18N#取值键名></td>
+							<td>
+								<input type="text" id="jsonValue" class="awsui-textbox" name="jsonValue" placeholder="<I18N#默认为value>"/>
+							</td>
+						</tr>
+						<tr>
+							<td><I18N#列表根位置></td>
+							<td>
+								<input type="text" id="jsonRoot" class="awsui-textbox" name="jsonRoot" placeholder="<I18N#默认从根获取如果指定key语法格式>：/data"/><br/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" style="white-space: normal;"><I18N#注意如果从根获取需要将JSON结构返回一个JSON数组以便列表有序如果存在路径可以为一个JSON对象指定的路径下面的格式还需要是JSON数组></td>
+						</tr>
+						</tbody>
+						<tbody style="display:none" id="organization" >
+							<tr>
+								<td><I18N#组织结构></td>
+								<td>
+									<span class="required"></span>
+									<select  id='orgsel'>
+										<option value=''><I18N#请选择></option>
+										<option value='user'><I18N#人员></option>
+										<option value='role'><I18N#角色></option>
+										<option value='team'><I18N#团队></option>
+										<option value='dept'><I18N#部门></option>
+										<option value='deptPath'><I18N#部门全路径></option>
+										<option value='company'><I18N#单位></option>
+									</select>
+								</td>
+							</tr>
+						</tbody>
+						<tbody style="display:none" id="keydictbody" >
+							<tr>
+								<td><I18N#配置></td>
+								<td>
+									<span class="required"></span>
+									<#dictKey>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+		</div>
+				<div id="uimodeldiv" style="display:none;"  name="seriesDiv">
+					<table  class="awsui-ux" style="width:100%;">
+						<tr>
+							<td style="width:20%"><I18N#组件类型></td>
+							<td><select  id="uitype" style="width:100%" onchange="changeUi(this)">
+								<option value="" selected="selected"><I18N#请选择>..</option>
+								<option value="buttons"><I18N#按钮></option>
+							</select></td>
+						</tr>
+						<tr id="blayouttr" style="display:none;">
+							<td style="width:20%"><I18N#展示方式></td>
+							<td><select  id="blayout"  style="width:100%" >
+								<option value="tile"><I18N#平铺></option>
+								<option value="list"><I18N#列表></option>
+							</select></td>
+						</tr>
+						<tbody id="buttonstr" style="display:none;">
+						<tr>
+							<td style="width:20%"><I18N#按钮信息></td>
+							<td></td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<table width='100%' id="b_table" border='0' cellpadding="0" cellspacing="3" class="table table-thin">
+									<tr>
+										 <th style="width:38%"><I18N#名称></th>
+										 <th style="width:20%"><I18N#行为></th>
+										 <th style="width:38%"><I18N#样式></th>
+										 <th style="text-align: left;width:4%"><span id="span_0" style="cursor:pointer;" onclick="objAddtr(this,'role')"><img src="../commons/img/add1_16.png"></span></th>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						</tbody>
+					</table>
+		</div>
+				<div id="dataformatdiv"  name="seriesDiv">
+					<table  class="awsui-ux" style="width:100%;">
+						<tr>
+							<td style="width:20%"><I18N#格式化类型></td>
+							<td style="width:76%">
+								<div style="width: 100%;">
+									<select  id="dftype" style="width:76%"  onchange="changeDf(this)">
+										<option value=""><I18N#请选择>..</option>
+										<option value="num"><I18N#数值></option>
+										<option value="date"><I18N#日期></option>
+										<option value="percent"><I18N#百分比></option>
+										<option value="unitConversion"><I18N#单位换算></option>
+										<option value="currency"><I18N#货币></option>
+									</select>
+								</div>
+							</td>
+						</tr>
+						<tr id="dfnumdiv" style="display: none">
+							<td><I18N#数值格式></td>
+							<td><select type="text" class="" id="fmtnum" style="width:100%;"></select>
+							<br><I18N#示例>：0.00<I18N#为保留>2<I18N#位小数>，<I18N#默认为整数>
+							</td>
+						</tr>
+						<tr id="dfcpdiv" style="display: none">
+							<td><I18N#保留小数位></td>
+							<td><select  class="" id="fmtcp" style="width:100%;">
+								<option selected="selected" value="0"><I18N#整数></option>
+								<option value="1"><I18N#保留一位小数></option>
+								<option value="2"><I18N#保留二位小数></option>
+								<option value="3"><I18N#保留三位小数></option>
+								<option value="4"><I18N#保留四位小数></option>
+							</select>
+							</td>
+						</tr>
+						<tbody id="dfucdiv" style="display: none">
+						<tr >
+							<td title="$[value]<I18N#作为值>，<I18N#例如>：@numDiv($[value],1000,0)"><I18N#换算表达式></td>
+							<td>
+								<span class="required"></span><input type="text" class="awsui-textbox" id="unitScript"/>
+							</td>
+						</tr>
+						<tr >
+							<td><I18N#保留小数位></td>
+							<td><select  class="" id="fmtuc" style="width:100%">
+								<option selected="selected" value="0"><I18N#整数></option>
+								<option value="1"><I18N#保留一位小数></option>
+								<option value="2"><I18N#保留二位小数></option>
+								<option value="3"><I18N#保留三位小数></option>
+								<option value="4"><I18N#保留四位小数></option>
+							</select>
+							</td>
+						</tr>
+						<tr >
+							<td><I18N#千分位></td>
+							<td>
+								<input  class="awsui-checkbox"  type="checkbox"  id="thousands"/>
+							</td>
+						</tr>
+						</tbody>
+						<tr name="dfdatediv" style="display: none">
+							<td><I18N#原日期格式></td>
+							<td><select type="text"  id="fmtdatebase" style="width:100%"></select>
+							<br><I18N#注>：<I18N#默认为>yyyy-MM-dd（<I18N#如果字段类型为日期则不用填写>）
+							</td>
+						</tr>
+						<tr name="dfdatediv" style="display: none">
+							<td><I18N#转化格式></td>
+							<td><span class="required"></span><select type="text"  id="fmtdate" style="width:100%"></select>
+							</td>
+						</tr>
+						<tr >
+							<td><I18N#前缀></td>
+							<td>
+									 <input type="text" class="awsui-textbox" id="prefix"/>
+							</td>
+						</tr>
+						<tr >
+							<td><I18N#后缀></td>
+							<td>
+									 <input type="text" class="awsui-textbox" id="suffix"/>
+							</td>
+						</tr>
+						<tr id="zeroHideTr" style = "display:none">
+							<td><I18N#值为零时不显示><img style="vertical-align: top;margin-top: 2px;margin-left:2px;cursor: help;" src="../commons/js/jquery/themes/default/ui/images/help_dw.png" awsui-qtip="<I18N#格式化为数值时此项生效>"></td>
+							<td>
+									<input  class="awsui-checkbox"  type="checkbox"  id="zeroHide"/>
+							</td>
+						</tr>
+					</table>
+		</div>
+				<div style="display: none;overflow-x:hidden;" id="customdiv"  name="seriesDiv">
+			   <div id="javaScriptArea" class="javaScriptArea">
+				   <div class="leftDiv">
+					   <textarea id="eventscript" placeholder="<font color='red'><I18N#注>:<I18N#必须添加方法></font>(<I18N#可点击右侧核心调用函数添加>)<br/>customShowRule(string[] dataIndxs,function executeFunction, string dataIndx);<br/>dataIndxs ： <I18N#依据字段名数组><br/>executeFunction ：<I18N#执行方法函数><br/>     （<I18N#提供>ui.rowIndx,ui.rowData,<I18N#返回影响字段名的值>）<br/>dataIndx ：<I18N#影响字段名>"></textarea>
+				   </div>
+				  </div>
+		</div>
+			</div>
+			<input type="hidden" name="sid" id="sid" value='<#sid>'>
+			<input type="hidden" name="appId" id="appId" value='<#appId>'>
+			<input type="hidden" name="cmd" value="">
+			<input type="hidden" name="id" value='0'>
+			<input type="hidden" name="needDisplay" value='true'>
+		</form>
+<script>
+                var showInfo = [{
+            category: "<I18N#基本方法>",
+            items: [{
+                style:"color:red",
+                name: "<I18N#核心调用函数>",
+                base: "customShowRule([],function(ui) {\n\n return ;\n}, '');",
+                title: "<I18N#必须添加方法><br/>customShowRule(string[] dataIndxs,function executeFunction, string dataIndx);<br/>dataIndxs ： <I18N#依据字段名数组><br/>executeFunction ：<I18N#执行方法函数><br/>       （<I18N#提供>ui.rowIndx,ui.rowData,<br/>           <I18N#返回影响字段名的值>）<br/>dataIndx ：<I18N#影响字段名>"
+            },{
+				name: "<I18N#弹出信息>",
+				base: "setTimeout(function(){$.simpleAlert('<I18N#提示信息内容>','info',2000);},1);",
+				title: "$.simpleAlert(messageInfo,msgType,timeNumber,callback)<br><I18N#功能>：<br><I18N#此方法会弹出一个提示框>。<br><I18N#参数>：<br>messageInfo：<I18N#信息内容><br>msgType：<I18N#类型>（info，warning，error）<br>temeNumber：<I18N#持续时间>（<I18N#毫秒>）<br>callback：<I18N#窗口关闭后的回调函数><br><font color=red><I18N#备注视图加载后JavaScript事件需加入延迟显示></font>"
+			}]
+        }, {
+            category: "<I18N#扩展方法>",
+            items: [{
+                    name: "<I18N#设置整行样式>",
+                    base: "setStyleByRow(ui.rowIndx, {\n    bgColor : null,\n    color : null,\n    fontSize : null,\n    align : null\n});",
+                    title: "setStyleByRow(rowIndx, style);<br/>rowIndx：<I18N#行索引><br/>style：json<I18N#对象>，<I18N#参数><br/>     bgColor : <I18N#背景色>,<br/>     color : <I18N#字体颜色>,<br/>      fontSize : <I18N#字体大小>,<br/>       align : <I18N#对齐方式><br/><I18N#说明style为空时是默认颜色空串时是不设置样式>"
+                },
+                {
+                    name: "<I18N#设置单元格样式>",
+                    base: "setStyleByCell('',ui.rowIndx, {\n    bgColor : null,\n    color : null,\n    fontSize : null,\n    align : null\n});",
+                    title: "setStyleByCell(dataIndx,rowIndx, style);<br/>dataIndx：<I18N#字段名><br/>rowIndx：<I18N#行索引><br/>style：json<I18N#对象>，<I18N#参数><br/>      bgColor : <I18N#背景色>,<br/>     color : <I18N#字体颜色>,<br/>      fontSize : <I18N#字体大小>,<br/>       align : <I18N#对齐方式><br/><I18N#说明style为空时是默认颜色空串时是不设置样式>"
+                },
+
+                {
+                    name: "<I18N#获得原数据>",
+                    base: "getDefaultValue(ui.rowIndx, '');",
+                    title: "getDefaultValue(rowIndx, dataIndx);<br/>rowIndx：<I18N#行索引><br/>dataIndx：<I18N#列名称>"
+                }]
+        },
+        {
+            category: "<I18N#示例>",
+            items: [{
+                    name: "<I18N#设置单元格颜色>",
+                    base: "customShowRule(['NAME'], function(ui) {\n    var rowData = ui.rowData;\n    if (rowData['NAME'] == '9') { //<I18N#如果此行>name<I18N#字段的值为>9<I18N#则让行的>NUM<I18N#字段单元格设置为红色>\n           setStyleByCell('NUM', ui.rowIndx, {\n               bgColor : 'red',\n               color : 'blue'\n          });\n    }\n     var numstr = getDefaultValue(ui.rowIndx, 'NUM');\n    return numstr + 'ni';   //<I18N#返回字段结果>\n}, 'NUM');\n",
+                    title: ""
+                },
+                {
+                    name: "<I18N#设置整行的颜色>",
+                    base: "customShowRule(['NUM'], function(ui) {\n var rowData = ui.rowData;\n //NUM<I18N#字段大于>200<I18N#小于>1000<I18N#时设置整个行的样式>\n   if (parseInt(rowData['NUM'], 10) > 200 && parseInt(rowData['NUM'], 10) < 1000) {\n      setStyleByRow(ui.rowIndx, {\n           bgColor : &quot;#fff&quot;,\n           color : &quot;blue&quot;\n      });\n       return rowData['NUM'] + &quot;<I18N#你您你>&quot;;\n  } else if (parseInt(rowData['NUM'], 10) > 1000) {\n     setStyleByRow(ui.rowIndx, {\n           bgColor : &quot;#fff&quot;,\n           color : &quot;red&quot;,\n          fontSize : &quot;16px&quot;\n       });\n       return rowData['NUM'] + &quot;<I18N#你您你>1000+&quot;;\n } else {\n  //NUM<I18N#字段默认情况>\n       setStyleByRow(ui.rowIndx);\n        return getDefaultValue(ui.rowIndx, 'DATATIME');\n   }\n return rowData['NUM'] + &quot;<I18N#我我我>&quot;; //<I18N#返回>datatime<I18N#的值>\n}, 'DATATIME');",
+                    title: ""
+                }
+            ]
+        }
+    ]
+        </script> 
+    </body>
+</html>

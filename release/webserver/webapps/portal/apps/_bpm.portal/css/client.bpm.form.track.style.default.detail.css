@@ -1,0 +1,361 @@
+/*页面标题*/
+.sideTop {
+	background-color: #39A773;
+}
+.sideTop .titleTd {
+	padding-left: 58px;
+	height: 44px;
+	padding-top: 8px;
+	font-size: 20px;
+	vertical-align: top;
+}
+.sideTop button {
+	color: #39A773;
+	background-color: white;
+	border: #39A773;
+	padding: 5px 9px 2px;
+	font-size: 13px;
+}
+.sideTop .sideButton {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+}
+.trackhead {
+	width: 100%;
+	font-size: 14px;
+	color: #F3F3F3;
+}
+/*竖线*/
+.vline {
+	position: absolute;
+	width: 1px;
+	left: -1px;
+	top: -1560px; /*normalheight：-88px;*/
+	background: #39A773;
+	height: 1592px; /*normalheight：124px;*/
+	border-radius: 2px;
+}
+.vline .timeNode {
+	position: absolute;
+	width: 11px;
+	height: 11px;
+	background-color: #39A773;
+	border-radius: 13px;
+	top: 1586px; /*normalheight：115px;*/
+	left: -5px;
+}
+/*串签竖线*/
+.cqvline {
+	position: absolute;
+	width: 1px;
+	right: 53px;
+	top: 101px;
+	background: #39A773;
+	height: 47px;
+	border-radius: 2px;
+}
+.cqvline.run {
+	background-color: #DCDCDC;
+}
+.runing .cqvline {
+	background-color: #DCDCDC;
+}
+/*横线*/
+.hline {
+	position: absolute;
+	width: 173px;
+	right: -47px;
+	top: 32px;
+	background: #39A773;
+	height: 1px;
+	border-radius: 2px;
+}
+/*横线并签时线变短*/
+.hline.conLast{
+	width: 47px;
+}
+/*横线的右侧节点*/
+.hline .timeNode {
+	position: absolute;
+	width: 11px;
+	height: 11px;
+	background-color: #39A773;
+	border-radius: 13px;
+	top: -5px;
+	right: 0px;
+}
+/*横线并签线*/
+.conhline{
+	position: absolute;
+	width: 128px;
+	right: -1px;
+	top: 32px;
+	background: #39A773;
+	height: 1px;
+	border-radius: 2px;
+}
+/*竖线并签线*/
+.convline{
+	position: absolute;
+	width: 1px;
+	right: -1px;
+	top: 33px;
+	background: #39A773;
+	height: 123px;
+	border-radius: 2px;
+}
+/*主体*/
+.centerDiv {
+	height: 542px;
+	overflow: auto;
+}
+.trackcenter {
+	width: 100%;
+	height: 100%;
+}
+.trackcenter td {
+	vertical-align: top;
+}
+.nodeArea {
+	width: 100%;
+	height: 71px;
+	padding: 22px 0px 30px;
+}
+.nodeArea.midTD {
+	position: relative;
+}
+.nodeDiv {
+	border-radius: 3px;
+	width: 152px;
+	background-color: white;
+	height: 79px;
+	margin-left: auto;
+}
+.rightTD .nodeDiv {
+	margin-left: 55px;
+}
+.midTD .nodeDiv {
+	margin-right: auto;
+	margin-left: auto;
+}
+.nodeDiv .nodeTitle {
+	height: 12px;
+	line-height: 12px;
+	font-size: 12px;
+	padding: 4px;
+	border-top-right-radius: 3px;
+	border-top-left-radius: 3px;
+	z-index: 2;
+	position: relative;
+}
+
+.nodeDiv .nodeTitle.titleEllipsis {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.nodeDiv .nodeTitle .point {
+	float: right;
+	font-size: 17px;
+	color: white;
+}
+.nodeDiv .userDiv {
+	margin-left: 4px;
+	margin-top: 2px;
+	position: relative;
+}
+.nodeDiv .userDiv .userPhoto {
+	display: inline-block;
+	vertical-align: top;
+}
+.nodeDiv .userDiv .userPhoto img {
+	width: 36px;
+	height: 36px;
+	margin-top: 4px;
+}
+.nodeDiv .userDiv .userText {
+	padding: 1px 4px;
+	color: #6F6F6F;
+	position: absolute;
+	top: 0px;
+	left: 37px;
+	width: 102px;
+}
+
+.nodeDiv .userDiv .userText>:first-child {
+	display: block;
+}
+
+.nodeDiv .userDiv .userText span {
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.nodeDiv .userDiv .userText img {
+	vertical-align: top;
+	margin-top: 2px;
+}
+.userText .mid {
+	color: #2F2F2F;
+}
+.userText .two {
+	display: block;
+	margin-top: 2px;
+}
+/* 已完成 */
+.nodeArea.finish {
+	padding-top: 22px;
+}
+.finish .nodeDiv {
+	width: 200px;
+}
+.finish .nodeTitle {
+	background-color: #39A773;
+	color: #fff;
+}
+.finish .userDiv {
+	margin: 8px 0px 5px 9px;
+}
+/* 正在执行(挂起或待执行)*/
+.nodeArea.runing {
+	padding-top: 22px;
+}
+.runing .nodeDiv {
+	width: 200px;
+}
+.runing .nodeTitle {
+	background-color: #DCDCDC;
+}
+.runing .userDiv {
+	margin: 8px 0px 5px 9px;
+}
+/* 多人协同 */
+.nodeArea.mult {
+	padding-top: 22px;
+}
+.mult .nodeDiv {
+	width: 200px;
+	box-shadow: -1px 1px 5px #8A8A8A;
+	border: solid 1px #FF9B07;
+}
+.mult .nodeTitle {
+	background-color: #FF9B07;
+	color: #fff;
+}
+.mult .userDiv {
+	margin: 8px 0px 5px 9px;
+	position: relative;
+}
+.mult .multiusercoord {
+	position: absolute;
+	top: 23px;
+	left: 19px;
+}
+.mult .multiusercoord img {
+	width: 19px !important;
+	height: 9px !important;
+}
+/* 子流程 */
+.nodeArea.sub {
+	padding-top: 22px;
+}
+.sub .nodeDiv {
+	width: 230px;
+	border: solid 1px #CACACA;
+}
+.sub .nodeTitle {
+	height: 17px;
+	line-height: 17px;
+	padding-left: 10px;
+	font-size: 13px;
+	background-color: #FF9B07;
+	color: #fff;
+}
+.sub .userDiv {
+	margin: 6px 0px 5px 5px;
+}
+.sub .two {
+	margin-top: 4px;
+}
+.bottomDiv {
+	width: 230px;
+	margin-top: 2px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 18px;
+}
+.bottomDiv img {
+	vertical-align: top;
+	margin-top: 1px;
+	padding-left: 2px;
+}
+.rightTD.rsub .nodeDiv {
+	margin-left: 32px;
+}
+
+.messageDiv {
+	overflow: auto;
+	height: 100%;
+}
+.messageDiv .title {
+	background-color: #F8F8F8;
+	color: #6D6D6D;
+	padding: 3px 0px 3px 10px;
+}
+.messageDiv .nodes {
+	padding: 3px 8px 9px;
+	position: relative;
+}
+.messageDiv .nodes .node {
+	text-align: center;
+	width: 61px;
+	margin-top: 6px;
+	display: inline-block;
+}
+.messageDiv .photo {
+	position: relative;
+}
+.messageDiv .photo img {
+	width: 40px;
+	height: 40px;
+}
+.messageDiv .photo .tipimg {
+	position: absolute;
+	top: 19px;
+	left: 45px;
+}
+.messageDiv .photo .tipimg img {
+	width: 16px;
+	height: 16px;
+}
+.node div {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+.cqimg {
+	display: inline-block;
+	vertical-align: top;
+	margin-top: 20px;
+	margin-right: 7px;
+}
+.cqimg.back {
+	filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=2);
+	-moz-transform: rotate(180deg);
+	-o-transform: rotate(180deg);
+	-webkit-transform: rotate(180deg);
+	transform: rotate(180deg);
+}
+.inTd {
+	padding-left: 8px;
+}
+.bqVline {
+	position: absolute;
+	width: 2px;
+	background-color: #DEDEDE;
+}
+.awsui-popbox-arrow-inner,.awsui-popbox-arrow{
+	z-index: 8888;
+}

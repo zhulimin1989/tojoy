@@ -1,0 +1,94 @@
+<script>
+		var param = <#param>;
+		var categories = <#categories>;
+		
+		var appStatus = '<#appStatus>';//判断是启动还是暂停ACTIVE/STOPPED
+		var appStatusInfoDiv=""; 
+		var prex = '<#prex>';
+		var flag_recommend = "<#flag_recommend>";
+		var editbtn = "";
+		var navbtn = "";
+		var stopOrStartbtn = "";
+		var uninstallbtn = "";
+		if(flag_recommend=="recommend"){
+			editbtn = $('<button class="awsui-btn awsui-btn-blue" style="margin: 0 5px 0 0" onclick="ApplicationManagement.edit(\''+param.selectVal+'\',\''+param.isShowParentApp+'\',\''+param.iconurl+'\',\''+param.icon16url+'\',\''+param.icon16url+'\',\''+param.appName+'\',\''+param.appId+'\',\''+param.appRealId+'\',\''+param.version+'\',\''+param.developerName+'\',\''+param.developerUrl+'\',\''+param.prex+'\',\''+param.os+'\',\''+param.apptype+'\',\''+param.uploadfileName+'\',\''+param.resourceType+'\',\''+param.resourceURI+'\','+param.isAutoDistribute+','+param.isBackupable+','+param.isCascadeRemove+',\''+param.trackId+'\',\''+param.deviceType+'\',\''+param.ssoType+'\',\''+param.flag+'\',\''+param.category+'\',\''+param.desc+'\',\''+param.detail+'\',\''+param.isCategoryVisible+'\');return false;">编辑</button>');
+			navbtn = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.navSystemDeploy(\''+param.selectVal+'\',\''+param.isShowParentApp+'\',\''+param.iconurl+'\',\''+param.icon16url+'\',\''+param.icon16url+'\',\''+param.appName+'\',\''+param.appId+'\',\''+param.appRealId+'\',\''+param.version+'\',\''+param.developerName+'\',\''+param.developerUrl+'\',\''+param.prex+'\',\''+param.os+'\',\''+param.apptype+'\',\''+param.uploadfileName+'\',\''+param.resourceType+'\',\''+param.resourceURI+'\','+param.isAutoDistribute+','+param.isBackupable+','+param.isCascadeRemove+',\''+param.trackId+'\',\''+param.deviceType+'\',\''+param.ssoType+'\',\''+param.flag+'\',\''+param.category+'\',\''+param.desc+'\',\''+param.detail+'\',\''+param.isCategoryVisible+'\');return false;">授权</button>');
+			if(appStatus=="ACTIVE"){
+				appStatusInfoDiv = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.suspendApp(\''+param.appId+'\',\''+param.appName+'\',\''+param.flag+'\',\''+param.icon16url+'\');return false;">暂停</button>');
+			}else{
+				appStatusInfoDiv = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.startApp(\''+param.appId+'\',\''+param.appName+'\',\''+param.flag+'\',\''+param.icon16url+'\');return false;">启动</button>');
+			}
+			uninstallbtn = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.uninstall(\''+param.appId+'\',\''+appName+'\',\''+true+'\',\''+param.icon16url+'\');return false;">卸载</button>');
+		}else{
+			editbtn = $('<button class="awsui-btn awsui-btn-blue" style="margin: 0 5px 0 0" onclick="ApplicationManagement.edit(\''+param.selectVal+'\',\''+param.isShowParentApp+'\',\''+param.iconurl+'\',\''+param.icon16url+'\',\''+param.icon16url+'\',\''+param.appName+'\',\''+param.appId+'\',\''+param.appRealId+'\',\''+param.version+'\',\''+param.developerName+'\',\''+param.developerUrl+'\',\''+param.prex+'\',\''+param.os+'\',\''+param.apptype+'\',\''+param.uploadfileName+'\',\''+param.resourceType+'\',\''+param.resourceURI+'\','+param.isAutoDistribute+','+param.isBackupable+','+param.isCascadeRemove+',\''+param.trackId+'\',\''+param.deviceType+'\',\''+param.ssoType+'\',\''+param.flag+'\',\''+param.category+'\',\''+param.desc+'\',\''+param.detail+'\',\''+param.isCategoryVisible+'\');return false;">编辑</button>');
+			navbtn = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.navSystemDeploy(\''+param.selectVal+'\',\''+param.isShowParentApp+'\',\''+param.iconurl+'\',\''+param.icon16url+'\',\''+param.icon16url+'\',\''+param.appName+'\',\''+param.appId+'\',\''+param.appRealId+'\',\''+param.version+'\',\''+param.developerName+'\',\''+param.developerUrl+'\',\''+param.prex+'\',\''+param.os+'\',\''+param.apptype+'\',\''+param.uploadfileName+'\',\''+param.resourceType+'\',\''+param.resourceURI+'\','+param.isAutoDistribute+','+param.isBackupable+','+param.isCascadeRemove+',\''+param.trackId+'\',\''+param.deviceType+'\',\''+param.ssoType+'\',\''+param.flag+'\',\''+param.category+'\',\''+param.desc+'\',\''+param.detail+'\',\''+param.isCategoryVisible+'\');return false;">授权</button>');
+			if(appStatus=="ACTIVE"){
+				appStatusInfoDiv = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.suspendApp(\''+param.appId+'\',\''+param.appName+'\',\''+param.flag+'\',\''+param.icon16url+'\');return false;">暂停</button>');
+			}else{
+				appStatusInfoDiv = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.startApp(\''+param.appId+'\',\''+param.appName+'\',\''+param.flag+'\',\''+param.icon16url+'\');return false;">启动</button>');
+			}
+			uninstallbtn = $('<button class="awsui-btn" style="margin: 0 5px 0 0" onclick="ApplicationManagement.uninstall(\''+param.appId+'\',\''+param.appName+'\',\''+true+'\',\''+param.icon16url+'\');return false;">卸载</button>');
+		}
+		$("#edit_app").append(editbtn);
+		$("#nav_app").append(navbtn);
+		$("#startorstop-div").append(appStatusInfoDiv);
+		$("#uninstall_app").append(uninstallbtn);
+</script>
+<div id="overview-left-div" style="width:57%;margin:10px;white-space:nowrap; float:left;">
+	<div>
+		<div style="float:left;margin-right:5px;">
+			<img width="65px" height="65px" src="<#appIcon>" style="display: <#isShowAppIconImg>;"/>
+			<div style="display:<#isShowAppIconFont>;background: <#iconFontColor>;width: 65px;height: 65px;border-radius: 50%;text-align: center;margin-right: 10px;"><i class="awsui-iconfont" style="font-size: 30px;line-height: 65px;color: #ffffff;"><#iconFontCode></i></div>
+		</div>
+		<div>
+			<table style="color:#696969;  line-height: 20px;">
+				<tr>
+					<td style="width:60px;">应用ID</td><td>:</td><td><#appId></td>
+				</tr>
+				<tr>
+					<td>版本号</td><td>:</td><td><#versionID></td>
+				</tr>
+				<tr>
+					<td>发布日期</td><td>:</td><td><#releaseDate></td>
+				</tr>
+				<tr>
+					<td>开发者</td><td>:</td><td><#developerName></td>
+				</tr>
+				<tr>
+					<td>设备类型</td><td>:</td><td><#deviceType_zh></td>
+				</tr>
+			</table>
+		</div>
+		<div style="color:#323232">
+			<div style="width: 100%;word-break:break-all;white-space: normal; margin: 20px 20px 10px 20px; ">
+				<b><#overview></b>
+			</div>
+			<div  style='width: 100%;word-break:break-all;white-space: normal; margin: 10px 20px 5px 20px;'><#details></div>
+		</div>
+	</div>
+</div>
+<div id="overview-right-div" style="background-repeat:no-repeat;margin:30px 10px 10px 10px;width: 320px;float: right;">
+	<div style="margin-left: 70px;text-align: center;width: 186px;">
+		<div style="width: 91px;font-size:20px;display: inline-block;">安装次数</div>
+		<div style="width: 91px;font-size:20px;display: inline-block;">用户数量</div>
+	</div>
+	<div style="margin-top: 12px;margin-left:70px;text-align: center;width: 185px;">
+		<div style="width:80px;font-size:20px;display: inline-block;"><#appinstallNum></div>
+		<div style="width:80px;font-size:20px;display: inline-block;"><#userNum></div>
+	</div>
+	<hr>
+	<div id="overview-right-operate" style="background-repeat:no-repeat;margin:15px 30px 10px 0;">
+		 <div style="text-align: center;width: 325px;">
+				<div id="edit_app" style="width: 78px;font-size:15px;display: inline-block;">
+				</div>
+				<div id="nav_app" style="width: 78px;font-size:15px;display: inline-block;">
+				</div>
+				<div id="startorstop-div" style="width: 78px;font-size:15px;display: inline-block;">
+				</div>
+				<div id="uninstall_app" style="width: 78px;font-size:15px;display: inline-block;">
+				</div>
+		 </div>
+	</div>
+	<hr>
+</div>
+

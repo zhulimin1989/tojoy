@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>日志查询中心</title>
+
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/console.admin.log.console.info.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript">
+var sid="<#sid>";
+var param1="<#param1>";
+var requestType="<#requestType>";
+var gtext=<#gtext>;
+</script>
+<style type="text/css">
+<!--
+#LogDetail table{
+}
+-->
+</style>
+</head>
+<body>
+  <div id="LogQuery" align="center">
+	  <fieldset style="width:92%;padding:6 6 6 6">
+		  	<legend style="margin:0 0 6 0;border:0;padding:0">筛选当前日志</legend>
+		  	<table style="width:92%;" border=0 cellspacing="3" cellpadding="3">
+			  	<tr><td align="left" noWrap>操作时间</td><td style="padding-left:6px"><select id="time">
+			  		<option value=''>请选择...</option>
+			  		<option value='intoday'>今天</option>
+			  		<option value='in3day'>近三天内</option>
+			  		<option value='inweek'>近一周内</option>
+			  		<option value='inmonth'>近一个月内</option>
+			  	</select></td></tr>
+			  	<tr><td align="left">主体</td><td style="padding-left:6px"><input type='text' id="from"></td></tr>
+			  	<tr><td align="left">地点</td><td style="padding-left:6px"><input type='text' id="ip"></td></tr>
+			  	<tr><td align="left">客体包含</td><td style="padding-left:6px"><input type='text' id="title"></td></tr>
+			  	<tr><td align="left">业务类型</td><td style="padding-left:6px"><input type='text' id="auditobj"></td></tr>
+			  	<tr><td align="left">描述包含</td><td style="padding-left:6px"><input type='text' id="desc"></td></tr>
+			  	<tr><td align="left">级别</td><td style="padding-left:6px;vertical-align:middle;"><input id='lchk0' type='checkbox'><img style='vertical-align:middle;' title='普通级别日志' src = '../aws_img/audit/info2.png'/>&nbsp;&nbsp;<input id='lchk1' type='checkbox'><img style='vertical-align:middle;' title='警告级别日志' src = '../aws_img/audit/warn2.png'/>&nbsp;&nbsp;<input id='lchk2' type='checkbox'><img style='vertical-align:middle;' title='错误级别日志' src = '../aws_img/audit/error2.png'/></td></tr>
+			  	<tr><td align="center" COLSPAN ="2" style="padding:12 0 6 0"><input type='button' id="qbt" style="width:75px" value="确定" onclick="doQuery();"></td></tr>
+		  	</table>
+	  </fieldset>
+	  <br>
+	  <br>
+	  <br>
+	  <div style="width:92%;" align="left"><a id='expa' href='' onclick='doExport();return false;'><U><font color="black">将当前日志另存到本地...</font></U></a></div>
+  </div>
+  <div id="LogDetail">
+  </div>
+  <form action="./message.wf" method=post name=frmMain id=frmMain>
+  	<input type="hidden" name="sid" value="<#sid>">
+  	<input type=hidden name=cmd value="CONSOLE_ADMIN_LOG_EXPORT">
+	<input type=hidden name=param1 value="<#param1>">
+	<input type=hidden name=requestType value="<#requestType>">
+	<input type=hidden name=QStr>
+  </form>
+</body>
+</html>

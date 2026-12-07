@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title><#title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+<script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/clike/clike.js"></script>
+<link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/eclipse.css"/>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript">
+$(function(){
+		codeEditor = CodeMirror.fromTextArea(document.getElementById("codes"), {
+		lineNumbers : true,
+		matchBrackets : true,
+		readOnly : true,
+		tabSize : 4,
+		theme : "eclipse",
+		mode : "text/x-java"
+	});
+	$("#dlg").hide();
+
+
+});
+
+function sampleCode(cmdVal, type){
+	awsui.ajax.request({
+	    url : "./jd",
+	    method : "POST",
+	    data : {cmd:"CONSOLE_I_CC_API_CODE",cmdVal:cmdVal,sid:'<#sid>', type:type},
+	    ok : function(r) {
+	    	$("#dlg").dialog();
+	    	codeEditor.setValue(r.data.code);
+	    }
+	});
+}
+</script>
+<style type="text/css">
+.title-intro {
+	text-indent: 2em;
+	margin-top: 30px;
+	word-break: break-all;
+	font-size: 18px;
+	font-weight: bold;
+}
+ul {
+	padding-left: 20px;
+}
+li {
+	list-style-type: disc;
+}
+.apilist {
+	padding-left: 2em;
+	list-style-position: inside;
+}
+</style>
+</head>
+<body style='background-color:#FFF'>
+<p class="title-intro"><#desc></p>
+<#content>
+<div id="dlg" title="示例代码" style="width:760px;">
+    <textarea id="codes"></textarea>
+</div>
+</body>
+</html>
+<script>
+	$(document).ready(function(){
+		//定位焦点
+		var method="<#method>";
+		if(typeof (method)!="undefined"&&method!=""){
+			location.href = "#"+method;
+		}
+
+	});
+</script>

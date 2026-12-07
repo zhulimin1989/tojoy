@@ -1,0 +1,260 @@
+@CHARSET "UTF-8";
+
+/**
+ * 新版图形设计器聊天窗口-CSS
+ */
+ #desiger_chattingbox{
+ 	display: none;
+ }
+#desiger_chattingbox,#desiger_chattingbox *{
+	padding:0px;margin:0px;
+}
+#desiger_chattingbox ::-webkit-scrollbar,#desiger_chattingbox ::scrollbar{
+	width: 8px;
+	height: 8px;
+}
+#desiger_chattingbox ::-webkit-scrollbar-thumb,#desiger_chattingbox ::scrollbar-thumb{
+	border-width: 1px;
+	border-style: solid;
+	border-color: white;
+	border-radius: 6px;
+	background: #D7D7D7;
+}
+#desiger_chattingbox ::-webkit-scrollbar-track-piece,#desiger_chattingbox ::scrollbar-track-piece{
+	width: 11px;
+	height: 11px;
+}
+#desiger_chattingbox{
+	position:absolute;
+	left:174px;
+	bottom:-10px;
+	min-height:20px;
+	width:270px;
+	background:#fff;
+	font-size: 13px;
+	font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+	-moz-box-shadow: 0 3px 5px 0 #c3c4c6;
+	-webkit-box-shadow: 0 3px 5px 0 #C3C4C6;
+	box-shadow: 0 3px 5px 0 #C3C4C6;
+	border: 1px solid #999;
+	z-index:2;
+}
+
+#desiger_chattingbox .chatting_header{
+	border-top: #BFBFBF solid 1px;
+	border-bottom: #666 solid 1px;
+	background-color: #a6a6a6;
+	background-image: -webkit-linear-gradient(top,#b2b2b2,#9b9b9b);
+	background-image: -moz-linear-gradient(top,#b2b2b2,#9b9b9b);
+	background-image: -ms-linear-gradient(top,#b2b2b2,#9b9b9b);
+	background-image: -o-linear-gradient(top,#b2b2b2,#9b9b9b);
+	background-image: linear-gradient(top,#b2b2b2,#9b9b9b);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#b2b2b2',endColorstr = '#9b9b9b',GradientType = 0);
+	-ms-filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#b2b2b2',endColorstr = '#9b9b9b',GradientType = 0);
+	position:relative;
+	height:20px;
+	line-height:20px;
+	cursor:pointer;
+}
+#desiger_chattingbox .chatting_header-min{
+	background-color: #8c8989 !important;
+	background-image: -webkit-linear-gradient(top,#a2a1a1,#8c8989) !important;
+	background-image: -moz-linear-gradient(top,#a2a1a1,#8c8989) !important;
+	background-image: -ms-linear-gradient(top,#a2a1a1,#8c8989) !important;
+	background-image: -o-linear-gradient(top,#a2a1a1,#8c8989) !important;
+	background-image: linear-gradient(top,#a2a1a1,#8c8989) !important;
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#a2a1a1',endColorstr = '#8c8989',GradientType = 0) !important;
+	-ms-filter: progid:DXImageTransform.Microsoft.gradient(startColorstr = '#a2a1a1',endColorstr = '#8c8989',GradientType = 0) !important;
+}
+#desiger_chattingbox .chatting_header.flicker_box{
+	background:#90ca73 !important;
+}
+#desiger_chattingbox .chatting_header.flicker_box .title{
+	text-shadow: none;
+	color: #333;
+}
+#desiger_chattingbox .chatting_header .title{
+	position:relative;
+	display:inline-block;
+	line-height:20px;
+	color: #333;
+	font-size:13px;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.33);
+	margin-left:5px;
+}
+#desiger_chattingbox .chatting_header  .chatting_icon{
+	position:absolute;
+	display:inline-block;
+	width: 12px;
+	height: 12px;
+	background-repeat: no-repeat;
+	cursor: pointer;
+	overflow: hidden;
+	line-height: 1000px;
+	background-image: url(../images/diagraming/designer-collaboration-box.png);
+	border: 1px solid transparent;
+	text-shadow: 0px 1px 0px rgba(255, 255, 255, 0.9);
+	border-radius: 2px;
+	-moz-border-radius: 2px;
+	-webkit-border-radius: 2px;
+}
+#desiger_chattingbox .chatting_header .oper-icon{
+	right:23px;
+	top:10px;
+	margin-top:-6px;
+	background-position: -2px -18px;
+}
+#desiger_chattingbox .chatting_header .close-icon{
+	right:6px;
+	top:10px;
+	margin-top:-6px;
+	background-position: -37px -19px;
+}
+#desiger_chattingbox .chatting_header .oper-icon:hover{
+	margin-top:-6px;
+	right:23px;
+	background-color: #878787;
+	border-color: #737373;
+}
+#desiger_chattingbox .chatting_header .close-icon:hover{
+	margin-top:-6px;
+	right:6px;
+	background-color: #878787;
+	border-color: #737373;
+}
+#desiger_chattingbox  .chatting_main{
+	width:270px;
+	position:relative;
+	margin: 10px auto;
+	margin-top:0px;
+	background:#ffffff;
+	display:none;
+}
+#desiger_chattingbox .users-wrap{
+	max-height:100px;
+	overflow-y:hidden;
+}
+#desiger_chattingbox .users-wrap .users li {
+	background: whiteSmoke;
+	border-bottom: 1px solid #E1E1E1;
+	padding: 5px 10px;
+	display: list-item;
+	text-align: -webkit-match-parent;
+}
+#desiger_chattingbox .users-wrap .users li span.off_line{
+	background: url(../images/diagraming/designer-collaboration-box.png) no-repeat;
+	background-position: 0px 0px;
+	width: 15px;
+	height: 13px;
+	margin-right:3px;
+	display: inline-block;
+	border-radius: 2px;
+	overflow: hidden;
+}
+#desiger_chattingbox .users-wrap .users li span.on_line{
+	background-position: -65px 0px !important;
+}
+#desiger_chattingbox  .chatting_main .chatting_content{
+	position:relative;
+	height:200px;
+	padding: 5px 10px;
+	border-bottom: 1px solid #E1E1E1;
+	margin-bottom:10px;
+	overflow-y:auto;
+}
+/* 信息内容展示样式---start */
+#desiger_chattingbox  .chatting_main .chatting_content .chatting-msg-list{
+}
+#chatting-msg-list dl{
+	position:relative;
+}
+#chatting-msg-list dl dd{
+	display: block;
+	clear: both;
+	-webkit-margin-start: 0px !important;
+}
+#chatting-msg-list .mb-msg{
+	margin-bottom: 1px;
+}
+#chatting-msg-list .mb-msg .wbim_msgpos {
+	position: relative;
+	margin: 5px 2px 0px;
+}
+#chatting-msg-list .msg_box {
+	-moz-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	border-radius: 5px;
+	padding: 5px;
+	
+}
+#chatting-msg-list .msg_box .msg {
+	display: block;
+	line-height: 14px;
+	word-wrap: break-word;
+	word-break: break-all;
+}
+#chatting-msg-list .msg_box .msg .user{
+	color:#4183C4;margin-right:3px;
+	margin-left:-3px;
+}
+#chatting-msg-list .msg_box .msg .msg_txt{
+	word-wrap: break-word;
+	word-break: break-all;
+	line-height:16px;
+}
+/* 信息内容展示样式---end */
+
+#desiger_chattingbox  .chatting_main #chatting_edit{
+	width: 234px;
+	height: 40px;
+	padding:3px;
+	margin-left:15px;
+	margin-bottom:5px;
+}
+#desiger_chattingbox  .chatting_main .chatting_bottom{
+	width:240px;
+	height:30px;
+	position:relative;
+	margin:0px auto;
+	line-height:20px;
+}
+#desiger_chattingbox  .chatting_main .chatting_bottom .limit{
+	display:inline-block;
+}
+#desiger_chattingbox  .chatting_main .chatting_bottom .designer_button{
+	line-height:23px;
+	height: 23px;
+	font-size:12px;
+	position:absolute;
+	top:0px;right:0px;
+	border: 0;
+}
+.join_msg{
+	min-width:200px;
+	max-width:290px;
+	min-height:25px;
+	position:absolute;
+	top:159px;
+	left:50%;
+	margin-left:-500px;
+	border:1px solid #ddd;
+	background:#efeeee;
+	padding:5px;
+	line-height:25px;
+	font-size:18px;
+	color:#4183C4;
+	word-wrap: break-word;
+	word-break: break-all;
+	z-index:5;
+	opacity:0.7;
+	filter:alpha(opacity=70);
+}
+.join_msg .msg-content{
+	display:block;
+	padding:5px;
+	line-height:25px;
+	font-size:18px;
+	color:#4183C4;
+	word-wrap: break-word;
+	word-break: break-all;
+}

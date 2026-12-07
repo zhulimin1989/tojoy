@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AWSRunTimeManager</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css"/>
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+</head>
+<body leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" >
+<form action="./w" method=post name=frmMain>
+	<#sid>
+<script type="text/javascript">
+<#SID_THREAD>
+//运行监控时的 主体框架
+AWSRuntimeManagerView=function(){
+	var viewport;
+	var AWSMonitorTabs;
+	function initAWSRuntimeManagerView(){
+		AWSMonitorTabs=new Ext.TabPanel({
+			region:'center',
+			deferredRender:false,
+			activeTab:0,
+			enableTabScroll:true,
+			border: false,
+			items:[{
+				contentEl:'AWSRuntimeManagerCenter',
+				id: 'AWSRuntimeManagerCenter_ID',
+				title: '服务器运维监控',
+				autoScroll:true,
+				iconCls:''
+			}
+			]
+		});
+		viewport = new Ext.Viewport({
+			layout:'border',
+			items:[{
+					region: 'center',
+					layout: 'fit',
+					items: AWSMonitorTabs
+				}
+			 ]
+		});
+		
+	}
+	return {
+		init : function(){
+			Ext.util.CSS.swapStyleSheet('theme', '../aws_js/extjs2/css/xtheme-gray.css');
+			Ext.QuickTips.init();
+			initAWSRuntimeManagerView();
+		},
+		getView:function(){
+			return viewport;
+		},
+		getTabs:function(){
+			return AWSMonitorTabs;
+		},
+		createViewTab:function(tabsid,tabst,cls,tabsu){ 
+			
+			var p=AWSMonitorTabs.getItem(tabsid);
+			if(p==null){
+				AWSMonitorTabs.add({
+			   title: tabst ,
+				 id:tabsid,
+				 closable:true,
+				 autoScroll:true,
+				 iconCls:cls,
+				 html:'<iframe src='+tabsu+' frameborder=0 width=100% height=100%></iframe>'
+				}).show();  
+			}else{
+				p.show();
+			}
+		} 
+	};
+}();
+Ext.EventManager.onDocumentReady(AWSRuntimeManagerView.init, AWSRuntimeManagerView, true);
+</script>
+<div id="AWSRuntimeManagerCenter">
+	<iframe name="AWS_Runtime_Manager_Frame" id="AWS_Runtime_Manager_Frame" src=<#src> frameborder=0 height=100% width=100% ></iframe>	
+</div>
+</form>
+</body>
+</html>

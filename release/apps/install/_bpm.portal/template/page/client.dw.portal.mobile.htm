@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script> var  isMobile = true;<#isDesigner></script>
+	<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title><#viewName></title>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.portal/css/dataWindow/client.dw.main.mobile.css">
+	<script src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!--<script src="../commons/js/jquery/scripts/jQueryVersion/jquery-3.3.1.min.js"></script>-->
+	<script src="../commons/js/jquery/scripts/jQueryMobileVersion/jquery.mobile.custom.min.js"></script>
+	<script src="../commons/js/awsui.js"></script>
+
+	<script type="text/javascript" src="../commons/js/aws.mobile.api.js"></script>
+	<script type='text/javascript' src='../apps/_bpm.portal/js/client.dw.api.js'></script>
+	<#importLink>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.grid.mobile.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.behavior.mobile.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.util.js"></script>
+	<!--
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.process.event.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.event.js"></script>
+ -->
+	<#userExtendJs>
+	<script type="text/javascript">
+		var 自定义配置 ="<I18N#自定义配置>";
+		var 每 = "<I18N#每>";
+		var 合计   = "<I18N#合计>";
+		var 暂无搜索结果   = "<I18N#暂无数据>";
+		var 统计   = "<I18N#统计>";
+		var 收起 ="<I18N#收起>";
+		var 最大化 ="<I18N#最大化>";
+		var 还原窗口 ="<I18N#还原窗口>";
+		var treeSearcherI18N ="<I18N#搜素结果的父节点保留所有后代节点。>";
+		var 已开启 ="<I18N#已开启>";
+		var 已关闭 ="<I18N#已关闭>";
+		var 你选中了清空委托记录 = "<I18N#你选中了清空委托记录>";
+		var 委托说明不允许为空 = "<I18N#委托说明不允许为空>";
+		var 失效时间不能小于生效时间 = "<I18N#失效时间不能小于生效时间>";
+		var 你选中了删除一条委托记录 = "<I18N#你选中了删除一条委托记录>";
+		var 你选中了已办任务收回 = "<I18N#你选中了已办任务收回>";
+		var 你选中了增加一条委托记录 = "<I18N#你选中了增加一条委托记录>";
+		var 委托说明 = "<I18N#委托说明>";
+		var 收回原因不允许为空 = "<I18N#收回原因不允许为空>";
+		var 流程不允许为空 = "<I18N#流程不允许为空>";
+		var 代理人不允许为空 = "<I18N#代理人不允许为空>";
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 撤销原因不允许为空 = "<I18N#撤销原因不允许为空>";
+		var 请检查工作台全局属性打开方式参数设置 = "<I18N#请检查工作台全局属性打开方式参数设置>";
+		var 撤销 = "<I18N#撤销>";
+		var 收回 = "<I18N#收回>";
+		var 确认要催办当前的办理者吗 = "<I18N#确认要催办当前的办理者吗>";
+		var 添加委托设置 = "<I18N#添加委托设置>";
+		var 失效时间不允许为空 = "<I18N#失效时间不允许为空>";
+		var 生效时间不允许为空 = "<I18N#生效时间不允许为空>";
+		var 数据已刷新 = "<I18N#页面已刷新>";
+		var tips ="<I18N#提示>";
+		var 重置 ="<I18N#重置>";
+		var 编辑信息 = '<I18N#编辑信息>';
+		var 详细信息 = '<I18N#详细信息>';
+		var 添加信息 = '<I18N#添加信息>';
+		var 下载附件 = '<I18N#下载附件>';
+		var 附件下载 = '<I18N#附件下载>';
+		var 编辑附件 = '<I18N#编辑附件>';
+		var 上传附件 = '<I18N#上传附件>';
+		var dataSourceType = '<#datasourcetype>';
+		var 暂无记录 = '<I18N#暂无记录>';
+		var 数据更新失败 = '<I18N#数据更新失败>';
+		var 数据加载失败请查看日志信息或者请检查当前视图是否正确配置了数据源信息 = '<I18N#数据加载失败请查看日志信息或者请检查当前视图是否正确配置了数据源信息>';
+		var 当前的数据窗口模型不存在请检查配置 = '<I18N#当前的数据窗口模型不存在请检查配置>';
+		var 字段未配置或已配置字段已失效请配置数据信息 = "<I18N#字段未配置或已配置字段已失效请配置数据信息>";
+		var 当前的数据窗口模型中数据列表存在问题请检查配置 = '<I18N#当前的数据窗口模型不存在请检查配置>';
+		var 数据加载失败执行SQL语句时出现错误 = '<I18N#数据加载失败执行SQL语句时出现错误>';
+		var 请检查所实施的SQL语句 = '<I18N#请检查所实施的SQL语句>';
+		var 在执行中发生异常 = '<I18N#在执行中发生异常>';
+		var securityText = {"0":"<I18N#普通>","1":"<I18N#秘密>","2":"<I18N#机密>","3":"<I18N#绝密>"};
+		var year = "<I18N#年>";
+		var month = "<I18N#月>";
+		var day = "<I18N#天>";
+		var hour = "<I18N#时>";
+		var minute = "<I18N#分>";
+		var second = "<I18N#秒>";
+		var titleTrack = "<I18N#跟踪>";
+		var titleEmail = "<I18N#邮件>";
+		var titleNotify = "<I18N#通知>";
+		var titleSMS = "<I18N#短信>";
+		var titleRevocation = "<I18N#撤销>";
+		var titleLock = "<I18N#该任务不能撤销>";
+		var titleRevoke = "<I18N#收回>";
+		var 上一步 = "<I18N#上一步>";
+		var 下一步 = "<I18N#下一步>";
+		var 完成 = "<I18N#完成>";
+
+		//MOBILE
+		var 正在刷新 = "<I18N#正在刷新>";
+		var 正在加载 = "<I18N#正在加载>";
+		var 上拉可以加载 = "<I18N#上拉可以加载>";
+		var 释放立即加载 = "<I18N#释放立即加载>";
+		var 下拉可以刷新 = "<I18N#下拉可以刷新>";
+		var 释放立即刷新 = "<I18N#释放立即刷新>";
+		var 已经到底部 = "<I18N#已经到底部>";
+		var 编辑选中数据 = "<I18N#编辑选中数据>";
+		var 删除 = "<I18N#删除>";
+		var 上一页 = "<I18N#上一页>";
+		var 下一页 = "<I18N#下一页>";
+		var 无数据 = "<I18N#无数据>";
+		var 显示0到1条共2条 = "<I18N#显示 {0} 到 {1} 条,共 {2} 条>";
+		var 提示 = "<I18N#提示>";
+		var 继续 = "<I18N#继续>";
+		var 至少设置一个显示字段 = "<I18N#至少设置一个显示字段>";
+		var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+		var 每页显示行数 = "<I18N#每页显示行数>";
+		var 保存后需要刷新页面是否继续执行 = "<I18N#保存后需要刷新页面是否继续执行>";
+		var dwcustomgoon = "<I18N#dwcustomgoon>";
+		var 列宽列锁每页显示行数字段隐藏及顺序 = "<I18N#列宽列锁每页显示行数字段隐藏及顺序>";
+		var 此操作将会恢复到此视图的默认配置其中包括 = "<I18N#此操作将会恢复到此视图的默认配置其中包括>";
+		var 多级表头 = "<I18N#多级表头>";
+		var 删除成功 = "<I18N#删除成功>";
+		var 字典 = "<I18N#字典>";
+		var 上一步 = "<I18N#上一步>";
+		var 下一步 = "<I18N#下一步>";
+		var 完成 = "<I18N#完成>";
+		var 当前视图处于SQL数据源请自定义开发该行为 = "<I18N#当前视图处于SQL数据源，请自定义开发该行为>";
+		var 删除失败 = "<I18N#删除失败>";
+		var 请选择一条以上的数据 = "<I18N#请选择一条以上的数据>";
+		var 您选择的第 = "<I18N#您选择的第>";
+		var 行流程不允许删除 = "<I18N#行流程不允许删除>";
+		var 行数据不允许删除 = "<I18N#行数据不允许删除>";
+		var 行流程已开始不允许删除 = "<I18N#行流程已开始不允许删除>";
+		var 行为流程通知不允许删除 = "<I18N#行为流程通知不允许删除>";
+		var dwprintinfo = "<I18N#dwprintinfo>";
+		var 不能找到rowIndx请联系管理员检查模板信息 = "<I18N#不能找到rowIndx请联系管理员检查模板信息>";
+		var 必须保留 = "<I18N#必须保留>";
+		var 位小数 = "<I18N#位小数>";
+		var 必须为数字 = "<I18N#必须为数字>";
+		var  为数值类型不允许为空 = "<I18N#为数值类型不允许为空>";
+		var 长度不能大于 = "<I18N#长度不能大于>";
+		var 个字符 = "<I18N#个字符>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 缺少唯一标识字段 = "<I18N#缺少唯一标识字段>";
+		var 保存失败 = "<I18N#保存失败>";
+		var 数据缺少唯一标识字段请检查配置 = "<I18N#数据缺少唯一标识字段请检查配置>";
+		var 任务已删除 = "<I18N#任务已删除>";
+		var 确定要删除此下载记录吗 = "<I18N#确定要删除此下载记录吗>";
+		var 下载错误执行导出时失败 = "<I18N#下载错误执行导出时失败>";
+		var 正在写入文件 = "<I18N#正在写入文件>";
+		var 删除任务 = "<I18N#删除任务>";
+		var 正在准备数据 = "<I18N#正在准备数据>";
+		var 下载 = "<I18N#下载>";
+		var 删除 = "<I18N#删除>";
+		var 导出失败 = "<I18N#导出失败>";
+		var 隐藏 = "<I18N#隐藏>";
+		var 数据导出任务列表 = "<I18N#数据导出任务列表>";
+		var 请至少选择一列导出 = "<I18N#请至少选择一列导出>";
+		var 暂无任务 = "<I18N#暂无任务>";
+		var 如果实际数据大于 = "<I18N#如果实际数据大于>";
+		var 条数据需要更多的等待时间是否继续 = "<I18N#条数据需要更多的等待时间是否继续>";
+		var 限制条数需要填写正整数 = "<I18N#限制条数需要填写正整数>";
+		var 请至少选择一列导出 = "<I18N#请至少选择一列导出>";
+		var 填写0或不填为导出模板 = "<I18N#填写0或不填为导出模板>";
+		var 数值过大 = "<I18N#数值过大>";
+		var 扩展出现问题请联系管理员 = "<I18N#扩展出现问题请联系管理员>";
+		var 字段未配置或已配置字段已失效请配置数据信息 = "<I18N#字段未配置或已配置字段已失效请配置数据信息>";
+		var 无可显示的数据 = "<I18N#无可显示的数据>";
+		var 设计时不支持钻取方法 = "<I18N#设计时不支持钻取方法>";
+		var 存在正在导入的任务请稍后新建 = "<I18N#存在正在导入的任务请稍后新建>";
+	</script>
+	<script type="text/javascript">
+		var sessionId = "<#sessionId>";
+		var processGroupName = "<#processGroupName>";
+		var processGroupId = "<#processGroupId>";
+		var processDefid = "<#processDefid>";
+		var activityDefid = "<#activityDefid>";
+		var boId = "<#boId>";
+		var boName = "<#boName>";
+		var dataBaseType = "<#dataBaseType>";
+		var $grid;
+		var dwId = "<#dwId>";
+		var dwViewId = "<#dwViewId>";
+		var viewType = "<#viewType>";
+		var viewSpecies = "<#viewSpecies>";
+		var engineType = "<#engineType>";
+		var dTarget = <#dTarget>;
+		var dsearch = <#dsearch>;
+		var isBoForm = <#isBoForm>;
+		var tarTitle = "<#title>";
+		var xmlConfig = [];
+		var addressConfig = [];
+		var treeDictConfig = [];
+		var DWcustomSet = <#DWcustomSet>;
+		var refConfig = {};
+		var isLike = <#isLike>;
+		var dwType = <#dwType>;
+		var dwReportType = <#dwReportType>;
+		var viewName = '<#viewName>';
+		var backUrl = <#backUrl>;
+		var urlParam = <#urlParam>;
+		var urlCondition = <#urlCondition>;
+	</script>
+		<#defalutHeight>
+</head>
+<body style="overflow:hidden;">
+<div id="DW-design-frame">
+<div id="dwMaker" style="position:absolute;top:0px;left:0px;height:100%;width:100%;background-color: #fff;z-index:789;"></div>
+<form id="frmMain" name="frmMain"  action=""  style="overflow:hidden;">
+	<#content>
+		<#sid>
+			<input type="hidden" id="uid" name="uid" value="<#uid>">
+			<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+			<input type="hidden" id="cmd" name="cmd"/>
+			<!--当前展示页-->
+			<input type="hidden" id="pageCount" name="pageCount" value=""/>
+			<!--当前记录的总页数-->
+			<input type="hidden" id="formModelId" name="formModelId" value="0"/>
+			<input type="hidden" id="processInstId" name="processInstId" value=''/>
+			<input type="hidden" id="taskInstId" name="taskInstId" value=''/>
+			<input type="hidden" id="openState" name="openState" value=''/>
+			<input type="hidden" id="formId" name="formId" value=''/>
+			<input type="hidden" id="isReset" value="<#isReset>">
+			<input type="hidden" id="hideColumnHtml" value="<#hideColumnHtml>">
+			<input type="hidden" id="showColumnHtml" value="<#showColumnHtml>">
+</form>
+<div style=" display:none; border:0px solid #000; width:160px; z-index:1000; top: 82px; left: 216px; position:absolute;" id="dia"></div>
+<div id='DWdownFileDiv' style='display:none;'>
+	<iframe id='DWdownFileFrame' name='DWdownFileFrame' src='' width='100%' height='100%'></iframe>
+</div>
+<div id="dw_mobile_target" class="" style="display:none;">
+		<iframe id="dw_mobile_target_frame" frameborder="0" width="100%" height="100%"></iframe>
+</div>
+<div id='boItemNameSearch_div' class='mui-search-div'></div>
+<#userProfileHtml>
+	<form id="FrmPrint" name="FrmPrint" method="post" action="./w">
+		<input type="hidden" name="cmd" value="CLIENT_BPM_FORM_PAGE_PRINT">
+		<input type="hidden" name="processInstId" value="">
+		<input type="hidden" name="taskInstId" value="">
+		<input type="hidden" id="formDefId" name="formDefId" value="">
+		<input type="hidden" name="sid" value="">
+		<input type="hidden" id="isMobile" name="isMobile" value="true">
+		<input type="hidden" id="dwViewId" name="dwViewId" value="">
+		<input type="hidden" name="appId" value="">
+		<input type="hidden" id="processGroupId" name="processGroupId" value="">
+		<input type="hidden" id="condition" name="condition" value="">
+	</form>
+	<form id="FrmAction" name="FrmAction" method="post" action="./w">
+		<input type="hidden" name="cmd" value="CLIENT_DW_PORTAL">
+		<input type="hidden" name="sid" value="">
+		<input type="hidden" name="processGroupName" value="">
+		<input type="hidden" name="processGroupId" value="">
+		<input type="hidden" name="dwViewId" value="">
+		<input type="hidden" name="condition" value="">
+		<input type="hidden" name="backUrl" value="">
+	</form>
+	<div id="dataViewDialog"    style="width:600px;display:none" title='数据视图'>
+		<div  id='showChartDataView' class="chartDataView"> </div>
+	</div>
+</div>
+	<#consoleSettingHtml>
+</body>
+<svg style="display: none;">
+	<symbol id="icon-searcherMore" viewBox="-100 -150 1250 1250">
+		<title>searcherMore</title>
+		<path d="M608.05473975 652.94866963c43.62593975-56.05350717 69.64615902-126.60584297 69.64615901-203.11305482 0-182.91825778-148.35408592-331.2723437-331.2723437-331.2723437S15.15621136 266.91735703 15.15621136 449.83561481s148.35408592 331.2723437 331.2723437 331.2723437c76.50721185 0 146.93009383-26.02021925 203.11305481-69.51670518l139.42177186 139.6806795c8.15559111 8.15559111 18.64135111 12.16865975 29.25656494 12.16865975 10.61521383 0 21.23042765-4.01306864 29.25656494-12.16865975 16.18172839-16.18172839 16.18172839-42.33140148 0-58.64258369L608.05473975 652.94866963z m-437.29502814-27.44421136c-46.86228543-46.86228543-72.75305086-109.25903013-72.75305086-175.66884346 0-66.40981333 25.89076543-128.67710419 72.75305086-175.66884345 46.86228543-46.86228543 109.25903013-72.75305086 175.66884345-72.75305086 66.40981333 0 128.67710419 25.89076543 175.66884346 72.75305086C568.95968395 321.15851061 594.85044939 383.5552553 594.85044939 449.83561481c0 66.40981333-25.89076543 128.67710419-72.75305087 175.66884346-46.86228543 46.86228543-109.25903013 72.75305086-175.66884346 72.75305087-66.40981333 0-128.67710419-25.89076543-175.66884345-72.75305087zM719.25557728 201.54317431l248.55134815-0.12945381c22.91332741 0 41.42522469-18.51189728 41.4252247-41.4252247s-18.51189728-41.42522469-41.4252247-41.42522469l-248.55134815 0.12945383c-22.91332741 0-41.42522469 18.51189728-41.42522469 41.42522469s18.64135111 41.42522469 41.42522469 41.42522468zM967.93637925 450.87124543l-165.57144494-0.38836149c-22.91332741 0-41.42522469 18.51189728-41.42522468 41.4252247s18.51189728 41.42522469 41.42522468 41.42522469l165.57144494 0.38836148c22.91332741 0 41.42522469-18.51189728 41.4252247-41.42522468s-18.64135111-41.42522469-41.4252247-41.4252247zM967.80692543 782.66140444l-82.59154173-0.38836148c-22.91332741 0-41.42522469 18.51189728-41.42522468 41.42522468s18.51189728 41.42522469 41.42522468 41.42522471l82.59154173 0.38836148c22.91332741 0 41.42522469-18.51189728 41.4252247-41.42522469s-18.64135111-41.42522469-41.4252247-41.4252247z"></path>
+	</symbol>
+	<symbol id="icon-more" viewBox="0 0 15 15" width="100%" height="100%" preserveAspectRatio="xMaxYMax meet">
+		<title>more</title>
+		<path d="M8 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344zM12 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344zM4 6.656c0.719 0 1.344 0.625 1.344 1.344s-0.625 1.344-1.344 1.344-1.344-0.625-1.344-1.344 0.625-1.344 1.344-1.344z"></path>
+	</symbol>
+	<!--<symbol id="icon-filter" viewBox="0 0 1024 1024" width="20" height="20">
+		<path d="M859.02 234.524l0.808-0.756 0.749-0.813c27.047-29.356 33.876-70.34 17.823-106.957-15.942-36.366-50.416-58.957-89.968-58.957H163.604c-38.83 0-73.043 22.012-89.29 57.444-16.361 35.683-10.632 76.301 14.949 106.004l0.97 1.126 280.311 266.85 2.032 312.074c0.107 16.502 13.517 29.805 29.995 29.805l0.2-0.001c16.568-0.107 29.912-13.626 29.804-30.194l-2.198-337.564-296.478-282.241c-9.526-11.758-11.426-26.933-5.044-40.851 6.446-14.059 19.437-22.452 34.75-22.452h624.828c15.6 0 28.69 8.616 35.017 23.047 6.31 14.391 3.924 29.831-6.354 41.497l-304.13 284.832 1.302 458.63c0.047 16.54 13.469 29.916 29.998 29.915h0.087c16.568-0.047 29.962-13.517 29.915-30.085L573.04 502.36l285.98-267.836z"/>
+		<path d="M657.265 595.287c0 16.498 13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.498 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997H687.262c-16.498 0-29.997 13.499-29.997 29.997zM931.159 734.169H687.262c-16.498 0-29.997 13.499-29.997 29.997s13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.499 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997zM931.159 903.047H687.262c-16.498 0-29.997 13.499-29.997 29.997s13.499 29.997 29.997 29.997h243.897c16.498 0 29.997-13.499 29.997-29.997 0-16.498-13.499-29.997-29.997-29.997z"/>
+	</symbol>-->
+	<symbol id="icon-point" viewBox="0 240 1024 1024" width="5" height="5">
+		<title>point</title>
+		<path d="M512 512m-512 0a14 14 0 1 0 1024 0 14 14 0 1 0-1024 0Z"></path>
+	</symbol>
+</svg>
+<div id="refershDiv" class="refershDiv">
+	<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+		<rect  transform='rotate(0 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s'  begin='0s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(30 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.083s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(60 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.166s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(90 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.25s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(120 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.333s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(150 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.416s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(180 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.5s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(210 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.583s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(240 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.666s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(270 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.75s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(300 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.833s' repeatCount='indefinite'/>
+		</rect>
+		<rect  transform='rotate(330 50 50) translate(0 -25)'>
+			<animate attributeName='opacity' from='1' to='0' dur='1s' begin='0.916s' repeatCount='indefinite'/>
+		</rect>
+	</svg>
+</div>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("#dwMaker").hide();
+		try {
+			awsWebview.setCanGoback(false);
+		} catch (e) {
+		
+		}
+		if(!isBoForm){
+			$.simpleAlert("<I18N#此数据视图绑定的数据源和表单不一致请联系管理员>","info","no");
+		}
+	});
+</script>
+</html>

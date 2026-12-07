@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 请选择要授权的记录 = "<I18N#请选择要授权的记录>";
+			var 授权成功 = "<I18N#授权成功>";
+			var 权限组 = "<I18N#权限组>";
+			var 分类 = "<I18N#分类>";
+			var 说明 = "<I18N#说明>";
+			var 请选择权限组分类 = "<I18N#请选择权限组分类>";
+		</script>
+<title><I18N#授权权限组></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.common.group.usersecurity.add.js"></script>
+<style>
+	.filterRight {
+		margin-right: 5px;
+		float: right;
+	}
+</style>
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div  class="awsui-toolbar">
+		<div class="align-right">
+			<div class="awsui-form-input">
+				<input type="text" class="awsui-txt" id="permissionName" autocomplete="off" placeholder="<I18N#输入关键字>">
+				<span class="awsui-iconfont awsui-iconimg-right">&#xe6e9;</span>
+			</div>
+			<!--<input type="text" id="permissionName" class="awsui-input" autocomplete="off" placeholder="<I18N#输入关键字>">-->
+			<select id="categoryName" class="awsui-select2 txt" style="width:180px;">
+				<#options>
+			</select>
+		</div>
+	</div>
+	<div id="secGridAdd"></div>
+	<div style="position: absolute;right: 0px;top:40px;width:18%;margin-right:5px;overflow-y:auto;border: 1px solid #dedede;padding:3px;" name="selectCondition" id="selectCondition">
+	</div>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=securityList>
+	<input type=hidden name=groupId>
+	<input type=hidden name=id value='<#id>'>
+	<input type=hidden name=permissionType value='<#permissionType>'>
+</form>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var sid = '<#sessionId>';
+		var options = <#options>;
+		var 当前服务不需要输入输出参数配置 = "<I18N#当前服务不需要输入输出映射>";
+		var 远程子流程暂不支持映射请参考文档通过事件实现数据对接 = "<I18N#远程子流程暂不支持映射请参考文档通过事件实现数据对接>";
+		var 常量 = "<I18N#常量>";
+		var 自定义常量 = "<I18N#自定义常量>";
+		var 提示 = "<I18N#提示>";
+		var 确定要删除选择的连线吗 = "<I18N#确定要删除选择的连线吗>";
+		var 确定要删除选择的公式吗 = "<I18N#确定要删除选择的公式吗>";
+		var 结果 = "<I18N#结果>";
+		var 变量 = "<I18N#变量>";
+		var 系统常量 = "<I18N#系统常量>";
+		var 不允许重复映射 = "<I18N#不允许重复映射>";
+		var 按历史路径回退至上一节点 = "<I18N#按历史路径回退至上一节点>";
+		var 按历史路径回退至上一人工节点 = "<I18N#按历史路径回退至上一人工节点>";
+		var 继续 = "<I18N#继续>";
+		var 运维人员处理 = "<I18N#运维人员处理>";
+		var 回退至指定节点 = "<I18N#回退至指定节点>";
+		var 连接已清空请保存生效 = "<I18N#连接已清空，请保存生效>";
+		var 自动映射子节点到 = "<I18N#自动映射子节点到>";
+		var 自动映射该节点下节点吗 = "<I18N#自动映射该节点下节点吗>";
+		var 没有满足自动映射的节点 = "<I18N#没有满足自动映射的节点>";
+	</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+
+<!--jQuery-->
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/plug-in/mapping/js/jsplumb.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.tree.js"></script>
+<!--其余业务相关-->
+<link rel="stylesheet" href="../apps/_bpm.platform/css/model/console.m.serviceTask.mapping.css" type="text/css">
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.autoTask.properties.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.serviceTask.mapping.properties.js"></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/md5.js'></script>
+<style>
+.confirm-window{z-index:60000!important;}
+.jtk-endpoint{z-index:6;}
+</style>
+<title>
+</title>
+</head>
+
+<body>
+<i class="arrow-right awsui-iconfont">&#xe795;</i>
+<div id="inFunctions" class="functions">
+	<input type=text class= 'awsui-textbox tree_search hidden' value='@'></input>
+	 <button id="clearBt" type="button" class="awsui-btn awsui-btn-green" style="margin:10px 0px 6px 6px;">
+		 <i class="awsui-iconfont nosel" style="font-size: 14px">清空连接</i>
+	 </button>
+	<ul class='tree' style="height: 70px;"></ul>
+	</div>	
+<div id="toolbar-area" style="border:none;">
+	<div id="toolbar-inMapping" class="toolbar-items-container mapping_container">
+		<div class="leftTree"><ul id="inMappingFromTree" class="ztree"></ul></div>
+		<div id="inDragContainer" class="dragContainer"></div>			
+		<div class="rightTree"><ul id="inMappingToTree" class="ztree"></ul></div>
+	</div>
+	<div id="toolbar-outMapping" class="toolbar-items-container mapping_container" style="display:none;">
+		<div class="leftTree"><ul id="outMappingFromTree" class="ztree"></ul></div>
+		<div id="outDragContainer" class="dragContainer"></div>
+		<div class="rightTree"><ul id="outMappingToTree" class="ztree"></ul></div>
+	</div>
+</div>
+<div class="toolbar-tab-box">
+	<ul class="toolbar-tabs">
+		<li name="toolbartab" toolbarId="toolbar-inMapping" class="tab-active" active="true">InMapping</li>
+		<li name="toolbartab" toolbarId="toolbar-outMapping" class="tab-normal">OutMapping</li>
+	</ul>
+</div>
+</body>
+</HTML>                                       

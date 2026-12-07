@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><I18N#快速部署到导航菜单></title>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" href="../commons/css/introjs.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/intro.js"></script>
+
+<style type="text/css">
+ 	.deployBox{
+		width:125px;
+		height:125px;
+		text-align: center;
+		vertical-align: middle;
+		border:1px solid #000000;
+		line-height: 125px;
+		margin:0px auto ;
+		cursor:pointer;
+		display:inline-block;
+	}
+	/*
+	.deployBox:hover{
+		border:1px solid #5BADFF;
+	}
+	 */
+
+	.deployBox .awsui-iconfont{
+		font-size: 45px;
+	}
+	/*
+	.deployBox .awsui-iconfont:hover{
+		color:#5BADFF;
+	}
+	 */
+	.deployBox-text{
+		height:25px;
+		line-height:25px;
+		width: 125px;
+		margin: 0 auto;
+	}
+
+	.deployBox-warp{
+		color:#000000;
+		cursor:pointer;
+	}
+	.animate-pulse{
+		position: relative;
+	}
+</style>
+	<script>
+		var sid="<#sid>";
+		var url="<#url>";
+		var functionName="<#functionName>";
+		var isParentOpen="<#isParentOpen>";
+		var appId="<#appId>";
+		var categoryName="<#categoryName>";
+		var processDefId="<#processDefId>";
+		var alreadyDeploy = false;
+		var pathStr = "";
+		var isReadonlyAppAuth = <#isReadonlyAppAuth>;
+		var isManager = <#isManager>;
+	 </script>
+	<script>
+		$(document).ready(function(){
+			if(isReadonlyAppAuth){
+				//$("#oneStep").remove();
+				//$("#selfSetting").attr("colspan",2).css("width","100%")
+				//$("#selfSetting").empty();
+				//$("#selfSetting").append("应用只读，无部署权限");
+				$(".deployBox").css("cursor","not-allowed");
+				$(".deployBox-warp").css("cursor","not-allowed");
+				$(".deployBox-warp").css("color","#888888");
+				$(".deployBox-warp").find(".deployBox").css("border","1px solid #888888");
+ 			}else{
+				if(isManager){
+					$(".deployBox-warp").mouseenter(function(){
+						$(this).css("color","#5BADFF");
+						$(this).find(".deployBox").css("border","1px solid #5BADFF");
+					}).mouseleave(function(){
+						$(this).css("color","#000000");
+						$(this).find(".deployBox").css("border","1px solid #000000");
+					});
+					//一键完成
+					$(".one-key-completion-deploy").off("click").on("click",function(){
+						//一键完成部署
+						if(appId=="" || categoryName==""){
+							$.simpleAlert("该场景暂时无法使用一键部署功能");
+						}else{
+							if(!alreadyDeploy){
+								onKeyDeploy();
+							}else{
+								$.simpleAlert("菜单已部署"+"<br/>"+pathStr);
+							}
+						}
+					});
+
+					//自定义
+					$(".custom-deploy").off("click").on("click",function(){
+						//调用原有部署
+						var oldurl = './w?sid=' + sid + '&cmd=CONSOLE_COMMON_NAVIGATION_DESIGN_DEPLOY_OPEN&url=' + encodeURIComponent(url) + "&functionName=" + encodeURIComponent(functionName);
+						if(parent.openDeploy9521) {
+							try {
+								parent.openDeploy9521.exec("replaceUrl",oldurl);
+							}catch (e) {
+								console.log(e)
+							}
+							parent.openDeploy9521.exec("toShowDeploy");
+						}else{
+							deployFunctionOld(oldurl, true);
+							var frmd = isParentOpen=="true" ? parent.FrmDialog : FrmDialog;
+							frmd.get("deployPrev").close();
+						}
+					});
+				}else{
+					$(".deployBox-warp").mouseenter(function(){
+						$(this).css("color","#5BADFF");
+						$(this).find(".deployBox").css("border","1px solid #5BADFF");
+					}).mouseleave(function(){
+						$(this).css("color","#000000");
+						$(this).find(".deployBox").css("border","1px solid #000000");
+					});
+					//一键完成
+					$(".one-key-completion-deploy").off("click").on("click",function(){
+						$.simpleAlert("无法部署<br/>没有该应用的维护权限，请先在开发小组中进行授权");
+					});
+
+					//自定义
+					$(".custom-deploy").off("click").on("click",function(){
+						$.simpleAlert("无法部署<br/>没有该应用的维护权限，请先在开发小组中进行授权");
+					});
+				}
+
+			}
+
+
+
+		});
+
+		function onKeyDeploy(){
+			var processDefIds = [];
+			if(typeof(url) != "undefined" && url != ""){
+				if(url.indexOf("CLIENT_BPM_WORKLIST_MAIN") > -1){
+					processDefIds.push(processDefId);
+				}
+				if(url.indexOf("CLIENT_DW_PORTAL") > -1){
+					try {
+						var ids = parent.$doExec("getInstance").AWSPageContext.settingParam.processDefIds;
+						for (var i = 0; i < ids.length; i++) {
+							processDefIds.push(ids[i][0]);
+						}
+					} catch (e) {
+					}
+				}
+			}
+			var params = {
+				url:url,
+				functionName:functionName,
+				appId:appId,
+				categoryName:categoryName,
+				processDefId:processDefIds.toString()
+			};
+			var ajaxUrl = './jd?sid=' + sid + '&cmd=CONSOLE_COMMON_NAVIGATION_ONE_KEY_DEPLOY';
+			awsui.ajax.post(ajaxUrl, params, function (responseObject) {
+				if (responseObject['result'] == 'ok') {
+					//$.simpleAlert("应用成功", responseObject['result']);
+					var path= responseObject.data.path;
+					var funcUrl= responseObject.data.url;
+					pathStr = "已将用户访问入口创建到【"+path+"】下";
+					var options = {
+						type:'alert',
+						title: "提示", content: "<div id='deploy-con'>"+pathStr+"，点击确定进入修改页面</div>",
+						onConfirm: function () {
+							try{
+								//调用原有部署
+								var oldurl = './w?sid=' + sid + '&cmd=CONSOLE_COMMON_NAVIGATION_DESIGN_DEPLOY_OPEN&url=' + encodeURIComponent(url) + "&functionName=" + encodeURIComponent(functionName);
+								if(parent.openDeploy9521) {
+									try {
+										parent.openDeploy9521.exec("replaceUrl",oldurl);
+									}catch (e) {
+										console.log(e)
+									}
+									parent.openDeploy9521.exec("toShowDeploy");
+								}else{
+									deployFunctionOld(oldurl, true, responseObject.data.isPermissionDeployed);
+									var frmd = isParentOpen=="true" ? parent.FrmDialog : FrmDialog;
+									frmd.get("deployPrev").close();
+								}
+							}catch (e) {
+
+							}
+
+						}
+					};
+					$.confirm(options);
+					alreadyDeploy = true;
+					if(parent.openDeploy9521) {
+						if (parent.openDeploy9521.guide) {
+							$("#deploy-con").parents('.confirm-window').attr("id", 'intro_step31');
+							$("#deploy-con").parents().find(".dlg-button").attr('id', 'intro_step32');
+							$("#deploy-con").parents().find(".dlg-button").css({
+								width: '70px',
+								padding: '3px',
+								margin: '0 auto',
+								'pointer-events': 'none'
+							});
+							$("#intro_step31 .awsui-public-box-close").css('display','none');
+							intro('#intro_step31', '您创建了一个前台访问入口', '这个路径将用来定位功能的访问入口，记住它，您也可以在导航管理里面看到它的菜单入口', '31', '#oneStep');
+							$("#intro_step31").click(function () {
+								if (parent.openDeploy9521.guide) {
+									intro('#intro_step32', '点击确定', '', '32', '#intro_step31');
+								}
+							});
+							$("#intro_step32 .button").click(function () {
+								introJs().exit();
+								if (parent.openDeploy9521) {
+									parent.openDeploy9521.exec("toDisableBtn",false);
+									if (parent.openDeploy9521.guide) {
+										parent.openDeploy9521['onRenderIntroStep']();
+									}
+								}
+							});
+						}
+					}
+				} else {
+					$.simpleAlert(responseObject['msg'], responseObject['result']);
+				}
+			}, 'json');
+			function intro(el,title,des,step,obj) {
+				setTimeout(function(){
+					introJs().exit();
+					introJs().refresh().setOptions({
+						hidePrev:true,
+						exitOnEsc: false,/* 是否使用键盘Esc退出 */
+						exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+						showStepNumbers: false,/* 是否显示说明的数据步骤*/
+						keyboardNavigation: false,/* 是否允许键盘来操作 */
+						showBullets:false,
+						showProgress: false,
+						steps: [
+							{
+								title: title,
+								element: el,
+								intro: des+'<div class="introjs-stepnumber" style="margin-top:-10px;">第'+ step +'步（共37步）</div>',
+								tooltipClass: 'intro-default-tooltip intro-no-tooltext',
+								highlightClass: 'intro-dialog-default-highlight',
+								position: 'bottom'
+							}
+						]
+					}).onbeforechange((targetElement) => {
+						$(obj).removeClass('animate-pulse');
+						$(el).addClass('animate-pulse');
+						if (el == '#intro_step32') {
+							$('#intro_step31').css('z-index','2100');
+							$('#intro_step31').addClass('pointer-events-none');
+							$(el).css('pointer-events','auto');
+						}
+					}).onbeforeexit(()=>{
+						let toolTip = document.querySelector(".introjs-tooltip");
+						if (toolTip) {
+							toolTip.style.display = 'none';
+						}
+						let defaultHighlight = document.querySelector(".intro-dialog-default-highlight");
+						if (defaultHighlight) {
+							defaultHighlight.style.display = 'none';
+						}
+						$(obj).removeClass('animate-pulse');
+						if (parent.openDeploy9521['closeIntro']) {
+							parent.openDeploy9521['closeIntro'](function (){
+								$(el).addClass('animate-pulse');
+								if (el == '#intro_step32') {
+									$('#intro_step31').css('z-index','2100');
+									$('#intro_step31').addClass('pointer-events-none');
+									$(el).css('pointer-events','auto');
+								}
+								toolTip.style.display='block';
+								defaultHighlight.style.display='block';
+							},function(){
+								$('.introjs-overlay').css('display','none');
+								$("#intro_step31 .awsui-public-box-close").css('display','block');
+								$(el).removeClass('animate-pulse');
+								$('#intro_step31').css('z-index','');
+								$('#intro_step31').removeClass('pointer-events-none');
+								$('#intro_step32').css('pointer-events','auto');
+							});
+						}
+						return false;
+					}).start();
+				},10);
+			}
+		}
+	</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain id=frmMain>
+  			<table id="deployFunctionPrev" style = "padding:10px 20px 5px 20px;width: 75%;margin: 0 auto;" class="awsui-ux">
+				<tr>
+					<td colspan="2" style="text-align: center;font-size: 18px;font-weight: bold;padding:30px 0px;color:#888888;">
+						为用户创建一个菜单访问入口，分配访问权限
+					</td>
+				</tr>
+	  			<tr>
+ 	   				<td width="50%" id="oneStep" style="text-align:center;" >
+						<div class="deployBox-warp one-key-completion-deploy">
+							<div class="deployBox">
+								<i class="awsui-iconfont">&#xe844;</i>
+							</div>
+							<div  class="deployBox-text">一键完成</div>
+						</div>
+					</td>
+	    			<td width="50%" id="selfSetting" style="text-align:center;">
+						<div class="deployBox-warp custom-deploy">
+							<div class="deployBox">
+								<i class="awsui-iconfont">&#xe845;</i>
+							</div>
+							<div  class="deployBox-text">自定义</div>
+						</div>
+
+	    			</td>
+	  			</tr>
+
+  		</table>
+
+</form>
+</body>
+<script>
+	window.onload = function() {
+		if (parent.openDeploy9521){
+			if (parent.openDeploy9521.guide) {
+				setTimeout(()=>{
+					introJs().exit();
+					introJs().refresh().setOptions({
+						prevLabel: '上一步',
+						nextLabel: '下一步',
+						doneLabel: '下一步',
+						hidePrev:true,
+						exitOnEsc: false,/* 是否使用键盘Esc退出 */
+						exitOnOverlayClick: false,/* 是否允许点击空白处退出 */
+						showStepNumbers: false,/* 是否显示说明的数据步骤*/
+						keyboardNavigation: false,/* 是否允许键盘来操作 */
+						showBullets:false,
+						showProgress: false,
+						steps: [
+							{
+								title: '点击一键完成',
+								element: '#oneStep',
+								intro: '平台将帮您自动生成导航菜单一二三级目录 完成部署<div class="introjs-stepnumber">第30步（共37步）</div>',
+								tooltipClass: 'intro-default-tooltip',
+								highlightClass: 'intro-dialog-default-highlight'
+							}
+						]
+					}).onbeforechange((targetElement) => {
+						let dialog = document.querySelector(".deployDialog9547");
+						if (dialog) {
+							dialog.classList.add('pointer-events-none');
+						}
+						if(targetElement.id === 'oneStep') {
+							$("#oneStep").addClass('animate-pulse pointer-events-auto');
+						}
+					}).onexit(() => {
+						$("#intro_step32").removeClass('animate-pulse');
+						$("#intro_step32").removeAttr('style');
+					}).onbeforeexit(()=>{
+						let toolTip = document.querySelector(".introjs-tooltip");
+						if (toolTip) {
+							toolTip.style.display = 'none';
+						}
+						let defaultHighlight = document.querySelector(".intro-dialog-default-highlight");
+						if (defaultHighlight) {
+							defaultHighlight.style.display = 'none';
+						}
+						$("#oneStep").removeClass('animate-pulse');
+						if (parent.openDeploy9521['closeIntro']) {
+							parent.openDeploy9521['closeIntro'](function (){
+								$("#oneStep").addClass('animate-pulse');
+								toolTip.style.display='block';
+								defaultHighlight.style.display = 'block';
+							},function(){
+								$('.introjs-overlay').css('display','none');
+								$("#oneStep").removeClass('animate-pulse');
+							});
+						}
+						return false;
+					}).start();
+				},100);
+
+				$('body').click(function(e){
+					let intro = $('.animate-pulse.introjs-showElement');
+					if(e.target.className==='introjs-overlay'){
+						if (intro!==null) {
+							intro.addClass("animate-shake-horizontal");
+							setTimeout(()=>{
+								intro.removeClass('animate-shake-horizontal');
+							},1000);
+						}
+					}
+				});
+			}
+		}
+	}
+</script>
+</html>

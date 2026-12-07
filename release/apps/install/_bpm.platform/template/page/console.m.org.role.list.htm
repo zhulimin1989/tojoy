@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 分类 = "<I18N#分类>";
+			var 角色名称 = "<I18N#名称>";
+			var 操作 = "<I18N#操作>";
+			var 排序 = "<I18N#排序>";
+			var 唯一标识 = "<I18N#唯一标识>";
+			var 数据已刷新 = "<I18N#数据已刷新>";
+			var 新建角色 = "<I18N#新建角色>";
+			var 新建 = "<I18N#新建>";
+			var 确定 = "<I18N#确定>";
+			var 关闭 = "<I18N#关闭>";
+			var 批量新建角色 = "<I18N#批量新建角色>";
+			var 批量新建 = "<I18N#批量新建>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+		</script>
+		<title><I18N#角色列表></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.role.list.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+		<style>
+		.awsui-toolbar{
+			box-shadow:none !important;
+			border-bottom:0px !important;
+			height: 36px !important;
+		   padding-top: 10px !important;
+		     padding-bottom: 0px !important;
+		}
+		div.aws-grid{
+		  box-shadow:none !important;
+		}
+		.refreshbtn{
+			display: inline-block;
+			font-size: 16px;
+			cursor: pointer;
+			color: #333333;
+			width: 34px;
+			height: 26px;
+			line-height: 26px;
+			border: 1px solid #e8e8e8;
+			margin: 0px 5px 0px 0px;
+			text-align: center;
+			border-radius: 2px;
+			outline: none !important;
+		}
+		</style>
+		<script>
+			var isManager = <#isManager>;
+		</script>
+	</head>
+	<body class="awsui-layout">
+		<div id="dialogWin" title="<I18N#查看流程引用情况>" style="width:600px;height:350px;display:none">
+			<iframe name="viewSystem" id="viewSystem"  frameborder=0 style="width:100%;height:320px;"   src=''></iframe>
+		</div>
+		<form action="./w" method=post id="frmMain" name="frmMain">
+			<div class="awsui-toolbar">
+				<span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+				<div class="awsui-btn-group">
+			    <span id="add" onclick="addRole();" type='button' class='awsui-btn awsui-btn-blue' style='display:<#ismanagerdisplay>;margin-right:0px;'>+&nbsp;&nbsp;<I18N#新建></span>
+			    <span id="remove" onclick="delRole();" type='button' class='awsui-btn awsui-btn-danger' style='display:none;margin-right:0px;'><I18N#删除></span>
+			    <span id="add" onclick="batchAddRole();" type='button' class='awsui-btn' style="display:<#ismanagerdisplay>;"><I18N#批量新建></span>
+				</div>
+				<div class="awsui-btn-group">
+				</div>
+				<span style="float:right;padding:0 20px;">
+					<input type="text" style="width:200px; box-sizing: content-box;height: 18px;" id="searchKey" name="searchKey" value='<#searchKey>' class="awsui-input" placeholder="<I18N#快速搜索>">
+				</span>
+			</div>
+			<div id="center"></div>
+			<#sid>
+			<input type=hidden name=cmd value="">
+			<input type=hidden name=role_id value="">
+			<input type=hidden name=groupName value="<#groupName>">
+		</form>
+		<!--Actionsoft Popup Windows//-->
+		<div id="addRole" title="" style="width:780px;height:400px;display:none;">
+			<iframe name="add_win" id="add_win" frameborder=0 style="width:100%;height:100%;" src=''></iframe>
+
+	</body>
+</html>

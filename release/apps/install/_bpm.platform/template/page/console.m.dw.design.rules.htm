@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html >
+	<head>
+		<script>
+			var 并且 = "<I18N#并且>";
+			var 或者 = "<I18N#或者>";
+			var 等于 = "<I18N#等于>";
+			var 不等于 = "<I18N#不等于>";
+			var 小于 = "<I18N#小于>";
+			var 大于 = "<I18N#大于>";
+			var 小于等于 = "<I18N#小于等于>";
+			var 大于等于 = "<I18N#大于等于>";
+			var 包含于模糊匹配 = "<I18N#包含模糊匹配>";
+			var 不包含于模糊匹配 = "<I18N#不包含模糊匹配>";
+			var 为空 = "<I18N#为空>";
+			var 不为空 = "<I18N#不为空>";
+			var 左包含 = "<I18N#左包含>";
+			var 以开头 = "<I18N#以开头>";
+			var 右包含 = "<I18N#右包含>";
+			var 以结尾 = "<I18N#以结尾>";
+			var 新增 = "<I18N#新增>";
+			var 保存 = "<I18N#保存>";
+			var 删除 = "<I18N#删除>";
+			var 关系 = "<I18N#关系>";
+			var 日期 = "<I18N#日期>";
+			var 字段列表 = "<I18N#字段列表>";
+			var 类型 = "<I18N#类型>";
+			var 比较方式 = "<I18N#比较方式>";
+			var 包含于 = "<I18N#包含>";
+			var 不包含于 = "<I18N#不包含>";
+			var 条件值 = "<I18N#条件值>";
+			var 日期类型务必保证公式解析后为的格式 = "<I18N#日期类型务必保证公式解析后为的格式>";
+			var 至少保留一行数据 = "<I18N#至少保留一行数据>";
+			var 请选择要删除的行 = "<I18N#请选择要删除的行>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+			var 业务条件规则没有修改的数据 = "<I18N#业务条件规则没有修改的数据>";
+			var 不允许使用英文双引号 = "<I18N#不允许使用英文双引号>";
+			var 列已经隐藏 = "<I18N#列已经隐藏>";
+			var 该列已经隐藏参与查询会不起作用需设置该字段隐藏时使用值或显示该字段 = "<I18N#该列已经隐藏参与查询会不起作用需设置该字段隐藏时使用值或显示该字段>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>业务条件规则</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.rules.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+        <script type="text/javascript">
+            var istree = <#istree>;
+            	var conditionArray = <#conditions>;
+        </script>
+	</head>
+	<body class="awsui-layout">
+		<form id='frmMain' name='frmMain' action="./w">
+            <table id="treeiconconfig" class="awsui-ux" style="display:none;padding:10px 20px 10px 0px">
+                <tr>
+                    <td class="awsui-ux-title"><I18N#节点图标></td>
+                    <td>
+                    <input name="iconCls" id = "iconCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#节点文本样式></td>
+                    <td>
+                    <input name="cls" id = "cls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#节点展开图标></td>
+                    <td>
+                    <input name="iconOpenCls" id = "iconOpenCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#节点关闭图标></td>
+                    <td>
+                    <input name="iconCloseCls" id = "iconCloseCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="awsui-ux-title"><I18N#子节点图标></td>
+                    <td>
+                    <input name="iconChildCls" id = "iconChildCls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                    <td class="awsui-ux-title"><I18N#子节点文本样式></td>
+                    <td>
+                    <input name="childrencls" id = "childrencls" type="text" value="" class ='awsui-textbox'/>
+                    </td>
+                </tr>
+            </table>               
+            <div id='rules'></div>
+			<input type="hidden" id="sid" name="sid" value='<#sid>'/>
+			<input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+			<input type=hidden name=processGroupName id=processGroupName value='<#processGroupName>'/>
+			<input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+			<input type=hidden name=scope id=scope value='<#scope>'/>
+			<input type=hidden name=conditions id=conditions value=''/>
+			<input type=hidden name=cid id=cid value='<#ccid>'/>
+			<input type=hidden name=ordex id=ordex value='<#orderindex>'/>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+		</form>
+	</body>
+</html>

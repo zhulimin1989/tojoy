@@ -1,0 +1,23 @@
+<style type="text/css" media="print">
+	.Noprint {
+		display: none;
+	}
+	.only_for_print {
+	}
+	.hide_for_jatools_print {
+	}
+</style>
+<div class="Noprint">
+	<script>
+		var isSnapshotPage = true;
+		var urlFormUrlAddress = "<#urlFormUrlAddress>";
+        $("#BTN_PRINT").hide();
+		$(function () {
+			setTimeout(function () {
+				if ($("#urlFormIframe").length > 0 && urlFormUrlAddress != "") {
+					$("#urlFormIframe").attr("src",urlFormUrlAddress);
+				}
+			}, 200);
+		});
+	</script>
+</div>

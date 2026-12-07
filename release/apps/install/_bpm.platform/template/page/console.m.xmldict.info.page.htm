@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 提示 = "<I18N#提示>";
+			var 查询语句已更改是否保存后在修改关系映射 = "<I18N#查询语句已更改是否保存后在修改关系映射>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 源字段名称 = "<I18N#源字段名称>";
+			var 目标字段名称 = "<I18N#目标字段名称>";
+			var 已选择附件类型字段暂时仅支持单表查询请确保查询语句为单表查询并且为BO数据源 = "<I18N#已选择附件类型字段暂时仅支持单表查询请确保查询语句为单表查询并且为BO数据源>";
+			var 源字段类型 = "<I18N#源字段类型>";
+			var UI类型 = "<I18N#UI类型>";
+			var 参考值配置 = "<I18N#参考值配置>";
+			var 精确查询 = "<I18N#精确查询>";
+			var 是否隐藏 = "<I18N#是否隐藏>";
+			var 配置 = "<I18N#配置>";
+			var 修改 = "<I18N#修改>";
+			var 文本 = "<I18N#文本>";
+			var 取值字段名 ="<I18N#取值字段名>";
+			var SQL语句 ="<I18N#SQL语句>";
+			var 常量 ="<I18N#常量>";
+			var 数据过滤 ="<I18N#数据过滤>";
+			var 数据源 ="<I18N#数据源>";
+			var 信息配置不完整 ="<I18N#信息配置不完整>";
+			var 不允许为空 ="<I18N#不允许为空>";
+			var 数值 = "<I18N#数值>";
+			var 日期 = "<I18N#日期>";
+			var 列标题 = "<I18N#列标题>";
+			var 列宽度 = "<I18N#列宽度>";
+			var 隐藏 = "<I18N#隐藏>";
+			var 模糊查询 = "<I18N#模糊查询>";
+			var DW查询列标识仅在DW查询有效 = "<I18N#DW查询列标识仅在DW查询有效>";
+			var 请选择 = "<I18N#请选择>";
+			var 请正确填写基本信息中的查询语句 = "<I18N#请正确填写基本信息中的查询语句>";
+			var 请正确填写基本信息的目标数据表 = "<I18N#请正确填写基本信息的目标数据表>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 源字段名称不允许为空 = "<I18N#源字段名称不允许为空>";
+			var 源字段类型不允许为空 = "<I18N#源字段类型不允许为空>";
+			var 列标题不允许为空 = "<I18N#列标题不允许为空>";
+			var 名称 = "<I18N#名称>";
+			var 标题 = "<I18N#标题>";
+			var 类型 = "<I18N#类型>";
+			var 表达式 = "<I18N#表达式>";
+			var UI名称 = "<I18N#UI名称>";
+			var 参考值 = "<I18N#参考值>";
+			var 错误 = "<I18N#错误>";
+			var 请输入有效的数字 = "<I18N#请输入有效的数字>";
+			var 请选择数据记录 = "<I18N#请选择数据记录>";
+			var 货币 = "<I18N#货币>";
+			var 单选按纽组 = "<I18N#单选按纽组>";
+			var 复选框 = "<I18N#复选框>";
+			var 列表 = "<I18N#列表>";
+			var 数据字典 = "<I18N#数据字典>";
+			var 平板分类选择 = "<I18N#平板分类选择>";
+			var 树型数据选择 = "<I18N#树型数据选择>";
+			var 单行 = "<I18N#单行>";
+			var 模型分类 = "<I18N#模型分类>";
+			var 请选择目标数据窗口 = "<I18N#请选择目标数据窗口>";
+			var 请选择目标数据表 = "<I18N#请选择目标数据表>";
+			var 仅支持查询当前应用及关联应用的BO表 = "<I18N#仅支持查询当前应用及关联应用的BO表>";
+		</script>
+<title>XML<I18N#数据字典编辑></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/griddictionary/css/console.m.ui.design.dict.griddictionary.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldict.info.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldict.info.util.js"></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<script>
+	var sourceNameCombox=<#sourceComboxJSONData>;
+	var targetNameCombox=<#targetComboxJSONData>;
+	var sourceTitleCombox=<#sourceTitleJSONData>;
+	var isWarp=<#isWarp>;
+	var isSaveForm=<#isSaveForm>;
+	var isCheckNotNull=<#isCheckNotNull>;
+	var isAftersaveAlert=<#isAftersaveAlert>;
+	var isShowChoose = <#isShowChoose>;
+	var dictName="<#dictName>";
+	var sql="<#dictSqllocalValue>";
+	sql = sql.replace(/&quot;/g,'"');
+	<#getDataSourceFunc>
+	var selectValue = "<#selectValue>";
+	var modelManager = <#modelManager>;
+	var modelRoleManager = <#modelRoleManager>;
+	var isSaveFormVisible = '<#isSaveFormVisible>';
+	var config = <#config>;
+	var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+	var uiComponent = <#uiComponent>;
+</script>
+<style>
+	#chooseTargetTable .awsui-select-span{
+		    padding: 3px 4px;
+	}
+	#chooseTargetTable .awsui-select-text{
+		line-height: 19px !important;
+		padding-right: 7px;
+		margin-left:3px;
+	}
+	#createUserText {
+		color: #0092EA;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border-left: 1px solid #ccc;
+		border-top: 1px solid #ccc;
+		border-bottom: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: left;
+		padding-left: 4px;
+	}
+	#dictAdministrator {
+		color: #000000;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border-right: 1px solid #ccc;
+		border-top: 1px solid #ccc;
+		border-bottom: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: left;
+		padding-left: 4px;
+	}
+	#dictMangeRole {
+		color: #000000;
+		display: inline-block;
+		line-height: 25px;
+		cursor: default;
+		border: 1px solid #ccc;
+		height: 25px;
+		vertical-align: top;
+		text-align: left;
+		padding-left: 4px;
+	}
+	.awsui-right {
+		margin-left: 173px;
+	}
+</style>
+</head>
+<body style="">
+    <form action="./w" method=post id="frmMain" name="frmMain" style="height:100%">
+        <div id="left" style="width:173px;">
+            <ul>
+                <li did='base'><I18N#基本信息>
+                    <div id='base' style="float: right;vertical-align: middle;"></div>
+                </li>
+                <li did='relationMapping'><I18N#关系映射>
+                    <div id='relationMapping' style="float: right;vertical-align: middle;"></div>
+                </li>
+            </ul>
+        </div>
+        <div class="awsui-right popbox-devops-container">
+        <!--<div style="padding:0px;top:0px;left:0px;position:absolute; width:100%;overflow: auto" id="right" class="popbox-devops-container">-->
+            <div id="baseInfo" style="height:100%;overflow:auto">
+                <table class="awsui-ux">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <fieldset>
+                                    <legend><span style="color:#666"><I18N#基本信息></span></legend>
+                                    <table class="awsui-ux" style="padding-bottom: 0px;">
+                                        <tr>
+                                            <td valign="top">
+                                                <table class="awsui-ux" style="padding-bottom: 0px;">
+                                                    <tr>
+                                                        <td class='awsui-ux-title'><I18N#标题名称></td>
+                                                        <td colspan=3>
+                                                            <span class='required'><input type="text" i18n="{'metadataType':'DD_NAME_','keyID':'<#dictId>','strict':true}" placeholder="<I18N#如>：<I18N#供应商选择>" class="awsui-textbox" name="dictTitle" id="dictTitle" value="<#dictTitle>"/></span>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class='awsui-ux-title'><I18N#数据源></td>
+                                                        <td colspan=3>
+															<span class='required'>
+																<select   id='ccprofile' onchange="setDataSource(this.value);return false;">
+                                                            		<#ccprofile>
+																</select>
+															</span>
+                                                             <a style='margin-left:6px;display:none' href='#' onclick='openSelectDataSource();'><img src='../apps/_bpm.platform/img/model/comments.gif' alt='<I18N#编辑数据源>'></a>
+                                                        </td>
+                                                    </tr>
+                                                    <#fromTargetTable>
+													<tbody id="sqlTbody">
+                                                        <tr>
+                                                            <td class='awsui-ux-title'><I18N#查询语句></td>
+                                                            <td colspan=3><span class='required'><textarea style="width: 100%" placeholder="<I18N#过于复杂的>SQL<I18N#请创建视图>" class="awsui-textarea" id="dictSqllocalValue"><#dictSqllocalValue></textarea>
+																<!--where提示-->
+									<strong style='color:#C2C2C2;text-decoration: none;'><I18N#过于复杂的>SQL<I18N#请创建视图></strong></span></td>
+                                                        </tr>
+													</tbody>
+													<tbody id="httpDom1"  style="display:none;">
+														<tr>
+															<td class='awsui-ux-title'><I18N#URL参数></td>
+															<td colspan=3>
+																<input type="text" style="width:97.7%;" id="URLParams" class="txt" name="URLParams" placeholder="<I18N#请填写JSON格式>"/>
+															</td>
+														</tr>
+														<tr>
+															<td class='awsui-ux-title'><I18N#数据路径></td>
+															<td colspan=3>
+																<input type="text" style="width:97.7%;" id="jsonRoot" class="txt" name="jsonRoot" placeholder="<I18N#默认从根获取；如果指定key，语法格式：>/data"/><br/>
+																<b><I18N#注意如果从根获取需要将JSON结构返回一个JSON数组以便列表有序如果存在路径可以为一个JSON对象指定的路径下面的格式还需要是JSON数组></b><br/>
+																<b id="cdInfo" style="display:none;">数据中必须存在以"ID"为键的唯一标识，并且在插入数据时会带入"condition"的查询条件中，格式[{"field":"ID","op":"in","value":"('UUIDValue')"}]</b>
+															</td>
+														</tr>
+														<tr style="display:none;">
+															<td  class='awsui-ux-title'><I18N#构建数据事件></td>
+															<td colspan=3 >
+																<input type="text" style="width:97.7%;" id="dataUIBuilderClass" class="txt" name="dataUIBuilderClass" placeholder="<I18N#实现接口DataUIBuilderInterface>"/>
+															</td>
+														</tr>
+													</tbody>
+													<tr>
+														<td class='awsui-ux-title'><I18N#分页配置></td>
+														<td colspan=3>
+																	<table cellpadding="0" cellspacing="0">
+																		<tr>
+																			<td>
+																				<table>
+																					<tr>
+																						<td><I18N#每页行数></td>
+																						<td><input type="text" maxlength="4" style="width: 150px;margin-left:27px" title="0<I18N#表示不分页>" name="dictLineNum" id="dictLineNum" class="awsui-input" value="<#lineNum>"></td>
+																					</tr>
+																				</table>
+																			</td>
+																			<td id="httpDom2" style="display:none;">
+																				<table>
+																					<tr>
+																						<td style="padding-left: 6px;"><I18N#每页行数字段></td>
+																						<td style="padding-left: 14px;"><input type="text" style="width: 150px;" id="dictLineCol" class="awsui-input" name="dictLineCol"/></td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																		<tr id="httpDom3" style="display:none;">
+																			<td>
+																				<table>
+																					<tr>
+																						<td><I18N#当前页字段></td>
+																						<td style="padding-left: 14px;"><span class="required"><input type="text" style="width: 150px;" id="nowPageCol" class="awsui-input" name="nowPageCol"/></span></td>
+																					</tr>
+																				</table>
+																			</td>
+																			<td>
+																				<table>
+																					<tr>
+																						<td style="padding-left: 6px;"><I18N#数据总数字段></td>
+																						<td style="padding-left: 14px;"><span class="required"><input type="text" style="width: 150px;" id="totalCol" class="awsui-input" name="totalCol"/></span></td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																	</table>
+														</td>
+													</tr>
+													<tr>
+														<td class='awsui-ux-title'><I18N#其它></td>
+														<td colspan=3>
+															<div id='otherDiv'>
+																<input type="checkbox" class="awsui-checkbox" name="isWrap" id="isWrap">
+																<label class="awsui-checkbox-label" for="isWrap"> <I18N#换行显示></label>
+																<span style="<#isShowChooseOptions>"><input type="checkbox" class="awsui-checkbox" name="isShowChoose" id="isShowChoose" ><label class="awsui-checkbox-label" for="isShowChoose"><I18N#多选时是否显示已选中项></label></span>
+																<span id='saveFormSpan' style="<#isSaveFormVisible>"><input type="checkbox" class="awsui-checkbox" name="isSaveForm" id="isSaveForm" ><label class="awsui-checkbox-label" for="isSaveForm"><I18N#插入前是否提示保存表单></label></span>
+																<span style="<#isSaveFormVisible>"><input type="checkbox" class="awsui-checkbox" name="isCheckNotNull" id="isCheckNotNull" ><label class="awsui-checkbox-label" for="isCheckNotNull"> <I18N#插入前是否校验字段必填></label></span>
+																<span style="<#isSaveFormVisible>"><input type="checkbox" class="awsui-checkbox" name="isAftersaveAlert" id="isAftersaveAlert" ><label class="awsui-checkbox-label" for="isAftersaveAlert"> <I18N#插入后是否提示非空信息></label></span>
+															</div>
+														</td>
+													</tr>
+                                                        <tr style="display:none">
+															<td class="awsui-ux-title"><I18N#模型管理员></td>
+															<td colspan="3">
+																<span class='required'><span id="createUserText" title="<I18N#创建者>"><#createUserUID></span>
+																<span id="dictAdministrator"><#dictAdministrator></span>
+																<br>
+																<span id="dictMangeRole"><#dictMangeRole></span>
+																<br>
+																<input name="master" type="hidden" id="master" value="<#master>"></span>
+															</td>
+														</tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </fieldset>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <fieldset class="fieldset">
+                                    <legend><span style="color:#666"><I18N#字典扩展></span></legend>
+                                    <table width="100%" height="140" border="0" align="center" cellspacing="0" class="awsui-ux">
+                                        <tr>
+                                            <td valign="top">
+                                                <table class="awsui-ux">
+                                                    <tr>
+                                                        <td class='awsui-ux-title'><I18N#插入前JS脚本></td>
+                                                        <td>
+                                                            <textarea rows="3" class="awsui-textarea" id="jsBefore"><#insertBeforeJavascript></textarea>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class='awsui-ux-title'><I18N#插入后JS脚本></td>
+                                                        <td>
+                                                            <textarea rows="3" class="awsui-textarea" id="jsAfter"><#insertAfterJavascript></textarea>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class='awsui-ux-title'>&nbsp;</td>
+                                                        <td><span style="vertical-align:middle;color: red;"><I18N#注插入前后脚本直接写方法体不能包含function></span></td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </fieldset>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td id="managedInfo">
+                                <#managedInfo>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="map" style="overflow:hidden;">
+				<div class="align-right" style="margin-right: 7px;float:right;" id="chooseTargetTable">
+					<table>
+						<tr>
+							<td>
+								<select title="<I18N#目标数据分类>" style='width:106px;' id='selfl' onchange='setFL(this);return false;'>
+									<option value='0' selected><I18N#BO数据表></option>
+									<option value='1'><I18N#DW查询条件></option>
+								</select>
+							</td>
+							<td id="selBoDefIdTr">
+								<select  style='width:200px;' id='selBoDefId' onchange='getTargetField(this);return false;'>
+									<#boList>
+								</select>
+							</td>
+							<td id="categoryTr" style="display: none;">
+								<select id="category" style="width:100px;" onchange="changeDataViewSel(this)">
+									<#categoryOption>
+								</select>
+							</td>
+							<td id="dataViewTr" style="display: none;">
+								<select id="dataView" style="width:150px;" onchange="getDWTargetField(this)"> </select>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div id="mapping"> </div>
+            </div>
+        </div>
+        <#sid>
+            <tr>
+				<input type="hidden" name="dictId" id="dictId" value="<#dictId>" />
+                <input type="hidden" name="dictName" id="dictName" value="<#dictName>" />
+                <input type="hidden" name="cmd" />
+                <input type="hidden" name="type" id="type" value="<#type>" />
+                <textarea id="xmlJs" name="xmlJs" readonly style="display:none">
+                    <!--#xmlJs-->
+                </textarea>
+                <input type="hidden" name="appId" id="appId" value="<#appId>" />
+                <input type="hidden" name="fileInfo" />
+                <input type="hidden" name="dataAdapter" id="dataAdapter" value="<#dataAdapter>" />
+    </form>
+    <script>
+    $("#ccprofile option[value='" + selectValue + "']").attr("selected", "selected");
+    $(function() {
+        $("#ccprofile").next().width($("#dictTitle").width() + 10);
+    });
+    </script>
+</body>
+
+</html>

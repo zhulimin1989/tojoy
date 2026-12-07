@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>联机在线文档-AWS Online Office [<#fileTitle>]</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<#aws:css> 
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script  type="text/javascript">
+	var i18nSaveDocValue = <#i18nSaveDocValue>;
+	var i18nSaveASDocValue = <#i18nSaveASDocValue>;
+	var i18nOpenLocalFileValue = <#i18nOpenLocalFileValue>;
+	var i18nColseWindowValue = <#i18nColseWindowValue>;
+</script>
+<style type="text/css">
+.IconSave {
+background-image:url(../aws_img/save.gif)!important;
+}
+.IconSaveAs {
+background-image:url(../aws_img/saveAs.gif)!important;
+}
+.IconOpen {
+background-image:url(../aws_img/folder_open.gif)!important;
+}
+.IconClose {
+background-image:url(../aws_img/xml_icon.gif)!important;
+}
+.IconWord {
+background-image:url(../aws_img/file/word.gif)!important;
+}
+.IconExcel {
+background-image:url(../aws_img/file/excel.gif)!important;
+}
+.IconPPT {
+background-image:url(../aws_img/file/ppt.gif)!important;
+}
+</style>
+</head>
+<body leftmargin=0 topmargin=0 SCROLL=NO>
+<#javascript>
+<form action="./w" method=post name=frmMain >
+<div id="AWS_ONLINE_OFFICE"></div>
+<#object>
+<div id=NoInstall name=NoInstall style="display:none;position: absolute; left:100px; top:200px;widht:300px;height:100;">
+<span>
+<b><img src=../aws_img/warning.png><#i18nNoteValue>：<br></b>
+<#notice>
+</span>
+<img src="../aws_img/load.gif" width=700px height="16">
+</div>
+<input type=hidden name=cmd>
+<input type=hidden name=sid id=sid value="<#sid>" />
+<input type=hidden name=fileName value='<#fileName>'>
+<input type=hidden name=fileTitle value='<#fileTitle>'>
+<input type=hidden name=rootDir value='<#rootDir>'>
+<input type=hidden name=dir1 value='<#dir1>'>
+<input type=hidden name=dir2 value='<#dir2>'>
+<input type=hidden name=fileType value='<#fileType>'>
+<input type=hidden name=userName value='<#userName>'>
+<input type=hidden name=editType value='<#editType>'>
+<input type=hidden name=copyType value='<#copyType>'>
+<input type=hidden name=printType value='<#printType>'>
+</form>
+</body>
+</html>

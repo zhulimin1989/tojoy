@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=2.0, user-scalable=no, width=device-width">
+	<title>签批</title>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/jsignature/j.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/jsignature/f.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/plug-in/mui/css/mui.min.css">
+	<script type="text/javascript" src="../commons/plug-in/mui/js/mui.min.js"></script>
+	<script type="text/javascript" src="../commons/js/aws.mobile.api.js"></script>
+	<script type="text/javascript">
+		//全局变量
+		var sid = '<#sid>';
+		var taskInstId = "<#taskInstId>";
+		var penColor = "<#penColor>";
+		var penSize = "<#penSize>";
+		var deviceType = "<#deviceType>";
+		var fileName = "<#fileName>";
+		var nullIsSave =<#nullIsSave>;
+	</script>
+	<style>
+		.outerpanel {
+			/*	width:100%;
+				height:auto;
+				height: 100%;
+			 */
+			text-align: center;
+		}
+
+		.jsignature {
+			cursor: pointer;
+			-ms-touch-action: none;
+			touch-action: none;
+			margin-top: 10px;
+			margin-bottom: 10px;
+		}
+
+		.btnpanel {
+			text-align: center;
+			width: 100%;
+			display: inline-block;
+			float: right;
+		}
+	</style>
+	<script>
+		var signDataQrTimer;
+		var orginData = "";
+		$(document).ready(function () {
+			var inputAreaSize = $("#inputAreaSize").val();
+			if (inputAreaSize == "300px*300px") {
+				$('#mobile-signature').css("width", "300px");
+				$('#mobile-signature').css("height", "300px");
+				//$('#mobile-signature').css("margin-left","calc(50% - 150px)");
+			} else if (inputAreaSize == "300px*900px") {
+				$('#mobile-signature').css("width", "300px");
+				$('#mobile-signature').css("height", "900px");
+				//$('#mobile-signature').css("margin-left","calc(50% - 150px)");
+			} else if (inputAreaSize == "宽416px*高416px") {
+				$('#mobile-signature').css("width", "416px");
+				$('#mobile-signature').css("height", "416px");
+				//$('#mobile-signature').css("margin-left","calc(50% - 150px)");
+			} else if (inputAreaSize == "宽800px*高368px") {
+				$('#mobile-signature').css("width", "800px");
+				$('#mobile-signature').css("height", "368px");
+				//$('#mobile-signature').css("margin-left","calc(50% - 150px)");
+			}
+			var out = document.querySelector('.outerpanel')
+			var inner = document.querySelector('#mobile-signature')
+			window.addEventListener('load', function () {
+				//滚动条位置居中
+				var scrollLeft = (inner.clientWidth - out.clientWidth) / 2;
+				console.log(scrollLeft);
+				out.scrollLeft = scrollLeft;
+			})
+			out.addEventListener('scroll', function () {
+				console.log(out.scrollLeft);
+			})
+			//初始化签批数据
+			var settings = {
+				'width': "100%",
+				'height': "100%",
+				'sizeRatio': 4,// only used when height = 'ratio'
+				'color': penColor,
+				'background-color': '#fff',
+				'decor-color': '#fff',
+				'lineWidth': penSize,
+				'minFatFingerCompensation': -10,
+				'showUndoButton': true,
+				'readOnly': false,
+				'signatureLine': false
+			};
+			$('#mobile-signature').jSignature(settings);
+			orginData = $("#mobile-signature").jSignature("getData");
+			setSaveButtonDisabled();
+			//开启定时器  读取数据变化
+			signDataQrTimer = setInterval(function () {
+				var arr = $("#mobile-signature").jSignature("getData");
+				if (arr != undefined  && arr != orginData) {
+					$("#savebtn").attr("disabled", false);
+					$("#savebtn").removeClass("disable");
+				}
+			}, 1000);
+			//保存数据处理
+			$("#savebtn").click(function () {
+				saveSignautreData();
+				$('#mobile-signature').jSignature("reset");
+			});
+			//重写处理
+			$("#resetbtn").click(function () {
+				$('#mobile-signature').jSignature("reset");
+				setSaveButtonDisabled();
+			});
+			//关闭处理
+			$("#closebtn").click(function () {
+				commonClose();
+			});
+		});
+
+		function setSaveButtonDisabled() {
+			if (!nullIsSave) {
+				//空值不允许保存
+				$("#savebtn").attr("disabled", true);
+				$("#savebtn").addClass("disable");
+			}
+		}
+
+		function commonClose() {
+			var ua = window.navigator.userAgent.toLowerCase();
+			if (isWeiXin()) {
+				WeixinJSBridge.call('closeWindow');
+			} else {
+				CloseWebPage();
+			}
+		}
+
+		function saveSignautreData() {
+			var appId = $("#appId").val();
+			var boId = $("#boId").val();
+			var processInstId = $("#processInstId").val();
+			var boItemName = $("#boItemName").val();
+			var hwSid = $("#hwSid").val();
+			var signatureData = "";
+			var arr = $("#mobile-signature").jSignature("getData");
+			if (arr != undefined) {
+				signatureData = arr;
+			}
+			var sid;
+			if (sid == undefined) {
+				sid = $("#sid").val();
+			}
+			//loading https://www.cnblogs.com/sunshine-wy/p/13093478.html
+			mui.showLoading("正在保存,请稍候..", "div");
+			var params = {
+				appId: appId,
+				boId: boId,
+				processInstId: processInstId,
+				taskInstId: taskInstId,
+				boItemName: boItemName,
+				fileName: fileName,
+				signatureData: signatureData,
+			};
+			var swType = "2";
+			var url = './jd?sid=' + sid + '&cmd=CLIENT_UI_HWSIGNATURE2_SAVE_TEMP_DATA';
+			$.ajax({
+				type: "post",
+				dataType: "json",
+				url: url,
+				data: params,
+				success: function (responseObject) {
+					console.log(responseObject);
+					if (responseObject['result'] == 'ok') {
+						//关闭定时器
+						clearInterval(signDataQrTimer);
+						mui.hideLoading(function () {
+							//alert("提交成功");
+							commonClose();
+						});
+					} else {
+  						alert(responseObject['msg']);
+						commonClose();
+					}
+				}, error: function () {
+					alert("提交失败");
+					commonClose();
+				}
+			});
+		}
+
+		function isWeiXin() {
+			var ua = window.navigator.userAgent.toLowerCase();
+			if (ua.match(/MicroMessenger/i) == 'micromessenger') {
+				return true;
+			} else {
+				return false;
+			}
+		}
+
+		function CloseWebPage() {
+			if (deviceType != undefined && deviceType != "" && (deviceType == "weixin" || deviceType == "mobileweb" || deviceType == "pc")) {
+				if (navigator.userAgent.indexOf("MSIE") > 0) {
+					if (navigator.userAgent.indexOf("MSIE 6.0") > 0) {
+						window.opener = null;
+						window.close();
+					} else {
+						window.open('', '_top');
+						window.top.close();
+					}
+				} else if (navigator.userAgent.indexOf("Firefox") > 0) {
+					window.location.href = 'about:blank ';
+				} else {
+					$(document.body).hide();
+					window.document.title = "";
+					window.history.back();
+					window.close();
+				}
+			} else {
+				awsWebview.closeCurrentWebview();
+			}
+		}
+	</script>
+	<style>
+		/*----------------mui.showLoading---------------*/
+		.mui-show-loading {
+			position: fixed;
+			padding: 5px;
+			width: 120px;
+			min-height: 120px;
+			top: 45%;
+			left: 50%;
+			margin-left: -60px;
+			background: rgba(0, 0, 0, 0.6);
+			text-align: center;
+			border-radius: 5px;
+			color: #FFFFFF;
+			visibility: hidden;
+			margin: 0;
+			z-index: 2000;
+
+			-webkit-transition-duration: .2s;
+			transition-duration: .2s;
+			opacity: 0;
+			-webkit-transform: scale(0.9) translate(-50%, -50%);
+			transform: scale(0.9) translate(-50%, -50%);
+			-webkit-transform-origin: 0 0;
+			transform-origin: 0 0;
+		}
+
+		.mui-show-loading.loading-visible {
+			opacity: 1;
+			visibility: visible;
+			-webkit-transform: scale(1) translate(-50%, -50%);
+			transform: scale(1) translate(-50%, -50%);
+		}
+
+		.mui-show-loading .mui-spinner {
+			margin-top: 24px;
+			width: 36px;
+			height: 36px;
+		}
+
+		.mui-show-loading .text {
+			line-height: 1.6;
+			font-family: -apple-system-font, "Helvetica Neue", sans-serif;
+			font-size: 14px;
+			margin: 10px 0 0;
+			color: #fff;
+		}
+
+		.mui-show-loading-mask {
+			position: fixed;
+			z-index: 1000;
+			top: 0;
+			right: 0;
+			left: 0;
+			bottom: 0;
+		}
+
+		.mui-show-loading-mask-hidden {
+			display: none !important;
+		}
+	</style>
+</head>
+<body style="overflow:hidden;">
+<div class="outerpanel" style="overflow-x:auto;overflow-y:auto;border-left: 1px solid #efeff4; border-right: 1px solid #efeff4;">
+	<div class="jsignature" id='mobile-signature' style="display:inline-block;border:1px solid #efeff4;margin-bottom:20px; margin-left: 2px;margin-right: 2px;"></div>
+</div>
+<div class='btnpanel' style="margin-bottom:10px;margin-top:10px;">
+	<button type="button" class="mui-btn mui-btn-primary" id="savebtn" style="width:30%">保存</button>
+	<button type="button" class="mui-btn" id="resetbtn" style="width:30%">重写</button>
+	<button type="button" class="mui-btn" id="closebtn" style="width:30%">关闭</button>
+</div>
+<div>
+	<input type="hidden" id='sid' name='sid' value='<#sid>'/>
+	<input type="hidden" id='appId' name='appId' value='<#appId>'/>
+	<input type="hidden" id='boId' name='boId' value='<#boId>'/>
+	<input type="hidden" id='processInstId' name='processInstId' value='<#processInstId>'/>
+	<input type="hidden" id='boItemName' name='boItemName' value='<#boItemName>'/>
+	<input type="hidden" id='inputAreaSize' name='inputAreaSize' value='<#inputAreaSize>'/>
+</div>
+</body>
+<script>
+	//扩展mui.showLoading
+	(function ($, window) {
+		//显示加载框
+		$.showLoading = function (message, type) {
+			if ($.os.plus && type !== 'div') {
+				$.plusReady(function () {
+					plus.nativeUI.showWaiting(message);
+				});
+			} else {
+				var html = '';
+				html += '<i class="mui-spinner mui-spinner-white"></i>';
+				html += '<p class="text">' + (message || "数据加载中") + '</p>';
+				//遮罩层
+				var mask = document.getElementsByClassName("mui-show-loading-mask");
+				if (mask.length == 0) {
+					mask = document.createElement('div');
+					mask.classList.add("mui-show-loading-mask");
+					document.body.appendChild(mask);
+					mask.addEventListener("touchmove", function (e) {
+						e.stopPropagation();
+						e.preventDefault();
+					});
+				} else {
+					mask[0].classList.remove("mui-show-loading-mask-hidden");
+				}
+				//加载框
+				var toast = document.getElementsByClassName("mui-show-loading");
+				if (toast.length == 0) {
+					toast = document.createElement('div');
+					toast.classList.add("mui-show-loading");
+					toast.classList.add('loading-visible');
+					document.body.appendChild(toast);
+					toast.innerHTML = html;
+					toast.addEventListener("touchmove", function (e) {
+						e.stopPropagation();
+						e.preventDefault();
+					});
+				} else {
+					toast[0].innerHTML = html;
+					toast[0].classList.add("loading-visible");
+				}
+			}
+		};
+		//隐藏加载框
+		$.hideLoading = function (callback) {
+			if ($.os.plus) {
+				$.plusReady(function () {
+					plus.nativeUI.closeWaiting();
+				});
+			}
+			var mask = document.getElementsByClassName("mui-show-loading-mask");
+			var toast = document.getElementsByClassName("mui-show-loading");
+			if (mask.length > 0) {
+				mask[0].classList.add("mui-show-loading-mask-hidden");
+			}
+			if (toast.length > 0) {
+				toast[0].classList.remove("loading-visible");
+				callback && callback();
+			}
+		}
+	})(mui, window);
+</script>
+</html>

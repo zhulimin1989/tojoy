@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<script type="text/javascript" src="../commons/js/public.js"></script>
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+
+<title>FTP连接配置</title>
+<script type="text/javascript">
+	var debug= <#debug>;
+$(document).ready(function(){
+	$(".utr").css("display" ,"none");
+	var debugOpt ={
+		swheight:20
+	};
+	var onsw = $(".js-switch-on").switchButton(debugOpt);
+	onsw.changeStatus(debug);
+	DisplayName();
+	$("input[name='idcheck']").on("ifChanged", DisplayName);
+	$("#remoteEncoding").select2({width:"100%"});
+
+	/*
+    $.each($("#vfsUrl"),function(i,o){
+    	$(o).width($(o).width()-2);
+    });
+    */
+
+	$(".resourceviewbtn").off("click").on("click",function(){
+		initLoad();
+	});
+
+
+
+});
+
+	function DisplayName() {
+		var v = $("#idcheck_1").prop("checked");
+		if (v == 1) {
+			$(".utr").css("display", "");
+		} else {
+			$(".utr").css("display", "none");
+		}
+	}
+	function trim(str) {
+		return str.replace(/(^\s*)|(\s*$)/g, "");
+	}
+
+	function getVal(r) {
+		var value = $("#" + r).val();
+		return trim(value);
+	}
+	// 校验方法
+	function isValid() {
+		var valid = true;
+		if ($("#idcheck_1").checked) {
+			var ps = [ "user", "password" ];
+			var psTip = [ "用户", "口令" ];
+			var valid = true;
+			for (var i = 0; i < ps.length; i++) {
+				var id = ps[i];
+				var datas = getVal(id);
+				if (datas.length == 0) {
+					$.simpleAlert("[" + psTip[i] + "]" + "不允许为空", "info", 1500, {model : true});
+					valid = false;
+					return false;
+				}
+			}
+
+			if (!valid) {
+				return false;
+			}
+		}
+		var ps = [ "ip", "port","vfsUrl" ];
+		var psTip = [ "服务器IP", "端口", "文件路径" ];
+		for (var i = 0; i < ps.length; i++) {
+			var id = ps[i];
+			var datas = getVal(id);
+			if (datas.length == 0) {
+				$.simpleAlert("【" + psTip[i] + "】" + "不允许为空", "info", 1500,{model : true});
+				valid = false;
+				return false;
+			}
+		}
+		if (!valid) {
+			return false;
+		}
+
+		return true;
+	}
+	// 获得当前配置信息
+	function getProfile() {
+		var profile = {};
+		var ps = [ "user", "password", "vfsUrl", "ip", "port", "remoteEncoding", "group", "desc"];
+		for (var i = 0; i < ps.length; i++) {
+			profile[ps[i]] = $("#" + ps[i]).val();
+		}
+		profile["idcheck"] = $("#idcheck_1").prop("checked") ? "1" : "0";
+		profile["ssh"] = $("#ssh").prop("checked") ? "1" : "0";
+		profile["transferType"] = document.getElementsByName("transferType")[0].checked ? "1" : "0";
+		profile["diyData"] = "";
+		return awsui.encode(profile);
+	}
+	function initLoad() {
+		var url = "./w?cmd=CONSOLE_I_CC_DESIGN_DETAIL_FTP_INIT&sid=" + parent.sid + "&id=" + $("#id").val();
+		FrmDialog.open({
+			title : '资源',
+			height : 350,
+			url : url
+		});
+	}
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post id = frmMain name=frmMain>
+		<!--<div id='tools' class="awsui-toolbar fixed" style="display:none;">
+			<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+			<span class="separator"></span> 
+			<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+			<span class="separator"></span> 
+			<a class="awsui-linkbutton" id="look" onclick="initLoad();"><span class="icon icon-run"></span><span class="title">资源浏览</span></a>
+		</div>-->
+	<table class="awsui-ux">
+    <tbody>
+    <tr><td> 
+	<fieldset>
+	  	<legend>基本信息</legend>
+	  <table class="awsui-ux">
+	  	<!-- <colgroup>
+        <col class="awsui-ux-title">
+        <col class="awsui-input">
+        <col class="awsui-ux-title">
+        <col class="awsui-input">
+    </colgroup>-->
+
+		  <tr>
+			  <td class='awsui-ux-title' >名称</td>
+			  <td class='awsui-ux-title' >验证身份</td>
+		  </tr>
+		  <tr>
+			  <td><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></td>
+			  <td><#idcheck></td>
+		  </tr>
+
+	   <!-- <tr>
+	      <td  class='awsui-ux-title'>名称</td>
+	      <td ><input type="text" name="name" id="name" class="awsui-input" value = "<#name>"/></td>
+          <td  class='awsui-ux-title'>验证身份</td>
+	      <td ><#idcheck></td>
+	    </tr>-->
+		  <tr class="utr">
+			  <td class='awsui-ux-title' >用户</td>
+			  <td class='awsui-ux-title' >口令</td>
+		  </tr>
+		  <tr  class="utr">
+			  <td><input type="text" name="user" id="user" class="awsui-input" value = "<#user>"/></td>
+			  <td><input type="password" name="password" id="password" class="awsui-input" value = "<#password>" autocomplete="nope"/></td>
+		  </tr>
+	   <!-- <tr id = "utr">
+	      <td   class='awsui-ux-title'>用户</td>
+	      <td ><input type="text" name="user" id="user" class="awsui-input" value = "<#user>"/></td>
+	      <td   class='awsui-ux-title'>口令</td>
+	      <td ><input type="password" name="password" id="password" class="awsui-input" value = "<#password>" autocomplete="nope"/></td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' ><span class="ccrequired">服务器IP</span></td>
+			  <td class='awsui-ux-title' ><span class="ccrequired">端口</span></td>
+		  </tr>
+		  <tr>
+			  <td><input type="text" name="ip" id="ip" class="awsui-input" value = "<#ip>"/></td>
+			  <td><input type="text" name="port" id="port" class="awsui-input" value = "<#port>"/></td>
+		  </tr>
+	   <!-- <tr>
+	      <td   class='awsui-ux-title'>服务器IP</td>
+	      <td class='required'><input type="text" name="ip" id="ip" class="awsui-input" value = "<#ip>"/></td>
+	      <td   class='awsui-ux-title'>端口</td>
+	      <td class='required'><input type="text" name="port" id="port" class="awsui-input" value = "<#port>"/></td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'><span class='ccrequired'>文件路径</span></td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <input type="text" name="vfsUrl" id="vfsUrl" class="awsui-input"  value = "<#vfsUrl>"/>
+			  </td>
+		  </tr>
+	   <!-- <tr>
+	      <td  class='awsui-ux-title'>文件路径</td>
+	      <td class='required' colspan="4">
+		      <input type="text" name="vfsUrl" id="vfsUrl" class="awsui-input"  value = "<#vfsUrl>"/>
+	      </td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>远程编码</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <#remoteEncoding>
+			  </td>
+		  </tr>
+	   <!-- <tr style = "display:">
+	      <td  class='awsui-ux-title'>远程编码</td>
+	      <td colspan=3>
+		      <#remoteEncoding>
+	      </td>
+	    </tr>-->
+		  <tr>
+			  <td class='awsui-ux-title'>传输模式</td>
+			  <td class='awsui-ux-title'>SSL安全</td>
+
+		  </tr>
+		  <tr>
+			  <td>
+				  <#transferType>
+			  </td>
+			  <td>
+				  <#ssh>
+			  </td>
+		  </tr>
+	   <!-- <tr>
+	      <td  class='awsui-ux-title'>传输模式</td>
+	      <td >
+		      <#transferType>
+	      </td>
+	    </tr>-->
+
+	    <!--<tr>
+	      <td  class='awsui-ux-title'>SSL安全</td>
+	      <td align = "left" colspan="5">
+		      <#ssh>
+	      </td>
+	    </tr>-->
+	    <tr style="display:none">
+	    	<td  class='awsui-ux-title cc-grid-title'>扩展属性</td>
+	    	<td colspan="3" align = "left">
+	    			<div class="awsui-toolbar" style="width:100%;">
+										<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a> 
+										<span class="separator"></span> 
+										<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									</div>
+									<div id="diyGrid"  style="width:100%;"></div>
+	    		</td>
+	    </tr>
+		  <tr>
+			  <td class='awsui-ux-title' colspan='2'>描述</td>
+		  </tr>
+		  <tr>
+			  <td colspan='2'>
+				  <textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea>
+			  </td>
+		  </tr>
+
+	  <!--  <tr>
+	      <td class="awsui-ux-title">描述</td>
+	      <td colspan="3"><textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea></td>
+	    </tr>-->
+	    <tr style="display:none;">
+	      <td  class='awsui-ux-title'>分组</td>
+	      <td colspan="3"><input type="text" name="group" id="group" class="awsui-input" value = "<#group>" /></td>
+	    </tr>
+	    
+	  </table>
+	 </fieldset>
+	 </td></tr>
+    <tr><td> 
+	 <fieldset>
+	  	<legend>运行</legend>
+		  	<table class="awsui-ux">
+			    <tr>
+			     <td class='awsui-ux-title'>出站日志</td>
+				<td align="left" colspan='3'><input  id="debug"  type="checkbox" class="js-switch-on" 　checked="checked"></td>
+			    </tr>
+		    </table>
+	  </fieldset>
+	</td></tr>
+	<tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+</tbody></table>
+  	<input type="hidden" name="id" id="id" value = "<#id>"/>
+	<input type="hidden" name="pid" id="pid" value = "<#pid>"/>
+ 	<input type="hidden" name="type" id="type" value = "<#type>"/>
+ 	<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button  resourceviewbtn">资源浏览</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

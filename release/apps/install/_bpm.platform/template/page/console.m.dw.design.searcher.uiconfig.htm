@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 常量 = "<I18N#常量>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 取值字段名 = "<I18N#取值字段名>";
+			var SQL语句 = "<I18N#SQL语句>";
+			var 数据源 = "<I18N#数据源>";
+			var 配置 = "<I18N#配置>";
+			var 数据过滤 = "<I18N#数据过滤>";
+			var 信息配置不完整 = "<I18N#信息配置不完整>";
+		</script>
+        <title></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <link rel="stylesheet" href="../commons/css/awsui.css">
+		<script>
+			var formulaLabelMap = parent.parent.formulaLabelMap?parent.parent.formulaLabelMap:{};
+			var boExpressData = parent.parent.boExpressData?parent.parent.boExpressData:[];
+		</script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.selectRule.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+        <style>
+		        .awsui-ux .label {
+					    vertical-align: middle;
+					    padding-left: 2px;
+					    padding-right: 15px;
+				}
+        </style>
+    </head>
+    <body >
+        <form action="./w" method="post" name="frmMain">
+            <table style="border:0px;width:100%;" class="awsui-ux">
+                <tbody>
+                    <tr>
+                        <td style='width: 80px;'><I18N#AWS_searcher_参考值配置></td>
+                        <td >
+                        <input type="radio" class="awsui-radio" checked=checked onclick="isSetCascade('NORMAL');return false;" name="upType" id="chkNORMAL" value="NORMAL"/>
+                        <label class="label" for="chkNORMAL"><I18N#常量></label>
+                        <input type="radio" class="awsui-radio" onclick="isSetCascade('SQL');return false;" name="upType" id="chkSQL" value="SQL"/>
+                        <label class="label" for="chkSQL"><I18N#SQL数据></label>
+                        <input type="radio" class="awsui-radio" onclick="isSetCascade('JSON');return false;" name="upType" id="chkjson" value="json"/>
+                        <label class="label" for="chkJSON"><I18N#JSON数据></label>
+                        <input type="radio" class="awsui-radio" onclick="isSetCascade('KEYDICT');return false;" name="upType" id="chkKEYDICT" value="KEYDICT"/>
+                        <label class="label" for="chkKEYDICT"><#dictRadioHtml></label> </td>
+                    </tr>
+                    <tbody  id="sel_tbodyNORMAL" style="display:none;">
+                    <tr>
+                        <td colspan="2"><span class="required"></span>
+                        <textarea type="text" style="width:98%;height:30px" size="60" class="awsui-input" name="nomalValue" id="nomalValue" ><#normal></textarea>
+                        </td>
+                    </tr>
+                    <tr onclick="initExample();return false;">
+                        <td colspan="2"><span title="<I18N#点击填入简单的示例>" style="cursor:help"><I18N#语法格式值1显示1值2显示2>...</span></td>
+                    </tr>
+                    </tbody>
+                            <tbody id="sel_tbodySQL" style="display:none;">
+                                <tr>
+                                    <td style='width: 80px;' nowrap="nowrap"><I18N#数据源></td>
+									<td ><div style="width:100%"><#dataSource></div></td>
+                                </tr>
+                                <tr>
+                                    <td   style='width: 80px;' nowrap="nowrap"><I18N#显示字段名></td>
+                                    <td >
+                                    <input type="text" style="width:98%;" id="display"  class="awsui-input"name="display"  size='20' value="<#showColumn>">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td   style='width: 80px;' nowrap="nowrap"><I18N#取值字段名></td>
+                                    <td><span class='required'>
+                                        <input type="text" style="width:98%;" class="awsui-input" id="fileName" name="fileName" value="<#valueColumn>">
+                                    </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td   style='width: 80px;' nowrap="nowrap"><I18N#SQL语句></td>
+                                    <td nowrap="nowrap" ><span class='required'>
+                                        <textarea type="text"  class="awsui-input" style="width:98%;height:77px" id="sql" name="sql" ><#sql></textarea>
+                                    </span></td>
+                                </tr>
+                            </tbody>
+			                <tbody id="sel_tbodyjson" style="display:none">
+			                <tr>
+			                    <td><I18N#数据源></td>
+			                    <td>
+			                        <span class="required"></span>
+			                        <#jsonDataSource>
+			                    </td>
+			                </tr>
+			                <tr>
+			                    <td><I18N#显示键名></td>
+			                    <td>
+			                        <input type="text" id="jsonKey"  style="width:98%;" class="awsui-input" name="jsonKey" placeholder="<I18N#默认为>key"/>
+			                    </td>
+			                </tr>
+			                <tr>
+			                    <td><I18N#取值键名></td>
+			                    <td>
+			                        <input type="text" id="jsonValue" style="width:98%;"  class="awsui-input" name="jsonValue" placeholder="<I18N#默认为>value"/>
+			                    </td>
+			                </tr>
+			                <tr>
+			                    <td><I18N#列表根位置></td>
+			                    <td>
+			                        <input type="text" id="jsonRoot"  style="width:98%;" class="awsui-input" name="jsonRoot" placeholder="<I18N#默认从根获取>；<I18N#如果指定>key，<I18N#语法格式>：/data"/><br/>
+			                    </td>
+			                </tr>
+			                <tr>
+			                    <td colspan="2" style="white-space: normal;"><I18N#注意如果从根获取需要将JSON结构等提示></td>
+			                </tr>
+			                </tbody>
+                            <tbody id="sel_tbodyKEYDICT" style="display:none;">
+                                <tr>
+                                    <td style='width: 80px;padding-top: 7px;' nowrap="nowrap"><I18N#配置></td>
+                                    <td style='padding-top: 7px;'><span class='required'></span><#dictKey></td>
+                                </tr>
+                                <tr>
+                                    <td><I18N#数据过滤></td>
+                                    <td><#dictKeyFilter></td>
+                                </tr>
+                            </tbody>
+            </table>
+            <#sid>
+            <input type="hidden" name="uiRef" id="uiRef" value="<#uiRef>"/>
+            <input type="hidden" name="key" id="key" value="<#key>"/>
+        </form>
+    </body>
+</html>

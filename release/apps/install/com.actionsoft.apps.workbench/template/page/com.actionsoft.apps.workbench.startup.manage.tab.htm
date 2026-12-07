@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+	<title><I18N#分组管理></title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/awsui/js/icon.array.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.ui.sortable.js"></script>
+	<!-- 自定义 -->
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.startup.manage.tab.css" >
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.manage.tab.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.startup.util.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/lib/math.uuid.js"></script>
+	<script>
+		var 分类名称不能为空 = "<I18N#分类名称不能为空>";
+		var 请选择分类 = "<I18N#请选择分类>";
+		var 请选择流程 = "<I18N#请选择流程>";
+		var 添加新分类 = "<I18N#添加新分类>";
+		var 流程分类 = "<I18N#流程分类>";
+		var 编辑分类 = "<I18N#编辑分类>";
+		var 删除后该分类下的流程添加至未分类 = "<I18N#删除后该分类下的流程添加至未分类>";
+	</script>
+	<script type="text/javascript">
+		var sid = "<#sid>";
+		var uid = "<#uid>";
+		var defaultGroupName="<#defaultGroupName>";
+		var sortType=<#sortType>;
+	</script>
+</head>
+<body>
+	<!--主框架-->
+	<div style="color: #5c5c5c;
+				background: #fbfbfb;
+				padding-top: 10px;
+				padding-left: 24px;
+				padding-bottom: 5px;
+				height: 30px;">
+		<span>排序方式：</span>
+		<span>
+		<input class="awsui-radio" name="radiosort" id="sortByName" value="0" type="radio" >
+		<label class="awsui-radio-label" for="sortByName">按流程名称排序</label>
+		<input class="awsui-radio" name="radiosort" id="sortByCustom" value="1" type="radio">
+		<label class="awsui-radio-label" for="sortByCustom">自定义排序</label>
+	</span>
+	</div>
+
+	<div id="pgroupContainer"></div>
+	<div id="sidebar_content">
+		<div class="sidebar_title"  style="display:none;">
+			<I18N#已选择><span class="sidebar_selectednum">0</span><I18N#条流程>，<I18N#添加至>
+		</div>
+		<div class="groupTip"><I18N#流程分类></div>
+		<div id="group_edit" class="group_edit"><i class="awsui-iconfont">&#xe636;</i></div>
+
+		<div id="sidebar_grouplist" class="sidebar_grouplist"></div>
+		<div class="sidebar_save">
+			<button id="sidebar_save"  type="button" class="awsui-btn awsui-btn-blue awsui-btn-sm" style="width:40%;display:none;"><I18N#确定></button>
+			<button id="sidebar_cancel"  type="button" class="awsui-btn awsui-btn-sm" style="width:40%;display:none;"><I18N#取消></button>
+			<button id="group_edit_save"  type="button" class="awsui-btn awsui-btn-blue awsui-btn-sm" style="width:40%;display:none;"><I18N#保存></button>
+			<button id="group_edit_cancel"  type="button" class="awsui-btn awsui-btn-sm" style="width:40%;display:none;"><I18N#取消></button>
+		</div>
+	</div>
+	<div id="data" style="display:none;"><#data></div>
+</body>
+<script type="text/javascript" src="../apps/com.actionsoft.apps.workbench/lib/pageslide/jquery.pageslide.js"></script>
+</html>

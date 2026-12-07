@@ -1,0 +1,259 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<script type="text/javascript">
+		var 不显示DW = "<I18N#不显示DW>";
+		var 生效 = "<I18N#生效>";
+		var 失效 = "<I18N#失效>";
+		var 正在查询 = "<I18N#正在查询>";
+		var 提示 = "<I18N#提示>";
+		var 确认删除该流程实例吗 = "<I18N#确认删除该流程实例吗>";
+		var 确认挂起该流程实例吗 = "<I18N#确认挂起该流程实例吗>";
+		var 确认恢复该流程实例吗 = "<I18N#确认恢复该流程实例吗>";
+		var 确认终止该流程实例吗 = "<I18N#确认终止该流程实例吗>";
+		var 确认取消该流程实例吗 = "<I18N#确认取消该流程实例吗>";
+		var 确认补发该流程实例吗 = "<I18N#确认补发该流程实例吗>";
+		var 重置原因 = "<I18N#重置原因>";
+		var 补发分支 = "<I18N#选择分支>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 执行人 = "<I18N#执行人>";
+		var 复活原因 = "<I18N#复活原因>";
+		var 正在执行操作 = "<I18N#正在执行操作>";
+		var 删除成功 = "<I18N#删除成功>";
+		var 挂起成功 = "<I18N#挂起成功>";
+		var 恢复成功 = "<I18N#恢复成功>";
+		var 终止成功 = "<I18N#终止成功>";
+		var 取消成功 = "<I18N#取消成功>";
+		var 重置成功 = "<I18N#重置成功>";
+		var 复活成功 = "<I18N#复活成功>";
+		var 重置流程 = "<I18N#重置流程>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 正在打开复活窗口 = "<I18N#正在打开复活窗口>";
+		var 复活流程 = "<I18N#复活流程>";
+		var 流程图 = "<I18N#流程图>";
+		var 流程跟踪 = "<I18N#流程跟踪>";
+		var 点击查看流程图 = "<I18N#点击查看流程图>";
+	</script>
+	<meta http-equiv= "Content-Type" content= "text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript">
+		$(function(){
+			$('#content_container').height($(window).height() - $('#content_container').offset().top - 40);
+			$("#innerTableNoData").height($("#content_container").height() - $("#processInstListTable").outerHeight(true));
+		});
+	</script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/datepicker/aws.datepicker-zh-CN.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/fixedHeader/jquery.fixedheadertable.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.list.util.js"></script>
+	<link rel="stylesheet" href="../commons/css/instance-runtime-icons.css">
+	<script type="text/javascript" src="../apps/_bpm.platform/js/prm/console.prm.process.inst.list.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.main.css'/>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/prm/console.prm.list.css'/>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link type='text/css' rel='stylesheet' href='../commons/js/jquery/scripts/fixedHeader/defaultTheme.css'/>
+	<style type="text/css">
+	</style>
+
+
+	<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+	<script src="../apps/_bpm.platform/js/prm/console.prm.list.pagination.js"></script>
+	<script>
+		var iobd = '<#iobd>';
+		var ioc = '<#ioc>';
+		var ior = '<#ior>';
+		var ios = '<#ios>';
+		var isIOBD = '<#isIOBD>';
+		var isIOR = '<#isIOR>';
+		var isIOS = '<#isIOS>';
+		var isIOC = '<#isIOC>';
+		var nodata = '<I18N#无数据>';
+	</script>
+	<style>
+		th.tdchk .icheckbox_minimal-grey{
+			left:0px !important;
+		}
+	</style>
+</head>
+<body onresize="resizeWin();" style="overflow-x:auto;overflow-y: hidden">
+<form id="frmMain" name="frmMain" method="post" action="./w" >
+	<div style="width: 100%;">
+		<table width="100%">
+			<tr>
+				<td style="padding-left: 8px;">
+					<input id="barTitle" type="text" class="txt" placeholder="<I18N#请输入标题>..." style="width:45%;"/>
+				</td>
+				<td id="opBtns" style="text-align: right;padding-right: 8px;"><button type="button"  onclick="batchProcessInstOp('delete');return false;" style="display: none;" id="batchRemove" class="awsui-btn awsui-btn-danger"><I18N#删除></button>
+					<button type="button" onclick="batchProcessInstOp('suspend');return false;" style="display: none;" id="batchSuspend" class="awsui-btn awsui-btn-blue"><I18N#挂起></button>
+					<button type="button" onclick="batchProcessInstOp('resume');return false;" style="display: none;" id="batchResume" class="awsui-btn awsui-btn-blue"><I18N#恢复></button>
+					<button type="button" onclick="batchProcessInstOp('terminate');return false;" style="display: none;" id="batchTerminate" class="awsui-btn awsui-btn-blue"><I18N#终止></button>
+					<button type="button" onclick="batchProcessInstOp('cancel');return false;" style="display: none;" id="batchCancel" class="awsui-btn awsui-btn-blue"><I18N#取消></button>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div id="searchDiv">
+		<table id="processInstSearchConTable" class="awsui-ux searchTable" style="width: 805px;padding: 10px 37px 10px 1px;">
+			<tr>
+				<td class="awsui-ux-title"><I18N#流程实例>ID</td>
+				<td>
+					<input type='text' name='processInstId'  id="processInstId" class="awsui-input">
+				</td>
+				<td class="awsui-ux-title"><I18N#标题></td>
+				<td >
+					<input type='text' name='title'  id="title" class="awsui-input">
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#流程实例状态></td>
+				<td>
+					<select name="controlState" id="controlState" class="awsui-select">
+						<option value=""><I18N#全部></option>
+						<option value="active"><I18N#活动></option>
+						<option value="suspend"><I18N#挂起></option>
+						<option value="end"><I18N#结束></option>
+						<option value="terminate"><I18N#终止></option>
+						<option value="cancel"><I18N#取消></option>
+					</select></td>
+				<td class="awsui-ux-title"><I18N#创建者></td>
+				<td>
+					<input type='text' name='createUser'  id="createUser" class="awsui-input">
+				</td>
+			</tr>
+
+			<tr>
+				<td class="awsui-ux-title"><I18N#业务系统主键></td>
+				<td>
+					<input type='text' name='businessKey' id='businessKey' class="awsui-input">
+				</td>
+				<td class="awsui-ux-title"><#iobdN></td>
+				<td >
+					<select name="iobd" id="iobd" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iocN></td>
+				<td>
+					<select name="ioc" id="ioc" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><#iorN></td>
+				<td >
+					<select name="ior" id="ior" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><#iosN></td>
+				<td >
+					<select name="ios" id="ios" class="awsui-select">
+						<option value=""><I18N#全部></option>
+					</select>
+				</td>
+				<td class="awsui-ux-title"><I18N#创建日期></td>
+				<td><div id='datePicker'></div>
+					<input type="hidden" name="dateInterval" id="dateInterval"/>
+				</td>
+			</tr>
+			<#SADArchive>
+			<tr>
+				<td colspan="4" style="text-align:right;">
+					<button type="button" class="button blue" onclick="search();return false;" >
+						<I18N#确定>
+					</button>
+					<button type="button" class="button" onclick="resetCondition()" style="margin-right: -8px">
+						<I18N#重置>
+					</button></td>
+			</tr>
+		</table>
+	</div>
+	<#sid>
+	<input type="hidden" id="treeNodeId" />
+	<input type="hidden" id="id" name="id"  value="">
+	<input type="hidden" id="groupstylevalue" name="groupstylevalue"  value="">
+	<input type="hidden" name="groupstyle" value=0>
+	<input type="hidden" id="mail_target" name="mail_target"  value="">
+	<input type="hidden" id="cmd" name="cmd"  value=""/>
+	<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+</form>
+<div id="main_list" class="radius3" style="border: 0px solid #EBEBEB;" >
+	<div id="treePath" class="radius3" style="overflow: auto;border: 1px 0px 1px 0px none gray;margin-bottom: 1px; font-size: 15px;color: gray;background-color: #ebebeb;padding: 2px 5px;">
+		<I18N#流程库>
+	</div>
+	<div id="content_container" style="overflow: auto;" >
+		<table id="processInstListTable" width="100%" border="0" cellspacing="0" cellpadding="0" class="content_layout item_list" style="table-layout: fixed">
+			<thead>
+			<tr class="header" height="28">
+				<th class="pchk allchk"></th>
+				<th class="title" align="left"><I18N#标题></th>
+				<th class="processname" align="left"><I18N#流程名称></th>
+				<th class="target" align="left"><I18N#办理者></th>
+				<th class="createTime" align="center"><I18N#创建时间></th>
+				<th class="operate" align="left" style="white-space:nowrap"><I18N#操作></th>
+			</tr>
+			<tr id='tr1'><td colspan='5'>
+					<div class="awsui-message-page"  id="innerTableNoData">
+						    <div class="content">
+						        <span class="icon" message-type="no_content"></span>
+						        <div class="title" style='width:100%;padding-left:0px;' id='titleDIV'><I18N#未查询></div>
+						    </div>
+					</div>
+			</td></tr>
+			</thead>
+			<tbody></tbody>
+			<tfoot></tfoot>
+		</table>
+	</div>
+	<div id="table-bottom">
+		<div id="Pagination"></div>
+	</div>
+</div>
+<!--重置窗口-->
+<div id="processResetDialog" style="width:435px;display:none" title='<I18N#重置流程>'>
+	<div>
+		<table class="awsui-ux">
+			<tr>
+				<td class="awsui-ux-title" style="width:90px;height: 36px;"><I18N#流程撤销属性></td>
+				<td><input id="isCancelProcessSettingSB" type="checkbox"></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title" style="width:90px;"><I18N#原因></td>
+				<td><span class="required"> <textarea id="processResetReason" class="awsui-textarea" style="height: 55px"></textarea></span></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<!--复活窗口-->
+<div id="processReactiveDialog" style="width:600px;display:none" title='<I18N#复活流程>'>
+	<table id="processReactiveTable" class="awsui-ux"></table>
+</div>
+<!--子流程窗口-->
+<div id="subProcessDialog" style="width:85%;display:none;z-index: 10000000;" title='<I18N#子流程>'>
+	<iframe id="subProcessFrame" frameborder="0" width="100%" height="100%"></iframe>
+</div>
+<!-- 流程图窗口 -->
+<div id="processBigImgDialog" style="width:600px;display:none;" title='<I18N#流程图>'>
+	<div style="height:350px;overflow: auto;" class="dlg-content">
+		<table align="center" height="100%">
+			<tr>
+				<td><img id='bigimg' /></td>
+			</tr>
+		</table>
+	</div>
+</div>
+<!-- 跟踪窗口 -->
+<div id="trackDialog" style="width:90%;height:90%;display:none;" title='<I18N#流程跟踪>'>
+	<iframe id="trackFrame" frameborder="0" width="100%" height="90%"></iframe>
+</div>
+<div id="popbox" class="awsui-popbox" style="overflow-y: auto">
+	<div style="margin:20px"></div>
+</div>
+<#htmlScript>
+</body>
+</html>

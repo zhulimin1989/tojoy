@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.hbase.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>服务策略</title>
+<script type="text/javascript">
+	var id = '<#id>';
+	var zookeeperVal = '<#zookeeperVal>';
+	var security = '<#security>';
+	var properties = <#properties>;
+	var gridData = <#diyData>;
+	var gridKeyProps = [];
+
+	$(document).ready(function () {
+		var selectopt = {
+			width: $(".select2tdcls").width()
+		}
+		$("#zookeeper").select2(selectopt);
+		$("#zookeeper").val(zookeeperVal).trigger("change");
+		var selectopt = {
+			width: $(".select2tdcls").width()
+		}
+		$("#security").select2(selectopt);
+		$("#security").val(security).trigger("change");
+	});
+
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post name=frmMain id = "frmMain">
+
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				<table style='width:100%' class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>名称</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="awsui-input"  value="<#name>">
+						</td>
+					</tr>
+
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>fs.defaultFS</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="fs.defaultFS" id="fs.defaultFS" class ="awsui-input"  value="<#fs.defaultFS>" placeholder="示例：hdfs://hbsn-fdul2wz5-hbase-hdfs-master:9000">
+						</td>
+					</tr>
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>Root ZNode</span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="zookeeper.znode.parent" id="zookeeper.znode.parent" class ="awsui-input"  value="<#zookeeper.znode.parent>" placeholder="示例：/hbase/hbs-fdz6b77u">
+						</td>
+					</tr>
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>Root Dir</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="hbase.rootdir" id="hbase.rootdir" class ="awsui-input"  value="<#hbase.rootdir>" placeholder="示例：hdfs://hbsn-fdul2wz5-hbase-hdfs-master:9000/hbase">
+						</td>
+					</tr>
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>ZooKeeper连接</span></td>
+					</tr>
+					<tr>
+						<td colspan='2' class="select2tdcls">
+							<#zookeeper>
+						</td>
+					</tr>
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>认证</td>
+					</tr>
+					<tr>
+					<tr>
+						<td colspan='2'>
+							<select   name='security' id = 'security' onchange="changeSecurity();">
+								<option value='none'>无</option>
+								<option value='kerberos'>kerberos</option>
+							</select>
+						</td>
+					</tr>
+
+					<tr class="ptr">
+						<td class='awsui-ux-title' colspan='2'>身份信息</td>
+					</tr>
+					<tr>
+					<tr class="ptr">
+						<td colspan='2'>
+							<input type="text"  name="principal" id="principal" class ="awsui-input"  value="<#principal>" placeholder="示例：hbase/_HOST@EXAMPLE.COM">
+						</td>
+					</tr>
+
+					<tr class="ktr">
+						<td class='awsui-ux-title' colspan='2'>keytab文件</td>
+					</tr>
+					<tr>
+					<tr class="ktr">
+						<td colspan='2'>
+							<input type="text"  name="keytab" id="keytab" class ="awsui-input"  value="<#keytab>" placeholder="示例：/appx/hbase.keytab">
+						</td>
+					</tr>
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" name="desc" class ="awsui-input" style='height:48px;'><#desc></textarea>
+						</td>
+					</tr>
+
+			    </table>
+			  </fieldset>
+			  <fieldset>
+				  <legend>扩展属性</legend>
+				  <table class="awsui-ux">
+					  <tr class="extproptr">
+						  <td colspan='2'>
+							  <!--<div class="awsui-toolbar" style="width:100%;">
+								  <a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+
+								  <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+							  </div>-->
+							  <div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+								  <a type="button" id="addRecord" onclick="addRecord();" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+									  <div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+								  </a>
+								  <a type="button" id="deleteRecord" onclick="deleteRecord('diyGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+									  <i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+								  </a>
+							  </div>
+							  <div id="diyGrid"  style="width:100%;"></div>
+						  </td>
+					  </tr>
+				  </table>
+			  </fieldset>
+
+	      </td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

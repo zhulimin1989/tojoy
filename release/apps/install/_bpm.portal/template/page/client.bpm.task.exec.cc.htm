@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<script type="text/javascript">
+	var isMobile = parent.$("#isMobile").val() == "true";
+	var notifyTypes = '<#notifyTypes>';
+</script>
+<html>
+	<head>
+		<title>传阅</title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<script type="text/javascript">
+		if(isMobile){
+			document.write("<link type='text/css' rel='stylesheet' href='../commons/plug-in/mui/css/mui.all.min.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.send.css'/>");
+		}
+		</script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		 <script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.transfer.js"></script>
+		<script type="text/javascript">
+		if(isMobile){
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.min.js'><\/script>");
+			document.write("<script type='text/javascript' src='../apps/_bpm.portal/js/client.bpm.form.mobile.adhoc.js'><\/script>");
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.indexedlist.js'><\/script>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.indexedlist.css'/>");
+		}
+		</script>
+		<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+		<style>
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options {
+				height: 150px !important;
+				max-height: 150px !important;
+				overflow-y: auto;
+			}
+			.mailappcanusecls{
+				display:inline-block;
+				width:auto;
+			}
+		</style>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/Base64.js"></script>
+		<script type="text/javascript">
+			var mailAppCanUse = "<#mailAppCanUse>";
+			var 发送 = "<I18N#发送>";
+			var 请输入接收人地址 = "<I18N#请输入接收人地址>";
+			var 接收人中包含两个或两个以上空格请去掉多余的空格重试 = "<I18N#接收人中包含两个或两个以上空格请去掉多余的空格重试>";
+			var 请选择一种传阅方式 ="<I18N#请选择一种传阅方式>";
+			if(isMobile){
+				document.write('<style>.awsui-ux .required:before {  z-index: 1; margin-left: 11px;  }  .awsui-ux .required.spe:before { margin-top: 3px; } td { width: 100%  } .thisTitle {  padding: 5px 0px 5px 12px; }</style>');
+				document.write('<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.form.mobile.common.css">');
+			}
+            var addressConfig;
+			$(document).ready(function() {
+				//内部传阅默认选中
+				$("#ccchk").check("check");
+				$("#mailchk").check("check");
+				/*if(notifyTypes!=''){//配置通知了
+					$("#notifytr label[for='mailchk']").html($("#notifytr label[for='mailchk']").html()+"（"+notifyTypes+"）");
+					$("#notifytr").show();
+				}*/
+				//判断邮件通知应用是否可用，如果可用则显示邮件通知
+				/*$(".mailappcanusecls").hide();
+				if(mailAppCanUse!=undefined && mailAppCanUse=="1"){
+					$(".mailappcanusecls").show();
+				}else{
+					$(".mailappcanusecls").hide();
+				}*/
+
+				$("#appId").val(parent.$("#appId").val());
+                var opt={valueField : "displayField",listHeight : 150, searchAppendSpace:true};
+                var obj = $("#participant");
+                obj.attr("placeholder",请输入接收人地址);
+                var addrOpt = {};
+                addrOpt.inDialog = true;
+                addressConfig = $("#addressConfig").val();
+                var filterClass = $("#filterClass").val();
+				addressConfig = awsui.decode(BASE64.decoder(addressConfig));
+				if(typeof(addressConfig.ccAdrSetting) != "undefined"){
+					addressConfig.filter = addressConfig.ccAdrSetting.filter;
+				}
+				var ccAdrSetting = addressConfig.ccAdrSetting;
+				if(ccAdrSetting != "" && typeof(ccAdrSetting) != "undefined"){
+					ccAdrSetting.filter.sourceField = "UID";
+					ccAdrSetting.filter.transType = "CC";
+					ccAdrSetting.filter.targetField = "participant";
+					ccAdrSetting.filter.addressSetting.choiceType = "multiple";
+					addrOpt = $.extend(addrOpt, ccAdrSetting, true);
+				}else if(addressConfig.forRange.indexOf("adr_cc") >= 0){
+					addressConfig.filter.sourceField = "UID";
+					addressConfig.filter.transType = "CC";
+					addressConfig.filter.targetField = "participant";
+					addressConfig.filter.addressSetting.choiceType = "multiple";
+					addrOpt = $.extend(addrOpt, addressConfig, true);
+				}
+				if(!addrOpt.filter){
+					addrOpt.filter = {};
+					addrOpt.filter.addressSetting = {choiceType:"multiple"};
+                    addrOpt.filter.sourceField = "UID";
+                    addrOpt.filter.transType = "CC";
+                    addrOpt.filter.targetField = "participant";
+				}
+				addrOpt.filter.processInstId = $("input[name='processInstId']").val();
+				addrOpt.filter.taskInstId = $("input[name='taskInstId']").val();
+				if(addrOpt.filter.readonly){
+					obj.attr("readonly",true);
+					addrOpt.filter.readonly = false;
+				}
+				addrOpt.filter.isAddTeam = true;
+				if(!(addrOpt && addrOpt.filter && addrOpt.filter.addressSetting && addrOpt.filter.addressSetting.filterClass)){
+					if(filterClass){
+						addrOpt.filter.addressSetting.filterClass = filterClass;
+					} else {
+						new LiveSearch("participant",document.getElementsByName('sid').value,opt);
+					}
+				}
+				obj.address(addrOpt);
+				obj.next().bind("click",function (){
+					$(this).focus();
+				});
+				parent.$("#BTN_Default_Action").text(发送);
+				parent.$("#BTN_Default_Action").attr("onclick", "window.frames['dialog_toolbar_action_page_frame'].send();return false;");
+			});
+			function send() {
+				if(isMobile){
+					var chooseUsers = selectChecked(frmMain);
+					$("#participant").val(chooseUsers);
+				}
+				return createCCTask(frmMain, 'CLIENT_BPM_TASK_CC_TASK');
+			}
+
+			function isDefault() {
+				if (addressConfig != null) {
+					var a = addressConfig.filter.addressSetting;
+					if (a.rootDetpId == "" && a.layerFrom == "" && a.layerTo == "" && a.isDisplayMap == false && a.isDisplayOtherMap == false && a.filterClass == "") {
+						addressConfig = null;
+					}
+				}
+			}
+		</script>
+
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	</head>
+	<body style="height: 100%;">
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<div id="performerContent" name = "pc" style="overflow-y: auto;height: 210px;">
+				<table class="awsui-ux">
+					<tbody>
+						<tr id="humanPerformerTR" height="28">
+							<td><span id="humanPerformerSpan" class='required'> <#participant> </span></td>
+						</tr>
+						<tr id="titleTR">
+							<td><span class="required"> <#title> </span></td>
+						</tr>
+						<tr>
+							<td><textarea name="msg" class='txt awsui-textarea' placeholder='<I18N#意见留言>' style="height:85px;" id='msg'></textarea></td>
+						</tr>
+						<tr>
+							<td style="display:none" id="notifytr">
+								<input class="awsui-checkbox" id="ccchk" value="1" type="checkbox" >
+								<label class="awsui-checkbox-label" for="ccchk"><I18N#内部传阅></label>
+								<div class="mailappcanusecls">
+									<input class="awsui-checkbox" id="mailchk" value="1" type="checkbox" >
+									<label class="awsui-checkbox-label" for="mailchk"><I18N#通知></label>
+								</div>
+
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<script>
+				var title = $("input[name=title]").val();
+				if(isMobile){
+					$("#performerContent").remove();
+				}
+			</script>
+			<div  id = "mobileDiv">
+				<div class="mui-input-row" style='line-height:40px;background:#EFEFF4;padding-left:12px;'>
+					<div style='float:left;'><I18N#传阅><span id='deleteTitle' style="color: #AFAFAF;font-size: 13px;">(点击头像可删除)</span></div>
+				</div>
+				<div class="mui-content">
+					<div class="mui-content-padded" style='margin-top: 3px;'>
+						<div class="mui-input-row" align="center" style='vertical-align: middle;'>
+							 <div id='personsSpan' style='min-height: 71px;'>
+								<div style='float:left;'>
+									<span class="mui-icon mui-icon-plus" id="addPerson" style='font-size:60px;'>
+									</span>
+								</div>
+							 </div>
+						</div>
+					</div>
+				</div>
+				<div class="mui-input-row" style='line-height:12px;background:#EFEFF4;'>
+				</div>
+				<div class="mui-input-row mui-required" >
+					<span type='text' name='title' class='mui-input-clear' style='display:inline-block;padding:10px 10px 10px 15px;line-height:24px;width:100%;background: #fff;' placeholder="<I18N#标题>"></span>
+					<!--<input type='text' name='title' class='mui-input-clear' style='padding:0px 12px;' placeholder="<I18N#标题>"  value="">-->
+				</div>
+				<div class="mui-input-row" style='height:12px;line-height:12px;background:#EFEFF4;'>
+				</div>
+				<div class="mui-input-row" >
+					<textarea  name=msg class='mui-input-clear' placeholder='<I18N#意见留言>' style="height:120px;width:100%;padding:12px;" id='msg'></textarea>
+				</div>
+				<div class="mui-input-row mui-checkbox mui-left" style="display:none;width:auto;vertical-align:top;margin-left: 10px;">
+					<label> <I18N#内部传阅></label>
+					<input type="checkbox" name="ccchk" id="ccchk"   value="1">
+				</div>
+				<div class="mui-input-row mui-checkbox mui-left mailappcanusecls" style="display:none;width:auto;vertical-align:top;">
+					<label> <I18N#通知></label>
+					<input type="checkbox" name="mailchk" id="mailchk"  value="1">
+				</div>
+				<div class="mui-input-row" style='display:none;'>
+					<input type='text' name='participant' id='participant'  value='' />
+				</div>
+			</div>
+			<script>
+				if(!isMobile){
+					$("#mobileDiv").remove();
+				}else{
+					$("span[name=title]")[0].innerText=title;
+					$("#frmMain").append("<input type=\"hidden\" id=\"isMobile\" name=\"isMobile\" value=\"true\">");
+				}
+			</script>
+			<#sid>
+			<input type="hidden" name="cmd">
+			<input type="hidden" name="taskInstId" value="<#taskInstId>">
+			<input type="hidden" name="processInstId" value="<#processInstId>">
+			<input type="hidden" name="addressConfig" id="addressConfig" value="<#addressConfig>">
+			<input type="hidden" name="filterClass" id="filterClass" value="<#filterClass>">
+			<input type="hidden" name="appId" id="appId" value="">
+         	<div id="boItemNameSearch_div" class="mui-search-div" style="display: none;"></div>
+		</form>
+	</body>
+</html>

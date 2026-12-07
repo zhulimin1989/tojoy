@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 关系映射 = "<I18N#关系映射>";
+			var 外键字段 = "<I18N#外键字段>";
+			var 主键字段 = "<I18N#主键字段>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 请先选择参照表 = "<I18N#请先选择参照表>";
+			var 名称 = "<I18N#名称>";
+			var 标题 = "<I18N#标题>";
+			var 类型 = "<I18N#类型>";
+			var 长度 = "<I18N#长度>";
+			var 主表字段 = "<I18N#主表字段>";
+			var 更新字段 = "<I18N#更新字段>";
+			var 参照表不允许为空 = "<I18N#参照表不允许为空>";
+			var 约束字段不允许为空 = "<I18N#约束字段不允许为空>";
+			var 参照字段不允许为空 = "<I18N#参照字段不允许为空>";
+			var 外键字段不允许为空 = "<I18N#外键字段不允许为空>";
+			var 参照字段 = "<I18N#参照字段>";
+			var 不能重复 = "<I18N#不能重复>";
+			var 参照字段不存在 = "<I18N#参照字段不存在>";
+			var 外键字段不存在 = "<I18N#外键字段不存在>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.relation.item.js"></script>
+<script type="text/javascript">
+$(function(){
+	if($("#relationId").val() !=''){
+		$("#fkeyspan").removeClass("required");
+	}else{
+		$("#fkeyspan").addClass("required");
+	}
+})
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name=frmMain>
+		<table class="awsui-ux">
+		 <tr>
+			<td class="awsui-ux-title"><I18N#一致性要求></td>
+            <td><#constrainttype></td>			
+         </tr>
+         
+		  <tr style='display:none'>
+		 	<td class="awsui-ux-title"><I18N#从表></td>
+            <td><span  id='fkeyspan' class="required"><#ftable></span></td>
+		 </tr>
+		 
+		 <tr>
+			<td class="awsui-ux-title"><I18N#主键实体></td>
+            <td><#ptable></td>						
+         </tr>
+		 
+		<tr>
+		<td class="awsui-ux-title"><I18N#约束字段></td>
+		<td valign ="top">
+		  <!-- 按钮 -->
+		  <div id='keyGridToolbar' class="awsui-toolbar" style='width:365px;'>
+		  <a id="keyGridAdd" class="awsui-linkbutton" onclick="addKeyGridRow();">
+		  <span class="icon icon-add"></span>
+		  <span class="title"><I18N#添加></span>
+		  </a>
+		  <a id="keyGridDelete" class="awsui-linkbutton" onclick="deleteKeyGridRow();">
+		  <span class="icon icon-remove"></span>
+		  <span class="title"><I18N#删除></span>
+		  </a>
+	      </div>
+		  <!-- grid部分 -->		
+		  <div id="keyGrid"/>
+		</td>
+	</tr>
+	
+	<tr id="tr9">
+		<td class="awsui-ux-title"><I18N#索引名称></td>
+		<td><#indexName></td>
+	</tr>
+	
+	<tr id ="tr1">
+		<td class="awsui-ux-title"><I18N#级联删除></td>
+		<td><#deleteaction></td>
+	</tr>
+	
+	<tr id='tr2'>
+		<td class="awsui-ux-title"><I18N#异常提示></td>
+		<td><input class='txt' type="text" name="deleteEx" value="<#deleteEx>"></td>
+	</tr>
+	
+	<tr id="tr3">
+		<td class="awsui-ux-title"><I18N#级联修改></td>
+		<td><#updateaction></td>
+	</tr>
+	
+	<tr id='tr4'>
+		<td class="awsui-ux-title"><I18N#异常提示></td>
+		<td ><input class='txt'  type="text"  name ="updateEx" value="<#updateEx>"/></td>
+	</tr>	
+	
+	<tr id="tr5">
+		<td class="awsui-ux-title"></td>
+		<td>
+		  <!-- 按钮 -->
+		  <div id='updateGridToolbar' class="awsui-toolbar" style='width:365px;'>
+		  <a id="updateGridAdd" class="awsui-linkbutton" onclick="addUpdateGridRow();">
+		  <span class="icon icon-add"></span>
+		  <span class="title"><I18N#添加></span>
+		  </a>
+		  <a id="updateGridDelete" class="awsui-linkbutton" onclick="deleteUpdateGridRow();">
+		  <span class="icon icon-remove"></span>
+		  <span class="title"><I18N#删除></span>
+		  </a>
+	      </div>
+		  <!-- Grid-->
+		  <div id="updateGrid"></div>
+		</td>
+	</tr>
+	
+	<tr style="display:none">
+		<td class="awsui-ux-title"><I18N#行为方式></td>
+		<td><select class='awsui-select' name="actionType"><#actionType></select></td>
+	</tr>
+		
+   </table>
+
+	<div id='popGrid' style="cursor:pointer;"></div>
+	<input type=hidden id=sid name=sid value="<#sid>" >
+	<input type=hidden name=cmd>
+	<input type=hidden name=pkey value="<#pkey>">
+	<input type=hidden name=fkey value="<#fkey>">
+	<input type=hidden id=updatefields name=updatefields value="<#updatefields>">
+	<input type=hidden id=relationId name=relationId value="<#relationId>">
+	<input type=hidden id=boDefId name=boDefId value='<#boDefId>'>	
+</body>
+</form>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<script type="text/javascript">
+			var 名称 = "<I18N#名称>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 事件调用 = "<I18N#事件调用>";
+			var 不允许以数字开头 = "<I18N#不允许以数字开头>";
+			var 中不允许包含英文双引号 = "<I18N#中不允许包含英文双引号>";
+			var 调用脚本 = "<I18N#调用脚本>";
+		</script>
+        <title><I18N#自定义按钮></title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <script src="../commons/js/jquery/scripts/jquery.js"></script>
+        <!--语法高亮-->
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        <script src="../commons/js/awsui.js"></script>
+        <link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.extend.button.js"></script>
+        <style>
+            .awsui-ux.dw{
+                padding: 0px;
+                background-color: #2C2C2C;
+            }
+            .awsui-textbox.dw{
+                min-width: 30px;
+                background-color: #222;
+                border: 0px;
+                color: #C3C1C1;
+                height: 19px;
+                margin-top: 3px;
+            }
+            .tdspanfirst{
+                margin-left:22px;
+            }
+            body{
+                padding:10px 10px 0px 10px;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+            .javaScriptArea .fullscreen {
+                bottom: 3px;
+                right: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <form action="./w" method="post" name="frmMain" id = "frmMain">
+            <table class="awsui-ux dw">
+                <tr>
+                    <td ><span class="tdspanfirst">
+                        <span class="required" style="margin-top:12px;"><input maxlength="20" type="text"  <#readonly>  name="butname" id="butname" value="<#btname>" class="awsui-textbox dw" placeholder="<I18N#请在此填写按钮名称>"/></span>
+                    </span></td>
+                    <td ><span class="tdspanfirst"><span class="required" style="margin-top:12px;">
+                        <input type="text" class="awsui-textbox dw" maxlength="80" name="eventcall" style="<#style>"  id="eventcall" value="<#eventcall>" placeholder="<I18N#请在此填写JavaScript事件调用示例>"/>
+                    </span></span></td>
+                </tr>
+                <tr style="display:none">
+                    <td class="awsui-ux-title"></td><td style="white-space: normal"></td>
+                </tr>
+                <tr>
+                    <td colspan = "2">
+                        <div id="javaScriptArea" class="javaScriptArea">
+                            <div class="leftDiv">
+                                <textarea style="<#style>" placeholder="<I18N#请在此填写JavaScript事件方法><br><font style='color:red'><I18N#注></font>：<br>1.<I18N#Javascript事件调用仅包括方法名以及参数参数包括变量常量>；<br>2.<I18N#变量请使用$开头并且用括起来如>：<font style='font-weight:bold;color:red'>$[</font>TESTFIELD1<font style='font-weight:bold;color:red'>]</font>,<font style='font-weight:bold;color:red'>$[</font>TESTFIELD2<font style='font-weight:bold;color:red'>]</font>...；<br>3.<I18N#变量名应该是在数据列表中定义的列全部使用大写>，<br>&nbsp;&nbsp;&nbsp;<I18N#两端不需要使用单引号>。<br>4.<I18N#变量名只会获取所选行中的第一行数据>，<I18N#如需要多行数据请运用><br>&nbsp;&nbsp;&nbsp;<I18N#功能方法实现>。<br><I18N#示例>:<br>function testCall(){<br>&nbsp;&nbsp;&nbsp;&nbsp;$.simpleAlert('<I18N#选中的姓名是>:'+$[NAME],'info',2000);<br>}"><#eventscript></textarea>
+                            </div>
+                        </div></td>
+                </tr>
+            </table>
+            <input type="hidden" id="sid" name="sid" value="<#sid>">
+            <input type="hidden" id="btid" name="btid" value="<#btid>">
+            <input type="hidden" id="rowIndexs" name="rowIndexs" value="<#rowIndexs>">
+            <input type="hidden" name="appId" id="appId" value="<#appId>"/>
+        </form>
+        
+        <script>
+                var showInfo = [{
+            category: "<I18N#基本方法>",
+            items: [{
+				name: "<I18N#弹出信息>",
+				base: "setTimeout(function(){$.simpleAlert('<I18N#提示信息内容>','info',2000);},1);",
+				title: "$.simpleAlert(messageInfo,msgType,timeNumber,callback)<br><I18N#功能>：<br><I18N#此方法会弹出一个提示框>。<br><I18N#参数>：<br>messageInfo：<I18N#信息内容><br>msgType：<I18N#类型>（info，warning，error）<br>temeNumber：<I18N#持续时间>（<I18N#毫秒>）<br>callback：<I18N#窗口关闭后的回调函数><br><font color=red><I18N#备注视图加载后JavaScript事件需加入延迟显示></font>"
+			}]
+        }, {
+            category: "<I18N#功能方法>",
+            items: [
+				{
+					name: "<I18N#获取选择行>",
+					base: "getGridSelectedRows();",
+					title: "getGridSelectedRows()<br><I18N#功能>：<br><I18N#获取所选择的行索引和数据>。<br><I18N#返回类型>：<I18N#数组><br>[{ rowIndx:<I18N#数据索引>, rowPageIndx:<I18N#当前页索引>, rowData:<I18N#数据> }]"
+				},
+				{
+					name: "<I18N#获取未选择行>",
+					base: "getGridUnSelectedRows();",
+					title: "getGridUnSelectedRows()<br><I18N#功能>：<br><I18N#获取未选择的行索引和数据>。<br><I18N#返回类型>：<I18N#数组><br>[{ rowIndx:<I18N#数据索引>, rowPageIndx:<I18N#当前页索引>, rowData:<I18N#数据> }]"
+				},
+                {
+                    name: "<I18N#获取数据>",
+                    base: "getGridFieldValue(rowData,dataIndx);",
+                    title: "getGridFieldValue(rowData,dataIndx)<br><I18N#功能>：<br><I18N#根据单行>json<I18N#数据和列名索引获取相应的数据值>。<br><I18N#参数>：<br>rowData：<I18N#行数据>（json）<br>dataIndx：<I18N#列索引名称><br><I18N#返回类型>：<br>string"
+                },
+                {
+                    name: "<I18N#删除选择行数据>",
+                    base: "removeData();",
+                    title: "removeData()<br><I18N#功能>：<br><I18N#删除所选的数据>。"
+                },{
+                name: "<I18N#打开表单>",
+                base: "openFormAPI(rowData, openType, target);",
+                title: "openFormAPI(rowData, openType, target)<br><I18N#功能>：<br><I18N#打开一个常规只读修改表单>。<br><I18N#参数>：<br>rowData：<I18N#数据表格中的一行的数据><br>openType：<I18N#打开方式>（open(<I18N#常规>)，readOnly(<I18N#只读>)，modify(<I18N#修改>)）<br>target：<I18N#展现方式><br>{type : 'tab/dialog/inner/side/blankwin',<br>&nbsp;&nbsp;&nbsp;width : 'px/%',(<I18N#px时直接写数字>)<br>&nbsp;&nbsp;&nbsp;height : 'px/%',(<I18N#px时直接写数字>)<br>&nbsp;&nbsp;&nbsp;title : '<I18N#标题>',<br>&nbsp;&nbsp;&nbsp;isMode : true/false (<I18N#侧边栏时是否遮罩>)<br>}"
+            },{
+                name: "<I18N#打开指定URL>",
+                base: "openCustomURL(url,target,id);",
+                title: "openCustomURL(url,target,id)<br><I18N#功能>：<br><I18N#打开一个>URL。<br><I18N#参数>：<br>url：URL<I18N#地址><br>target：<I18N#展现方式><br>{type : 'tab/dialog/inner/side/blankwin',<br>&nbsp;&nbsp;&nbsp;width : 'px/%',(<I18N#px时直接写数字>)<br>&nbsp;&nbsp;&nbsp;height : 'px/%',(<I18N#px时直接写数字>)<br>&nbsp;&nbsp;&nbsp;title : '<I18N#标题>',<br>&nbsp;&nbsp;&nbsp;isMode : true/false (<I18N#侧边栏时是否遮罩>)<br>}<br>id：<I18N#一个唯一标识ID在tab打开方式时优化页签展示选填>）"
+            },{
+                    name: "<I18N#刷新表格界面及数据>",
+                    base: "reloadGridData();",
+                    title: ""
+         },{
+                    name: "<I18N#刷新表格界面>",
+                    base: "refreshGrid();",
+                    title: ""
+         }
+            ]
+        },
+        {
+            category: "<I18N#示例>",
+            items: [{
+                    name: "<I18N#获取选择行数据>",
+                    base: "function testselect(){\n   var rows = getGridSelectedRows();  //getGridSelectedRows()<I18N#获取所选择的行>\n   for(var i = 0; i < rows.length; i++){ \n        alert('<I18N#行索引>：'+rows[i].rowIndx+'****<I18N#当前页索引>：'+rows[i].rowPageIndx+'****<I18N#名称>：'+getGridFieldValue(rows[i].rowData,'NAME'));  // <I18N#方法getGridFieldValue根据单行json数据和列名索引获取相应的数据值>\n   }\n}\n",
+                    title: "<I18N#获取所选择的行数据>"
+                },
+
+                {
+                    name: "<I18N#删除条件举例>",
+                    base: "\nfunction deleteEXp() {\n    var selectedItems = getGridSelectedRows();//<I18N#获取用户所选择的行数据可以是多行>）\n    if (selectedItems.length > 0) {//<I18N#判断是否选择了至少一条数据>\n        var isCanDel = true;//<I18N#声明变量>：<I18N#是否可以删除>\n        for (var i = 0; i < selectedItems.length; i++) {//<I18N#循环所选的每行数据>\n           if (selectedItems[i]['rowData']['NAME'] == '<I18N#栗子>') {//<I18N#如果有某行字段的name值是>‘<I18N#栗子>’\n               isCanDel = false;//<I18N#标识不能删除>\n               alert(selectedItems[i]['rowData']['NAME'] + '<I18N#不能删除>');//<I18N#提示不能删除>\n            }\n        }\n        if (isCanDel) {//<I18N#如果能删除>\n            removeData();//<I18N#调用系统删除方法>\n        }\n    } else {//<I18N#如果没有选择数据直接调用removeData就可以里面有对此处理>\n        removeData();\n        return false;\n    }\n}\n",
+                    title: "<I18N#在所选的数据中如果名称有叫>“<I18N#栗子>”<I18N#的将弹出提示窗>，<I18N#并禁止删除>"
+                }
+            ]
+        }
+    ]
+        </script>
+    </body>
+</html>

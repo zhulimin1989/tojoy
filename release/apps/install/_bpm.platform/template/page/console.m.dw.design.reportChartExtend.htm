@@ -1,0 +1,783 @@
+  <!-- 漏斗图❀数据属性 -->
+<div id="paramsDialog"    style="width:620px;display:none" title=''>
+ 	<div  style=" " class="dlg-content awsui-ux autoFlow">
+    	<div class="rtab"><div index="base" class="first select" >基本</div><div index="item"  >图形</div><div index="drill"  >钻取</div><div index="event"  >事件</div></div>
+		<!-- 饼图❀数据属性 -->
+			<div id="pieParam" >
+				<div level="1"  name ="base">
+					<div class="pArea">
+						<div class="pl"  title="饼图的半径，数组的第一项是内半径，第二项是外半径。<br>支持设置成百分比，相对于容器高宽中较小的一项的一半。<br>例如：[&quot;25%&quot;,&quot;50%&quot;]">半径</div>
+						<div class="pf"><input   class="awsui-textbox"    type="text"  id="radius" name="radius"  /></div>
+					</div>
+					<div class="pArea">
+						<div class="pl">位置</div>
+						<div class="pf">
+					   					<font style="line-height: 26px;">距上</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerv" name="centerv"  />
+					   					<font style="line-height: 26px;">距左</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerh" name="centerh"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl">南丁格尔图</div>
+						<div class="pf">
+			   						<select   class="awsui-select"   id="roseType" name="roseType"  >
+			   							<option value="false">不使用</option>
+			   							<option value="radius">半径</option>
+			   							<option value="area">面积</option>
+			   						</select>
+					   	</div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				</div>
+			</div>
+		   <!-- 漏斗图❀数据属性 -->
+			<div id="funnelParam" >
+				<div level="1" name ="base">
+					<div class="pArea">
+						<div class="pl" >面积</div>
+						<div class="pf">
+					   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"  placeholder="px/%"  style="width: 57.5px;min-width: 30px;" type="text"  id="width" name="width"  />&nbsp;
+					   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox" placeholder="px/%"   style="width: 57.5px;min-width: 30px;" type="text"  id="height" name="height"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl" >位置</div>
+						<div class="pf">
+					   					<font style="line-height: 26px;">上边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 32px;min-width: 30px;" type="text"  id="top" name="top"  />&nbsp;
+					   					<!-- <font style="line-height: 26px;">下边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 30px;min-width: 30px;" type="text"  id="bottom" name="bottom"  />-->
+					   					<font style="line-height: 26px;">左边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 32px;min-width: 30px;" type="text"  id="left" name="left"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl"   title="水平方向对齐布局类型">对齐布局</div>
+						<div class="pf">
+			   						<select   class="awsui-select"    id="funnelAlign" name="funnelAlign"  >
+			   							<option value="center">居中</option>
+			   							<option value="left">左对齐</option>
+			   							<option value="right">右对齐</option>
+			   						</select>
+						</div>
+					</div>
+					<div class="pArea">
+						<div class="pl" >数据排序</div>
+						<div class="pf">
+			   						<select   class="awsui-select"    id="sort" name="sort"  >
+			   							<option value="descending">正序</option>
+			   							<option value="ascending">倒序</option>
+			   							<!--  <option value="none">依据数据排序</option> -->
+			   						</select>
+						</div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				 </div>
+		   </div>
+			 <!-- 仪表盘❀数据属性 -->
+			<div id="gaugeParam" >
+				<div level="1" name ="base">
+					<div class="pArea">
+						<div class="pl" >半径</div>
+						<div class="pf"><input   class="awsui-textbox"  type="text"  id="radius" name="radius"  /></div>
+					</div>
+					<div class="pArea">
+						<div class="pl" >位置</div>
+						<div class="pf">
+						   		<font style="line-height: 26px;">距上</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerv" name="centerv"  />
+						   		<font style="line-height: 26px;">距左</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerh" name="centerh"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl"  title="圆心 正右手侧为0度，正上方为90度，正左手侧为180度。">起始角度</div>
+						<div class="pf"><input class="awsui-textbox"  type="text" id="startAngle"   name="startAngle" /></div>
+					</div>
+					<div class="pArea">
+						<div class="pl"   title="圆心 正右手侧为0度，正上方为90度，正左手侧为180度。">结束角度</div>
+						<div class="pf"><input class="awsui-textbox"  type="text" id="endAngle"   name="endAngle" /></div>
+					</div>
+					<div class="pArea">
+						<div class="pl" >数据值</div>
+						<div class="pf">
+				   						<input class="awsui-textbox" title="最小的数据值"  placeholder="最小" style="width:79.5px;min-width:45px;"  type="text" id="min" name="min"   style="width: 48px;min-width: 30px;" />
+				   						<input class="awsui-textbox" title="最大的数据值"  placeholder="最大"  style="width:79.5px;min-width:45px;"   type="text" id="max" name="max"  style="width: 48px;min-width: 30px;" />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl"  title="刻度的分割段数">刻度段数</div>
+						<div class="pf"><input class="awsui-textbox"   type="text"    id="splitNumber" name="splitNumber" /></div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+			 <!-- 柱图❀数据属性 -->
+			<div id="barParam" >
+				<div level="1" name ="base">
+					<div  id="coordinate" style="width:100%"></div>
+					<div class="pArea">
+						<div class="pl"  title='配置堆叠柱结构'>堆叠分类</div>
+						<div class="pf">
+			   					<select   class="awsui-select"   name="stack"  id="stack"> </select>
+					   	</div>
+					</div>
+					<div class="pArea ">
+						<div class="pl"   title='多个用英文分号分隔，例如red;#004177;rgba(9, 206, 34, 0.63)'>柱形颜色</div>
+						<div class="pf"><input   class="awsui-textbox"  type="text"  id="lineColor" name="lineColor"  /></div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+			 <!-- 折线❀数据属性 -->
+			<div id="lineParam" >
+				<div level="1" name ="base">
+					<div  id="coordinate" style="width:100%"></div>
+					<div class="pArea ">
+						<div class="pl"   title='配置堆叠域结构'>堆叠分类</div>
+						<div class="pf"><select   class="awsui-select "  name="stack"  id="stack"></select></div>
+					</div>
+					<div class="pArea ">
+						<div class="pl"   title='多个用英文分号分隔，例如red;#004177;rgba(9, 206, 34, 0.63)'>线条颜色</div>
+						<div class="pf"><input   class="awsui-textbox"  type="text"  id="lineColor" name="lineColor"  /></div>
+					</div>
+					<div class="pArea ">
+						<div class="pl" >区域填充</div>
+						<div class="pf"    style="text-align:left;padding-left: 7.5px;width: 121px;"><input class="awsui-checkbox" type="checkbox" id="isAreaStyle" name="isAreaStyle" /></div>
+					</div>
+					<div class="pArea ">
+						<div class="pl" >曲线显示</div>
+						<div class="pf"    style="text-align:left;padding-left: 7.5px;width: 121px;"><input class="awsui-checkbox" type="checkbox" id="smooth" name="smooth" /></div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				 </div>
+			 </div>
+		   <!-- 地图❀数据属性 -->
+			<div id="mapParam" >
+				<div level="1" name ="base">
+					<div  id="coordinate" style="width:100%"></div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+		   <!-- 散点❀数据属性 -->
+			<div id="scatterParam" >
+				<div level="1" name ="base">
+					<div  id="coordinate" style="width:100%"></div>
+					<div class="pArea ">
+						<div class="pl"   title="一个点多种值，多用于一个点显示多种信息">散点分类</div>
+						<div class="pf"><select     class="js-example-basic-multiple"  multiple="multiple"   style="width:183px;height:26px;"  name="category"  id="category"></select></div>
+					</div>
+					<div class="pArea ">
+						<div class="pl"  >图元大小</div>
+						<div class="pf"><input   class="awsui-textbox"    type="text"  id="symbolSize" name="symbolSize"  /></div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" >
+			   					<textarea name='extendJSON'  class='awsui-textarea '  placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+		   <!-- 雷达❀数据属性 -->
+			<div id="radarParam" >
+				<div level="1" name ="base">
+					<div  id="coordinate" style="width:100%"></div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea '  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+		   <!-- 矩阵❀数据属性 -->
+			<div id="treemapParam" >
+				<div level="1" name ="base">
+					<div class="pArea">
+						<div class="pl" >面积</div>
+						<div class="pf">
+					   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"  style="width: 57.5px;min-width: 30px;" placeholder="px/%"  type="text"  id="width" name="width"  />&nbsp;
+					   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox"  style="width: 57.5px;min-width: 30px;" placeholder="px/%"  type="text"  id="height" name="height"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl" >位置</div>
+						<div class="pf">
+					   					<font style="line-height: 26px;">上边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 32px;min-width: 30px;" placeholder="px/%"  type="text"  id="top" name="top"  />&nbsp;
+					   					<font style="line-height: 26px;">左边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 32px;min-width: 30px;" placeholder="px/%"  type="text"  id="left" name="left"  />
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl"  title=" 表示『展示几层』，层次更深的节点则被隐藏起来。点击则可下钻看到层次更深的节点。" >显示层级</div>
+						<div class="pf">
+		   						<select   class="awsui-select"     id="leafDepth" name="leafDepth"  >
+		   							<option value="">显示所有根节点</option>
+		   							<option value="1">1</option>
+		   							<option value="2">2</option>
+		   							<option value="3">3</option>
+		   							<option value="4">4</option>
+		   						</select>
+					   	</div>
+					</div>
+					<div class="pArea">
+						<div class="pl"  title=" 如果某个节点的矩形的面积，小于这个数值（单位：px平方），这个节点就不显示。" >最小可见面积</div>
+						<div class="pf"><input   class="awsui-textbox"   type="text"  id="visibleMin" name="visibleMin"  /></div>
+					</div>
+					<div class="pArea monopoly">
+						<div class="pl">扩展参数</div>
+						<div class="pf" style="padding-left:9px">
+			   					<textarea name='extendJSON'  class='awsui-textarea'  style="width: 464px;" placeholder="请填写JSON格式数据，例如关闭动画：{animation :false}"></textarea>
+					   	</div>
+					</div>
+				  </div>
+			 </div>
+			<div level="public"  name ="drill">
+				   <!-- 数据下钻 -->
+				   <#columnActionDialog>
+			</div>
+			<div level="public"  name ="event">
+					<textarea id="publicEvent"  placeholder="请直接编写方法体。<br>【params】是点击事件参数（包含各类图表数据）<br>【drillParams】是钻取参数<br>示例：<br>$.simpleAlert(&quot;您点击的是 &quot;+params.seriesName<br>                  +&quot; 中的 &quot;+params.name<br>                  +&quot; 值为 &quot;+params.value<br>              ,&quot;info&quot;,2000);<br>if(drillParams.mapping){<br>  	//通过操作drillParams.mapping来控制钻取的映射条件<br>	$.each(drillParams.mapping,function(k,i){<br>         i.source = &quot;%[&quot;+ params.name +&quot;]&quot;; // 设定钻取的字段值<br>      	 i.target = &quot;BO_ACT_TABLEXX.FIELDNAME&quot;; //BO_ACT_TABLEXX.FIELDNAME 设定定字段名（字段名格式：表名.字段名）<br>	});<br>  return true;//返回false则阻止钻取<br>}"></textarea>
+			</div>
+	</div>
+ </div>
+		   <!-- 坐标系❀属性 -->
+		   <div id="coordinateSystem" style="display:none;">
+		   		<!-- 二维坐标系❀属性 -->
+		   			<div name="2d">
+						<div class="pArea ">
+							<div class="pl" >面积</div>
+							<div class="pf">
+					   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"  style="width: 60px;min-width: 30px;" type="text" placeholder="px/%"   id="width" name="width"  />&nbsp;
+					   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox"  style="width: 60px;min-width: 30px;" type="text" placeholder="px/%"   id="height" name="height"  />
+						   	</div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >位置</div>
+							<div class="pf">
+					   					<font style="line-height: 26px;">上边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 34px;min-width: 30px;" placeholder="px/%"  type="text"  id="top" name="top"  />&nbsp;
+					   					<font style="line-height: 26px;">左边距</font>&nbsp;<input   class="awsui-textbox"  style="width: 34px;min-width: 30px;" placeholder="px/%"  type="text"  id="left" name="left"  />
+						   	</div>
+						</div>
+						<div class="pArea">
+							<div class="pl">X横轴</div>
+							<div class="pf">
+				   						<input   class="awsui-textbox"  placeholder="X横轴名称"  style="width:106.5px;min-width: 29px;" type="text"  id="xname" name="xname"  />
+				   						&nbsp;<select   class="awsui-selecttemp awsui-select-nofit"  style="width:58px;min-width: 20px;"  name="xposition"  id="xposition">
+				   							<option value="top" >居上</option>
+				   							<option value="right" >居右</option>
+				   							<option value="bottom" selected >居下</option>
+				   							<option value="left" >居左</option>
+				   						</select>
+						   	</div>
+						</div>
+						<div class="pArea">
+							<div class="pl">Y纵轴</div>
+							<div class="pf">
+				   						<input   class="awsui-textbox" placeholder="Y纵轴名称"    style="width:106.5px;min-width: 29px;" type="text"  id="yname" name="yname"  />
+				   						&nbsp;<select   class="awsui-selecttemp awsui-select-nofit"  style="width:58px;min-width: 20px;"  name="yposition"  id="yposition">
+				   							<option value="top" >居上</option>
+				   							<option value="right" >居右</option>
+				   							<option value="bottom" >居下</option>
+				   							<option value="left" selected >居左</option>
+				   						</select>
+						   	</div>
+						</div>
+						<div class="pArea">
+							<div class="pl">旋转</div>
+							<div class="pf" style="text-align:left;padding-left: 7.5px;width: 121px;">
+				   						<input type = "radio" class="awsui-radiotemp" name="linerotate" checked  id='roh'  value = 'horizonta'><label for='roh'>&nbsp;水平</label>&nbsp;
+				   						<input type = "radio"  class="awsui-radiotemp" name="linerotate"  id='rov'  value='vertical'><label for='rov'>&nbsp;垂直</label>
+							</div>
+						</div>
+						<div class="pArea">
+							<div class="pl" title="上下颠倒">倒转</div>
+							<div class="pf"   style="text-align:left;padding-left: 7.5px;width: 121px;"> <input class="awsui-checkboxtemp" type="checkbox" id="inverse" name="inverse" /> </div>
+						</div>
+						<fieldset><legend>X横轴刻度标签</legend></fieldset>
+						<div class="pArea">
+							<div class="pl"  title="刻度标签旋转的角度">角度</div>
+							<div class="pf"  ><input   class="awsui-textbox" placeholder="-90 ~ 90"   type="text"  id="rotatex" name="rotatex"  /> </div>
+						</div>
+						<div class="pArea">
+							<div class="pl"  title="刻度标签与轴线之间的距离">与轴线间距</div>
+							<div class="pf"  > <input   class="awsui-textbox" placeholder="8"   type="text"  id="marginx" name="marginx"  /> </div>
+						</div>
+				   		<fieldset><legend>Y纵轴刻度标签</legend></fieldset>
+						<div class="pArea">
+							<div class="pl"  title="刻度标签旋转的角度">角度</div>
+							<div class="pf"  ><input   class="awsui-textbox" placeholder="-90 ~ 90"   type="text"  id="rotatey" name="rotatey"  /> </div>
+						</div>
+						<div class="pArea">
+							<div class="pl"  title="刻度标签与轴线之间的距离">与轴线间距</div>
+							<div class="pf"  > <input   class="awsui-textbox" placeholder="8"   type="text"  id="marginy" name="marginy"  /> </div>
+						</div>
+		   			</div>
+		   		<!-- 地理坐标系❀属性 -->
+		   			<div name = "map">
+						<div class="pArea monopoly">
+							<div class="pl">地图路径</div>
+							<div class="pf"  style="text-align:left;"> 
+				   				<select    style="width: 475px;" type="text"  class="js-example-basic"  id="mapJSPath" name="mapJSPath"  >
+				   						 	<#mapJSPathOption>
+				   				</select>
+				   			</div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >面积</div>
+							<div class="pf"  > 
+					   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"  placeholder="px/%" style="width: 60px;min-width: 30px;" type="text"  id="width" name="width"  />&nbsp;
+					   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox"  placeholder="px/%" style="width: 60px;min-width: 30px;" type="text"  id="height" name="height"  />
+					   		 </div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >位置</div>
+							<div class="pf"  > 
+					   					<font style="line-height: 26px;">上边距</font>&nbsp;<input   class="awsui-textbox" placeholder="px/%"  style="width: 34px;min-width: 30px;" type="text"  id="top" name="top"  />&nbsp;
+					   					<font style="line-height: 26px;">左边距</font>&nbsp;<input   class="awsui-textbox" placeholder="px/%"  style="width: 34px;min-width: 30px;" type="text"  id="left" name="left"  />
+					   		 </div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >平移&缩放</div>
+							<div class="pf"  style="text-align:left;padding-left:8px;width:50px;"> <input class="awsui-checkboxtemp" type="checkbox" id="roam" name="roam" /></div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >数据图形颜色</div>
+							<div class="pf"  >
+									<input   class="awsui-textbox"  title="例如:red、#004177、rgba(9, 206, 34, 0.63)" placeholder=""  style="width:165px" type="text"  id="color" name="color"  />
+					   		 </div>
+						</div>
+		   			</div>
+		   		<!-- 雷达坐标系❀属性 -->
+		   			<div name= "radar">
+						<div class="pArea">
+							<div class="pl" >半径</div>
+							<div class="pf" ><input   class="awsui-textbox"  type="text"  id="radius" name="radius"  /></div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >位置</div>
+							<div class="pf"  > 
+								   		<font style="line-height: 26px;">距上</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerv" name="centerv"  />
+								   		<font style="line-height: 26px;">距左</font>&nbsp;<input   class="awsui-textbox"  style="width: 48px;min-width: 30px;" type="text"  id="centerh" name="centerh"  />
+					   		 </div>
+						</div>
+						<div class="pArea">
+							<div class="pl" >绘制类型</div>
+							<div class="pf" >
+				   						<select   class="awsui-selecttemp"   name="shape"  id="shape">
+				   							<option value="polygon">多边形</option>
+				   							<option value="circle">圆形</option>
+										</select>
+							</div>
+						</div>
+						<div class="pArea">
+							<div class="pl"  title="多个用英文分号隔开">最大值</div>
+							<div class="pf" ><input   class="awsui-textbox"   type="text"  id="max" name="max"  /></div>
+						</div>
+						<div class="pArea">
+							<div class="pl"  title="轴的分割段数">段数</div>
+							<div class="pf" ><input   class="awsui-textbox"  type="text"  id="splitNumber" name="splitNumber"  /></div>
+						</div>
+						<div class="pArea">
+							<div class="pl"  title="坐标系起始角度，也就是第一个指示器轴的角度">角度</div>
+							<div class="pf" ><input   class="awsui-textbox"  type="text"  id="startAngle" name="startAngle"  /></div>
+						</div>
+		   			</div>
+		   </div>
+		   <!-- 插件❀图形样式❀属性 -->
+			<div id="itemStyleDialog"    style="width:600px;display:none" title=''>
+    			<div  style=" " class="dlg_content awsui-ux autoFlow">
+					<table width="100%"   cellspacing=3 cellpadding=0>
+				   				<tbody name = "item_itemBase">
+					   				<tr>
+					   					<td colspan="4" class="itemstyletitle">阴影</td>
+					   				</tr>
+					   				<tr>
+					   					<td>颜色</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title="多个用英文分号分隔，例如:red、#004177、rgba(9, 206, 34, 0.63)，多个用 ; 分隔"  placeholder=""  style="width:165px" type="text"  id="shadowColor" name="shadowColor"  />
+					   					</td>
+					   					<td class="stylesecond">模糊大小</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""   placeholder="数值"  style="width:165px" type="text"  id="shadowBlur" name="shadowBlur"  />
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td>水平偏移量</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""   placeholder="数值"  style="width:165px" type="text"  id="shadowOffsetX" name="shadowOffsetX"  />
+					   					</td>
+					   					<td class="stylesecond">垂直偏移量</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""   placeholder="数值"  style="width:165px" type="text"  id="shadowOffsetY" name="shadowOffsetY"  />
+					   					</td>
+					   				</tr>
+				   				</tbody>
+				   				<tbody name = "item_itemStyleNE">
+					   				<tr>
+					   					<td colspan="4" class="itemstyletitle">常规</td>
+					   				</tr>
+					   				<tr>
+					   				<tr>
+					   					<td>颜色</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox"  title="多个用英文分号分隔，例如:red、#004177、rgba(9, 206, 34, 0.63)" placeholder=""  style="width:165px" type="text"  id="color" name="color"  />
+					   					</td>
+					   					<td class="stylesecond">透明度</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox"  title="" placeholder="0~1之间数值"    style="width:165px" type="text"  id="opacity" name="opacity"  />
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td colspan="4" class="itemstyletitle">描边</td>
+					   				</tr>
+					   				<tr>
+					   					<td>颜色</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title="多个用英文分号分隔，描边颜色，例如:red、#004177、rgba(9, 206, 34, 0.63)"    placeholder=""  style="width:165px" type="text"  id="borderColor" name="borderColor"  />
+					   					</td>
+					   					<td class="stylesecond">宽度</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox"       placeholder="数值"   style="width:165px" type="text"  id="borderWidth" name="borderWidth"  />
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td>描边类型</td>
+					   					<td  align="right">
+					   						<select   class="awsui-selecttemp  awsui-select-nofit"  title="描边类型"      def = "solid"  style="min-width: 20px;width:175px;"  id="borderType" name="borderType"  >
+					   							<option value="solid">实线</option>
+					   							<option value="dashed">虚线</option>
+					   							<option value="dotted">点</option>
+					   						</select>
+					   					</td>
+					   					<td></td>
+					   					<td ></td>
+					   				</tr>
+				   				</tbody>
+				   				<tbody name = "item_lineStyleNE">
+					   				<tr>
+					   					<td colspan="4"  class="itemstyletitle">常规</td>
+					   				</tr>
+					   				<tr>
+					   					<td>颜色</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox"  title="多个用英文分号分隔，描边颜色，例如:red、#004177、rgba(9, 206, 34, 0.63)" placeholder=""  style="width:165px" type="text"  id="color" name="color"  />
+					   					</td>
+					   					<td class="stylesecond">透明度</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox"  title="" placeholder="0~1之间数值"    style="width:165px" type="text"  id="opacity" name="opacity"  />
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td>宽度</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""      placeholder="数值"   style="width:165px" type="text"  id="width" name="width"  />
+					   					</td>
+					   					<td class="stylesecond">类型</td>
+					   					<td align="right" >
+					   						<select   class="awsui-selecttemp  awsui-select-nofit"  title="类型"      def = "solid"     style="min-width: 20px;width:175px;" otype = "type"  id="otype" name="otype"  >
+					   							<option value="solid">实线</option>
+					   							<option value="dashed">虚线</option>
+					   							<option value="dotted">点</option>
+					   						</select>
+					   					</td>
+					   				</tr>
+				   				</tbody>
+				   				<tbody name = "item_textStyle">
+					   				<tr  style="<#ehide>">
+					   					<td colspan="4" class="itemstyletitle">常规</td>
+					   				</tr>
+					   				<tr style="<#ehide>">
+					   				<!-- 
+					   					<td>隐藏</td>
+					   					<td   align="left"  style="padding-left: 20px;">
+					   						<input class="awsui-checkboxtemp" type="checkbox" id="hide" name="hide" />
+					   					</td>
+					   					-->
+					   					<td class="stylesecond">位置</td>
+					   					<td   align="right">
+					   						<select   class="awsui-selecttemp  awsui-select-nofit"    style="min-width: 20px;width:175px;" def = "outside"     id="position" name="position"  >
+					   							<option value="outside">外部</option>
+					   							<option value="inside">内部</option>
+					   							<option value="center">中间</option>
+					   						</select>
+					   					</td>
+					   					<td></td>
+					   					<td></td>
+					   				</tr>
+					   				<tr>
+					   					<td colspan="4" class="itemstyletitle">字体</td>
+					   				</tr>
+					   				<tr>
+					   					<td>颜色</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title="多个用英文分号分隔，描边颜色，例如:red、#004177、rgba(9, 206, 34, 0.63)"    placeholder=""  style="width:165px" type="text"  id="color" name="color"  />
+					   					</td>
+					   					<td class="stylesecond">大小</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""     placeholder="数值"   style="width:165px" type="text"  id="fontSize" name="fontSize"  />
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td>字体</td>
+					   					<td   align="right">
+					   						<input   class="awsui-textbox" title=""    placeholder=""  style="width:165px" type="text"  id="fontFamily" name="fontFamily"  />
+					   					</td>
+					   					<td class="stylesecond">风格</td>
+					   					<td   align="right">
+					   						<select   class="awsui-selecttemp  awsui-select-nofit"  title="风格"   placeholder="风格"  def = "normal"   style="min-width: 20px;width:175px;"  id="fontStyle" name="fontStyle"  >
+					   							<option value="normal">正常</option>
+					   							<option value="italic">斜体</option>
+					   							<option value="oblique">倾斜</option>
+					   						</select>
+					   					</td>
+					   				</tr>
+					   				<tr>
+					   					<td>粗细</td>
+					   					<td   align="right">
+					   						<select   class="awsui-selecttemp  awsui-select-nofit"  title="粗细"   placeholder="粗细"  def = "normal"  style="min-width: 20px;width:175px;"  id="fontWeight" name="fontWeight"  >
+					   							<option value="normal">正常</option>
+					   							<option value="bold">粗</option>
+					   							<option value="bolder">较粗</option>
+					   							<option value="lighter">较轻</option>
+					   						</select>
+					   					</td>
+					   					<td></td>
+					   					<td ></td>
+					   				</tr>
+				   				</tbody>
+				   </table>
+				  </div>
+			 </div>
+		   <!-- 插件❀图形样式❀属性 -->
+		   
+		   <!-- ❀排序❀属性 -->
+			<div id="orderDialog"    style="width:450px;display:none" title=''>
+    			<div  id="ordercontent" class="dlg-content awsui-ux autoFlow">
+    			</div>
+    		</div>
+
+		   <!-- 插件❀管理❀属性 开始-->
+			<div id="pluginsDialog"    style="width:600px;display:none" title='组件管理'  >
+    			<div  style="padding:0px 20px;">
+    					<div class="rtab">
+    						<div index="visualMap" style="display:none;" >视觉元素</div>
+    						<div index="dataZoom"  style="display:none;">图形缩放</div>
+    						<div index="brush"  style="display:none;">区域选择</div>
+    						<div index="graphic"  style="display:none;">图形元素</div>
+    						<div index="timeline" style="display:none;" >时间线</div>
+    					</div>
+    					<div id="dataZoomDiv" class="plugDiv">
+    						<table class="table table-thin"  width="100%"   cellspacing=3 cellpadding=1>
+    						    <colgroup><col width="45%"/><col width="45%"/><col width="10%"/></colgroup>
+    							<tr>
+    							   <th>名称</th>
+    							   <th>应用于</th>
+    							   <th><span style="cursor:pointer;" onclick="plugsManager.createNew('dataZoom')"><svg name=typeSetting class="icon icon-plus"   style="margin-top: 2px;" ><use xlink:href="#icon-plus2"/></svg></span></th>
+    							</tr>
+    						</table>
+    						<div class="list"><table   class="table table-thin"  width="100%"   cellspacing=3 cellpadding=1><colgroup><col width="45%"/><col width="45%"/><col width="10%"/></colgroup><tbody name="content"></tbody></table></div>
+    						<div name="paramsetDiv" class="pluginParams">
+    						    <div class="plugintoolbox" ><div class="plugtitle"><font>名称</font><span class="required"></span><input maxlength=100 class="awsui-textbox" type="text" style="width:163px"  name="plugid" value=""/></div><button type="button"  name= "save" class="button green" onclick="plugsManager.saveParam(this,'dataZoom')">保存</button></div>
+								<table name="paramset" width="100%"   cellspacing=3 cellpadding=0>
+											<colgroup><col width="15%"/><col width="35%"/><col width="15%"/><col width="35%"/></colgroup>
+							   				<tr >
+							   					<td >缩放</td>
+							   					<td   align="left">
+							   						<input type="checkbox" id="dataZoomInside" class="js-check-click">
+									   			</td>
+									   			<td></td>
+									   			<td></td>
+							   				</tr>
+							   				<tr>
+							   					<td >滑块</td>
+							   					<td   align="left">
+							   						<input type="checkbox" id="dataZoomSlider" class="js-check-click">
+									   			</td>
+									   			<td></td>
+									   			<td></td>
+							   				</tr>
+							   				<tbody id="dataZoomSliderParam" style="display:none">
+								   				<tr >
+								   					<td>大小</td>
+								   					<td align="left">
+										   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"   placeholder="px/%" style="width: 55px;min-width: 30px;" type="text"  id="width"  name="width"  />&nbsp;
+										   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox"    placeholder="px/%"  style="width: 55px;min-width: 30px;" type="text"  id="height"  name="height"  />
+										   			</td>
+								   					<td >位置</td>
+								   					<td   align="left">
+									   					<input placeholder="上"  class="awsui-textbox"  style="width: 28px;min-width: 1px;" placeholder="px/%"  type="text"  id="top" name="top"  />&nbsp;
+									   					<input placeholder="下"   class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="bottom" name="bottom"  />&nbsp;
+									   					<input  placeholder="左"    class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="left" name="left"  />&nbsp;
+									   					<input  placeholder="右"    class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="right" name="right"  />&nbsp;
+										   			</td>
+										   		</tr>
+										   		<tr>
+								   					<td  title="占整个滑块的百分比，仅X横轴为数值时有效，">默认范围</td>
+								   					<td    align="left;" >
+										   					<font style="line-height: 26px;">开始</font>&nbsp;<input placeholder="0"   class="awsui-textbox"  style="width: 42px;min-width: 30px;" type="text"  id="dataZoomStart" name="dataZoomStart"  />&nbsp;
+										   					<font style="line-height: 26px;">结束</font>&nbsp;<input   placeholder="100"   class="awsui-textbox"  style="width: 42px;min-width: 30px;" type="text"  id="dataZoomEnd" name="dataZoomEnd"  />
+								   					</td>
+										   			<td></td>
+										   			<td></td>
+								   				</tr>
+							   				</tbody>
+							   </table>
+						    </div>
+					   </div>
+    					<div id="visualMapDiv"  style="display:none;" class="plugDiv">
+    						<table class="table table-thin"  width="100%"   cellspacing=3 cellpadding=1>
+    						    <colgroup><col width="45%"/><col width="45%"/><col width="10%"/></colgroup>
+    							<tr>
+    							   <th>名称</th>
+    							   <th>应用于</th>
+    							   <th><span style="cursor:pointer;" onclick="plugsManager.createNew('visualMap')"><svg name=typeSetting class="icon icon-plus"   style="margin-top: 2px;" ><use xlink:href="#icon-plus2"/></svg></span></th>
+    							</tr>
+    						</table>
+    						<div class="list"><table   class="table table-thin"  width="100%"   cellspacing=3 cellpadding=1><colgroup><col width="45%"/><col width="45%"/><col width="10%"/></colgroup><tbody name="content"></tbody></table></div>
+    						<div name="paramsetDiv" class="pluginParams">
+    						    <div class="plugintoolbox" ><div class="plugtitle"><font>名称</font><span class="required"></span><input maxlength=100  class="awsui-textbox" type="text" style="width:162px"  name="plugid" value=""/></div><button type="button"  name= "save" class="button green" onclick="plugsManager.saveParam(this,'visualMap')">保存</button></div>
+								<table name="paramset" width="100%"   cellspacing=3 cellpadding=0>
+											<colgroup><col width="15%"/><col width="35%"/><col width="15%"/><col width="35%"/></colgroup>
+								   				<tr >
+								   					<td>组件大小</td>
+								   					<td align="left">
+										   					<font style="line-height: 26px;">宽</font>&nbsp;<input   class="awsui-textbox"  style="width: 55px;min-width: 30px;"  placeholder="px/%" type="text"  id="itemWidth"  name="itemWidth"  />&nbsp;
+										   					<font style="line-height: 26px;">高</font>&nbsp;<input   class="awsui-textbox"  style="width: 55px;min-width: 30px;"  placeholder="px/%" type="text"  id="itemHeight"  name="itemHeight"  />
+										   			</td>
+								   					<td >组件位置</td>
+								   					<td   align="left">
+									   					<input placeholder="上"  class="awsui-textbox"  style="width: 28px;min-width: 1px;" placeholder="px/%"  type="text"  id="top" name="top"  />&nbsp;
+									   					<input placeholder="下"   class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="bottom" name="bottom"  />&nbsp;
+									   					<input  placeholder="左"    class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="left" name="left"  />&nbsp;
+									   					<input  placeholder="右"    class="awsui-textbox"  style="width: 27px;min-width: 1px;" placeholder="px/%"  type="text"  id="right" name="right"  />&nbsp;
+										   			</td>
+										   		</tr>
+								   				<tr >
+								   					<td title="组件的允许的最小/大值">值范围</td>
+								   					<td   align="left">
+								   						<input placeholder="最小"  class="awsui-textbox"  style="width: 72px;min-width: 1px;" type="text"  id="min" name="min"  />&nbsp;
+								   						<input placeholder="最大"  class="awsui-textbox"  style="width: 72px;min-width: 1px;" type="text"  id="max" name="max"  />
+										   			</td>
+								   					<td title="两端的文本，如 ['最高', '最低']">文本</td>
+								   					<td align="left">
+								   						<input placeholder="最高,最低"  class="awsui-textbox"  style="width: 162px" type="text"  id="text" name="text"  />
+								   						<input placeholder="整数数值"  class="awsui-textbox"  style="width: 162px" type="hidden"  id="dimension" name="dimension"  />
+										   			</td>
+										   		</tr>
+								   				<tr >
+								   					<td title="隐藏组件但功能保留">隐藏组件</td>
+								   					<td colspan="3" align="left">
+								   						<input placeholder=""  class="awsui-checkbox"   type="checkbox"  id="show" name="show"  />
+										   			</td>
+										   			<!-- 
+									   					<td title="指定用数据的『哪个维度』，映射到视觉元素上">指定维度</td>
+									   					<td   align="left">
+									   						<input placeholder="整数数值"  class="awsui-textbox"  style="width: 162px" type="text"  id="dimension" name="dimension"  />
+											   			</td>
+										   			 -->
+										   		</tr>
+										   		<tr><td colspan="4"><fieldset><legend>选中范围内</legend></fieldset></td></tr>
+										   		<tbody id="inRangeTb">
+									   				<tr >
+									   					<td title="图元的颜色">颜色</td>
+									   					<td align="left">
+									   						<input placeholder="red,green,blue"  class="awsui-textbox"  style="width: 162px" type="text"  id="color" name="color"  />
+											   			</td>
+									   					<td title="图元的颜色的透明度">透明度</td>
+									   					<td   align="left">
+									   						<input placeholder="0,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorAlpha" name="colorAlpha"  />
+											   			</td>
+											   		</tr>
+											   		<!-- 
+									   				<tr >
+									   					<td title="图元以及其附属物（如文字标签）的透明度">标签透明度</td>
+									   					<td   align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="opacity" name="opacity"  />
+											   			</td>
+									   					<td title="颜色的明暗度">明暗度</td>
+									   					<td align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorLightness" name="colorLightness"  />
+											   			</td>
+											   		</tr>
+									   				<tr >
+									   					<td title="颜色的饱和度">饱和度</td>
+									   					<td align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorSaturation" name="colorSaturation"  />
+											   			</td>
+									   					<td title="颜色的色调">色调</td>
+									   					<td   align="left">
+									   						<input placeholder="1,200"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorHue" name="colorHue"  />
+											   			</td>
+											   		</tr>
+											   		-->
+										   		</tbody>
+										   		<tr><td colspan="4"><fieldset><legend>选中范围外</legend></fieldset></td></tr>
+										   		<tbody id="outRangeTb">
+									   				<tr >
+									   					<td title="图元的颜色">颜色</td>
+									   					<td align="left">
+									   						<input placeholder="red,pink,purple"  class="awsui-textbox"  style="width: 162px" type="text"  id="color" name="color"  />
+											   			</td>
+									   					<td title="图元的颜色的透明度">透明度</td>
+									   					<td   align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorAlpha" name="colorAlpha"  />
+											   			</td>
+											   		</tr>
+											   		<!-- 
+									   				<tr >
+									   					<td title="图元以及其附属物（如文字标签）的透明度">标签透明度</td>
+									   					<td   align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="opacity" name="opacity"  />
+											   			</td>
+									   					<td title="颜色的明暗度">明暗度</td>
+									   					<td align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorLightness" name="colorLightness"  />
+											   			</td>
+											   		</tr>
+									   				<tr >
+									   					<td title="颜色的饱和度">饱和度</td>
+									   					<td align="left">
+									   						<input placeholder="0.1,1"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorSaturation" name="colorSaturation"  />
+											   			</td>
+									   					<td title="颜色的色调">色调</td>
+									   					<td   align="left">
+									   						<input placeholder="1,200"  class="awsui-textbox"  style="width: 162px" type="text"  id="colorHue" name="colorHue"  />
+											   			</td>
+											   		</tr>
+											   		 -->
+										   		</tbody>
+							   </table>
+						    </div>
+    					</div>
+	   					<div id="brushDiv" style="display:none;"  class="plugDiv"></div>
+	   					<div id="graphicDiv" style="display:none;"  class="plugDiv"></div>
+	   					<div id="timelineDiv" style="display:none;"  class="plugDiv"></div>
+				  </div>
+			 </div>
+		   <!-- 插件❀管理❀属性 结束-->
+		   

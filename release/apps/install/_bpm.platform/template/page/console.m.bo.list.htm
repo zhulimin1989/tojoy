@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BO<I18N#模型></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<script type="text/javascript">
+		var 仅显示当前用户所在的开发小组中的用户 = "<I18N#仅显示当前用户所在的开发小组中的用户>";
+		var 请选择BO模型 = "<I18N#请选择BO模型>";
+		var 提示 = "<I18N#提示>";
+		var 确认要移交权限吗 = "<I18N#确认要移交权限吗>";
+		var 受管 = "<I18N#受管>";
+		var 不受管 = "<I18N#不受管>";
+		var 基本信息 = "<I18N#基本信息>";
+		var 表信息预览 = "<I18N#表信息预览>";
+		var 导入 = "<I18N#导入>";
+		var 点击完成按钮完成BO加载 = "<I18N#点击完成按钮完成BO加载>";
+		var 表名称不允许为空 = "<I18N#表名称不允许为空>";
+		var 只允许加载非AWSBO表 = "<I18N#只允许加载非AWSBO表>";
+		var 请求未执行完毕不能关闭 = "<I18N#请求未执行完毕不能关闭>";
+		var BO表名不合法 = "<I18N#BO表名不合法>";
+		var BO表名不允许包含空格 = "<I18N#BO表名不允许包含空格>";
+		var 正在提交数据请稍候 = "<I18N#正在提交数据请稍候>";
+		var 存储创建成功 = "<I18N#存储创建成功>";
+		var 开发中 = "<I18N#开发中>";
+		var 请选择要删除的存储模型 = "<I18N#请选择要删除的存储模型>";
+		var 确定要删除吗 = "<I18N#确定要删除吗>";
+		var 删除选中的BO模型后业务数据也将被删除 = "<I18N#删除选中的BO模型后业务数据也将被删除>";
+		var 结构检查 = "<I18N#结构检查>";
+		var 正在修复请稍等 = "<I18N#正在修复请稍等>";
+		var 请选择或输入一个应用分类 = "<I18N#请选择或输入一个应用分类>";
+		var 另存 = "<I18N#另存>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 表已存在 = "<I18N#表已存在>";
+		var 存储模型标题不可为空 = "<I18N#存储模型标题不可为空>";
+		var 存储模型标题不允许包含 = "<I18N#存储模型标题不允许包含>";
+		var 应用分类不可为空 = "<I18N#应用分类不可为空>";
+		var 模型分类不可为空 = "<I18N#模型分类不可为空>";
+		var 等字符 = "<I18N#等字符>";
+		var 系统默认 = "<I18N#系统默认>";
+		var 正在保存 = "<I18N#正在保存>";
+		var 保存成功 = "<I18N#保存成功>";
+	</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.list.js"></script>
+<script src="../commons/js/jquery/scripts/ui/aws.wizard.js"></script>
+<script type="text/javascript">
+	var sessionId = "<#sessionId>";
+	var groupName = "<#groupName>";
+	var addtoolbar = "<#addtoolbar>";
+	$(function() {
+		$("#accordion").accordion({
+			active : 0,
+			autoHeight : true
+		});
+		parent.refreshAddButton(addtoolbar);
+	});
+</script>
+<style type="text/css">
+A:LINK {
+	color: #53709A;
+	text-decoration: none;
+}
+
+A:VISITED {
+	color: #53709A;
+	TEXT-DECORATION: none;
+}
+
+A:HOVER {
+	color: #53709A
+}
+
+.awsui-toolbar {
+	border: none
+}
+
+.icon-importbo {
+	background: url(../apps/_bpm.platform/img/model/importbo_obj.gif)
+		no-repeat !important;
+}
+
+body {
+	margin: 0px;
+	padding: 0px;
+}
+
+.awsui-toolbar {
+	border-top: 0px
+}
+
+#bar {
+	display: block;
+	background: rgb(12, 192, 14);
+	float: left;
+	height: 100%;
+	text-align: center;
+}
+
+.graph {
+	width: 250px;
+	border: 1px solid rgb(12, 192, 14);
+	height: 25px;
+	left: 40%;
+	top: 40%;
+	line-height: 25px;
+}
+.btn{
+ /*
+ margin-top: 10px;
+ */
+}
+.aws_i18n_setting_holder_readonly{
+	background-color: #fff !important;
+}
+</style>
+	<style scoped>
+		#app {
+			height: 100%;
+		}
+
+		.el-message-box {
+			margin: 0 auto;
+		}
+	</style>
+	<script src="../commons/js/vue/vue@3.2.31/vue.global.prod.js"></script>
+	<script>
+		const settingParam = {
+			sessionId: "<#sessionId>",
+			appId: "<#appId>",
+			appName: "<#appName>",
+			categoryName: "<#categoryName>"
+		};
+		const axiosBaseUrl = "./";
+	</script>
+	<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+	<link rel="stylesheet" href="../commons/js/vue/element-plus/index.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.css"></link>
+</head>
+<body>
+<div id="app">
+</div>
+<!-- 引入组件库 -->
+<script src="../commons/js/vue/element-plus/ele.js"></script>
+<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+<script src="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.umd.min.js"></script>
+<script type="text/x-template" id="tempApp">
+	<model-list ref="ModelList" :modelTypes="modelTypes"
+				:buttonLists="buttonLists"
+				:buttonListsBottom="buttonListsBottom"
+				:tableInfos="tableInfos"
+				:detailsList="detailsList"
+				:detailTitle="detailTitle"
+				:menuList="menuList"
+				:modelId="modelId"
+				:axiosParams="axiosParams"
+				@methodsWords="methodsWords"
+				@getCheckData="getCheckData"
+				@getListObj="getListObj"
+				@updataDetailList="updataDetailList"
+				@menuItemClick="menuItemClick"
+				@updateTitleName="updateTitleName"
+				@getTableData="getTableData"
+				@categoryNameClick="categoryNameClick"
+				@groupClick="groupClick"
+				@popMenu="popMenu"
+				@imgClick="imgClick"
+				@groupNameEdit="groupNameEdit">
+	</model-list>
+</script>
+<script lang="ts">
+	const apps = {
+		template: "#tempApp",
+		data() {
+			return {
+				modelTypes: "BMBOCategory",
+				buttonLists: [ // 头部按钮组合
+					{name: "新建", type: "primary", methods: "addBtn"},
+					{name: "结构检查", methods: "checkBOStruct"},
+					{name: "加载",  methods: "loadFromBOModel"}
+				],
+				buttonListsBottom: [//底部按钮组合
+					{name: "删除", type: "danger", methods: "deleteBtn",groups:false},
+					{name: "另存为...", methods: "saveAsBut",groups:false,single:true}
+				],
+				tableInfos: [],
+				detailsList: {},
+				detailTitle: {},
+				checkData: [],
+				checkObj:[],
+				menuList: [
+				{
+					id: 1,
+					children: [
+                        {
+                            id: "newDesignOpen",
+                            label: "前端设计本地打开",
+                            icon: "&#xe602;",
+                            methods: 'openLocalHostAddress'
+                        }
+					]
+				},
+				{
+					id: 2,
+					children: [
+                        {
+                            id: "openOldBMBOModel",
+                            label: "打开旧版模型",
+                            icon: "&#xe602;",
+                            methods: 'openOldBMBOModel'
+                        }
+					]
+				},
+				{
+					id: 1,
+					children: [
+						{
+							id: "saveBMDSItem",
+							label: "另存为...",
+							methods: 'saveAsItem'
+						}
+					]
+				},
+				{
+					id: 2,
+					children: [
+						{
+							id: "deleteBNBOItem",
+							label: "删除",
+							icon: "&#xe626;",
+							color:"#dc4f39",
+							methods: 'deleteItem'
+						}
+					]
+				}
+			],
+				menuItem: {},
+			};
+		},
+		methods: {
+			getListObj(obj){
+				this.checkObj = obj;
+			},
+			getTableData(tableItem) {
+				this.detailsList = tableItem;
+				this.createDetail();
+			},
+			methodsWords(val) {
+				this[val.methods]();
+			},
+			getCheckData(val) {
+				this.checkData = val;
+			},
+			addBtn() {
+				parent.processCreateModel('BMBOCategory', settingParam.categoryName, settingParam.appId);
+			},
+			checkBtn() {
+				console.log("点击了结构检查按钮", this.checkData);
+			},
+				openDebug() {
+			var item = [this.menuItem][0];
+			window.open("http://localhost:3000/#/?formDefId=" + item.id + "&appId=" + item.appId + "&categoryName=" + item.categoryName);
+			// parent.openFormCardPlus(item.id,item.title.replace("<", "&lt;").replace(">", "&gt;"),"iconBMForm",item.boList.length,item.appId,item.categoryName);
+			// saveAsBut([this.menuItem]);
+			this.$refs.ModelList.closeMenu();
+			},
+			loadingBtn() {
+				console.log("点击了加载中...", this.checkData);
+			},
+			deleteBtn() {
+				removeBOModel(this.checkData);
+			},
+			deleteItem(){
+				var checkDatas = [this.menuItem.id];
+				removeBOModel(checkDatas);
+				this.$refs.ModelList.closeMenu();
+			},
+			exportBtn() {
+				console.log("点击了导出MDN按钮", this.checkData);
+			},
+			updataDetailList(data) {
+				this.detailsList = data;
+				this.createDetail();
+			},
+			//构建详细信息的list  示例：[{name: "组件数", infos: 123}]
+			createDetail() {
+				this.detailTitle = [{name: "模型ID", infos: this.detailsList.id},{name: "记录数", infos: this.detailsList.boRecord}];
+			},
+			//按钮点击事件
+			menuItemClick(item) {
+				this.menuItem = item;
+			},
+			//menu触发的方法
+			doThings() {
+				console.log("点击了在新标签打开按钮", this.menuItem);
+			},
+			updateTitleName(titleName) {
+				updateBOTitleName(titleName,this.detailsList.id);
+			},
+			//列表name点击事件
+			categoryNameClick(item) {
+				var cls = "";
+				if(item.entityType == "VIEW" && item.viewType == "BOVIEW"){
+					cls = "BMBOVBOView";
+				}else if(item.entityType == "VIEW" && item.viewType == "BOVIEW"){
+					cls = "BMBOVCommon";
+				}else if(item.entityType == "STRUCTURE"){
+					cls = "BMBS";
+				}else{
+					cls = "BMBO";
+				}
+				if(!item.isLocal){
+					cls += "CC";
+				}
+				parent.openMetaDataCard(item.id, item.title, "icon"+cls,item.entityType);
+			},
+			//分组列表 运行点击事件
+			groupClick(item) {
+				console.log(item);
+			},
+            openLocalHostAddress(){
+                window.open("http://localhost:3000/#/?boDefId=" + this.menuItem.id + "&boType=" + this.menuItem.entityType + "&appId=" + this.menuItem.appId + "&boDefName=" + this.menuItem.name + "&boTitle=" + this.menuItem.title + "&isManaged=false&owner=admin&ifSupportHashcode=false&isUpgradeButton=false");
+                this.$refs.ModelList.closeMenu();
+            },
+			//触发popMenu自定义按钮自定义的方法
+			popMenu(methodsWords, data){
+				this[methodsWords]();
+			},
+			loadFromBOModel(tableName, isImpData){
+				loadFromBOModel(tableName, isImpData);
+			},
+			saveAsBut(){
+				saveAsBut(this.checkObj);
+			},
+			saveAsItem(){
+				let checkDatas = [this.menuItem];
+				saveAsBut(checkDatas);
+				this.$refs.ModelList.closeMenu();
+			},
+            openOldBMBOModel(){
+                var cls = "";
+                if(this.menuItem.entityType == "VIEW" && this.menuItem.viewType == "BOVIEW"){
+                    cls = "BMBOVBOView";
+                }else if(this.menuItem.entityType == "VIEW" && this.menuItem.viewType == "BOVIEW"){
+                    cls = "BMBOVCommon";
+                }else if(this.menuItem.entityType == "STRUCTURE"){
+                    cls = "BMBS";
+                }else{
+                    cls = "BMBO";
+                }
+                if(!this.menuItem.isLocal){
+                    cls += "CC";
+                }
+                parent.openMetaDataCard(this.menuItem.id, this.menuItem.title, "icon"+cls,this.menuItem.entityType,"CONSOLE_M_BO_DESIGN_HOME");
+                this.$refs.ModelList.closeMenu();
+			},
+			checkBOStruct(){
+				checkBOStruct(this.checkData);
+			},
+			refreshCurrentList(){
+				this.$refs.ModelList.refreshBtn();
+			}
+		}
+	};
+	var boApp = Vue.createApp(apps).use(ModelList).mount("#app");
+</script>
+	<form action="./w" method=post id=frmMain name=frmMain>
+		<div id="createMetaDataDlg" name="createMetaDataDlg"></div>
+
+		<div id="wizard-dig" style="width:80%;display: none;" title="<I18N#生成存储>" >
+			<div id="awsui-wizard" class="awsui-wizard">
+				<div id="awsui-wizard" class="awsui-wizard-content">
+					<!-------------------------------------------------- <I18N#第一步> ---------------------------------------------------->
+					<div class="awsui-wizard-content-item">
+						<table width="95%" height=100% border="0" cellspacing="5"
+							cellpadding="2" bordercolorlight="#4A9FB5"
+							bordercolordark="#FFFFFF" align="center">
+							<tr>
+								<td valign="top"><div align="left">
+										<p>
+											<I18N#可以将数据库中已经存在的非BO表生成为AWS可识别的存储模型>。<I18N#该操作将创建一个以BO应用前缀相同名称的物理表副本>。<I18N#如果您勾选><strong><em><I18N#导入数据></em></strong>，<I18N#系统将复制数据记录到新建的BO表中>。
+										</p>
+										<br>
+										<table class="awsui-ux">
+											<tbody>
+												<tr>
+													<td width="15%" height="25" nowrap><I18N#来源库></td>
+													<td width="75%" id="ds">
+														<select class='' id='datasource' name='datasource' style='width: 315px; height: 26px;'><#datasource></select>
+													</td>
+												</tr>
+												<tr>
+													<td width="15%" height="25" nowrap><I18N#目标库></td>
+													<td width="75%" id="ds">
+														<select class='' id='target' name='target' style='width: 315px; height: 26px;'><#target></select>
+													</td>
+												</tr>
+												<tr>
+													<td height="25" nowrap></span><I18N#表名称></td>
+													<td nowrap><span	class="required"><input name="tableName" type="text" class="awsui-textbox" id="tableName" placeholder="<I18N#请根据数据填写表名区分大小写>" value="" style="width: 305px;"/></span></td>
+												</tr>
+												<tr>
+													<td height="25" width="15%" nowrap><I18N#导入数据></td>
+													<td nowrap><input class='awsui-checkbox' name="isImpData" type="checkbox" id="isImpData"></td>
+												</tr>
+											</tbody>
+										</table>
+								</td>
+							</tr>
+						</table>
+					</div>
+					<!-------------------------------------------------- <I18N#第二步> ---------------------------------------------------->
+					<div id="boitemDlg" title="" style="width: 100%; display: none;"
+						class="awsui-wizard-content-item">
+						<table style="margin-bottom: 10px;">
+							<tr height="30px;">
+								<td class="awsui-ux-title">BO<I18N#表名></td>
+								<td ><span id="entityExit" style="font-weight: bold;"></span></td>
+								<td><input name="boName" id="boName" class="awsui-input" style="width: 220px;" placeholder="<I18N#系统默认>" maxlength="60"></td>
+							</tr>
+							<tr>
+								<td class="awsui-ux-title"><I18N#导入数据失败时></td>
+								<td colspan="2"><input type="radio" class="awsui-radio" value="1"
+									name="errorOper" id="ignore" checked="checked"> <label
+									class="awsui-radio-label" for="ignore"><I18N#忽略错误继续导入></label> <input
+									type="radio" value="0" name="errorOper" id="rowback"
+									class="awsui-radio"> <label class="awsui-radio-label"
+									for="rowback"><I18N#批量回滚></label></td>
+							</tr>
+						</table>
+						<div>
+							<div id="accordion">
+								<a tit><I18N#表结构预览></a>
+								<div style='overflow-y:auto;height:161px;'>
+									<table class="awsui-ux">
+										<tbody>
+											<tr>
+												<td>
+													<table class="table table-bordered">
+														<thead>
+															<tr>
+																<th><I18N#字段名称></th>
+																<th><I18N#字段类型></th>
+																<th><I18N#字段长度></th>
+															</tr>
+														</thead>
+														<tbody id="lists">
+														</tbody>
+													</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+								<a id="tableData" tit style="display: none;"><I18N#表数据预览></a>
+								<div style="overflow-x: scroll;height:161px;">
+									<table class="awsui-ux">
+										<tbody>
+											<tr>
+												<td>
+													<table class="table table-bordered" id="boDataList">
+													</table>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-------------------------------------------------- <I18N#第三步> ---------------------------------------------------->
+					<div id="boDataDlg" title="" style="width: 100%; display: none;" class="awsui-wizard-content-item">
+						<div id="jinduDiv" style="height: 90%; margin-left: 10px;display: none;">
+							<div style="margin-top: 30px;"><I18N#正在导入>,<I18N#请稍等>...</div>
+							<div id="jinduInfo" style="margin-top: 5px;"></div>
+						</div>
+						<div id="finishContent" class="finishContent"
+							style="margin-left: 40%; margin-top: 5%;">
+							<img style="margin: 0 12px auto;"
+								src="../apps/_bpm.platform/img/model/form_designer/wait.png">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="jindu"
+			style="width: 80px; height: 80px; background-color: green; position: absolute; z-index: 100; top: 40%; left: 45%; border-radius: 50px; border: 1px solid gray; display: none;">
+			<div
+				style="width: 65px; height: 65px; background-color: rgb(255, 255, 255); border-radius: 50px; border: 1px solid gray; margin-left: 7px; margin-top: 7px;">
+				<div style="margin-top: 15px; margin-left: 20px; font-weight: bold;">
+					<span><I18N#导入></span></br> <span id="countSpan">0<I18N#条></span>
+				</div>
+			</div>
+		</div>
+		<div style="width:565px;display:none;" id="dialogSaveAs">
+			<div style="width: 503px;min-height: 200px;border: 1px solid #ccc;padding: 20px 30px;">
+			<table>
+
+				<tr height="46">
+					<td width="100"><I18N#应用名称></td>
+					<td class="required"><select id="saveAsAppId"></select></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#模型分类></td>
+				    <td class="required"><select id="saveAsGroupName"></select></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#存储模型名称></td>
+					<td><input name="entityExit" type="text"  class="awsui-textbox"  id="newNntityExit" value="<#tablePrefix>" style="box-sizing:border-box;height: 28px;width:80px " readOnly='readonly'/>
+					<input name="saveAsTableName" type="text" class="awsui-textbox" id="saveAsTableName" placeholder="<I18N#系统默认>"  style="box-sizing:border-box;height: 28px;width:291px;position: relative;left: -5px;"/></input></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#存储模型标题></td>
+					<td class="required"><input type="text" class="awsui-textbox" id="saveAsTableTitle" style="width: 370px;height: 28px;" ></input></td>
+				</tr>
+				<tr height="46">
+					<td width="100"><I18N#是否受管></td>
+					<td><input type="checkbox" name="ifManaged" id="ifManaged"></td>
+				</tr>
+
+			</table>
+			</div>
+		</div>
+		<#sid> <input type=hidden name=cmd value=""> <input
+			type=hidden name=groupName id="groupName" value="<#groupName>">
+		<input type=hidden name=metaDataId value=""> <input
+			type="hidden" name="appId" id="appId" value="<#appId>" /> <input
+			type='hidden' name='uploadResult' value='<#uploadResult>'>
+	</form>
+</body>
+</html>
+

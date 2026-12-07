@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.calcformula.js"></script>
+<script type="text/javascript">
+var boDefId = "<#boDefId>";
+var mapId = "<#mapId>";
+var type = "<#type>";
+var err = "<#err>";
+var formula = "<#formula>";
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<table class="awsui-ux" style="width:65%;float:left;padding:10px;">
+	<tbody>
+	<tr>
+		<td>
+			<textarea style="width:95%;height:150px;font-size:1.1em;" class="awsui-input awsui-textarea" id="formula" placeholder="请编辑公式..."><#formula></textarea>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<a class="awsui-button sign" id="add">+</a>
+			<a class="awsui-button sign" id="minus">-</a>
+			<a class="awsui-button sign" id="multiply">*</a>
+			<a class="awsui-button sign" id="divide">/</a>
+			<a class="awsui-button sign" id="takeOver">%</a>
+			<a class="awsui-button sign" id="leftBrack">(</a>
+			<a class="awsui-button sign" id="rightBrack">)</a>
+		</td>
+	</tr>
+	</tbody>
+	</table>
+	<div style="width:27%;float:right;height:180px;margin:13px 10px;border:1px solid #d2d2d2;">
+		<span style="padding-left:50px;font-size:1.2em;display:block;margin-bottom:10px;">字段表</span>
+		<div style="overflow-y:scroll;height:140px;margin-bottom:15px;padding:0 15px;">
+			<#fields>
+		</div>
+	</div>
+	
+	<input type=hidden name=sid value="<#sid>">
+	<input type=hidden name=mapId value="<#mapId>">
+	<input type=hidden name=boDefId id=boDefId value="<#boDefId>">
+</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

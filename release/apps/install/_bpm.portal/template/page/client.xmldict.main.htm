@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            <I18N#字典>
+        </title>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <#aws:css>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+        <link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+        <link rel="stylesheet" href="../apps/_bpm.portal/css/xmldict/client.xmldict.condtion.css">
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <#iScroll>
+        <!--<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.xmldict.exec.js"></script>-->
+		<script language="javascript">
+			var 模糊检索 = "<I18N#模糊检索>";
+			var 确认要删除选中的行吗 = "<I18N#确认要删除选中的行吗>";
+			var 数据可以已经发生了改变请点击右上角刷新链接获取最新的数据 = "<I18N#数据可以已经发生了改变，请点击右上角‘刷新’链接获取最新的数据>";
+			var 提示 = "<I18N#提示>";
+			var 值 = "<I18N#值>";
+			var 模拟使用下不支持搜索功能请在运行时刻使用 = "<I18N#模拟使用下不支持搜索功能请在运行时刻使用>";
+			var 请选择 = "<I18N#请选择>";
+			var 且 = "<I18N#且>";
+			var 等于 = "<I18N#等于>";
+			var 大于 = "<I18N#大于>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 无可用搜索的字段 = "<I18N#无可用搜索的字段>";
+			var 小于 = "<I18N#小于>";
+			var 大于等于 = "<I18N#大于等于>";
+			var 数据方案名称 = "<I18N#数据方案名称>";
+			var 查询方案名称 = "<I18N#查询方案名称>";
+			var 不包含 = "<I18N#不包含>";
+			var 包含 = "<I18N#包含>";
+			var 不等于 = "<I18N#不等于>";
+			var 没有字段进行正确回填请检查关系映射配置 = "<I18N#没有字段进行正确回填请检查关系映射配置>";
+			var 等字符 = "<I18N#等字符>";
+			var 查询条件 = "<I18N#查询条件>";
+			var 模糊检索 = "<I18N#模糊检索>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 检索数据不允许包含特殊符号 = "<I18N#检索数据不允许包含特殊符号>";
+			var 没有可用的模糊搜索字段 = "<I18N#没有可用的模糊搜索字段>";
+			var 小于等于 = "<I18N#小于等于>";
+			var 模拟使用下不支持高级查询请在运行环境下使用 = "<I18N#模拟使用下不支持高级查询请在运行环境下使用>";
+			var 共享 = "<I18N#共享>";
+			var 高级查询 = "<I18N#高级查询>";
+			var 搜索 = "<I18N#搜索>";
+			var 保存为查询方案 = "<I18N#保存为查询方案>";
+			var 数据方案 = "<I18N#数据方案>";
+			var 添加条件 = "<I18N#添加条件>";
+			var 查询方案 = "<I18N#查询方案>";
+			var 关闭 = "<I18N#关闭>";
+			var 保存方案 = "<I18N#保存方案>";
+			var 字典 = "<I18N#字典>";
+		</script>
+		<script>
+			var shared=<#shared>;
+			var extictTag=<#extictTag>;
+			var dictOtherName="<#dictOtherName>";
+            var uiConfig=<#uiConfig>;
+            var totalPage=<#totalPage>;
+            var pager=<#pager>;
+            var fieldList=<#fieldList>;
+			var searchList=<#searchList>;
+			var uiJsonArr=<#uiJsonArr>;
+			var uiList=<#uiList>;
+            var runModel="<#runModel>";
+			var display="<#display>";
+			var parentBoItemName="<#parentBoItemName>";
+            var 没有符合条件的记录 = "<I18N#没有符合条件的记录>";
+        </script>
+		<script src="../apps/_bpm.portal/js/xmldict/console.xmldict.tool.js" type="text/javascript"></script>
+        <script src="../apps/_bpm.portal/js/xmldict/client.xmldict.condtion.js" type="text/javascript"></script>
+    </head>
+    <body style="overflow-x:hidden;" id="dict_content">
+        <form action="./w" method=post name=frmMain>
+            <div id='center' >
+                <div id='searchContent' style="padding-top: 5px;">
+					<div style="position:relative;float: left;" id="search_left">
+						<div class='uitype'><input id="searcher"  type="text" class="awsui-input" name="searcher" id="searcher" value="<#searchValue>"  placeholder="<I18N#模糊检索>" style="width: 100%;padding-left: 5px;display: none;"><input type="hidden" id="exact_search" name="exact_search"></div>
+						<span id="searchTitle" class="icon" style="display: none;" ><i class="awsui-iconfont">&#58980;</i></span>
+						<div style="width: 25px;padding-left: 2px;padding-right:5px;height: 27px;float: right;right: -45px;display: none;" id="search_right">
+							<div id="search_right_icon" class="icon" >
+								<i class="awsui-iconfont" style="color:#4289E8;">&#xe794;</i>
+							</div>
+							<div id="search_right_content" style="display: none">
+								<div id="search_content_name" style="padding-top: 6px;color: #4289E8;">
+									<div id="search_name_val"  style="float: left;"></div>
+									<div style="padding-top: 2px;float: right;margin-right: 12px;">
+										<i class="awsui-iconfont name_del" style="font-size: 13px;cursor: pointer;">&#59134;</i>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+                    <table class="awsui-ux" id='searchTable' style="padding:0px 2px;height: 4px;visibility: hidden;" >
+                        <tr id="searcherTr" style="display: none;">
+                            <td style="text-align: right;padding-right: 6px;" id='searchTd'>
+								<tbody>
+								<tr>
+								</tr>
+								</tbody>
+                        </tr>
+                    </table>
+                </div>
+				<div id="searchDiv" style="display:none;height: 440px;width: 536px;left:235px;z-index: 999;padding: 0px 0px;"  class="awsui-ux searchTable">
+                    <div class="oe_searchview_drawer dropdown-menu" id='searchTip' style="display: block;height: 89%;">
+						<div id='searchConditions' style="padding: 0px;padding-left: 0px;margin-bottom: 0px;">
+							<div class="search_condition_title search_condition_title_init">
+								<div id="title_left"><I18N#自定义查询></div>
+								<div id="title_right"><i class="awsui-iconfont" id="title_right_tag" style="font-size: 13px;">&#xe623;</i></div>
+							</div>
+
+							<div class="select_fields" style="display: none;">
+								<div class="select_field">
+									<div name="num0" class="select_field_con">
+										<span class="searchview_extended_prop_and" ><I18N#且></span>
+										<#fields>
+									</div>
+								</div>
+
+								<div id="initHideSelectFields" style="display: none;">
+									<div name="num0" class="select_field_con">
+										<span class="searchview_extended_prop_and" ><I18N#且></span>
+										<#fields>
+									</div>
+								</div>
+								<!--todo1-->
+								<div style="margin: 2px 9px 2px 25px;">
+									<span id="addContions"><i style="font-size: 12px;" class="awsui-iconfont">&#58915;</i>&nbsp;<I18N#添加条件></span>
+									<div style="float: right;">
+										<span class="save condition_act" style="float: left;"><I18N#保存方案></span>
+									</div>
+								</div>
+								<!--todo2-->
+								<div id="heightChild" style="padding-bottom: 5px;">
+
+									<div style="margin-left: 20px;">
+
+										<div style="margin-left: 22px;display: none;" id="childView" class="save_act_tip">
+											<span class="required"></span>
+											<input name='queryName' id="queryName" maxlength="25" type='text' class="awsui-input" placeholder="<I18N#数据方案名称>" style="width: 87.5%;">
+											<div id="share_check">
+												<input name='share' id="share" type='checkbox' class="awsui-checkbox" checked="checked">
+											<i style="cursor: help;font-style: unset;" title="共享后可供其他用户使用该查询方案"><I18N#共享></i>
+											</div>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="searchViews" style="border-top: 0.5px solid #E9E9E9;margin-top: 0px;" >
+
+							<div class="search_condition_title"><I18N#我的查询方案></div>
+							<div id="custom_private" style="overflow:auto;width:535px;margin-left: -5px;">
+								<#conditionGroup>
+							</div>
+						</div>
+                    </div>
+                    <div style="text-align: right;width: 100%;bottom: 0" >
+                        <button id="applay" class="button blue" type="button" >
+                            <I18N#搜索>
+                        </button>
+                        <button id="closeDiv" class="button" type="button" >
+                            <I18N#关闭>
+                        </button>
+                    </div>
+                </div>
+                 <!--单选或复选区域-->
+                  <#radioHtml>
+                  
+				<div>
+					<div>
+						<div id='tableListItem' style="width: 100%;overflow-x: inherit;overflow-y: auto;">
+							<div style="margin:0 0px;" id='headContent'>
+								<table class="table table-thin table-striped table-hover table-condensed" style="font-weight: bold;" border="0" id='titleTable' >
+									<#thead>
+								</table>
+							</div>
+							<div style="z-index: 102;" id='contentTable' class="xml_dict_table_div">
+								<div id="wrapper">
+									<table class="table table-thin table-striped table-hover table-condensed" id='data'>
+										<#content>
+										<div class="noVariableContent" style="width: 100%; height: 380px;display: none;">
+											<div class="awsui-message-page">
+												<div class="content">
+													<span class="icon" message-type="no_data" width="70" height="70"></span>
+													<span class="title"></span>
+													<span class="description"><I18N#暂无数据></span>
+												</div>
+											</div>
+										</div>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+                
+            </div>
+            <div id="bottom" style='bottom: -10px;'>
+                <div id="Pagination"  style='margin:5px 5px 0 -1px;' ></div>
+                <div style="float:right;margin-right:15px;display:<#display>">
+                    <!--button id="cancell" class="button blue" type="button" style="margin-left: 15px;">
+                        关闭
+                    </button-->
+                </div>
+            </div>
+            <#sid>
+            <script type="text/javascript">
+            function jsBefore(){
+                try {
+                    <#JsBefore>;
+                } catch(e) {
+                    if(window.console) {
+                        console.log(e);
+                    }
+                }
+                return true;
+            }
+            function jsAfter(record){
+                try {
+                	<#JsAfter>
+                } catch(e) {
+                    if(window.console) {
+                        console.log(e);
+                    }
+                }
+            }
+            function getValue(value, isGrid, customField, customVal, obj, event){
+                if(event && $(event.target).is("a")){ // 点击html详细信息
+                	return;
+				}
+				var r = jsBefore();
+				if (r === false){
+					return;
+				}
+                //此处声明了在插入数据到父窗体后，扩展的JavaScript代码
+                //--------insertAfterJavaScript begin----------
+                var json = getVal(value, isGrid,customField,customVal,obj);
+                //--------insertAfterJavaScript end----------
+                return json;
+            }
+            </script>
+
+            <ul id="contextMenu1" class="awsui-menu" style="display:none;width: 250px;min-height:30px;max-height:200px;overflow:auto;"></ul>
+            <input type=hidden name=cmd value='' />
+            <input type=hidden name=pageIndex value='<#pageIndex>' />
+            <input type=hidden name=taskId value='<#taskId>' />
+            <input type=hidden name=processId value='<#processId>' />
+            <input type=hidden name=boId value='<#boId>' />
+            <input type=hidden name=appId id="appId" value='<#appId>' />
+            <input type=hidden name=selectFields value='<#selectFields>' />
+            <input type=hidden name=targetFields value='<#targetFields>' />
+			<input type=hidden name=extictTag value='<#extictTag>' />
+            <input type=hidden name=xmlFile value="<#xmlFile>" />
+            <input type=hidden name=bindValue value="<#bindValue>" />
+            <input type=hidden name=containerType value="<#containerType>"/>
+            <input type=hidden name=containerId value="<#containerId>"/>
+			<textarea style="display:none;" name=condition><#condition></textarea>
+            <input type=hidden name=sourceTableId value='<#sourceTableId>'/>
+            <input type=hidden name=isFuzzySearch value='<#isFuzzySearch>'/>
+            <input type=hidden name=isGrid value='<#isGrid>'/>
+			<input type=hidden name=shared value='<#shared>'/>
+            <input type=hidden name=rowIndx value='<#rowIndx>'/>
+            <input type=hidden name=boDefName value='<#boDefName>'/>
+            <input type=hidden name=customField value='<#customField>'/>
+            <input type=hidden name=customVal value='<#customVal>'/>
+            <input type=hidden name=DWIDs value='<#DWIDs>'/>
+        </form>
+		<div id="html_dialog" style="display: none;width:400px;position:fixed;top:50px;left:150px;" class="awsui-dialog ui-draggable">
+			<h2 class="dlg-title ui-draggable-handle">HTML详细信息</h2>
+			<div style="height:100%;padding: 0px;" class="dlg-content awsui-ux" >
+				<iframe style="width: 100%;height: 100%;border: none;"></iframe>
+			</div>
+			<div class="dlg-close" style="display: block;" onclick="$(this).parent().hide();">
+			</div>
+		</div>
+    </body>
+</html>

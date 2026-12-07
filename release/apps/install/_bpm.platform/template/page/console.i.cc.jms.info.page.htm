@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.jms.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>服务策略</title>
+<script type="text/javascript">
+	var id = '<#id>';
+	var cfappSelectVal ="<#cfappSelectVal>";
+	var cfmodeSelectVal ="<#cfmodeSelectVal>";
+	var jndiSelectVal ="<#jndiSelectVal>";
+	var properties = <#properties>;
+	var gridData = <#diyData>;
+	var cfapplist = <#cfapplist>;
+	var cfmodelist = <#cfmodelist>;
+	var jndilist = <#jndilist>;
+
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post name=frmMain id = "frmMain">
+<!--<div class="awsui-toolbar fixed" style="display:none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+		<span class="separator"></span>
+		<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+</div>-->
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				  <table class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title nametdcls' colspan='2'>名称</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="awsui-input"  value="<#name>">
+						</td>
+					</tr>
+					<!--<tr>
+				      <td class="awsui-ux-title">名称</td>
+				      <td><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+				    </tr>-->
+		    		<tr style="display:none;">
+				      <td class="awsui-ux-title">供应商类型</td>
+				      <td><#vendor></td>
+				    </tr>
+					<tr>
+						<td class='awsui-ux-title cfcctd' colspan='2'>工厂创建方式</td>
+					</tr>
+					<tr>
+						<td colspan='2' class="cfmodetd">
+							<!--<#cf.mode>-->
+							<select id="cf.mode" name="cf.mode" style="width: 100%;"></select>
+						</td>
+					</tr>
+		 		   <!-- <tr>
+				      <td class="awsui-ux-title">工厂创建方式</td>
+				      <td>
+						    <#cf.mode>
+				      </td>
+				    </tr>-->
+					<tr class="cfcctr">
+						<td class='awsui-ux-title' colspan='2'><span class="ccrequired">JNDI连接</span></td>
+					</tr>
+					<tr class="cfcctr">
+						<td colspan='2'>
+							<select id="cf.cc" name="cf.cc">
+							</select>
+						</td>
+					</tr>
+					<!--  <tr id="cf.cc.tr">
+					 <td class="awsui-ux-title">JNDI连接</td>
+					 <td class='required'><#cf.cc></td>
+				   </tr>-->
+
+					<tr class="cfbindingtr">
+						<td class='awsui-ux-title' colspan='2'><span class="ccrequired">JNDI名称</span></td>
+					</tr>
+					<tr class="cfbindingtr">
+						<td colspan='2'>
+							<input type="text"  name="cf.binding" id="cf.binding" class ="awsui-input"  value="<#cf.binding>">
+						</td>
+					</tr>
+
+
+	  				<!--<tr id="cf.binding.tr">
+				      <td class="awsui-ux-title">JNDI名称</td>
+				      <td class='required'><input type="text"  name="cf.binding" id="cf.binding" class ="txt"  value="<#cf.binding>"></td>
+				    </tr>-->
+					<tr class="cfclazztr">
+						<td class='awsui-ux-title' colspan='2'><span class="ccrequired">工厂类</span></td>
+					</tr>
+					<tr class="cfclazztr">
+						<td colspan='2'>
+							<input type="text"  name="cf.clazz" id="cf.clazz" class ="awsui-input"  value="<#cf.clazz>">
+						</td>
+					</tr>
+
+	    		  <!--  <tr id="cf.clazz.tr">
+				      <td class="awsui-ux-title">工厂类</td>
+				      <td class='required'><input type="text"  name="cf.clazz" id="cf.clazz" class ="txt"  value="<#cf.clazz>"></td>
+				    </tr>-->
+
+
+					<tr class="cfapptr">
+						<td class='awsui-ux-title' colspan='2'>工厂类所在App</td>
+					</tr>
+					<tr class="cfapptr">
+						<td colspan='2' class="cfapptd">
+							<select id="cf.app" name="cf.app"></select>
+							<br/><a href="#" onclick="describe();" style="vertical-align: middle;margin-left:12px;">提取工厂属性</a>
+						</td>
+					</tr>
+
+
+
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" name="desc" class ="awsui-input" style='height:48px;'><#desc></textarea>
+						</td>
+					</tr>
+				   <!-- <tr>
+				      <td class="awsui-ux-title">描述</td>
+				      <td><textarea type="text"  id="desc" name="desc" class ="txt" style='height:48px;'><#desc></textarea></td>
+				    </tr>-->
+			    </table>
+			  </fieldset>
+			  <fieldset>
+				  <legend>扩展属性</legend>
+				  <table class="awsui-ux">
+					  <tr class="extproptr">
+						  <td colspan='2'>
+							  <!--<div class="awsui-toolbar" style="width:100%;">
+								  <a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+
+								  <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+							  </div>-->
+							  <div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+								  <a type="button" id="addRecord" onclick="addRecord();" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+									  <div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+								  </a>
+								 <a type="button" id="deleteRecord" onclick="deleteRecord('diyGrid');" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+									  <i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+								  </a>
+							  </div>
+							  <div id="diyGrid"  style="width:100%;"></div>
+						  </td>
+					  </tr>
+
+					  <!--<tr>
+							 <td class='awsui-ux-title'>扩展属性</td>
+							 <td colspan="3">
+									 <div class="awsui-toolbar" style="width:100%;">
+										 <a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+										 <span class="separator"></span>
+										 <a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+									 </div>
+									 <div id="diyGrid"  style="width:100%;"></div>
+							 </td>
+						 </tr>-->
+				  </table>
+			  </fieldset>
+	      </td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+	<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

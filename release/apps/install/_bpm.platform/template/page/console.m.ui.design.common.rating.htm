@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+       <title><I18N#UI组件星级打分></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/rating/js/console.m.ui.design.common.rating.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td{
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+    </head>
+    <body>
+        <form id='frmMain' name='frmMain'>
+            <table width="100%" border="0" cellpadding="0" cellspacing="0">
+                <tbody>
+                    <tr>
+                        <td style="width:18%;"> <I18N#星星颗数></td>
+                        <td style="width: 82%">
+                            <select class='awsui-select' name="starCount" id="starCount" style="width: 82%;">
+                                <option value="4"><I18N#四></option>
+                                <option value="5" selected=""><I18N#五></option>
+                                <option value="6"><I18N#六></option>
+                                <option value="7"><I18N#七></option>
+                                <option value="8"><I18N#八></option>
+                                <option value="9"><I18N#九></option>
+                                <option value="10"><I18N#十></option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><I18N#整颗星的分值></td>
+                        <td >
+                            <input type="radio" name="starScore" id="starScore1" class='awsui-radio' value="1"> <label class="awsui-radio-label" for="starScore1">1</label>
+                            <input type="radio" name="starScore"  id="starScore2" class='awsui-radio' value="2" checked=""> <label class="awsui-radio-label" for="starScore2">2</label>
+                        </td>
+						
+                    </tr>
+					<tr>
+						<td ><I18N#是否显示分数></td>
+                        <td >
+                            <input type="radio" class='awsui-radio' name="isShowScore" id='isShowScore1' value="1" checked="checked"><label class="awsui-radio-label" for="isShowScore1"><I18N#是></label>
+                            <input type="radio" class='awsui-radio' name="isShowScore" id='isShowScore0' value="0"><label class="awsui-radio-label" for="isShowScore0"><I18N#否></label>
+                        </td>
+					</tr>
+                </tbody>
+            </table>
+        </form><input type="hidden" id='sid' name='sid' value='<#sid>' />
+    </body>
+</html>

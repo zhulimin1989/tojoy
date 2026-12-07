@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.timeline.css"/>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.main.css"/>
+
+
+
+<title>jms连接配置</title>
+<script type = "text/javascript">
+ 	var sid =parent.sid;
+	var id = "<#id>";
+	var appId = "<#appId>";
+</script>
+	<script>
+		$(document).ready(function(){
+			var isLogPage= 0 ;
+			var locationUrl = location.href;
+			if(locationUrl.indexOf("isLog")>0){
+				isLogPage = 1;
+			}
+			renderBasicInfo();
+			$("#cc-info-title").off("click").on("click", function () {
+				$(this).siblings().removeClass('current');
+				$(this).addClass('current');
+				$("#ccinfo-tab-content").show();
+				$("#cclog-tab-content").hide();
+				$("#cccall-tab-content").hide();
+				//$("#ccrelation-tab-content").hide();
+ 				renderBasicInfo();
+				//renderInfoEvent();
+			});
+			$("#cc-log-title").off("click").on("click", function () {
+				$("#cclog-tab-content").empty();
+				$(this).siblings().removeClass('current');
+				$(this).addClass('current');
+				$("#ccinfo-tab-content").hide();
+				$("#cccall-tab-content").hide();
+				$("#cclog-tab-content").show();
+				//$("#ccrelation-tab-content").hide();
+				//load log data
+				//loadScheduleLogData(0, logSize);
+				getCcLogData(id);
+ 			});
+
+			$("#cc-call-title").off("click").on("click", function () {
+				$("#cccall-tab-content").empty();
+				$(this).siblings().removeClass('current');
+				$(this).addClass('current');
+				$("#ccinfo-tab-content").hide();
+				$("#cccall-tab-content").show();
+				$("#cclog-tab-content").hide();
+				//$("#ccrelation-tab-content").hide();
+  				renderServiceCall();
+			});
+
+
+
+ 			if (isLogPage != undefined && isLogPage != null && isLogPage == "1") {
+				$("#ccinfo-tab-content").hide();
+ 				$("#cclog-tab-content").show();
+				$("#cc-log-title").click();
+			} else {
+				$("#cc-info-title").click();
+			}
+
+		});
+
+		function renderBasicInfo() {
+			var docH = $(window).height() - $(".switch-cc-info-panel-content-wrap").offset().top;
+			$("#ccinfo-tab-content").empty();
+			var iframeHtml = "";
+			var docUrl = "./w?sid=" + sid + "&cmd=CONSOLE_I_CC_BASE&id="+id;
+			iframeHtml += '<iframe src="' + docUrl + '" style="width:100%;height:' + docH + 'px;" width="100%" frameborder="0" scrolling="auto" marginwidth="10" marginheight="10" allowfullscreen="true" webkitallowfullscreen="true" ></iframe>';
+			$("#ccinfo-tab-content").html(iframeHtml);
+		}
+
+
+		function renderServiceCall() {
+			var docH = $(window).height() - $(".switch-cc-info-panel-content-wrap").offset().top;
+			$("#cccall-tab-content").empty();
+			var iframeHtml = "";
+			var docUrl = "./w?sid=" + sid + "&cmd=CONSOLE_I_CC_WS_INVOKE&id="+id;
+			iframeHtml += '<iframe src="' + docUrl + '" style="width:100%;height:' + docH + 'px;" width="100%" frameborder="0" scrolling="auto" marginwidth="10" marginheight="10" allowfullscreen="true" webkitallowfullscreen="true" ></iframe>';
+			$("#cccall-tab-content").html(iframeHtml);
+		}
+	</script>
+</head>
+<body class="awsui-layout">
+	<form action="./w" method=post name=frmMain id=frmMain>
+		<!-- 定时器 日志 tab -->
+		<div class="switch-cc-info-panel" style="display: block;">
+			<span class="switch-cc-info-panel-item current" id="cc-info-title" vtype="0">基本信息</span>
+			<span class="switch-cc-info-panel-item" id="cc-call-title" vtype="1" style="margin-left:1px;">服务调用</span>
+<!--
+			<span class="switch-cc-info-panel-item" id="cc-relation-title" vtype="3" style="margin-left:1px;">关联</span>
+-->
+			<span class="switch-cc-info-panel-item" id="cc-log-title" vtype="2" style="margin-left:1px;">日志</span>
+		</div>
+		<div class="switch-cc-info-panel-content-wrap">
+			<div class="switch-cc-info-panel-content current" id="ccinfo-tab-content" >
+			</div>
+			<div class="switch-cc-info-panel-content" id="cccall-tab-content" >
+			</div>
+		<!--	<div class="switch-cc-info-panel-content" id="ccrelation-tab-content" ></div>-->
+			<div class="switch-cc-info-panel-content" id="cclog-tab-content" >
+			</div>
+		</div>
+
+</form>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.info.log.js"></script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 访问 = "<I18N#访问>";
+			var 欢迎访问 = "<I18N#欢迎访问>";
+			var 关闭 = "<I18N#关闭>";
+			var 选项与条款 = "<I18N#选项与条款>";
+			var 确认您的身份信息和选项同意如下条款后点击下一步 = "<I18N#同意如下条款后点击下一步>";
+			var 浏览 = "<I18N#浏览>";
+			var 安装 = "<I18N#安装>";
+			var 用户名 = "<I18N#用户名>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 密码 = "<I18N#密码>";
+			var 正在验证登录信息 = "<I18N#正在验证登录信息>";
+			var 用户名或密码错误 = "<I18N#用户名或密码错误>";
+			var 账号正在申请中 = "<I18N#账号正在申请中>";
+			var 此账号无效 = "<I18N#此账号无效>";
+			var 向建立连接时失败 = "<I18N#向建立连接时失败>";
+			var 同意许可条款后才能查看浏览应用信息 = "<I18N#同意许可条款后才能查看浏览应用信息>";
+			var 正在读取应用信息 = "<I18N#正在读取应用信息>";
+			var 访问失败请稍后重试 = "<I18N#访问失败请稍后重试>";
+			var 应用 = "<I18N#应用>";
+			var IOS应用 = "<I18N#IOS应用>";
+			var H5应用 = "<I18N#H5应用>";
+			var 免费 = "<I18N#免费>";
+			var 付费 = "<I18N#付费>";
+			var 元 = "<I18N#元>";
+			var 年 = "<I18N#年>";
+			var 安装版 = "<I18N#安装版>";
+			var 重试 = "<I18N#重试>";
+			var 取消 = "<I18N#取消>";
+			var 正在安装 = "<I18N#正在安装>";
+			var 已安装 = "<I18N#已安装>";
+			var 升级 = "<I18N#升级>";
+			var 没有升级权限 = "<I18N#没有升级权限>";
+			var 试用 = "<I18N#试用>";
+			var 应用类型加载失败 = "<I18N#应用类型加载失败>";
+			var 应用类型加载异常 = "<I18N#应用类型加载异常>";
+			var 检测用户时 = "<I18N#检测用户时>";
+			var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+			var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+			var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+			var 应用信息不可为空请检查 = "<I18N#应用信息不可为空请检查>";
+			var 参数不可为空请检查 = "<I18N#参数不可为空请检查>";
+			var 不支持访问应用商店的服务 = "<I18N#不支持访问应用商店的服务>";
+			var 打开 = "<I18N#打开>";
+			var 安装成功 = "<I18N#安装成功>";
+			var 流程设计器修改尚未保存是否确定关闭页面 = "<I18N#流程设计器修改尚未保存是否确定关闭页面>";
+			var 决策设计器修改尚未保存是否确定关闭页面 = "<I18N#决策设计器修改尚未保存是否确定关闭页面>";
+			var 表单设计器修改尚未保存是否确定关闭页面 = "<I18N#表单设计器修改尚未保存是否确定关闭页面>";
+			var 天试用 = "<I18N#15天试用>";
+			var 已订阅 = "<I18N#已订阅>";
+
+			var 详情 = "<I18N#详情>";
+			var 降级 = "<I18N#降级>";
+			var 不能降级 = "<I18N#不能降级>";
+			var 下载 = "<I18N#下载>";
+			var 取消 = "<I18N#取消>";
+			var 已下载 = "<I18N#已下载>";
+			var 正式版 = "<I18N#正式版>";
+			var 预览版 = "<I18N#预览版>";
+			var 是 = "<I18N#是>";
+			var 否 = "<I18N#否>";
+			var 升级包下载成功 = "<I18N#升级包下载成功>";
+			var 升级包校验未通过请重新下载 = "<I18N#升级包校验未通过请重新下载>";
+			var 准备数据 = "<I18N#准备数据>";
+			var 版本 = "<I18N#版本>";
+			var 下载失败 = "<I18N#下载失败>";
+			var 计划升级时必须选择升级时间 = "<I18N#计划升级时必须选择升级时间>";
+			var 提示 = "<I18N#提示>";
+			var 升级操作会重启平台确定升级 = "<I18N#升级操作会重启平台确定升级>";
+			var 是确定 = "<I18N#是确定>";
+			var 计划降级时必须选择降级时间 = "<I18N#计划降级时必须选择降级时间>";
+			var 降级操作会重启平台确定降级 = "<I18N#降级操作会重启平台确定降级>";
+			var 计划或立即降级失败请重试 = "<I18N#计划或立即降级失败请重试>";
+			var 取消计划升级失败请重试 = "<I18N#取消计划升级失败请重试>";
+			var 取消计划降级失败请重试 = "<I18N#取消计划降级失败请重试>";
+			var 更新日志 = "<I18N#更新日志>";
+			var 查看登录日志 = "<I18N#查看登录日志>";
+			var 关闭 = "<I18N#关闭>";
+			var 确认离开系统吗 = "<I18N#确认离开系统吗>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title><I18N#AWSPaaS实例控制台></title>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../console/css/console.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+    	<link href="../favicon.ico" rel="shortcut icon">
+		<!-- appstore<I18N#相关样式> -->
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/appstore/appstore.style.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.wizard.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/wing/wing-switching.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/showdown/dist/showdown.min.js"></script>
+		<link rel="stylesheet" type="text/css" href="../commons/plug-in/showdown/css/changeLog.css">
+        <script type="text/javascript" src="../apps/_bpm.platform/js/appstore/console.appstore.client.top.console.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/appstore/appstoreMD5.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/console.user.console.beforeunload.js"></script>
+
+		<script>
+			var homePageId = "<#homePageId>";
+			var firstPageId = "<#firstPageId>";
+			var isYijingCloudBoss = <#isYijingCloudBoss>;
+
+		var forceChangePwd = <#forceChangePwd>;				// <I18N#是否强制密码修改>
+		var isSecurityPwdChange = <#isSecurityPwdChange>;	// 是否允许用户修改口令
+		var isSecurityPwdComplexity = <#isSecurityPwdComplexity>;	// 是否要求强度口令
+		var securityMinPwdLength = <#securityMinPwdLength>;			// 允许账户口令最小长度，0表示无限制
+		var securityMaxPwdLength = <#securityMaxPwdLength>;			// 允许账户口令最大长度，最多32位长度
+		var isPaaSCloud = <#isPaaSCloud>;//是否云实例
+		<!--国际化语言-->
+		var 修改登录口令 = '<I18N#修改登录口令>';
+		var 确定 = '<I18N#确定>';
+		var 请输入旧口令 = '<I18N#请输入旧口令>';
+		var 旧口令不允许包含空格 = '<I18N#旧口令不允许包含空格>';
+		var 请输入新口令 = '<I18N#请输入新口令>';
+		var 新口令不允许包含空格 = '<I18N#新口令不允许包含空格>';
+		var 请输入确认口令 = '<I18N#请输入确认口令>';
+		var 确认口令不允许包含空格 = '<I18N#确认口令不允许包含空格>';
+		var 新口令不能和旧口令相同 = '<I18N#新口令不能和旧口令相同>';
+		var 新口令和确认口令不一样 = '<I18N#新口令和确认口令不一样>';
+		var 登录口令修改成功 = '<I18N#登录口令修改成功>';
+		var 关闭 = '<I18N#关闭>';
+		var changeLogMD = '<#changeLogMD>';
+		var isAlarmSQLDebug=<#isAlarmSQLDebug>;
+		window.onbeforeunload =confirmWhenExit;
+	</script>
+	<script src="../console/js/console.js"></script>
+	<script src="../console/js/console.upgrade.js"></script>
+	<style>
+		.text-overflow {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			display: inline-block;
+		}
+		.has-transition {
+			-webkit-transition: width 1s ease-out;
+			-moz-transition: width 1s ease-out;
+			-o-transition: width 1s ease-out;
+			transition: width 1s ease-out;
+		}
+		.version-back {
+			position: static !important;
+		}
+	</style>
+</head>
+<body style="overflow-x:hidden">
+<form action="./w" method=post id=frmMain name=frmMain>
+	<div class="content">
+		<div class="content-left">
+			<div class="content-left-head">
+				<img id="logo-img" src="../console/images/logo.png"/>
+				<span id="expand_icon" class="content-icons collage">
+					<i class="awsui-iconfont" style="font-size: 20px;color:#ffffff;">&#xe704;</i>
+				</span>
+			</div>
+			<div id="left_main_content" class="content-left-main">
+				<div style="height:6px;"></div>
+				<div left_nav class="content-left-item" tit='cluster'>
+					<#nodes>
+				</div>
+				<div class="content-left-item-line1"></div>
+				<#navigation>
+				<div class="content-left-item-line"></div>
+			</div>
+		</div>
+		<div class="content-right">
+			<div class="content-right-head">
+				<div class="content-right-head-left"></div>
+				<div class="content-right-head-center">
+
+				</div>
+				<div class="content-right-head-con">
+					<div style="float: left;position:relative;margin-right:10px">
+						<span id="env" name="env" <#versionInfo>><#env><#version-img></span>
+						<#patchBubble>
+						<!--<span class="awsui-badge-circle" awsui-qtip="平台临时差异补丁" id="patchCount" onclick="openPatchPage()" style="cursor:pointer;display:inline-block;position:absolute;top:2px;right:-5px;"><#patchCount></span>-->
+					</div>
+					<ul style="float:right">
+						<li style="<#highSecurityDisplay>">
+							<a href="#" onclick="switchPage('BPMCLIENT');return false;"><span class='awsui-iconfont' style='font-size:10px;color:#090909'>&#59290;</span>&nbsp;<#clientName></a>
+						</li>
+						<#palLink>
+						<#bpaLink>
+						<#bpadLink>
+						<#bamLink>
+						<#appStoreLink>
+						<li hovertoshow='hovertoshow' class=''>
+							<a  href="#" >
+								<span >
+									<i class="awsui-iconfont" style="font-size:15px;color:#090909">&#58921;</i>&nbsp;<I18N#帮助>
+								</span>
+							</a>
+							<div class="content-dropmenu" style="right:10px;top:37px;width:252px;">
+								<div class="content-dropmenu-inner" style='padding-top:6px;padding-bottom:0px;'>
+									<div class='weitem' id="weImg" width=140px  style='height:auto;width:100%;text-align:center;'>
+										<img src='../console/images/wechat.png' style="width: 100%;height: 100%;">
+										<span><I18N#请用微信扫码关注公众号绑定成功社区></span>
+									</div>
+									<div class='weitem' id="helpCenter" style="<#highSecurityDisplay>">
+										<a href="<#helpUrl>" target="_blank"><i class="awsui-iconfont" style="font-size:15px;color:#090909">&#59041;</i>&nbsp;<span><I18N#文档中心></span></a>
+									</div>
+									<div class='weitem' id='success' style="<#highSecurityDisplay>">
+										<a href="https://success.awspaas.com" target="_blank"><i class="awsui-iconfont" style="font-size:15px;color:#090909">&#59003;</i>&nbsp;<span><I18N#成功社区></span></a>
+									</div>
+								</div>
+							</div>
+						</li>						
+						<li hovertoshow='hovertoshow' class="line" id='managerLi'>
+							<a href="#"> <img class="comment_photo radius3 user_quickinfo" userid="4efd94b91ee671e3db709590" src="<#photo>">
+								<span class="username noover"><#userName></span>
+								<span class="iconfont_down_black">
+									<i class="awsui-iconfont" style="font-size:12px;color:#ACACAD">&#58886;</i>
+								</span>
+							</a>
+							<div class="content-dropmenu" style="top:54px;right:1px;">
+								<div class="content-dropmenu-inner">
+									<div id="updatePasswordDiv">
+										<a href="#"><span id="updatePasswordBtn"><I18N#修改登录口令></span></a>
+									</div>
+									<div>
+										<a href="#"><span id="viewUserLoginLog" style="border: 0; "><I18N#查看登录日志></span></a>
+									</div>
+									<div>
+										<a href="#"><span id="systemNotificationBtn" style="border: 0; " tit="systemnotifications" tempnav><I18N#系统通知列表></span></a>
+									</div>
+									<div class="line">
+										<a href="#" onclick="content.logout();">
+											<span class="iconfont_loginout">
+												<i class="awsui-iconfont" style="font-size:15px;color:#ACACAD">&#59359;</i>
+											</span>
+											<span style="position: absolute;left: 40px;"><I18N#退出></span>
+										</a>
+									</div>
+								</div>
+							</div>
+						</li>
+
+						<!--<I18N#暂时不提供历史>
+						<li>
+						<a class="a-history"><span class="toolbar-icons history"></span></a>
+						</li> -->
+					</ul>
+				</div>
+			</div>
+			<div class="content-right-dir">
+				<span>
+					<i class="awsui-iconfont" style="font-size:16px;color:#ACACAD">&#59361;</i>
+				</span>
+				<span class="content-right-dir-items"><a href="#"><I18N#概览></a></span>
+				<!--<span class="iframe-close content-icons close"></span>-->
+				<span class="iconfont_docs iframe-docs">
+					<i class="awsui-iconfont" style="font-size:15px;color:#959595">&#58921;</i>
+				</span>
+
+				<span class="iconfont_close iframe-close">
+					<i class="awsui-iconfont" style="font-size:15px;color:#ACACAD">&#58927;</i>
+				</span>
+			</div>
+			<div class="content-right-content"></div>
+		</div>
+		<#sid>
+
+		<input type="hidden" name="cmd" id="cmd">
+		<input type="hidden" name="user" id="user" value="<#user>"/>
+	</div>
+</form>
+<!-- <I18N#修改登录口令> -->
+<div id="updatePasswordDailog" class="awsui-dialog" style="width: 600px; border: 1px solid #DDDDDD; display: none; ">
+	<form id="updatePasswordForm" method="post" action="">
+		<table class="awsui-ux" style="padding:0px;">
+			<tr class="force-change-pwd-tips">
+				<td colspan="3" class="awsui-ux-title" style="height: 30px; vertical-align: top; "><I18N#为保护您的数据安全应该首先修改您的登录口令>!</td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title" style="width:125px;"><I18N#旧口令></td>
+				<td class="required">
+					<input id="oldPassword" name="oldPassword" class="awsui-textbox" type="password" autocomplete="nope"/>
+				</td>
+				<td></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#新口令></td>
+				<td class="required">
+					<input id="password" name="password" class="awsui-textbox" type="password" autocomplete="nope"/>
+				<td></td>
+			</tr>
+			<tr>
+				<td class="awsui-ux-title"><I18N#确认口令></td>
+				<td class="required">
+					<input id="confirmPassword" name="confirmPassword" class="awsui-textbox" type="password"/>
+				<td></td>
+			</tr>
+		</table>
+	</form>
+</div>
+<!--查看用户登陆日志-->
+<div id="userLoginLogDailog" class="awsui-dialog" style="width: 500px; height: 455px; border: 1px solid #DDDDDD; display: none; ">
+	<table class="table">
+		<tr>
+			<th style="width: 50px; text-align: center; "><I18N#序号></th>
+			<th style="width: 140px; text-align: center; "><I18N#登录时间></th>
+			<th style="width: 140px; text-align: center; "><I18N#离开时间></th>
+			<th style="width: 100px; text-align: center; ">IP</th>
+		</tr>
+	</table>
+	<div style="width: 99.7%; height: 345px; overflow-y: auto; overflow-x: hidden;">
+		<table id="userLoginLogTbl" class="table"></table>
+	</div>
+</div>
+
+<!-- appstore弹框 -->
+<div id="wizard-dig" style="display:none; width:832px;" title="">
+	<div id="awsui-wizard" class="awsui-wizard" style="padding: 5px 16px;">
+		<!-- 上一页 -->
+		<div class="appstore_pagebar appstore_pagebar_left" onclick="javascript:appstorePre();" >
+			<img  src="../apps/_bpm.platform/img/appstore/left17x31.png" />
+		</div>
+		<!-- 下一页 -->
+		<div class="appstore_pagebar appstore_pagebar_right" onclick="javascript:appstoreNext();">
+			<img  src="../apps/_bpm.platform/img/appstore/right17x31.png"  />
+		</div>
+		<div class="awsui-wizard-content">
+			<!--
+			<div class="awsui-wizard-content-item">
+			<div class="appstore-login-outerdiv">
+			<table class="awsui-ux" style="height:150px;">
+			<tbody>
+			<tr>
+			<td class="awsui-ux-title" style="vertical-align:middle;width:60px;"><I18N#用户名></td>
+			<td  style="vertical-align:middle;"><span class="required"><input id="appstoreemail" class="awsui-textbox required" value="" type="text" /></span></td>
+			</tr>
+			<tr>
+			<td class="awsui-ux-title" style="vertical-align:middle;width:60px;"><I18N#密码></td>
+			<td style="vertical-align:middle;"><span class="required"><input id="appstorepwd" class="awsui-textbox" value="" type="password" /></span></td>
+			</tr>
+			<tr>
+			<td class="awsui-ux-title" style="vertical-align:middle;width:60px;">&nbsp;</td>
+			<td  style="vertical-align:middle;">
+			<input class="awsui-checkbox" type="checkbox"  value="on" id="saveAppSotreUser"><label class="awsui-checkbox-label" for="checkbox1"><I18N#记住身份></label>
+			</td>
+			</tr>
+			</tbody>
+			</table>
+			</div>
+			</div>
+			-->
+			<div class="awsui-wizard-content-item">
+				<div style="margin:10px;">
+					
+					<div class="appstore-content-item-title" style="margin-top:25px;">
+						<I18N#选项>
+					</div>
+					<div class="appstore-content-item-msg">
+						<table>
+							<tbody>
+							<tr>
+								<td>
+									<input class="awsui-radio" type="radio" id="radio1" name="radio" value="app" checked="checked">
+									<label class="awsui-radio-label" for="radio1"><I18N#应用></label>
+									<input class="awsui-radio" type="radio" id="radio2" name="radio" value="package">
+									<label class="awsui-radio-label" for="radio2"><I18N#解决方案包></label></td>
+							</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="appstore-content-item-title" style="margin-top:25px;border-bottom:0px none;">
+						<I18N#许可条款>
+					</div>
+					<div id="appSotreClause" class="appstore-content-clause">
+
+					</div>
+					<div style="height:20px">
+						<input class="awsui-checkbox" type="checkbox" id="storeConditions" name="appstoreAgree" checked="checked" value="on">
+						<label class="awsui-checkbox-label" for="checkbox1"><I18N#同意></label>
+					</div>
+				</div>
+			</div>
+			<div style="display:none;" class="awsui-wizard-content-item">
+				<div id="appContent" style="width:100%;height:100%;">
+					<div class="appstore-selectsort-outer">
+						<div style="height:auto;width:100%;float:left;">
+							<div style="width:750px;" class="awsui-toolbar border">
+								<table cellpadding="0" cellspacing="0">
+									<tr>
+										<td>
+											<input type="text" style="width:415px; height:26px;" id="appstoreKeyword" class="awsui-input">
+											<span class="separator"></span>
+										</td>
+										<td>
+											<!-- 应用分类 -->
+											<div id="categoryListContext" class="appstore-apptype-outer">
+												<a  class="awsui-linkbutton"> <span class="icon icon-menu"></span> <span class="title"><I18N#应用分类></span> <span class="icon down"></span> </a>
+												<div id="appstore-apptype-context" class="appstore-apptype-context" style="display:none;">
+													<div class="appstore-apptype-item appstore-apptype-item-active" id="recommend" ctype="tag">
+														<I18N#推荐APP>
+													</div>
+													<div class="appstore-apptype-item" id="hot" ctype="tag">
+														<I18N#热门APP>
+													</div>
+													<div class="appstore-apptype-item" id="new" ctype="tag">
+														<I18N#最新APP>
+													</div>
+													<div class="appstore-apptype-item" id="free" ctype="tag">
+														<I18N#免费APP>
+													</div>
+													<div class="appstore-apptype-item" id="template" ctype="tag" style="border-bottom:1px solid #ccc;">
+														<I18N#模板APP>
+													</div>
+													<!-- 应用类型 -->
+													<div id="appstore-appcategory-context"  style="width:150px;height:auto;float:left;"></div>
+												</div>
+											</div>
+											<!-- 应用过滤 -->
+											<div id="appSelectContext" class="appstore-apptype-outer" style="display:none;width:92px;">
+												<a  class="awsui-linkbutton"> <span><I18N#应用过滤></span> <span class="icon down"></span> </a>
+												<div class="selectPannlDiv noSelectClose" id="appStoreSelectPannel" >
+													<!--客户端类型-->
+													<div class="selectCateDiv noSelectClose">
+														<div class="selectitemtitle noSelectClose">
+															<I18N#客户端类型>
+														</div>
+														<div class="selectItemDiv noSelectClose">
+															<input name="clientTypeParam" type="checkbox" value="Web" />
+															<span>Web</span>
+														</div>
+														<div class="selectItemDiv noSelectClose">
+															<input name="clientTypeParam" type="checkbox" value="Android" />
+															<span>Android</span>
+														</div>
+														<div class="selectItemDiv noSelectClose">
+															<input name="clientTypeParam" type="checkbox" value="iOS" />
+															<span>iOS</span>
+														</div>
+													</div>
+													<!--许可类型-->
+													<div class="selectCateDiv noSelectClose">
+														<div class="selectitemtitle noSelectClose">
+															<I18N#许可类型>
+														</div>
+														<div class="selectItemDiv noSelectClose" style="vertical-align:center;">
+															<input name="licenceTypeParam" type="checkbox" value="free"/>
+															<span><I18N#免费></span>
+														</div>
+														<div class="selectItemDiv noSelectClose">
+															<input name="licenceTypeParam" type="checkbox" value="pay"/>
+															<span><I18N#付费></span>
+														</div>
+													</div>
+													<!-- 提交重置按钮 -->
+													<div class="selectapplybtndiv noSelectClose">
+														<div class="applybtn noSelectClose" id="applybtn">
+															<I18N#提交>
+														</div>
+														<div class="resetbtn noSelectClose" id="resetbtn">
+															<I18N#重置>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!-- 应用排序 -->
+											<div id="appSortContext" class="appstore-apptype-outer" style="display:none;width:92px">
+												<a  class="awsui-linkbutton"> <span><I18N#应用排序></span> <span class="icon down"></span> </a>
+												<div class="sortpanneldiv" id="appStoreSortpannel">
+													<div class="sortitemdiv" val="rating_desc">
+														<I18N#应用评分>
+													</div>
+													<div class="sortitemdiv" val="installs_desc">
+														<I18N#安装次数>
+													</div>
+												</div>
+											</div>
+										</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div id="appsMsgContext" class="appsMsgContext">
+						<!-- 存放应用信息 -->
+					</div>
+				</div>
+				<div id="packageContent" style="width:100%;height:100%; display:none;">
+					<div class="appstore-selectsort-outer">
+						<div style="height:auto;width:100%;float:left;">
+							<div style="width:755px;" class="awsui-toolbar border">
+										<span>
+											<input type="text" style="width:120px; height: 18px;" id="packageKeyword" class="txt">
+										</span>
+							</div>
+						</div>
+					</div>
+					<div style="margin-top: 60px;">
+						<table class="table table-thin">
+							<thead>
+							<tr>
+								<th style="width: 120px;"><I18N#解决方案包></th>
+								<th style="width: 240px;"><I18N#简介></th>
+								<th style="width: 60px;"><I18N#应用></th>
+								<th style="width: 130px; text-align: right;"><I18N#价格></th>
+								<th style="width: 110px;"></th>
+							</tr>
+							</thead>
+						</table>
+						<div style="height: 310px; overflow: auto;font-size:12px">
+							<table id="packagesMsgContext" class="table table-thin table-hover" style="border-top-width: 0px;">
+								<tbody></tbody>
+							</table>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="packageContentDialog" title="<I18N#解决方案包应用列表>" style="width: 600px; height: 500px; display:none;">
+	<div id="app_list" style="height: 410px; padding: 0px; overflow: hidden;" class="dlg-content awsui-ux">
+		<div style="height: 40px; width: 598px; border-bottom: solid 1px #AAA; background-color: #FFF; box-shadow: 0 2px 2px rgb(220, 220, 220);">
+			<div style="width: 355px; height: 100%; float: left; vertical-align: middle; line-height: 40px; text-align: center;">
+				<I18N#App简介>
+			</div>
+			<div style="width: 110px; height: 100%; float: left; vertical-align: middle; line-height: 40px; text-align: right; padding: 0px; 10px;">
+				<I18N#价格>
+			</div>
+			<div style="width: 100px; height: 100%; float: left;"></div>
+		</div>
+		<div id="packageAppsMsgContext" style="height: 370px; overflow-y: auto;"></div>
+	</div>
+	<div id="progress" style="display: none; margin-top: 20px;">
+		<div id="progress_percent" style="height: 20px;border: solid 1px rgb(170, 170, 170);border-radius: inherit;" awsui-qtip="0%">
+			<div id="progress_bar" class="has-transition" style="width: 0; height: 100%; background-color: rgb(30, 144, 255);; border-radius: inherit;"></div>
+		</div>
+		<div id="progress_content" style="position: relative; text-align: right; height: 20px;">
+			<I18N#AWS_APPSTORE共>:<span id="totalNum">0</span><I18N#AWS_APPSTORE个> <I18N#AWS_APPSTORE成功>:<span id="successNum">0</span><I18N#AWS_APPSTORE个> <I18N#AWS_APPSTORE失败>:<span id="errNum">0</span><I18N#AWS_APPSTORE个>
+		</div>
+	</div>
+</div>
+
+
+<div title="创建应用"   id="yijing-createApp-dlg" style="display:none;">
+	<div id="yijing-createApp-dlg-content" style="padding-top: 10px; height: 307px; overflow:hidden;">
+		<form id="yijingCreateAppForm"  method="post">
+			<table style="width: 100%; height: 100px;" class="awsui-ux" cellspacing="0" cellpadding="0">
+				<tr>
+					<td width="33%" id="createApp" style="text-align:center;" >
+						<label class="yijingCreateApp-warp createApp-label">
+							<div class="yijingCreateApp">
+								<img src="../console/images/yijing_createapp_01.png" width="100" height="100"/>
+							</div>
+							<div  class="yijingCreateApp-text">自建应用</div>
+							<div  class="yijingCreateApp-desc">新建一个空白应用</div>
+						</label>
+					</td>
+					<td width="33%" id="appTemplate" style="text-align:center;">
+						<label class="yijingCreateApp-warp appTemplate-label">
+							<div class="yijingCreateApp">
+								<img src="../console/images/yijing_createapp_02.png" width="100" height="100"/>
+							</div>
+							<div  class="yijingCreateApp-text">应用中心</div>
+							<div  class="yijingCreateApp-desc">安装平台应用，快速投身业务场景</div>
+						</label>
+
+					</td>
+					<td width="33%" id="Customized" style="text-align:center;">
+						<label class="yijingCreateApp-warp Customized-label">
+							<div class="yijingCreateApp">
+								<img src="../console/images/yijing_createapp_03.png" width="100" height="100"/>
+							</div>
+							<div  class="yijingCreateApp-text">我要定制</div>
+							<div  class="yijingCreateApp-desc">找专业团队量身定制个性化解决方案</div>
+						</label>
+
+					</td>
+				</tr>
+
+			</table>
+		</form>
+	</div>
+</div>
+
+<form action="./w" method=post id=frm name=frm>
+	<input type=hidden name=cmd>
+	<input type=hidden name=clientIp value="<#clientIp>">
+	<input type=hidden name=sid value="<#sessionId>">
+</form>
+<iframe id="patchlist" style="display:none"></iframe>
+<#upgradeHtml>
+</body>
+</html>

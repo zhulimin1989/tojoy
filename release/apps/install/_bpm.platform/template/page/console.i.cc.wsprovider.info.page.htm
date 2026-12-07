@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.wsprovider.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.job.timeline.css"/>
+<title>服务注册</title>
+<style type="text/css">
+.awsui-select{width:240px;} 
+</style>
+<script type="text/javascript">
+var  id= '<#id>';
+var serviceInterType='<#serviceInterType>';
+var serviceImplType = '<#serviceImplType>';
+var serviceTranType = '<#serviceTranType>';
+var properties = '<#properties>';
+var policyVal ="<#policyVal>";
+var svTypeVal ="<#svTypeVal>";
+var proxyVal ="<#proxyVal>";
+
+
+var policylist = <#policylist>;
+var debug = <#debug>;
+var audit = <#audit>;
+</script>
+	<script>
+		$(document).ready(function(){
+
+			var isLogPage= 0 ;
+			var locationUrl = location.href;
+			if(locationUrl.indexOf("isLog")>0){
+				isLogPage = 1;
+			}
+			$("#cc-info-title").off("click").on("click", function () {
+				$(this).siblings().removeClass('current');
+				$(this).addClass('current');
+				$("#ccinfo-tab-content").show();
+				$("#cclog-tab-content").hide();
+			});
+			$("#cc-log-title").off("click").on("click", function () {
+				$("#cclog-tab-content").empty();
+				$(this).siblings().removeClass('current');
+				$(this).addClass('current');
+				$("#ccinfo-tab-content").hide();
+				$("#cclog-tab-content").show();
+				getCcLogData(id);
+			});
+
+			if (isLogPage != undefined && isLogPage != null && isLogPage == "1") {
+				$("#ccinfo-tab-content").hide();
+				$("#cclog-tab-content").show();
+				$("#cc-log-title").click();
+			} else {
+				$("#cc-info-title").click();
+			}
+
+
+			var sw ="100%";
+			var selectopt = {
+				data: policylist,
+				allowClear: true,
+				placeholder: "请选择服务策略",
+				multiple: false,
+				width: sw
+			}
+			$("#policy").select2(selectopt);
+			$("#policy").val(policyVal).trigger("change");
+
+			var typeJson = [];
+			var type1 = {id: "sr", text: "服务注册"};
+			var type2 = {id: "soap", text: "服务代理"};
+			typeJson.push(type1);
+			typeJson.push(type2);
+
+
+			if(svTypeVal==""){
+				svTypeVal = "sr";
+			}
+			var selectopt = {
+				data: typeJson,
+				width: sw,
+			}
+			$("#svType").select2(selectopt);
+			$("#svType").val(svTypeVal).trigger("change");
+
+
+			var selectopt = {
+				width: sw,
+			}
+			$("#svProxy").select2(selectopt);
+			$("#svProxy").val(proxyVal).trigger("change");
+
+
+		});
+
+
+
+	</script>
+</head>
+<body>
+
+<div class="switch-cc-info-panel" style="display: block;">
+	<span class="switch-cc-info-panel-item current" id="cc-info-title" vtype="0">基本信息</span>
+ 	<span class="switch-cc-info-panel-item" id="cc-log-title" vtype="2" style="margin-left:1px;">日志</span>
+</div>
+<div class="switch-cc-info-panel-content-wrap">
+	<div class="switch-cc-info-panel-content current" id="ccinfo-tab-content" >
+
+
+		<div class="cc-info-main-panel">
+			<form action="./w" method=post name=frmMain id = "frmMain">
+				<!--<div id="tool" class="awsui-toolbar fixed" style="display:none;">
+						<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+				</div>-->
+				<table class="awsui-ux">
+					<tbody><tr><td>
+						<fieldset>
+							<legend>基本信息</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class='awsui-ux-title nametdcls' colspan='2'><span class='ccrequired'>名称</span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  name="name" id="name" class ="awsui-input"  value="<#name>">
+									</td>
+								</tr>
+								<!-- <tr>
+									<td class="awsui-ux-title">名称</td>
+									<td class='required'><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+								  </tr>-->
+								<tr>
+									<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>服务ID</span></td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<input type="text"  name="serviceId" id="serviceId" class ="awsui-input"  style='' value="<#serviceId>" />
+										<br/>
+										<#wsdl>
+									</td>
+								</tr>
+								<!-- <tr>
+								   <td class="awsui-ux-title">服务ID</td>
+								   <td class='required'><input type="text"  name="serviceId" id="serviceId" class ="txt"  style='width:240px;' value="<#serviceId>" /><#wsdl></td>
+								 </tr>-->
+								<tr>
+									<td class='awsui-ux-title' colspan='2'>服务类型</td>
+								</tr>
+								<tr>
+									<td colspan='2' class="svtypetd">
+										<select name="svType" id="svType"  onchange="svTypeChange();">
+										</select>
+									</td>
+								</tr>
+								<!-- <tr>
+								   <td class="awsui-ux-title">服务类型</td>
+								   <td ><select name="svType" id="svType"   class="awsui-select" onchange="svTypeChange();" style='width:160px;'>
+											   <#svType>
+								   </select></td>
+								 </tr>-->
+								<tr style="display: none">
+									<td class="awsui-ux-title">服务接口</td>
+									<td ><select   name="serviceInterType" id="serviceInterType"   class="awsui-select awsui-select-nofit">
+										<option value="java" selected>JAVA</option>
+										<option value="wsdl">WSDL</option>
+									</select>&nbsp;<input type="text"  name="sei" id="sei" class ="txt"  value="<#sei>" style="width: 76%;height: 16px;"/></td>
+								</tr>
+
+								<tr class="implTR">
+									<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>服务实现</span></td>
+								</tr>
+								<tr class="implTR">
+									<td colspan='2'>
+										<input title='web服务实现类，支持使用JAX-WS服务注解' type="text"  name="serviceImpl" id="serviceImpl" class ="awsui-input"  value="<#serviceImpl>" style="width: 100%;"/>
+									</td>
+								</tr>
+
+								<!--  <tr id="implTR">
+									  <td class="awsui-ux-title">服务实现</td>
+									  <span style='display:none'><input type="radio" name="serviceImplType" class="awsui-radio" value="j" id="j" checked="checked"/><label for="j">  JAVA</label>
+									  &nbsp;<input type="radio" name="serviceImplType" class="awsui-radio" value="p" id="p"  /><label for="p" style="color: grey;">  代理(消息/信号/ASLP等)</label>
+									  </span>
+									  <td class='required'><input title='web服务实现类，支持使用JAX-WS服务注解' type="text"  name="serviceImpl" id="serviceImpl" class ="txt"  value="<#serviceImpl>"/></td>
+									</tr>-->
+								<tr class="proxyTR">
+									<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>Web服务</span></td>
+								</tr>
+								<tr class="proxyTR">
+									<td colspan='2' class="svProxytd">
+										<select name="svProxy" id="svProxy"   style=''>
+											<#proxylist>
+										</select>
+									</td>
+								</tr>
+								<!-- <tr id="proxyTR">
+								   <td class="awsui-ux-title">Web服务</td>
+								   <td class='required'><select name="svProxy" id="svProxy" class="awsui-select" style='width:100px;'>
+									   <#proxylist>
+								   </select></td>
+								 </tr>-->
+								<tr>
+									<td class='awsui-ux-title' colspan='2'>服务策略</td>
+								</tr>
+								<tr>
+									<td colspan='2' class="policytd">
+										<!--<#policy>-->
+										<select id="policy"></select>
+									</td>
+								</tr>
+								<!-- <tr>
+								  <td class="awsui-ux-title">服务策略</td>
+								  <td><#policy></td>
+								</tr>-->
+								<tr style="display:none">
+									<td class="awsui-ux-title">服务传输</td>
+									<td><input type="radio" name="serviceTranType"  class="awsui-radio" value="http" id="http" checked="checked"/><label for="http">  HTTP</label>
+										&nbsp;<input type="radio" name="serviceTranType" class="awsui-radio" value="jms" id="jms" disabled="disabled"/><label for="jms" style="color: grey;">  JMS</label>
+									</td>
+								</tr>
+								<tr>
+									<td class='awsui-ux-title' colspan='2'>描述</td>
+								</tr>
+								<tr>
+									<td colspan='2'>
+										<textarea style="width:100%;height:60px;" class="awsui-input" id="desc"  name="desc" ><#desc></textarea>
+									</td>
+								</tr>
+								<!-- <tr>
+								   <td class="awsui-ux-title">描述</td>
+								   <td><textarea style="width:100%;height:60px;" class="txt" id="desc"  name="desc" ><#desc></textarea></td>
+								 </tr>-->
+								<tr style="display:none;">
+									<td class="awsui-ux-title">分组</td>
+									<td><input type="text"  name="group" id="group" class ="txt"  value="<#group>"></td>
+								</tr>
+							</table>
+						</fieldset>
+					</td></tr>
+					<tr><td>
+						<fieldset>
+							<legend>高级属性</legend>
+							<table class="awsui-ux">
+								<tr>
+									<td class="awsui-ux-title">出站日志</td>
+									<td><input type="checkbox" id='debug' class="js-switch-on" checked="checked"></td>
+									<td class="awsui-ux-title">审计</td>
+									<td><input type="checkbox" id='audit' class="js-switch-on"></td>
+								</tr>
+							</table>
+						</fieldset>
+					</td></tr>
+					<tr class="managedInfoUx"><td>
+						<#managedInfo>
+					</td></tr>
+					</tbody></table>
+				<input type="hidden" name="id" id="id" value="<#id>" />
+				<input type="hidden" name="appId" id="appId" value="<#appId>" />
+				<input type="hidden" name="type" id="type" value="<#type>" />
+
+			</form>
+		</div>
+
+		<div class="cc-info-botton-toolbar" style="">
+			<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+			<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+		</div>
+
+	</div>
+	<div class="switch-cc-info-panel-content" id="cclog-tab-content" >
+	</div>
+</div>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.info.log.js"></script>
+</body>
+</html>

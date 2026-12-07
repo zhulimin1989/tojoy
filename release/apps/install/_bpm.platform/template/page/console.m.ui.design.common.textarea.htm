@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 字段名不允许为空 = "<I18N#字段名不允许为空>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var 不是一个数值 = "<I18N#不是一个数值>";
+			var 显示记录数不允许为空 = "<I18N#显示记录数不允许为空>";
+			var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+			var 请选择 = "<I18N#请选择>";
+		</script>
+		<title>UI<I18N#组件多行></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/textarea/js/console.m.ui.design.common.textarea.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.textarea.js'></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+		<script>
+			$(function(){
+
+				var wid = parent.$("#componentExtendCode").width();
+				dbsource = $("#dbsource").parent();
+				//fixWidth(wid - 1, dbsource);
+				function fixWidth(wid,$span){
+					$span.css("width", wid);
+					$span.children("select").css("width", wid + 10);
+					$span.children("span").css("width", wid - 11);
+				}
+
+			});
+		</script>
+	</head>
+	<body style="overflow:hidden;">
+		<form id='frmMain' name='frmMain' class="frmMainText">
+			<table width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+				<tr>
+					<td width="18%"  style='padding-right: 25px;white-space: nowrap'><I18N#高度></td>
+					<td style="width:100%" colspan="3">
+						<input class ='txt disable' type="text" id="listHeight" disabled="disabled" name="listHeight" value=100 style="width:75%;" placeholder="<I18N#单位px，不支持百分比>">
+						<span style="float:right;">
+								<input id="autoHeight" name="autoHeight" type="checkbox" class="awsui-checkbox" checked="checked"/>
+								<label for="autoHeight" class="awsui-radio-label"><I18N#自动高度></label>
+							</span>
+					</td>
+				</tr>
+				<tr>
+					<td width="18%"><I18N#空值提示></td>
+					<td style="width:100%" colspan="3">
+						<input noCheckValue type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+					</td>
+				</tr>
+				<tr>
+					<td width="18%"><I18N#多文本换行></td>
+					<td style="width:100%" colspan="3">
+						<input class="awsui-checkbox" type="checkbox" name="lineFeed"   id='lineFeed'/>
+						<span style="vertical-align:bottom;margin-left:2px;color:green;">
+		                    		仅支持ajax子表
+		                    </span>
+					</td>
+				</tr>
+				<tr>
+					<td width="18%"  style='padding-right: 25px;white-space: nowrap'><I18N#快捷键设置></td>
+					<td style="min-width: 150px;width: 45%;">
+						<input class="awsui-checkbox" type="checkbox" name="fnKey1"   id='ck1' value="ctrl"/>
+						<label class="awsui-checkbox-label" for="ck1">ctrl</label>
+						<input class="awsui-checkbox" type="checkbox" name="fnKey2"  id='ck2' value="alt"/>
+						<label class="awsui-checkbox-label" for="ck2">alt</label>
+						<input class="awsui-checkbox" type="checkbox" name="fnKey3"     id='ck3' value="shift"/>
+						<label class="awsui-checkbox-label" for="ck3">shift</label></td>
+					<td>
+						<span style="padding-right: 10px;white-space: nowrap;"><I18N#按键></span></td><td>
+						<select size="1" id="key" name="key" class='awsui-select' style="width:190px">
+							<option value=''><I18N#请选择></option><#option>
+						</select>
+				</td>
+				</tr>
+				<tr>
+					<td>
+					</td>
+					<td colspan="3">
+						<font color="green"><I18N#避免与系统浏览器以及其他软件的快捷键冲突></font>
+					</td>
+				</tr>
+				<tr>
+					<td style='width: 18%;'><I18N#键盘参考></td>
+					<td>
+						<input type="radio" class="awsui-radio" name="search" id="search1" value="1">
+						<label class="awsui-radio-label" for="search1"><I18N#是></label>
+						<input type="radio" class="awsui-radio"   checked="checked" name="search" id="search0" value="0">
+						<label class="awsui-radio-label" for="search0"><I18N#否> </label></td>
+				</tr>
+				<tr id="keyboardSupport" style="display:none;">
+					<td style="width:100%;" colspan="4">
+						<table  style="width: 100%;border: 0px;" cellpadding="0" cellspacing="0">
+							<tbody>
+							<tr>
+								<td style='width: 18%;'><I18N#显示记录数> </td>
+								<td style='width: 82%;'><span class="required">
+											<input type="text" id="recordNum" name="recordNum" class="awsui-input" style='width:97.7%' value="">
+										</span></td>
+							</tr>
+							<tr>
+								<td style='width: 18%;'><I18N#数据源></td>
+								<td style='width: 82%;'><#dataSource></td>
+							</tr>
+							<tr>
+								<td  style='width: 18%;'><I18N#字段名></td>
+								<td style='width: 82%;'><span class="required">
+											<input type="text" id="fileName" name="fileName" class="awsui-input" style='width:97.7%'  value="">
+										</span></td>
+							</tr>
+							<tr>
+								<td   style='width: 18%;'><I18N#SQL语句><br><#runtest></td>
+								<td style="white-space: nowrap">
+									<span class="required">
+										<input type="text" id="sql" name="sql" class="awsui-input" style='width:100%'   value="">
+									</span>
+								</td>
+							</tr>
+							<tr>
+								<td>&nbsp;</td>
+								<td style="display: block;margin-top: -15px;">
+									<label>
+										&nbsp;&nbsp;&nbsp;&nbsp;<font style="color:red;font-weight: bold;vertical-align: super;"><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></font>
+									</label>
+								</td>
+							</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</form>
+		<input type="hidden" id='sid' name='sid' value='<#sid>' />
+	</body>
+</html>

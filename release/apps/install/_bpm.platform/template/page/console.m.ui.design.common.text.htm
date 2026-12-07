@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 等字符 = "<I18N#等字符>";
+		var 显示记录数不允许为空 = "<I18N#显示记录数不允许为空>";
+		var 显示记录数必须是数字类型 = "<I18N#显示记录数必须是数字类型>";
+		var 字段名不允许为空 = "<I18N#字段名不允许为空>";
+		var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+		var 请选择 = "<I18N#请选择>";
+	</script>
+	<title><I18N#UI组件单行></title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<script type="text/javascript">
+		//全局变量
+		var sessionId = '<#sid>';
+		var componentSetting=<#componentSetting>;
+		var sqlSourceData=<#sqlSourceData>;
+		var boModelDefId='<#boModelDefId>';
+	</script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/ui/common/text/css/console.m.ui.design.common.text.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/ui/common/text/js/console.m.ui.design.common.text.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+	<style>
+		td {
+			padding: 2px 0px;height: 27px;
+		}
+	</style>
+</head>
+<body style="overflow:hidden;">
+<form id='frmMain' name='frmMain' class="frmMainText">
+	<table style="border:0px;width:100%;" cellpadding="0" cellspacing="0">
+		<tbody>
+		<tr>
+			<td style="width:100%;">
+				<table  style="width: 100%;border: 0px;" cellpadding="0" cellspacing="0">
+					<tbody>
+					<tr id="componentTypeRadio">
+						<td   style='width: 18%;'><I18N#组件类型></td>
+						<td style='width: 82%;'>
+							<input  type="radio" class="awsui-radio" name="extendType" id="textId" value="text" checked="checked">
+							<label class="awsui-radio-label" for="textId"><I18N#文本></label>
+							<input  type="radio" class="awsui-radio"  name="extendType" id="phoneId" value="phone">
+							<label class="awsui-radio-label" for="phoneId"><I18N#手机号> </label>
+							<input  type="radio" class="awsui-radio"   name="extendType" id="mailId" value="mail">
+							<label class="awsui-radio-label" for="mailId"><I18N#邮箱> </label>
+							<input  type="radio" class="awsui-radio"    name="extendType" id="urlId" value="url">
+							<label class="awsui-radio-label" for="urlId"><I18N#网址> </label>
+						</td>
+					</tr>
+					<!--begin add renpei   20200428-->
+					<tr id="emptyTip">
+					<td   style='width: 18%;'><I18N#空值提示></td>
+					<td style='width: 82%;'>
+					<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+					</td>
+					</tr>
+					<tr class="www_tr_" style="display: none">
+						<td   style='width: 18%;'><I18N#默认前缀></td>
+						<td style='width: 82%;'>
+							<input  type="radio" class="awsui-radio" checked  name="http" id="httpNone" value="none">
+							<label class="awsui-radio-label" for="httpId"><I18N#无></label>
+							<input  type="radio" class="awsui-radio"   name="http" id="httpId" value="http">
+							<label class="awsui-radio-label" for="httpId">http://</label>
+							<input  type="radio" class="awsui-radio"    name="http" id="httpsId" value="https">
+							<label class="awsui-radio-label" for="httpsId">https://</label>
+						</td>
+					</tr>
+					<tr class="www_tr_" style="display: none">
+						<td   style='width: 18%;'><I18N#打开目标></td>
+						<td style='width: 82%;'>
+							<input  type="radio" class="awsui-radio" checked name="openObj" id="newViewId" value="newwindow">
+							<label class="awsui-radio-label" for="newViewId"><I18N#新窗口> </label>
+							<input  type="radio" class="awsui-radio"    name="openObj" id="sideViewId" value="sidebar">
+							<label class="awsui-radio-label" for="sideViewId"><I18N#侧边栏> </label>
+						</td>
+					</tr>
+					<tr id="sideView_tr_"  style="display: none" >
+						<td><I18N#侧边栏标题></td>
+						<td>
+							<input style="width: 54%;" id="sideViewTitle" type="text" class="awsui-input">
+							<span class="required" style="display:inline-block;width:90px;float: right;">
+								<input style="width: 85%;" id="sideViewWidth" maxlength="4" value="90%" title="<I18N#支持>100px；90%<I18N#格式>" type="text" class="awsui-input">
+							</span>
+							<span style="float:right;display: inline-block;margin-top: 5px;width: 40px"><I18N#宽度></span>
+						</td>
+					</tr>
+<!--end add renpei   20200428-->
+					<tr>
+						<td style='width: 18%;'><I18N#移动端></td>
+						<td>
+							<input id="isClearAllText" type="checkbox" checked="checked" class="awsui-checkbox" placeholder=''/>
+							<label class="awsui-radio-label" for="isClearAllText"><I18N#允许清空></label>&nbsp;&nbsp;&nbsp;&nbsp;
+							<input id="barCode" type="checkbox" class="awsui-checkbox" placeholder=''/>
+							<label class="awsui-radio-label" for="barCode"><I18N#扫码录入></label>
+							<span>(</span>
+								<input id="scanCodeAutoSubmit" type="checkbox" class="awsui-checkbox" placeholder=''/>
+								<label id="scanCodeAutoSubmitLabel" class="awsui-radio-label" for="scanCodeAutoSubmit"><I18N#扫码自动提交刷新></label><span>)</span>
+						</td>
+					</tr>
+					<tr class="search_radio">
+						<td style='width: 18%;'><I18N#键盘参考></td>
+						<td style='width: 82%;'>
+							<input  type="radio" class="awsui-radio" name="search" id="search1" value="1">
+							<label class="awsui-radio-label" for="search1"><I18N#是></label>
+							<input  type="radio" class="awsui-radio"   checked="checked" name="search" id="search0" value="0">
+							<label class="awsui-radio-label" for="search0"><I18N#否> </label></td>
+					</tr>
+					</tbody>
+				</table></td>
+		</tr>
+		<tr id="keyboardSupport" style="display:none;">
+			<td style="width:100%;">
+				<table  style="width: 100%;border: 0px;/*margin-bottom: -20px;*/" cellpadding="0" cellspacing="0">
+					<tbody>
+					<tr class="recordNum_tr">
+						<td style='width: 18%;'><I18N#显示记录数> </td>
+						<td style='width: 82%;'><span class="required">
+										<input type="text" id="recordNum" name="recordNum" class="awsui-input" style='width:97.7%' value="">
+									</span></td>
+					</tr>
+					<tr class="dataSourceInput">
+						<td style='width: 18%;'><I18N#数据源></td>
+						<td style='width: 82%;'><#dataSource></td>
+					</tr>
+					<tr class="fileName_tr">
+						<td  style='width: 18%;'><I18N#字段名></td>
+						<td style='width: 82%;'><span class="required">
+						<input type="text" id="fileName" name="fileName" class="awsui-input" style='width:97.7%'  value="">
+						</span></td>
+					</tr>
+					<tr class="sqlTextInput">
+						<td   style='width: 18%;'><I18N#SQL语句><br/><#runtest></td>
+						<td>
+							<table class="tableCenter" style='width: 100%;'>
+								<tr>
+									<td>
+								<span class="required">
+								<input type="text" id="sql" name="sql" class="awsui-input" style='width:425px;'value="">
+								<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+							</span>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+					</tbody>
+				</table></td>
+		</tr>
+		</tbody>
+	</table>
+	<#commonHtm>
+</form>
+<input type="hidden" id='sid' name='sid' value='<#sid>' />
+</body>
+</html>

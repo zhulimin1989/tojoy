@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>[#title]</title>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+		<!--公共的js和css start-->
+		[#AWSImport]
+		[#AWSUIImport]
+		<!--公共的js和css end-->
+		<!--配色方案-->
+		[#SCHEMECSS]
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain' method="post" action="./w" >
+			<div class="awsui-toolbar">
+				[#ToolBar]
+			</div>
+			<div id='aws-form-container' class="aws-form-ux-container">
+				<div id="FormGridRowPage" style="overflow: auto;">
+					<table  id='aws-form-maintable' class="awsui-ux aws-form-ux-maintable" align="center" border="0" cellpadding="0" cellspacing="0">
+						<!--每个模板必须含有 aws-form-titlebg 和 title样式 否则无法应用配色风格-->
+						<tr id='aws-form-titlebg' class='aws-form-ux-titlebg'>
+							<!--若自定义模板title的 id -->
+							<td id='aws-form-title' class='aws-form-ux-header'> [#FORM:TITLE] </td>
+						</tr>
+						<tr class="aws-form-ux-formcontent" id='aws-form-formcontent'>
+							<td>
+							<table  width='100%'>
+								<tr>
+									<td>
+									<table class="awsui-ux table-striped" width='100%' 	cellspacing='3' cellpadding='0' >
+										[#COLGROUP]
+										<tbody>
+											[#CONTENT]
+										</tbody>
+									</table></td>
+								</tr>
+							</table></td>
+						</tr>
+						<tr class="aws-form-bottom">
+							<td class="aws-form-ux-actionsoft">[#Actionsoft]</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+		</form>
+	</body>
+</html>

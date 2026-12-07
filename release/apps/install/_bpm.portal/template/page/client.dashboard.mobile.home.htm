@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        #ds-skeleton {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            background-color: #f0f4f7;
+            display: none;
+        }
+
+        .ds-skeleton-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            background-color: #ffffff;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+
+        .ds-skeleton-item {
+            width: 100%;
+            height: 0.53333rem;
+            background: linear-gradient(90deg, #f0f2f5 25%, #e6e8eb 37%, #f0f2f5 63%);
+            background-size: 400% 100%;
+            border-radius: 0.05333rem;
+            animation: skeleton-loading 1.4s ease infinite;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0 50%;
+            }
+        }
+    </style>
+    <script>
+        if (window.navigator.userAgent.indexOf('MSIE') > -1 || window.navigator.userAgent.indexOf('Trident') > -1) {
+            window.location.replace("../not_support_vue.htm");
+        }
+    </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+          content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+    <link rel="icon" href="../apps/_bpm.portal/dashboard/mobile/main/favicon.ico"/>
+    <title></title>
+    <!--
+ 其它的js或css引用方式示例（<%= htmlWebpackPlugin.options.awsjsandcsspath%>）
+ <link rel="stylesheet" type="text/css" href="<%= htmlWebpackPlugin.options.awsjsandcsspath%>apps/_bpm.platform/css/model/console.m.dw.design.css"/>
+-->
+    <script>
+        window.settingParam = <#settingParam>;
+        const axiosBaseUrl = "./";
+        const production =  true;
+        const devUserInfo = {};
+    </script>
+
+    
+</head>
+<body style="margin:0;">
+<div id="ds-skeleton">
+    <div id="ds-skeleton-content" class="ds-skeleton-content">
+        <div style="box-sizing: border-box;background: rgb(255, 255, 255); width: 100%; height: 100%;">
+            <div class="ds-skeleton-img">
+                <div style="padding: 0px 15px;">
+                    <div style="align-items: center; height: 16px; margin-top: 10px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;width: 50%;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="app"></div>
+
+<!-- built files will be auto injected -->
+<script>
+    const loadJs = (url, fn = () => {}) => {
+        const script = document.createElement('script');
+        script.type = 'text/javascript';
+        //IE
+        if (script.readyState) {
+            script.onreadystatechange = () => {
+                if (script.readyState == 'loaded' || script.readyState == 'complete') {
+                    script.onreadystatechange = null;
+                    fn();
+                }
+            };
+        } else {
+            //其他浏览器
+            script.onload = () => {
+                fn();
+            };
+        }
+        script.src = url;
+        document.getElementsByTagName('head')[0].appendChild(script);
+    };
+
+    const loadCSS= (url, fn = () => {}) => {
+        const script = document.createElement('link');
+        script.type = 'text/css';
+        script.rel = 'stylesheet';
+        //IE
+        if (script.readyState) {
+            script.onreadystatechange = () => {
+                if (script.readyState == 'loaded' || script.readyState == 'complete') {
+                    script.onreadystatechange = null;
+                    fn();
+                }
+            };
+        } else {
+            //其他浏览器
+            script.onload = () => {
+                fn();
+            };
+        }
+        script.href = url;
+        document.getElementsByTagName('head')[0].appendChild(script);
+    };
+
+    setTimeout(function(){
+        loadCSS("../commons/css/font/iconfont.css");loadCSS("../apps/_bpm.portal/dashboard/mobile/main/assets/asset-style-ce44e1df.css");loadJs("../commons/js/util/Base64.js");import("../apps/_bpm.portal/dashboard/mobile/main/js/entry-index-92a49db7.js");
+    },1)
+  </script>
+</body>
+</html>

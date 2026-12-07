@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 显示注销 = "<I18N#显示注销>";
+			var 隐藏注销 = "<I18N#隐藏注销>";
+			var 分级管理 = "<I18N#分级管理>";
+			var 关闭 = "<I18N#关闭>";
+			var 部门 = "<I18N#部门>";
+			var 确定 = "<I18N#确定>";
+			var 取消 = "<I18N#取消>";
+			var 选择角色 = "<I18N#选择角色>";
+			var 查看流程引用情况 = "<I18N#查看流程引用情况>";
+			var 查看角色引用情况 = "<I18N#查看角色引用情况>";
+			var 名称 = "<I18N#名称>";
+			var 操作 = "<I18N#操作>";
+			var 排序 = "<I18N#排序>";
+			var 唯一标识 = "<I18N#唯一标识>";
+			var 扩展信息 = "<I18N#扩展信息>";
+			var 是否有子级 = "<I18N#是否有子级>";
+			var 已冻结 = "<I18N#已冻结>";
+			var 已注销 = "<I18N#已注销>";
+			var 数据已刷新 = "<I18N#数据已刷新>";
+			var 新建人员 = "<I18N#新建人员>";
+			var 新建部门 = "<I18N#新建部门>";
+			var 批量新建部门 = "<I18N#批量新建部门>";
+			var 批量新建人员 = "<I18N#批量新建人员>";
+			var 未定义的Socket命令 = "<I18N#未定义的Socket命令>";
+			var 确认注销当前所选记录吗所选记录注销后系统保留全部有关数据但所选帐户将不能再登录系统所选部门将不在前台显示 = "<I18N#确认注销当前所选记录吗所选记录注销后系统保留全部有关数据但所选帐户将不能再登录系统所选部门将不在前台显示>";
+			var 确认注销当前帐户吗该帐户注销后系统保留全部有关数据但该帐户将不能再登录系统 = "<I18N#确认注销当前帐户吗该帐户注销后系统保留全部有关数据但该帐户将不能再登录系统>";
+			var 确认注销当前部门吗该部门注销后系统保留全部有关数据但该部门将不在前台显示 = "<I18N#确认注销当前部门吗该部门注销后系统保留全部有关数据但该部门将不在前台显示>";
+			var 提示 = "<I18N#提示>";
+			var 所选择用户中包含的超级管理员帐户超级管理员帐户不能被注销 = "<I18N#所选择用户中包含的超级管理员帐户超级管理员帐户不能被注销>";
+			var 请选择要注销的记录 = "<I18N#请选择要注销的记录>";
+			var 确认激活当前所选记录吗该帐户激活后将可重新正常登录系统该部门激活后将可重新在前台展示 = "<I18N#确认激活当前所选记录吗该帐户激活后将可重新正常登录系统该部门激活后将可重新在前台展示>";
+			var 确认激活当前帐户吗该帐户激活后将可重新正常登录系统 = "<I18N#确认激活当前帐户吗该帐户激活后将可重新正常登录系统>";
+			var 确认激活当前部门吗该部门激活后将可重新在前台展示 = "<I18N#确认激活当前部门吗该部门激活后将可重新在前台展示>";
+			var 请选择要激活的记录 = "<I18N#请选择要激活的记录>";
+			var 请只选择人员信息 = "<I18N#请只选择人员信息>";
+			var 人员移动向导 = "<I18N#人员移动向导>";
+			var 请选择要移动的记录 = "<I18N#请选择要移动的记录>";
+			var 存在子部门不能进行合并请重新选择 = "<I18N#存在子部门不能进行合并请重新选择>";
+			var 请只选择部门 = "<I18N#请只选择部门>";
+			var 部门合并向导 = "<I18N#部门合并向导>";
+			var 请选择要合并的记录 = "<I18N#请选择要合并的记录>";
+			var 没有可被移动的记录 = "<I18N#没有可被移动的记录>";
+			var 部门移动向导 = "<I18N#部门移动向导>";
+			var 下已存在子部门不允许删除 = "<I18N#下已存在子部门不允许删除>";
+			var 下已存在人员不允许删除 = "<I18N#下已存在人员不允许删除>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 正在删除 = "<I18N#正在删除>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 确定要解锁选定账户吗 = "<I18N#确定要解锁选定账户吗>";
+			var 正在解锁 = "<I18N#正在解锁>";
+			var 顺序 = "<I18N#顺序>";
+			var 二级管理员 = "<I18N#二级管理员>";
+			var 添加 = "<I18N#添加>";
+		</script>
+<title><I18N#部门列表></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript">
+var sessionId = "<#sessionId>";
+var departmentFullId = "<#departmentFullId>";
+var disableDeptBtn = <#disableDeptBtn>;
+var disableUserBtn = <#disableUserBtn>;
+var isCurrentComMaster = <#isCurrentComMaster>;
+	var is3PAuditor = <#is3PAuditor>;
+var resourceType = '<#resourceType>';
+var isSuperMaster = '<#isSuperMaster>';
+	var orgIdentityManagedByThird = <#orgIdentityManagedByThird>;
+</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.dept.list.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.batchaddac.js"></script>
+<style type="text/css">
+.i-job-title {
+    overflow: hidden;
+    zoom: 1;
+    padding: 5px 3px 4px 5px;
+    line-height: 15px;
+    padding: 5px 6px;
+    font-size: 12px;
+    background-color: #F8F8F8;
+    position: relative;
+}
+
+A:hover {
+    color: #53709A;
+    text-decoration: underline;
+}
+.awsui-toolbar{
+	box-shadow:none !important;
+	border-bottom:0px !important;
+	height: 36px !important;
+    padding-top: 10px !important;
+    padding-bottom:0px !important;
+}
+div.aws-grid{
+  box-shadow:none !important;
+}
+.awsui-toolbar>a{
+  margin-left:10px;
+}
+.awsui-menu li{
+  height:33px;
+  line-height:33px !important;
+}
+.switchery{
+  position:absolute;
+  right:20px;
+}
+.user-item{
+	display: inline-block;
+	margin-right: 5px !important;
+}
+.refreshbtn{
+	display: inline-block;
+	font-size: 16px;
+	cursor: pointer;
+	color: #333333;
+	width: 34px;
+	height: 26px;
+	line-height: 26px;
+	border: 1px solid #e8e8e8;
+	margin: 0px 5px 0px 0px;
+	text-align: center;
+	border-radius: 2px;
+	outline: none !important;
+}
+</style>
+
+</head>
+<body class="awsui-layout" style="overflow: hidden;">
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="i-job-title" >
+		<span class="i-job-title-text">
+		<#departmentFullName>
+	</span></div>
+   <div class="awsui-toolbar"  style='width:100%;'>
+       <span class="awsui-iconfont refreshbtn" id="refresh" onClick="refresh();return false;">&#58999;</span>
+       <div class="awsui-btn-group"> <span id="add" onClick="add();return false;" type='button' class='awsui-btn awsui-btn-blue' style='display:<#addButtonDisplay>;margin-right:0px;padding:0px 14px'><i class='awsui-iconfont' style='font-size:12px;'>&#xe623;</i>&nbsp;&nbsp;<I18N#新建></span>
+	   <#disabledUserBtn>
+	   <#deleteBtn>
+	   </div>
+	   <div class="awsui-btn-group" style="display: none">
+		   <#selectBtn></div>
+		   <#unfreezeUserBtn>
+	   <span id="saveIndex" onClick="saveOrgIndex();return false;" type='button' class='awsui-btn awsui-btn-green' style='display:none;margin-right:10px !important;'><I18N#保存></span>
+	   <span id="batchGradeSecurity" onclick="openBatchAc();" type='button' class='awsui-btn' style='display:none;margin-right:10px !important;'><I18N#权限批量重设></span>
+
+	    <input id="ifShowLogOffDept" type="checkbox" class="switch1" style="position: absolute;right: 20px;"/>
+    </div>
+
+	<div id="center"></div>
+	<#sid>
+	<input type="hidden" id="actype"/>
+	<input type=hidden name=cmd value=""/>
+	<input type=hidden name=departmentId id="departmentId" value="<#parentId>"/>
+	<input type=hidden name=roleId id="roleId" value="<#parentRoleId>"/>
+	<input type=hidden name=companyId id="companyId" value="<#companyId>"/>
+	<input type=hidden name=select_company id="select_company" value="<#companyId>"/>
+	<input type=hidden name=select_dept id="select_dept" value="<#parentId>"/>
+	<input type=hidden name=parentId id="parentId" value="<#parentId>"/>
+	<input type=hidden name=boxType id="boxType" value="<#boxType>"/>
+	<input type=hidden name=user_id id="user_id" value=""/>
+	<input type=hidden name=userId id="userId" value="" />
+	<input type=hidden name=isSetSecurity id="isSetSecurity" value="<#isSetSecurity>"/>
+	<input type=hidden name=idList id="idList"  value="<#isSetSecurity>"/>
+	<input type="hidden" id="isSecUser" name="isSecUser" value="<#isSecUser>"/>
+	<input type="hidden" id="isSysUser" name="isSysUser" value="<#isSysUser>"/>
+	<input type="hidden" id="isAuditUser" name="isAuditUser" value="<#isAuditUser>"/>
+</form>
+<div id="AWS_ORG_Operate_Div"></div>
+<div id="new_ac" title="<I18N#管理权限>" style="width:650px;height:400px;display:none;">
+	<div id="content" style="height:320px;padding: 0;" class="dlg-content awsui-ux" >
+		<iframe name="ac_win" id="ac_win"  frameborder=0 style="width:100%;height:100%;"   src=''></iframe>
+	</div>
+</div>
+<div title="" style="width:650px;display:none;" id="new">
+	<div style='height:350px;' class='dlg-content awsui-ux'>
+		<iframe src="" id="AddNewObject" name="AddNewObject" width="100%" height="100%" marginheight="0" marginwidth="0" scrolling="no" frameborder="0"></iframe>
+	</div>
+</div>
+<div id="new_acRole" title="" style="width:510px;height:490px;display:none;">
+	<div id="contentRole" style="height:412px;" class="dlg-content awsui-ux">
+		<iframe name="ac_winRole" id="ac_winRole"  frameborder=0 style="width:100%;height:100%;"   src=''></iframe>
+	</div>
+</div>
+<ul id="contextMenu1" class="awsui-menu"></ul>
+<div id="displayArea" style="display:none;"></div>
+</body>
+</html>

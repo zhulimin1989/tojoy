@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>部门信息</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.v.deptform.js"></script>
+<script type="text/javascript">
+	var isDeptWriteMaster = '<#isDeptWriteMaster>';
+  	$(document).ready(function(){
+  		if(isDeptWriteMaster!='true'){
+  			$(".awsui-toolbar").hide();
+  			$(".awsui-toolbar").next().hide();
+		}
+		if(frmMain.departmentId.value.length==1){
+			$(".awsui-toolbar").css({
+				display:"none"
+			})
+			// 隐藏fix的
+			$(".awsui-toolbar").next().hide();
+		}
+	});
+</script>
+</head>
+<body>
+<form action="./w" method=post id="frmMain" name="frmMain">
+	<div class="awsui-toolbar fixed"  style='position:fixed;'>
+                    <span type="button" class="awsui-btn" id="save" style="display:<#isReadonlyDisplay>" onclick="saveVoDepartment();">保存</span>
+				</div>
+	 <table class="awsui-ux">
+    <tbody><tr><td>     
+        <fieldset>
+            <legend>常规信息</legend>
+					<table class="awsui-ux">
+						<tr  id=rowData1 style="display:">
+							<td colspan="3"><table class="awsui-ux">
+									<tr>
+										<td bgcolor="#FFFFFF" ><table class="awsui-ux">
+												
+												<tr>
+													<td class='awsui-ux-title'>上级部门</td>
+													<td width="85%"><#parentDepartmentId></td>
+												</tr>
+												
+												<tr>
+													<td class='awsui-ux-title'>部门名称</div></td>
+													<td ><span class='required'><#departmentName> </span></td>
+												</tr>
+											
+											</table></td>
+									</tr>
+								</table></td>
+						</tr>
+					</table>
+					   </fieldset>
+    </td></tr>
+    <tr><td>    
+        <fieldset>
+            <legend>标记</legend>
+					<table class="awsui-ux">
+						<tr id=rowData2>
+							<td colspan="3"><table class="awsui-ux">
+									<tr>
+										<td bgcolor="#FFFFFF" ><table class="awsui-ux">
+												<tr>
+													<td class='awsui-ux-title'>部门代码</td>
+													<td ><#departmentNo></td>
+												</tr>
+												<tr>
+													<td class='awsui-ux-title'>扩展属性1</td>
+													<td><#ext1></td>
+												</tr>
+												<tr>
+													<td class='awsui-ux-title'>扩展属性2</td>
+													<td><#ext2></td>
+												</tr>
+												<tr>
+													<td class='awsui-ux-title'>扩展属性3</td>
+													<td><#ext3></td>
+												</tr>
+												<tr>
+													<td class='awsui-ux-title'>扩展属性4</td>
+													<td><#ext4></td>
+												</tr>
+												<tr>
+													<td class='awsui-ux-title'>扩展属性5</td>
+													<td><#ext5></td>
+												</tr>
+											</table></td>
+									</tr>
+								</table>
+								</div>
+							</div>
+								</td>
+						</tr>
+					 </fieldset>
+    </td></tr>
+</tbody></table>
+		<#sid>
+		<input type=hidden name=cmd value="">
+		<input type=hidden name=departmentId value='<#departmentId>'>
+		<input type=hidden name=companyId value='<#companyId>'>
+		<input type=hidden name=parentId>
+		<input type=hidden name=openstyle value='<#openstyle>'>
+		
+</form>
+</body>
+</html>

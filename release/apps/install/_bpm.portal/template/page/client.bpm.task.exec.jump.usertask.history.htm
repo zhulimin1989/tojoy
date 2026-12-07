@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>跳转历史节点</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css"/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		if (parent.$("#isMobile").val() == 'true') {
+			document.write("<script type='text/javascript' src='../commons/plug-in/mui/js/mui.all.min.js'><\/script>");
+			document.write("<link rel='stylesheet' type='text/css' href='../commons/plug-in/mui/css/mui.all.min.css'/>");
+			document.write("<link rel='stylesheet' type='text/css' href='../apps/_bpm.portal/css/client.bpm.form.mobile.common.css'/>");
+			parent.$.mask();
+			parent.$(".window-mask").css("height", screen.height + "px");
+			parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(0);
+		}
+		$(document).ready(function () {
+			document.body.addEventListener('touchmove', function(e){
+				if ($(e.target).is("label")){
+					return true;
+				}
+				e.preventDefault();
+			}, { passive: false });
+			parent.enableAll();
+			if (parent.$("#isMobile").val() != 'true') {
+				$("#mobile-div").remove();
+				parent.$.simpleAlert("close");
+				parent.$.mask();
+				parent.$("#dialog_toolbar_action").show();
+				parent.$("#BTN_Default_Action").text("完成");
+			} else {
+				$("#pc-div").remove();
+				parent.$("#send_nav").show();
+				$("#next-step-button").off("tap").on("tap", function () {
+					send();
+				});
+				// $("#mui-icon-cancel").off("tap").on("tap", function (e) {
+				// 	cancelExecute();
+				// 	e.stopPropagation();
+				// });
+				parent.$.simpleAlert("close");
+				// parent.$.mask();
+				parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(277);
+				var height = screen.height - 277;
+				parent.$(".window-mask").css("height", height + "px");
+			}
+			//自由跳转限制的js
+			if (parent.jumpOpt != null) {
+				var name = parent.$("input[name=commentOption]:checked").val();
+				var ids = parent.jumpOpt[name];
+				if (ids != null) {
+					$("#nextActivityDefId option").each(function () {
+						if (!ids[$(this).attr("value")]) {
+							$(this).attr("remove", "true");
+						}
+					});
+					$("#nextActivityDefId option[remove=true]").remove();
+				}
+			}
+			//搜索任务节点
+			$("input[name='taskSearch']").keyup(function () {
+				var theEvent = window.event || arguments.callee.caller.arguments[0];
+				var code = theEvent.keyCode;
+				if (code == "13") { // keyCode=13是回车键
+					searchTask();
+				}else if (code == 8){
+					if($("input[name='taskSearch']").val().length==0)
+						$('.userTaskModel').show();
+				}
+				theEvent.stopPropagation();
+			});
+		});
+
+		function send() {
+			var userTaskDefId = "";
+			$("input[name='userTaskModel']").each(function () {
+				if (this.checked){
+					userTaskDefId = $(this).attr("id");
+					return false;
+				}
+			});
+			if(userTaskDefId.length == 0){
+				$.simpleAlert("<I18N#请选择一个节点>");
+				return false;
+			}
+			parent.disableAll();
+			disableAll();
+			awsui.MessageBox.confirm('<I18N#提示>', "<I18N#确定要退回到该节点吗>？", function () {
+				awsui.ajax.request({
+					url: "./jd",
+					method: "POST",
+					alert: false,
+					data: {
+						sid: $("#sid").val(),
+						userTaskDefId: userTaskDefId,
+						taskInstId: $("#taskInstId").val(),
+						processInstId: $("#processInstId").val(),
+						cmd: "CLIENT_BPM_TASK_GOTO_HISTORY_SEND"
+					},
+					success: function (r) {
+						if (r.result == "ok") {
+							parent.AWSTaskExec.handleAjaxRequestResult(r);
+						} else {
+							parent.enableAll();
+							enableAll();
+							parent.AWSTaskExec.handleAjaxRequestResult(r);
+						}
+					}
+				});
+			}, function () {
+				parent.enableAll();
+				enableAll();
+			},function(){
+				parent.enableAll();
+				enableAll();
+			});
+			return false;
+		}
+
+		function cancelExecute() {
+			parent.$("#form_nav").show();
+			parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").attr("src", "");
+			parent.$("#send_nav").hide();
+			parent.$.mask("close");
+			// parent.$(".window-mask").css("height", "0px");
+			parent.$("#dialog_toolbar_extend_btn_action_page_frame_mobile").height(0);
+		}
+
+		function searchTask() {
+			var keyWord = $.trim($("input[name='taskSearch']").val());
+			if(keyWord.length>0){
+				$('.userTaskModel').each(function () {
+					var labelVal = $(this).find("label")[0].innerText;
+					if(labelVal.indexOf(keyWord)>-1){
+						$(this).show();
+					}else{
+						$(this).hide();
+					}
+				});
+			}else{
+				$('.userTaskModel').show();
+			}
+		}
+	</script>
+	<style>
+		.mui-icon-span {
+			padding-top: 0px;
+		}
+
+		.mui-icon-div select {
+			padding-right: 25px;
+		}
+		.find {
+			position: relative;
+		}
+		.find input{
+			height: 21px;
+			width: 99%;
+		}
+		#pc-div .userTaskModel{
+			margin-top: 15px;
+			width: 50%;
+			float: left;
+		}
+		#pc-div .userTaskModel .awsui-radio-label{
+			overflow: hidden;
+			display: inline-block;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		#pc-div .userTaskModel .awsui-radio-label{
+			max-width: 283px;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method="post" name="frmMain" id="frmMain">
+	<div id='mobile-div'>
+		<div class="mui-content" id='sendDiv'>
+			<div style='float:right;' align='right'><span id="mui-icon-cancel" class="mui-icon mui-icon-cancel" onclick="cancelExecute();return false;"></span></div>
+			<div class="mui-content-padded" style='margin:0px 12px'>
+				<div class="mui-input-row" style='padding-top:10px;margin-bottom: 10px;'>
+					<div style='float:left;'>
+						<I18N#退回到>
+					</div>
+				</div>
+				<div class="find" style="">
+					<input name="taskSearch" style="width: 100%;position: relative;border: 1px solid #d5d5d5;padding: 0px 20px 0px 5px;height: 29px;" type="text" placeholder="<I18N#请输入关键字>">
+					<span onclick="searchTask();return false;" class="awsui-buttonedit-search" style="position:absolute;right: 5px;top:-3px "></span>
+				</div>
+				<div class="mui-input-row content" style='line-height:40px;height:111px;overflow:hidden;overflow-y:auto;width:100%;margin-top:16px;'>
+					<!--<span style="position: fixed;top: 114px;"><I18N#跳转到></span>-->
+					<div class="mui-icon-div">
+						<#taskSelect>
+							<!--<span class="mui-icon-span"><span class="mui-icon mui-icon-select"></span></span>-->
+					</div>
+				</div>
+				<div class="mui-input-row mui-nav-padding" style='padding:21px 0px 12px 0px;'>
+					<div class='mui-tab-item' style='padding-right:0px;'>
+						<button type="button" id='next-step-button' class="mui-btn-primary mui-btn-execute mobile-button">完成</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id='pc-div'>
+		<div class="awsui-toolbar">
+			<span class="toolbarText" style="font-size: 18px;"><I18N#退回到></span>
+		</div>
+		<table class="awsui-ux">
+			<tr id="humanPerformerTR">
+				<td class="awsui-ux-content">
+					<div class="find" style="<#isDisplayFind>">
+						<input name="taskSearch" type="text" placeholder="<I18N#请输入关键字>">
+						<span onclick="searchTask();return false;" class="awsui-buttonedit-search" style="right: 0px;cursor: pointer"></span>
+					</div>
+					<#taskSelect>
+					</td>
+			</tr>
+		</table>
+	</div>
+	<input type="hidden" id="sid" name="sid" value='<#sid>'>
+	<input type="hidden" id="cmd" name="cmd">
+	<input type="hidden" id="processInstId" name="processInstId" value='<#processInstId>'>
+	<input type="hidden" id="taskInstId" name="taskInstId" value='<#taskInstId>'>
+</form>
+</body>
+</html>

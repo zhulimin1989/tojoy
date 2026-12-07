@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>[#title]</title>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+		<!--公共的js和css start-->
+		[#AWSImport]
+		
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+		<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/css/theme/theme.css' name='themeCss'/>
+	</head>
+	<body>
+		[#AWSImportJS]
+		[#AWSUIImport]
+		<form action="./w" method="post" name="frmMain" id="frmMain">
+			<!-- 这个toolbar全局使用 -->
+			<div id="AWSRowPageToolbar" class="awsui-toolbar aws-form-toolbar" style="width:100%;" style="display: [#isShow]">
+				[#ToolBar]
+			</div>
+			<!-- 这个toolbar仅在字段子表中的明细动作中使用，以便和上面的toolbar更方面的区分开，方便代码判断 
+				<div id="AWSRowPageBackToolbar" class="awsui-toolbar" style="display: [#isBackShow]">
+				<span id="FORM_S_BTN_BACK" name="FORM_S_BTN_BACK" class="button green align-right disabled" onclick="AWSCommonGrid.back(true);return false;">返回</span>
+			</div>
+			-->
+			
+			<div id="FormGridRowPage" style="overflow: auto;">
+				<table id="GridPageTitle" class="awsui-ux" style="display: [#isShow]">
+					<tr>
+						<td align="center" style="font-size: 20px;font-family: 黑体,Arial, Helvetica, sans-serif; color: #000099;">[#title]</td>
+					</tr>
+				</table>
+				
+				<div id='aws-form-container' class='aws-form-ux-container' border='0'>
+					<table id='aws-form-maintable' class='awsui-ux aws-form-ux-maintable' style='table-layout: fixed;' border='0' cellspacing='0' cellpadding='0' align='center'>
+						<!--每个模板必须含有 aws-form-titlebg 和 title样式 否则无法应用配色风格-->
+						<tbody>
+							<tr id='aws-form-formcontent' class='aws-form-ux-formcontent'>
+								<td>
+									[#list]
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				[#Actionsoft]
+			</div>
+		</form>
+		<!--用于下载文件的iframe-->
+		<iframe id="downfileFrame" name="downfileFrame" style='display:none' width=0 height=0></iframe>
+	</body>
+</html>

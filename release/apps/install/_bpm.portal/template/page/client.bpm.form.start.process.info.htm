@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width" />
+	<title><#title></title>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript">
+		jQuery(document).ready(function() {
+			//如果父页面的返回方法可用，显示页面返回按钮
+			if ((parent.parent.WorkbenchContentEvent || parent.parent.WorklistContentEvent) && parent.parent.viewType == null) {
+				$("#FormReturnZone").show();
+				$("#returnButton").attr("onclick", "parent.parent.WorklistContentEvent.contentEvent.returnTaskListPage();");
+			} else if(parent.newWorkListPageClose){
+				$("#FormReturnZone").show();
+				$("#returnButton").attr("onclick", "parent.newWorkListPageClose();");
+			} else {
+				$("#FormReturnZone").hide();
+			}
+			try {
+				//如果是单记录布局
+				var frame = parent;
+				if (frame.isSingleRecord == null) {
+					frame = window.isSingleRecord == null ? opener : window;
+				}
+				if (frame.isSingleRecord) {
+					$("#FormReturnZone").hide();
+				} else {
+					if (frame.$grid != null) {
+						$("#FormReturnZone").hide();
+					}
+				}
+			} catch(e) {
+			}
+		});
+	</script>
+</head>
+
+<body style="overflow: hidden;">
+	<div id="FormReturnZone" style="position: absolute; left:15px; line-height: 33px; vertical-align: middle;">
+		<span id="returnButton" class="button" style="">
+			<span style="width: 16px;height: 16px;margin-right: -3px;margin-top: -3px;padding-right:5px; display: inline-block;vertical-align: middle;background: url(../commons/img/back.png) no-repeat !important;"></span>返回
+		</span>
+	</div>
+	<br/>
+	<br/>
+	<br/>
+	<div class="awsui-message-page">
+		<div class="content">
+			<!--messageType格式，任务其一-->
+			<!--图片形式：<span class="icon"><img src="../commons/js/jquery/themes/default/ui/images/messagePage/info.png"></span>-->
+			<!--属性形式：<span class="icon" message-type="ok"></span>-->
+			<span class="icon" message-type="<#icon>"></span>
+			<span class="title" style=""><#title></span>
+			<span class="description" style=""><#msg></span>
+		</div>
+	</div>
+</body>
+
+</html>

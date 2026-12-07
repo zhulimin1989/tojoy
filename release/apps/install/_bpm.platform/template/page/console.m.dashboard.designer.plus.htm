@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        #ds-skeleton {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10000;
+            background-color: #f0f4f7;
+        }
+
+        .ds-skeleton-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            background-color: #ffffff;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+
+        #skeleton-header {
+            width: 100%;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+        }
+
+        .ds-skeleton-img {
+            border-radius: 2px;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-origin: content-box;
+            background-size: contain;
+            box-shadow: 0 2px 6px 0 #e0e0e0;
+        }
+
+        .ds-skeleton-item {
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(90deg, #f0f2f5 25%, #e6e8eb 37%, #f0f2f5 63%);
+            background-size: 400% 100%;
+            border-radius: 2px;
+            display: inline-block;
+            animation: skeleton-loading 1.4s ease infinite;
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0 50%;
+            }
+        }
+        .ds-skeleton-noData{
+            font-family: Avenir, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            height: calc(100% - 40px);
+        }
+        .content-noData {
+            font-size: 20px;
+            color: #CCC;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+    <script>
+        if (window.navigator.userAgent.indexOf('MSIE') > -1 || window.navigator.userAgent.indexOf('Trident') > -1) {
+            window.location.replace("../not_support_vue.htm");
+        }
+    </script>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="../apps/_bpm.platform/dashboard-plus/main/favicon.ico"/>
+    <title></title>
+    <!--
+    其它的js或css引用方式示例（<%= htmlWebpackPlugin.options.awsjsandcsspath%>）
+    <link rel="stylesheet" type="text/css" href="<%= htmlWebpackPlugin.options.awsjsandcsspath%>apps/_bpm.platform/css/model/console.m.dw.design.css"/>
+  -->
+    <script>
+        window.settingParam = <#settingParam>;
+        window.axiosBaseUrl = "./";
+        window.production =  true;
+        window.devUserInfo = {};
+    </script>
+    
+</head>
+<body style="margin:0;">
+<div id="ds-skeleton">
+    <div id="skeleton-header">
+        <div style="width:153px;height:100%;padding-left:32px;display:flex;align-items: center">
+            <div class="ds-skeleton-item" style="width: 80%;height:25px"></div>
+        </div>
+        <div style="flex: 1;height:100%;display: flex;align-items: center">
+            <div class="ds-skeleton-item" style="width: 10%;height:25px"></div>
+        </div>
+        <div style="width:30%;height:100%;display:flex;align-items: center;justify-content: space-around">
+            <div class="ds-skeleton-item" style="width: 10%;height:25px"></div>
+            <div class="ds-skeleton-item" style="width: 20%;height:25px"></div>
+            <div class="ds-skeleton-item" style="width: 10%;height:25px"></div>
+            <div class="ds-skeleton-item" style="width: 10%;height:25px"></div>
+            <div class="ds-skeleton-item" style="width: 10%;height:25px"></div>
+        </div>
+    </div>
+    <div id="ds-skeleton-content" class="ds-skeleton-content">
+        <div style="box-sizing: border-box;padding: 10px 10px 0;background: rgb(255, 255, 255); width: 100%; height: 120px;">
+            <div class="ds-skeleton-img">
+                <div style="padding: 0px 15px;">
+                    <div style="align-items: center; height: 16px; margin-top: 10px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                    <div style="align-items: center; height: 16px; margin-top: 20px;">
+                        <div class="ds-skeleton-item"
+                             style="height: 16px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="box-sizing: border-box;padding: 10px 0 10px 10px ;height:350px;width:25%;">
+            <div class="ds-skeleton-img"
+                 style="background-image: url('../commons/img/skeleton/pie.png')"></div>
+        </div>
+        <div style="box-sizing: border-box;padding:10px;height:350px;width:50%;">
+            <div class="ds-skeleton-img"
+                 style="background-image: url('../commons/img/skeleton/line.png')"></div>
+        </div>
+        <div style="box-sizing: border-box;padding: 10px 10px 10px 0;height:350px;width:25%;">
+            <div class="ds-skeleton-img"
+                 style="background-image: url('../commons/img/skeleton/gauge.png')"></div>
+        </div>
+    </div>
+    <div id="ds-skeleton-content-noData" class="ds-skeleton-noData">
+        <div id="designer-noData" class="content-noData">
+            <span>暂无组件信息，从左上角添加组件设计仪表盘</span>
+        </div>
+        <div id="exec-noData" class="content-noData">
+            <span>暂无数据</span>
+        </div>
+    </div>
+</div>
+<div id="app"></div>
+<script type="application/javascript">
+    let skeletonNode = document.getElementById('ds-skeleton')
+    skeletonNode.style.display = 'block'
+    //运行时刻
+    if (settingParam.Env !== 'development') {
+        let treeNode = document.getElementById('skeleton-header')
+        treeNode.style.display = 'none'
+        if (settingParam.pcLayouts && settingParam.pcLayouts.length > 0) {
+            let contentNoData = document.getElementById('ds-skeleton-content-noData');
+            contentNoData.style.display = 'none';
+        } else {
+            let content = document.getElementById('ds-skeleton-content');
+            content.style.display = 'none';
+            let designerNoData = document.getElementById('designer-noData');
+            designerNoData.style.display = 'none';
+        }
+    }else{
+        //设计时刻
+        if (settingParam.pcLayouts && settingParam.pcLayouts.length > 0) {
+            let contentNoData = document.getElementById('ds-skeleton-content-noData');
+            contentNoData.style.display = 'none';
+        } else {
+            let content = document.getElementById('ds-skeleton-content');
+            content.style.display = 'none';
+            let execNoData = document.getElementById('exec-noData');
+            execNoData.style.display = 'none';
+        }
+    }
+</script>
+
+<!-- built files will be auto injected -->
+
+    <link type='text/css' rel='stylesheet' href='../commons/css/font/iconfont.css'/>
+<script type='text/javascript' src='../commons/awsui/js/icon.array.js'></script>
+<script type='text/javascript' src='../commons/js/util/Base64.js'></script>
+<script type='text/javascript' src='../apps/_bpm.platform/dashboard-plus/const/codeHelpConst.js'></script>
+  <script type="module" crossorigin src="../apps/_bpm.platform/dashboard-plus/main/js/entry-index-f0f358aa.js"></script>
+  <link rel="stylesheet" href="../apps/_bpm.platform/dashboard-plus/main/assets/style.css">
+
+</body>
+</html>

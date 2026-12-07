@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var formulaLabelMap = parent.formulaLabelMap;
+		var boExpressKeywords = parent.boExpressKeywords;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<!--<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>-->
+	<link type='text/css' rel='stylesheet' href="../commons/css/awsui.css">
+	<!--属性页公共样式-->
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+		var 数字 =  "<I18N#数字>";
+	</script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.design.userTask.prop.extendAttr.js'></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js'></script>
+	<script type="text/javascript">
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 不是数值类型 = "<I18N#不是数值类型>";
+		var 天数必须为之间的数值 = "<I18N#天数必须为之间的数值>";
+		var 小时必须为之间的数值 = "<I18N#小时必须为之间的数值>";
+		var 分钟必须为之间的数值 = "<I18N#分钟必须为之间的数值>";
+		var 秒必须为之间的数值 = "<I18N#秒必须为之间的数值>";
+		var 毫秒必须为之间的数值 = "<I18N#毫秒必须为之间的数值>";
+		var AC授权 = "<I18N#AC授权>";
+		var 添加 = "<I18N#添加>";
+		var Java类名 = "<I18N#Java类名>";
+		var 不允许包含 = "<I18N#不允许包含>";
+		var 等字符 = "<I18N#等字符>";
+		var 此事件类型已经被注册 = "<I18N#此事件类型已经被注册>";
+		var 提示 = "<I18N#提示>";
+		var 确定要删除吗 = "<I18N#确定要删除吗>";
+		var 授权 = "<I18N#授权>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 关闭 = "<I18N#关闭>";
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.process.properties.js"></script>
+	<script type="text/javascript">
+		var 提示 = "<I18N#提示>";
+		var 确定要删除吗 = "<I18N#确定要删除吗>";
+		var 授权 = "<I18N#授权>";
+		var 确定 = "<I18N#确定>";
+		var 取消 = "<I18N#取消>";
+		var 关闭 = "<I18N#关闭>";
+		var 变量名称 = "<I18N#变量名称>";
+		var 不以 = "<I18N#不以>";
+		var 开头 = "<I18N#开头>";
+		var 不允许包含空格 = "<I18N#不允许包含空格>";
+		var 已经存在如果需要修改请先删除后再添加 = "<I18N#已经存在如果需要修改请先删除后再添加>";
+		var 信号名称 = "<I18N#信号名称>";
+		var 消息名称 = "<I18N#消息名称>";
+	</script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.process.support.js"></script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+	<!--公共插件-->
+	<script type="text/javascript">
+		var 取消关注 = "<I18N#取消关注>";
+		var 关注中 = "<I18N#关注中>";
+		var 暂时无法处理您的请求请稍候重试 = "<I18N#暂时无法处理您的请求请稍候重试。>";
+		var 模型受管操作被拒绝 = "<I18N#模型受管操作被拒绝>";
+		var 检测用户时 = "<I18N#检测用户时>";
+		var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+		var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+		var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+		var 暂时无法处理请求请稍候重试 = "<I18N#暂时无法处理请求请稍候重试>";
+	</script>
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/scripts/util.js'></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+	<title><I18N#流程模型></title>
+	<script type="text/javascript">
+		var modelManager = <#modelManager>;
+		var modelRoleManager = <#modelRoleManager>;
+		var processLevelType = "<#processLevelType>";
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		if(isReadOnlyAppAuth){
+			document.write('<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.model.detail.readonly.js"><\/script>');
+		}
+		var isSecurityLayer = <#isSecurityLayer>;
+		$(document).ready(function () {
+			if(isReadOnlyAppAuth){
+				$(".delButton").remove();
+			}
+			new LiveSearch('processAdministrator', $('#sid').value);
+			var sid = frmMain.sid.value;
+			// $('#defaultInstanceTitle').atFormula({
+			// 	sid: sid
+			// });
+			$('#defaultInstanceTitle').css('width', '100%');
+			$('#defaultInstanceTitle').parent("div").css('width', '90%');
+			var url = './w';
+			//var data = '<#extendParamJson>';
+			//var html = '<form action="' + url + '" method="post" target="_self" id="postData_form">' + '<input id="sid" name="sid" type="hidden" value="' + $('sid').value + '"/>' + '<input id="cmd" name="cmd" type="hidden" value="CONSOLE_M_PROCESS_DESIGNER_PROPERTIES_PAGE"/>' + '<input id="propertyType" name="propertyType" type="hidden" value="<#propertyTypeStart>"/>' + '<input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>' + '<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>' + '<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>' + '<input id="extendParamJson" name="extendParamJson" type="hidden" value=\'' + data + '\'/>' + '</form>';
+
+			//初始化tab
+			var tabs = $("li[name=toolbartab]");
+			tabs.bind("click", function () {
+				var toolbarId = $(this).attr("toolbarId");
+				if (toolbarId == 'toolbar-startup') {
+					var url = './w?sid=' + frmMain.sid.value + '&cmd=CONSOLE_M_COMMON_SECURITYGROUP_OPEN&permissionType=process&id=<#processDefId>';
+					$("#startupFrame").attr("src", url);
+				}
+				tabs.attr("class", "tab-normal").removeAttr("active");
+				$(this).attr({
+					"class": "tab-active",
+					"active": "true"
+				});
+				$(".toolbar-items-container").hide();
+				$("#" + toolbarId).show();
+			});
+
+			//初始化checkbox
+			if ('<#isQuickStart>' == 'true') {
+				$("#isQuickStart").check("option", "checked", true);
+			}
+			if ('<#isSecurityLayer>' == 'true') {
+				// $("#isSecurityLayer").check("option", "checked", true);
+			}
+			if ('<#isMobileStart>' == 'true') {
+				$("#isMobileStart").check("option", "checked", true);
+			}
+			if ('<#isWorklistPopMini>' == 'true') {
+				$("#isWorklistPopMini").check("option", "checked", true);
+			}
+			if ('<#isDraftRemove>' == 'true') {
+				$("#isDraftRemove").check("option", "checked", true);
+			}
+			//初始化select
+			$('#accessSecurityType option').each(function (index, element) {
+				if (element.value == '<#accessSecurityType>') {
+					element.selected = 'selected';
+				}
+			});
+			//初始化ac按钮
+			if ('<#isProcessSaved>' == 'true') {
+				$('#greenBallImg').show();
+			} else if ('<#isProcessSaved>' == 'false') {
+				$('#grayBallImg').show();
+			}
+			//主动触发
+			$("input[name='isQuickStart']").trigger('onclick');
+			$("#accessSecurityType").trigger('onchange');
+			var heigthdoc = $(document).height();
+			heigthdoc -= 35;
+			heigthdoc = heigthdoc > 486 ? 486 : heigthdoc;
+			$("#toolbar-area").height(heigthdoc);
+		});
+
+		function changeMouseStyle(obj) {
+			obj.style.cursor = 'default'
+		}
+	</script>
+	<style>
+		.rightDiv{
+			top: 2px !important;
+		}
+		.CodeMirror-lines{
+			padding: 5px 0px !important;
+		}
+		.CodeMirror pre.CodeMirror-line,.pre {
+			line-height: 15px !important;
+		}
+		.formula_panel{
+			display: inline-table;
+			width: 100%;
+		}
+	</style>
+</head>
+<body scroll="no" style="overflow: hidden;">
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+	<tr>
+		<td>
+			<div id="toolbar-tab" class="toolbar-tab-box">
+				<ul class="toolbar-tabs">
+					<li name="toolbartab" toolbarId="toolbar-start" class="tab-normal" style="display:none;">
+						<I18N#常规设置>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-dataview" class="tab-active"  active="true">
+						<I18N#数据触发器>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-view" class="tab-normal">
+						<I18N#事件触发器>
+					</li>
+					<li name="toolbartab" toolbarId="toolbar-data" class="tab-normal">
+						<I18N#数据方案变量>
+					</li>
+				</ul>
+			</div>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<div id="toolbar-area" style="width:99%;background:#FFFFFF; overflow:auto;">
+				<div id="toolbar-start" class="toolbar-items-container" style="overflow: auto; display:none;">
+					<form id="frmMain" name="frmMain" action="./w">
+						<fieldset class="fieldset">
+							<legend class="legend">
+								<I18N#基本信息>
+							</legend>
+							<table width="100%" border="0" cellpadding="2">
+								<colgroup>
+									<col width="20%"/>
+									<col width="30%"/>
+									<col width="20%"/>
+									<col width="30%"/>
+								</colgroup>
+								<tr>
+									<td align="left" height="26"><label for="processName"><I18N#名称></label></td>
+									<td><span class="required">
+                                            <input name="processName" style="width: 180px;" type="text" id="processName" class='txt' value="<#processName>">
+                                        </span></td>
+									<!--
+									</td>
+									<td align="left" width="12%"><label for="processAdministrator"><I18N#流程管理员></label></td>
+									<td width="21%"><span class="required">
+										<input name="processAdministrator" type="text" id="processAdministrator"  value="<#processAdministrator>" class='txt'>
+										<input type='text' name='master'  id='master' class ='awsui-textbox' value='<#processAdministrator>'>
+									</span></td>-->
+									<td align="left"><I18N#模型分类></td>
+									<td>
+										<select style="height:22px;min-height: 22px;width:199px" class="awsui-select" name="categoryName" id="categoryName">
+											<#categoryName>
+										</select>
+									</td>
+								</tr>
+								<tr>
+									<td align="left"><label for="categoryName"><I18N#流程管理员></label></td>
+									<td colspan="3">
+                                        	<span class="required">
+                                        		<span id="createUserText" title="<I18N#创建者>"><#createUser></span>
+                                        		<input name="processAdministratorTeam" title="<I18N#多个账户名称用空格隔开>" type="text" id="processAdministratorTeam" value="<#processAdministratorTeam>" class='txt'>
+										<br>
+	                                            <input name="processAdministratorRole" type="text" id="processAdministratorRole" value="<#processAdministratorRole>">
+	                                    <input name="processAdministrator" type="hidden" id="processAdministrator" value="<#processAdministrator>">
+									</span>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<label for="taskOpenType"><I18N#任务打开方式></label>
+									</td>
+									<td colspan="3">
+										<select name="taskOpenType" class="awsui-select" id="taskOpenType" style="width:597px">
+											<#taskOpenTypeList>
+										</select>
+									</td>
+								</tr>
+							</table>
+						</fieldset>
+						<!--
+						<fieldset class="fieldset">
+							<legend class="legend">
+								<I18N#视图配置>
+							</legend>
+							<table id="instanceSettingTable" width="100%" border="0"  cellpadding="2">
+								<tr>
+									<td width="10%" align="left"  height="26"><label for="isDraftRemove"><I18N#允许作废></label></td>
+									<td width="22%">
+									<input type="checkbox" class="awsui-checkbox"  name="isDraftRemove" id="isDraftRemove">
+									</td>
+									<!--
+									<td width="12%" align="left"><label for="isWorklistPopMini"><I18N#显示迷你窗口></label></td>
+									<td width="21%" >
+									<input type="checkbox" class="awsui-checkbox" name="isWorklistPopMini" id="isWorklistPopMini">
+									</td>
+									-->
+						<!--
+									<td width="12%" align="left"></td>
+									<td width="21%" ></td>
+									<td align="left" width="12%"></td>
+									<td width="21%"></td>
+								</tr>
+							</table>
+						</fieldset>
+						-->
+						<fieldset class="fieldset">
+							<legend class="legend">
+								<I18N#访问控制>
+							</legend>
+							<table width="100%" border="0" cellpadding="2">
+								<colgroup>
+									<col width="20%"/>
+									<col width="30%"/>
+									<col width="20%"/>
+									<col width="30%"/>
+								</colgroup>
+								<tr height="26">
+									<td align="left"><I18N#保密级别></td>
+									<td>
+										<input type="checkbox" name="isSecurityLayer" id="isSecurityLayer">
+									</td>
+									<td align="left"><I18N#数据访问策略></td>
+									<td>
+										<select style="width:198px;" class="awsui-select" name="accessSecurityType" id="accessSecurityType" onChange="accessSecurityTypeChangeListener(this)">
+											<option value="0"><I18N#常规></option>
+											<option value="1"><I18N#参与者可访问></option>
+										</select>
+										<font id="accessSecurityTypeACFont">
+											<a id="greenBallHref" onclick="openAc(frmMain1,'<#processDefId>','platform.process'); return false;" href="#"> <span id="greenBallImg"  class="awsui-font" style="color:green;display:none" title="<I18N#可授予访问权限>">&#58933;</span></a>
+											<a id="grayBallHref" onClick="window.alert('<I18N#流程未保存>,<I18N#不能授予访问权限>');return false;" href="#"><span id="grayBallImg" class="awsui-font" style="color:gray;display:none" title="<I18N#流程未保存>,<I18N#不能授予访问权限>" >&#58933;</span></a>
+											<a id="yellowBallHref" onclick="openAc(frmMain1,'<#processDefId>','platform.process'); return false;" href="#"> <span id="yellowBallImg"  class="awsui-font" border="0" style="color:yellow;display:none" title="<I18N#已授予访问权限>">&#58933;</span></a>
+										</font></td>
+								</tr>
+							</table>
+						</fieldset>
+						<!--
+						<fieldset>
+							<legend>
+								<I18N#启动选项>
+							</legend>
+							<table width="100%" border="0" cellpadding="1">
+								<tr height="35px">
+									<!--
+									<td align="left" width="10%"><label for="isMobileStart"><I18N#允许手机启动></label></td>
+									<td width="21%">
+									<input  type="checkbox"  class="awsui-radio" name="isMobileStart" id="isMobileStart">
+									</td>--><!--
+                                        <td align="left" width="12%"><label for="isQuickStart"><I18N#启动时默认标题></label></td>
+                                        <td width="5%" valign="middle" >
+                                        <input type="checkbox" class="awsui-radio" name="isQuickStart" id="isQuickStart">
+                                        </td>
+                                        <td width="82%" valign="middle" >
+                                            <span id="defaultInstanceTitleInputTD"><input class='txt' title="<I18N#启动默认标题不能超过200个字符>" maxlength="200"  name="defaultInstanceTitle" type="text" id="defaultInstanceTitle" value="<#defaultInstanceTitle>" placeholder="<I18N#请设置默认标题>"></span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </fieldset>
+                            -->
+						<#sid>
+						<input name="extendProperty" type="hidden" id="extendProperty">
+						<input name="processType" type="hidden" id="processType" value="<#processType>">
+						<input name="isClosed" type="hidden" id="isClosed" value="<#isClosed>">
+						<input name="isExecutable" type="hidden" id="isExecutable" value="<#isExecutable>">
+						<input name="isDataShare" type="hidden" id="isDataShare" value="<#isDataShare>">
+						<input name="createTime" type="hidden" id="createTime" value="<#createTime>">
+						<input name="createUser" type="hidden" id="createUser" value="<#createUser>">
+						<input name="versionStatus" type="hidden" id="versionStatus" value="<#versionStatus>">
+						<input name="processGroupName" type="hidden" id="processGroupName" value="<#processGroupName>">
+						<input name="timeDuration" type="hidden" id="duration" value="<#timeDuration>">
+						<input name="wariningTimeDuration" type="hidden" id="durationWarning" value="<#wariningTimeDuration>">
+						<input name="timeDurationText" type="hidden" id="timeDurationText" value="<#timeDurationText>">
+						<input name="wariningTimeDurationText" type="hidden" id="wariningTimeDurationText" value="<#wariningTimeDurationText>">
+						<input name="engineType" type="hidden" id="engineType" value="<#engineType>">
+						<input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+						<input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+						<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+						<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+						<input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+						<input id="isDW" name="isDW" type="hidden" value="true"/>
+						<!--触发器hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="executionListeners" name="executionListeners" value="" type="hidden"/>
+						<!--流程变量hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="processVars" name="processVars" value="[]" type="hidden"/>
+
+						<!--触发器hidden,当保存的时候统一计算出json放入此hidden,一同基本属性发送到设计器-->
+						<input id="dataTrigger" name="dataTrigger" value="" type="hidden" />
+					</form><I18N#用主标题>
+				</div>
+				<div id="toolbar-dataview" class="toolbar-items-container" style="overflow: auto;">
+					<#dataTriggerEventHtml>
+				</div>
+				<div id="toolbar-view" class="toolbar-items-container" style=" overflow:auto; display:none;">
+					<form action="./w" method="post" name="frmMain2" id="frmMain2">
+						<!--事件触发器页面改版 20190927 start-->
+						<div class="console-content view-tab">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+									<span class="console-type">
+										<I18N#事件类型>
+									</span>
+									<span class="awsui-input-wrapper">
+										<select id="rtType" name='rtType' style="width: 100%;"><#rtType></select>
+									</span>
+								</div>
+							</div>
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-top: 10px;margin-right:20px;">
+									<span class="console-type">
+										Java<I18N#类名>
+									</span>
+									<span style="width:2px;"></span>
+									<span class="required"><select id="className" name='className' style="width: 100%;" ></select></span>
+								</div>
+							</div>
+						</div>
+						<div class="readonlyHide" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="validateRT('frmMain2');return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table  id="rtListTable" style="border-collapse:separate; border-spacing:0px;" cellspacing="0" cellpadding="0" width="100%">
+								<tr>
+									<td>
+										<#classInfo>
+									</td>
+								</tr>
+							</table>
+						</div>
+
+						<div class="noViewContent" style="width: 100%; height: 213px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description">暂无事件</span>
+								</div>
+							</div>
+
+						</div>
+						<!--事件触发器页面改版 20190927 end-->
+						<#sid>
+						<input type="hidden" name="cmd" value="">
+						<input type="hidden" name="processDefId" value='<#processDefId>'>
+						<input type="hidden" name="appId" value=''>
+					</form>
+				</div>
+				<div id="toolbar-data" class="toolbar-items-container" style="display:none; overflow:auto;">
+					<form action="./w" method="post" name="frmMain3" id="frmMain3">
+						<!--数据方案变量页面改版 20191010 start-->
+						<div class="console-content view-tab">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12" style="margin-right:20px;">
+									<span class="console-type">
+										<I18N#变量名称>
+									</span>
+									<span class="awsui-input-wrapper">
+										<span class="required"><input type='text' name='variableName' id='variableName' class ='awsui-input' style="width:100%;"></span>
+									</span>
+								</div>
+							</div>
+							<div class="console-main">
+								<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6" style="margin-top: 10px;">
+									<span class="console-type">
+										<I18N#变量类型>
+									</span>
+									<span class="awsui-input-wrapper">
+										<select name='variableType' id="variableType" style="width: 98%;">
+											<option value='String'><I18N#字符串></option>
+											<option value='Number'><I18N#整数值></option>
+											<option value='Double'><I18N#浮点数></option>
+											<option value='File'><I18N#附件></option>
+										</select>
+									</span>
+								</div>
+								<div id="defaultVDiv" class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6" style="margin-top: 10px;">
+									<span class="console-type">
+										<I18N#默认值>
+									</span>
+									<span class="awsui-input-wrapper">
+										<input type='text' name='defaultValue' id='defaultValue' value='' class="awsui-textbox" style="width:100%;height: 28px;border: 1px solid #e9e9e9;">
+									</span>
+								</div>
+							</div>
+						</div>
+						<div id="buttonCreateVar" style="padding-left: 15px;cursor: pointer;color:#5092e3;height: 30px;line-height: 30px;border-bottom: 1px solid #f5f5f5;" onclick="createVariable();return false;" ><i class="awsui-iconfont" style="font-size: 13px;padding-right: 2px;">&#58915;</i>添加</div>
+						<div>
+							<table border='0' cellspacing='0' cellpadding='0' id='varTable' width="100%">
+								<#listVars>
+							</table>
+						</div>
+
+						<div class="noVariableContent" style="width: 100%; height: 213px;display: none;">
+							<div class="awsui-message-page">
+								<div class="content">
+									<span class="icon" message-type="no_data" width="100" height="100"></span>
+									<span class="title"></span>
+									<span class="description"><I18N#暂无变量></span>
+								</div>
+							</div>
+						</div>
+						<!--数据方案变量页面改版 20191010 end-->
+						<#sid>
+						<input type=hidden name=cmd value="">
+						<input type=hidden name=processDefId value='<#processDefId>'>
+						<input type=hidden name=modelId value="">
+					</form>
+				</div>
+			</div>
+		</td>
+	</tr>
+</table>
+<form id="frmMain1" name="frmMain1" action="./w">
+	<#sid>
+	<input type=hidden name=resourceId>
+	<input type=hidden name=resourceType>
+	<input type=hidden name=cmd value="">
+</form>
+<input type="hidden" value="24" id="WORKDAY"/>
+</body>
+
+</html>

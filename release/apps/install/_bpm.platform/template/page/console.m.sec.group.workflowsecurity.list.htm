@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>策略D-按权限组进行流程组授权</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.sec.group.workflowsecurity.list.js"></script>
+</head>
+<body >
+<form action="./w" method=post id="frmMain" name="frmMain">
+  <table align=center border=0 cellpadding=0 cellspacing=0 width="100%">
+    <tbody> 
+         <tr class=actionsoftPage-BG> 
+      <td colspan="2" class="actionsoftTitle" ><img src="../aws_img/nav-icon/public.security.gif" alt="模块导航标题" ><#page_title> 
+       </td>
+    </tr>
+    <tr> 
+      <td colspan="2"> 
+        <table width="95%" border="0" cellpadding="0" cellspacing="0" align="center">
+          <tr  class=actionsoftRowMenu onClick="setActionsoftRowMenu('rowImage1',rowData1);" style="cursor:pointer;cursor:hand" > 
+            <td colspan="3"><img id=rowImage1 src="../apps/_bpm.platform/img/model/expanded_button.gif" width="16" height="16" >权限组列表</td>
+          </tr>
+          <tr  id=rowData1 style="display:"> 
+            <td colspan="3"> 
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td width="1"  ></td>
+                  <td width="99%" bgcolor="#FFFFFF" >
+<br>				  
+<#groupsList><br>
+				   </td>
+                  <td width="1"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <table width="95%" border="0" cellpadding="0" cellspacing="0" align="center">
+          <tr class=actionsoftRowMenu onClick="setActionsoftRowMenu('rowImage2',rowData2);" style="cursor:pointer;cursor:hand" > 
+            <td colspan="3"><img id=rowImage2 src="../apps/_bpm.platform/img/model/expanded_button.gif" width="16" height="16" >可启动的流程</td>
+          </tr>
+          <tr  id=rowData2 style="display:"> 
+            <td colspan="3"> 
+              <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr> 
+                  <td width="1"  ></td>
+                  <td width="99%" bgcolor="#FFFFFF" > 
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr height="1"> 
+                        <td colspan="4" align="center" bgcolor="#F6F6F6" ></td>
+                      </tr>
+                      <tr height="1"> 
+                        <td colspan="4" align="center" bgcolor="#F6F6F6" ></td>
+                      </tr>
+                      <tr> 
+                        <td colspan="4"> <iframe align="middle"  id='RoleSecurityPage' name='RoleSecurityPage' frameborder="0"  width="100% " height="500" ></iframe> 
+                        </td>
+                      </tr>
+                      <tr height="1"> 
+                        <td colspan="4" align="center" bgcolor="#F6F6F6" ></td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td width="1"></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        
+      </td>
+    </tr>
+    <#sid> 
+    <input type=hidden name=cmd value="">
+    <input type=hidden name=groupId value="">
+    </tbody> 
+  </table>
+  <table width="100%" border="0" cellspacing="0" cellpadding="1" align="center" >
+    <tr> 
+      <td height="25" >&nbsp; </td>
+    </tr>
+  </table>
+     </form>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>风格管理</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" href="../apps/_bpm.platform/css/portal/console.p.lf.home.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script src="../apps/_bpm.platform/js/portal/console.p.lf.home.js"></script>
+<script type="text/javascript">
+//全局变量
+var sessionId='<#sessionId>';
+</script>
+</head>
+<body style="    overflow: hidden;">
+<form action="./w" method=post id="frmMain" name="frmMain">
+<div class="toolbar">
+<span style="font-size:15px;margin-left:2px;color:#222;float:left">已安装的主题风格</span>	
+</div>
+<div class="main">
+	<ul class="layout-tile">
+	  <#lookAndFeelHtml>
+	</ul>
+</div>
+<#sid>	
+</form>
+
+<!-- 风格设置弹出框开始 -->
+<div title="title" style="width:900px;display:none;" id="dialog-normal">
+		 <div id='content' style='height:335px;' class='dlg-content'>
+		    <div id="awsui-tabs"></div>		
+	        <div id="awsui-tabs-content" class="awsui-tabs-panel">		
+		      <iframe id="appIframe"   index="appIframe"  class="awsui-layout-iframe"  frameborder='0' scrolling='no' src='' style='width:100%;height:100%;margin:0px;padding:0px;display:none'></iframe>
+              <iframe id="deskIframe"  index="deskIframe" class="awsui-layout-iframe"  frameborder='0' scrolling='no' src='' style='width:100%;height:100%;margin:0px;padding:0px;display:none'></iframe>
+	         </div>
+		 </div>
+</div>
+<!-- 风格设置弹出框结束-->
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<div id="versionListDiv" class="awsui-popbox">
+	<div id="gridDiv" style="margin:10px;">
+		<div id="newVersionList">
+			<table class="awsui-ux" style="padding:0px;">
+				<tr style="height:27px;" id="nowVersionTr">
+					<td id="nowVersion" style="font-size: 16px;font-weight: bold;"><#version></td>
+				</tr>
+				<tr style="height:60px;" id="noVersionTr" style="display:none;">
+					<td style="height:60px;vertical-align: middle;font-size: 16px;">已经是最新版本</td>
+				</tr>
+				<tr id="versionlistTr">
+					<td>
+					<table class="table table-bordered" style="padding:0px;">
+						<thead>
+							<tr>
+								<th style='width:25%;'>版本号</th>
+								<th style='width:25%;'>版本类型</th>
+								<th style='width:25%;'>状态</th>
+								<th style='width:22%;'>操作</th>
+							</tr>
+						</thead>
+						<tbody id="versionListTable">
+
+						</tbody>
+					</table></td>
+				</tr>
+			</table>
+		</div>
+		<div id="ispreviewpatchDiv" style="position:absolute;bottom:10px;margin:0px;10px;">
+			<div style="float:left;width:270px;">
+				<input type="checkbox" class="awsui-checkbox" name="ispreviewpatch" id="ispreviewpatch" value=""/>
+				<label class="awsui-checkbox-label" for="ispreviewpatch">包含预览版</label>
+			</div>
+			<div style="float:right;width:170px;">
+				<button type="button" onclick="checkPlatformVersion($('#ispreviewpatch').prop('checked'), false);return false" class="button blue" style="margin: 0px;float:right;">
+					检查新版本
+				</button>
+			</div>
+		</div>
+	</div>
+	<div id="detailDiv" style="display:none;margin:10px;">
+		<div style="position:absolute;width:440px;top:10px;margin-right: 10px;float:right;">
+			<span style="float:right;cursor: pointer;" onclick="goBack()"><img src="../console/images/left2_16.png" awsui-qtip="text:'返回',position:'bottom'" class="version-back"> </span>
+		</div>
+		<table style="border:0px;width:100%;">
+			<tr style="height:27px;">
+				<td style="width:25%;">版本号</td>
+				<td id="versionidTd" style="width:75%;"> </td>
+			</tr>
+			<tr style="height:27px;">
+				<td>大小</td>
+				<td id="filesizeTd"> </td>
+			</tr>
+			<tr style="height:27px;">
+				<td>发布日期</td>
+				<td id="releasedateTd"> </td>
+			</tr>
+			<tr style="height:27px;">
+				<td>更新内容</td>
+				<td>
+					<div id="updatecontentTd" style="border:0px;width:100%;height:80px;overflow-y:auto;">
+    				</div>
+    			</td>
+			</tr>
+
+		</table>
+	</div>
+
+	<div style="position:absolute;bottom:10px;">
+		<div style="width:100%;display:none;" id="installTable">
+			<div style="float:left;width:370px;">
+				<div style="float:left;" id="installDateTd">
+					升级时间&nbsp;&nbsp;
+					<input type="text" id="installDate" title="" name="installDate" maxlength="10"  value="" style="width:120px;">
+					&nbsp;&nbsp;3:00升级
+				</div>
+				&nbsp;&nbsp;
+				<input type="checkbox" class="awsui-checkbox" name="onceinstalled" id="onceinstalled" value=""/>
+				<label class="awsui-checkbox-label" for="onceinstalled">立即升级</label>
+
+			</div>
+			<div style="float:right;width:70px;">
+				<button type="button" onclick="installPatch()" class="button blue" style="margin:0px;float:right;">
+					升级
+				</button>
+			</div>
+		</div>
+
+		<div style="width:100%;display:none;" id="planningtable">
+			<div style="float:left;width:20px;" >
+				<img src="../commons/img/alarm_16.png" class="version-back">
+			</div>
+			<div style="float:left;width:350px;padding-top:2px;" id="planningmessage"></div>
+			<div style="float:right;width:70px;" id="cancelInstallDiv">
+				<button type="button" onclick="cancelInstallPatch()" class="button blue" style="margin:0px;float:right;">
+					取消
+				</button>
+			</div>
+		</div>
+
+		<div style="width:100%;display:none;" id="downloadState">
+			<div style="float:left;height:20px;width:300px;">
+				<div id="percent" class="version_mask">
+					<div class="version_result" style="padding-left:130px;"></div>
+				</div>
+			</div>
+			<div style="float:right;width:140px;" id="downloadTd"></div>
+		</div>
+	</div>
+</div>
+<div id="degradeDiv" style="display:none;margin:10px;">
+	<div style="position:absolute;width:440px;top:10px;margin-right: 10px;float:right;">
+		<span style="float:right;cursor: pointer;" onclick="goBack()"><img src="../console/images/left2_16.png" awsui-qtip="text:'返回',position:'bottom'" class="version-back"></span>
+	</div>
+	<table style="border:0px;width:100%;">
+		<tr style="height:27px;">
+			<td style="width:25%;">版本号</td>
+			<td id="upVersionid" style="width:75%;"></td>
+		</tr>
+		<tr style="height:27px;">
+			<td>升级日期</td>
+			<td id="upgradeDate"></td>
+		</tr>
+		<tr style="height:27px;">
+			<td>版本类型</td>
+			<td id="versionType"></td>
+		</tr>
+		<tr style="height:27px;">
+			<td>是否可降级</td>
+			<td id="idDegrade"></td>
+		</tr>
+	</table>
+	<div style="position:absolute;bottom:10px;">
+		<div style="width:100%;display:none;" id="degradeTable">
+			<div style="float:left;width:370px;">
+				<div style="float:left;vertical-align: middle;height:26px;" id="degradeDateTd">
+					降级时间&nbsp;&nbsp;
+					<input type="text" id="degradeDate" title="" name="degradeDate" maxlength="10"  value="" style="width:120px;">
+					&nbsp;&nbsp;3:00降级
+				</div>
+				&nbsp;&nbsp;
+				<input type="checkbox" class="awsui-checkbox" name="oncedegrade" id="oncedegrade" value=""/>
+				<label class="awsui-checkbox-label" for="oncedegrade">立即降级</label>
+			</div>
+			<div style="float:right;width:70px;">
+				<button type="button" onclick="degradePatch()" class="button blue" style="margin:0px;float:right;">
+					降级
+				</button>
+			</div>
+		</div>
+
+		<div style="width:100%;display:none;" id="plandegradetable">
+			<div style="float:left;width:20px;" >
+				<img src="../commons/img/alarm_16.png" class="version-back">
+			</div>
+			<div style="float:left;width:350px;padding-top:2px;" id="plandegrademessage"></div>
+			<div style="float:right;width:70px;" id="cancelDegradetDiv">
+				<button type="button" onclick="cancelDegradetPatch()" class="button blue" style="margin:0px;float:right;">
+					取消
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<input type="hidden" name="versionidStr" id="versionidStr" value=""/>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<!--
+		<link rel="stylesheet" href="../commons/awsui/font/iconfont.css">
+		<link rel="stylesheet" href="../commons/css/font/iconfont.css">
+		-->
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript">
+			var sid = '<#sid>';
+			var settingParam = {"sessionId":"<#sid>"};
+			var appId = '<#appId>';
+			var addressDomId = '<#addressDomId>';
+			var treeData = <#treeData>; // 树形数据
+			var config = <#config>;
+			var isAdvMode=<#isAdvMode>;
+			var leafType = "<#leafType>"; // 叶子节点类型
+			var sourceField = "<#sourceField>";
+			var targetField='<#targetField>';
+			var selectData = <#selectData>;
+			var unkownValue = <#unkownValue>;
+			var choiceType = "<#choiceType>";
+			var userDepartmentIds = "<#userDepartmentIds>";
+			var 管理群组 = "<i18n#管理群组>";
+			var 我的群组 = "<i18n#我的群组>";
+			var 请选择要删除的记录 = "<i18n#请选择要删除的记录>";
+			var 确定要删除吗 = "<i18n#确定要删除吗>";
+			var 提示 =  "<i18n#提示>";
+			var 共享群组 = "<I18N#共享群组>";
+			var 添加 = "<I18N#添加>";
+			var 关闭 = "<I18N#关闭>";
+			var 最近 = "<I18N#最近>";
+			var language = "<#language>";
+			var noRoleAndTeam = <#noRoleAndTeam>;
+			var mapHistory = "";
+			var mapUserInfo = "";
+			var hasSourceDataClass = "<#hasSourceDataClass>";
+			var existPositions = <#existPositions>;//系统中是否存在岗位 只有存在岗位才可能显示岗位tab
+		</script>
+
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.awsui.addressbook.js"></script>
+
+		<#yijingWechatJS>
+
+		<title></title>
+		<style type="text/css">
+			body {
+				overflow: hidden;
+			}
+			td {
+				padding : 0px;
+			}
+			.awsui-item{
+				margin: 3px 5px 2px 2px;
+			}
+			#deleteAll{
+				z-index: 2;
+				color:red;
+				font-size:20px;
+				margin:5px;
+				display:none;
+				position:absolute;
+				right:5px;
+				top:0;
+				cursor: pointer;
+			}
+			#nav_tab{
+				border-bottom: none;
+			}
+			#searchBtn{
+			    position: absolute;
+			    top: 7px;
+				right: 8px;
+				font-size:24px;
+				cursor: pointer;
+			}
+			#searchBtn:hover{
+				color: #2196F3;
+			}
+			#backToTab{
+				z-index: 2;
+				position: absolute;
+				font-size:24px;
+				top: 8px;
+				right: 12px;
+				cursor: pointer;
+			}
+			#backToTab:hover{
+				color: #2196F3;
+			}
+			.select2-container{
+				margin-top: 5px;
+			}
+			.select2-selection{
+				border: none !important;
+			}
+			.select2-selection__arrow{
+				display: none !important;
+			}
+			ul.select2-results__options{
+				border-top:1px solid #D9D9D9;
+			}
+			input::-ms-clear, input::-ms-reveal{
+				display: none;
+			}
+			.aws-form-ux-tab-item {
+				height: 100%;
+			    padding: 2px;
+			}
+			.root-file,.root-doc{
+				background: transparent !important;
+			}
+			.manager{
+				color: #DA2912;
+			}
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options{
+				height: 243px;
+				max-height: 243px;
+				overflow-y: auto;
+			}
+			.history_item:hover{
+				background: #e0eeff;
+			}
+
+		</style>
+	</head>
+	<body>
+		<table id="" style="width:100%;table-layout:fixed;">
+			<colgroup>
+				<col style="width:100%;">
+			</colgroup>
+			<tr id="selectTr">
+				<td>
+					<div id="selectDiv" style="height:54px;border:1px dashed #CECECE;margin-bottom:5px;padding:2px 20px 2px 2px;overflow-y:auto;">
+						<div id="empty" style="font-size: 16px;color: #A9A9A9;text-align: center;margin-top: 14px;"><i18n#没有选中的内容></div>
+						<div id="deleteAll" class="awsui-iconfont" onclick="deleteAllItem();" title="<i18n#全部删除>">&#58918;</div>
+					</div>
+				</td>
+			</tr>
+			<tr id="mainTr">
+				<td>
+					<div id="mainDiv" style="height:290px;border:1px solid #D9D9D9;">
+						<div id="nav_tab" class="aws-form-ux-tab" contentid="main_content" cookie="false" style="display:inline-block;">
+							<a tit="org"><i18n#组织></a>
+							<a tit="position"><i18n#岗位></a>
+							<a tit="role"><i18n#角色></a>
+							<a tit="team"><i18n#群组></a>
+							<input type="text" id="searchMore" class="awsui-input" style="<#searchMoreDisplay>;width: 200px;margin-left: 50px;top: 6px;" placeholder="搜索更多单位"/>
+							<div id="searchBtn" onclick="openSearch();" title="<i18n#搜索>" class="awsui-iconfont">&#xe6e9;</div>
+						</div>
+						<div id="searchDiv" style="margin-left:600px;position:relative;height:40px;display:none;">
+							<select id="search" style="margin-top:10px;"></select>
+							<div id="backToTab" onclick="backToTab();" title="<i18n#返回>" class="awsui-iconfont">&#59130;</div>
+						</div>
+						<div id="main_content" class="aws-form-ux-tab-content" style="border-top: 1px solid #D9D9D9;">
+								<div id="main_content_left" class="main_content_user" style="padding:2px 0px 1px 2px;float: left;width: 75%;">
+									<ul id="addressTree"></ul>
+								</div>
+								<div id="main_content_right" class="main_content_user" style="float: left;width: 151px; padding-top: 2px; background-color: #fdfdfd;overflow: auto; border-left: 1px solid #eaeaea;">
+									<div id="main_content_right_title" style="padding-left: 5px; font-size: 13px;color: #666;">
+										<span style="color: #9E9E9E;"><I18N#最近></span>
+									</div>
+									<div id="main_content_right_content" style="overflow: auto">
+
+									</div>
+								</div>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</body>
+	<ul class='awsui-menu' id="select_history_menu" style="right :0px;width: 160px;white-space: nowrap;text-overflow: ellipsis;overflow: hidden;" title=""></ul>
+</html>

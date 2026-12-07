@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title><I18N#运行测试></title>
+	<script type="text/javascript">
+		var 请选择规则集 = "<I18N#请选择规则集>";
+		var dmnXml = '<#dmnXml>';
+	</script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/dmn/console/dmnConsole.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link type='text/css' rel='stylesheet' href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/console.m.dmn.run.test.css">
+	<script src="../apps/_bpm.platform/js/dmn/console.m.dmn.run.test.js"></script>
+	<script src="../commons/js/vue/vue@3.0.11/vue.global.prod.js"></script>
+	<script src="../commons/js/vue/element-plus/ele.js"></script>
+</head>
+
+<body>
+<div class="awsui-code-content awsui-public-border awsui-public-radius" style="height: calc(100% - 56px);overflow-x: hidden;overflow-y: auto;">
+	<div class="awsui-container-fluid">
+		<div class="awsui-row">
+			<div class="awsui-col-xs-12 awsui-col-sm-12 awsui-col-md-12 awsui-col-lg-12 awsui-text"><I18N#规则集></div>
+		</div>
+		<div style="margin-right:31px;padding-bottom: 17px;">
+				<select id="decisionTableSelect"></select>
+		</div>
+	</div>
+	<div id="decisionTableContainer"></div>
+	<div id="runTestPromptConsole" class="runTestPromptConsole runTestPromptConsoleClosed">
+		<div class="dmnConsoleTitle"><div style="margin-top: 10px;width: 48px;display: inline-block;margin-left: 10px;">控制台</div></div>
+		<div onclick="clearPromptConsole();" class="awsui-iconfont consoleClear">&#xe626;</div>
+		<div onclick="closeRunTestConsole();" class="awsui-iconfont awsui-public-box-close">&#58931;</div>
+		<div id="runTestConsoleContent" style="height: calc(100% - 31px)">
+			<div id="runTestAppConsole" style="height: 100%;">
+			</div>
+			<script type="text/x-template" id="tempRunAppConsole">
+				<dmn-console :consoleData="runTestConsoleData"></dmn-console>
+			</script>
+			<script src="../apps/_bpm.platform/js/dmn/console/dmnConsole.umd.js"></script>
+			<script lang="ts">
+				const runTestConsole = {
+					template: "#tempRunAppConsole",
+					data(){
+						return {
+							runTestConsoleData:[]
+						}
+					}
+				}
+				var runTestInstance = Vue.createApp(runTestConsole)
+				runTestInstance.use(dmnConsole["default"]);
+				var runTestConsoleInstance = runTestInstance.mount('#runTestAppConsole');
+				window.runTestConsoleInstance = runTestConsoleInstance._;
+			</script>
+		</div>
+	</div>
+</div>
+<div class="dmnTrigger_action_btns_container">
+	<button id="dataTrigger_action_canelBtn" onclick="closeSideBar();" type="button" class="awsui-btn"  style="margin-right:30px;float:right;"><I18N#关闭></button>
+	<button id="dataTrigger_action_saveAllData" onclick="saveRunTestData();" type="button" class="awsui-btn awsui-btn-blue" style="margin-right:20px;float:right;"><I18N#测试></button>
+</div>
+<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+<input type="hidden" id="dmnDefId" name="dmnDefId" value="<#dmnDefId>"/>
+<input type="hidden" id="activeViewId" name="activeViewId" value="<#activeViewId>"/>
+</body>
+</html>

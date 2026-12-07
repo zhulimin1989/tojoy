@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+	<head>
+		<meta charset="UTF-8">
+		<title>AWS Developer Team</title>
+		<script src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+		<link rel="stylesheet" href="../commons/css/font/iconfont.css"/>
+		<link rel="stylesheet" href="../apps/_bpm.platform/css/addons/contentpane.css">
+		<script src="../commons/js/awsui.js"></script>
+	</head>
+	<script>
+	</script>
+	<style>
+		#listTable th {
+			border-top:0px;
+			border-width: 1px 0 1px 0;
+			text-align: left;
+			font-size: 14px;
+		}
+		.txt {
+			border: 1px solid #d2d2d2;
+			border-top: 1px solid silver;
+			padding: 4px;
+			width: 560px;
+			background-color: #FFFFFF;
+			-webkit-border-radius: 1px;
+			-moz-border-radius: 1px;
+			-o-border-radius: 1px;
+			border-radius: 1px;
+		}
+
+		.checkbox-inline{
+			line-height: 18.5px;
+		}
+
+		.linked {
+			color: #4490ea !important;
+			display: inline-block;
+			text-decoration: underline;
+			cursor: pointer;
+		}
+		.team_check{
+			width: 20%;
+			text-align: center;
+		}
+		.team_name{
+			width: 80%;
+			text-align: left;
+			margin-left: 10px;
+			padding-left: 10px;
+		}
+		.awsui-iconfont-buttonedit-search{
+			top:1px;
+			right:-4px;
+		}
+		#listTable th {
+			border-bottom: solid #999;
+			border-width: 1px 0 1px 0;
+			text-align: left;
+			font-size: 14px;
+		}
+		.even{
+			border-bottom:1px solid #DBD4D4;
+			background-color: rgb(255, 255, 255);
+		}
+		#team_lists td {
+			border: solid #DBD4D4;
+			border-width: 0 0 1px 0;
+			white-space: nowrap;
+		}
+	</style>
+	<script src="../apps/_bpm.platform/js/console.addons.addteam.js"></script>
+	<body>
+	<form id="frmMain" name="frmMain">
+		<table id="maintable" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:#FFF;font-size:12px;">
+			<tr>
+				<td>
+					<div id="toolbar-area" style="width:100%;background:#FFFFFF;">
+
+						<div id="toolbar-auth" class="toolbar-items-container" >
+							<table id="listTable"   style="line-height: 40px;border-spacing: 0px;width: 100%; text-align: center; ">
+								<tr>
+									<th>
+										<input id="teamSearcher" name="teamSearcher" type="text" style="width:85%;height:24px;margin-left:10px;margin-top: 5px;padding-left:4px;line-height: 24px;" placeholder="<I18N#搜索小组>" />
+										<a id="selectAll" class="linked" style="position: absolute;right: 20px;padding-top: 5px;">全选</a>
+									</th>
+								</tr>
+								</tr>
+								<tr>
+									<td>
+										<div id='tableList' style="overflow: auto;">
+											<table width="100%" heigth="100%" cellspacing="0" cellpadding="0" id="innerTable">
+												<tbody id="team_lists">
+													<#teamHtml>
+												</tbody>
+											</table>
+
+										</div>
+										<div id="no_search_page" style="width:100%;height: 172px;overflow: hidden;display: none;position: relative;">
+											<div class="awsui-message-page">
+												<div class="content">
+													<span class="icon" message-type="no_search"></span>
+													<span class="title"><I18N#没有查询到小组></span>
+												</div>
+											</div>
+										</div>
+									<td>
+								</tr>
+
+							</table>
+						</div>
+					</div></td>
+			</tr>
+		</table>
+		<input type="hidden" id="sid" name="sid" value="<#sid>" />
+		<input type="hidden" id="appsPermissions" name="appsPermissions" />
+		<input type="hidden" id="tn" name="tn" value='<#id>' />
+	</form>
+	</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>连接中心-设计中心</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.center.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript">
+	var sid = "<#sid>";
+	var comps = <#comps>;
+	var optType = "<#optType>";
+	var targetAppId = "<#targetAppId>";
+</script>
+<style type="text/css">
+h1 {
+	font-weight: bold;
+	font-size: 19px;
+	background-color: #ffffff;
+	font-family: Arial, Helvetica, Geneva, sans-serif;
+	color: #336699;
+}
+.body{
+	line-height: 29px;
+	font: normal 12px arial,tahoma,helvetica,sans-serif;
+}
+.div-type{
+	margin-top: 17px;
+	width: 150px;
+}
+#ul1 li{
+	float: left;
+	width: 170px;
+	height: 130px;
+}
+#ul2 li{
+	float: left;
+	width: 170px;
+	height: 130px;
+}
+#ul3 li{
+	float: left;
+	width: 170px;
+	height: 130px;
+}
+#ul4 li{
+	float: left;
+	width: 170px;
+	height: 130px;
+}
+#ul5 li{
+	float: left;
+	width: 170px;
+	height: 130px;
+}
+.img-smart {
+	width: 25px;
+	height: 25px;
+}
+.div-font{
+	margin-top: 25px;
+	height: 30px;
+}
+.canvas{
+	margin-top: -12px;
+	display: inline;
+	margin-left: 5px;
+}
+.divimg{
+	background: url("../apps/_bpm.platform/img/model/form_designer/mark.png") no-repeat;
+	position: absolute;
+	margin-left: 122px;
+	margin-top: -42px;
+	width: 27px;
+	height: 27px;
+}
+.imgSty{
+	width: 90px;
+	margin-left: 5px;
+	margin-top: -45px;
+}
+.awsui-boxs,.awsui-boxs-select{
+	border:1px solid #e5e5e5;
+	min-height:120px;
+	position: relative;
+	box-shadow:1px 1px 15px #ddd;
+	-ms-box-shadow:1px 1px 15px #ddd;
+	-moz-box-shadow:1px 1px 15px #ddd;
+	-webkit-box-shadow:1px 1px 15px #ddd;
+	-o-box-shadow:1px 1px 15px #ddd;
+	background-color:#EEF1F0;
+	height: 110px;
+	width: 155px;
+	margin:auto auto;
+}
+</style>
+
+</head>
+<body class="awsui-layout">
+<form action="./w" method=post name=frmMain id = frmMain>
+  
+    <div id="right">
+        <div id="awsui-tabs">
+        </div>
+        <div id="awsui-tabs-content" class="awsui-tabs-panel">
+        </div>
+    </div>
+    <div style="display:none;" id="add-cc-dlg"  >
+    <div style="width: 690px;position:relative;"  id="divmain">
+		<table class="awsui-ux"  style="width: 900px;">
+			<tbody >
+			<tr>
+				<td class="awsui-ux-title">应用名称</td>
+				<td id='appContent' class="required" >
+				<select id="appName"  class="js-example-basic-single"  ></select>
+				</td>
+			</tr>
+			<tr >
+				<td colspan="2"  style="border-bottom: 1px solid rgb(224, 222, 222)" width="100%" height="10px">
+			</tr>
+			</tbody>
+			</table>
+		</div>
+		<div style="width: 690;height: 340px; overflow: auto;position:relative;">
+		<table class="awsui-ux">
+			<tbody>
+			<tr>
+				<td class="awsui-ux-title" style="vertical-align:top"><div style="margin-top: 10px;">技术适配器</div></td>
+				<td style="vertical-align:top" >
+					<ul style="margin-top: 5px;" id="ul1">
+						<#techs>
+					</ul>
+				</td>
+			</tr>
+				<tr >
+				<td colspan="2"  style="border-bottom: 1px solid rgb(224, 222, 222)" width="100%" height="10px">
+			</tr>
+			<tr>
+				<td class="awsui-ux-title" style="vertical-align:top"><div style="margin-top: 10px;">应用适配器</div></td>
+				<td  style="vertical-align:top">
+					<ul style="margin-top: 15px;" id="ul2">
+						<#apps>
+						<!-- 
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d11" align="center">
+							<div  id="div_sap"  class="div-type"   align="center"   onclick="selType('sap','SAP RFC服务中间件','d11')" onmousemove="mouseover('d11')" >
+								<canvas id="myCanvas11" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/win.png"  ></div>
+								<div  id="divimg_sap"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">SAP Dynamic</strong><br/> <span style="font-size: 12px;color: slategray;">SAP RFC服务中间件</span></div>
+							</div>
+						</li>
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d12" align="center">
+							<div  id="div_jde"  class="div-type"   align="center"   onclick="selType('jde','JDE BSFN服务中间件','d12')" onmousemove="mouseover('d12')" >
+								<canvas id="myCanvas12" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/win.png"  ></div>
+								<div  id="divimg_jde"  ></div>
+							</div>
+								<div class="div-font" align="center"><strong style="font-size: larger;">JDE Dynamic</strong><br/> <span style="font-size: 12px;color: slategray;">JDE BSFN服务中间件</span></div>
+							</div>
+						</li>
+						 -->
+					</ul>
+				</td>
+			</tr>
+				<tr >
+				<td colspan="2"  style="border-bottom: 1px solid rgb(224, 222, 222)" width="100%" height="10px">
+			</tr>
+			<tr style='display:none'>
+				<td class="awsui-ux-title" style="vertical-align:top"><div style="margin-top: 10px;">轮询检查</div></td>
+				<td  style="vertical-align:top">
+					<ul style="margin-top: 15px;" id="ul3">
+					<!-- 
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d13" align="center">
+							<div  id="div_dbpoll"  class="div-type"   align="center"  onclick="selType('dbpoll','检查数据库数据变化','d13')" onmousemove="mouseover('d13')" >
+								<canvas id="myCanvas13" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/poll.png" ></div>
+								<div  id="divimg_dbpoll" ></div>
+							</div>
+								<div class="div-font" align="center"><strong style="font-size: larger;">DB Poll</strong><br/> <span style="font-size: 12px;color: slategray;">检查数据库数据变化</span></div>
+							</div>
+						</li>
+						<li >
+						<div style="width:150px;height:110px;margin:auto auto;" id="d14" align="center">
+							<div  id="div_filepoll"  class="div-type"   align="center"   onclick="selType('filepoll','检查文件变化','d14')" onmousemove="mouseover('d14')" >
+								<canvas id="myCanvas14" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/poll.png"  ></div>
+								<div  id="divimg_filepoll"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">File Poll</strong><br/> <span style="font-size: 12px;color: slategray;">检查文件变化</span></div>
+						</div>
+						</li>
+						 -->
+					</ul>
+				</td>
+			</tr>
+			<tr >
+				<td colspan="2"  style="border-bottom: 1px solid silver" width="100%" height="10px">
+			</tr>
+			<tr>
+				<td class="awsui-ux-title" style="vertical-align:top"><div style="margin-top: 10px;">服务中心</div></td>
+				<td  style="vertical-align:top">
+					<ul style="margin-top: 15px;" id="ul5">
+						<#srs>
+						<!-- 
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d16" align="center">
+							<div  id="div_wsprovider"  class="div-type"   align="center"   onclick="selType('wsprovider','服务注册','d16')" onmousemove="mouseover('d16')" >
+								<canvas id="myCanvas16" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/service-client.png"  ></div>
+								<div  id="divimg_wsprovider"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">Service Regist</strong><br/> <span style="font-size: 12px;color: slategray;">服务注册</span></div>
+						</div>
+						</li>
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d17" align="center">
+							<div  id="div_wspolicy"  class="div-type"   align="center"   onclick="selType('wspolicy','服务策略','d17')" onmousemove="mouseover('d17')" >
+								<canvas id="myCanvas17" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/dynamic.png"  ></div>
+								<div  id="divimg_wspolicy"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">Service Policy</strong><br/> <span style="font-size: 12px;color: slategray;">服务策略</span></div>
+						</div>
+						</li>
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d18" align="center">
+							<div  id="div_sysidentity"  class="div-type"   align="center"   onclick="selType('sysidentity','秘钥身份','d18')" onmousemove="mouseover('d18')" >
+								<canvas id="myCanvas18" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/dynamic.png"  ></div>
+								<div  id="divimg_sysidentity"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">Secret identity</strong><br/> <span style="font-size: 12px;color: slategray;">秘钥身份</span></div>
+						</div>
+						</li>
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d19" align="center">
+							<div  id="div_keystore"  class="div-type"   align="center"   onclick="selType('keystore','秘钥存储','d19')" onmousemove="mouseover('d19')" >
+								<canvas id="myCanvas19" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/dynamic.png"  ></div>
+								<div  id="divimg_keystore"  ></div>
+							</div>
+								<div class="div-font"  align="center"><strong style="font-size: larger;">Key Store</strong><br/> <span style="font-size: 12px;color: slategray;">秘钥存储</span></div>
+						</div>
+						</li>
+						<li>
+						<div style="width:150px;height:110px;margin:auto auto;" id="d15" align="center">
+							<div  id="div_servicetask"  class="div-type"   align="center"   onclick="selType('servicetask','流程服务','d15')" onmousemove="mouseover('d15')" >
+								<canvas id="myCanvas15" width="60" height="55" class="canvas" ></canvas>
+								<div class="imgSty" ><img class="img-smart"  src="../commons/img/model/cc/process.png"  ></div>
+								<div  id="divimg_servicetask"  ></div>
+							</div>
+							<div class="div-font"  align="center"><strong style="font-size: larger;">Process Service</strong><br/> <span style="font-size: 12px;color: slategray;">流程服务</span></div>
+						</div>
+						</li>
+						 -->
+					</ul>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+		</div>
+		</div>
+	<ul id="contextMenu1" class="awsui-menu"></ul>
+	<input type=hidden name=id id = id value=""/>
+	<input type=hidden name=sid id = sid value="<#sid>"/>
+	<input type=hidden name=cmd id = cmd value=""/>
+  	<input type=hidden name=type id = type value=""/>
+  	<input type=hidden name=appId id = appId value=""/>
+  	<input type=hidden name=itemName id = itemName value=""/>
+</form>
+<div id='liveCCSearchGrid' style="cursor: pointer;z-index: 9999" ></div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 按钮名称不允许为空 = "<I18N#按钮名称不允许为空>";
+			var 配置信息不允许为空 = "<I18N#配置信息不允许为空>";
+			var 条件事件不允许为空 = "<I18N#条件事件不允许为空>";
+			var 点击事件不允许包含结束标签 = "<I18N#点击事件不允许包含结束标签>";
+			var 点击事件 = "<I18N#点击事件>";
+			var 配置信息 = "<I18N#配置信息>";
+		</script>
+    <title><I18N#UI组件按钮></title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <script type="text/javascript">
+		var sessionId = '<#sid>';
+		var componentSetting=<#componentSetting>;
+    </script>
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <link rel="stylesheet" href="../apps/_bpm.platform/ui/common/button/css/console.m.ui.design.common.button.css">
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"> </script>
+    <script type="text/javascript" src="../apps/_bpm.platform/ui/common/button/js/console.m.ui.design.common.button.js"> </script>
+    <script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+    <script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+    <style>
+
+    	td{
+    		padding: 2px 0px;height: 27px;
+    	}
+    </style>
+</head>
+    <body style="overfolw:hidden;border: 0px;">
+        <form id='frmMain' name='frmMain'>
+            <table id="init" style="width:100%;" border="0" cellpadding="0" cellspacing="0">
+                <tbody>
+                	<tr>
+                    	<td style="width:18%;"><I18N#按钮名称></td>
+                    	<td style="width: 82%;">
+						<span class="required"><input type="text" name="buttonName" id="buttonName"   class="awsui-input" style="width:97.7%;"  value=""> </span>
+						</td>
+						
+                    </tr>
+                    <tr>
+                    	<td><I18N#配置></td>
+                    	<td>
+							<input type="radio"  class="awsui-radio" name="clickName"  onclick="UIConfig.isCascade(0);" id="URL" checked="checked"><label for="URL"   style="padding:0 10px;">URL</label>  
+							<input type="radio"  class="awsui-radio" name="clickName" onclick="UIConfig.isCascade(1);"  id="JavaScript"  ><label for="JavaScript" style="padding:0 10px;">JavaScript</label>
+							&nbsp;&nbsp;&nbsp;&nbsp;
+							<input type="checkbox" class="awsui-checkbox" name="readonlyEfficient" id="readonlyEfficient" value="readonlyEfficient"/>
+							<label class="awsui-checkbox-label" for="readonlyEfficient"><I18N#只读有效></label>
+						</td>
+						
+                    </tr>
+                    <tr>
+                    	<td id='event'><I18N#配置信息></td>
+                    	<td >
+							<span class="required"><input type="text" name="buttonValue" id="buttonValue"   class="awsui-input" style="width:97.7%;"  value=""> </span>
+						</td>
+                    </tr>
+                    <tr id='h1'>
+                    	<td>&nbsp;</td>
+                    	<td style="cursor:pointer;" onclick="UIConfig.isSetValue('URL');return false;"><I18N#调用>URL:http://xxx <I18N#该方法用来打开一个URL地址></td>
+                    </tr>
+                    <tr id='h2' style="display: none;">
+                    	<td>&nbsp;</td>
+                    	<td style="cursor:pointer;" onclick="UIConfig.isSetValue('JavaScript');return false;"><I18N#调用>JavaScript:xxx <I18N#该方法用来执行一个>JavaScript<I18N#事件>。<font color='red'><I18N#请注意>：JavaScript<I18N#的方法中如果需要参数请使用双引号>，<I18N#参数中不能使用单引号></font></td>
+                    </tr>
+                </tbody>
+            </table>
+            <input type="hidden" id='sid' name='sid' value='<#sid>' /><input type="hidden" id='boItemId' name='boItemId' value='<#boItemId>' />
+        </form>
+    </body>
+</html>

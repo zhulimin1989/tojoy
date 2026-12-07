@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<head>
+<title>关联已办任务列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link type='text/css' rel='stylesheet'  href='../commons/plug-in/mui/css/mui.min.css'/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script>
+	var config = <#config>;
+	var isMobileTerminal = <#isMobile>;
+</script>
+<script>
+	$(document).ready(function(){
+		var boItemName = frmMain.boItemName.value;
+		if(isMobileTerminal){
+			$("#tableList").hide();
+			$("#mobileList").show();
+			// 防止iphone因为流程名很长而撑宽界面
+			try{
+				var li = $("#mobileList li");
+				$("#mobileList li").remove();
+				var w = $("body").width();
+				$("#mobileList ul").append(li);
+				$("#mobileList li").width(w-30);
+			} catch(e){
+			}
+		} else {
+			$("#mobileList").hide();
+			if(config.dict){
+				config.dictionryName = config.dict.fileName;
+				parent.$("#" + boItemName).on("change",function(){
+					var bindId = $(this).attr("bindId");
+					var obj = {
+						id : "",
+						value : bindId
+					};
+					if(parent && parent.checkDictValidate){
+						parent.checkDictValidate(obj, awsui.encode(config), 'undefined', "", "")
+					}
+				});
+			}
+		}
+		//清空按钮
+		$("body").on("mouseover",function(){
+			if($(".close").length == 0) {
+				return;
+			} else if(parent.$("#"+frmMain.boItemName.value).val() != ""){
+				$(".removeAll").show();
+			}
+		});
+		$("body").on("mouseout",function(){
+			$(".removeAll").hide();
+		});
+		$(".removeAll").on("click",function(){
+			removeTask("all");
+			parent.$("#"+frmMain.boItemName.value).val("");
+			$(this).hide();
+		});
+		if(document.body.scrollHeight){
+			parent.$("#AWS_RELEATE_TASK_<#boItemName>").height(document.body.scrollHeight - 1);
+		}
+		var isMobile = parent.$("#isMobile").val() == "true" || parent.$("#isMobile").val() == true;
+  		if (parent.$('#html2pdf').val() === "true" &&  isMobile ) {
+			var content_iframe = window.parent.document.getElementById("relateframe_<#boItemName>");//获取iframeID
+            content_iframe.width = "100%";
+		}
+		parent.$("#relateframe_<#boItemName>").height($(this).contents().find('form').height());
+	});
+    function removeTask(btn, taskId){
+		var boItemName = frmMain.boItemName.value;
+		var isMobile = parent.$("#isMobile").val() == "true";
+		var iframe = parent.$("#AWS_RELEATE_TASK_" + boItemName);
+		if(isMobile){
+			$(btn).parent().parent().remove();
+			iframe.height(iframe.contents().find("form").height());
+		} else {
+			if($("button:button").hasClass("disable")){
+				return;
+			}
+			$(btn).parent().remove();
+			iframe.height(iframe.contents().find("form").height());
+		}
+		var boItemNameValue = parent.$("#"+boItemName).val();
+		parent.$("#"+boItemName).val(boItemNameValue.replace(taskId,"").replace("  "," "));
+		parent.$("#relateframe_<#boItemName>").height(parent.$("#relateframe_<#boItemName>").contents().find("form").height());
+	}
+	function openTrack(taskId){
+		var newwin = "trackProcessInst_" + taskId.replace(/-/g,"");
+		var url = "./w?sid="+frmMain.sid.value+"&cmd=CLIENT_BPM_FORM_TRACK_OPEN"+"&processInstId="+taskId;
+		var trackWin = window.open(url, newwin, "top=0,left=0,width="+screen.availWidth+",height="+screen.availHeight+",location=yes,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no");
+	}
+	function openTaskFile(processInstId,taskInstId,eaiUrl){
+		var newwin = "processInst_" + processInstId.replace(/-/g,"");
+		var url = "/w?sid="+frmMain.sid.value+"&cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN"+"&processInstId="+processInstId+"&taskInstId="+taskInstId+"&openState=6";
+		var height = screen.availHeight - 70;
+		if(parent.$("#isMobile").val() == "true"){
+			if($.browser.isAWSMobilePortalApp) {
+				try {
+					var locationUrl = window.location.href;
+					locationUrl = locationUrl.substring(0, locationUrl.indexOf("/r/") + 2);
+					url = locationUrl + url;
+					url = eaiUrl ? eaiUrl : url;
+					parent.awsWebview.openWebview(url, true);
+				} catch (e) {
+				}
+			} else if (parent.dd || window.dingtalk) {
+				var locationUrl = window.location.href;
+				locationUrl = locationUrl.substring(0, locationUrl.indexOf("/r/") + 2);
+				url = locationUrl + url;
+				url = eaiUrl ? eaiUrl : url;
+				parent.dd.biz.util.openLink({
+					url: url,//要打开链接的地址
+					onSuccess: function (result) {
+						/**/
+					},
+					onFail: function (err) {
+					}
+				});
+			}else{
+				url = "." + url;
+				url = eaiUrl?eaiUrl:url;
+				window.open(url, newwin, "top=0,left=0,width="+screen.availWidth+",height="+height+",location=yes,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no");
+			}
+		} else {
+			url = "." + url;
+			url = eaiUrl?eaiUrl:url;
+			var opt = {
+				target:window.parent
+			}
+			$.AWSOpen(url,opt);
+			// window.open(url, newwin, "top=0,left=0,width="+screen.availWidth+",height="+height+",location=yes,menubar=no,resizable=yes,scrollbars=yes,status=no,toolbar=no");
+		}
+	}
+</script>
+<style type="text/css" media="screen">
+.awsui-supertext-items{
+	font-family: 'Microsoft YaHei', Tahoma, Helvetica, Arial, sans-serif;
+	font-size: 13px !important;
+	line-height: 20px;
+}
+</style>
+</head>
+<body style="margin:0px; padding:0px;background-color:white;">
+<form action="./w" method=post name=frmMain>
+      <table id="tableList" style="width:100%;padding:0;table-layout:fixed;" cellpadding="0" cellspacing="0">
+      	<colgroup>
+	      	<col style="width:auto;"/>
+	      	<col style="width:30px;margin-right:0px;"/>
+	    </colgroup>
+      	<tr>
+      		<td>
+  				<div id="dataList" style="overflow:auto; margin-right:26px;min-height: 25px;">
+  					<#list>
+  					<span gridrowindx="0" style="display:none; cursor: pointer; position: absolute; right: 28px;" class="removeAll">
+  						<img src="../apps/_bpm.portal/img/cancel.png" border="0">
+					</span>
+  				</div>
+      		</td>
+      		<td valign="top">
+	        	<#btn>
+      		</td>
+      	</tr>
+      </table>
+      <div id="mobileList" display="none">
+      	<#list>
+      </div>
+<#sid>
+<input type=hidden name=boId value=<#boId>>
+<input type=hidden name=versionId value=<#versionId>>
+<input type=hidden name=ccTask value='<#ccTask>'>
+<input type=hidden id='boName' name=boName value=<#boName>>
+<input type=hidden name=boItemName value=<#boItemName>>
+<input type=hidden name=processInstanceId value=<#processInstanceId>>
+</form>
+</body>
+</html>

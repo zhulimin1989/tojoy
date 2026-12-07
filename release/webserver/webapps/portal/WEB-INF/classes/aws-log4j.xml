@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Configuration  status="info" packages="com.actionsoft.bpms.commons.log.logging"  shutdownHook="disable" shutdownTimeout="100">
+	<Appenders>
+		<Console name="STDOUT" target="SYSTEM_OUT">
+			<PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %m%n"/>
+		</Console>
+	
+		<AWSWebRollingFile name="WebLOG" fileName="../logs/$id.log" append="true" filePattern="../logs/$id.log.%i">
+			<PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss}--%t--%m%n"/>
+			<!-- 
+			 <ThresholdFilter level="WARN" onMatch="ACCEPT" onMismatch="DENY"/>
+			  -->
+			 <Policies>
+		 		<SizeBasedTriggeringPolicy size="20000KB" />
+				<OnStartupTriggeringPolicy />
+			</Policies>
+			<DefaultRolloverStrategy max="20" fileIndex="min"/>
+		</AWSWebRollingFile>
+
+		<Async name="asyncAppender" BufferSize="256">
+			<appender-ref ref="WebLOG" />
+			<appender-ref ref="STDOUT" />
+		</Async>
+	</Appenders>
+
+	<Loggers>	
+		<Logger name="CommonDefault" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+				<Logger name="ConnectionEvent" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+				<Logger name="RpcRemoting" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+				<Logger name="HttpRemoting" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+		<Logger name="TrAdapterRemoting" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+				<Logger name="MsgRemoting" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+		<Logger name="com.alipay.remoting" additivity="false" level="ERROR">
+			<appender-ref ref="asyncAppender" />
+		</Logger>
+	 	<root level="INFO">
+			<appender-ref ref="asyncAppender" />
+		</root>
+	</Loggers>			
+		
+</Configuration>

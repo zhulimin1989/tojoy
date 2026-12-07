@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			<I18N #我的工作台>
+				-<I18N #高级选项>
+		</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<!-- JQuery -->
+		<script type="text/javascript"
+		src="../commons/js/jquery/scripts/jquery.js"></script>
+		<!-- AWS UI -->
+		<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.workbench.css">
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script src="../commons/js/jquery/scripts/ui/awsui.pagination.js"></script>
+		<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.workbench/css/com.actionsoft.apps.workbench.process.setting.css">
+		<script src="../apps/com.actionsoft.apps.workbench/js/com.actionsoft.apps.workbench.process.setting.js"></script>
+		<script>
+			var 正在加载数据请稍候 = "<I18N#正在加载数据请稍候>";
+			var 分组标题 = '<I18N#分组标题>';
+			var 创建分组 = '<I18N#创建分组>';
+			var 流程名称 = '<I18N#流程名称>';
+			var 图标路径 = '<I18N#图标路径>';
+			var 添加流程 = '<I18N#添加流程>';
+			var 删除流程 = '<I18N#删除流程>';
+			var 填写icon的路径 = '<I18N#填写icon的路径>';
+			var 删除 = '<I18N#删除>';
+			var 正在保存 = '<I18N#正在保存>';
+			var 请至少创建一个分组 = '<I18N#请至少创建一个分组>';
+			var 保存成功 = '<I18N#保存成功>';
+			var 不允许为空= '<I18N#不允许为空>';
+			var 请至少选择一条流程= '<I18N#请至少选择一条流程>';
+			var 请使用像素图片格式例如= '<I18N#请使用64*64像素图片，格式例如：>';
+			var 流程组列表展示状态='<I18N#流程组列表展示状态>';
+			var 展开 = '<I18N#展开>';
+			var 合并 = '<I18N#合并>';
+			var 全选 = '<I18N#全选>';
+			var 反选 = '<I18N#反选>';
+			var 添加 = '<I18N#添加>';
+			var 已授权 = '<I18N#已授权>';
+			var 授权 = '<I18N#授权>';
+			var acSetName = '<I18N#acSetName>';
+			var 自定义菜单权限 = '<I18N#自定义菜单权限>';
+			var 请使用像素图片格式例如 = "<I18N#请使用像素图片格式例如>";
+			var 分组标题 = "<I18N#分组标题>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 请至少选择一条流程 = "<I18N#请至少选择一条流程>";
+			var 分组2 = "<I18N#分组2>";
+			//变量
+			var setDataList = <#setDataList>;
+			var rangeDataList = null;
+		</script>
+		<style>
+
+		</style>
+	</head>
+	<body>
+	<form id="frmMain" name="frmMain">
+		<div id="menuACDiv">
+			<div class="mainc" style="display:<#acShow>;">
+				<legend id="titlelegend2" style="height: 30px;line-height: 29px;">
+					<I18n#自定义菜单权限>
+				</legend>
+			</div>
+			<div id="menuAC" style=" padding: 0px 28px;display:<#acShow>;">
+				<table class="awsui-table awsui-table-thin   awsui-table-bordered">
+					<colgroup>
+						<col width="10%"/>
+						<col width="70%"/>
+						<col width="20%"/>
+					</colgroup>
+					<tr>
+						<th><I18n#序号></th>
+						<th style="text-align: left;"><I18n#菜单名称></th>
+						<th><I18n#授权></th>
+					</tr>
+						<#acHtml>
+				</table>
+			</div>
+		</div>
+		<div class="mainc">
+			<legend id="titlelegend" style="height: 30px;line-height: 29px;">
+				<I18n#流程发起目录导航>
+				<button type="button" class="button blue custom addGroupBtn legn" onclick="buildGroup.appendGroupObj();"><I18N#创建分组></button>
+			</legend>
+			<div class="groupNodes"></div>
+		</div>
+		<div id="delegationRangeDlg" title="<I18N#选择流程>" style="display:none;width:90%;height:70%;">
+			<div id="content" class="dlg-content awsui-ux">
+				<div class="awsui-toolbar" style="height: 27px;">
+					<div style="width:210px; float:right;">
+						<input type="text" style="width:200px;" id="buttoneditLiveSearch" class="txt" placeholder="<I18N#搜索应用或者流程>">
+					</div>
+				</div>
+				<div id="delegationDataList" style="overflow: auto;">
+					<table class="awsui-ux" id="processRange">
+						<tbody></tbody>
+					</table>
+				</div>
+				<div id="noDataTip" class="apps-no-record">无数据</div>
+			</div>
+		</div>
+		<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+	</form>
+	<div id="delegationProcessPage" style="display: none">
+		<iframe id="delegationProcessFrame" name="delegationProcessFrame" frameborder="0" src="../commons/wait.htm"></iframe>
+	</div>
+
+	</body>
+</html>

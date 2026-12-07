@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>工厂定义</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.jms.factory.js"></script>
+<script type="text/javascript">
+	var jmsId = "<#jmsId>";
+	var sid = "<#sid>";
+	var isJNDI = <#isJNDI>;
+	var cbbData  = <#cbbData>;
+	var gridData = <#gridData>;
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain id = "frmMain">
+  <div class="awsui-toolbar">
+    <a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-add"></span><span class="title">保存</span></a>
+</div>
+
+  <div style="padding:26px 0px 0px 0px;"></div>
+  <div width = "100%" class="awsui-ux">
+  	<fieldset>
+	  	<legend>工厂信息</legend>
+		  <table class="awsui-ux">
+				<#factoryConfig>        	
+		  </table>
+  	</fieldset>
+  </div>
+<input type=hidden name=sid value = "<#sid>">
+<input type=hidden name=cmd>
+<input type=hidden id = "properties" name=properties value = "<#gridData>">
+<input type=hidden name=jmsId value='<#jmsId>'> 
+</form>
+</body>
+</html>

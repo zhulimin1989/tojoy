@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 实体字段 = "<I18N#实体字段>";
+			var 虚拟字段 = "<I18N#虚拟字段>";
+			var 文本 = "<I18N#文本>";
+			var 数值 = "<I18N#数值>";
+			var 日期 = "<I18N#日期>";
+			var 大文本 = "<I18N#大文本>";
+			var 名称 = "<I18N#名称>";
+			var 标题 = "<I18N#标题>";
+			var 类型 = "<I18N#类型>";
+			var 长度 = "<I18N#长度>";
+			var 允许空 = "<I18N#允许空>";
+			var 默认值 = "<I18N#默认值>";
+			var 组件 = "<I18N#组件>";
+			var 允许显示 = "<I18N#允许显示>";
+			var 允许编辑 = "<I18N#允许编辑>";
+			var 允许复制 = "<I18N#允许复制>";
+			var 没有修改数据 = "<I18N#没有修改数据>";
+			var 不允许包含中文 = "<I18N#不允许包含中文>";
+			var 不允许全是数值 = "<I18N#不允许全是数值>";
+			var 不允许以数值开头 = "<I18N#不允许以数值开头>";
+			var 只允许字母 = "<I18N#只允许字母>";
+			var 数字 = "<I18N#数字>";
+			var 下划线 = "<I18N#下划线>";
+			var 不允许包含减号 = "<I18N#不允许包含减号>";
+			var 不允许包含 = "<I18N#不允许包含>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var 长度必须大于 = "<I18N#长度必须大于>";
+			var 不允许为空且必须是数值类型 = "<I18N#不允许为空且必须是数值类型>";
+			var 不允许超过 = "<I18N#不允许超过>";
+			var 数值类型字段的长度不能超过 = "<I18N#数值类型字段的长度不能超过>";
+			var 长度必须是数值类型 = "<I18N#长度必须是数值类型>";
+			var 是系统保留关键字 = "<I18N#是系统保留关键字>";
+			var 不允许被使用 = "<I18N#不允许被使用>";
+			var 请重新填写 = "<I18N#请重新填写>";
+			var 已经存在 = "<I18N#已经存在>";
+			var UI组件无效 = "<I18N#UI组件无效>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 请选择要删除的字段 = "<I18N#请选择要删除的字段>";
+			var 执行删除操作会导致未保存的数据丢失 = "<I18N#执行删除操作会导致未保存的数据丢失>";
+			var 提示 = "<I18N#提示>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 应用 = "<I18N#应用>";
+			var 列属性扩展 = "<I18N#列属性扩展>";
+			var 确定 = "<I18N#确定>";
+			var 请选择字段信息 = "<I18N#请选择字段信息>";
+			var 关闭 = "<I18N#关闭>";
+			var 从模板中组合 = "<I18N#从模板中组合>";
+			var 公式 = "<I18N#公式>";
+			var 请保存表格中的数据 = "<I18N#请保存表格中的数据>";
+			var 保存失败 = "<I18N#保存失败>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 公式计算 = "<I18N#公式计算>";
+			var 名称搜索 = "<I18N#名称搜索>";
+			var 允许为空 = "<I18N#允许为空>";
+			var 标题搜索 = "<I18N#标题搜索>";
+			var HTML组件改变会造成历史数据读取问题="<I18N#大文本类型改变会造成历史数据读取问题，确定修改吗？>";
+		</script>
+<title><I18N#数据映射></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script src="../commons/js/jquery/scripts/jquery.js"></script>
+<script src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script>
+		var formulaLabelMap = <#formulaLabelMap>;
+		var boExpressKeywords = <#boExpressKeywords>;
+	</script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.bo.map.page.js"></script>
+	<script type='text/javascript' src='../commons/js/jquery/scripts/ui/aws.i18n.js'></script>
+<style type="text/css">
+.pq-td-div{color:rgb(51,51,51)}
+.awsui-toolbar{border-top:none}
+p{margin:0;padding:0;padding-left:6px}
+.highlight{background-color: yellow!important;}
+.CodeMirror-lines {
+	padding: 0 !important;
+	margin-top: 2px !important;
+
+}
+	.grid_formula{
+		font-family:  Consolas, Menlo, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono, Bitstream Vera Sans Mono, Courier New, monospace, serif;
+	}
+	.CodeMirror-scroll{
+		overflow: hidden !important;
+	}
+	.pq-td-div .CodeMirror-line{
+		line-height: 23px !important;
+	}
+	span.cm-field{
+		padding: 0 5px;
+		margin: 1px;
+		line-height: 16px;
+	}
+	.pq-wrap-text .CodeMirror.cm-s-aws-formula{
+		height: 24px !important;
+		border: 0px !important;
+	}
+    .pq-wrap-text #openFormulaDialog{
+		display: none !important;
+	}
+</style>
+</head>
+<script type="text/javascript">
+	var sessionId = "<#sessionId>";
+	var boDefId = "<#boDefId>";
+	var biz_group = <#biz_group>;
+	var uiList = <#uiList>;
+	var ent_type = '<#ent_type>';
+	var columnExt = <#columnExt>;
+	$.awsui.i18nHelp.isI18n = <#isI18n>;
+	var boItemModels = <#boItemModels>;
+	var hashFields = '<#hashFields>';
+	var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+</script>
+<script>
+	$(document).ready(function(){
+		if(isReadOnlyAppAuth){
+			$('input[type=checkbox]').attr('disabled','disabled');
+			$(".bbar").remove();
+		}
+	});
+</script>
+</head>
+<body>
+<form action="./w" method=post id=frmMain name=frmMain>
+	<div class="awsui-toolbar" >
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<button type="button" class="awsui-btn awsui-btn-blue" id="add" onclick="insertRow();" style="margin-right:0px;"><I18N#新增></button>
+			<button type="button" class="awsui-btn awsui-btn-danger" id="del" onclick="deleteRow();" style="margin-right:0px;"><I18N#删除></button>
+		</div>
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<button type="button" class="awsui-btn" id="save" onclick="saveGrid();" style="margin-right:10px;"><I18N#保存></button>
+		</div>
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<button type="button" class="awsui-btn" id="combine" onclick="openTemplateWin();" style="margin-right:10px;"><I18N#从模板组合></button>
+		</div>
+		<div class="awsui-btn-group" style="<#btnStyle>">
+			<button type="button" class="awsui-btn" id="ext" onclick="openExtWin();" style="margin-right:10px;"><I18N#属性扩展></button>
+		</div>
+		<div class="awsui-btn-group" id="boItemHashcode" style="display:none">
+			<button type="button" class="awsui-btn" id="hashFieldsBtn" onclick="openBoItemListWin();" style="margin-right:10px;"><I18N#加密摘要字段></button>
+		</div>
+		<input id='filter' type="text" class="align-right"  placeholder="<I18N#输入名称进行定位>...">
+	</div>
+	<div id="AWS_MetaData_Map_Grid"></div>
+	<p class='bbar'><span style='font-weight:bold;'><I18N#提示>：</span><I18N#可通过网格拖放排序>
+	</p>
+	<#sid>
+	<div id='popGrid' style="cursor:pointer;"></div>
+	<div id='popTitleGrid' style="cursor:pointer;"></div>
+	<div title="设置加密摘要"  style="display:none;width:500px;" id="dialog-hashFields">
+		<table style="width:470px;margin:10px;">
+			<tr>
+				<td width="40px" colspan="2" style="color:red">注：摘要字段生效需要手动实施个bo字段 名称：<span style="background-color:yellow">_AWSHASH</span>    标题：_AWSHASH 类型：文本 长度：根据摘要字段个数及长度调整</td>
+			</tr>
+			<tr>
+				<td width="40px">字段</td>
+				<td ><div style="max-height:80px;overflow:auto"><select id="hashFields" style="width:100%"></select></div></td>
+			</tr>
+		</table>
+	</div>
+	<input type=hidden name=cmd value="">
+	<input type=hidden name=mapId value="">
+	<input type=hidden name=boDefId id=boDefId value='<#boDefId>'>
+	<input type=hidden name=boDefName id=boDefName value='<#boDefName>'>
+	<input type=hidden name=fieldType value="">
+	<input type=hidden id="appId" value="<#appId>">
+</form>
+</body>
+</html>

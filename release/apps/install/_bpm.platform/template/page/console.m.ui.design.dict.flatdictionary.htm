@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 显示字段名不允许为空 = "<I18N#显示字段名不允许为空>";
+			var 取值字段名不允许为空 = "<I18N#取值字段名不允许为空>";
+			var 回填分隔符不允许为空 = "<I18N#回填分隔符不允许为空>";
+			var 键值字典不允许为空 = "<I18N#键值字典不允许为空>";
+			var 主分类字段名不允许为空 = "<I18N#主分类字段名不允许为空>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+			var 仅支持查询当前应用及关联应用的BO表 = "<I18N#仅支持查询当前应用及关联应用的BO表>";
+		</script>
+		<title><I18N#UI组件平板字典></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/flatdictionary/css/console.m.ui.design.dict.flatdictionary.css">
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/flatdictionary/js/console.m.ui.design.dict.flatdictionary.js"></script>
+		<script>
+			$(function(){
+				var wid = $("#showName").width();
+				dbsource = $("#dbsource").parent();
+				dictkey = $("#dictkey").parent();
+				//fixWidth(wid, dbsource);
+				dictkey.css("width", wid);
+				dictkey.children("span").css("width", wid + 10);
+
+				function fixWidth(wid,$span){
+					$span.css("width", wid);
+					$span.children("select").css("width", wid + 10);
+					$span.children("span").css("width", wid - 11);
+				}
+			});
+		</script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+		</style>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain' class="frmMainText">
+			<table style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:18%;line-height: 31px;"><I18N#模式></td>
+						<td style="width: 82%;">
+						<input type="radio" class="awsui-radio" checked="checked" name="mode" id="mode1" value="dialog">
+						<label class="awsui-radio-label" for="mode1"   style="margin-right: 1px;"><I18N#对话框模式>&nbsp;</label>
+						<input  type="radio" class="awsui-radio"    name="mode" id="mode0" value="list">
+						<label class="awsui-radio-label" for="mode0" style="margin-left: -2px;"><I18N#下拉模式> </label></td>
+					</tr>
+					<tr style="display: none;">
+						<td style="width:18%;line-height: 31px;"><I18N#是否支持查询></td>
+						<td style="width: 82%;">
+						<input type="radio" class="awsui-radio" checked="checked" name="fuzzySearch" id="fuzzySearch1" value="1" >
+						<label class="awsui-radio-label" for="fuzzySearch1" >&nbsp;<I18N#支持></label>
+						<input  type="radio" class="awsui-radio" name="fuzzySearch" id="fuzzySearch0" value="0">
+						<label class="awsui-radio-label" for="fuzzySearch0">&nbsp;<I18N#不支持></label></td>
+					</tr>
+					<tr>
+						<td style="width:18%;"><I18N#数据源></td>
+						<td style="width: 82%;"><#dataSource></td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+                        <td style='width: 18%;'><I18N#键值字典></td>
+                        <td><span class="required"></span>
+                            <#dictKey>
+							<br><I18N#注只能使用2级或3级的键值字典>
+                        </td>
+                    </tr>
+					<tr>
+                        <td style="width:18%;"><I18N#显示字段名></td>
+                        <td><span class="required">
+                            <input type="text" style="width:97.7%;"  name="showName" class='txt' id="showName" value="" >
+                        </span></td>
+                    </tr>
+					<tr>
+						<td style="width:18%;"><I18N#取值字段名></td>
+						<td><span class="required">
+							<input type="text" style="width:97.7%;"  name="fileName" class='txt' id="fileName" value="" >
+						</span></td>
+					</tr>
+					<tr style="display: none;">
+                        <td style="width:18%;"><I18N#回填全路径></td>
+                        <td>
+                            <input type="checkbox" name="isFullPath" class='switch1' id="isFullPath" >
+                        </td>
+                    </tr>
+                    <tr style="display: none;">
+                        <td style="width:18%;"><I18N#回填分隔符></td>
+                        <td><span class="required">
+                            <input type="text" style="width:97.7%;"  name="fullPathDelimiter" class='txt' id="fullPathDelimiter" value="" >
+                        </span></td>
+                    </tr>
+					<tr class="dbsource">
+						<td   style="padding:0px;width:18%;"><I18N#主分类字段名></td>
+						<td><span class="required">
+							<input type="text"  style="width:97.7%;" name="source1" class='txt' id="source1" value="" >
+						</span></td>
+					</tr>
+					<tr class="dbsource">
+						<td   style="padding:0px;width:18%;"><I18N#次分类字段名></td>
+						<td >
+						<input type="text" name="source2"  style="width:97.7%;"  id="source2" class='txt' value="" >
+						</td>
+					</tr>
+					<tr class="dbsource">
+						<td style="padding:0px;width:18%;"><I18N#SQL语句><br/><#runtest></td>
+						<td style="width: 82%;" >
+							<table class="tableCenter" style='width: 100%;'>
+								<tr>
+									<td>
+										<span class="required">
+								<input type="text" id="sql"  style="width:100%;" class='txt' name="sql"  value="">
+<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+							</span>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<#commonHtm>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

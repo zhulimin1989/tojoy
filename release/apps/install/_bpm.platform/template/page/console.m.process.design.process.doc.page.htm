@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery-migrate.js"></script>
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+<!--页面元素样式及插件-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<link href="../commons/css/awsui.css" rel="stylesheet">
+<style>
+	/* 半透明的遮罩层 */
+	#overlay {
+		background: #f8f8f8;
+		filter: alpha(opacity=100); /* IE的透明度 */
+		opacity: 1;  /* 透明度 */
+		display: none;
+		position: absolute;
+		top: 0px;
+		left: 0px;
+		width: 100%;
+		height: 100%;
+		z-index: 100; /* 此处的图层要大于页面 */
+		display:none;
+	}
+</style>
+<title>流程模型</title>
+<script type="text/javascript">
+var workflowDocumentTypeFlag = false;
+	jQuery(document).ready(function(){
+	    //流程未保存
+		if('<#isProcessSaved>' == 'false'){
+			 /* 显示遮罩层 */
+			 showOverlay();
+			 $.simpleAlert("请先保存流程，然后编辑流程文档", "info", "no");
+		}else{
+			//初始化tab
+			var sessionId = jQuery('#sid').val();
+			var processDefId = jQuery('#processDefId').val();
+			
+			var tabs = jQuery("li[name=toolbartab]");
+			tabs.bind("click", function(){
+				var toolbarId = jQuery(this).attr("toolbarId");
+				var process_doc_frame = jQuery('#process_doc_frame');
+				var KM_frame =jQuery('#KM_frame');
+				if(toolbarId == 'toolbar_processDoc'){
+					
+					//if(process_doc_frame.attr('src') == ''){
+						var doc_url="./w?sid="+sessionId+"&cmd=CONSOLE_M_PROCESS_DOCUMENT_MAIN_READ&uuid="+processDefId;
+						process_doc_frame.height(jQuery(window).height()-43);
+						process_doc_frame.attr('src',doc_url);
+						
+						//KM_frame.attr('src',"");
+					//}
+				}else if(toolbarId == 'toolbar_KM'){
+					
+					if(KM_frame.attr('src') == ''){
+						var url="./w?sid="+sessionId+"&cmd=CONSOLE_M_PROCESS_DOCUMENT_MAIN_READ_KM&uuid="+processDefId;
+						KM_frame.height(jQuery(window).height()-43);
+						KM_frame.attr('src',url);
+						
+						process_doc_frame.attr('src',"");
+					}
+				}
+				tabs.attr("class", "tab-normal").removeAttr("active");
+				jQuery(this).attr({
+					"class": "tab-active",
+					"active": "true"
+				});
+				jQuery(".toolbar-items-container").hide();
+				jQuery("#" + toolbarId).show();
+				//jQuery("#toolbar-area").show();
+			});
+			jQuery('li[toolbarId=toolbar_processDoc]').trigger('click');
+		}
+	});
+	function showOverlay() {
+		 $("#overlay").height(document.body.scrollHeight);
+		 $("#overlay").width(document.body.scrollWidth);
+	
+		 // fadeTo第一个参数为速度，第二个为透明度
+		 // 多重方式控制透明度，保证兼容性，但也带来修改麻烦的问题
+		 $("#overlay").fadeTo(200, 100);
+	}
+</script>
+</head>
+<body>
+<table id="maintable" width="100%"  border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+	<tr>
+		<td><div id="toolbar-tab" class="toolbar-tab-box" style="line-height: 20px;">
+				<ul class="toolbar-tabs">
+					<li name="toolbartab" toolbarId="toolbar_processDoc" class="tab-active" active="true">流程文档</li>
+					<!--li name="toolbartab" toolbarId="toolbar_KM" class="tab-normal">知识卡片</li-->
+				</ul>
+			</div></td>
+	</tr>
+	<tr>
+		<td><div id="toolbar-area" style="background:#FFFFFF;">
+				<div id="toolbar_processDoc" class="toolbar-items-container">
+					<iframe id="process_doc_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+				</div>
+				<div id="toolbar_KM" class="toolbar-items-container" style="display:none;">
+					<iframe id="KM_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+				</div>
+			</div></td>
+	</tr>
+</table>
+<input id="sid" name="sid" type="hidden" value="<#sid>"/>
+<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+<div id="overlay"></div>
+</body>
+</html>

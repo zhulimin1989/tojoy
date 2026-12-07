@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 语句不允许为空 = "<I18N#语句不允许为空>";
+			var 显示字段不允许为空 = "<I18N#显示字段不允许为空>";
+			var 取值字段不允许为空 = "<I18N#取值字段不允许为空>";
+			var XML数据字典编辑 = "<I18N#XML数据字典编辑>";
+		</script>
+		<title><I18N#UI组件网格数据字典></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			var sessionId = '<#sid>';
+			var appId = '<#appId>';
+			var fileName = <#fileName>;
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/dict/griddictionary/js/console.m.ui.design.dict.griddictionary.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/dict/griddictionary/css/console.m.ui.design.dict.griddictionary.css">
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+		<link type="text/css" rel="stylesheet" href="../apps/_bpm.platform/css/amc/console.admin.amc.common.css"/>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain' class="frmMainText">
+			<table style="border:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td style="width:18%;"><I18N#模式></td>
+						<td style="width:82%;">
+						<input type="radio" class="awsui-radio" checked="checked" name="mode" id="mode1" value="dialog">
+						<label class="awsui-radio-label" for="mode1"><I18N#对话框模式></label>
+						<input  type="radio" class="awsui-radio"    name="mode" id="mode0" value="list">
+						<label class="awsui-radio-label" for="mode0"><I18N#下拉模式> </label></td>
+					</tr>
+					<tr id="nomal" >
+						<td><I18N#文件名></td>
+						<td >
+							<select style="width:100%;" name="dictionryName" id="dictionryName"></select>
+						</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td >
+						<input type="checkbox" class="awsui-checkbox"  name="multiple" id="multiple"   onchange="UIConfig.isSetCascade();return false" value="<I18N#允许行多选>"/>
+						<label class='awsui-checkbox-label' for="multiple"><I18N#允许行多选> </label>
+						<span id="validateSpan">
+						<input type="checkbox" class="awsui-checkbox"  checked=checked name="validate" id="validate" value="<I18N#数据效验>"/>
+						<label class='awsui-checkbox-label' for="validate"><I18N#数据校验></label>
+						</span>
+						<input type="checkbox" class="awsui-checkbox" checked=checked  name="clearData" id="clearData" value="<I18N#允许清空>"/>
+						<label class='awsui-checkbox-label' for="clearData"><I18N#允许清空></label>
+							<a class="helpclshidden" style="display: inline-block;margin-top: 5px;" href="###" onclick="UIConfig.openDictionary();return false;">
+								<i class='awsui-iconfont' style='color:#fb9a66;font-size: 16px;padding-right: 5px;'>&#xe7dc;</i>
+								<I18N#表格字典管理器>
+							</a>
+						</td>
+					</tr>
+					<tr id="separatedTr" style="display:none">
+						<td><label><I18N#行多选分隔符></label></td>
+						<td nowrap="nowrap" >
+						<input type="radio" name="separator" id="separated0" class="awsui-radio" value=' '>
+						<label class="awsui-radio-label" for='' for="separated0">(<I18N#空格>)&nbsp;&nbsp;</label>
+						<input type="radio" name="separator" id="separated1" class="awsui-radio" value=',' checked>
+						<label class="awsui-radio-label" for="separated1"><font color="red"><b>,</b></font>(<I18N#逗号>)&nbsp;&nbsp;</label>
+						<input type="radio" name="separator" id="separated2" class="awsui-radio" value='|'>
+						<label class="awsui-radio-label" for="separated2"><font color="red"><b>|</b></font>(<I18N#竖线>)</label>
+						&nbsp;&nbsp;&nbsp;&nbsp;<img style="top:-1px;position: relative;" src="../commons/img/help_16.png" style="cursor: help;" title="<I18N#避免和回填值>（<I18N#如复选组列表等>）<I18N#使用同样的分隔符>。如：字典多选用竖线，复选组、列表、地址簿等只能用逗号分隔；字典单选，复选组、列表、地址簿等也只能用逗号分隔"/>
+						</td>
+					</tr>
+					<tr style="display: none;">
+						<td>&nbsp;</td>
+						<td >
+							<input type="checkbox" class="awsui-checkbox"  name="xmlShowRule" id="xmlShowRule"   onchange="UIConfig.isSetCascade();return false"/>
+							<label class='awsui-checkbox-label' for="xmlShowRule"><I18N#显示规则> </label>
+						</td>
+					</tr>
+					<tbody id="shrule"  style="display:none">
+					<tr>
+						<td>SQL<I18N#语句></td>
+						<td nowrap="nowrap" >
+							<span class="required">
+							<textarea class='awsui-textarea'  name='sql' style='width:97%;overflow:auto;height: 58px;' id='sql'></textarea>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td><I18N#显示字段></td>
+						<td nowrap="nowrap" >
+							<span class="required">
+							<input class='txt'  name='showField' style='width:97%;' id='showField'/>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td><I18N#取值字段></td>
+						<td nowrap="nowrap" >
+							<span class="required">
+							<input class='txt'  name='valueField' style='width:97%;' id='valueField'/>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td>&nbsp;</td>
+						<td nowrap="nowrap" >
+							<I18N#显示规则只针对此字段>
+						</td>
+					</tr>
+					</tbody>
+					<tr>
+						<td>&nbsp;</td>
+						<td ><label><img src="../apps/_bpm.platform/ui/dict/griddictionary/img/bf_nonew.gif"> <I18N#请选择一个XML数据字典配置方案>(<font color="red"><I18N#输入框支持模糊搜索>，@<I18N#公式></font>),<I18N#若不存在可点击右侧图标进行新建></label></td>
+					</tr>
+				</tbody>
+			</table>
+			<#commonHtm>
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 100%;'>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#回调方法清空数据的时候生效></font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">dictCallBack</span>(<span style="font-style: italic;">boItemName</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码>，A，B<I18N#为字段名称></font><br/>
+							<font color="green">&nbsp;&nbsp;//if("A"==boItemName){</font><br/>
+							<font color="green">&nbsp;&nbsp;//&nbsp;&nbsp; alert("A<I18N#字段数据被清空>！");</font><br/>
+							<font color="green">&nbsp;&nbsp;//}else if("B"==boItemName){</font><br/>
+							<font color="green">&nbsp;&nbsp;//&nbsp;&nbsp; alert("<I18N#B字段数据被清空>！");</font><br/>
+							<font color="green">&nbsp;&nbsp;//}</font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

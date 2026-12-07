@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+		<script type="text/javascript">
+			var 主表 = "<I18N#主表>";
+			var 子表 = "<I18N#子表>";
+			var 存储名称 = "<I18N#存储名称>";
+			var 存储标题 = "<I18N#存储标题>";
+			var 类型 = "<I18N#类型>";
+			var 请选择 = "<I18N#请选择>";
+			var 模型 = "<I18N#模型>";
+			var 存储 = "<I18N#存储>";
+			var 已经存在 = "<I18N#已经存在>";
+			var 请重新选择 = "<I18N#请重新选择>";
+			var 请选择模型 = "<I18N#请选择模型>";
+			var 请选择存储模型 = "<I18N#请选择存储模型>";
+			var 不存在 = "<I18N#不存在>";
+			var 表单名称 = "<I18N#表单名称>";
+			var 请选择实体模型 = "<I18N#请选择实体模型>";
+			var 表单类型 = "<I18N#表单类型>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除吗 = "<I18N#确定要删除吗>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 请选择要删除的记录 = "<I18N#请选择要删除的记录>";
+			var 外部数据源 = "<I18N#外部数据源>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title><I18N#添加子表></title>
+<!--基本样式和js -->
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<!--grid 资源-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.form.add.grid.js"></script>
+<style>
+	.awsui-combobox-wrap {
+		position: static;
+		zoom: 1;
+		white-space: nowrap;
+	}
+	.awsui-select2-dropdown-height .select2-results > .select2-results__options{
+		height: 85px;
+		max-height: 85px;
+		overflow-y: auto;
+	}
+</style>
+<script>
+	var formDefId="<#formDefId>";
+	var sid="<#sid>";
+	var metaDatas=<#metaDatas>;
+	<#hashStepName>;
+</script>
+</head>
+
+<body>
+    <div class="awsui-toolbar fixed"  style='position:fixed;'>
+		<div class="awsui-btn-group">
+			<span type="button" class="awsui-btn awsui-btn-blue" id="add"  title="" onclick="handleAdd();"><I18N#新增></span>
+			<span type="button" class="awsui-btn awsui-btn-danger" id="remove" onclick="removeItem();" ><I18N#删除></span>
+		</div>
+    </div>
+	<div id="sub_grid" ></div>
+</body>
+</html>

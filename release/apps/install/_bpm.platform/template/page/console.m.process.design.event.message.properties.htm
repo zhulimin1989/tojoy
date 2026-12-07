@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 输入的内容不允许包含引号 = "<I18N#输入的内容不允许包含引号>";
+			var 消息接口 = "<I18N#消息接口>";
+			var 消息 = "<I18N#消息>";
+			var 不允许空 = "<I18N#不允许空>";
+			var 消息不允许空 = "<I18N#消息不允许空>";
+			var 服务配置中请稍后 = "<I18N#服务配置中请稍后>";
+			var 配置失败可能是网络超时 = "<I18N#配置失败可能是网络超时>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<!--jQuery及JSON-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/json.js'></script>
+<!--属性页公共样式-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+<!--页面元素样式及插件-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+<!--属性页工具类-->
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 关联规则 = "<I18N#关联规则>";
+		var 请选择 = "<I18N#请选择>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+	</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.message.properties.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+	<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+<script type="text/javascript" >
+	var corelationArray = <#corelationArray>;
+	var corelationSelectVal = "<#corelationSelectVal>";
+	var corelationSelectName = "<#corelationSelectName>";
+</script>
+
+<script type="text/javascript" >
+	var extend = <#extend>;
+	var ccSoapList = <#ccSoapList>;
+	var extendParamJson = "<#extendParamJson>";
+	var formulaLabelMap = parent.formulaLabelMap;
+	var boExpressKeywords = parent.boExpressKeywords;
+</script>
+<!--其余业务相关-->
+<title><#title></title>
+	<style>
+		pre.CodeMirror-line{
+			line-height: 15px !important;
+		}
+		.rightDiv{
+			top: 1px !important;
+		}
+	</style>
+</head>
+<body>
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+	<tr>
+		<td><div class="toolbar-tab-box" style="line-height: 32px;">
+				<ul class="toolbar-tabs">
+					<li name="toolbartab" toolbarId="toolbar-appConfig" class="tab-active" active="true"><I18N#基本属性></li>
+					<li name="toolbartab" toolbarId="toolbar-mapping" class="tab-normal"  style="display: none;"><I18N#数据映射></li>
+				</ul>
+			</div></td>
+	</tr>
+	<tr>
+		<td><div id="toolbar-area" style="background:#FFFFFF;overflow:auto;" >
+				<div id="toolbar-appConfig" class="toolbar-items-container">
+					<form id="frmMessage" name="frmMessage" action="./w">
+						<div id="commonCofing">
+
+
+							<div class="console-content"  id="send_div" style="border:none;padding-top:8px;">
+								<div class="console-main">
+									<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+											<span class="console-title" >
+												<I18N#消息接口>
+											</span>
+									</div>
+									<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+
+										<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6">
+											<#send_ws_list>
+										</div>
+										<div class="awsui-col-sm-6 awsui-col-md-6 awsui-col-xs-6">
+											<span class="required">
+											<#msg_catch_list>
+											</span>
+										</div>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="console-content"  id="tr_msg" style="border:none;padding-top:8px;">
+								<div class="console-main">
+									<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+											<span class="console-title" >
+												<I18N#消息>
+											</span>
+									</div>
+									<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+										<span class="required">
+										<#messageName>
+										</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="console-content" id="corelationContentExt" style="border:none;padding:0px;">
+
+								<div class="console-item" id="corTr"  itemname="isCorelation" checkboxid="isCorelation" propstag="isCorelation" style="border-bottom: 1px solid #e9e9e9;">
+									<div class="console-main" style="height:28px;line-height:28px;">
+										<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title" >
+													<span  class="changerequired">
+														<label><I18N#关联规则></label>
+													</span>
+
+												</span>
+										</div>
+										<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+											<div class="awsui-col-sm-7 awsui-col-md-7 awsui-col-xs-7">
+												<div class="console-type">
+													<I18N#消息关联规则描述>
+												</div>
+											</div>
+											<div class="awsui-col-sm-5 awsui-col-md-5 awsui-col-xs-5">
+												<div id="isCorelationPanel" style="width:100%;">
+ 													<div id="corelation-console-menu" class="console-menu" style="float:left;width: 45%;padding-top:2px;"></div>
+													<input type="hidden" id="corelation" name="corelation" >
+													<input type="text" id="meAt" class="awsui-input awsui-at" style="width:50%;display: none;float:left;margin-left:5px;" >
+												</div>
+
+
+											</div>
+										</div>
+										<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+													<span class="console-switchbutton">
+														<input type="checkbox" name="isCorelation" id="isCorelation" onclick="" />
+													</span>
+										</div>
+									</div>
+								</div>
+							</div>
+								<div class="console-content" id="corelationContent" style="border:none;padding:0px;">
+								<div class="console-item" id="boundryTr"   itemname="cancelActivityck" checkboxid="cancelActivityck" propstag="cancelActivityck" style="border-bottom: 1px solid #e9e9e9;">
+									<div class="console-main">
+										<div class="awsui-col-sm-2 awsui-col-md-2 awsui-col-xs-2">
+												<span class="console-opt-title" >
+														<label><I18N#中断></label>
+												</span>
+										</div>
+										<div class="awsui-col-sm-9 awsui-col-md-9 awsui-col-xs-9">
+											<div class="console-type">
+												<I18N#是否中断任务>
+											</div>
+										</div>
+										<div class="awsui-col-sm-1 awsui-col-md-1 awsui-col-xs-1">
+													<span class="console-switchbutton">
+														<input type="checkbox" name="cancelActivityck" id="cancelActivityck" onclick="" />
+													</span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+
+
+						</div>
+
+						</form>
+						
+						<form id="frmMain" name="frmMain" action="./w">
+						  <#sid>
+						  <input id="eventDefinitions" name="eventDefinitions" type="hidden" value='<#eventDefinitions>'/>
+						  <!-- <I18N#应用配置> -->
+						  <input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+						  <input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+						  <input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+						  <input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+						  <#cancelActivity>
+						  <input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+						  <input type='hidden' name='incomingGatewayType' id='incomingGatewayType' value='<#incomingGatewayType>'>
+						  <input type='hidden' name='branchGatewayType' id='branchGatewayType' value='<#branchGatewayType>'>
+					</form>
+				</div>
+				<div id="toolbar-mapping" class="toolbar-items-container " style="display:none;">
+					<iframe id="mappingFrame" name="mappingFrame" width="100%" height="100%"  scrolling="no"  frameborder="0" >
+					</iframe>
+				</div>
+			</div>
+		</td>
+	</tr>
+</table>
+<form name="mappingForm" action='./w' method="post">
+	<#sid>
+	<input name="cmd" type="hidden" value="CONSOLE_M_PROCESS_SERVICETASK_MAPPING_PAGE"/>
+	<input name="options" type="hidden"/>
+</form>
+</body>
+</html>

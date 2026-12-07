@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title><I18N#决策模型库></title>
+    <style scoped>
+        #app{
+            height: 100%;
+        }
+        .el-message-box{
+            margin: 0 auto;
+        }
+    </style>
+	<script src="../commons/js/vue/vue@3.2.31/vue.global.prod.js"></script>
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="../commons/js/awsui.js"></script>
+    <script type="text/javascript" src="../commons/js/public.js"></script>
+
+    <script src="../apps/_bpm.platform/js/dmn/console.m.dmn.list.js"></script>
+    <link rel="stylesheet" href="../commons/css/awsui.css">
+    <script>
+        const settingParam = {
+            sessionId : "<#sessionId>",
+            appId : "<#appId>",
+            appName : "<#appName>",
+            categoryName : "<#categoryName>"
+        }
+        const axiosBaseUrl = './'
+        var 受管 = "<I18N#受管>";
+        var 另存 = "<I18N#另存>";
+        var 确定 = "<I18N#确定>";
+        var 取消 = "<I18N#取消>";
+        var 不受管 = "<I18N#不受管>";
+        var 请选择 = "<I18N#请选择>";
+        var 删除成功 = "<I18N#删除成功>";
+        var 开始下载 = "<I18N#开始下载>";
+        var 正在保存 = "<I18N#正在保存>";
+        var 保存成功 = "<I18N#保存成功>";
+        var 修改成功 = "<I18N#修改成功>";
+        var 上传成功 = "<I18N#上传成功>";
+        var 下载成功 = "<I18N#下载成功>";
+        var 模型分类 = "<I18N#模型分类>";
+        var 不能包含 = "<I18N#不能包含>";
+        var 决策名称 = "<I18N#决策名称>";
+        var 不允许为空 = "<I18N#不允许为空>";
+        var 决策组名称 = "<I18N#决策组名称>";
+        var 新决策名称 = "<I18N#新决策名称>";
+        var 新决策组名称 = "<I18N#新决策组名称>";
+        var 决策迁移成功 = "<I18N#决策迁移成功>";
+        var 决策模型发布成功 = "<I18N#决策模型发布成功>";
+        var 此决策模型已经是发布状态 = "<I18N#此决策模型已经是发布状态>";
+        var 请勾选一条记录 = "<I18N#请勾选一条记录>";
+        var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+        var 请选择或输入一个应用分类 = "<I18N#请选择或输入一个应用分类>";
+        var 请选择迁移到的目标业务模型 = "<I18N#请选择迁移到的目标业务模型>";
+        var 请选择或输入一个决策组 = "<I18N#请选择或输入一个决策组>";
+        var 请选择迁移到的目标决策组 = "<I18N#请选择迁移到的目标决策组>";
+        var 正在迁移决策组请稍候 = "<I18N#正在迁移决策组请稍候>";
+        var 目标决策组与原决策组相同请重新选择 = "<I18N#目标决策组与原决策组相同请重新选择>";
+    </script>
+    <link rel="stylesheet" href="../commons/css/font/iconfont.css">
+    <link rel="stylesheet" href="../commons/js/vue/element-plus/index.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.css"></link>
+    <style scoped>
+        .awsui-right {
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+<div id="app">
+</div>
+<script type="text/x-template" id="tempApp">
+	<model-list ref="ModelList" :modelTypes="modelTypes"
+				:buttonLists="buttonLists"
+				:buttonListsBottom="buttonListsBottom"
+				:tableInfos="tableInfos"
+				:detailsList="detailsList"
+				:detailTitle="detailTitle"
+				:menuList="menuList"
+				:modelId="modelId"
+				:axiosParams="axiosParams"
+				@methodsWords="methodsWords"
+				@getCheckData="getCheckData"
+				@updataDetailList="updataDetailList"
+				@menuItemClick="menuItemClick"
+				@updateTitleName="updateTitleName"
+				@getTableData="getTableData"
+				@categoryNameClick="categoryNameClick"
+				@groupClick="groupClick"
+				@popMenu="popMenu"
+				@imgClick="imgClick"
+				@groupNameEdit="groupNameEdit"
+                @handleIconFont="handleIconFont">
+	</model-list>
+</script>
+<!-- 引入组件库 -->
+<script src="../commons/js/vue/element-plus/ele.js"></script>
+<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+<script src="../apps/_bpm.platform/js/model/components/model-list/umd/model-list.umd.min.js"></script>
+<script lang="ts">
+    const apps = {
+        template: "#tempApp",
+        data() {
+            return {
+                modelTypes: "BMDMNCategory",
+                buttonLists: [ // 头部按钮组合
+					{name: "新建", type: "primary", methods: "addBtn"},
+					{name: "导入标准DMN", methods: "importBtn"},
+				],
+                buttonListsBottom: [//底部按钮组合
+					{name: "删除", type: "danger", methods: "deleteBtn",groups:false},
+					{name: "另存为...", methods: "saveModelItem",groups:false,single: true},
+					{name: "转移至...", methods: "moveModelItem",groups:false,single: true},
+					{name: "导出标准DMN", methods: "exportBtn",groups:false,single: true}
+				],
+                tableInfos: [{ prop: "versionName" }],
+                detailsList: {}, detailTitle: {}, checkData: {},
+                menuList: [/*{
+					id: 1,
+					children: [
+						/!*{
+							id: "updateBMDMNName",
+							label: "",
+							edit:true,
+							icon: "&#xe636;",
+							methods: 'updateModelItemName'
+						},*!/
+						/!*{
+							id: "BMDMNIcon",
+							label: "图标",
+							methods: 'changeModelItemIcon',
+							rightOptions: {
+								type: "background", //必传，type为"background"时，改变背景颜色，图标颜色固定，type为"icon"时改变图标颜色，背景颜色固定
+								fatherWidth: 26, //非必传，展示区域宽高，type为"background"时代表外层圆形直径，type为"icon"时代表外层正方形宽高，如不传分别默认80px和30px
+								iconFontSize: 16, //非必传，展示区域iconfont字体大小，如不传分别默认30px和16px,
+								icon: '&#xe68c;',
+								close:true,
+								methods:'iconFun'
+							},
+						}*!/
+					]
+				},*/
+				{
+					id: 1,
+					children: [
+						/*{
+							id: "openBMDMNModel",
+							label: "在新标签页打开",
+							icon: "&#xe602;",
+							methods: 'openNewPage'
+						},*/
+						{
+							id: "saveBMDMNItem",
+							label: "另存为...",
+							methods: 'saveDmnModelItem'
+						},
+						{
+							id: "moveBMDMItem",
+							label: "转移至...",
+							methods: 'moveDmnModelItem'
+						}
+					]
+				},
+				{
+					id: 2,
+					children: [
+						{
+							id: "deleteBMDMNItem",
+							label: "删除",
+							icon: "&#xe626;",
+							color:"#dc4f39",
+							methods: 'deleteModelItem'
+						}
+					]
+				}],
+                menuItem: {},
+            }
+        },
+        methods: {
+            getTableData(tableItem) {
+                this.detailsList = tableItem
+                this.createDetail()
+            },
+            methodsWords(val) {
+                this[val.methods]()
+            },
+            getCheckData(val) {
+                this.checkData = val;
+            },
+            addBtn() {
+				try {
+					parent.processCreateModel('BMDMNCategory', settingParam.categoryName, settingParam.appId);
+				} catch (e) {
+				}
+            },
+            checkBtn() {
+                console.log("点击了结构检查按钮", this.checkData);
+            },
+            loadingBtn() {
+                console.log("点击了加载中...", this.checkData);
+            },
+            deleteBtn() {
+                this.$refs.ModelList.closeMenu();
+                let checkDatas = []
+                let that = this;
+                this.checkData.filter(item=>{
+                    checkDatas.push(item)
+                })
+                this.$confirm('确定要删除吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                }).then(() => {
+                    const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                    urlAxios.post({
+                        url: "jd",
+                        data: {
+                            cmd: "CONSOLE_M_DMN_DESIGNER_LIST_REMOVE",
+                            dmnDefIds: checkDatas.join(' '),
+                            appId:settingParam.appId,
+                        },
+                    }).then(function (response, options) {
+                        if (response.result == "ok") {
+                            $.simpleAlert(删除成功, "ok", 2000, {
+                                callback() {
+                                    that.refreshCurrentList();
+									try {
+										parent.refreshLastList();
+										parent.parent.closeModelTab(checkDatas.join(' '));
+									} catch (e) {
+									}
+                                }
+                            });
+                        }
+                    });
+                }).catch((e) => {
+                    console.log(e);
+                });
+            },
+            exportBtn() {
+                let checkDatas = []
+                this.checkData.filter(item=>{
+                    checkDatas.push(item)
+                })
+                DMNList.exportDefineFile(checkDatas);
+            },
+			moveModelItem() {
+                let checkDatas = []
+                this.checkData.filter(item=>{
+                    checkDatas.push(item)
+                })
+                DMNList.openMoveDmnToOtherDlg(checkDatas,settingParam.sessionId,settingParam.appId,settingParam.categoryName);
+            },
+            moveDmnModelItem() {
+                this.$refs.ModelList.closeMenu();
+                var data = [this.menuItem.id];
+                DMNList.openMoveDmnToOtherDlg(data,settingParam.sessionId,settingParam.appId,settingParam.categoryName);
+            },
+            deleteModelItem() {
+                let that = this;
+                let dmnDefId = this.menuItem.id;
+                this.$confirm('确定要删除吗?', '提示', {
+                    confirmButtonText: '确定',
+                    cancelButtonText: '取消',
+                }).then(() => {
+                    const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                    urlAxios.post({
+                        url: "jd",
+                        data: {
+                            cmd: "CONSOLE_M_DMN_DESIGNER_LIST_REMOVE",
+                            dmnDefIds: dmnDefId,
+                            appId:settingParam.appId,
+                        },
+                    }).then(function (response, options) {
+                        if (response.result == "ok") {
+                            $.simpleAlert(删除成功, "ok", 2000, {
+                                callback() {
+                                    that.refreshCurrentList();
+									try {
+										parent.parent.closeModelTab(dmnDefId);
+										parent.refreshLastList();
+									} catch (e) {
+									}
+                                }
+                            });
+                        }
+                    });
+                }).catch((e) => {
+                    console.log(e);
+                });
+            },
+			saveModelItem(){
+                let checkDatas = []
+                this.checkData.filter(item=>{
+                    checkDatas.push(item)
+                })
+                DMNList.openDefineFileSaveAsDlg(checkDatas,settingParam.sessionId,settingParam.appId,settingParam.categoryName);
+            },
+            saveDmnModelItem(){
+                this.$refs.ModelList.closeMenu();
+                var data = [this.menuItem.id];
+                DMNList.openDefineFileSaveAsDlg(data,settingParam.sessionId,settingParam.appId,settingParam.categoryName);
+            },
+            importBtn() {
+                DMNList.openImportDmnDefineDlg();
+            },
+            updataDetailList(data) {
+                this.detailsList = data;
+                this.createDetail();
+            },
+            //构建详细信息的list
+            createDetail() {
+                this.detailTitle = [{name: "版本ID", infos: this.detailsList.versionId},{name: "模型ID", infos: this.detailsList.id}];
+            },
+            //按钮点击事件
+            menuItemClick(item) {
+                this.menuItem = item;
+            },
+            //menu触发的方法
+            doThings() {
+                console.log("点击了在新标签打开按钮", this.menuItem);
+            },
+            updateTitleName(titleName) {
+                DMNList.modifyDmnDefName(this.detailsList.id,titleName,this.detailsList.name);
+            },
+            //列表name点击事件
+			categoryNameClick(item) {
+                var tabTitle = item.name + " ";
+                tabTitle += item.versionName;
+                tabTitle += "(" + item.versionStatus + ")";
+				try {
+					parent.openDmnCard(item.id, item.name, item.appId, item.categoryName,item.groupName,tabTitle,false,false);
+				} catch (e) {
+				}
+            },
+            //分组列表 运行点击事件
+            groupClick(item) {
+                /*alert("此处功能未实现，敬请稍候！");*/
+                /*console.log(item)*/
+            },
+			//触发popMenu自定义按钮自定义的方法
+			popMenu(methodsWords,data) {
+				this[methodsWords]();
+				/*this.$refs.ModelList.closeMenu();*/
+			},
+            refreshCurrentList(){
+                 this.$refs.ModelList.refreshBtn();
+            },
+            openNewPage(){
+                var tabTitle = this.menuItem.name + " ";
+                if(typeof(this.menuItem.versionNo) != "undefined" && this.menuItem.versionNo != ""){
+                    tabTitle += this.menuItem.versionNo.replace("V","v");
+                }
+                tabTitle += "(" + this.menuItem.versionStatus + ")";
+				try {
+					parent.openDmnCard(this.menuItem.id, this.menuItem.name, this.menuItem.appId, this.menuItem.categoryName,this.menuItem.groupName,tabTitle,false,false);
+				} catch (e) {
+				}
+            },
+            updateModelItemName(updateTitleName){
+                DMNList.modifyDmnDefName(this.menuItem.id,updateTitleName,this.menuItem.name);
+            },
+            imgClick(){
+                let dmnDefId = this.detailsList.id;
+                const urlAxios = axiosapp?.config.globalProperties.awsuiaxios;
+                urlAxios.post({
+                    url: "jd",
+                    data: {
+                        cmd: "CONSOLE_M_DMN_DESIGNER_PNG_URL_QUERY",
+                        dmnDefId: dmnDefId,
+                        appId: settingParam.appId,
+                    },
+                }).then(function (response, options) {
+                    if (response.result == "ok") {
+                        var widht, height;
+                        if (window.screen.availWidth < 1100) {
+                            width = 650;
+                        } else {
+                            width = $(window).width() * 0.8;
+                        }
+                        width = width > 1000 ? 1000 : width;
+                        $("#dmnBigImgDialog").dialog({
+                            width: width,
+                            onClose: function () {
+                                $("#bigimg").hide();
+                            }
+                        });
+                        $("#bigimg").attr("src", response.data + "&r=" + Math.random());
+                        $("#bigimg").show();
+                    }
+                });
+            }
+        }
+    }
+    var app = Vue.createApp(apps)
+    app.use(ModelList);
+    var axiosapp = app.use(app);
+    var appListInstance = app.mount('#app');
+    window.dmnListInstance = appListInstance;
+</script>
+<iframe id='downloadDmnFileIframe' src="" bordercolor="0" height="0" width="0"> </iframe>
+<!-- 另存为窗口 -->
+<div style="width:565px;display:none;" id="dialogSaveAs">
+    <div style="width: 503px;min-height: 180px;border: 1px solid #ccc;padding: 20px 30px;">
+        <table>
+            <tr height="46">
+                <td width="100"><I18N#应用名称></td>
+                <td class="required"><select id="saveAsAppId"></select></td>
+            </tr>
+            <tr height="46">
+                <td width="100"><I18N#模型分类></td>
+                <td class="required"><select id="saveAsGroupName"></select></td>
+            </tr>
+            <tr height="46">
+                <td width="100"><I18N#决策名称></td>
+                <td class="required"><input name="saveAsDmnName" type="text" class="awsui-textbox" id="saveAsDmnName" placeholder="<I18N#决策名称>"  style="box-sizing:border-box;height: 28px;width:369px;position: relative;"/></input></td>
+            </tr>
+            <tr height="46" style="display: none">
+                <td width="100"><I18N#决策组名称></td>
+                <td class="required"><select id="saveAsDmnGroupName"></select></td>
+            </tr>
+            <tr height="46">
+                <td width="100"><I18N#是否受管></td>
+                <td><input type="checkbox" name="ifManaged" id="ifManaged"></td>
+            </tr>
+        </table>
+    </div>
+</div>
+<!-- 迁移至窗口 -->
+<div id="dmnMoveDialog" style="width:400px;display:none" title='<I18N#请选择迁移到的分类模型>'>
+    <div style="height:90px;padding: 20px 20px;"class="dlg-content awsui-ux">
+        <table border="0" width="100%">
+            <tr height="46">
+                <td align="left"><I18N#应用名称> </td>
+                <td align="left">
+                    <select class=actionsoftSelect name="appList" id="appList" style='width:100%;'>
+                    </select></td>
+            </tr>
+            <tr height="46">
+                <td align="left"><I18N#业务模型分类> </td>
+                <td align="left">
+                    <select class=actionsoftSelect name="dmnCategory" id="dmnCategory" style='width:100%;'>
+                    </select></td>
+            </tr>
+            <tr height="46" style="display: none">
+                <td align="left"><I18N#决策组名称> </td>
+                <td align="left">
+                    <select class=actionsoftSelect name="dmnGroup" id="dmnGroup" style='width:100%;'>
+                    </select></td>
+            </tr>
+        </table>
+    </div>
+    <div class="dialog-button-wrap" style="text-align:right">
+        <div class="dlg-button">
+            <button class="button blue" onclick="DMNList.moveDmnToOtherSend();return false;"><I18N#确定></button>
+            <button class="button" onclick="$('#dmnMoveDialog').dialog('close');return false;"><I18N#取消></button>
+        </div>
+    </div>
+</div>
+<!-- 修改决策名窗口 -->
+<div id="modifyDmnDefNameDialog" style="width:500px;display:none" title='<I18N#修改决策模型名称>'>
+    <div style="height:50px;padding: 17px"class="dlg-content awsui-ux">
+        <table border="0" width="100%">
+            <tr height="46">
+                <td width="100"><I18N#决策名称></td>
+                <td class="required">
+                    <input name="modifyDmnDefName" type="text" class="awsui-textbox" id="modifyDmnDefName" placeholder="<I18N#决策名称>"  style="box-sizing:border-box;height: 28px;width:369px;position: relative;"/></input>
+                    <input id="modifyDmnDefId" type="hidden">
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="dialog-button-wrap" style="text-align:right">
+        <div class="dlg-button">
+            <button class="button blue" onclick="DMNList.modifyDmnDefName();return false;"><I18N#确定></button>
+            <button class="button" onclick="$('#modifyDmnDefNameDialog').dialog('close');return false;"><I18N#取消></button>
+        </div>
+    </div>
+</div>
+
+<!-- 修改决策组名称窗口 -->
+<div id="modifyDmnGroupNameDialog" style="width:500px;display:none" title='<I18N#修改决策组名称>'>
+    <div style="height:50px;padding: 17px"class="dlg-content awsui-ux">
+        <table border="0" width="100%">
+            <tr height="46">
+                <td width="100"><I18N#决策组名称></td>
+                <td class="required"><select id="modifyDmnGroupName"></select></td>
+            </tr>
+        </table>
+    </div>
+    <div class="dialog-button-wrap" style="text-align:right">
+        <div class="dlg-button">
+            <button class="button blue" onclick="DMNList.modifyDmnGroupName();return false;"><I18N#确定></button>
+            <button class="button" onclick="$('#modifyDmnGroupNameDialog').dialog('close');return false;"><I18N#取消></button>
+        </div>
+    </div>
+</div>
+
+<!-- 导入标准DMN窗口 -->
+<div id="importDmnDefineFileDialog" style="width:500px;display:none" title='<I18N#导入决策文件>'>
+    <div style="height:130px;padding: 17px"class="dlg-content awsui-ux">
+        <table border="0" width="100%">
+            <tr height="46">
+                <td width="100"><I18N#决策名称></td>
+                <td class="required"><input name="importDmnName" type="text" class="awsui-textbox" id="importDmnName" placeholder="<I18N#决策名称>"  style="box-sizing:border-box;height: 28px;width:369px;position: relative;"/></input></td>
+            </tr>
+            <tr height="46" style="display: none">
+                <td width="100"><I18N#决策组名称></td>
+                <td class="required"><select id="importDmnGroupName"></select></td>
+            </tr>
+            <tr height="46">
+                <td width="100"><I18N#模型分类></td>
+                <td class="required"><select id="importDmnCategory"></select></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><span class="button blue" onclick="DMNList.validataUpFileName();"><I18N#上传本地决策文件></span><span style="display: none" id="upDmnFile" class="button blue" onclick="return false;"><I18N#上传本地决策文件></span><input type="file" style="display:none;" id="upfile_upDmnFile" accept=".dmn,"></td>
+            </tr>
+        </table>
+    </div>
+    <div class="dialog-button-wrap" style="text-align:right">
+        <div class="dlg-button">
+            <button class="button" onclick="$('#importDmnDefineFileDialog').dialog('close');return false;"><I18N#关闭></button>
+        </div>
+    </div>
+</div>
+
+<div id="dmnBigImgDialog" style="width:800px;height:390px;display:none" title='<I18N#决策图>'>
+    <div id="dmnBigImgDialogContent" style="height:320px;" class="dlg-content awsui-ux">
+        <div style="width:100%;height:320px;overflow: auto;text-align: center"><img id='bigimg' style="display:none;"/>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

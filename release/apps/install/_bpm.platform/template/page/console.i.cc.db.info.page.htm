@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+
+<title>数据库连接配置</title>
+<style>
+	.txt{padding: 4px 0;text-indent:4px;}
+</style>
+<script type="text/javascript">
+$(document).ready(function(){
+	$("#cc-info-title").off("click").on("click", function () {
+		$(this).siblings().removeClass('current');
+		$(this).addClass('current');
+		$("#ccinfo-tab-content").show();
+		$("#ccrelation-tab-content").hide();
+ 	});
+
+	$("#cc-relation-title").off("click").on("click", function () {
+		$("#ccrelation-tab-content").empty();
+		$(this).siblings().removeClass('current');
+		$(this).addClass('current');
+		$("#ccinfo-tab-content").hide();
+		$("#ccrelation-tab-content").show();
+		getCcRelationData();
+	});
+
+});
+
+
+function trim(str){
+    return str.replace(/(^\s*)|(\s*$)/g, "");
+}
+function getVal(r){
+	var value="";
+	if($("#"+r).length>0){
+		value=$("#"+r).val();
+	}
+
+	if (value == null) {
+		return "";
+	}
+	return trim(value); // trim(value)
+}
+
+function changeLocal(driver) {
+	var r = {
+		"oracle.jdbc.driver.OracleDriver" : "jdbc:oracle:thin:@192.168.0.x:1521:ORCL",
+		"com.mysql.jdbc.Driver" : "jdbc:mysql://192.168.0.x:3306/test",
+		"net.sourceforge.jtds.jdbc.Driver" : "jdbc:jtds:sqlserver://192.168.0.x:1433/test",
+		"com.microsoft.sqlserver.jdbc.SQLServerDriver" : "jdbc:sqlserver://192.168.0.x:1433; DatabaseName=test",
+		"com.ibm.db2.jcc.DB2Driver" : "jdbc:db2://192.168.0.x:50000/test",
+		"org.postgresql.Driver" : "jdbc:postgresql://192.168.0.x:5432/test",
+		"com.oscar.Driver" : "jdbc:oscar://192.168.0.x:2003/osrdb",
+		"dm.jdbc.driver.DmDriver" : "jdbc:dm://192.168.0.x:5236/DAMENG",
+		"com.informix.jdbc.IfxDriver" : "jdbc:informix://192.168.0.x:9088/test:INFORMIXSERVER=gbaseserver;DB_LOCALE=zh_CN.utf8;CLIENT_LOCALE=zh_CN.utf8;NEWCODESET=UTF8,GB18030-2000,5488",
+		"com.gbasedbt.jdbc.IfxDriver" : "jdbc:gbasedbt://192.168.0.x:9088/test:INFORMIXSERVER=gbaseserver;DB_LOCALE=zh_CN.utf8;CLIENT_LOCALE=zh_CN.utf8;NEWCODESET=UTF8,GB18030-2000,5488"
+	};
+	$("#url").val(r[driver]);
+}
+
+	// 校验方法
+	function isValid() {
+		var ps = [ "driver", "url" ];
+		var psTip = [ "驱动", "URL" ];
+		var valid = true;
+		for (var i = 0; i < ps.length; i++) {
+			var id = ps[i];
+			var datas = getVal(id);
+			if (datas.length == 0) {
+				$.simpleAlert("[" + psTip[i] + "]" + "不允许为空", "info", 1500, {model : true});
+				valid = false;
+				return false;
+			}
+		}
+
+		if (!valid) {
+			return false;
+		}
+		var init = getVal("poolInit");
+		if (!positive(init)) {
+			$.simpleAlert("请确定【初始池连接】为正数", "info", 1500, {
+				model : true
+			});
+			return false;
+		}
+		var max = getVal("poolMax");
+		if (!positive(max)) {
+			$.simpleAlert("请确定【最大池连接】为正数", "info", 1500, {
+				model : true
+			});
+			return false;
+		}
+
+		return true;
+	}
+
+	$(function() {
+		var gridKeyProps = [ "maxAge", "maxIdle", "minIdle", "testWhileIdle", "timeBetweenEvictionRunsMillis", "testOnBorrow", "validationInterval", "maxWait"];
+ 		var gridKeyPropsSel =  [
+			{id:"maxAge",text:"maxAge"},
+			{id:"maxIdle",text:"maxIdle"},
+			{id:"minIdle",text:"minIdle"},
+			{id:"testWhileIdle",text:"testWhileIdle"},
+			{id:"timeBetweenEvictionRunsMillis",text:"timeBetweenEvictionRunsMillis"},
+			{id:"testOnBorrow",text:"testOnBorrow"},
+			{id:"validationInterval",text:"validationInterval"},
+			{id:"maxWait",text:"maxWait"}
+ 		];
+		$("#driver").val("<#driver>");
+		$("#driver").select2({
+			width : "100%"
+		});
+		var debugOpt ={
+			swheight:20
+		};
+		var onsw = $(".js-switch-on").switchButton(debugOpt);
+		onsw.changeStatus(<#debug>);
+		var width = $("#diyGrid").parent().width();
+		buildGrid("diyGrid", <#diyData>, {width:width}, gridKeyProps,gridKeyPropsSel);
+		$("#driver").on("select2:select", function (e) {
+			changeLocal($("#driver").val());
+		});
+		awsui.ajax.request({
+			url : './w',
+			method : 'POST',
+			data : {
+				cmd : "CONSOLE_I_CC_DESIGN_GROUP",
+				sid : parent.sid,
+				type : '<#type>'
+			},
+			success : function(source) {
+				source = awsui.decode(source);
+				$("#group").combobox({
+					width : 320,
+					multiple : false,
+					listHeight : 120,
+					editable : true,
+					source : source
+				});
+			}
+		})
+	});
+
+	// 获得当前配置信息
+	function getProfile() {
+		var profile = {};
+		var ps = [ "user", "password", "driver", "url", "poolInit", "poolMax",
+				"group", "desc" ];
+		for (var i = 0; i < ps.length; i++) {
+			profile[ps[i]] = $("#" + ps[i]).val();
+		}
+		profile["diyData"] = getDiyData();
+		return awsui.encode(profile);
+	}
+
+	function traceConnections() {
+		FrmDialog.open({
+			title : "查看连接",
+			width : 600,
+			height : 350,
+			url : "./w",
+			data : {
+				sid : parent.sid,
+				cmd : 'CONSOLE_I_CC_DETAIL_DB_VIEWCONNECTION',
+				uuid : $("#uuid").html()
+			}
+		})
+	}
+</script>
+</head>
+<body>
+<div class="switch-cc-info-panel" style="display: block;">
+	<span class="switch-cc-info-panel-item current" id="cc-info-title" vtype="0">基本信息</span>
+	<span class="switch-cc-info-panel-item" id="cc-relation-title" vtype="3" style="margin-left:1px;">关联</span>
+  </div>
+<div class="switch-cc-info-panel-content-wrap">
+	<div class="switch-cc-info-panel-content current" id="ccinfo-tab-content" >
+		<div class="cc-info-main-panel">
+			<form action="./w" method=post id=frmMain name=frmMain autocomplete="off">
+				<table class="awsui-ux">
+					<tr>
+						<td>
+							<fieldset>
+								<legend>基本信息</legend>
+								<table class="awsui-ux">
+									<tr>
+										<td class='awsui-ux-title' colspan='2'>名称</td>
+									</tr>
+									<tr>
+										<td colspan='2'>
+											<input type="text"  class='awsui-input' name="name" id="name" value = "<#name>" >
+										</td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title' >用户</td>
+										<td class='awsui-ux-title' >口令</td>
+									</tr>
+									<tr>
+										<td><input type="text" name="user" id="user" class="awsui-input" value="<#user>" autocomplete="off"/></td>
+										<td><input type="password" name="password" id="password" class="awsui-input" value="<#password>" autocomplete="nope"/></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>驱动</span></td>
+									</tr>
+									<tr>
+										<td colspan='2'>
+											<SELECT name="driver" id="driver">
+												<option value='oracle.jdbc.driver.OracleDriver'>Oracle Driver JDBC 4.0</option>
+												<option value='com.mysql.jdbc.Driver'>MySQL Driver</option>
+												<option value='com.microsoft.sqlserver.jdbc.SQLServerDriver'>Microsoft SQL Server JDBC 4.1</option>
+												<option value='net.sourceforge.jtds.jdbc.Driver'>jTDS JDBC Driver</option>
+												<option value='com.ibm.db2.jcc.DB2Driver'>DB2 Driver</option>
+												<option value='com.informix.jdbc.IfxDriver'>Informix Driver</option>
+												<option value='com.gbasedbt.jdbc.IfxDriver'>GBase</option>
+												<option value='org.postgresql.Driver'>PostgreSQL Driver</option>
+												<option value='com.oscar.Driver'>神通</option>
+												<option value='dm.jdbc.driver.DmDriver'>达梦</option>
+											</SELECT>
+										</td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>URL</span></td>
+									</tr>
+									<tr>
+										<td colspan='2'>
+											<input type="text" name="url" id="url" class="awsui-input" value="<#url>" />
+										</td>
+									</tr>
+									<!--<tr>
+										<td class='awsui-ux-title' colspan='2'>扩展属性</td>
+									</tr>
+									<tr>
+										<td colspan='2'>
+											<div class="awsui-toolbar" style="width:100%;">
+												<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+												<span class="separator"></span>
+												<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+											</div>
+											<div id="diyGrid"  style="width:100%;"></div>
+										</td>
+									</tr>-->
+									<tr>
+										<td class='awsui-ux-title' colspan='2'>描述</td>
+									</tr>
+									<tr>
+										<td colspan='2'>
+											<textarea style="height:60px;" class="awsui-input awsui-textarea" id="desc"  name="desc" ><#desc></textarea>
+										</td>
+									</tr>
+									<tr style="display:none;">
+										<td class='awsui-ux-title'>分组</td>
+										<td colspan="3"><input type="text" name="group" id="group" class="awsui-input" value="<#group>" maxLength=25 /></td>
+									</tr>
+								</table>
+							</fieldset>
+
+							<fieldset>
+								<legend>扩展属性</legend>
+								<table class="awsui-ux">
+									<tr>
+										<td colspan='2'>
+											<!--<div class="awsui-toolbar" style="width:100%;">
+												<a class="awsui-linkbutton" id="addRecord" onclick="addRecord();"><span class="icon icon-add"></span><span class="title">添加</span></a>
+												<span class="separator"></span>
+												<a class="awsui-linkbutton" id="deleteRecord" onclick="deleteRecord();"><span class="icon icon-remove"></span><span class="title">删除</span></a>
+											</div>-->
+											<div class="awsui-btn-group" style="margin: 10px 0px 8px 0px;">
+												<a type="button" id="addRecord" onclick="addRecord();" class="awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+													<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;添加
+												</a>
+												<a type="button" id="deleteRecord" onclick="deleteRecord();" class="awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px; display: none;">
+													<i class="awsui-iconfont" style="font-size: 13px;">&#58918;&nbsp;删除</i>
+												</a>
+											</div>
+											<div id="diyGrid"  style="width:100%;"></div>
+										</td>
+									</tr>
+								</table>
+							</fieldset>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<fieldset>
+								<legend>运行</legend>
+								<table class="awsui-ux">
+									<tr>
+										<td class='awsui-ux-title' >初始化连接数</td>
+										<td class='awsui-ux-title' >最大连接数</td>
+									</tr>
+									<tr>
+										<td><input type="text" maxlength = "3" name="poolInit" id="poolInit" class="awsui-input" value="<#poolInit>" style='min-width: 0;'/></td>
+										<td><input type="text" maxlength = "3"  name="poolMax" id="poolMax" class="awsui-input" value="<#poolMax>" style='min-width: 0;'/></td>
+									</tr>
+									<tr>
+										<td class='awsui-ux-title' colspan='2'>出站日志</td>
+									</tr>
+									<tr>
+										<td colspan='2' title="记录请求连接的线程信息，该参数影响性能">
+											<input id="debug" type="checkbox" class="js-switch-on" checked="checked">
+											<span class="cc-info-title-text">记录请求连接的线程信息，该参数影响性能</span>
+										</td>
+									</tr>
+								</table>
+							</fieldset>
+						</td>
+					</tr>
+					<tr class="managedInfoUx"><td>
+						<#managedInfo>
+					</td></tr>
+				</table>
+				<input type="hidden" name="id" id="id" value="<#id>" />
+				<input type="hidden" name="type" id="type" value="<#type>" />
+				<input type="hidden" name="appId" id="appId" value="<#appId>" />
+			</form>
+		</div>
+		<div class="cc-info-botton-toolbar" style="">
+			<div class="button cctestbtn cc-dbtestbtn">测试一下</div>
+			<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+			<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+		</div>
+	</div>
+	 <div class="switch-cc-info-panel-content" id="ccrelation-tab-content" style="overflow-y:auto;overflow-x:hidden;"></div>
+ 	</div>
+</div>
+
+<!--
+
+<div id="tool" class="awsui-toolbar  fixed">
+	<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a>
+	<span class="separator"></span>
+	<a class="awsui-linkbutton" id="add" onclick="testConnect();"><span class="icon icon-test"></span><span class="title">测试连接</span></a>
+</div>
+
+-->
+
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>服务中心概览</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<link rel="stylesheet" href="../commons/awsui/css/bootstrap.css">
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script src="../commons/js/public.js"></script>
+	<script type="text/javascript">
+function openTab(id, url, name){
+	window.open(url,id);
+}
+$(function(){
+    $(".tab-index li a").on('click',function () {
+        var tit = $(this).attr('tit');
+        $(".awsui-simple-tab a[tit="+tit+"]").addClass('active').siblings('a').removeClass('active');
+        $(".aws-simple-tab-content div[tit="+tit+"]").removeClass('hide').addClass('show').siblings().removeClass('show');
+    });
+});
+
+	</script>
+	<style type="text/css">
+		.linkright {
+			text-align: right;
+			padding-top: 6px;
+		}
+
+		.nocursor {
+			cursor: inherit !important;
+		}
+
+		.nocursor a {
+			cursor: pointer;
+		}
+	</style>
+</head>
+<body>
+<div class="col-sm-12 col-md-12 col-xs-12">
+	<div class="awsui-public-border awsui-public-radius" style="margin:15px;">
+		<div class="awsui-simple-tab" contentid="wordPanel">
+			<a tit="tab1" class="active">首页</a>
+			<a tit="tab2">Web API</a>
+			<a tit="tab3">RESTful API</a>
+			<a tit="tab4">Web Service</a>
+		</div>
+		<div id="wordPanel" class="aws-simple-tab-content awsui-tab-layout">
+			<div tit="tab1" class="awsui-tab-content-item show">
+				<h2 class="title">现在，我们支持如下类型的服务发布</h2>
+				<ul class="tab-index">
+					<li class="nocursor">
+						<a tit="tab2" style='width:50%;'>Web API</a>
+						<span class="right">
+                                <span>总数：<span class="num"><#webAPICount></span></span>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/appendix/publish_http_api.html');return false;">如何发布?</a>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/introduction/how.html');return false;">如何使用?</a>
+                            </span>
+					</li>
+					<li>
+						<a tit="tab3" style='width:50%;'>RESTful API(JAX-RS)</a>
+						<span class="right">
+                                <span>总数：<span class="num"><#restCount></span></span>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/appendix/publish_restful_api.html');return false;">如何发布?</a>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/introduction/how.html');return false;">如何使用?</a>
+                            </span>
+					</li>
+					<li>
+						<a tit="tab4" style='width:50%;'>Web Service(JAX-WS)</a>
+						<span class="right">
+                                <span>总数：<span class="num"><#jaxwsCount></span></span>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/appendix/publish_soap_api.html');return false;">如何发布?</a>
+                                <label class="line">|</label>
+                                <a onclick="openTab('httpdoc','https://docs.awspaas.com/reference-guide/aws-paas-api-guide/introduction/how.html');return false;">如何使用?</a>
+                            </span>
+					</li>
+				</ul>
+				<div class="footer">
+					<div class="title">更多文档</div>
+					<div>
+						<a href="https://docs.awspaas.com/reference-guide/aws-paas-api-guide/" target="_blank">https://docs.awspaas.com/reference-guide/aws-paas-api-guide/</a>
+					</div>
+				</div>
+			</div>
+			<div tit="tab2" class="awsui-tab-content-item">
+				<h2 class="title">接口</h2>
+				<ul>
+					<#webapilist>
+				</ul>
+				<div class="footer">
+					<h2 class="title">相关链接</h2>
+					<div>
+						<a href="../commons/web-api/aws-api-client.jar">
+							HTTP API Java客户端
+						</a>
+						<span class="line">|</span>
+						<a href="../commons/web-api/aws-api-client-sources.jar">
+							HTTP API Java客户端源代码
+						</a>
+					</div>
+				</div>
+			</div>
+			<div tit="tab3" class="awsui-tab-content-item" style="height: 500px;">
+				<#restlist>
+			</div>
+			<div tit="tab4" class="awsui-tab-content-item">
+				<h2 class="title">接口</h2>
+				<ul>
+					<#soapapilist>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+d>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<title>[@title]</title>
+<link rel=Stylesheet type="text/css" media=all href="../aws_css/public.css">
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/binddata_sub.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript" src="../aws_js/coolbuttons.js"></script>
+<style type="text/css">
+tr {
+	height: 27px
+}
+<!-- /*请修改此处设置第一列的样式*/
+.td1 {
+	width: 20%;
+	padding-right: 3px;
+}
+/*请修改此处设置第二列的样式*/
+.td2 {
+	width: 30%;
+	padding-left: 3px;
+}
+/*请修改此处设置第三列的样式*/
+.td3 {
+	width: 30%;
+	padding-left: 3px;
+}
+/*请修改此处设置第四列的样式*/
+.td4 {
+	width: 30%;
+	padding-left: 3px;
+}
+.tr1 {
+	background-color: #ffffff;
+}
+/*请修改此处设置colspan = 3的单元格样式*/
+.td_colspan_3 {
+	padding-left: 3px;
+}
+/*请修改此处设置colspan = 4的单元格样式*/
+.td_colspan_4 {
+	
+}
+/*<I18N#请修改此处以改变表单标题样式>*/
+.title {
+	color: #333333;
+	font-size: 24px;
+	font-weight: bold;
+}
+-->
+</style>
+<script type = "text/javascript">
+//按钮状态控制
+Ext.onReady(function(){if(parent.sheetPageLoad)parent.sheetPageLoad();});		
+</script>
+</head>
+<body onunload = "if(parent.sheetPageUnLoad)parent.sheetPageUnLoad();">
+<form action="./message.wf" method=post name=frmMain id = "frmMain">
+<table align=center border=0 cellpadding=0 cellspacing=0 width="98%">
+	<tr>
+		<td>
+			<table width="98%" align="center">
+				<tr>
+					<td>
+					<div class="title" align="right">[@BILL:TITLE]</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table width="98%" align="center">
+				<tr>
+					<td>
+					<div style = "color:#53709a;font:bold 11px/15px tahoma,arial,verdana,sans-serif"><I18N#当前路径>：[@DTPath]</div>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table width="98%" align="center">
+				<tr>
+					<!--请修改此处颜色值改变边框颜色 cy 2009.2.11 -->
+					<td bgcolor="gray">
+					<table width="100%" cellspacing="1" cellpadding="0">
+						[@PART1] [@PART2] [@PART3] [@PART4]
+					</table>
+					</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td style = "padding-top:3px;"><font color="#0000FF">[@Actionsoft]</font></td>
+	</tr>
+</table>
+</form>
+</body>
+</html>

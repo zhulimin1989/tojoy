@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+<title>组织结构</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<script type="text/javascript">
+    //全局变量
+    var sessionId='<#sessionId>';
+</script>
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.org.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"> </script>
+<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.customTree.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.org.search.js"> </script>
+<!--添加grid样式和js start-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+        <!--添加grid样式和js end-->
+
+        <style type="text/css">
+            A:LINK {
+                color: 53709A;
+                text-decoration: none;
+            }
+            
+            A:VISITED {
+                color: 53709A;
+                TEXT-DECORATION: none;
+            }
+            
+            A:HOVER {
+                color: 53709A
+            }
+        </style>
+    </head>
+    <body>
+        <form action="./w" method=post id="frmMain" name="frmMain">
+            <div id="head"> </div>
+            <div id="org_left">
+            <div id="left" style="display:none">
+                 <div class="awsui-toolbar" >
+                       <a class="awsui-linkbutton" title="刷新" id="add"><img onclick="reloadTree();return false;" src="../apps/_bpm.platform/img/iae/refresh2.gif"/></a>
+                       <input type="text" placeholder="快速搜索" style="width:174px;" id="buttoneditLiveSearch" class="awsui-input">
+                 </div>
+            </div>
+            <ul id="org_tree">
+            </ul>
+            </div>
+            <div id="simple-layout-separater"> </div>
+            <div id="org_right">
+                 <iframe name="OrgListZone" index="OrgList" id="OrgListZone" class="awsui-layout-iframe" frameborder=0 style="width:100%;" height=100% src='../commons/wait.htm'></iframe>
+            </div>
+            <div id="bottom"></div>
+            <input type=hidden name=cmd value=""><input type=hidden name=companyId value=""><input type=hidden name=parentId value=""><input type=hidden name=departmentId value=""><input type=hidden name=userId value=""><input type=hidden name=role_id value=""><input type=hidden name=select_company value=""><input type=hidden name=select_dept value=""><input type=hidden name=user_id value="">
+            <ul id="contextMenu1" class="awsui-menu">
+            </ul>
+        </form>
+        <div id='liveOrgSearchGrid' style="cursor: pointer;z-index: 9999" ></div>
+    </body>
+</html>

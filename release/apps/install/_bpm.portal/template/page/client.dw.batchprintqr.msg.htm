@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+	<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+ 	<title>提示</title>
+	<script type="text/javascript">
+		var msgType = "<#msgType>";
+		var msgInfo = "<#msgInfo>";
+	</script>
+	<style>
+		html, body {
+			height: 100%;
+			margin:0px;
+		}
+		.awsui-message-page {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			margin: 0 auto;
+			overflow: hidden;
+		}
+		:root .awsui-message-page .content {
+			left: 50%;
+		}
+		.awsui-message-page .content {
+			width: 100%;
+			position: absolute;
+			left: 50%;
+			top: 45%;
+			left: 0 \9;
+			margin: auto;
+			text-align: center;
+			transform: translate(-50%,-50%);
+		}
+		.awsui-message-page .content span {
+			display: inline-block;
+		}
+
+		.awsui-message-page .icon img {
+			width: 305px;
+			height: 175px;
+		}
+		@media screen and (min-width: 768px) and (max-width: 959px){
+			.awsui-message-page .icon img {
+				width: 183px;
+				height: 105px;
+			}
+		}
+		@media only screen and (min-width: 320px) and (max-width: 767px){
+			.awsui-message-page .icon img {
+				width: 183px;
+				height: 105px;
+			}
+		}
+		.awsui-message-page .title {
+			padding-top: 10px;
+			line-height: 25px;
+			color: #666;
+			width: 100%;
+			font-size: 16px;
+		}
+
+		.awsui-message-page .description {
+			padding-top: 5px;
+			font-size: 14px;
+			line-height: 20px;
+			color: #999;
+			width: 100%;
+		}
+
+
+	</style>
+	<script type="text/javascript">
+		 $(document).ready(function(){
+
+		 });
+	</script>
+</head>
+<body>
+<div class="awsui-message-page">
+	<div class="content">
+		<!--messageType格式，任务其一-->
+ 		<span class="icon">
+			<img src="../apps/_bpm.portal/img/qrcodelink/icon_noconfig.png" style="display:<#showConfig>;">
+			<img src="../apps/_bpm.portal/img/qrcodelink/icon_noperm.png" style="display:<#showPerm>;">
+			<img src="../apps/_bpm.portal/img/qrcodelink/icon_notfound.png" style="display:<#showNotFound>;">
+		</span>
+		<span class="title" style=""><#msgInfo></span>
+		<span class="description" style="display: none"><#msgInfo></span>
+	</div>
+</div>
+</body>
+</html>

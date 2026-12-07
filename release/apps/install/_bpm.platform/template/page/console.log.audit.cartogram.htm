@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>AWS&reg; 日志分析报表</title>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/echarts/echarts.min.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+	<script type="text/javascript" src="../apps/_bpm.platform/js/log/console.log.audit.cartogram.js"></script>
+	<script type="text/javascript">
+		var sid = '<#sid>';
+		var startTime = '<#startTime>';
+		var endTime = '<#endTime>';
+	</script>
+	<style type="text/css">
+		body{
+			min-width: 778px;
+			overflow: auto;
+		}
+		.table>thead>tr>th{
+			font-size: 13px;
+		}
+		#topLink{
+			display: inline-block;
+			float: right;
+			margin-top: 4px;
+		}
+		#topLink a{
+			margin-right: 10px;
+			font-weight: 700;
+		}
+		.modtitle .titl{
+			font-size: 15px;
+			font-weight: 700;
+		}
+		.modtitle{
+			margin-bottom: 10px;
+		}
+		#referenceStandard li{
+			margin-bottom: 4px;
+		}
+		.toptitle{
+			font-size: 16px;font-weight: 700;position: relative;left: 19px;
+		}
+		#topdiv{
+			position:fixed;padding: 13px 0px 4px 0px;width: 100%;background-color: #fff;z-index: 100;
+            min-width: 778px;
+
+		}
+		#content{
+			padding: 60px 20px 20px 20px
+		}
+		/*#maintwo{*/
+			/*min-width: 520px;*/
+		/*}*/
+		/*#main{*/
+			/*min-width: 520px;*/
+		/*}*/
+	</style>
+</head>
+<body >
+<div class="modcls" id="topdiv" >
+		<span class="toptitle">
+		日志分析报表<span id="logDate"></span>
+		</span>
+		<div style="margin-bottom: 10px;display: inline-block;position: relative;left: 30px">
+			<label>起始日期</label>
+			<div class="awsui-form-ipt" style="margin-left: 15px;margin-right: 20px">
+			<input  id="startTime" style="width: 84px;border: 0px;padding: 0px 4px" placeholder="请选择日期" onclick="WdatePicker({onpicked:queryByTime,maxDate:'#F{$dp.$D(\'endTime\',{d:0});}'})" class="awsui-datepicker awsui-txt txt">
+									<span class="awsui-iconfont awsui-iconimg-right">&#59047;</span></div>
+			<label>结束日期</label>
+			<div class="awsui-form-ipt" style="margin-left: 15px">
+			<input  id="endTime" style="width: 84px;border: 0px;padding: 0px 4px" placeholder="请选择日期" onclick="WdatePicker({onpicked:queryByTime,minDate:'#F{$dp.$D(\'startTime\',{d:0});}'})" class="awsui-datepicker awsui-txt txt">
+				<span class="awsui-iconfont awsui-iconimg-right">&#59047;</span></div>
+		</div>
+	<!--------------快捷链接------------------>
+	<div id="topLink" class="modcls" style="display: inline-block">
+		<span>快捷链接：</span>
+		<a href="javascript:;" onclick="_scrollTo('HostSurvey')">[主机概况]</a>
+		<a href="javascript:;" onclick="_scrollTo('ClassifyStatistics')">[分类统计]</a>
+		<a href="javascript:;" onclick="_scrollTo('errorLog')">[错误类日志]</a>
+		<a href="javascript:;" onclick="_scrollTo('WarningLog')">[警告类日志]</a>
+		<a href="javascript:;" onclick="_scrollTo('majorEventsLog')">[普通类日志]</a>
+		<!--<a href="#referenceStandard">[参考标准]</a>-->
+	</div>
+</div>
+<div id="content" >
+<!-----------主机概况------------->
+<div id="HostSurvey" name="HostSurvey" class="modcls">
+	<div class="modtitle"><span class="titl">一、主机概况</span></div>
+	<table class="table table-bordered">
+		<thead>
+			 <tr style="background-color: #81cbfd">
+				 <th style="width: 33.33%">IP地址</th>
+				 <th style="width: 33.33%">主机名称</th>
+				 <th style="width: 33.33%">操作系统</th>
+			 </tr>
+		</thead>
+		<tbody>
+			<tr>
+				<td><#addr></td>
+				<td><#instname></td>
+				<td><#osName></td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+<!-----------分类统计------------->
+<div  id="ClassifyStatistics" name="ClassifyStatistics"  class="modcls" style="display: inline-block;">
+    <div class="modtitle"><span class="titl">二、分类统计</span></div>
+
+	<div id="maintwo" class="awsui-chart chartcls" style="width: 49%; height: 420px;float: left;margin: 0 auto;">
+		<div class="awsui-chart-title">
+		</div>
+		<div class="awsui-chart-main"></div>
+	</div>
+	<div id="main" class="awsui-chart chartcls" style="width: 50%; height: 420px;float:right;margin: 0 auto;">
+		<div class="awsui-chart-title">
+		</div>
+		<div class="awsui-chart-main"></div>
+	</div>
+</div>
+<!-----------错误类日志------------->
+<div name="errorLog" id="errorLog" class="modcls" style="margin-bottom: 10px">
+	<div class="modtitle">
+		<span class="titl">三、错误类日志</span>
+		<span id="errNum"></span>
+	</div>
+	<div id="lv9Grid"></div>
+</div>
+<!-----------警告类日志------------->
+<div name="WarningLog" id="WarningLog"  class="modcls" style="margin-bottom: 10px">
+	<div class="modtitle">
+		<span class="titl">四、警告类日志</span>
+		<span id="warnNum"></span>
+	</div>
+	<div id="lv7Grid"></div>
+</div>
+<!-----------普通类日志------------->
+<div id="majorEventsLog" name="majorEventsLog" class="modcls">
+    <div class="modtitle">
+		<span class="titl">五、普通类日志</span>
+		<span id="commnNum"></span>
+	</div>
+	<div id="lv5Grid"></div>
+</div>
+<!--&lt;!&ndash;-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;参考标准-&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&ndash;&gt;-->
+<!--<div id="referenceStandard" name="referenceStandard" class="modcls">-->
+   <!--<div class="modtitle"><span>六、参考标准</span></div>-->
+	<!--<li>当警告数值 在0~25个/月 属于正常；在25~50个/月 属于基本正常；在50个/月以上，属于危险；</li>-->
+	<!--<li>当错误数值 在0~20个/月 属于正常；在20~40个/月 属于基本正常；在40个/月以上，属于危险；</li>-->
+	<!--<li>当重大数值 在0~15个/月 属于正常；在15~30个/月 属于基本正常；在30个/月以上，属于危险。</li>-->
+<!--</div>-->
+</div>
+</body>
+</html>

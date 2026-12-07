@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 默认 = "<I18N#默认>";
+			var 绿色 = "<I18N#绿色>";
+			var 蓝色 = "<I18N#蓝色>";
+			var 红色 = "<I18N#红色>";
+			var 保存 = "<I18N#保存>";
+			var 新增 = "<I18N#新增>";
+			var 删除 = "<I18N#删除>";
+			var 修改 = "<I18N#修改>";
+			var 移动预览 = "<I18N#移动预览>";
+			var 预览 = "<I18N#预览>";
+			var 外链 = "<I18N#外链>";
+			var 数据导入配置 = "<I18N#数据导入配置>";
+			var 新建自定义按钮 = "<I18N#新建自定义按钮>";
+			var 按钮名称 = "<I18N#按钮名称>";
+			var 新增自定义按钮 = "<I18N#新增自定义按钮>";
+			var PC显示 = "<I18N#PC显示>";
+			var 选中显示 = "<I18N#选中显示>";
+			var 按钮颜色 = "<I18N#按钮颜色>";
+			var 移动端显示 = "<I18N#移动端显示>";
+			var 权限 = "<I18N#权限>";
+			var 增删权限 = "<I18N#增删权限>";
+			var 启动权限 = "<I18N#启动权限>";
+			var 授权 = "<I18N#授权>";
+			var 点击查看权限 = "<I18N#点击查看权限>";
+			var 已授权 = "<I18N#已授权>";
+			var 按钮ID = "<I18N#按钮ID>";
+			var 请选择要删除的行 = "<I18N#请选择要删除的行>";
+			var 提示 = "<I18N#提示>";
+			var 确定要删除选定的记录吗 = "<I18N#确定要删除选定的记录吗>";
+			var 删除成功 = "<I18N#删除成功>";
+			var 没有修改数据 = "<I18N#没有修改数据>";
+			var 保存成功 = "<I18N#保存成功>";
+			var 关闭 = "<I18N#关闭>";
+			var 请选择要修改的自定义按钮 = "<I18N#请选择要修改的自定义按钮>";
+			var 请选择一条记录 = "<I18N#请选择一条记录>";
+			var 按钮为系统内置请选择自定义按钮 = "<I18N#按钮为系统内置请选择自定义按钮>";
+			var 取消 = "<I18N#取消>";
+			var 修改自定义按钮 = "<I18N#修改自定义按钮>";
+			var 请选择一条要修改的系统内置按钮 = "<I18N#请选择一条要修改的系统内置按钮>";
+			var 扩展事件只支持新建和删除按钮事件 = "<I18N#扩展事件只支持新建和删除按钮事件>";
+			var 还原 = "<I18N#还原>";
+			var 请保存后再授权 = "<I18N#请保存后再授权>";
+			var 按钮访问权限 = "<I18N#按钮访问权限>";
+			var 添加 = "<I18N#添加>";
+			var 确定 = "<I18N#确定>";
+			var PC预览 = "<I18N#PC预览>";
+			var URL外链 = "<I18N#URL外链>";
+			var 批量打印二维码配置 = "<I18N#批量打印二维码配置>";
+			var 批量打印二维码 = "<I18N#批量打印二维码>";
+		</script>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>Design Toolbar</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<link rel="stylesheet" href="../commons/js/jquery/themes/default/ui/reference/jquery-ui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.toolbar.js"></script>
+		<script type="text/javascript">
+			var buttons = <#buttons>;
+			var layoutValue = '<#layoutValue>';
+			var processDefIds = <#processDefIds>;
+			var isBo = <#isBo>;
+			var isSql = <#isSql>;
+		</script>
+		<style>
+			#openStartSelect ul li{
+				font-size: 15px;
+				line-height: 24px;
+				cursor: pointer;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				width: 264px;
+				white-space: nowrap;
+			}
+			#openStartSelect ul{
+				border-radius: 2px;
+			}
+			#openStartSelect ul li:hover{
+				background-color: #64B5F6;
+			}
+			#openStartSelect ul li.selected{
+				color : green;
+			}
+		</style>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain' action="./w">
+			<div id="mainDiv">
+				<div id="grid_array"></div>
+			</div>
+			<div id="extendBtnDialog" style="width:600px;height:420px;display:none" title='<I18N#新建自定义按钮>'>
+					<!--<iframe id="extendBtnFrame" style="width:100%;height:330px;border:0;"></iframe>-->
+			</div>
+			<div id="updateExtendBtnDialog" style="width:600px;height:420px;display:none" title='<I18N#修改自定义按钮>'>
+					<!--<<iframe id="updateExtendBtnFrame" style="width:100%;height:330px;border:0;"></iframe>-->
+			</div>
+			<div id="updateSystemBtnDialog" style="width:800px;height:420px;display:none" title='<I18N#修改系统内置按钮>'>
+					<!--<iframe id="updateSystemBtnFrame" style="width:100%;height:330px;border:0;"></iframe>-->
+			</div>
+			<div id="moduleACDialog" style="width:610px;height:435px;display:none" title='<I18N#增删权限>'>
+					<iframe id="startupFrame" style="width:100%;height:350px;border:0;"></iframe>
+			</div>
+			<div id="AC_Dialog" style="width:640px;height:480px;display:none" title='<I18N#组件访问授权>'>
+				<iframe name="AC_Frame" id="AC_Frame" style="height:100%;width:100%;border: 0;display: block;"></iframe>
+			</div>
+			<div id="openStartSelect" class="awsui-popbox">
+				<div style="margin:13px 18px 13px">
+				</div>
+			</div>
+			<input type="hidden" id="sid" name="sid" value='<#sid>'/>
+			<input type="hidden" id="cmd" name="cmd"/>
+			<input type=hidden name=resourceId id=resourceId value=''/>
+			<input type=hidden name=resourceType id=resourceType value=''/>
+			<input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+			<input type=hidden name=engineType id=engineType value='<#engineType>'/>
+			<input type=hidden name=processDefId id=processDefId value="<#processDefId>"/>
+			<input type=hidden name=selectType id=selectType />
+			<input id="elementId" name="elementId" type="hidden"/>
+			<input id="dwType" name="dwType" type="hidden" value="<#dwType>"/>
+			<input id="dwReportType" name="dwReportType" type="hidden" value="<#dwReportType>"/>
+			<input id="extendParamJson" name="extendParamJson" type="hidden" />
+			<input id="propertyType" name="propertyType" type="hidden" value="startEvent"/>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+		</form>
+	</body>
+</html>

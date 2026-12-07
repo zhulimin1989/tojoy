@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<!--添加grid样式和js start-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid.js"></script>
+<script type="text/javascript" src="../commons/js/jquery/scripts/ui/aws.grid-localize-zh.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.addressbook.js"></script>
+
+<title>地址簿</title>
+<style type="text/css">
+/*
+.ui-tree .tree-items{
+	font-size:20px;
+}
+.ui-tree .root-close {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background: url(../apps/_bpm.platform/img/model/close_m.png) no-repeat;
+	vertical-align: top;
+}
+.ui-tree .root-open.start {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background: url(../apps/_bpm.platform/img/model/open-start_m.png) no-repeat;
+	vertical-align: top;
+}
+.ui-tree .root-open {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background: url(../apps/_bpm.platform/img/model/open-start_m.png) no-repeat;
+	vertical-align: top;
+}
+
+.ui-tree .root-close.end {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background: url(../apps/_bpm.platform/img/model/close_m.png) no-repeat;
+	vertical-align: top;
+}
+
+.ui-tree .root-open.end {
+display: inline-block;
+width: 32px;
+height: 32px;
+background: url(../apps/_bpm.platform/img/model/open-start_m.png) no-repeat;
+vertical-align: top;
+}
+
+.ui-tree .root-close.start {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	background: url(../apps/_bpm.platform/img/model/close_m.png) no-repeat;
+	vertical-align: top;
+}
+*/
+ 
+
+body{overflow:hidden;}
+.active {
+	background-color: #eaecee;
+	color: #005a9e;
+	font-weight: bold;
+}
+.groupStyle:hover {
+    background-color: #DCDCDC;
+   
+}
+.groupStyle {
+    text-align: center;
+    height: 40px;
+	line-height: 40px;
+    padding-top: 5px;
+    cursor: pointer;
+    color: #666666;
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: rgb(204, 204, 204);
+}
+.operation {
+    width: 1px;
+    float: left;
+    text-align: center;
+    height: 100%;
+	padding-top: 85px;
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: rgb(204, 204, 204);
+}
+#addressTree {
+    float: left;
+    width:290px;
+	margin-left:10px;
+	padding-top:5px;
+}
+#search{width:250px;}
+legend{margin:0;font-size: 16px !important;height: 30px;line-height:30px;}
+
+.companyTree {
+    height: 100%;
+    float: left;
+	margin: 2px 8px 0px 2px;
+}
+
+.root {
+    background: transparent url(../apps/_bpm.platform/img/model/add.gif) no-repeat !important;
+}
+
+.department {
+    background: transparent url(../apps/_bpm.platform/img/model/org-1.gif) no-repeat !important;
+}
+
+.user {
+    background: transparent url(../apps/_bpm.platform/img/model/online_moderator.gif) no-repeat !important;
+}
+
+.manager {
+    background: transparent url(../apps/_bpm.platform/img/model/online_admin.gif) no-repeat !important;
+}
+.role {
+    background: transparent url(../apps/_bpm.platform/img/model/role.gif)no-repeat !important;
+}
+.roleGroup {
+    background: transparent url(../apps/_bpm.platform/img/model/folder.gif)no-repeat !important;
+}
+.Team {
+    background: transparent url(../apps/_bpm.platform/img/model/org_unit.gif)no-repeat !important;
+}	
+</style>
+<script type="text/javascript">
+	var targetAddress='<#targetAddress>';
+	var targetField='<#targetField>';
+	var sourceField='<#sourceField>';
+	var groupstyle = '<#groupstyle>';
+    var addressJson=<#addressJson>;
+    var isSingle=<#isSingle>;
+    var isAdvMode=<#isAdvMode>;
+    var config=<#config>;
+    var addressType='<#addressType>';
+    var leafType='<#leafType>';
+    var userDepartmentIds="<#userDepartmentIds>";
+</script>
+</head>
+<body>
+<form action="./w" method=post name=frmMain>
+<#sid>
+	<div class="layout" id="show_simple">
+		<div id="show_head" style="padding-left:6px;background:none;">
+		  <table width=100% >
+		    <tr> 
+			<td  style="width:100%;">
+		      	<input type='text' name='findTo'  class ='txt' id="search" placeholder="快速搜索"  autocomplete="off" style='background: url(../commons/js/jquery/themes/default/ui/images/search_i.gif) no-repeat;background-position: center right;'>
+		      </td>
+		      <td  style="padding-right:11px;padding-top: 3px;">
+		        <select name='select_company' id="select_company" style='width:300px;' class ='awsui-select' onchange="changeGroupAddress();return false;">
+		      		<#companyList>
+		      	</select>	
+		      </td>
+		    </tr>
+		  </table>
+		  <div id='liveOrgSearchGrid' style="width:98%;position: absolute;z-index:999"></div>
+		</div>
+		<div id="show_right" style="height:310px;">
+			<div id='rangDiv'style="overflow: auto;">
+			<#range>
+			</div>
+			<div id='companyDiv'style="overflow: auto;">
+				<div class="companyTree">
+						<ul id="addressTree" style="height:305px;"></ul>
+				</div>
+				<div id='addressValue' style="width:39%;display:none;  float:right;height:310px;border-left:1px solid #ccc;position: relative" onmouseover="$('#removeAll').show();" onmouseout="$('#removeAll').hide();">
+				        <div style="width:90px;float:right;padding-top: 1px;display: none;position: absolute;z-index: 9999;left: 5px;top: 285px;" id='removeAll'><img  onclick="delAll();return false;"  title="全部删除" src="../apps/_bpm.portal/img/cancel.png" alt="移走关联" border="0" /></div>
+				        <div class="addressCompanyTree" style='overflow-y: auto;'></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div style="display: none">
+		<select name="selectMail" class="awsui-input" multiple style="width:100%;border:none;height:100%;"> </select>
+	</div>
+		
+</form>
+	</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>配置管理</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<link rel="stylesheet" type="text/css" href="../aws_js/extjs2/css/ext-all.css" />
+<script type="text/javascript" src="../aws_js/extjs2/ext-base.js"></script>
+<script type="text/javascript" src="../aws_js/extjs2/ext-all.js"></script>
+<script type="text/javascript" src="../aws_js/binddata.js"></script>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/admin/<#srcipt>"></script>
+<style>
+.add {background-image:url(../aws_img/add.gif) !important;}
+.remove {background-image:url(../aws_img/Delete.gif) !important;}
+.save {background-image:url(../aws_img/save.gif) !important;}
+.cluster {background-image:url(../aws_img/cluster.png) !important;}
+<!--
+.title {
+color:gray;
+font-size:16px;
+font-weight:bold;
+width:100%;
+height:40px;
+line-height:40px;
+}
+.main {
+height:100%;
+border:1px solid #999999;
+padding-bottom:30px;
+}
+.nuv {
+margin-left:30px;
+margin-right:30px;
+margin-top:20px;
+margin-bottom:20px;
+height:30px;
+line-height:22px;
+font-size:12px;
+}
+.content {
+height:100%;
+margin-left:30px;
+margin-right:30px;
+border:1px solid #666666;
+}
+-->
+</style>
+</head>
+<body style="margin-left:30px;background-color:#D4D4D4; margin-right:30px;background-image:url(../aws_img/wf_flex_design_step_rule_bg.gif);background-repeat: repeat-x;">
+<form action="./w" method=post name=frmMain>
+  <div class="title">
+  <#configTitle>
+  </div>
+  <div class="main">
+      <div class="nuv">
+      <#configMemo>
+      </div>
+      <div class="content">	
+					<div id="toolbar"></div>
+					<table width='100%' align='center' cellpadding='2' cellspacing=1 bgcolor='#999999'>
+						<#mainHtml>
+					</table>
+				<div id="groupConfig"></div>
+	 </div>
+  </div>		
+	<br>
+	<#sid>
+	<input type=hidden name=cmd value="">
+	 <input type="hidden" name="BPMHostName" value="<#BPMHostName>" />
+  <script type="text/javascript">
+  	<#SID_THREAD>
+		var hostName='<#BPMHostName>';
+		var configType='<#configType>'; 
+		var isCluster=<#isCluster>;
+			try{
+				Ext.EventManager.onDocumentReady(AWS_RUNTIME_CONFIG_GROUP_FORM.Grid.init, AWS_RUNTIME_CONFIG_GROUP_FORM.Grid, true);
+		}catch(e){}
+			
+	</script>
+</form>
+</body>
+</html>

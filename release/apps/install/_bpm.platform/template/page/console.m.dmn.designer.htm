@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>决策模型</title>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!--引入nps 组件库 css文件 开始-->
+	<link rel="stylesheet" type="text/css" href="../commons/js/vue/awsui/awsui.css">
+	<link rel="stylesheet" type="text/css" href="../commons/js/nps/nps.css">
+	<!--引入nps 组件库 css文件 结束-->
+	<!--公共插件-->
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<!--dmn设计器样式-->
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/diagram-js.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-js-shared.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-js-drd.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-js-decision-table.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-js-decision-table-controls.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-js-literal-expression.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/designer/dmn-font/css/dmn.css">
+
+	<!--dmn设计器js-->
+	<script src="../apps/_bpm.platform/js/dmn/designer/dmn-modeler.development.js"></script>
+	<script src="../apps/_bpm.platform/js/dmn/console.m.dmn.designer.js"></script>
+	<script src="../apps/_bpm.platform/js/dmn/console.m.dmn.designer.ui.js"></script>
+	<script src="../apps/_bpm.platform/js/dmn/console.m.dmn.designer.biz.js"></script>
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/dmn/log/dmnLog.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/js/dmn/console/dmnConsole.css">
+	<script src="../commons/js/vue/vue@3.0.11/vue.global.prod.js"></script>
+	<script src="../commons/js/vue/element-plus/ele.js"></script>
+	<link rel="stylesheet" href="../commons/css/awsui.css">
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/dmn/console.m.dmn.designer.css">
+	<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/Base64.js'></script>
+	<script>
+		//是否需要保存提示
+		var isSave=true;
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		var showIconTitle = <#showIconTitle>;
+		var extendInfo = '<#extendInfo>';
+		window.settingParam = <#settingParam>;
+		if ($.browser.isIE) {
+			document.write("<div style='position: absolute;width:95%;top:50%;text-align: center;'> 决策设计器不支持IE浏览器，为了获得更好的体验建议使用Chrome或Firefox浏览器</div>");
+			$.mask();
+			$("#window-mask").css("opacity", "0");
+		}
+	</script>
+</head>
+<body>
+<div id="designer_header" style="margin-top: 40px;">
+</div>
+<div id="designer_top_tab" class="awsui-simple-tab" contentid="designer_panel" cookie="false">
+	<a tit="design_tab" onclick="DMNDesigner.changeDmnLogState()" class="active" style="line-height:23px;padding: 5px 10px;font-size: 16px;"><I18N#设计></a>
+	<a tit="monitor_tab" onclick="DMNDesigner.refreshDmnLog()" style="line-height:23px;padding: 5px 10px;font-size: 16px;"><I18N#监控></a>
+</div>
+<div id="designer_panel" class="aws-simple-tab-content">
+	<div id="design_tab" tit="design_tab" class="awsui-tab-content-item show">
+		<div id="designer_left_toolbar" class="toolbar">
+			<div id="toolbar-globalproperties" title='<I18N#基本属性>' class="toolbar_button">
+				<div class="dmn_properties"><i class="awsui-iconfont">&#xe8b2;</i></div>
+			</div>
+			<div id="toolbar-dmn-title" class="toolbar_button" style="display: none">
+				<div id="toolbar-drd-title"></div>
+				<div id="toolbar-drd-title-delimiter">></div>
+				<div id="toolbar-decision-table-title"></div>
+				<div id="toolbar-moremenu" style="height: 20px" title='<I18N#更多>'><i class="awsui-iconfont">&#xe719;</i></div>
+			</div>
+		</div>
+		<!-- 左侧工具栏 -->
+		<!--<div id="runLog" style="width: 100%;height: 100%">
+			<div id="app">
+			</div>
+			<script type="text/x-template" id="tempApp">
+				<dmn-log></dmn-log>
+			</script>
+			<script src="../apps/_bpm.platform/js/dmn/runlog/dmn-log.umd.js"></script>
+			<script src="../apps/_bpm.platform/js/dmn/runlog/dmn-log.common.js"></script>
+		</div>-->
+		<!-- 右侧工具栏 -->
+		<div id="designer_right_toolbar" class="toolbar">
+			<button id="bar_save" class="toolbar_button_right button blue" >保存</button>
+			<div id="toolbar-run" title='<I18N#运行>' class="toolbar_button_right">
+				<div class="ico_aws run"><i class="awsui-iconfont">&#59526;</i></div>
+			</div>
+			<!-- dmn版本历史列表 -->
+			<div id="toolbar-version-history" title='<I18N#版本历史>' class="toolbar_button_right">
+				<div class="ico dmn_history"><i class="awsui-iconfont">&#xe736;</i></div>
+			</div>
+			<div id="toolbar-version-info"></div>
+		</div>
+
+		<div id="canvas"></div>
+		<!-- 底部视图切换栏 -->
+		<div class="designer_bottom_tabs">
+			<div id="designer_bottom_tab">
+			</div>
+			<span class="designer-tabs-items-prev hide"></span>
+			<span class="designer-tabs-items-next hide"></span>
+		</div>
+		<div class="awsui-size-x-large awsui-hide" id="globalPropertiesDlg">
+			<iframe id="dmn_properties_page_frame" name="dmn_properties_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+		</div>
+		<div title="查找替换" class="awsui-size-x-large awsui-hide" id="dmn_search_replace">
+			<div class="awsui-code-content awsui-public-border awsui-public-radius" style="width: 100%;height: 100%;border: unset;">
+				<div class="awsui-container-fluid" style="margin-top: 26px;">
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text">查找</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<input type="text" class="awsui-input" id="decisionTableSearch" autocomplete="off">
+						</div>
+					</div>
+					<div class="awsui-row">
+						<div class="awsui-col-xs-2 awsui-col-sm-2 awsui-col-md-2 awsui-col-lg-2 awsui-text">替换为</div>
+						<div class="awsui-col-xs-9 awsui-col-sm-9 awsui-col-md-9 awsui-col-lg-9 awsui-form-parent">
+							<input type="text" class="awsui-input" id="decisionTableReplace" autocomplete="off">
+						</div>
+					</div>
+					<div class="awsui-row">
+						<div class="awsui-col-xs-4 awsui-col-sm-4 awsui-col-md-4 awsui-col-lg-4" style="text-align: center;margin-top: 10px;">
+							<button type="button" class="button" id="table_search">查找</button>
+						</div>
+						<div class="awsui-col-xs-4 awsui-col-sm-4 awsui-col-md-4 awsui-col-lg-4" style="text-align: center;margin-top: 10px;">
+							<button type="button" class="button" id="table_replace">替换</button>
+						</div>
+						<div class="awsui-col-xs-4 awsui-col-sm-4 awsui-col-md-4 awsui-col-lg-4" style="text-align: center;margin-top: 10px;">
+							<button type="button" class="button" id="table_all_replace">全部替换</button>
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+		</div>
+		<iframe id='downloadDecisionTable' src="" bordercolor="0" height="0" width="0"> </iframe>
+		<div id="dmnPromptConsole" class="dmnPromptConsole promptConsoleClosed">
+			<div class="dmnConsoleTitle"><div style="margin-top: 10px;width: 48px;display: inline-block;margin-left: 10px;">控制台</div></div>
+			<div onclick="DMNDesigner.clearPromptConsole();" class="awsui-iconfont consoleClear">&#xe626;</div>
+			<div onclick="DMNDesigner.closePromptConsole();" class="awsui-iconfont awsui-public-box-close">&#58931;</div>
+			<div id="dmnConsoleContent" style="height: calc(100% - 31px)">
+				<div id="appConsole" style="height: 100%;">
+				</div>
+				<script type="text/x-template" id="tempAppConsole">
+					<dmn-console :consoleData="dmnConsoleData"></dmn-console>
+				</script>
+				<script src="../apps/_bpm.platform/js/dmn/console/dmnConsole.umd.js"></script>
+				<script lang="ts">
+					const appsConsole = {
+						template: "#tempAppConsole",
+						data(){
+							return {
+								dmnConsoleData:[]
+							}
+						}
+					}
+					var appsInstance = Vue.createApp(appsConsole)
+					appsInstance.use(dmnConsole["default"]);
+					var dmnConsoleInstance = appsInstance.mount('#appConsole');
+					window.dmnConsoleInstance = dmnConsoleInstance._;
+				</script>
+			</div>
+		</div>
+	</div>
+	<div id="monitor_tab" tit="monitor_tab" class="awsui-tab-content-item">
+		<div id="app" style="height: 100%">
+		</div>
+		<script type="text/x-template" id="tempApp">
+			<dmn-log :logVisble="dmnLogData"></dmn-log>
+		</script>
+		<script src="../apps/_bpm.platform/js/dmn/log/dmnLog.umd.js"></script>
+		<script lang="ts">
+			const apps = {
+				template: "#tempApp",
+				data(){
+					return {
+						dmnLogData:"hidden"
+					}
+				}
+			}
+			var app = Vue.createApp(apps)
+			app.use(dmnLog["default"]);
+			var dmnLogInstance = app.mount('#app');
+			window.dmnLogInstance = dmnLogInstance._;
+		</script>
+	</div>
+	<!--引入nps 组件库 js文件 开始-->
+	<script type="text/javascript" src="../commons/js/nps/nps-common.js"></script>
+	<!--引入nps 组件库 js文件 结束-->
+	<!--nps组件 -->
+	<div id="npsappId">
+	</div>
+	<script type="text/x-template" id="npsTemplate">
+		<NPS :npsCode="npsCode"></NPS>
+	</script>
+	<script type="module">
+        const apps = {
+            template: "#npsTemplate",
+            data() {
+                return {
+                    npsCode:""
+                }
+            },
+            methods: {
+            }
+        }
+        import {createApp} from "../commons/js/vue/vue@3.2.23/vue.esm-browser.js";
+        import awsui from "../commons/js/vue/awsui/awsui.es.js";
+        import nps from "../commons/js/nps/nps.es.js";
+        const app = createApp(apps);
+        app.use(awsui);
+        app.use(nps);
+        const mountApp = () => {
+            var dmnNpsInstance = app.mount('#npsappId');
+            dmnNpsInstance.npsCode = 'NPS20242';
+            window.dmnNpsInstance = dmnNpsInstance;
+        }
+        const getSid = awsui.getSid;
+        if (app.config.globalProperties.AWSPageContext.production) {
+            console.log(app.config.globalProperties.AWSPageContext)
+            mountApp();
+        } else {
+            getSid.exec(app).then(() => {
+                mountApp();
+            });
+        }
+	</script>
+	<style>
+		.nps .el-dialog{
+			margin-right:0 !important;
+		}
+	</style>
+</div>
+
+<input type="hidden" id="sid" name="sid" value="<#sid>"/>
+<input type="hidden" id="appId" name="appId" value="<#appId>"/>
+<input type="hidden" id="dmnDefId" name="dmnDefId" value="<#dmnDefId>"/>
+<input type="hidden" id="dmnDefName" name="dmnDefName" value="<#dmnDefName>"/>
+</body>
+</html>

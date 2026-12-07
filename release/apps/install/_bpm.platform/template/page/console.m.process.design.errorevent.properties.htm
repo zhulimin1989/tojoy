@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+		<script type="text/javascript">
+			var 异常代码不符合的标准 = "<I18N#异常代码不符合的标准>";
+		</script>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  
+<!--jQuery及JSON-->
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type='text/javascript' charset='UTF-8' src='../apps/_bpm.platform/js/designer/extend/js/util/json.js'></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<link type='text/css' rel='stylesheet' href='../commons/css/awsui.css'/>
+<!--属性页公共样式-->
+<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+<!--公共插件-->
+<script type='text/javascript' charset='UTF-8' src='../aws_js/designer/util.plugs.js?v=1'></script>
+<!--属性页工具类-->
+	<script type="text/javascript">
+		var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+		var 所做的更改将会丢失 = "<I18N#所做的更改将会丢失>";
+		var 不允许出现 = "<I18N#不允许出现>";
+		var 字符 = "<I18N#字符>";
+		var 输入的内容不允许全是空格 = "<I18N#输入的内容不允许全是空格>";
+		var 不是一个数值 = "<I18N#不是一个数值>";
+		var 只允许字母数字组合 = "<I18N#只允许字母数字组合>";
+		var 不能使用中文或者双字节字符 = "<I18N#不能使用中文或者双字节字符>";
+		var 不允许出现除公式以外的特殊字符 = "<I18N#不允许出现除公式以外的特殊字符>";
+		var 流程名称 = "<I18N#流程名称>";
+		var 流程管理员 = "<I18N#流程管理员>";
+		var 不允许包含特殊符号 = "<I18N#不允许包含特殊符号>";
+		var 短信催办模板 = "<I18N#短信催办模板>";
+		var 不允许含有引号 = "<I18N#不允许含有引号>";
+		var 设置宽延警告时限必须设置合理完成时限 = "<I18N#设置宽延警告时限必须设置合理完成时限>";
+		var 重试间隔 = "<I18N#重试间隔>";
+		var 必须为正整数 = "<I18N#必须为正整数>";
+		var 节点名称 = "<I18N#节点名称>";
+		var 不允许为空 = "<I18N#不允许为空>";
+		var 节点序号 = "<I18N#节点序号>";
+		var 应为正整数 = "<I18N#应为正整数>";
+		var 办理按钮名称 = "<I18N#办理按钮名称>";
+		var 传阅按钮名称 = "<I18N#传阅按钮名称>";
+		var 委托办理按钮名称 = "<I18N#委托办理按钮名称>";
+		var 任务完成率 = "<I18N#任务完成率>";
+		var 打印次数限制 = "<I18N#打印次数限制>";
+		var 格式不正确 = "<I18N#格式不正确>";
+		var 不限制请输入 = "<I18N#不限制请输入>";
+		var 知识目录 = "<I18N#知识目录>";
+		var 知识名称 = "<I18N#知识名称>";
+		var 知识创建人 = "<I18N#知识创建人>";
+		var 根部门必须为正整数或者为公式多个用隔开 = "<I18N#根部门必须为正整数或者为公式多个用隔开>";
+		var 组织单元必须为正整数或者为公式多个用隔开 = "<I18N#组织单元必须为正整数或者为公式多个用隔开>";
+		var 部门层级 = "<I18N#部门层级>";
+		var 请选择 = "<I18N#请选择>";
+		var 业务参数 = "<I18N#业务参数>";
+		var AT公式 = "<I18N#AT公式>";
+		var 扩展参数已同步 = "<I18N#扩展参数已同步>";
+		var 描述 = "<I18N#描述>";
+		var 开发商 = "<I18N#开发商>";
+		var 版本号 = "<I18N#版本号>";
+		var 请选择事件类型 = "<I18N#请选择事件类型>";
+		var 请选择一个类 = "<I18N#请选择一个类>";
+		var 搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车 = "<I18N#搜索类名描述版本号如果类不在列表中可复制类全路径后鼠标选择或按回车>";
+	</script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.bpmn.designer.properties.util.js"></script>
+<!--其余业务相关-->
+<script type="text/javascript" src="../apps/_bpm.platform/js/console.m.process.design.BoundaryEvent.properties.js"></script>
+
+<script type="text/javascript" src="../apps/_bpm.platform/js/NCNameXmlChars.js"></script>
+<script>
+jQuery(function(){
+	var showToolbar = "true";
+	if(showToolbar == "false" && role != "viewer"){
+		toggleToolbar();
+	}
+});
+jQuery(document).ready(function(){
+	var scrollHeight=parent.jQuery("#properties_frame").contents().find("body").attr("scrollHeight"); //页面高度
+	var fullHeight=parent.jQuery("#properties_frame").height(); //ifram高度显示区域高度
+	var topHeight=jQuery(".toolbar-tab-box").height();  //设置显示区域高度
+	var cha=fullHeight-topHeight-1;
+	jQuery("#toolbar-start").css('min-height',cha-10);
+});
+</script>
+<style>
+	legend{
+					font-family: 微软雅黑, "Helvetica Neue", Helvetica, Arial, sans-serif;	
+	}
+</style>
+<title><#title></title>
+</head>
+<body>
+<form id="frmMain" name="frmMain" action="./w">
+<table id="maintable" width="100%" border="0" cellpadding="0" cellspacing="0" style="background-color:#FFF;">
+		<tr>
+			<td><div class="toolbar-tab-box" style="line-height: 32px;">
+					<ul class="toolbar-tabs">
+						<li name="toolbartab" toolbarId="toolbar-start" class="tab-active" active="true"><I18N#常规设置></li>
+					</ul>
+				</div></td>
+		</tr>
+		<tr>
+			<td><div id="toolbar-area" style="background:#FFFFFF;">
+					<div id="toolbar-start" class="toolbar-items-container" style="overflow:hidden">
+						<!--<fieldset style="margin:5px 10px;">
+							<legend><I18N#异常设置></legend>
+							<table width="100%" class="awsui-ux" border="0" cellpadding="5">
+								<tr>
+									<td class="awsui-ux-title" height=26><label for="errorRef"><I18N#异常代码></label></td>
+									<td><input class='txt' name="errorCode" type="text" id="errorCode" value="<#errorRef>" onblur="validateNCName(this)"/></td>
+								</tr>
+							</table>
+						</fieldset>-->
+
+						<div class="console-content"  id="tr_msg" style="border:none;padding-top:8px;">
+							<div class="console-main">
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+											<span class="console-title" >
+												<I18N#异常代码>
+											</span>
+								</div>
+								<div class="awsui-col-sm-12 awsui-col-md-12 awsui-col-xs-12">
+									<input class='awsui-input' name="errorCode" type="text" id="errorCode" value="<#errorRef>" onblur="validateNCName(this)"/>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div></td>
+		</tr>
+</table>
+<#sid>
+<input id="eventDefinitions" name="eventDefinitions" type="hidden" value="[]"/>
+<input id="propertyType" name="propertyType" type="hidden" value="<#propertyType>"/>
+<input id="operateType" name="operateType" type="hidden" value="<#operateType>"/>
+<input id="processDefId" name="processDefId" type="hidden" value="<#processDefId>"/>
+<input id="elementId" name="elementId" type="hidden" value="<#elementId>"/>
+<input id="processVersion" name="processVersion" type="hidden" value="<#processVersion>"/>
+</form>
+</body>
+</html>

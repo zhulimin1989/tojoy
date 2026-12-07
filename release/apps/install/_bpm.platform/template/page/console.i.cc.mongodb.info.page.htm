@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" href="../commons/css/awsui.css">
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.util.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.common.js"></script>
+<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.mongodb.js"></script>
+<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/cc.css"/>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.info.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/integration/console.i.cc.main.util.js"></script>
+
+	<link rel="stylesheet" href="../apps/_bpm.platform/css/integration/console.m.cc.info.css"/>
+<title>服务策略</title>
+<script type="text/javascript">
+	var id = '<#id>';
+	var properties = <#properties>;
+</script>
+</head>
+<body>
+<div class="cc-info-main-panel">
+<form action="./w" method=post name=frmMain id = "frmMain" autocomplete="off">
+<!--<div class="awsui-toolbar fixed" style="display: none;">
+		<a class="awsui-linkbutton" id="refresh" onclick="saveStore();"><span class="icon icon-save"></span><span class="title">保存</span></a> 
+</div>-->
+  <table class="awsui-ux">
+    <tbody>
+	<tr>
+		  <td>
+			  <fieldset>
+				  <legend>基本信息</legend>
+				<table style='width:100%' class="awsui-ux">
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>名称</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="name" id="name" class ="awsui-input"  value="<#name>">
+						</td>
+					</tr>
+					<!--<tr>
+				      <td class="awsui-ux-title">名称</td>
+				      <td colspan="3"><input type="text"  name="name" id="name" class ="txt"  value="<#name>"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'><span class='ccrequired'>服务器IP</span></td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="host" id="host" class ="awsui-input"  value="<#host>" placeholder="格式：host1[:port1][,host2[:port2],...[,hostN[:portN]]]">
+						</td>
+					</tr>
+	       		  <!--  <tr>
+				      <td class="awsui-ux-title">服务器IP</td>
+				      <td class="required" colspan="3"><input type="text"  name="host" id="host" class ="txt"  value="<#host>" placeholder="格式：host1[:port1][,host2[:port2],...[,hostN[:portN]]]"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' ><span class='ccrequired'>默认库</span></td>
+						<td class='awsui-ux-title' >验证库</td>
+					</tr>
+					<tr>
+						<td><input type="text"  name="database" id="database" class ="awsui-input"  value="<#database>"></td>
+						<td><input type="text"  name="authdb" id="authdb" class ="awsui-input"  value="<#authdb>"></td>
+					</tr>
+
+    	    	   <!-- <tr>
+				      <td class="awsui-ux-title">默认库</td>
+				      <td class="required"><input type="text"  name="database" id="database" class ="txt"  value="<#database>"></td>
+		      	      <td class="awsui-ux-title">验证库</td>
+				      <td><input type="text"  name="authdb" id="authdb" class ="txt"  value="<#authdb>"></td>
+				    </tr>-->
+				    <!-- 
+		       	    <tr>
+				      <td class="awsui-ux-title">认证方式</td>
+				      <td>    		
+				      		<select class='awsui-select awsui-select-nofit'  name='sec' id = 'sec' onchange="changeSec();">
+				      			<option value=''>请选择</option>
+				      			<option value='SCRAM-SHA-1'>SCRAM-SHA-1</option>
+				      			<option value='PLAIN'>PLAIN</option>
+				      			<option value='GSSAPI'>GSSAPI</option>
+					      		<option value='MONGODB-CR'>MONGODB-CR</option>
+					      		<option value='MONGODB-X509'>MONGODB-X509</option>
+						    </select>
+					  </td>
+				    </tr>
+				     -->
+					<tr>
+						<td class='awsui-ux-title' >用户名</td>
+						<td class='awsui-ux-title' >密码</td>
+					</tr>
+					<tr>
+						<td><input type="text" name="user" id="user" class ="awsui-input"  value="<#user>" autocomplete="off"></td>
+						<td><input type="password" name="password" id="password" class ="awsui-input"  value="<#password>" autocomplete="nope"></td>
+					</tr>
+	    		   <!-- <tr>
+				      <td class="awsui-ux-title">用户名</td>
+				      <td><input type="text" name="user" id="user" class ="txt"  value="<#user>" autocomplete="off"></td>
+    				  <td class="awsui-ux-title">密码</td>
+				      <td><input type="password" name="password" id="password" class ="txt"  value="<#password>" autocomplete="nope"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>复制集</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<input type="text"  name="replSet" id="replSet" class ="awsui-input"  value="<#replSet>">
+						</td>
+					</tr>
+    	          <!-- <tr>
+				      <td class="awsui-ux-title">复制集</td>
+				      <td colspan="3"><input type="text"  name="replSet" id="replSet" class ="txt"  value="<#replSet>"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title'>最大连接数</td>
+						<td class='awsui-ux-title'>SSL</td>
+					</tr>
+					<tr>
+						<td>
+							<input type="text"  style='min-width:25px;' name="maxTotal" id="maxTotal" class ="awsui-input"  value="<#maxTotal>" maxlength="4">
+						</td>
+						<td>
+							<input type="checkbox" class='awsui-checkbox' id="useSsl" name="useSsl" stype="boolean">
+						</td>
+					</tr>
+
+		           <!-- <tr>
+				      <td class="awsui-ux-title">最大连接数</td>
+				      <td colspan="3"><input type="text"  style='min-width:25px;width:30px;' name="maxTotal" id="maxTotal" class ="txt"  value="<#maxTotal>" maxlength="4"></td>
+				    </tr>-->
+
+	        	   <!-- <tr>
+				      <td class="awsui-ux-title">SSL</td>
+				      <td colspan="3"><input type="checkbox" class='awsui-checkbox' id="useSsl" name="useSsl" stype="boolean"></td>
+				    </tr>-->
+					<tr>
+						<td class='awsui-ux-title' colspan='2'>描述</td>
+					</tr>
+					<tr>
+						<td colspan='2'>
+							<textarea type="text"  id="desc" name="desc" class ="awsui-input" style='height:48px;'><#desc></textarea>
+						</td>
+					</tr>
+				    <!--<tr>
+				      <td class="awsui-ux-title">描述</td>
+				      <td colspan="3"><textarea type="text"  id="desc" name="desc" class ="txt" style='height:48px;'><#desc></textarea></td>
+				    </tr>-->
+			    </table>
+			  </fieldset>
+	      </td>
+	</tr>
+    <tr class="managedInfoUx"><td>
+        <#managedInfo>
+    </td></tr>
+	</table>
+<input type="hidden" name="id" id="id" value="<#id>" /> 
+<input type="hidden" name="appId" id="appId" value="<#appId>" /> 
+<input type="hidden" name="type" id="type" value="<#type>"/>
+</form>
+</div>
+
+<div class="cc-info-botton-toolbar" style="">
+ 	<div class="button cccancelbtn cc-dbcancelbtn">取消</div>
+	<button class="awsui-btn awsui-btn-blue ccsavebtn cc-dbsavebtn">保存</button>
+</div>
+</body>
+</html>

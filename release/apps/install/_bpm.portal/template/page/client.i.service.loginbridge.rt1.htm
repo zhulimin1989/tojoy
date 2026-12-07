@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<title>手工登录页面</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<script type="text/javascript" src="../commons/js/public.js"></script>
+</head>
+<body>
+  <table width="90%" height="90%" border="0" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      
+    <td align="center" valign="middle" bgcolor="#CCCCCC"><div align="left"><font size="5" face="Verdana, Arial, Helvetica, sans-serif"><strong><font size="6">&nbsp;</font></strong></font>
+        <form action="./w" method=post name=frmMain>
+          <div align="left"><font size="5" face="Verdana, Arial, Helvetica, sans-serif"><strong><font size="6">我的<#title></font></strong></font> 
+          </div>
+          <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr bgcolor="6891A7"> 
+              <td width="34%"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">&nbsp;</font></td>
+              <td width="35%"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif"><#loginBridge></font></td>
+              <td width="31%"><font color="#FFFFFF" face="Verdana, Arial, Helvetica, sans-serif">&nbsp;</font></td>
+            </tr>
+          </table>
+    <#sid> 
+	<input type=hidden name=keyValue>
+   <input type=hidden name=loginBridgeId value="<#loginBridgeId>">		<script> 
+   function saveProfile(){
+		if ( false==confirm("确认登录信息填写无误吗？" ) ){
+			return false;
+		}   
+	   var keyValues="";
+	   <#javaScript>
+	   frmMain.keyValue.value=keyValues;
+	   frmMain.cmd.value="CONSOLE_I_CC_LOGINBRIDGE_RUNTIME1_SAVE";
+		frmMain.submit(); 	
+		disableAll(frmMain);	   
+   }
+</script>
+        </form>
+        
+      </div>
+      </td>
+    </tr>
+  </table>
+ 
+</body>
+</html>

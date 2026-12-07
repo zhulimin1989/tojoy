@@ -1,0 +1,72 @@
+<!--工具栏公共对话框-->
+<script>
+	function dialog_toolbar_action_page_frame_send(){
+		try {
+			window.frames['dialog_toolbar_action_page_frame'].send();
+		} catch (e) {
+			window.frames['dialog_toolbar_action_page_frame'].contentWindow.send();
+		}
+		return false;
+	}
+</script>
+<div id="dialog_toolbar_action" style="width:800px;display:none">
+	<div id="dialog_toolbar_action_area" style="height:260px;" class="dlg-content">
+		<iframe id="dialog_toolbar_action_page_frame" name="dialog_toolbar_action_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button type="button" id="BTN_Default_Action" class="button blue" onclick="dialog_toolbar_action_page_frame_send();return false;"><I18N#发送></button>
+			<button type="button" id="BTN_Default_Close" class="button" onclick="$('#dialog_toolbar_action').dialog('close');return false;"><I18N#取消></button>
+		</div>
+	</div>
+</div>
+<!--收回对话框-->
+<div id="dialog_toolbar_action_undo" style="width:500px;display:none">
+	<div id="dialog_toolbar_action_undo_area" style="height:135px;" class="dlg-content">
+		<table id="table_BTN_UNDO" class="awsui-ux">
+			<tbody>
+			<tr>
+				<td><span class="required"><textarea id="undoReason" class="awsui-input awsui-textarea" style="height: 100px;" placeholder="<I18N#收回原因>"></textarea> </span></td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button type="button" id="BTN_UNDO_Action" class="button blue" onclick="FormToolBarAction.BTN_UNDO_ACTION();return false;"><I18N#收回></button>
+			<button type="button" id="BTN_UNDO_Close" class="button" onclick="$('#dialog_toolbar_action_undo').dialog('close');return false;"><I18N#取消></button>
+		</div>
+	</div>
+</div>
+<!--扩展按钮执行对话框-->
+<div id="dialog_toolbar_extend_btn_action" style="width:800px;display:none">
+	<div id="dialog_toolbar_extend_btn_action_area" style="height:260px;" class="dlg-content">
+		<iframe id="dialog_toolbar_extend_btn_action_page_frame" name="dialog_toolbar_extend_btn_action_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+			<button type="button" id="BTN_Extend_Action" class="button blue hide" onclick="AWSFormMainUtil.execExtendBtnOK();return false;"><I18N#确定></button>
+			<button type="button" id="BTN_Extend_Close" class="button hide" onclick="AWSFormMainUtil.execExtendBtnCancel();return false;"><I18N#取消></button>
+		</div>
+	</div>
+</div>
+<!--子表/字段子表对话框-->
+<div id="dialog_c_m_page" style="width:525px;display:none">
+	<div id="dialog_c_m_page_area" style="height:260px;" class="dlg-content">
+		<iframe id="dialog_c_m_page_frame" name="dialog_c_m_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+	<div class="dialog-button-wrap" style="text-align:right">
+		<div class="dlg-button" style="text-align:right;">
+		</div>
+	</div>
+</div>
+<!--侧边栏-->
+<div id="side_c_m_page" class="aws-form-side" style="background-color: rgb(249, 249, 249); right: 0px;box-shadow: 0 0 15px #333;display:none;">
+	<div class="aws-form-side-title" style="position:absolute;left:0px; z-index:300; margin-left:10px; padding-left:0px;background:transparent;height: 40px; line-height: 40px;overflow: hidden;text-overflow: ellipsis;"></div>
+	<div class="awsui-iconfont aws-form-side-operate" title="<I18N#关闭>" style="position:absolute; right:0px; z-index:5; background:transparent;width: 30px;z-index: 10;">&#xe6fe;</div>
+	<div class="aws-form-side-content-container" style="top:0px; border-left: 1px solid rgb(233, 233, 233); border-right: 1px solid rgb(233, 233, 233); right: 30px;">
+		<iframe id="side_c_m_page_frame" name="side_c_m_page_frame" src="" frameborder="0" width="100%" height="100%"></iframe>
+	</div>
+</div>
+<!--用于下载文件的iframe-->
+<iframe id="downfileFrame" name="downfileFrame" style='display:none' width=0 height=0></iframe>

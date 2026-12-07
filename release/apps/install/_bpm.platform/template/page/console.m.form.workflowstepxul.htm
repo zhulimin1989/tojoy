@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title><#title></title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<link rel=Stylesheet type='text/css' media=all href='../aws_css/public.css'>
+<script type="text/javascript" src="../commons/js/public.js"></script>
+<script type="text/javascript" src="../aws_js/binddata.js"></script>
+<script type="text/javascript" src="../aws_js/calendar.js"></script>
+<script type="text/javascript" src="../aws_js/leftMenu.js"></script>
+</head>
+<body leftmargin="5" topmargin="5"  >
+<form action="./message.wf" method=post name=frmMain>
+<iframe id=AWS_XULWindow name=AWS_XULWindow frameborder="0" src="<#xulRes>" width=100% height=0 onload="initIFrame();"></iframe>
+<br><br>
+<div id=AWSSystemZone style='display:none'>
+<#Actionsoft>
+</div>
+<script language="JavaScript">
+	function initIFrame(){
+		var hh=0;
+		if(document.body.scrollHeight>hh){
+			hh=document.body.scrollHeight+28;
+		}
+		document.all['AWS_XULWindow'].style.height=hh;
+		AWSSystemZone.style.display="";
+	}
+</script>
+</form>
+</body>
+</html>
+<!-- 编码更新为UTF8 -->

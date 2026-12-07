@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>委托</title>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.portal/js/client.bpm.task.exec.adhoc.common.js"></script>
+	<link rel="stylesheet" type="text/css" href="../apps/_bpm.portal/css/client.bpm.task.exec.performer.common.css" />
+	<link rel='stylesheet' href='../apps/_bpm.portal/css/client.bpm.form.page.comment.css'/>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/ui/livesearch.js"></script>
+	<script type="text/javascript" src="../apps/_bpm.platform/js/designer/extend/js/util/Base64.js"></script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+</head>
+<script type="text/javascript">
+	var isShowOpFile = "<#isShowOpFile>";
+	$(document).ready(function() {
+		var opt = {
+			valueField : "displayField",
+			listHeight : 200,
+			searchAppendSpace:true
+		};
+		var addrOpt = {
+			filter : {
+				"addressSetting" : {
+					"choiceType" : "single",
+					"delimiter" : " ",
+					"filterClass" : "",
+					"isDisplayMap" : false,
+					"isDisplayOtherMap" : false,
+					"layerFrom" : "",
+					"layerTo" : "",
+					"leafType" : "user",
+					"range" : "department|role|team",
+					"rootDetpId" : ""
+				},
+				"transType" : "TRANSFER",
+				"addressType" : "user",
+				"isAdvMode" : true,
+				"sourceField" : "UID",
+				"targetField" : "participant",
+				"isAddTeam" : true
+			},
+			inDialog : true
+		};
+		var addrConfig = $("#addressConfig").val();
+		addrConfig = awsui.decode(BASE64.decoder(addrConfig));
+		var delAdrSetting = addrConfig.delAdrSetting;
+		if (delAdrSetting != "" && typeof (delAdrSetting) != "undefined") {
+			addrOpt = $.extend(true, addrOpt, delAdrSetting);
+		} else if (addrConfig.forRange.indexOf("adr_del") >= 0) {
+			addrOpt = $.extend(true, addrOpt, addrConfig);
+		}
+		addrOpt.filter.processInstId = $("input[name='processInstId']").val();
+		addrOpt.filter.taskInstId = $("input[name='taskInstId']").val();
+		if(addrOpt.filter.readonly){
+			$("#participant").attr("readonly",true);
+			addrOpt.filter.readonly = false;
+		}
+		//addrOpt.isAddTeam = true;
+		if(!(addrOpt && addrOpt.filter && addrOpt.filter.addressSetting && addrOpt.filter.addressSetting.filterClass)){
+			new LiveSearch("participant", document.getElementsByName('sid').value, opt);
+		}
+		$("input[name='participant']").address(addrOpt);
+		AWSFormComment.init("commentFiles");
+		$("#performerContent").height($(window).height() - 20);
+		IEOrEdgeScroll($("#performerContent"));
+	});
+	function send() {
+		parent.disableAll();
+		return createDelegateTask(frmMain, 'CLIENT_BPM_TASK_DELEGATE_TASK');
+	}
+</script>
+<body >
+<form action="./w" method="post" name="frmMain" id="frmMain">
+	<div id="performerContent" style="overflow: auto;position: static;">
+		<div id="autoSendProcess" name="autoSendProcess">
+			<div id="showProcessTitle" name="showProcessTitle"></div>
+		</div>
+		<div class="send-main-form-process"></div>
+		<table class="awsui-ux">
+			<tbody>
+			<tr id="humanPerformerTR" height="28">
+				<td width="120"><I18N#人员></td>
+				<td><span id="humanPerformerSpan"> <span class='required'><#participant></span> </span></td>
+			</tr>
+			<tr id="msgTR">
+				<td height="28"><I18N#委托原因></td>
+				<td><span class='required'> 								<textarea name="opinion" id="opinion" class='txt awsui-textarea' style="height:100px;"><#option></textarea></span></td>
+			</tr>
+			<tr id="titleTR" style="display: none;">
+				<td height="28"><I18N#标题></td>
+				<td><span class='required'><#title></span></td>
+			</tr>
+			<tr id="delegateFiles" height="28">
+				<td colspan="2">
+					<legend style="margin:0px;margin-top:10px;">
+						<table width="100%">
+							<tr>
+								<td><span>
+											<I18N#附件><img src="../commons/img/down16.png"  onclick="showFile(this);">
+										</span></td>
+										<td align="right"><span id="commentFiles" class="aws-form-file-comment-btn"  onclick="return false;"><i class='awsui-iconfont' style='margin-right:3px;'>&#xe6c3;</i><I18N#上传></span>
+										<input type="hidden" id="files" name="files" value="<#files>">
+										</td>
+									</tr>
+								</table>
+							</legend></td>
+						</tr>
+						<tr>
+							<td colspan="2">
+							<div id="DOM_AWS_OPINION_MSG_Files" >
+								<#attachments>
+							</div></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+	<#sid>
+	<input type="hidden" name="cmd">
+	<input type="hidden" name="taskInstId" value="<#taskInstId>">
+	<input type="hidden" name="processInstId" value="<#processInstId>">
+	<input type="hidden" id="appId" name="appId" value="<#appId>">
+	<input type="hidden" id="commentId" name="commentId" value="<#commentId>">
+	<input type="hidden" id="addressConfig" name="addressConfig" value="<#addressConfig>">
+	<input type="hidden" id="isAdhocSecondaryConfirm" name="isAdhocSecondaryConfirm" value="<#isAdhocSecondaryConfirm>">
+
+</form>
+</body>
+</html>

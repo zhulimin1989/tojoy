@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title><I18N#工作箱>-<I18N#说明></title>
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+<style id="tablesort">
+	table.sortEnabled tr.firstRow th,
+	table.sortEnabled tr.firstRow td {
+		padding-right: 20px;
+		background-repeat: no-repeat;
+		background-position: center right;
+		background-image: url(../commons/plug-in/ueditor/themes/default/images/sortable.png);
+	}
+</style>
+<style id="table">
+	.selectTdClass {
+		background-color: #edf5fa !important
+	}
+
+	table.noBorderTable td,
+	table.noBorderTable th,
+	table.noBorderTable caption {
+		border: 1px dashed #ddd !important
+	}
+
+	table {
+		margin-bottom: 10px;
+		border-collapse: collapse;
+		display: table;
+	}
+
+	td,
+	th {
+		padding: 5px 10px;
+		border: 1px solid #DDD;
+	}
+
+	caption {
+		border: 1px dashed #DDD;
+		border-bottom: 0;
+		padding: 3px;
+		text-align: center;
+	}
+
+	th {
+		border-top: 1px solid #BBB;
+		background-color: #F7F7F7;
+	}
+
+	table tr.firstRow th {
+		border-top-width: 2px;
+	}
+
+	.ue-table-interlace-color-single {
+		background-color: #fcfcfc;
+	}
+
+	.ue-table-interlace-color-double {
+		background-color: #f7faff;
+	}
+
+	td p {
+		margin: 0;
+		padding: 0;
+	}
+</style>
+<style id="list">
+	ol,
+	ul {
+		margin: 0;
+		pading: 0;
+		width: 95%
+	}
+
+	li {
+		clear: both;
+	}
+
+	li.list-dash {
+		background-image: url(http://bs.baidu.com/listicon/dash.gif)
+	}
+
+	ul.custom_dash {
+		list-style: none;
+	}
+
+	ul.custom_dash li {
+		background-position: 0 3px;
+		background-repeat: no-repeat
+	}
+
+	li.list-dash-paddingleft {
+		padding-left: 35px
+	}
+
+	.list-paddingleft-1 {
+		padding-left: 0
+	}
+
+	.list-paddingleft-2 {
+		padding-left: 30px
+	}
+
+	.list-paddingleft-3 {
+		padding-left: 60px
+	}
+</style>
+<style id="pagebreak">
+	.pagebreak {
+		display: block;
+		clear: both !important;
+		cursor: default !important;
+		width: 100% !important;
+		margin: 0;
+	}
+</style>
+<style id="pre">
+	pre {
+		margin: .5em 0;
+		padding: .4em .6em;
+		border-radius: 8px;
+		background: #f8f8f8;
+	}
+</style>
+<style id="loading">
+	.loadingclass {
+		display: inline-block;
+		cursor: default;
+		background: url('../commons/plug-in/ueditor/themes/default/images/loading.gif') no-repeat center center transparent;
+		border: 1px solid #cccccc;
+		margin-left: 1px;
+		height: 22px;
+		width: 22px;
+	}
+
+	.loaderrorclass {
+		display: inline-block;
+		cursor: default;
+		background: url('../commons/plug-in/ueditor/themes/default/images/loaderror.png') no-repeat center center transparent;
+		border: 1px solid #cccccc;
+		margin-right: 1px;
+		height: 22px;
+		width: 22px;
+	}
+</style>
+<style id="anchor">
+	.anchorclass {
+		background: url('../commons/plug-in/ueditor/themes/default/images/anchor.gif') no-repeat scroll left center transparent;
+		cursor: auto;
+		display: inline-block;
+		height: 16px;
+		width: 15px;
+	}
+</style>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<script>
+	var 暂无记录 = "<I18N#暂无记录>";
+	var 点击打开子流程任务 = "<I18N#点击打开子流程任务>";
+	var 此任务是由委托人 = "<I18N#此任务是由委托人>";
+	var 委托的任务 = "<I18N#委托的任务>";
+	var 此任务已由代理人 = "<I18N#此任务已由代理人>";
+	var 处理完成 = "<I18N#处理完成>";
+	var 检测用户Session时 = "<I18N#检测用户Session时>";
+	var 这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录 = "<I18N#这个用户会话不存在或会话已经断开与服务器的连接将提示您重新登录>";
+	var 可能是服务未启动或网络异常 = "<I18N#可能是服务未启动或网络异常>";
+	var 向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录 = "<I18N#向服务建立连接时失败可能是服务未启动或网络异常将提示您重新登录>";
+	var 无效的打开方式 = "<I18N#无效的打开方式>";
+	var 任务实例不存在 = "<I18N#任务实例不存在>";
+	var 如果离开本页面所做的更改将会丢失 = "<I18N#如果离开本页面所做的更改将会丢失>";
+	var 提示 = "<I18N#提示>";
+	var 你选中了已办任务收回 = "<I18N#你选中了已办任务收回>";
+	var 收回原因不允许为空 = "<I18N#收回原因不允许为空>";
+	var 催办 = "<I18N#催办>";
+	var 确认要催办当前的办理者吗 = "<I18N#确认要催办当前的办理者吗>";
+	var 你选中了发出任务短信催办 = "<I18N#你选中了发出任务短信催办>";
+	var 撤销 = "<I18N#撤销>";
+	var 撤销原因不允许为空 = "<I18N#撤销原因不允许为空>";
+	var 收回 = "<I18N#收回>";
+	var 暂无文档说明 = "<I18N#暂无文档说明>";
+	var taskData=<#taskData>;
+
+</script>
+<script type="text/javascript" src="../apps/_bpm.portal/js/worklist/client.bpm.worklist.document.js"></script>
+</head>
+<body>
+	<form id="frmMain" name="frmMain">
+		<div class="awsui-ux" id="docmentTable">
+			
+		</div>
+		<input type="hidden" id="sid" name="sid" value="<#sid>" />
+		<input type="hidden" id="processGroupId" name="processGroupId" value="<#processGroupId>" />
+		<input type="hidden" id="boxType" name="boxType" value="<#boxType>" />
+	</form>
+</body>
+</html>

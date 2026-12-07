@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<script type="text/javascript">
+			var 每行显示个数不允许为空 = "<I18N#每行显示个数不允许为空>";
+			var 每行显示个数必须为正整数 = "<I18N#每行显示个数必须为正整数>";
+			var 配置不允许为空 = "<I18N#配置不允许为空>";
+			var 请先关联基础字典 = "<I18N#请先关联基础字典>";
+			var 取值字段名 = "<I18N#取值字段名>";
+			var 不允许为空 = "<I18N#不允许为空>";
+			var SQL语句不允许为空 = "<I18N#SQL语句不允许为空>";
+			var sql语句模拟调试 = "<I18N#sql语句模拟调试>";
+			var 仅支持查询当前应用及关联应用的BO表 = "<I18N#仅支持查询当前应用及关联应用的BO表>";
+		</script>
+		<title><I18N#UI组件复选组></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+						var formulaLabelMap=parent.formulaLabelMap;
+						var boExpressKeywords=parent.boExpressKeywords;
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/public.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-textarea/aws.textarea.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/checkboxgroups/js/console.m.ui.design.common.checkboxgroups.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/common/checkboxgroups/css/console.m.ui.design.common.checkboxgroups.css">
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;height: 27px;
+			}
+			.awsui-select2-dropdown-height .select2-results > .select2-results__options {
+				height: 150px !important;
+				max-height: 150px !important;
+				overflow-y: auto;
+			}
+		</style>
+		<script>
+			$(function(){
+				var wid = parent.$("#componentExtendCode").width();
+				dbsource = $("#dbsource").parent();
+				jsonDataSource = $("#jsonDataSource").parent();
+				dictkey = $("#dictkey").parent();
+				dictkeyField = $("#dictkeyField").parent();
+				//fixWidth(wid - 1, dbsource);
+				//fixWidth(wid - 1, jsonDataSource);
+				fixWidth(wid*0.28, dictkeyField);
+				fixWidth(wid*0.28, dictkeyField);
+				$("#dkFieldValue").css("width", wid*0.42).css("height",15);
+				orgsel = parent.$("#orgsel").parent();
+				fixWidth(wid-60, orgsel);
+				function fixWidth(wid,$span){
+					$span.css("width", wid);
+					$span.children("select").css("width", wid + 10);
+					$span.children("span").css("width", wid - 11);
+				}
+				$("#jsonDataSource").select2({width:"100%",minimumResultsForSearch:-1});
+				setTimeout(function () {
+					$("#dkFieldValue").next().css("width",$("#dictkey").next().width()-wid*0.28-$("#dkFieldS").next().width()-22);
+				},1500);
+			});
+		</script>
+	</head>
+	<body style="overflow: hidden;">
+		<form id='frmMain' name='frmMain'>
+			<table style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#数据源模式></td>
+						<td style="width: 82%" id="dataSourceType">
+						<input type="radio" class="awsui-radio" name="upType" id="chk0" value="0"/>
+						<label class="awsui-checkbox-label" for="chk0"><I18N#常量> </label>
+						<input type="radio" class="awsui-radio" name="upType" id="chk1" value="1"/>
+						<label class="awsui-checkbox-label" for="chk1"><I18N#SQL数据></label>
+						<input type="radio" class="awsui-radio" name="upType" id="chk2" value="2"/>
+						<label class="awsui-radio-label" for="chk2"><I18N#JSON数据></label>
+						<input type="radio" class="awsui-radio" name="upType" id="chk3" value="3"/>
+						<label class="awsui-radio-label" for="chk3"><#dictRadioHtml></label></td>
+					</tr>
+					<tr>
+						<td style="width: 18%;"><I18N#每行显示个数></td>
+						<td style="width: 82%;"><span class="required">
+							<input type="text" style="width:60%;"  class="awsui-input" name="num" id="num" value="5">
+						</span>
+						<span style="float:right;">
+							<input id="readonlyDisplayAll" name="readonlyDisplayAll" type="checkbox" class="awsui-checkbox" checked="checked"/>
+							<label for="readonlyDisplayAll" class="awsui-radio-label"><I18N#只读时显示全部选项></label>
+						</span></td>
+					</tr>
+					<tr>
+						<td  style='width: 18%;line-height: 28px;' ><I18N#分隔符号></td>
+						<td  style="width: 82%;">
+						<input type="radio" name="separator" id="separated2" class="awsui-radio" value=' '>
+						<label class="awsui-radio-label" for="separated2"><I18N#空格>&nbsp;&nbsp;</label>
+						<input type="radio" name="separator" id="separated0" class="awsui-radio" value=',' checked>
+						<label class="awsui-radio-label" for="separated0"><I18N#逗号>&nbsp;&nbsp;</label>
+						<input type="radio" name="separator" id="separated1" class="awsui-radio" value='|'>
+						<label class="awsui-radio-label" for="separated1"><I18N#竖线></label></td>
+					</tr>
+					<tr id="nomal" >
+						<td><I18N#配置>&nbsp;&nbsp;<img class="helpclshidden" src="../apps/_bpm.platform/img/model/help.gif" border="0" onclick="UIConfig.initExample();return false;" style="cursor:pointer;"></td>
+						<td><span class="required">
+							<input type="text" style="width:97.7%;"  title='<I18N#语法格式值1显示1值2显示2>' class="awsui-input" name="nomalValue" id="nomalValue">
+						</span></td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#配置></td>
+						<td><span class="required"></span>
+							<#dictKey>
+						</td>
+					</tr>
+					<tr class="dictInfo" style="display: none;">
+						<td style='width: 18%;'><I18N#数据过滤></td>
+							<td><#dictKeyFilter>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table id="keyboardSupport" style="border:0px;padding:0px;width:100%;display: none;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#数据源></td>
+						<td style="width: 82%;"><#dataSource></td>
+					</tr>
+					<tr>
+						<td  style='width: 18%;'><I18N#显示字段名></td>
+						<td style="width:82%;">
+						<input type="text" style="width:97.7%;" class="awsui-input" id="display"  name="display"  >
+						</td>
+					</tr>
+					<tr>
+						<td  style='width: 18%;'nowrap="nowrap"><I18N#取值字段名></td>
+						<td  style="width:82%;"><span class="required">
+							<input type="text" style="width:97.7%;" id="fileName" class="awsui-input"  name="fileName"   value="">
+						</span>
+						</td>
+					</tr>
+					<tr>
+						<td  style='width: 18%;white-space: nowrap'>SQL<I18N#语句><br><#runtest></td>
+
+						<td>
+							<table class="tableCenter" style='width: 100%;'>
+								<tr>
+									<td>
+										<span class="required">
+								<input type="text"  style="width:423px;" class="awsui-input" id="sql" name="sql"  value="">
+<strong style='text-decoration: none;color:red;font-weight: bold;'><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></strong>
+							</span>
+									</td>
+								</tr>
+							</table>
+						</td>
+
+						<!--<td style="white-space: nowrap"><span class="required">
+							<input type="text"  style="width:423px;" class="awsui-input" id="sql" name="sql"  value="">
+						</span></td>-->
+					</tr>
+					<!--<tr>
+						<td>&nbsp;</td>
+						<td style="display: block;margin-top: -15px;"><#runtest>
+							<label>
+								&nbsp;&nbsp;&nbsp;&nbsp;<font style="color:red;font-weight: bold;vertical-align: super;"><I18N#建议表名字段名使用大写规范的sql语句能够避免出错></font>
+							</label>
+						</td>
+					</tr>-->
+				</tbody>
+			</table>
+			<table id="jsonSetting" style="border:0px;padding:0px;width:100%;display: none;table-layout: fixed;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#数据源></td>
+						<td style="width: 82%"><#jsonDataSource></td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#显示键名></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonKey" class="awsui-input" name="jsonKey" placeholder="<I18N#默认为>key"/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#取值键名></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonValue" class="awsui-input" name="jsonValue" placeholder="<I18N#默认为>value"/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;white-space: nowrap'><I18N#列表根位置></td>
+						<td>
+							<input type="text" style="width:97.7%;" id="jsonRoot" class="awsui-input" name="jsonRoot" placeholder="<I18N#默认从根获取如果指定key语法格式>：/data"/><br/>
+							<b><I18N#注意如果从根获取需要将JSON结构返回一个JSON数组以便列表有序如果存在路径可以为一个JSON对象指定的路径下面的格式还需要是JSON数组></b>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style="width: 100%;">
+							<font color="green">//<I18N#以下扩展代码不支持>ajax<I18N#子表></font><br/>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#点击事件></font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Object} $checkbox checkbox<I18N#组件的jQuery对象></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val <I18N#被点击的checkbox的值></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onCheckboxClickEvent</span>(<span style="font-style: italic;">boItemName, $checkbox, val</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#子表页面获取元素写法></font><br/>
+							<font color="green">&nbsp;&nbsp;//$("#grid_data_open_frame_mobile").contents().find("#<I18N#字段>ID");</font><br/>
+							}<br/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 100%;'>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;* <I18N#选中事件></font><br/>
+							<font color="green">&nbsp;&nbsp;* </font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} boItemName <I18N#字段名></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Object} $checkbox checkbox<I18N#组件的jQuery对象></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {String} val <I18N#被点击的checkbox的值></font><br/>
+							<font color="green">&nbsp;&nbsp;* @param {Boolean} checked checkbox<I18N#是否被选中></font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+							<font color="blue">function</font> <span style="font-weight:bold;">onCheckboxCheckedEvent</span>(<span style="font-style: italic;">boItemName, $checkbox, val, checked</span>) {<br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#事件处理代码></font><br/>
+							<font color="green">&nbsp;&nbsp;//<I18N#子表页面获取元素写法></font><br/>
+							<font color="green">&nbsp;&nbsp;//$("#grid_data_open_frame_mobile").contents().find("#<I18N#字段>ID");</font><br/>
+							}<br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+			<input type="hidden" id='appId' name='appId' value='<#appId>' />
+		</form>
+	</body>
+</html>

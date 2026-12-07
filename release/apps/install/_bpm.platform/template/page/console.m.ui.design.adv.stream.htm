@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>UI组件开关按钮</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+			//全局变量
+			var sid = '<#sid>';
+			var componentSetting=<#componentSetting>;
+			var networkIsActive=<#networkIsActive>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/codemirror.core.js"></script>
+		<script type="text/javascript" src="../commons/plug-in/CodeMirror/plugs/aws-formula/awsui.formula.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/adv/stream/js/console.m.ui.design.adv.stream.js"></script>
+		<link rel="stylesheet" href="../apps/_bpm.platform/ui/adv/stream/css/console.m.ui.design.adv.stream.css">
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+	</head>
+	<body>
+		<form id='frmMain' name='frmMain'>
+			<table style="border:0px;width:100%;">
+				<tbody>
+					<tr>
+						<td  style='width: 18%;' nowrap="nowrap">业务对象</td>
+						<td colspan="3">
+							<span class="required"><input type="text" class="awsui-input"  id = "sourceType" title="请输入业务对象名称" style="width: 98%;" /></span>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">对象编号</td>
+						<td colspan="3">
+							<input type="text" class="txt awsui-at"  id = "sourceId" name = "sourceId" title="请输入业务对象编号，并支持@公式实施"  style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr>
+						<td  style='width: 18%;' nowrap="nowrap">频道类型</td>
+						<td colspan="3">
+							<input type="text" class="awsui-input"  id = "channelType" title="信息流频道类型，多个频道类型以空格隔开最多支持5个" style="width: 98%;" />
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">父级对象</td>
+						<td colspan="3">
+							<input type="text" id="parentSourceId" name="parentSourceId" title="请输入业务对象父级编号，并支持@公式实施" class="txt awsui-at" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">部门所属</td>
+						<td colspan="3">
+							<input type="text" id="sourceDeptId" name="sourceDeptId" title="请输入业务对象部门编号，并支持@公式实施" class="txt awsui-at" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">对象图标</td>
+						<td colspan="3">
+							<input type="text" id="srcObjIcon" name="srcObjIcon" title="请输入图标链接地址，默认24*24大小图片格式" class="awsui-input" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">对象类型</td>
+						<td colspan="3">
+							<input type="text" id="srcObjType" name="srcObjType" title="请输入对象类型信息" class="awsui-input" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">对象标题</td>
+						<td colspan="3">
+							<input type="text" id="srcObjTitle" name="srcObjTitle" title="请输入对象标题信息，并支持@公式实施" class="txt awsui-at" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">对象URL</td>
+						<td colspan="3">
+							<input type="text" id="srcObjUrl" name="srcObjUrl" title="请输入对象链接地址，并支持@公式实施" class="txt awsui-at" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">工作网络</td>
+						<td colspan="3">
+							<select id = "defaultNetworkBtn" class="select" title="请选择工作网络">
+							</select>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">小组</td>
+						<td colspan="3">
+							<select id = "defaultTeamBtn" class="select" title="请选择小组">
+							</select>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">默认提示</td>
+						<td colspan="3">
+							<input type="text" id = "defaultTipTitle" name = "defaultTipTitle" class="awsui-input" title="输入框默认提示语" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">地图秘钥</td>
+						<td colspan="3">
+							<input type="text" id = "secretkey" name = "secretkey" class="awsui-input" title="移动端展示定位需要输入框百度开发ak秘钥" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">保存事件</td>
+						<td colspan="3">
+							<input type="text" id = "createAfterAslp" name = "createAfterAslp" class="awsui-input" title="保存成功后触发该事件" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr >
+						<td  style='width: 18%;' nowrap="nowrap">移除事件</td>
+						<td colspan="3">
+							<input type="text" id = deleteAfterAslp name = "deleteAfterAslp" class="awsui-input" title="移除成功后触发该事件" style="width: 98%;"/>
+						</td>
+					</tr>
+					<tr style="display: none;">
+						<td  style='width: 18%;' nowrap="nowrap">打开方式</td>
+						<td colspan="3">
+							<select id="srcObjTarget" name="srcObjTarget" title="打开方式" class="awsui-select" style="width: 98%;">
+								<option value="_blank">新窗口</option>
+								<option value="_left">左侧栏</option>
+							</select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<table id="event" style="border:0px;padding:0px;width:100%;" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style="width: 100%;">
+							<font color="green">//百度地图秘钥申请链接</font><br/>
+							<font color="green">/**</font><br/>
+							<font color="green">&nbsp;&nbsp;*</font><br/>
+							<font color="green">&nbsp;&nbsp;* http://developer.baidu.com/map/index.php?title=androidsdk/guide/key</font><br/>
+							<font color="green">&nbsp;&nbsp;*/</font><br/>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

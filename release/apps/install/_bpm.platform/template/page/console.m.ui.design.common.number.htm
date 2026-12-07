@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title><I18N#UI组件数值></title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<script type="text/javascript">
+						//全局变量
+			var sessionId = '<#sid>';
+			var componentSetting=<#componentSetting>;
+		</script>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/common/number/js/console.m.ui.design.common.number.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/ui/console.m.ui.design.util.js"></script>
+		<style>
+			td {
+				padding: 2px 0px;
+				height: 27px;
+			}
+		</style>
+	</head>
+	<body style="overflow:hidden;">
+		<form id='frmMain' name='frmMain'>
+
+			<!--<table   class="awsui-ux" style="padding:0px;">
+			<tbody>
+			<tr>
+			<td class="awsui-ux-title" style="padding:0px;"><I18N#允许最小值></td>
+			<td ><input type=text  style="width:100%;" name='min' id="min" ></td>
+			<td class="awsui-ux-title" style="padding-left:15px"><I18N#允许最大值></td>
+			<td ><input type=text name='max' id="max" style="width:100%;"></td>
+			</tr>
+			<tr >
+			<td class="awsui-ux-title" style="padding:0px;"><I18N#后缀字符串></td>
+			<td ><input type=text name='symbol' id="symbol" style="width:100%;"  title="<I18N#后缀字符串为即20"></td>
+			<td class="awsui-ux-title" style="padding-left:15px"><I18N#每次增涨或者减少></td>
+			<td><input type=text   name='uplength' id="uplength" style="width:100%;"></td>
+			</tr>
+			</tbody>
+			</table>-->
+			<table width="100%" border="0" cellpadding="0" cellspacing="0">
+				<tbody>
+					<tr>
+						<td style='width: 18%;'><I18N#零值处理></td>
+						<td>
+						<input type="radio" class="awsui-radio" checked=checked name="isShowZero" id="chk0" value="0"/>
+						<label class="awsui-radio-label" for="chk0"><I18N#显示为>"0"</label>
+						<input type="radio" class="awsui-radio" name="isShowZero" id="chk1" value="1"/>
+						<label class="awsui-radio-label" for="chk1"><I18N#什么都不显示></label></td>
+					</tr>
+					<tr>
+						<td width="18%"><I18N#空值提示></td>
+						<td>
+						<input type="text" id="placeholder" name="placeholder" class="awsui-input" style='width:97.7%'  value="" autocomplete="off" title ="<I18N#IE系列支持IE10及以上>">
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;'><I18N#允许清空移动端></td>
+						<td>
+						   <input id="isClearAll" type="checkbox" checked="checked" class="awsui-checkbox" placeholder=''/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;'><I18N#自动补零></td>
+						<td>
+						   <input id="autoZero" type="checkbox" checked="checked" class="awsui-checkbox" placeholder=''/>
+						</td>
+					</tr>
+					<tr>
+						<td style='width: 18%;'>科学计数法显示</td>
+						<td>
+							<table cellspacing="0" cellpadding="0">
+								<tr>
+									<td><input id="scientificCounting" type="checkbox"  class="awsui-checkbox" placeholder=''/></td>
+									<td style="padding-left: 18px;display: none;" name="scientificCountingK" ><span>保留小数位</span></td>
+									<td name="scientificCountingK" style="display: none"><input id="keepDecimal" type="text" class="txt" maxlength="2" style="min-width: 50px;width: 79px;margin-left: 11px;" placeholder='请输入正整数'/></td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<input type="hidden" id='sid' name='sid' value='<#sid>' />
+		</form>
+	</body>
+</html>

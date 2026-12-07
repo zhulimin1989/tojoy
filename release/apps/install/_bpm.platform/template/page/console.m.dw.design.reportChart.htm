@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>设计器</title>
+		<link rel="stylesheet" href="../commons/css/awsui.css">
+		<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <!--语法高亮-->
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+        <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+        <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+        
+		<script type="text/javascript" src="../commons/js/awsui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/reference/jquery-ui.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/at.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/echarts/echarts.min.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/echarts/mapJsonJs/china.js"></script>
+		<script type="text/javascript">
+			var 扩展出现问题请联系管理员 = "<I18N#扩展出现问题请联系管理员>";
+			var 字段未配置或已配置字段已失效请配置数据信息 = "<I18N#字段未配置或已配置字段已失效请配置数据信息>";
+			var 无可显示的数据 = "<I18N#无可显示的数据>";
+			var 设计时不支持钻取方法 = "<I18N#设计时不支持钻取方法>";
+		</script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.report.chart.js"></script>
+		<script type="text/javascript" src="../commons/js/jquery/scripts/ui/colorPicker/jQuery_implementation/jQueryColorPicker.min.js"></script>
+		
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.reportChart.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.reportChartTemplate.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.reportChartTemplate2.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.reportChartPlugIn.js"></script>
+		<script type="text/javascript" src="../apps/_bpm.portal/js/client.dw.util.js"></script>
+
+		<script type="text/javascript">
+			var 全屏 = "<I18N#全屏>";
+			var  javaScript语法有错误请检查 = "<I18N#javaScript语法有错误请检查>";
+		</script>
+        <script type="text/javascript" src="../apps/_bpm.platform/js/model/console.m.dw.design.javaScriptInfo.js"></script>
+        <link rel="stylesheet" type="text/css" href="../apps/_bpm.platform/css/model/console.m.dw.report.css"/>
+        
+		<script type="text/javascript">
+	    	//数据名称 半径 文字颜色 fontSize 字体大小 
+			var option = <#option>;
+			var noAtOption = <#noAtOption>;
+			var setting = <#setting>;
+			var getValues = <#getValue>;
+			var showValues = <#showValue>;
+			var columns = <#columns>;
+			dwChartBuilder.events = <#events>;
+		</script>
+		<#buttonjavascript>
+		<style>
+		.select2-container--default.select2-container--focus .select2-selection--multiple {
+    		border: solid #9c9c9c 1px
+		}
+		.select2-container--default .select2-selection--multiple {
+    			background-color: white;
+    			border: 1px solid #d2d2d2;
+    			border-radius: 2px;
+		}
+		.select2-container--default.select2-container--focus .select2-selection--single {
+    		border: solid #9c9c9c 1px
+		}
+		.select2-container--default .select2-selection--single {
+    			background-color: white;
+    			border: 1px solid #d2d2d2;
+    			border-radius: 2px;
+		}
+		</style>
+        <#userExtendJs>
+	</head>
+	<body style="overflow: hidden;">
+			<div  id="mainTable"  >
+				<!-- 标题开始  -->
+				<div class="chartTitle" >
+	                   <button id="saveBtn" style="<#readonlyStyle>" class="awsui-btn awsui-btn-green" type="button" >保存</button>
+	                   <button id="testBtn" class="awsui-btn awsui-btn-blue" type="button" >预览</button>
+					<button id="urlBtn" class="awsui-btn" type="button">URL外链</button>
+	                   <#typeOption>
+				</div>
+				<!-- 标题结束  -->
+				<!-- 内容开始  -->
+				<div class="ccontent">
+			   		<!-- ❀左侧开始❀ -->
+			   		<div class="paramDiv left" style="display:none;">
+			   			<div id="dataTool" name = "dataTool"  class="dataTool">
+			   				<font>数据</font> <span><svg name="add" class="icon icon-plus"  onclick="dataManager.add()" style="margin-right:6px;margin-top: 2px;" ><use xlink:href="#icon-plus"/></svg></span>
+			   			</div>
+			   			<div  id="dataArea" class="dataArea"></div>
+			   		 </div>
+			   		<!-- ❀左侧结束❀ -->
+			   		<!-- ❀中间开始❀ -->
+			   				<div class="chartshow"  style="height: 100%;">
+								<div id="DW_Report_Div"  class="dhart" ></div>
+							</div>
+			   		<!-- ❀中间结束❀ -->
+				   	<!-- ❀右侧开始❀ -->
+		   			<div class="paramDiv right" style="display:none;">
+		   					<div class="rtab rightMenu">
+		   							<div index="style"  class="first"  >样式</div>
+		   							<div index=extend  >扩展属性</div>
+		   					</div>
+		                   <div class="rightParam">
+					   			<table  id="rightParamTable" width="100%"   cellspacing=2 cellpadding=0>
+					   				<tbody id="style-title"  switch="true" class="paramBlock init" >
+						   				<tr>
+						   					<td colspan="2" class="rtitle">标题 </td>
+						   				</tr>
+						   				<tr>
+						   					<td>名称</td>
+					                         <td  align="right"><input   class="awsui-textbox rparam"  type="text"  id="titleName" name="titleName"  value="" /></td>
+						   				</tr>
+						   				<tr>
+						   					<td>副标题名称</td>
+					                         <td  align="right"><input   class="awsui-textbox rparam"  type="text"  id="subtext" name="subtext"  value="" /></td>
+						   				</tr>
+						   				<tr>
+						   					<td>对齐</td>
+					                         <td  align="right">
+							                   <select id="titleAlign"   class="awsui-select"  style="width:172px">
+													<option value= "left">居左</option>
+													<option value= "center">居中</option>
+													<option value= "right">居右</option>
+												</select>
+											 </td>
+						   				</tr>
+						   				<tr>
+						   					<td>上边距</td>
+					                         <td  align="right"><input   class="awsui-textbox"  type="text"  id="titleTop" name="titleTop"  value="" /></td>
+						   				</tr>
+						   				<tr>
+						   					<td>文字样式</td>
+						   					<td  align="right">
+					                                <input   class="awsui-textbox" style="width:50px;min-width:50px;" type="text"   placeholder="大小"  id="titleTextSize"  name="titleTextSize"  value="" />
+						   							<input   class="awsui-textbox" style="width:96px;min-width:96px;" type="text"   placeholder="颜色"   id="titleTextColor"  name="titleTextColor"  value="" />
+					                         </td>
+						   				</tr>
+					   				</tbody>
+					   				<tbody id="style-graphical" class="paramBlock init">
+						   				<tr>
+						   					<td colspan="2" class="rtitle">图形</td>
+						   				</tr>
+						   				<tr>
+						   					<td>背景色</td>
+					                         <td  align="right"><input  class="awsui-textbox"   type="text"  id="backgroundColor" name="backgroundColor"  value="" /></td>
+						   				</tr>
+						   				<tr>
+						   					<td>提示框触发类型</td>
+						   					<td  align="right">
+							                   <select id="tipboxType"   class="awsui-select"  style="width:172px" >
+													<option value= "item">数据项图形</option>
+													<option value= "axis">坐标轴</option>
+													<option value= "none">不触发</option>
+												</select>
+						   					</td>
+						   				</tr>
+						   				<tr>
+						   					<td>提示框格式<img title="{a}表示[系列名称]<br>{b}表示[系列]<br>{c}表示[值]<br>{d}表示该[值]占总数的百分比<br>或者填写function" class="helpInfo" src="../commons/js/jquery/themes/default/ui/images/help_dw.png"></td>
+						   					<td  align="right"><div class="scriptEditor"><input   class="awsui-textbox" type="text"  id="toolformatter" name="toolformatter"  value=""/></div></td>
+						   				</tr>
+					   				</tbody>
+					   				<tbody id="style-legend"  switch="true"  class="paramBlock init">
+						   				<tr>
+						   					<td colspan="2" class="rtitle">标注</td>
+						   				</tr>
+						   				<tr>
+						   					<td>排列方式</td>
+					                         <td  align="left" style="padding-left: 60px;">
+						   						<input type = "radio" class="awsui-radio" name="arrayType"  checked  value = 'horizontal'><label for='roh'>&nbsp;水平</label>&nbsp;
+						   						<input type = "radio"  class="awsui-radio" name="arrayType"   value='vertical'><label for='rov'>&nbsp;垂直</label>
+					                         </td>
+						   				</tr>
+						   				<tr>
+						   					<td>对齐</td>
+						   					<td  align="right">
+							                   <select id="legendAlign"   class="awsui-select"  style="width:172px">
+													<option value= "left">居左</option>
+													<option value= "center">居中</option>
+													<option value= "right">居右</option>
+												</select>
+						   					</td>
+						   				</tr>
+						   				<tr>
+						   					<td>边距</td>
+					                         <td  align="right">
+					                         		<input   class="awsui-textbox"  type="text"  style="width:30px;min-width:20px;" placeholder="上"  id="legendTop" name="legendTop"  value="" />
+					                         		<input   class="awsui-textbox"  type="text"   style="width:30px;min-width:20px;" placeholder="下"   id="legendBottom" name="legendBottom"  value="" />
+					                         		<input   class="awsui-textbox"  type="text"   style="width:29px;min-width:20px;" placeholder="左"   id="legendLeft" name="legendLeft"  value="" />
+					                         		<input   class="awsui-textbox"  type="text"   style="width:30px;min-width:20px;" placeholder="右"   id="legendRright" name="legendRright"  value="" />
+					                         </td>
+						   				</tr>
+						   				<tr>
+						   					<td>文字颜色</td>
+						   					<td  align="right">
+				                                        <input   class="awsui-textbox"   type="text"   placeholder="颜色"   id="legendColor"  name="legendColor"  value=""/>
+				                             </td>
+						   				</tr>
+					   				</tbody>
+					   				<tbody id="gv-map" style="display:none">
+						   				<tr>
+						   					<td>类型</td>
+						   					<td  align="right">
+				                                        <input   class="awsui-textbox"   type="text"   placeholder=""   id="gvrange"  name="gvrange"  value=""/>
+				                             </td>
+						   				</tr>
+					   				</tbody>
+					   				<tbody id="extend-extendText" style="display:none">
+						   				<tr>
+						   					<td align="center">
+				                                       <textarea name='extendJSON' id='extendJSON' class='awsui-textarea awsui-at' style="height: 100%;width: 277px;" placeholder="{backgroundColor:'#2c343c'}"><#extendJSON></textarea>
+				                             </td>
+						   				</tr>
+					   				</tbody>
+					   			</table>
+				   			</div>
+		   			</div>
+		   			<!-- ❀右侧结束❀ -->
+		   			<!-- ❀功能div开始❀ -->
+		   			<div class="backButton left"   state="close"><svg class="icon icon-double-right"    ><use xlink:href="#icon-double-right"/></svg></div>
+		   			<div class="backButton right"   state="close"><svg class="icon icon-double-left"    ><use xlink:href="#icon-double-left"/></svg></div>
+		   			<!-- ❀功能div结束❀ -->
+				</div>
+				<!-- 内容结束  -->
+			</div>
+		   
+		   <!-- 另一堆重要的属性 -->
+		   <#extendTemplate>
+			<div id="showRuleDialog" style="width:520px;display:none" title='显示规则'>
+				<iframe id="showRuleFrame" style="width:100%;height:100%;display: block;border: 0;"></iframe>
+			</div>
+			<div id="scriptEditorDialog" style="width:520px;display:none" title='编辑Function'>
+					<textarea id="scriptEditor"  placeholder="{a}表示[系列名称]<br>{b}表示[系列]<br>{c}表示[值]<br>{d}表示该[值]占总数的百分比<br>或者填写function<br>方法示例：<br>function(a,b,c){return &quot;此处显示 &quot;+a.seriesName<br>                  +&quot; 中的 &quot;+a.name<br>                  +&quot; 值为 &quot;+a.value}"></textarea>
+			</div>
+			<div id="expressionDialog" style="width:520px;display:none" title='表达式'>
+				<div  style=" " class="dlg-content awsui-ux autoFlow">
+		            <table  class="awsui-ux">
+		                <tr>
+		                    <td style="width:25%" title="必须为日期类型" >日期表达式</td>
+		                    <td style="width:75%">
+		                    <select  class="awsui-select" id="dateExpression" style="width:331px;" onchange="expressionPlug.isUseCustom(this.value)">
+		                        <option selected="selected" value="">不使用</option>
+		                        <option value="year">按年份分组</option>
+		                        <option value="month">按月份分组</option>
+		                        <option value="day">按天数分组</option>
+		                        <option value="hour">按小时分组</option>
+		                    </select>
+		                    </td>
+		                </tr>
+		                <tr>
+		                    <td   title="需要写入一个SQL函数的表达式，Oracle示例： TO_CHAR(DATETIME,'YYYY')<br>MySql示例：CONCAT(YEAR,'年',MONTH,'月')<br>其中：DATETIME、YEAR、MONTH是字段名你">SQL表达式</td>
+		                    <td > 
+		                    		<textarea id="customExpression"  class='awsui-textarea awsui-at' style="height: 136px;width: 319px;"  placeholder="需要写入一个SQL函数的表达式，Oracle示例： TO_CHAR(DATETIME,'YYYY')；MySql示例：CONCAT(YEAR,'年',MONTH,'月')；其中：DATETIME、YEAR、MONTH是字段名你"></textarea>
+		                    </td>
+		                </tr>
+		            </table>
+		           </div>
+			</div>
+			<input type=hidden name=sid id=sid value='<#sid>'/>
+			<input type=hidden name=dwViewId id=dwViewId value='<#dwViewId>'/>
+			<input type=hidden name=processGroupId id=processGroupId value='<#processGroupId>'/>
+			<input type="hidden" name="appId" id="appId" value="<#appId>"/>
+			<input type="hidden" name="type" id="type" value="<#type>"/>
+		</form>
+		<!-- 
+        <div title="说明示例" style="display:none;z-index:999999" id="showUseInfo">
+            <div id='content' style='overflow:auto;padding: 11px'>
+                <iframe   style="height:100%;width:100%;border: 0;display: block;" src='../apps/_bpm.platform/dwHtml/console.m.dw.design.showUpDateExpInfo.htm'></iframe>
+            </div>
+        </div>
+         -->
+         
+<svg style="display: none;">  
+	<symbol id="icon-cog" viewBox="0 0 20 20">
+		<path d="M18.238 11.919c-1.049-1.817-0.418-4.147 1.409-5.205l-1.965-3.404c-0.562 0.329-1.214 0.518-1.911 0.518-2.1 0-3.803-1.714-3.803-3.828h-3.931c0.005 0.653-0.158 1.314-0.507 1.919-1.049 1.818-3.382 2.436-5.212 1.382l-1.965 3.404c0.566 0.322 1.056 0.793 1.404 1.396 1.048 1.815 0.42 4.139-1.401 5.2l1.965 3.404c0.56-0.326 1.209-0.513 1.902-0.513 2.094 0 3.792 1.703 3.803 3.808h3.931c-0.002-0.646 0.162-1.3 0.507-1.899 1.048-1.815 3.375-2.433 5.203-1.387l1.965-3.404c-0.562-0.322-1.049-0.791-1.395-1.391zM10 14.049c-2.236 0-4.050-1.813-4.050-4.049s1.813-4.049 4.050-4.049c2.236 0 4.049 1.813 4.049 4.049s-1.813 4.049-4.049 4.049z"></path>
+	</symbol>
+	<symbol id="icon-bin" viewBox="0 0 20 20">
+		<path d="M2.5 6.25v12.5c0 0.688 0.563 1.25 1.25 1.25h11.25c0.688 0 1.25-0.563 1.25-1.25v-12.5h-13.75zM6.25 17.5h-1.25v-8.75h1.25v8.75zM8.75 17.5h-1.25v-8.75h1.25v8.75zM11.25 17.5h-1.25v-8.75h1.25v8.75zM13.75 17.5h-1.25v-8.75h1.25v8.75z"></path>
+		<path d="M16.563 2.5h-4.063v-1.563c0-0.516-0.422-0.938-0.938-0.938h-4.375c-0.516 0-0.938 0.422-0.938 0.938v1.563h-4.063c-0.516 0-0.938 0.422-0.938 0.938v1.563h16.25v-1.563c0-0.516-0.422-0.938-0.938-0.938zM11.25 2.5h-3.75v-1.234h3.75v1.234z"></path>
+	</symbol>
+	<symbol id="icon-menu" viewBox="0 0 20 20">
+		<path d="M1.25 3.75h17.5v3.75h-17.5zM1.25 8.75h17.5v3.75h-17.5zM1.25 13.75h17.5v3.75h-17.5z"></path>
+	</symbol>
+	<symbol id="icon-sortv" viewBox="0 0 20 20">
+		<path d="M13.125 13.438h5.078v1.328h-7.109v-1.055l4.922-7.148h-4.883v-1.328h6.914v1.055zM4.141 11.367h3.242l-1.641-4.336zM5.078 5.234h1.367l3.75 9.531h-1.523l-0.781-2.031h-4.258l-0.781 2.031h-1.523zM8.555 16.133h3.867l-1.953 1.953zM12.461 3.867h-3.945l1.953-1.953z"></path>
+	</symbol>
+	<symbol id="icon-plus" viewBox="0 0 20 20">
+		<path d="M20 7.5h-7.5v-7.5h-3.5v7.5h-7.5v3.5h7.5v7.5h3.5v-7.5h7.5z"></path>
+	</symbol>
+	<symbol id="icon-plus2" viewBox="0 0 16 16">
+		<path d="M14 6.5h-5v-5h-3.25v5h-5v3.25h5v5h3.25v-5h5z"></path>
+	</symbol>
+	<symbol id="icon-cross" viewBox="0 0 16 16">
+		<path d="M9.542 8.751l3.81 3.81c0.248 0.247 0.248 0.649 0 0.897l-1.344 1.344c-0.248 0.248-0.649 0.248-0.897 0l-3.811-3.81-3.811 3.81c-0.248 0.248-0.649 0.248-0.896 0l-1.345-1.344c-0.248-0.248-0.248-0.649 0-0.897l3.811-3.81-3.811-3.811c-0.248-0.248-0.248-0.649 0-0.897l1.346-1.344c0.248-0.247 0.649-0.247 0.896 0l3.81 3.811 3.811-3.811c0.248-0.248 0.649-0.248 0.897 0l1.344 1.345c0.247 0.248 0.247 0.649 0 0.897l-3.81 3.81z"></path>
+	</symbol>
+	<symbol id="icon-extension" viewBox="0 0 20 20">
+		<path d="M17.070 9.18c1.133 0 2.109 0.938 2.109 2.070s-0.977 2.070-2.109 2.070h-1.25v3.359c0 0.898-0.742 1.641-1.641 1.641h-3.164v-1.25c0-1.25-1.016-2.227-2.266-2.227s-2.266 0.977-2.266 2.227v1.25h-3.164c-0.898 0-1.641-0.742-1.641-1.641v-3.164h1.25c1.25 0 2.227-1.016 2.227-2.266s-0.977-2.266-2.227-2.266h-1.25v-3.164c0-0.898 0.742-1.641 1.641-1.641h3.359v-1.25c0-1.133 0.938-2.109 2.070-2.109s2.070 0.977 2.070 2.109v1.25h3.359c0.898 0 1.641 0.742 1.641 1.641v3.359h1.25z"></path>
+	</symbol>
+	<symbol id="icon-double-left" viewBox="0 0 20 20">
+		<path d="M10.298 15.057c0 0.089-0.045 0.19-0.112 0.257l-0.558 0.558c-0.067 0.067-0.167 0.112-0.257 0.112s-0.19-0.045-0.257-0.112l-5.201-5.201c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l5.201-5.201c0.067-0.067 0.167-0.112 0.257-0.112s0.19 0.045 0.257 0.112l0.558 0.558c0.067 0.067 0.112 0.167 0.112 0.257s-0.045 0.19-0.112 0.257l-4.386 4.386 4.386 4.386c0.067 0.067 0.112 0.167 0.112 0.257zM15.783 15.057c0 0.089-0.045 0.19-0.112 0.257l-0.558 0.558c-0.067 0.067-0.167 0.112-0.257 0.112s-0.19-0.045-0.257-0.112l-5.201-5.201c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l5.201-5.201c0.067-0.067 0.167-0.112 0.257-0.112s0.19 0.045 0.257 0.112l0.558 0.558c0.067 0.067 0.112 0.167 0.112 0.257s-0.045 0.19-0.112 0.257l-4.386 4.386 4.386 4.386c0.067 0.067 0.112 0.167 0.112 0.257z"></path>
+	</symbol>
+	<symbol id="icon-double-right" viewBox="0 0  20 20">
+		<path d="M10.941 10.414c0 0.089-0.045 0.19-0.112 0.257l-5.201 5.201c-0.067 0.067-0.167 0.112-0.257 0.112s-0.19-0.045-0.257-0.112l-0.558-0.558c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l4.386-4.386-4.386-4.386c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l0.558-0.558c0.067-0.067 0.167-0.112 0.257-0.112s0.19 0.045 0.257 0.112l5.201 5.201c0.067 0.067 0.112 0.167 0.112 0.257zM16.426 10.414c0 0.089-0.045 0.19-0.112 0.257l-5.201 5.201c-0.067 0.067-0.167 0.112-0.257 0.112s-0.19-0.045-0.257-0.112l-0.558-0.558c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l4.386-4.386-4.386-4.386c-0.067-0.067-0.112-0.167-0.112-0.257s0.045-0.19 0.112-0.257l0.558-0.558c0.067-0.067 0.167-0.112 0.257-0.112s0.19 0.045 0.257 0.112l5.201 5.201c0.067 0.067 0.112 0.167 0.112 0.257z"></path>
+	</symbol>
+	<symbol id="icon-funnel" viewBox="0 0 20 20">
+		<path d="M10 1c-4.908 0-8 1.512-8 3.001v2c0 0.918 6 6 6 6v6c-0.001 0.684 1 1 2 1s2.001-0.316 2-1v-6c0 0 6-5.082 6-6v-2c0-1.489-3.092-3.001-8-3.001zM10 6.123c-3.591-0.001-6.138-1.333-6.138-1.831-0.002-0.495 2.548-1.831 6.138-1.829 3.59-0.002 6.14 1.334 6.138 1.828 0 0.499-2.547 1.831-6.138 1.832z"></path>
+	</symbol>
+	<symbol id="icon-math" viewBox="0 0 20 20">
+		<path d="M3.786 4.272l0.429 0.429-1.755 1.755 1.368 1.368 1.763-1.763 0.401 0.401-1.763 1.764 1.35 1.349 4.010-4.010-4.883-4.854-3.996 3.996 1.321 1.322 1.755-1.756zM14.437 10.412l-4.010 4.011 1.349 1.349 1.764-1.763 0.401 0.401-1.763 1.763 1.367 1.367 1.754-1.755 0.429 0.429-1.754 1.755 1.321 1.321 3.996-3.996-4.854-4.882zM18.639 5.282c0.488-0.489 0.492-1.278 0.008-1.763l-2.195-2.194c-0.484-0.484-1.274-0.482-1.762 0.008l-1.356 1.356 3.95 3.95 1.356-1.356zM2.124 16.214l1.639 1.639 3.302-1.173-3.769-3.769-1.173 3.303zM12.906 3.089l-9.303 9.304 3.981 3.981 9.304-9.304-3.981-3.981zM5.411 12.385l7.488-7.488 0.436 0.436-7.489 7.489-0.436-0.437zM6.283 13.258l7.488-7.488 0.436 0.436-7.488 7.488-0.436-0.436zM7.156 14.13l7.488-7.488 0.436 0.436-7.487 7.488-0.436-0.436zM1.221 18.756l1.916-0.698-1.218-1.218-0.698 1.916z"></path>
+	</symbol>
+	
+</svg>
+	<#jsAfterEventCode>
+	</body>
+	<script>
+	var msg = "<#errorMsg>";
+	$(function(){
+		if(msg != ""){
+			setTimeout(function(){
+				$.simpleAlert(msg,"error");
+			});
+		}
+	});
+	</script>
+</html>
