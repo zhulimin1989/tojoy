@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+	<head>
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<title>出差申请单</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<meta name="renderer" content="webkit">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+var userZoneOffset = 8.0;
+var isSaaSModel = false;
+var isYijingCloud = false;
+var isDingDingDaRuntime = false;
+var isAppStoreService = true;
+var isHighSecurity = false;
+var isDingDingAdmin = false;
+</script>
+		[#AWSImport]
+		[#AWSUIImport]
+		<link rel='stylesheet' id='schemeCss' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+	
+<link type='text/css' rel='stylesheet' id='themeCss' href='../apps/_bpm.platform/css/theme/theme.css' name='themeCss'/>
+</head>
+	<body>
+<form id="frmMain" name="frmMain" method="post">
+<div id="aws-form-container" class="aws-form-ux-container" border="0">
+<table id="aws-form-maintable" class="awsui-ux aws-form-ux-maintable" style="table-layout: auto;" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr id="aws-form-titlebg" class="aws-form-ux-titlebg">
+<td id="aws-form-title" class="aws-form-ux-header">出差申请单</td>
+</tr>
+<tr class="aws-form-ux-formcontent" id="aws-form-formcontent">
+<td class="">
+<table id="table_container" class="awsui-ux table-striped" style="padding: 0px;" width="100%" cellspacing="3" cellpadding="0"><colgroup><col class="awsui-ux-title" /><col style="width: 50.0%;" /><col class="awsui-ux-title" /><col style="width: 50.0%;" /></colgroup>
+<tbody>
+<tr id="ca559cf3_1b60_0001_c78b_19351c6c14a1">
+<td class="awsui-ux-title"><label for="DJBH" class="aws-form-ux-label">单据编号</label></td>
+<td class="aws-form-ux-content">[#DJBH]</td>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="APPLICANT">申请人</label></td>
+<td class="aws-form-ux-content">[#APPLICANT]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="APPDEPT" class="aws-form-ux-label">部门</label></td>
+<td class="aws-form-ux-content">[#APPDEPT]</td>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="SLPTLX">商旅平台</label></td>
+<td class="aws-form-ux-content">[#SLPTLX]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="TRAVELERS" class="aws-form-ux-label">出行人(同行人)</label></td>
+<td class="aws-form-ux-content">[#TRAVELERS]</td>
+<td class="awsui-ux-title"><label for="REASON" class="aws-form-ux-label">出差事由</label></td>
+<td class="aws-form-ux-content">[#REASON]</td>
+</tr>
+<tr id="ca49c1c0_c440_0001_27cc_66e01c001a9a">
+<td class="awsui-ux-title"><label for="GODATE" class="aws-form-ux-label">出发日期</label></td>
+<td class="aws-form-ux-content">[#GODATE]</td>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="BACKDATE">返程日期</label></td>
+<td class="aws-form-ux-content">[#BACKDATE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="CFCITY" class="aws-form-ux-label">出发地</label></td>
+<td class="aws-form-ux-content">[#CFCITY]</td>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="ARICITY">目的地</label></td>
+<td class="aws-form-ux-content">[#ARICITY]</td>
+</tr>
+<tr id="ca49c1bb_e070_0001_d18b_1f81170115e5">
+<td class="awsui-ux-title"><label for="COSTCENTER" class="aws-form-ux-label">成本中心</label></td>
+<td class="aws-form-ux-content">[#COSTCENTER]</td>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="INVHEADER">发票抬头</label></td>
+<td class="aws-form-ux-content">[#INVHEADER]</td>
+</tr>
+<tr id="ca55fd17_4190_0001_8969_19c011971145">
+<td class="awsui-ux-title"><label id="REMARKLabel" class="aws-form-ux-label" for="REMARK">补充说明</label></td>
+<td colspan="3" class="aws-form-ux-content">[#REMARK]</td>
+</tr>
+<tr>
+<td colspan="4" class="aws-form-ux-gridbg">
+<div class="aws-form-ux-grid" border="0">[#Grid1]</div>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr class="aws-form-bottom">
+<td class="aws-form-ux-actionsoft">[#Actionsoft]
+<div id="hiddenArea" border="0" style="display: none;">[#APPLICANTNO][#APPDEPT_PK][#COSTCENTER_PK][#CFCITY_PK][#ARICITY_PK][#TRAVELERS_PK][#THIRD_ID][#APPDEPT_ID]</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</form>
+<script id="BO_EU_ITININFO_afteredit">
+function BO_EU_ITININFO_afteredit(rowIndx, colIndx, dataModel, data){
+  var option = AWSGrid.getGrid('BO_EU_ITININFO').awsGrid('option');
+  if (data[rowIndx]["TRIPTYPE"] == 'XCLX03') {
+    console.log('酒店'+data[rowIndx]["TRIPTYPE"]);
+    option.colModel[2].hidden = true;
+    option.colModel[3].hidden = true;
+    option.colModel[4].hidden = true;
+    option.colModel[5].hidden = true;
+    option.colModel[6].hidden = true;
+  } else {
+    console.log('其他'+data[rowIndx]["TRIPTYPE"]);
+    option.colModel[2].hidden = false;
+    option.colModel[3].hidden = false;
+    option.colModel[4].hidden = false;
+    option.colModel[5].hidden = false;
+    option.colModel[6].hidden = false;
+  }
+  AWSGrid.getGrid('BO_EU_ITININFO').awsGrid('option', {option : option});
+}
+</script>
+</body>
+</html>

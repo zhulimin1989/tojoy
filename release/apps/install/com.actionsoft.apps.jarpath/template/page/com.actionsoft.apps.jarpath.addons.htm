@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <link rel="stylesheet" href="../commons/css/awsui.css"/>
+        <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+        <script type="text/javascript" src="../commons/js/awsui.js"></script>
+        <script type="text/javascript">
+            var sid = "<#sid>";
+            $(function () {
+                $('#checkButton').off('click').on('click', function () {
+                    var classPath = $.trim($('#classPath').val());
+                    if(classPath === ''){
+                        $.simpleAlert('类名不能为空','info');
+                        return;
+                    }
+                    $.simpleAlert('正在查询...', 'loading', 'no', {model: false});
+                    awsui.ajax.request({
+                        url: "./jd",
+                        method: "POST",
+                        loading: false,
+                        alert: false,
+                        data: {
+                            sid: sid,
+                            cmd: "com.actionsoft.apps.jarpath.get_jar_name",
+                            classPath: classPath
+                        },
+                        success: function (ro) {
+                            $.simpleAlert('close');
+                            $('#result').show().text(ro.data.result);
+                        }
+                    });
+                });
+            });
+        </script>
+        <style type="text/css">
+            html, body {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .wrapper {
+                width: 384px;
+                margin-left: 50%;
+                -moz-transform: translateX(-50%);
+                -webkit-transform: translateX(-50%);
+                -o-transform: translateX(-50%);
+                -ms-transform: translateX(-50%);
+                transform: translateX(-50%);
+            }
+            #result{
+                width: 500px;
+                margin-left: 50%;
+                -moz-transform: translateX(-50%);
+                -webkit-transform: translateX(-50%);
+                -o-transform: translateX(-50%);
+                -ms-transform: translateX(-50%);
+                transform: translateX(-50%);
+                border: 1px solid #efefef;
+                height: 200px;
+                margin-top: 40px;
+                padding: 20px;
+                font-size: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <div style="width: 100%;height: 100%;padding-top: 100px;">
+            <div class="wrapper">
+                <input id="classPath" style="width: 300px;" class="txt" placeholder="请输入类名全路径..."/>
+                <button id="checkButton" type="button" style="height: 27px;margin-right: 0;" class="button blue">检查</button>
+            </div>
+            <div id="result" style="display: none;"></div>
+        </div>
+    </body>
+</html>

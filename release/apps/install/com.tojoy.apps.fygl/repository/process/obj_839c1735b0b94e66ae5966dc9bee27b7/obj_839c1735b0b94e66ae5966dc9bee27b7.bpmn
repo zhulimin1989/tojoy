@@ -1,0 +1,760 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" aws:signature="tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrKg7nc9n2vbBquV+Rk7qZY1RKSCdutO3+XoUR6itywxUUmHW3TdEg53XccmgzurkF" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:aws="http://www.actionsoft.com.cn/bpmn" xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <collaboration id="obj_37f06c533e434f0fbc382d7b64d51ba2">
+    <participant aws:poolType="verticalPool" id="obj_ca2ea52335800001ee545f5075d650d0" name="非合同支出计划(专用)" processRef="obj_839c1735b0b94e66ae5966dc9bee27b7"/>
+  </collaboration>
+  <process id="obj_839c1735b0b94e66ae5966dc9bee27b7" name="非合同支出计划(专用)" isClosed="false" processType="None" isExecutable="true">
+    <documentation/>
+    <extensionElements>
+      <aws:extendProcess accessSecurityType="0" archivesId="0" cancelProcessExclusiveActivities="" cancelProcessExclusiveRule="1" defaultInstanceTitle="【@userName(@processCreateUser())发起的非合同支出计划@form(BO_TJ_HTSQJL,CON_NO)】" extendProperty="" IOBD="" IOR="" IOS="" IOC="" description="" iconFontColor="" iconFontCode="" processLevelType="0" shortMessageNotifyTemplate="" mailNotifyTemplate="" timeDuration="0" timeDurationText="" trackDiagramType="com.actionsoft.apps.track.taskpath.web.TrackTaskPathWeb" taskOpenType="" wariningTimeDuration="0" wariningTimeDurationText="0Days,0Hours,0Minutes,0Seconds,0Milliseconds" isFormSummary="false" formSummary="" dataTrigger="[]" isAutoArchives="false" isCancelProcess="false" isCancelTask="true" isDataShare="false" isDraftRemove="true" isMobileStart="false" isQuickStart="true" isSecurityLayer="false" isTrackForm="true" isWorklistPopMini="true" isTransferPriority="false" isMatrixDistributed="false" isResetLostHistory="false" isTpl="false" tplSource="" tplUpdateLog="" tplLockedInfo="" processAccessPerm="" notifyConfig="{&quot;taskReminder&quot;:[]}" initSecurityLayer="-1" versionId="obj_839c1735b0b94e66ae5966dc9bee27b7" processGroupId="obj_cf6a96470b5e42ae83a5d6c6e6bef857" processGroupName="非合同支出计划(专用)" categoryName="费用控制" engineType="0" processVer="1" versionStatus="0" processAdministrator="admin" createUser="admin" createTime="2023-02-24 12:16:35" updateUser="admin" updateTime="2023-04-01 20:48:05" historyMaxVersion="5" releaseUser="" releaseTime="" messageDigest="" isManaged="false" isIgnoreMapRoleSelect="true" isMapRoleSelectAtStart="false">
+        <aws:listener clazz="com.tojoy.apps.fygl.event.updateHtstToWc" event="PROCESS_AFTER_COMPLETE"/>
+      </aws:extendProcess>
+    </extensionElements>
+    <laneSet id="obj_76b3e264c77c4bd393deb94d9b3ee483">
+      <lane id="obj_ca2ea524115000012edd1baedbac50f0" name="制单">
+        <flowNodeRef>obj_ca2ea52ad0c00001cbe318747c006c50</flowNodeRef>
+        <flowNodeRef>obj_ca2ea5291d10000187946719e000e4c0</flowNodeRef>
+      </lane>
+      <lane id="obj_ca2ea524c69000015ff887c315d71ac9" name="审批">
+        <flowNodeRef>obj_ca2ea555d91000014f4b2600155e89f0</flowNodeRef>
+        <flowNodeRef>obj_ca2ea552cb1000015228177d22a09dc0</flowNodeRef>
+        <flowNodeRef>obj_ca2ea55b6f4000012719cdf690a0f270</flowNodeRef>
+        <flowNodeRef>obj_ca2ea55ab3a00001d8cfe2d71c6e17d1</flowNodeRef>
+        <flowNodeRef>obj_ca2ea5569980000135da195a1e10f110</flowNodeRef>
+      </lane>
+    </laneSet>
+    <sequenceFlow id="obj_ca2ea55a55d0000124841c70bcd01fc3" sourceRef="obj_ca2ea5569980000135da195a1e10f110" targetRef="obj_ca2ea55ab3a00001d8cfe2d71c6e17d1">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="5" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="obj_ca2ea55615300001ffe116435f2e1277" sourceRef="obj_ca2ea555d91000014f4b2600155e89f0" targetRef="obj_ca2ea5569980000135da195a1e10f110">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="4" compensateSQL=""/>
+      </extensionElements>
+      <conditionExpression>
+        <extensionElements>
+          <aws:conditionItem name="CON_AMT" title="合同金额" compareType=">=" compareValue="200000" contextScope="BO_DATA" ResourceSet="BO_TJ_HTSQJL" group="group1" groupOrderIndex="1"/>
+        </extensionElements>
+      </conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="obj_ca2ea55575d00001fddcd3e0f2c0b720" sourceRef="obj_ca2ea552cb1000015228177d22a09dc0" targetRef="obj_ca2ea555d91000014f4b2600155e89f0">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="3" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="obj_ca2ea5520160000171ed1019e9b3fe10" sourceRef="obj_ca2ea52ad0c00001cbe318747c006c50" targetRef="obj_ca2ea552cb1000015228177d22a09dc0">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="2" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="obj_ca2ea529d5700001354ce5ecec33ab50" sourceRef="obj_ca2ea5291d10000187946719e000e4c0" targetRef="obj_ca2ea52ad0c00001cbe318747c006c50">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="1" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="obj_ca2ea55b17a0000138c61a5511609340" sourceRef="obj_ca2ea555d91000014f4b2600155e89f0" targetRef="obj_ca2ea55b6f4000012719cdf690a0f270">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="6" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <startEvent id="obj_ca2ea5291d10000187946719e000e4c0" name="开始事件">
+      <extensionElements>
+        <aws:extendStartEvent no="0"/>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="obj_ca2ea55b6f4000012719cdf690a0f270" name="结束事件">
+      <extensionElements>
+        <aws:extendEndEvent isNotifyAll="false" isNotifyInstanceOwner="true" notifyUsers="" notifyRange="" no="0"/>
+      </extensionElements>
+    </endEvent>
+    <endEvent id="obj_ca2ea55ab3a00001d8cfe2d71c6e17d1" name="结束事件">
+      <extensionElements>
+        <aws:extendEndEvent isNotifyAll="false" isNotifyInstanceOwner="true" notifyUsers="" notifyRange="" no="0"/>
+      </extensionElements>
+    </endEvent>
+    <userTask id="obj_ca2ea552cb1000015228177d22a09dc0" name="分管领导" implementation="" isForCompensation="false">
+      <extensionElements>
+        <aws:extendUserTask opinionOption="4" commentPosition="0" isBatchComplete="false" rendering="" isCCTask="false" ccTaskButtonLabel="传阅" isClaimTask="false" completeButtonLabel="办理" isDelegateTask="true" delegateTaskButtonLabel="转办" dynamicBehaviorType=" 2" isDynamicJump="false" isDynamicTask="true" emailNotifyTemplate="" emailNotifyType="0" isCommentsLib="false" commentsLibFilter="" commentsCycleCoverRule="" commentsStyle="" operatingAuthorization="[{&quot;dbe7e36d-be0d-40aa-b3c0-e02519dd737e&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;ec17f056-eb9f-4530-9d91-d310b0b1339c&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;49630e6d-d5f1-42a8-b493-748dcbfb8f10&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;mainFormID&quot;:&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;,&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;:{&quot;isFormDataSnapshot&quot;:false,&quot;isFormDataModify&quot;:false,&quot;isFormDataSnapshotList&quot;:false,&quot;isEditSecurity&quot;:false,&quot;isSaveRequired&quot;:true},&quot;08897fd6-f0ad-428e-8ab1-bcbeba4449f1&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false}}]" addressConfig="eyJmaWx0ZXIiOnsiYWRkcmVzc1NldHRpbmciOnsicmFuZ2UiOiJkZXBhcnRtZW50fHBvc2l0aW9ufHJvbGV8dGVhbSIsImlzRGlzcGxheU1hcCI6ZmFsc2UsImZpbHRlckNsYXNzIjoiIiwibGF5ZXJGcm9tIjoiIiwibGF5ZXJUbyI6IiIsInJvb3REZXRwSWQiOiIiLCJzb3VyY2VEYXRhQ2xhc3MiOiIifSwicmVhZG9ubHkiOmZhbHNlLCJmb3JSYW5nZSI6ImFkcl9jY3xhZHJfZGVsfGFkcl9zaWdufGFkcl90ZWFtIn0sImZvclJhbmdlIjoiIn0=" formToKMSOption="{&quot;cardName&quot;:&quot;&quot;,&quot;cardCreateUser&quot;:&quot;@uid&quot;,&quot;dimensionIdJsonArray&quot;:[],&quot;option&quot;:&quot;none&quot;}" isHiddenFormToolbar="false" isIgnoreTask="false" no="2" isPrintForm="false" printFormMaxTimes="-1" printConfig="{&quot;printCommentControl&quot;:&quot;&quot;,&quot;printTemplateFormDefId&quot;:&quot;&quot;,&quot;optionName&quot;:&quot;&quot;,&quot;printPageSize&quot;:&quot;&quot;}" isSupplyComment="true" isShareOpinion="true" isShortMessageNotify="false" isSupplyUnusualTransfer="false" timeDuration="0" timeDurationText="" isTraceOpinion="true" transferRestriction="" transferRestrictionType="0" dwAppSchemaPolicy="" wariningTimeDuration="0" dynamicJumpNums="" wariningTimeDurationText="" extendProperty="" customUniqueId="" notifyMessageTpl="" notifyConfig="{&quot;taskReceived&quot;:[],&quot;taskCC&quot;:[{&quot;notifyType&quot;:&quot;enterpriseWechat&quot;},{&quot;notifyType&quot;:&quot;dingTalk&quot;}]}" IOBD="" IOR="" IOS="" IOC="" addUser="false" removeUser="false" incomingGatewayType="Parallel" branchGatewayType="Parallel">
+          <aws:comment actionName="同意" isDefault="false" orderIndex="1" id="obj_af7fc5e206b643be807e388dafae3f71" actionType="" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:comment actionName="不同意" isDefault="false" orderIndex="11" id="obj_a441b2015f37424eb064b317f29d7114" actionType="JUMP_TO_USERSTART" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:formSet id="obj_f018abb0a41842418a2b764ec70bbc82" formId="c24c4449-52bb-4b88-b322-bb47ad50c06d" copyConfig="" orderIndex="0" historyConfig="" shareLinkConfig="">
+            <aws:boProperty id="obj_94f87428325040c1bdfa9cf3116a6911" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OPERATOR" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_333ff8a3192643edb5ba5863cfd1e4ab" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RESP_DEPT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3dbf559eebbe44c6b2501aa867251a34" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_eaaf487cf4674e57812cde2319110b30" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0f118d33526a43fb95ed8bd745a35c15" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_47938ae044aa4f8d90e438be5fa6703e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_397bd961f33d45d4ab1ef8930d898006" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_659898e1216c4dd38db8fdd3fea6a21f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIGN_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7c3e95bd33634908a2b4020592afead6" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EFF_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a40c38434db14f0bb25708beabc9f4e7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EXP_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1e160a35af5e4f7a8d6ed88305f04a00" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ORIG_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fd46654ac722421ebc0271839e5364da" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OTH_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_22bfa66db8f64c46a6f6a759bec667e5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KEY_CLAUSES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_86d61d092a64456d8fe2f218c41bae9e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f56b3d2684e64042a01b28bd89a4e648" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8980f4b47b6c4e2784ac05d110eff44c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_11428ee24d81422f8865402b0b20e2c0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_TEMPLATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_45cc626f8dfb423389bb5c92c70091ed" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIG" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0c2b46f0d33f4dd6a150df6721ad6330" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="COPIES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_bfd03613b0a843d69bfb7d0dc7d09bab" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="WORKPLACE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9774b5d8ae6f406eaa2797e03aa524e9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_ADD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e3efa7f1262f4f5a8c4464764df7f513" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_AREA" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_96a897d4f468405e9ec5b868ecf95a87" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_START" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ddd0bd085db2481280a730ea9cbbd2a2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_FINAL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f1088aad9942488898b15223c301b150" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RENT_FREE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8f30acce32d54955813864b50af2bb67" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MLY_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2a3cba4647704be2a3a9f79c23152ab6" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YR_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_80b64eb679fe457faf80add7049a83d8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSFS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9a2aa2b0d22249e39ce398231c390162" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PAY_PERIOD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_39d2b9bfdf04411693941a08b509abf4" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_DEPOSIT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_80a68512f1974f6db2b566e6e09cb430" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ARCHIVES_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_449db1f3cccd42c4bdd97bf74b03d7a6" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="REV_COMP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_659c740af4404bbfadaedee31857a9f7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="FILING_LOCALE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9ae91d28b4dc4c9a842179cb30b74967" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CHANGE_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_01b525f68b6b4426b14032d9e25c083a" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_CATEGORY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_38f162f553af49f89db60c543a8cff95" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_ID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8b132884d1f84e28ae9f8d00c54c0658" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_09da4331f8cf4b0a8f165a845d4410e9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_324fb15ee715432cbb8fec0b63ee9c8d" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d0f81afeb24c465e95bb89e792f834bc" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OWNERSHIP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e9411bc2097b41f2a4bef50576e8a331" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2271c27d7889433cb68db3d83dc1e1e9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_PTY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_29934ad78f5b485285eff51af7feba02" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_CODE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_aa7364ffd51b44119e757e06438af133" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_27926514dfcc426da83d2c1a27c38303" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OCCURRED_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7013d3ab04494b4fb1ace9e39a1b8cd3" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="INVOICE_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_37f468df661c41b89df1bf09927a16b6" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9df3eecb8a1c4819940c0fb33a1adfa0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JS_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_73e9800baac84c568a408f3b9c9a4a5f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b7d5828be1744b4a8f1d6e51f3404775" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a7dd9dc35a2e4621941550fe355b7b49" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ae1860466beb4c9d86799c8219bb64e3" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_KAIKOU" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4448b007177b4fce87fd6ad07ac6c388" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YJDJF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2e97cefad7a149f4b098f6b1f7a13f55" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JBRBMNM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d0e21d29677f45a69e02c76f0fb720f2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_PAY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0bd95fcfd54f4034b40d0137af3812ba" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_FK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_430da729c9b543aa8a3d5b5e701a88c5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_SK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6b85f7bbaccb47518c5ff5515b462a9f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_YF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9f028e80e29a44f088286cb7fbe9d063" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_KJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_122424d31829448f9085784384a58d42" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTSPRS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d4312d1f96f24fff8f14fdb96eb1f9da" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c36af2a808c347c29db06f50b51beeff" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFGZ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1eb48acf94204261b3cf737097bbb232" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YSLJ_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c80c722c1f9742b9b13019de9f0c0be2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="QZSP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8c173b55154a4f89a53e42d197bc2185" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ZFKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ab6e83d506e44de69fe54f8452e5d7cb" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KPKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8337e3cbd2df4f2a95bcb228964e570f" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BINDID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f98843b10bf0413a8815c69fd2daff56" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b6ea40991b3c409bb72c33619245b4ea" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="BILL_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_829c16839a8f42c2ad6c03c94d7cd424" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1fa478ccf36c4b4ba537632e37a87ef6" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6d29f9ad9b1d415cbcf0cd792702b68c" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_49357f30f3e8487aa26513b693d68332" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_CODE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1625a7c428994d7db28cb8b63d483a8d" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="SIGNER" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fd1998cc1bcb49e58a8f1b1a2eb6406b" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="BANK_NO" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1695b82d116f419aa0bf7e75e98b00d1" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CERT_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_dd9c02649b544947b19f70ead94c4d4c" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="MOBILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3b1adc1a2e0b452ebe8dfa8f0135c5ed" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="PK_CUST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3e1aef7f66254c5395165415e8b03a6f" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7b08cb46d6c3481c8b25e074e8c8f8fe" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUSTSUPPROP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_73df22b0a6884a8fb356dc338441ffa6" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="IS_YIJIAO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_31a9a8d38bef47308bc0182aafd7f733" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="HTSHDW" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c0904c98cb92444d97df37e477f81504" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1f29deb03b084f999a4f7ff699b5b271" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_WHERE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5708427a22884356bfab38dc0e168775" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_PLAN_DATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_55bbf646f245454aa40f9aec5cf12ecf" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_84d0e8283d614b1b8626b7e469eae577" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM_PK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_abbc5d39d05f457b84391c099dd424e5" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="DJBH" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_206eed5cea024546aaa0269c4223b909" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="FKJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_08a04cd1c6cc4793b4097edc8efca2d2" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="BXJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+          </aws:formSet>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.htSprSaveTaskAfterComplete" event="TASK_AFTER_COMPLETE"/>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.updateHtstToSp" event="TASK_AFTER_CREATED"/>
+          <aws:routeTxt>{"multiSelectDisabledCheckBox":true,"includeSelf":true,"uids":"hanwei","addressSetting":{"addmoveAdrSetting":{"layerTo":"","readonly":false,"filterClass":"","range":"department|position|role|team","isDisplayMap":false,"sourceDataClass":"","rootDetpId":"","layerFrom":""}},"customRuleVal":"","ignoreOptionVal":"auto","routeType":"com.actionsoft.bpms.commons.performer.impl.user.FixUsers","isHistoryRoute":true,"userOrderPolicy":"deptPriorityOrder","multiSelect":true,"ignoreOptions":""}</aws:routeTxt>
+        </aws:extendUserTask>
+      </extensionElements>
+      <humanPerformer id="obj_4bd26ed74e0d4bd7a6e2a1c990be79d6" name="固定账户">
+        <resourceAssignmentExpression>
+          <formalExpression><![CDATA[hanwei]]></formalExpression>
+        </resourceAssignmentExpression>
+      </humanPerformer>
+      <potentialOwner id="obj_6f814147e2904927b392153113c01cf2">
+        <resourceAssignmentExpression>
+          <formalExpression/>
+        </resourceAssignmentExpression>
+      </potentialOwner>
+      <multiInstanceLoopCharacteristics isSequential="true">
+        <completionCondition/>
+      </multiInstanceLoopCharacteristics>
+    </userTask>
+    <userTask id="obj_ca2ea52ad0c00001cbe318747c006c50" name="经办人" implementation="" isForCompensation="false">
+      <extensionElements>
+        <aws:extendUserTask opinionOption="0" commentPosition="0" isBatchComplete="false" rendering="" isCCTask="false" ccTaskButtonLabel="传阅" isClaimTask="false" completeButtonLabel="办理" isDelegateTask="false" delegateTaskButtonLabel="转办" dynamicBehaviorType="" isDynamicJump="false" isDynamicTask="true" emailNotifyTemplate="" emailNotifyType="0" isCommentsLib="false" commentsLibFilter="" commentsCycleCoverRule="" commentsStyle="" operatingAuthorization="[{&quot;dbe7e36d-be0d-40aa-b3c0-e02519dd737e&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:true,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:true},&quot;ec17f056-eb9f-4530-9d91-d310b0b1339c&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:true,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:true},&quot;49630e6d-d5f1-42a8-b493-748dcbfb8f10&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:true,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:true},&quot;mainFormID&quot;:&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;,&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;:{&quot;isFormDataSnapshot&quot;:false,&quot;isFormDataModify&quot;:true,&quot;isFormDataSnapshotList&quot;:false,&quot;isEditSecurity&quot;:false,&quot;isSaveRequired&quot;:true},&quot;08897fd6-f0ad-428e-8ab1-bcbeba4449f1&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:true,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:true}}]" addressConfig="eyJmaWx0ZXIiOnsicmVhZG9ubHkiOmZhbHNlLCJhZGRyZXNzU2V0dGluZyI6eyJyb290RGV0cElkIjoiIiwibGF5ZXJGcm9tIjoiIiwibGF5ZXJUbyI6IiIsImlzRGlzcGxheU1hcCI6ZmFsc2UsImlzRGlzcGxheU90aGVyTWFwIjpmYWxzZSwicmFuZ2UiOiJkZXBhcnRtZW50fHJvbGV8dGVhbSIsImZpbHRlckNsYXNzIjoiIiwic291cmNlRGF0YUNsYXNzIjoiIn19LCJmb3JSYW5nZSI6ImFkcl9jY3xhZHJfZGVsfGFkcl9zaWdufGFkcl90ZWFtIn0=" formToKMSOption="{&quot;cardName&quot;:&quot;&quot;,&quot;cardCreateUser&quot;:&quot;@uid&quot;,&quot;dimensionIdJsonArray&quot;:[],&quot;option&quot;:&quot;none&quot;}" isHiddenFormToolbar="false" isIgnoreTask="false" no="1" isPrintForm="false" printFormMaxTimes="-1" printConfig="{&quot;printCommentControl&quot;:&quot;&quot;,&quot;printTemplateFormDefId&quot;:&quot;&quot;,&quot;optionName&quot;:&quot;不指定&quot;,&quot;printPageSize&quot;:&quot;&quot;}" isSupplyComment="true" isShareOpinion="true" isShortMessageNotify="false" isSupplyUnusualTransfer="false" timeDuration="0" timeDurationText="" isTraceOpinion="true" transferRestriction="" transferRestrictionType="0" dwAppSchemaPolicy="" wariningTimeDuration="0" dynamicJumpNums="" wariningTimeDurationText="" extendProperty="" customUniqueId="" notifyMessageTpl="" notifyConfig="{&quot;taskReceived&quot;:[],&quot;taskCC&quot;:[{&quot;notifyType&quot;:&quot;enterpriseWechat&quot;},{&quot;notifyType&quot;:&quot;dingTalk&quot;}]}" IOBD="" IOR="" IOS="" IOC="" addUser="false" removeUser="false" incomingGatewayType="Parallel" branchGatewayType="Parallel">
+          <aws:comment actionName="提交" isDefault="true" orderIndex="1" id="obj_4cbacc051822442d90db0b70a6291395" actionType="" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="true" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:comment actionName="作废" isDefault="false" orderIndex="2" id="obj_f6f91ab5f5fe4b658278bba38a004a1c" actionType="TERMINATE_EVENT" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:formSet id="obj_ee6bc77ac77541128d62a4322c863f66" formId="c24c4449-52bb-4b88-b322-bb47ad50c06d" copyConfig="{&quot;copyFormType&quot;:&quot;singleTmp&quot;,&quot;isAllowCopy&quot;:false,&quot;fixForm&quot;:{},&quot;selectField&quot;:{}}" orderIndex="0" historyConfig="" shareLinkConfig="">
+            <aws:boProperty id="obj_ddef2876c5e740058679a77985572958" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OPERATOR" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0f46c6f6a294442b940851fe4d2e9d9a" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RESP_DEPT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_effe31cfa32f44c89c7780e812658e24" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c1005094d5f2402daf1e692b2a3428d8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_262f5b84fca14eb5badd0c2216beb0cf" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4ddbed3c3eea4064b6f6df9e4710ca71" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_be81d6608340442a95bb280a4c26e258" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6f145b4d66e248ffaec0baa50173c60f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIGN_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5da7161412a34ae784a68aa18adb01a5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EFF_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9cb7ecb58dda4d2aa56efb22f46717d5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EXP_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_509f8754cea54d3982b0eeafd6f3523c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ORIG_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e8a526ad7a484ff69f3587abf0903eee" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OTH_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_13874ed61b9b4e9fa0701e20a7a6c5e4" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KEY_CLAUSES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8f3d9936044a4c46a5348735c768196d" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_aadc0af30e15454fbdfe624a7e370254" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c8075d667019459ea7c2e5a52287c91c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8fa5289f8a764adc925da48479c5ffb9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_TEMPLATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_44fe533d98e64d5586424d37e84cfe19" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIG" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1d4b40715f0d404b9e7517fecc17f2ee" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="COPIES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ab27dfa4b64c44718044b720b44789a5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="WORKPLACE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ba3f10d9a4414b4e9f66012b6a136e46" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_ADD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8bb5193489cd47f68117c9dac74a8836" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_AREA" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0a2ca937e12c4fd2a6249712797e7348" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_START" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a4077a49ce834a82bb74b54297839274" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_FINAL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_dbe8f08193904f768a16262abe8472c9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RENT_FREE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fe6c4fccce8f4f3ea12960cbb9798710" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MLY_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c9a956b38396486c8271cd8d53251d81" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YR_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d4ad2aa8088d4bacb16779bb97610930" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSFS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4b90ce795ee74dd3a46f6678bb5ed9a5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PAY_PERIOD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a1829ec744034641b41fa31c0ff76a3c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_DEPOSIT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9edaaf0970c4460d9c1e63385737171f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ARCHIVES_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_92e778f98ad849a0b89bd787f92206f5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="REV_COMP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_89cb6c368b834a649ad890db70b4460f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="FILING_LOCALE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_bbcde7485984486fb827f65ab2fdb1f1" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CHANGE_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f848f68d378a4786821f72b38a02e08b" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_CATEGORY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3227fe2a44ec4a23a4981d455a9c2073" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_ID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7f33cdddd4584fd48c386c7bca01e9a4" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4452bfdd77c047d3867bc135bd61bbe0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_99a6727e8620422ba584114000716b85" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_689daf65ffce4384990d1c4d0c3fd5f2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OWNERSHIP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ae33de2a0a9d471b94c1d42254f4fa9c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b758d4ccef66415a87ae5b2bd7ed0a16" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_PTY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_925ce1a288f04cbf9191b3c0bd592950" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_CODE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f9b6154bf8964a8ba6f3153674f6966b" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ca99b30d10394cf3827795702251ac6c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OCCURRED_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_445a78483d5641b3bf7c92b25404a732" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="INVOICE_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8818ec0832554ff98545ce7fafa756bb" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3152f8ad606744bc9774523bde4e4acf" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JS_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0c52372cf5e444718d086e422fde3a3e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ad68fc8a65f94704818e4de3fab796d0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_19015c4cac82457dbb14a37107e7f6ee" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_cf18f08f44ab4c8aaf91865aada26ead" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_KAIKOU" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_106614043c5643c1b547a1d73b019a62" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YJDJF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c40635869e49491bbc9c52671267c0b0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JBRBMNM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6aaa54efcaa74c9fbffc70951e9525f1" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_PAY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f81a93be2b15450aa13e91a3cfc70043" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_FK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e1fe5425321a4344bfecbc78555a51b7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_SK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_680c3941a39e431193d6a0d6de805d0a" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_YF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d64f65691867490b97d31c7f9ca81c5c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_KJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0f958fa80b2f4356aee2efee572aeaf5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTSPRS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d43c561dbe654dc29892fe1914889921" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_99e314612ed947ffb112880db280ca90" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFGZ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7bb11bc76f434999a3f56a171a6b4402" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YSLJ_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9c127df2ec2849489fa3b94732620702" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="QZSP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ab033bffc887449c94e77998069bf9dc" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ZFKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_075dc045c2984c3bbb481bc3d415360c" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KPKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9e2c8cc174324df8880e4366787c94c0" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BINDID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4b81376d47d04a45a417616f2eb9e408" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_55acc2190b1a4039918e777fe49aacc8" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="BILL_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_bd12e0cc6b5a44a8ab33dda14869553d" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_07ba715f2f334e3e80ce0d361b1cf0a1" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7544e8e6d2a94e1ba43f251f16aac74f" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7b5b467dc68942afa475613fffb8744f" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_CODE" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e00a986f9b854c838dd178f1969b6545" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="SIGNER" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_795dede2781c450bbba24e352c41a3f0" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="BANK_NO" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_43000236e0254d3f927f80ef7214e788" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CERT_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5517dc63234f4e9c8c603cbdded90324" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="MOBILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7967843aea554197a03d939b27c9b5a4" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="PK_CUST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_574fc055307f4f0ea77d4a8c916491a9" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_58a271f252bd469588f37d3c26376767" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUSTSUPPROP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_918a5dc7052c4d6eb7c227e4020c6ce9" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="IS_YIJIAO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3304f8e961be416291718633ce923edb" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="HTSHDW" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1c0dfc0dc5b04b5698ba5786479fc8f7" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1c6b2b02e87c4b6bb2e90acb0c6c8b58" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_WHERE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_63655274ae8e4e9ab49264f1b6a6304f" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_PLAN_DATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_31896a75915f407e90d880a6506320ef" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_47300dfeb2514b9b80b5f97250e53d6c" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM_PK" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a8fe1d415ab240cb84f80857eb1a8065" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="DJBH" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fa100b74823f4b14a800e8a3ca2ec0d3" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="FKJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b4e276d66daf4028aa4b35a8bdf20489" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="BXJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+          </aws:formSet>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.htsqdFormAfterSave" event="TASK_BEFORE_COMPLETE"/>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.htsqFormCompleteValidate" event="FORM_COMPLETE_VALIDATE"/>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.updateHtstToCg" event="TASK_AFTER_CREATED"/>
+          <aws:routeTxt>{"isSupportMap":true,"customRuleVal":"","ignoreOptionVal":"auto","isHistoryRoute":true,"ignoreOptions":"","multiSelectDisabledCheckBox":false,"includeSelf":true,"isUp":true,"addressSetting":{},"routeType":"com.actionsoft.bpms.commons.performer.impl.user.ProcessCreater","userOrderPolicy":"none","option":"target","multiSelect":true}</aws:routeTxt>
+        </aws:extendUserTask>
+      </extensionElements>
+      <humanPerformer id="obj_2bd3494ae5c54309b7f2ea452921790b" name="与流程申请人相关">
+        <resourceAssignmentExpression>
+          <formalExpression/>
+        </resourceAssignmentExpression>
+      </humanPerformer>
+      <potentialOwner id="obj_35c26ad9f87947b4801600dcdd072b13">
+        <resourceAssignmentExpression>
+          <formalExpression/>
+        </resourceAssignmentExpression>
+      </potentialOwner>
+      <multiInstanceLoopCharacteristics isSequential="true">
+        <completionCondition/>
+      </multiInstanceLoopCharacteristics>
+    </userTask>
+    <userTask id="obj_ca2ea5569980000135da195a1e10f110" name="CEO" implementation="" isForCompensation="false">
+      <extensionElements>
+        <aws:extendUserTask opinionOption="4" commentPosition="0" isBatchComplete="false" rendering="" isCCTask="false" ccTaskButtonLabel="传阅" isClaimTask="false" completeButtonLabel="办理" isDelegateTask="true" delegateTaskButtonLabel="转办" dynamicBehaviorType=" 2" isDynamicJump="false" isDynamicTask="true" emailNotifyTemplate="" emailNotifyType="0" isCommentsLib="false" commentsLibFilter="" commentsCycleCoverRule="" commentsStyle="" operatingAuthorization="[{&quot;dbe7e36d-be0d-40aa-b3c0-e02519dd737e&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;ec17f056-eb9f-4530-9d91-d310b0b1339c&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;49630e6d-d5f1-42a8-b493-748dcbfb8f10&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false},&quot;mainFormID&quot;:&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;,&quot;c24c4449-52bb-4b88-b322-bb47ad50c06d&quot;:{&quot;isFormDataSnapshot&quot;:false,&quot;isFormDataModify&quot;:false,&quot;isFormDataSnapshotList&quot;:false,&quot;isEditSecurity&quot;:false,&quot;isSaveRequired&quot;:true},&quot;08897fd6-f0ad-428e-8ab1-bcbeba4449f1&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:false,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:false}}]" addressConfig="eyJmaWx0ZXIiOnsiYWRkcmVzc1NldHRpbmciOnsicmFuZ2UiOiJkZXBhcnRtZW50fHBvc2l0aW9ufHJvbGV8dGVhbSIsImlzRGlzcGxheU1hcCI6ZmFsc2UsImZpbHRlckNsYXNzIjoiIiwibGF5ZXJGcm9tIjoiIiwibGF5ZXJUbyI6IiIsInJvb3REZXRwSWQiOiIiLCJzb3VyY2VEYXRhQ2xhc3MiOiIifSwicmVhZG9ubHkiOmZhbHNlLCJmb3JSYW5nZSI6ImFkcl9jY3xhZHJfZGVsfGFkcl9zaWdufGFkcl90ZWFtIn0sImZvclJhbmdlIjoiIn0=" formToKMSOption="{&quot;cardName&quot;:&quot;&quot;,&quot;cardCreateUser&quot;:&quot;@uid&quot;,&quot;dimensionIdJsonArray&quot;:[],&quot;option&quot;:&quot;none&quot;}" isHiddenFormToolbar="false" isIgnoreTask="false" no="3" isPrintForm="false" printFormMaxTimes="-1" printConfig="{&quot;printCommentControl&quot;:&quot;&quot;,&quot;printTemplateFormDefId&quot;:&quot;&quot;,&quot;optionName&quot;:&quot;&quot;,&quot;printPageSize&quot;:&quot;&quot;}" isSupplyComment="true" isShareOpinion="true" isShortMessageNotify="false" isSupplyUnusualTransfer="false" timeDuration="0" timeDurationText="" isTraceOpinion="true" transferRestriction="" transferRestrictionType="0" dwAppSchemaPolicy="" wariningTimeDuration="0" dynamicJumpNums="" wariningTimeDurationText="" extendProperty="" customUniqueId="" notifyMessageTpl="" notifyConfig="{&quot;taskReceived&quot;:[],&quot;taskCC&quot;:[{&quot;notifyType&quot;:&quot;enterpriseWechat&quot;},{&quot;notifyType&quot;:&quot;dingTalk&quot;}]}" IOBD="" IOR="" IOS="" IOC="" addUser="false" removeUser="false" incomingGatewayType="Parallel" branchGatewayType="Parallel">
+          <aws:comment actionName="同意" isDefault="false" orderIndex="1" id="obj_749dc055a4da450a9bcb19a3ab7a00db" actionType="" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:comment actionName="不同意" isDefault="false" orderIndex="11" id="obj_13d8062e93f545928e2d0acbcd5050d8" actionType="JUMP_TO_USERSTART" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:formSet id="obj_0a7ded40f5e54db7900c6e8b5dbafadb" formId="c24c4449-52bb-4b88-b322-bb47ad50c06d" copyConfig="" orderIndex="0" historyConfig="" shareLinkConfig="">
+            <aws:boProperty id="obj_e0a2626220474f1dacc48d937ecb4a47" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OPERATOR" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_11cb5b55b7f74363acb5712e13fa6a26" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RESP_DEPT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_ab4cbfeb41114621b7254d1e331b26a7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e961706c92ea461e934c8a79f0f067f5" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a0c1dff804a9428385be96850893c92e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_850dff26633c40609f298275ea43c0e0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_44392c2b922a4699aa03c1b847a03cc7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_70dc0876c74140a9ac85e15810a5677f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIGN_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4fd09cc2a6bd4c94a1dcb3826c48fdf2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EFF_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_913b331d2ec5447c97cc3ebb6dbc39e7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="EXP_DT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1b62f0ad3a6c4dcf92a592e587a4d739" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ORIG_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_96bceb5a1d3a4b10bbc4c2cd6bc320cb" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OTH_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_bad6a9e549ff4535a2000afbf63c541b" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KEY_CLAUSES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0744ca9dcf5d43f098f00e69a337136b" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_171fa6b461944c47b2cce5dbc89108f0" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_546b9cd042b04b0abcad923fd19715ae" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_NM_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1acb14bfff7e4f57adc97ea19ddc5c8d" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_TEMPLATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_8bfcc5ba9ba74c93ad548ffe92ff5961" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="SIG" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_47a54930575e45a199c4580932510e3d" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="COPIES" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_33f7468b9f35441c900e0455d86dc4a3" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="WORKPLACE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3bd0fc264b214714ba6a82986da81108" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_ADD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6225f2c0264c4f9a9943c462f807ef52" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_AREA" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4041116d036a4888b896138767260f1d" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_START" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_56a4aca1ccf3421d8cecc2f8e2814eae" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_FINAL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0923e710d1774a6480f05024c33a57a2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="RENT_FREE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b37f00d61bd04284bccea49aa1a89b32" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="MLY_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7908d1ade06548fd9c732cca33759336" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YR_RENT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fd87687c75524d7688e8f2b37d140452" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSFS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0890f29f6fcf40bca747badc63916156" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PAY_PERIOD" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1bbbb5efe61b45e3b87997fbe4bc2cc8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="LEASE_DEPOSIT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c45107529901480594ee81ef399386e8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ARCHIVES_FILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9cb6822f5e704956b993234ba15924c9" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="REV_COMP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f804751b9d41497c8ca296b6ff54c06e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="FILING_LOCALE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c1722890d76b40a6a351362ea75c32fb" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CHANGE_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_063e29392ea0482f8072d111cc5ec4f8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_CATEGORY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7cac8e3f9d0e465da88a7c5c0f0602b7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_ID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_6be801c0706a41d2816fd9d16eed3a49" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL1" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2569cb0c30ba49589184271f404d284a" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL2" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_af2eb04bafbf4c6792fb3300e8383ce2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_TYPE_LVL3" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_649dd39a840449bea090a76e892230f3" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OWNERSHIP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0b33282d604c4b938d32e1366e813921" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a0239a8ca7644a64b6e3cddfee0be5ca" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_PTY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4b454b8cd49a409695cd5f345a73ceb1" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="PRJ_CODE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_0abbe6b7bc0245cba3cdde0f2c4ff20b" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="APV_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_be06ff6bc9eb46748f3950458d1079ac" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="OCCURRED_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_be21b918f8aa454b97fcbd41e5f9826f" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="INVOICE_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_e019a4227172465fb8663604995947a2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="CON_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_99263658370e463cb445ed7e3432cd80" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JS_ST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3b1db30a0f7344c08ee727bfced7c2c6" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JSJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fa93d569aa534d3383d2a2264e3178c8" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_c06b936139ee49d7a2e5a2ef732ac059" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YHSL" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2c631703a6874be3aa55fe199e09473e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_KAIKOU" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_30b1dffd2ee34bfd85f903f4612a936a" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YJDJF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_fb9d508588174cbba0d954474a85a7f2" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JBRBMNM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5ba4eddf201b4630b89f2c00ee49ca86" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="IS_PAY" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_7b743447f92145668843f21b525fc0c3" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_FK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_33a4ba1ab9364bb8b62066c48ce6d267" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_SK" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3454f1b1fd8f46bca65537f8a50a2434" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_YF" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_796451e947cb47f29a92654e76f979b4" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTFL_KJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_50d3d2b180ad4abea3dd16babb16d840" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="HTSPRS" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_4f774a06944142cba28e93c33c3dcad7" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_b0062a638dc74b17ad000f90e2b4a8ed" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="JDJFGZ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_cd4523efbf7b42bfa6371fdc13618426" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="YSLJ_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_582758b6f4b44ad8a0c39f05de061368" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="QZSP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_22bc1977f10d4e5d97b52c4eb1babe34" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="ZFKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_516f813161804b9ca21c9e854634923e" boId="51473b6c-0edf-4e3c-8c1b-332f7d571e15" fieldName="KPKZJE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_300f35b6148548ed869069aa11fcf59f" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BINDID" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_32b8edc9c00e412dbc7cd54c2e974010" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="APV_BATCH_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9358159ebcd64136b7ffc45f7711997d" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="BILL_TYPE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5e1fc43d29394dec9fc26b103c0f6de4" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="MA_CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_3a5fcca36d874664bb030860db312530" boId="554dac34-5308-46c4-b809-6d5a7f48bf22" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1d22f6680d1f4c57a2d5393cfb9775fa" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_NM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_dbab1f6a8c8040ce82b892a9d6713b11" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUST_CODE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_65bbf2779f8949d5974d92c53274e543" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="SIGNER" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_2aed0d12cb71457795127acaf5dacb1c" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="BANK_NO" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_5e8d7f8c0d5048c5ad831c79e1db7c1c" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CERT_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_acaaaad197f140b1a2f3b18d098c33e0" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="MOBILE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a80c779833514a9083a995a5edf816f5" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="PK_CUST" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_9a79ad1bf3804bda817adae0cd338b4b" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CON_NO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_867e472a34704dceaa86ca95b4409ed3" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="CUSTSUPPROP" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a15ef699c5b24272bcb34a4a5a23a3f6" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="IS_YIJIAO" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_40430b7011dc4b2797641298d0450f39" boId="38e15142-cd05-4436-a50e-185583bd0bd6" fieldName="HTSHDW" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_438fb1d117cd49a0baa82e4028ad198e" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_AMT" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a521d8cd8615486eb0e9bad44bba3256" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_WHERE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_27950c3665be4e87be7b08de48879f03" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_PLAN_DATE" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1f248fad42f0467886df209a22dd06c9" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_1b129d0264ea4f1f87a5487b93a14884" boId="9bea9521-7a69-43cb-b1e5-9ced5ab7980c" fieldName="FK_SZXM_PK" isDisplay="false" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_a93b3eb1d7184b2d9c200a0b34e707c2" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="DJBH" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_f0f7002e83eb48a3a5961de0b319d8fa" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="FKJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+            <aws:boProperty id="obj_d615f06d5a3e4c0583eb8919e9e79723" boId="68d31e32-22ad-4be5-87f9-c301a9df59b3" fieldName="BXJEHJ" isDisplay="true" isModify="true" isACSetting="false"/>
+          </aws:formSet>
+          <aws:listener clazz="com.tojoy.apps.fygl.event.htSprSaveTaskAfterComplete" event="TASK_AFTER_COMPLETE"/>
+          <aws:routeTxt>{"multiSelectDisabledCheckBox":true,"includeSelf":true,"uids":"gejun","addressSetting":{"addmoveAdrSetting":{"layerTo":"","readonly":false,"filterClass":"","range":"department|position|role|team","isDisplayMap":false,"sourceDataClass":"","rootDetpId":"","layerFrom":""}},"customRuleVal":"","ignoreOptionVal":"auto","routeType":"com.actionsoft.bpms.commons.performer.impl.user.FixUsers","isHistoryRoute":true,"userOrderPolicy":"deptPriorityOrder","multiSelect":true,"ignoreOptions":""}</aws:routeTxt>
+        </aws:extendUserTask>
+      </extensionElements>
+      <humanPerformer id="obj_5c6892c33eab4b908ada459dbc915e5f" name="固定账户">
+        <resourceAssignmentExpression>
+          <formalExpression><![CDATA[gejun]]></formalExpression>
+        </resourceAssignmentExpression>
+      </humanPerformer>
+      <potentialOwner id="obj_1a5c1e1575cc4164986af3f646dc864e">
+        <resourceAssignmentExpression>
+          <formalExpression/>
+        </resourceAssignmentExpression>
+      </potentialOwner>
+      <multiInstanceLoopCharacteristics isSequential="true">
+        <completionCondition/>
+      </multiInstanceLoopCharacteristics>
+    </userTask>
+    <exclusiveGateway id="obj_ca2ea555d91000014f4b2600155e89f0" name="" default="obj_ca2ea55b17a0000138c61a5511609340" gatewayDirection="Unspecified">
+      <incoming>obj_ca2ea55575d00001fddcd3e0f2c0b720</incoming>
+      <outgoing>obj_ca2ea55615300001ffe116435f2e1277</outgoing>
+      <outgoing>obj_ca2ea55b17a0000138c61a5511609340</outgoing>
+    </exclusiveGateway>
+  </process>
+  <bpmndi:BPMNDiagram id="bpmnDiagramModel_1" name="bpmnDiagramModel_1" documentation="backgroundColor=255,255,255;gridSize=15;width=1600;height=2500;showGrid=true;padding=60">
+    <bpmndi:BPMNPlane id="AWS_obj_839c1735b0b94e66ae5966dc9bee27b7" bpmnElement="obj_839c1735b0b94e66ae5966dc9bee27b7">
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea55a55d0000124841c70bcd01fc3" bpmnElement="obj_ca2ea55a55d0000124841c70bcd01fc3">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:736,&quot;y&quot;:229,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_ca2ea5569980000135da195a1e10f110&quot;}" to="{&quot;x&quot;:780,&quot;y&quot;:229,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_ca2ea55ab3a00001d8cfe2d71c6e17d1&quot;}" linkerType="broken" points="[{&quot;x&quot;:758,&quot;y&quot;:229},{&quot;x&quot;:758,&quot;y&quot;:229}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:13}" orderIndex="5" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="736.0" y="229.0"/>
+        <di:waypoint x="780.0" y="229.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea55615300001ffe116435f2e1277" bpmnElement="obj_ca2ea55615300001ffe116435f2e1277">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:583,&quot;y&quot;:229,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_ca2ea555d91000014f4b2600155e89f0&quot;}" to="{&quot;x&quot;:636,&quot;y&quot;:229,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_ca2ea5569980000135da195a1e10f110&quot;}" linkerType="broken" points="[{&quot;x&quot;:609.5,&quot;y&quot;:229},{&quot;x&quot;:609.5,&quot;y&quot;:229}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:11}" orderIndex="4" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="583.0" y="229.0"/>
+        <di:waypoint x="636.0" y="229.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea52335800001ee545f5075d650d0" bpmnElement="obj_ca2ea52335800001ee545f5075d650d0" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[&quot;obj_ca2ea524115000012edd1baedbac50f0&quot;,&quot;obj_ca2ea524c69000015ff887c315d71ac9&quot;]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:40},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:40},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:785,&quot;x&quot;:10,&quot;h&quot;:40,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalPool</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:1,&quot;w&quot;:805,&quot;x&quot;:112,&quot;h&quot;:540,&quot;y&quot;:82,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalPool" text="非合同支出计划(专用)" title="非合同支出计划(专用)" name="verticalPool">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":16,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="112.0" y="82.0" width="805.0" height="540.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="112.0" y="82.0" width="785.0" height="40.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea55575d00001fddcd3e0f2c0b720" bpmnElement="obj_ca2ea55575d00001fddcd3e0f2c0b720">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:490,&quot;y&quot;:229,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_ca2ea552cb1000015228177d22a09dc0&quot;}" to="{&quot;x&quot;:533,&quot;y&quot;:229,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_ca2ea555d91000014f4b2600155e89f0&quot;}" linkerType="broken" points="[{&quot;x&quot;:511.5,&quot;y&quot;:229},{&quot;x&quot;:511.5,&quot;y&quot;:229}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:9}" orderIndex="3" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="490.0" y="229.0"/>
+        <di:waypoint x="533.0" y="229.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea555d91000014f4b2600155e89f0" bpmnElement="obj_ca2ea555d91000014f4b2600155e89f0" isHorizontal="false" isMarkerVisible="true">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;137,157,192&quot;,&quot;beginColor&quot;:&quot;157,215,237&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="bpmnGateway" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;x&quot;:&quot;w*0.5&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;x&quot;:&quot;w*0.5&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;11,108,195&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;w*0.5 + w*0.5*0.4 - w*0.02&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h*0.5 - h*0.5*0.4 - h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 - w*0.5*0.4 - w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 + h*0.5*0.4 - h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 - w*0.5*0.4 + w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 + h*0.5*0.4 + h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 + w*0.5*0.4 + w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 - h*0.5*0.4 + h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 + w*0.5*0.4 - w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 - h*0.5*0.4 - h*0.02&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;11,108,195&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;w*0.5&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;x&quot;:&quot;w*0.5 - w*0.5*0.4 + w*0.02&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h*0.5 - h*0.5*0.4 - h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 + w*0.5*0.4 + w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 + h*0.5*0.4 - h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 + w*0.5*0.4 - w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 + h*0.5*0.4 + h*0.02&quot;},{&quot;x&quot;:&quot;w*0.5 - w*0.5*0.4 - w*0.02&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5 - h*0.5*0.4 + h*0.02&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;x&quot;:&quot;w*0.5&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;x&quot;:&quot;w*0.5&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h*0.5&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-35,&quot;h&quot;:30,&quot;y&quot;:50}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>exclusiveGateway</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:10,&quot;w&quot;:50,&quot;x&quot;:533,&quot;h&quot;:50,&quot;y&quot;:204,&quot;angle&quot;:0}" orderIndex="0" defaultLine="obj_ca2ea55b17a0000138c61a5511609340" bpmnName="exclusiveGateway" text="" title="" name="exclusiveGateway">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"11,108,195","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea555d910000122611e0012201ad4","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea555d910000192fbfeb019e0173b","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea555d9100001d01013c010601f33","type":"string","category":"default","value":""},{"listItems":["Unspecified,Converging,Diverging,Mixed"],"name":"gatewayDirection","id":"obj_ca2ea555d9100001edb7d6101e701870","type":"list","category":"default","value":""},{"name":"default","id":"obj_ca2ea555d91000018fae1d0517f812c0","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="533.0" y="204.0" width="50.0" height="50.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="533.0" y="204.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea552cb1000015228177d22a09dc0" bpmnElement="obj_ca2ea552cb1000015228177d22a09dc0" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markers&quot;:[&quot;sequential&quot;],&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;116,218,116&quot;,&quot;beginColor&quot;:&quot;153,255,100&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="task" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineColor&quot;:&quot;0,100,0&quot;,&quot;lineWidth&quot;:1},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.30&quot;,&quot;y2&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;,&quot;x2&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.05&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.38&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.43&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.46&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.62&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:80,&quot;x&quot;:10,&quot;h&quot;:70,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>userTask</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:8,&quot;w&quot;:100,&quot;x&quot;:390,&quot;h&quot;:70,&quot;y&quot;:194,&quot;angle&quot;:0}" orderIndex="2" defaultLine="" bpmnName="userTask" text="分管领导" title="分管领导" name="userTask">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea552cb10000179e8418098284640","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea552cb100001fea1c29f1fd01771","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea552cb10000180c51aa064661f9a","type":"string","category":"default","value":""},{"listItems":["","StandardLoopCharacteristics","MultipleLoopCharacteristics"],"name":"loopCharacteristics","id":"obj_ca2ea552cb100001a2f413a0d731104c","type":"list","category":"default","value":"MultipleLoopCharacteristics"},{"name":"isSequantial","id":"obj_ca2ea552cb100001a25a4940e2a9bfd0","type":"boolean","category":"default","value":"true"},{"name":"isForCompensation","id":"obj_ca2ea552cb100001a74cc4d0aee555b0","type":"boolean","category":"default","value":"false"},{"name":"renderings","id":"obj_ca2ea552cb10000130336ff01c3a1670","type":"string","category":"default","value":""},{"name":"implementation","id":"obj_ca2ea552cb100001ae88840052c01086","type":"string","category":"default","value":""},{"name":"resources","id":"obj_ca2ea552cb1000013e3563d01b0e138e","type":"string","category":"default","value":""},{"name":"ioSpecification","id":"obj_ca2ea552cb10000163315920a2804040","type":"string","category":"default","value":""},{"name":"dataInputAssociations","id":"obj_ca2ea552cb1000011c1b1544fa2e1670","type":"string","category":"default","value":""},{"name":"dataOutputAssociations","id":"obj_ca2ea552cb1000019845159f5fa6a570","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="390.0" y="194.0" width="100.0" height="70.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="390.0" y="194.0" width="80.0" height="70.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea5520160000171ed1019e9b3fe10" bpmnElement="obj_ca2ea5520160000171ed1019e9b3fe10">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:322,&quot;y&quot;:229,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_ca2ea52ad0c00001cbe318747c006c50&quot;}" to="{&quot;x&quot;:390,&quot;y&quot;:229,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_ca2ea552cb1000015228177d22a09dc0&quot;}" linkerType="broken" points="[{&quot;x&quot;:356,&quot;y&quot;:229},{&quot;x&quot;:356,&quot;y&quot;:229}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:7}" orderIndex="2" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="322.0" y="229.0"/>
+        <di:waypoint x="390.0" y="229.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea524115000012edd1baedbac50f0" bpmnElement="obj_ca2ea524115000012edd1baedbac50f0" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="obj_ca2ea52335800001ee545f5075d650d0" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:230,&quot;x&quot;:10,&quot;h&quot;:30,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalLane</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:2,&quot;w&quot;:250,&quot;x&quot;:112,&quot;h&quot;:500,&quot;y&quot;:122,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalLane" text="制单" title="制单" name="verticalLane">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="112.0" y="122.0" width="250.0" height="500.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="112.0" y="122.0" width="230.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea52ad0c00001cbe318747c006c50" bpmnElement="obj_ca2ea52ad0c00001cbe318747c006c50" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markers&quot;:[&quot;sequential&quot;],&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;116,218,116&quot;,&quot;beginColor&quot;:&quot;153,255,100&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="task" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineColor&quot;:&quot;0,100,0&quot;,&quot;lineWidth&quot;:1},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.30&quot;,&quot;y2&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;,&quot;x2&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.05&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.38&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.43&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.46&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.62&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:80,&quot;x&quot;:10,&quot;h&quot;:70,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>userTask</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:6,&quot;w&quot;:100,&quot;x&quot;:222,&quot;h&quot;:70,&quot;y&quot;:194,&quot;angle&quot;:0}" orderIndex="1" defaultLine="" bpmnName="userTask" text="经办人" title="经办人" name="userTask">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea52ad0c000018e281add90a58400","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea52ad0c00001e172856aadf071a0","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea52ad0c0000157795870127a19e6","type":"string","category":"default","value":""},{"listItems":["","StandardLoopCharacteristics","MultipleLoopCharacteristics"],"name":"loopCharacteristics","id":"obj_ca2ea52ad0c0000168cb16d07847167b","type":"list","category":"default","value":"MultipleLoopCharacteristics"},{"name":"isSequantial","id":"obj_ca2ea52ad0c00001788443ca1bcb5e30","type":"boolean","category":"default","value":"true"},{"name":"isForCompensation","id":"obj_ca2ea52ad0c0000177c01d30a34cee70","type":"boolean","category":"default","value":"false"},{"name":"renderings","id":"obj_ca2ea52ad0c00001bd8918b01410cca0","type":"string","category":"default","value":""},{"name":"implementation","id":"obj_ca2ea52ad0c00001471c1970147f146f","type":"string","category":"default","value":""},{"name":"resources","id":"obj_ca2ea52ad0c00001a516eeaa853016aa","type":"string","category":"default","value":""},{"name":"ioSpecification","id":"obj_ca2ea52ad0c00001bb8e352ba6504590","type":"string","category":"default","value":""},{"name":"dataInputAssociations","id":"obj_ca2ea52ad0c00001a62af9d0e620b3f0","type":"string","category":"default","value":""},{"name":"dataOutputAssociations","id":"obj_ca2ea52ad0c00001dde516701cd0117d","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="222.0" y="194.0" width="100.0" height="70.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="222.0" y="194.0" width="80.0" height="70.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea529d5700001354ce5ecec33ab50" bpmnElement="obj_ca2ea529d5700001354ce5ecec33ab50">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:194,&quot;y&quot;:229,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_ca2ea5291d10000187946719e000e4c0&quot;}" to="{&quot;x&quot;:222,&quot;y&quot;:229,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_ca2ea52ad0c00001cbe318747c006c50&quot;}" linkerType="broken" points="[{&quot;x&quot;:208,&quot;y&quot;:229},{&quot;x&quot;:208,&quot;y&quot;:229}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:5}" orderIndex="1" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="194.0" y="229.0"/>
+        <di:waypoint x="222.0" y="229.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea55b6f4000012719cdf690a0f270" bpmnElement="obj_ca2ea55b6f4000012719cdf690a0f270" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;160,0,0&quot;,&quot;beginColor&quot;:&quot;255,0,0&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="endEvent" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineWidth&quot;:&quot;lineWidth + 2&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;y1&quot;:&quot;-h/6&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y2&quot;:&quot;-h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;w&quot;},{&quot;y1&quot;:&quot;h+h/6&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y2&quot;:&quot;h+h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;0&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-40,&quot;h&quot;:30,&quot;y&quot;:40}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>endEvent</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:16,&quot;w&quot;:40,&quot;x&quot;:538,&quot;h&quot;:40,&quot;y&quot;:286,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="endEvent" text="结束事件" title="结束事件" name="endEvent">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"100,0,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea55b6f400001de34119aceb04ed0","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea55b6f400001503710b01cb01d6d","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea55b6f400001603c7e202f8019a0","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="538.0" y="286.0" width="40.0" height="40.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="538.0" y="286.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AWS_obj_ca2ea55b17a0000138c61a5511609340" bpmnElement="obj_ca2ea55b17a0000138c61a5511609340">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:558,&quot;y&quot;:254,&quot;angle&quot;:4.71238898038469,&quot;id&quot;:&quot;obj_ca2ea555d91000014f4b2600155e89f0&quot;}" to="{&quot;x&quot;:558,&quot;y&quot;:286,&quot;angle&quot;:1.5707963267948966,&quot;id&quot;:&quot;obj_ca2ea55b6f4000012719cdf690a0f270&quot;}" linkerType="broken" points="[{&quot;x&quot;:558,&quot;y&quot;:270},{&quot;x&quot;:558,&quot;y&quot;:270}]" parent="" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:15}" orderIndex="6" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"cross","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="558.0" y="254.0"/>
+        <di:waypoint x="558.0" y="286.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea55ab3a00001d8cfe2d71c6e17d1" bpmnElement="obj_ca2ea55ab3a00001d8cfe2d71c6e17d1" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;160,0,0&quot;,&quot;beginColor&quot;:&quot;255,0,0&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="endEvent" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineWidth&quot;:&quot;lineWidth + 2&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;y1&quot;:&quot;-h/6&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y2&quot;:&quot;-h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;w&quot;},{&quot;y1&quot;:&quot;h+h/6&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y2&quot;:&quot;h+h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;0&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-40,&quot;h&quot;:30,&quot;y&quot;:40}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>endEvent</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:14,&quot;w&quot;:40,&quot;x&quot;:780,&quot;h&quot;:40,&quot;y&quot;:209,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="endEvent" text="结束事件" title="结束事件" name="endEvent">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"100,0,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea55ab3a00001af699bb01580be00","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea55ab3a00001f2191e301ef5d100","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea55ab3a000011a961d009c6f1e25","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="780.0" y="209.0" width="40.0" height="40.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="780.0" y="209.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea5569980000135da195a1e10f110" bpmnElement="obj_ca2ea5569980000135da195a1e10f110" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markers&quot;:[&quot;sequential&quot;],&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;116,218,116&quot;,&quot;beginColor&quot;:&quot;153,255,100&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="task" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineColor&quot;:&quot;0,100,0&quot;,&quot;lineWidth&quot;:1},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.30&quot;,&quot;y2&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;,&quot;x2&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.05&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.38&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.43&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.46&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.62&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:80,&quot;x&quot;:10,&quot;h&quot;:70,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>userTask</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:12,&quot;w&quot;:100,&quot;x&quot;:636,&quot;h&quot;:70,&quot;y&quot;:194,&quot;angle&quot;:0}" orderIndex="3" defaultLine="" bpmnName="userTask" text="CEO" title="CEO" name="userTask">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea5569980000176838930147e1b72","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea556998000019148e2d078706850","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea556998000017cb0ed00102018e7","type":"string","category":"default","value":""},{"listItems":["","StandardLoopCharacteristics","MultipleLoopCharacteristics"],"name":"loopCharacteristics","id":"obj_ca2ea5569980000140b8653d55f02080","type":"list","category":"default","value":"MultipleLoopCharacteristics"},{"name":"isSequantial","id":"obj_ca2ea5569980000132aff470161d133a","type":"boolean","category":"default","value":"true"},{"name":"isForCompensation","id":"obj_ca2ea55699800001c43d13f049b9e110","type":"boolean","category":"default","value":"false"},{"name":"renderings","id":"obj_ca2ea55699800001dfcd123015dc2b90","type":"string","category":"default","value":""},{"name":"implementation","id":"obj_ca2ea55699800001425217302830cf00","type":"string","category":"default","value":""},{"name":"resources","id":"obj_ca2ea556998000012bcac0b064f175e0","type":"string","category":"default","value":""},{"name":"ioSpecification","id":"obj_ca2ea556998000018638e6f082bead80","type":"string","category":"default","value":""},{"name":"dataInputAssociations","id":"obj_ca2ea55699800001d67df510100a1df6","type":"string","category":"default","value":""},{"name":"dataOutputAssociations","id":"obj_ca2ea55699800001caeb1cb0d97e1c91","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="636.0" y="194.0" width="100.0" height="70.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="636.0" y="194.0" width="80.0" height="70.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea524c69000015ff887c315d71ac9" bpmnElement="obj_ca2ea524c69000015ff887c315d71ac9" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="obj_ca2ea52335800001ee545f5075d650d0" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:535,&quot;x&quot;:10,&quot;h&quot;:30,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalLane</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:3,&quot;w&quot;:555,&quot;x&quot;:362,&quot;h&quot;:500,&quot;y&quot;:122,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalLane" text="审批" title="审批" name="verticalLane">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="362.0" y="122.0" width="555.0" height="500.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362.0" y="122.0" width="535.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_ca2ea5291d10000187946719e000e4c0" bpmnElement="obj_ca2ea5291d10000187946719e000e4c0" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;0,180,0&quot;,&quot;beginColor&quot;:&quot;0,255,0&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="startEvent" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;y1&quot;:&quot;-h/6&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y2&quot;:&quot;-h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;w&quot;},{&quot;y1&quot;:&quot;h+h/6&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y2&quot;:&quot;h+h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;0&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-40,&quot;h&quot;:30,&quot;y&quot;:40}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_839c1735b0b94e66ae5966dc9bee27b7">
+            <aws:elementNodeType>
+              <aws:nodeType>startEvent</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:4,&quot;w&quot;:40,&quot;x&quot;:154,&quot;h&quot;:40,&quot;y&quot;:209,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="startEvent" text="开始事件" title="开始事件" name="startEvent">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_ca2ea5291d100001e81550f51f401710","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_ca2ea5291d100001333e103d104013e4","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_ca2ea5291d1000015c9e1180d1a3170f","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="154.0" y="209.0" width="40.0" height="40.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="154.0" y="209.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

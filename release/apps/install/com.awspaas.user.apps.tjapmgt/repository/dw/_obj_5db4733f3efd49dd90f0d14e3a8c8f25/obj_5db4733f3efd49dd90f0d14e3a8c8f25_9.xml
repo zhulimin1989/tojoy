@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AWSDWModel>
+    <id>obj_5db4733f3efd49dd90f0d14e3a8c8f25</id>
+    <createUser>admin</createUser>
+    <createTime>2023-12-19 17:52:48</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2023-12-20 16:15:15</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrrC80tmimQOHiYct7rqQWCrwptkGrAek6zQDbZlqiAVje82UnPGRpYWoJ7XqAnkpD</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <version>1.0</version>
+    <processGroupId>obj_5db4733f3efd49dd90f0d14e3a8c8f25</processGroupId>
+    <processGroupName></processGroupName>
+    <categoryName>对公付款</categoryName>
+    <dwType>1</dwType>
+    <processAdministrator>admin</processAdministrator>
+    <title id="obj_66e0403191f34b4fa86d062c60d8ace3" label="BPM票单查询" extendcode="" event=""/>
+    <dataView id="obj_341a34bdfb5148f3adc5d4428858e9c4" label="首页" showType="link" orderIndex="0" dwReportType="-1" isDefault="false" category="普通视图" implClassName="com.actionsoft.bpms.dw.design.dataview.CommonDataView" security="" event="" url="" userExtendJs="" show="true">
+        <showHighSecurity>false</showHighSecurity>
+        <dataParams>%7B%22dataMode%22%3A%7B%22mobile%22%3A%7B%22type%22%3A%22list%22%7D%2C%22pc%22%3A%7B%22type%22%3A%22table%22%2C%22templateJSON%22%3A%7B%7D%7D%7D%7D</dataParams>
+        <layoutECategoryType></layoutECategoryType>
+        <layoutECategoryTypeLast></layoutECategoryTypeLast>
+        <layoutFConfig>{}</layoutFConfig>
+        <layoutKConfig>{}</layoutKConfig>
+        <layoutPConfig>{}</layoutPConfig>
+        <layoutMConfig>{}</layoutMConfig>
+        <layoutRConfig>{}</layoutRConfig>
+        <layoutLConfig>{}</layoutLConfig>
+        <afterLoadEventCall></afterLoadEventCall>
+        <afterLoadEventScript></afterLoadEventScript>
+        <toolbar id="obj_58e6b3cb520b4ae7a877e24f96c39774" isshow="true" extendcode="" event="">
+            <button id="obj_8cb23aa5c9bd4d549361d9197a9d60fc" label="" refbuttonid="save" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="1" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_db622bc26f554ca18bbc641acdce840a" label="" refbuttonid="new" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="2" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_429d0cbbbba645268790a6bbf0544fff" label="" refbuttonid="delete" cls="" fontColor="" bgColor="" security="" isshow="false" orderindex="3" mobileShow="false" event="" setting="{}" selectShow="true"/>
+            <button id="obj_b2759a33c90d4dd6b864fbdc4df52043" label="" refbuttonid="print" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="4" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_4db041c9793743f1b94b0ed59b08c7b2" label="" refbuttonid="refresh" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="5" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_af10b084bd2940728abfc8938b626577" label="" refbuttonid="exportDWData" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="6" mobileShow="false" event="" setting="{}" selectShow="false"/>
+        </toolbar>
+        <searcher id="obj_61ce7898ee1b4f23a9483bb11ec8c1af" isshow="true" layoutType="tile" tdGroup="4" tileLayout="y" textCls="" dwLeftCls="" dwRightCls="" extendcode="" event="" xconditionEvent="" tileOpen="false">
+            <likecondition id="obj_696a5dcc53ec47068b7ad1d2d863e205" field="DOCUMENT_NUMBER" coltable="VIEW_EU_BPMPDMX" extend1="" label="支付单号" comparetype="=" uiname="TEXT" relationship="" uidefault="" uicomponent="文本" uiref="" required="false" security="" orderindex="0" event=""/>
+        </searcher>
+        <navTree id="obj_d5d90926db314283822ec1e0a4cafe16" isshow="false" type="" rootcls="" leafcls="" ismultiple="false" isexpanded="true" orderindex="" config="" event=""/>
+        <layout id="obj_94a8268d9b6342f1b7853ee0073adb72" label="" classname="com.actionsoft.bpms.dw.exec.layout.LayoutA" event=""/>
+        <datagrid id="obj_3c31641e9dae41b9941eaf42e404ffc0" isshow="true" autoSearch="true" customSet="true" select="false" datasource="sql:select  * from   VIEW_EU_BPMPDMX  where isend=0  and  OPERATOR&lt;&gt;'admin' and  （TOTAL_PAYMENT&gt;0 or  TOTAL_REIMBURSEMENT&gt;0）" countSql="" pagesize="15" event="" rowDefHeight="36" showCheckBox="true" ismultiple="true" isshownumbercol="true" numberCellTotal="false" shownumbercolwidth="40px" freezeCols="0" wrap="false" nowrapTitle="false" refbehaviorid="|_title{}title_||||" behaviortarget="" behaviorConfig="" extendsql="" identifier="DOCUMENT_NUMBER" extend1="" multiHeader="" tableConfig="{&quot;toolbar&quot;:{&quot;bottom&quot;:{&quot;button&quot;:[]},&quot;list&quot;:{&quot;button&quot;:[]}},&quot;treeTableConfig&quot;:{&quot;publicField&quot;:&quot;CREATEDATE&quot;,&quot;structure&quot;:&quot;serialStructure&quot;,&quot;childField&quot;:&quot;DOCUMENT_NUMBER&quot;},&quot;tablePattern&quot;:&quot;standard&quot;,&quot;groupColumn&quot;:[{&quot;col&quot;:&quot;CREATEDATE&quot;,&quot;label&quot;:&quot;单据日期&quot;,&quot;sort&quot;:&quot;ASC&quot;,&quot;type&quot;:&quot;DATE&quot;}]}" groupSet="true" filterSet="true" sortSet="true" dwShareQuerySet="false" dwSummarySet="false">
+            <dataBaseConn></dataBaseConn>
+            <sourceConfig>{"sqlget":"","dbsource":"local","sqlshow":"","columList":[],"sqlFieldIsChange":false,"sqlselect":"select  * from   VIEW_EU_BPMPDMX  where isend=0  and  OPERATOR&lt;&gt;'admin' and  （TOTAL_PAYMENT&gt;0 or  TOTAL_REIMBURSEMENT&gt;0）","name":"SQL数据","valueTrans":"","sortFirstMenuList":[],"type":"SQL","colTableList":[],"config":{}}</sourceConfig>
+            <freezeField>_TASKTITLE</freezeField>
+            <column id="8a936fe4-ed3e-4a53-aaf7-6a843780858f" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="163" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="7" required="0" align="center" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="CREATEDATE" label="单据日期" remark="" orderindex="0" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="DATE" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="1cd6503f-a198-4b5d-880c-cc6d44ede5ff" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="169" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="36" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="DOCUMENT_NUMBER" label="支付单号" remark="" orderindex="1" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="5d577bed-0628-4281-b311-d7491c819320" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="329" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="256" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="PAYEE" label="收款单位" remark="" orderindex="2" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="c588c1bb-1582-4515-8fa3-78cded529d8e" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="200" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="256" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="PAYMENT_UNIT" label="付款单位" remark="" orderindex="3" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="880dd955-95e5-4bce-94a4-d6fd2f91257d" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="275" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="18" required="0" align="right" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="TOTAL_PAYMENT" label="支付总金额" remark="" orderindex="4" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="NUMBER" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="40484108-33ac-41c9-9037-5d86725b72b4" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="80" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="18" required="0" align="right" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="TOTAL_REIMBURSEMENT" label="收票总额" remark="" orderindex="5" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="NUMBER" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="b0fd0d81-3615-41b9-b032-90d19adcccac" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="110" colALias="" colTableAlias="" colTable="VIEW_EU_BPMPDMX" length="36" required="0" align="left" showrule="{&quot;type&quot;:&quot;org&quot;,&quot;orgtype&quot;:&quot;user&quot;}" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="OPERATOR" label="经办人" remark="" orderindex="6" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <dynamicRule></dynamicRule>
+            <showCountType>rightBottom</showCountType>
+        </datagrid>
+        <reportSetting></reportSetting>
+        <chartSetting></chartSetting>
+    </dataView>
+    <userextendbuttons/>
+    <userextendbehaviors/>
+    <iconFontCode></iconFontCode>
+    <iconFontColor></iconFontColor>
+    <manualSave>false</manualSave>
+</AWSDWModel>

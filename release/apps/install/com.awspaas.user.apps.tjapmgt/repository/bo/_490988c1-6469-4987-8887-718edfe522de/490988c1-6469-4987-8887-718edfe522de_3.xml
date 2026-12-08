@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<boModel>
+    <id>490988c1-6469-4987-8887-718edfe522de</id>
+    <createUser>QFadmin</createUser>
+    <createTime>2024-04-17 15:02:56</createTime>
+    <updateUser></updateUser>
+    <updateTime>2024-04-17 15:02:56</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrW1wrX/r/sDi9AO5QUcUWQVeOsRZOFmj0n0fQBTK76xZ3BPilSg6x4ZCz/0e1pouz</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <title>个税视图</title>
+    <name>VIEW_EU_GSTZ</name>
+    <collection>false</collection>
+    <system>false</system>
+    <deleted>false</deleted>
+    <categoryName>对公付款</categoryName>
+    <administrator>QFadmin</administrator>
+    <entityType>VIEW</entityType>
+    <viewType>COMMON</viewType>
+    <viewSql>select m.fkdw,m.skdw,m.djbh,m.jbr,m.CREATEDATE,p.controlstate ,m.fkjehj
+from BO_TJ_YC_FKBX_M m 
+left join WFC_PROCESS p on m.BINDID=p.id
+where m.skdw='税务扣款专户'  and nvl(p.controlstate,'~')&lt;&gt;'terminate'</viewSql>
+    <securityLevel>0</securityLevel>
+    <target>_local</target>
+    <itemProps></itemProps>
+    <designVersion>2</designVersion>
+    <upgrade>false</upgrade>
+    <boItems/>
+    <boIndexs>
+        <boIndex>
+            <id>9f1343bf-f375-4ae5-aaf5-c1f4fe28678c</id>
+            <name></name>
+            <type>INDEX</type>
+            <boItems>BINDID</boItems>
+            <comment></comment>
+        </boIndex>
+    </boIndexs>
+    <boRelations/>
+    <hashFields></hashFields>
+</boModel>

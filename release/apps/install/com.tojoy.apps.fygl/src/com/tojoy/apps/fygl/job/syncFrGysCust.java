@@ -1,0 +1,254 @@
+package com.tojoy.apps.fygl.job;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import org.quartz.JobExecutionContext;
+import org.quartz.JobExecutionException;
+
+import com.actionsoft.bpms.bo.engine.BO;
+import com.actionsoft.bpms.commons.database.RowMap;
+import com.actionsoft.bpms.schedule.IJob;
+import com.actionsoft.bpms.util.DBSql;
+import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.LogAPI;
+import com.actionsoft.sdk.local.api.cc.RDSAPI;
+
+public class syncFrGysCust implements IJob {
+	public String getDescription() {
+		return "定时从NCC系统同步供应商、客户数据";
+	}
+
+	public String getProvider() {
+		return "张志东";
+	}
+
+	public String getVersion() {
+		return "1.0";
+	}
+
+	@Override
+	public void execute(JobExecutionContext arg0) throws JobExecutionException {
+		//SimpleDateFormat df1 = new SimpleDateFormat("yyyy-MM-dd 00:00:00");
+		SimpleDateFormat df2 = new SimpleDateFormat("yyyy-MM-dd 23:59:59");
+		String beginDate = "";
+		String endDate = "";
+
+		String sql_date = "select BEGIN_DATE,END_DATE FROM BO_EU_START";
+		Map<String, Object> map_date = DBSql.getMap(sql_date, new Object[] {});
+		if (map_date != null) {
+			// 手工执行
+			beginDate = (String) map_date.get("BEGIN_DATE");
+			endDate = (String) map_date.get("END_DATE");
+		} else {
+			// 系统定时执行
+			Calendar calendar = Calendar.getInstance();
+			calendar.add(Calendar.DATE, -1); // 得到前一天
+			Date dateTmp = calendar.getTime();
+			SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+			beginDate = df.format(dateTmp);
+
+			Calendar nowDate = Calendar.getInstance();
+			Date nDate = nowDate.getTime(); // 当天日期
+			endDate = df2.format(nDate);
+		}
+		// 同步供应商数据
+		getGysData(beginDate, endDate);
+		// 同步客户数据
+		getCustData(beginDate, endDate);
+	}
+
+	/**
+	 * 从NCC系统读取供应商信息
+	 *
+	 * @author 张志东
+	 * @param beginDate
+	 * @param endDate
+	 */
+	private void getGysData(String beginDate, String endDate) {
+		String strSql = "SELECT DISTINCT s.taxpayerid AS UNIFIED_CD,s.enablestate AS CLOSED,s.name AS GYSNM,ba.accnum AS GYSACCTNO,bk.name AS KHHNM,s.supprop AS SUPPROP"
+				+ " FROM bd_supplier s"
+				+ " LEFT JOIN bd_custbank cb ON s.pk_supplier = cb.pk_cust AND nvl( cb.dr, 0 ) = 0 AND cb.accclass = 3"
+				+ " LEFT JOIN bd_bankaccsub sub ON sub.pk_bankaccsub = cb.pk_bankaccsub"
+				+ " LEFT JOIN bd_bankaccbas ba ON ba.pk_bankaccbas = sub.pk_bankaccbas AND cb.pk_bankaccbas = ba.pk_bankaccbas"
+				+ " LEFT JOIN bd_bankdoc bk ON bk.pk_bankdoc = ba.pk_bankdoc" + " WHERE nvl( s.dr, 0 ) = 0" + " AND (("
+				+ " TO_DATE(s.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(s.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
+				+ " TO_DATE(s.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(s.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')" 
+				+ " ) OR ("
+				+ " TO_DATE(ba.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(ba.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(ba.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(ba.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(bk.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bk.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(bk.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bk.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ))";
+		// NC系统数据库服务
+		RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+		List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[] {});
+		// 内部法人单位
+		String strNbfrSql = "select DEPARTMENTNAME from BO_TJ_TJFRDW_DA";
+		List<RowMap> lsNbfr = DBSql.getMaps(strNbfrSql, new Object[] {});
+		String strNbfrData = "";
+		if (lsData.size() > 0) {
+			String strVd = SDK.getRuleAPI().executeAtScript("@datetime");
+			for (RowMap rmNbfr : lsNbfr) {
+				strNbfrData = strNbfrData + rmNbfr.getString("DEPARTMENTNAME");
+				strNbfrData = strNbfrData + ",";
+			}
+			String strUnfiedCd = "";
+			for (RowMap rmData : lsData) {
+				if (null != rmData.get("UNIFIED_CD")) {
+					strUnfiedCd = rmData.get("UNIFIED_CD").toString();
+				} else {
+					LogAPI.getLogger(rmData.get("GYSNM") + "的统一码为空！");
+				}
+				String strGysNm = "";
+				if (null != rmData.get("GYSNM")) {
+					strGysNm = rmData.getString("GYSNM");
+				}
+				BO boDaata = new BO();
+				if (strNbfrData.indexOf(strGysNm) == -1) {
+					boDaata.set("UNIFIED_CD", rmData.get("UNIFIED_CD")); // 统一编码
+					boDaata.set("VERSION_DATE", strVd); // 版本日期
+					// 是否注销
+					if ("2".equals(rmData.getString("CLOSED"))) {
+						boDaata.set("CLOSED", "0");
+					} else {
+						boDaata.set("CLOSED", "1");
+					}
+					boDaata.set("GYSNM", rmData.get("GYSNM")); // 供应商
+					boDaata.set("GYSACCTNO", rmData.get("GYSACCTNO")); // 银行账号
+					boDaata.set("KHHNM", rmData.get("KHHNM")); // 开户行名称
+					boDaata.set("SUPPROP", rmData.get("SUPPROP")); // 供应商类型
+					BO boQueryData = new BO();
+					if (null == rmData.get("GYSACCTNO")) {
+						boQueryData = SDK.getBOAPI().query("BO_TJ_GYS_DA").addQuery("UNIFIED_CD=", strUnfiedCd)
+								.detail();
+					} else {
+						boQueryData = SDK.getBOAPI().query("BO_TJ_GYS_DA").addQuery("UNIFIED_CD=", strUnfiedCd)
+								.addQuery("GYSACCTNO=", rmData.get("GYSACCTNO")).detail();
+					}
+
+					if (boQueryData == null) {
+						SDK.getBOAPI().createDataBO("BO_TJ_GYS_DA", boDaata, null);
+					} else {
+						boDaata.setId(boQueryData.getId());
+						SDK.getBOAPI().update("BO_TJ_GYS_DA", boDaata);
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * 从NCC系统读取客户信息
+	 *
+	 * @author 张志东
+	 * @param beginDate
+	 * @param endDate
+	 */
+	private void getCustData(String beginDate, String endDate) {
+		String strSql = "SELECT DISTINCT c.taxpayerid AS UNIFIED_CD,c.name AS CUSTNM,c.enablestate AS CLOSED,bas.accnum AS CUSTACCTNO,k.name AS KHHNM,c.custprop AS CUSTPROP"
+				+ " FROM bd_customer c" + " LEFT JOIN bd_custbank cb ON cb.pk_cust = c.pk_customer"
+				+ " LEFT JOIN bd_bankaccbas bas ON bas.pk_bankaccbas = cb.pk_bankaccbas AND bas.accclass = 1"
+				+ " LEFT JOIN bd_bankaccsub sub ON sub.pk_bankaccbas = bas.pk_bankaccbas AND sub.pk_bankaccbas = cb.pk_bankaccbas AND sub.pk_bankaccsub = cb.pk_bankaccsub"
+				+ " LEFT JOIN bd_bankdoc k ON bas.pk_bankdoc = k.pk_bankdoc" + " WHERE nvl( c.dr, 0 ) = 0" + " AND (("
+				+ " TO_DATE(c.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(c.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
+				+ " TO_DATE(c.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(c.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')" 
+				+ " ) OR ("
+				+ " TO_DATE(bas.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bas.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(bas.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bas.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(k.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(k.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ) OR ("
+				+ " TO_DATE(k.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
+				+ "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(k.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
+				+ endDate + "','yyyy/mm/dd hh24:mi:ss')"
+				+ " ))";
+
+		// NC系统数据库服务
+		RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+		List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[] {});
+		// 内部法人单位
+		String strNbfrSql = "select DISTINCT DEPARTMENTNAME from BO_TJ_TJFRDW_DA";
+		List<RowMap> lsNbfr = DBSql.getMaps(strNbfrSql, new Object[] {});
+		String strNbfrData = "";
+		if (lsData.size() > 0) {
+			String strVd = SDK.getRuleAPI().executeAtScript("@datetime");
+			for (RowMap rmNbfr : lsNbfr) {
+				strNbfrData = strNbfrData + rmNbfr.getString("DEPARTMENTNAME");
+				strNbfrData = strNbfrData + ",";
+			}
+			String strUnfiedCd = "";
+			for (RowMap rmData : lsData) {
+				if (null != rmData.get("UNIFIED_CD")) {
+					strUnfiedCd = rmData.get("UNIFIED_CD").toString();
+				} else {
+					LogAPI.getLogger(rmData.get("CUSTNM") + "的统一码为空！");
+				}
+
+				String strCustsNm = "";
+				if (null != rmData.get("CUSTNM")) {
+					strCustsNm = rmData.getString("CUSTNM");
+				}
+				BO boDaata = new BO();
+				if (strNbfrData.indexOf(strCustsNm) == -1) {
+					boDaata.set("UNIFIED_CD", rmData.get("UNIFIED_CD")); // 统一编码
+					boDaata.set("VERSION_DATE", strVd); // 版本日期
+					// 是否注销
+					if ("2".equals(rmData.getString("CLOSED"))) {
+						boDaata.set("CLOSED", "0");
+					} else {
+						boDaata.set("CLOSED", "1");
+					}
+					boDaata.set("CUSTNM", rmData.get("CUSTNM")); // 客户
+					boDaata.set("CUSTACCTNO", rmData.get("CUSTACCTNO")); // 银行账号
+					boDaata.set("KHHNM", rmData.get("KHHNM")); // 开户行名称
+					boDaata.set("CUSTPROP", rmData.get("CUSTPROP")); // 客户类型
+					BO boQueryData = new BO();
+					if (null == rmData.get("CUSTACCTNO")) {
+						boQueryData = SDK.getBOAPI().query("BO_TJ_CUST_DA").addQuery("UNIFIED_CD=", strUnfiedCd)
+								.detail();
+					} else {
+						boQueryData = SDK.getBOAPI().query("BO_TJ_CUST_DA").addQuery("UNIFIED_CD=", strUnfiedCd)
+								.addQuery("CUSTACCTNO=", rmData.get("CUSTACCTNO")).detail();
+					}
+
+					if (boQueryData == null) {
+						SDK.getBOAPI().createDataBO("BO_TJ_CUST_DA", boDaata, null);
+					} else {
+						boDaata.setId(boQueryData.getId());
+						SDK.getBOAPI().update("BO_TJ_CUST_DA", boDaata);
+					}
+				}
+			}
+		}
+	}
+}

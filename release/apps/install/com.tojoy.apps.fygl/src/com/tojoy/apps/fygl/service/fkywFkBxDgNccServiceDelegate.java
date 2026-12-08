@@ -1,0 +1,309 @@
+package com.tojoy.apps.fygl.service;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import com.actionsoft.bpms.bo.engine.BO;
+import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
+import com.actionsoft.bpms.bpmn.engine.servicetask.ServiceDelegate;
+import com.actionsoft.bpms.commons.database.RowMap;
+import com.actionsoft.bpms.commons.formfile.model.delegate.FormFile;
+import com.actionsoft.bpms.server.fs.DCContext;
+import com.actionsoft.bpms.util.DBSql;
+import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.LogAPI;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONObject;
+import com.tojoy.apps.fygl.Const.fyglConst;
+
+import net.sf.json.JSONArray;
+import okhttp3.MediaType;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.RequestBody;
+import okhttp3.Response;
+
+public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
+	@Override
+	public String getDescription() {
+		return "付款与报销单审批通过后，将单据数据同步到NCC";
+	}
+
+	@Override
+	public String getProvider() {
+		return "张志东";
+	}
+
+	@Override
+	public String getVersion() {
+		return "1.0";
+	}
+
+	@Override
+	public boolean execute(ProcessExecutionContext ctx) throws Exception {
+		JSONObject joFkbxMData = new JSONObject();
+		BO boFkbxM = ctx.getBO("BO_TJ_YC_FKBX_M");
+		joFkbxMData.put("zfdw", boFkbxM.get("FKDW_PK")); // 应付组织（组织机构码）
+		joFkbxMData.put("sfzh", ""); // 员工身份证号
+		joFkbxMData.put("psncode", ""); // 员工编码
+		joFkbxMData.put("psnname", ""); // 员工姓名
+		joFkbxMData.put("psn_acc", ""); // 员工银行账号
+		joFkbxMData.put("supplier", boFkbxM.get("SKDW_PK")); // 供应商（纳税人识别号）
+		joFkbxMData.put("sup_acc", boFkbxM.get("SKDWZH")); // 供应商银行账号
+		joFkbxMData.put("djrq", boFkbxM.get("CREATEDATE")); // BPM单据日期
+		joFkbxMData.put("djbh", boFkbxM.get("DJBH")); // BPM单据编号
+		joFkbxMData.put("jsfs", boFkbxM.get("JSFS")); // 结算方式 （名称）
+		joFkbxMData.put("dept", boFkbxM.get("HSBM_PK")); // 核算部门 （编码）
+		joFkbxMData.put("sy", boFkbxM.get("FKSY")); // 事由
+		joFkbxMData.put("htcode", boFkbxM.get("HTDH")); // 合同编号
+		joFkbxMData.put("htmoney", boFkbxM.get("HTJE")); // 合同金额
+		String strJbr = boFkbxM.getString("JBR");
+		String strUserSql = "select USERNO,USERNAME from ORGUSER where USERID='" + strJbr + "'";
+		RowMap rmUser = DBSql.getMap(strUserSql, new Object[] {});
+		joFkbxMData.put("jbrcode", rmUser.getString("USERNO")); // 经办人工号
+		joFkbxMData.put("jbrname", rmUser.getString("USERNAME")); // 经办人姓名
+		joFkbxMData.put("fktype", boFkbxM.get("FKTYPE")); // 付款业务类型
+		joFkbxMData.put("yftype", boFkbxM.get("YFTYPE")); // 应付业务类型
+		//@getReviewerByFrdw(5,@form(BO_TJ_YC_FKBX_M,FKDW_PK))
+        joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getReviewerByFrdw(5,"+boFkbxM.get("FKDW_PK")+")")); // 出纳审批人
+        joFkbxMData.put("cnspsj", boFkbxM.get("UPDATEDATE")); // 出纳审批时间
+        joFkbxMData.put("fkyhzh", boFkbxM.get("FKDWZH")); // 付款账户
+        joFkbxMData.put("ywx", boFkbxM.get("YWX")); // 业务线
+        joFkbxMData.put("jbrbm", boFkbxM.get("JBRBM")); // 经办人部门全路径
+//        
+//        String fkjt=DBSql.getString(" SELECT  DEPARTMENTNAME  from   ORGDEPARTMENT  where  ID='"+boFkbxM.get("SSJT")+"'");
+//        joFkbxMData.put("fkjt",boFkbxM.get("FKJT")); // 付款集团
+        
+        String fkjt=DBSql.getString(" SELECT  DEPARTMENTNAME  from   ORGDEPARTMENT  where  ID=( SELECT  SSJT  from   BO_EU_YWXWH  where  YWX='"+boFkbxM.get("YWX")+"')");
+        joFkbxMData.put("fkjt",fkjt); // 付款集团
+        joFkbxMData.put("hsbm", boFkbxM.get("HSBM")); // 核算部门
+        joFkbxMData.put("hsbm_pk", boFkbxM.get("HSBM_PK")); // 核算部门PK
+        
+		// 付款信息
+		JSONArray jaFks = new JSONArray();
+		List<BO> lsBoFksData = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
+		if (lsBoFksData.size() > 0) {
+			for (BO boFks : lsBoFksData) {
+				JSONObject joFksData = new JSONObject();
+//				joFksData.put("type", boFks.get("YWZL")); // 业务类型
+				if(boFks.getString("COST_TYPE_PK")==null||boFks.getString("COST_TYPE_PK").isEmpty()){
+			    joFksData.put("fylx", boFks.get("YWZL")); // 业务类型	
+				}else{
+				joFksData.put("fylx", boFks.get("COST_TYPE_PK")); // 费用类型
+				}
+				String strXjlmxxm = "";
+				if (boFks.get("XJLMXXM_PK") != null) {
+					String[] arrXjlmxxm = boFks.getString("XJLMXXM_PK").split("\\|");
+					for (String strTmp1 : arrXjlmxxm) {
+						strXjlmxxm = strTmp1;
+					}
+				}
+				joFksData.put("xjllxm", strXjlmxxm); // 现金流量项目（def1）
+
+				String strXmmc = "";
+				if (boFks.get("XMMC_PK") != null) {
+					String[] arrXmmc = boFks.getString("XMMC_PK").split("\\|");
+					for (String strTmp2 : arrXmmc) {
+						strXmmc = strTmp2;
+					}
+				}
+				joFksData.put("xmmc", strXmmc); // 项目名称（def1）
+
+				joFksData.put("yt", boFks.get("FKYT_PK")); // 用途
+				joFksData.put("ytname", boFks.get("FKYT")); // 用途
+				joFksData.put("money", boFks.get("FKMXJE")); // 金额
+				joFksData.put("billbid", boFks.getId()); // BPM子表主键
+				jaFks.add(joFksData);
+			}
+		}
+
+		// 报销冲账
+		JSONArray jaBxs = new JSONArray();
+		List<BO> lsBoBxsData = ctx.getBOQuery("BO_TJ_YC_BX_S").list();
+		if (lsBoBxsData.size() > 0) {
+			for (BO boBxs : lsBoBxsData) {
+				JSONObject joBxsData = new JSONObject();
+//				joBxsData.put("type", boBxs.get("YWZL")); // 业务类型
+
+				String strZclrmx = "";
+				if (boBxs.get("FZLRMXXM_PK") != null) {
+					String[] arrZclrmx = boBxs.getString("FZLRMXXM_PK").split("\\|");
+					for (String strTmp1 : arrZclrmx) {
+						strZclrmx = strTmp1;
+					}
+				}
+				joBxsData.put("zclrmx", strZclrmx); // 资产负债利润明细项目（def1）
+				joBxsData.put("fylx", boBxs.get("COST_TYPE_PK")); // 费用类型
+
+				String strXmmc = "";
+				if (boBxs.get("XMMC_PK") != null) {
+					String[] arrXmmc = boBxs.getString("XMMC_PK").split("\\|");
+					for (String strTmp2 : arrXmmc) {
+						strXmmc = strTmp2;
+					}
+				}
+				joBxsData.put("xmmc", strXmmc); // 项目名称（def1）
+				joBxsData.put("dept", boBxs.get("ACCOUNT_DEPARTMENT_PK")); // 核算部门
+				// 员工往来
+				if ("员工往来".equals(boBxs.getString("FZLRMXXM"))) {
+					List<BO> lsBoYgwlData = ctx.getBOQuery("BO_TJ_YGWLMX").list();
+					if (lsBoYgwlData.size() > 0) {
+						for (BO boYgwl : lsBoYgwlData) {
+							joBxsData.put("sfzh", boYgwl.get("SFZCD")); // 员工身份证号
+							joBxsData.put("ygcode", boYgwl.get("YGBH")); // 员工工号
+							joBxsData.put("ygname", boYgwl.get("YGXM")); // 员工姓名
+							joBxsData.put("money", boYgwl.get("MXJE")); // 往来明细金额
+							joBxsData.put("billbid", boYgwl.getId()); // BPM子表主键
+							jaBxs.add(joBxsData);
+						}
+					}
+				} else {
+					joBxsData.put("money", boBxs.get("BXMXJE")); // 金额
+					joBxsData.put("billbid", boBxs.getId()); // BPM子表主键
+					jaBxs.add(joBxsData);
+				}
+			}
+		}
+
+		// 附件
+		JSONArray jaFjs = new JSONArray();
+		List<BO> lsBoFjData = ctx.getBOQuery("BO_TJ_YC_FKBX_F").list();
+		if (lsBoFjData.size() > 0) {
+			for (BO boFj : lsBoFjData) {
+				JSONObject joFjData = new JSONObject();
+				joFjData.put("filename", boFj.get("FJM")); // 附件名称
+				// 附件url
+				List<FormFile> lsFiles = SDK.getBOAPI().getFiles(boFj.getId(), "FJM");
+				FormFile ffFile = lsFiles.get(0);
+				DCContext dccFile = SDK.getBOAPI().getFileDCContext(ffFile);
+				joFjData.put("fileurl", "单据_"+dccFile.getDownloadURL().substring(1));
+				jaFjs.add(joFjData);
+				 System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_BO_TJ_YC_FKBX_F_filename:"+boFj.get("FJM"));
+				 System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_BO_TJ_YC_FKBX_F_fileurl:"+dccFile.getDownloadURL().substring(1));
+			}
+		}
+        
+//		 jaFjs = new JSONArray();
+		 lsBoFjData = ctx.getBOQuery("BO_TJ_YC_FKBX_M").list();
+		if (lsBoFjData.size() > 0) {
+			for (BO boFj : lsBoFjData) {
+				if(!boFj.getString("ATTACHMENT_NAME").isEmpty()){
+				JSONObject joFjData = new JSONObject();
+				
+			
+				
+				
+				 String delimiter = boFj.getString("ATTACHMENT_NAME");
+				 
+				 System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_ATTACHMENT_NAME:"+delimiter);
+				   if(delimiter.indexOf("@@@@")!=-1){
+			 
+			        String[] parts = delimiter.split("@@@@");
+			        int i=0;
+			        for (String part : parts) {
+			        	// 附件url
+			        	List<FormFile> lsFiles = SDK.getBOAPI().getFiles(boFj.getId(), "ATTACHMENT_NAME");
+			        	FormFile ffFile = lsFiles.get(i);              
+			        	DCContext dccFile = SDK.getBOAPI().getFileDCContext(ffFile);
+			            System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_filename:"+part);
+			            System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_fileurl:"+dccFile.getDownloadURL().toString());
+			            System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_ffFile:"+ffFile.toString());
+			        
+						joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+						joFjData.put("filename", part); // 附件名称
+						jaFjs.add(joFjData);
+						i++;
+			        }
+				   }else{ 
+			    List<FormFile> lsFiles = SDK.getBOAPI().getFiles(boFj.getId(), "ATTACHMENT_NAME");	   
+				FormFile ffFile = lsFiles.get(0);
+				joFjData.put("filename", boFj.get("ATTACHMENT_NAME")); // 附件名称
+				DCContext dccFile = SDK.getBOAPI().getFileDCContext(ffFile);
+				joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+				jaFjs.add(joFjData);
+				   }
+				}
+			}
+		}
+		
+		// 合同附件
+		String strLsHtfjSql = "select ID,CONTRACTNO,HTSMJ from BO_EU_HT_MAIN where CONTRACTNO='" + boFkbxM.get("HTDH")
+				+ "' and HTSMJ is not null";
+		List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[] {});
+		if (lsLsHtfj.size() > 0) {
+			for (RowMap rmLsHtfj : lsLsHtfj) {
+				JSONObject joLsHtfj = new JSONObject();
+				joLsHtfj.put("filename", rmLsHtfj.get("HTSMJ")); // 附件名称
+				// 附件url
+				List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "HTSMJ");
+				FormFile ffLsHtFile = lsLsHtFiles.get(0);
+				DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
+				joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
+				jaFjs.add(joLsHtfj);
+			}
+		}
+
+		String strHtfjSql = "select ID,CON_NO,ARCHIVES_FILE from BO_TJ_HTSQJL where (MA_CON_NO='" + boFkbxM.get("HTDH")
+				+ "' or CON_NO='" + boFkbxM.get("HTDH") + "'" + ") and ARCHIVES_FILE is not null";
+		List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql, new Object[] {});
+		if (lsHtfj.size() > 0) {
+			for (RowMap rmHtfj : lsHtfj) {
+				JSONObject joHtfj = new JSONObject();
+				joHtfj.put("filename", rmHtfj.get("ARCHIVES_FILE")); // 附件名称
+				// 附件url
+				List<FormFile> lsHtFiles = SDK.getBOAPI().getFiles(rmHtfj.getString("ID"), "ARCHIVES_FILE");
+				FormFile ffHtFile = lsHtFiles.get(0);
+				DCContext dccHtFile = SDK.getBOAPI().getFileDCContext(ffHtFile);
+				joHtfj.put("fileurl", dccHtFile.getDownloadURL().substring(1));
+				jaFjs.add(joHtfj);
+			}
+		}
+
+		joFkbxMData.put("fkbodys", jaFks); // 付款明细信息
+		joFkbxMData.put("yfbodys", jaBxs); // 应付明细信息
+		joFkbxMData.put("annexs", jaFjs); // 附件信息
+        System.out.println("com.tojoy.apps.fygl.service.fkywFkBxDgNccServiceDelegate_annexs:"+jaFjs.toString());
+
+		JSONObject joParaData = new JSONObject();
+		joParaData.put("data", joFkbxMData);
+		joParaData.put("billtype", "yf");
+		// 调用NCC单据同步接口
+		String strCode = syncSqdData(joParaData.toString());
+		if ("0".equals(strCode)) {
+			return true;
+		} else {
+			throw new Exception(strCode);
+		}
+	}
+
+	/**
+	 * NCC单据同步接口
+	 *
+	 * @author 张志东
+	 * @param strRequestData
+	 * @return
+	 * @throws IOException
+	 */
+	private String syncSqdData(String strRequestData) throws IOException {
+		//System.out.println("SyncAbstractServlet入参" + strRequestData);
+		OkHttpClient client = new OkHttpClient().newBuilder()
+				.connectTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
+				.writeTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
+				.readTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS).build();
+		MediaType mediaType = MediaType.parse("aplication/x-www-form-urlencoded");
+		RequestBody body = RequestBody.create(mediaType, strRequestData);
+		Request request = new Request.Builder().url(fyglConst.NCC_FYSQ_SJTB_URL).method("POST", body)
+				.addHeader("Content-Type", "application/x-www-form-urlencoded").build();
+		Response response = client.newCall(request).execute();
+		String jsonData = response.body().string();
+		JSONObject jsoUserData = JSON.parseObject(jsonData);
+		//System.out.println("SyncAbstractServlet返回" + jsoUserData);
+		String code = jsoUserData.getString("success"); // 返回状态码
+		if (!"0".equals(code)) {
+			LogAPI.getLogger(this.getClass()).error("SyncAbstractServlet调用异常" + jsoUserData.getString("message"));
+			code = jsoUserData.getString("message");
+		}
+		return code;
+	}
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--AWS 字典描述文件,适用于6.0以上版本 \n-->
+<dictionary>
+  <id>c48d75f4-f598-48c6-991b-8340b2781fab</id>
+  <!--dataSourceConfig-->
+  <!--targetSourceConfig-->
+  <!--App分类-->
+  <categoryName>基础数据</categoryName>
+  <!--字典显示的标题-->
+  <title>预算与资金科目_现金支出</title>
+  <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
+  <data><![CDATA[select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where SFQY='1' and (XL_LV2_PK like 'LC%'OR XL_LV2_PK like 'SZ%') order by XL_LV2_PK]]></data>
+  <!--每页显示行数-->
+  <page>100</page>
+  <!--是否换行显示-->
+  <wordWrap>false</wordWrap>
+  <!--插入前保存表单-->
+  <saveForm>false</saveForm>
+  <!--插入前非空校验-->
+  <checkNotNull>false</checkNotNull>
+  <!--插入后非空提示-->
+  <aftersaveAlert>false</aftersaveAlert>
+  <!--数据字典多选时是否显示已选中项-->
+  <showChoose>false</showChoose>
+  <!--字典模型是否受管-->
+  <managed>false</managed>
+  <configParam><![CDATA[{}]]></configParam>
+  <!--管理员-->
+  <administrator>admin</administrator>
+  <!--创建人-->
+  <createUser>admin</createUser>
+  <!--参与显示的字段定义-->
+  <field>
+    <!--字段名称-->
+    <name>XL_LV2_NM</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>YSZJKM</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>预算科目</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>XL_LV2_PK</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>未指定</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>预算科目编码</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>HTZF</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>合同支付</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>true</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <!--连接数据源-->
+  <dataAdapter class="com.actionsoft.bpms.commons.dictionary.core.datasource.local.AWSDBData"/>
+</dictionary>
+<!--AWS 字典描述UUID-->

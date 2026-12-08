@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+	<head>
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<title>收款台账明细</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+		<meta name="renderer" content="webkit">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+var userZoneOffset = 8.0;
+var isSaaSModel = false;
+var isYijingCloud = false;
+var isDingDingDaRuntime = false;
+var isAppStoreService = true;
+var isHighSecurity = false;
+var isDingDingAdmin = false;
+</script>
+		[#AWSImport]
+		[#AWSUIImport]
+		<link rel='stylesheet' id='schemeCss' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+	
+<link type='text/css' rel='stylesheet' id='themeCss' href='../apps/_bpm.platform/css/theme/theme.css' name='themeCss'/>
+</head>
+	<body>
+<form id="frmMain" name="frmMain" method="post">
+<div id="aws-form-container" class="aws-form-ux-container" border="0">
+<table id="aws-form-maintable" class="awsui-ux aws-form-ux-maintable" style="table-layout: auto;" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr id="aws-form-titlebg" class="aws-form-ux-titlebg">
+<td id="aws-form-title" class="aws-form-ux-header">收款台账明细</td>
+</tr>
+<tr class="aws-form-ux-formcontent" id="aws-form-formcontent">
+<td>
+<table id="table_container" class="awsui-ux table-striped" style="padding: 0px;" width="100%" cellspacing="3" cellpadding="0"><colgroup><col class="awsui-ux-title" /><col style="width: 33.0%;" /><col class="awsui-ux-title" /><col style="width: 33.0%;" /><col class="awsui-ux-title" /><col style="width: 33.0%;" /></colgroup>
+<tbody>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="DATA_SRC">数据来源</label></td>
+<td class="aws-form-ux-content">[#DATA_SRC]</td>
+<td class="awsui-ux-title"><label for="BB_DATE" class="aws-form-ux-label">创建日期</label></td>
+<td class="aws-form-ux-content">[#BB_DATE]</td>
+<td class="awsui-ux-title"><label for="DKDWLB" class="aws-form-ux-label">到款单位类别</label></td>
+<td class="aws-form-ux-content">[#DKDWLB]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="DKBH">对款编号</label></td>
+<td class="aws-form-ux-content">[#DKBH]</td>
+<td class="awsui-ux-title"><label for="SB_DATE" class="aws-form-ux-label">上报日期</label></td>
+<td class="aws-form-ux-content">[#SB_DATE]</td>
+<td class="awsui-ux-title"><label for="DZ_YEAR" class="aws-form-ux-label">到帐年份</label></td>
+<td class="aws-form-ux-content">[#DZ_YEAR]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="DZ_DATE">到帐日期</label></td>
+<td class="aws-form-ux-content">[#DZ_DATE]</td>
+<td class="awsui-ux-title"><label for="HKFS" class="aws-form-ux-label">汇款方式</label></td>
+<td class="aws-form-ux-content">[#HKFS]</td>
+<td class="awsui-ux-title"><label for="HKZH" class="aws-form-ux-label">汇款账号</label></td>
+<td class="aws-form-ux-content">[#HKZH]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="KD_TK_JE">到(退)款金额</label></td>
+<td class="aws-form-ux-content">[#KD_TK_JE]</td>
+<td class="awsui-ux-title"><label for="YTK_DATE" class="aws-form-ux-label">预退款时间</label></td>
+<td class="aws-form-ux-content">[#YTK_DATE]</td>
+<td class="awsui-ux-title"><label for="SJTK_DATE" class="aws-form-ux-label">实际退款时间</label></td>
+<td class="aws-form-ux-content">[#SJTK_DATE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="ZZDKJE">最终到款金额</label></td>
+<td class="aws-form-ux-content">[#ZZDKJE]</td>
+<td class="awsui-ux-title"><label for="DK_DATE" class="aws-form-ux-label">认款日期</label></td>
+<td class="aws-form-ux-content">[#DK_DATE]</td>
+<td class="awsui-ux-title"><label for="KHID" class="aws-form-ux-label">客户ID</label></td>
+<td class="aws-form-ux-content">[#KHID]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="XMNM_LV1">项目名称（一级）</label></td>
+<td class="aws-form-ux-content">[#XMNM_LV1]</td>
+<td class="awsui-ux-title"><label for="XMNM_LV2" class="aws-form-ux-label">项目名称（二级）</label></td>
+<td class="aws-form-ux-content">[#XMNM_LV2]</td>
+<td class="awsui-ux-title"><label for="XMNM_LV3" class="aws-form-ux-label">项目名称（三级）</label></td>
+<td class="aws-form-ux-content">[#XMNM_LV3]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="KXXZ">款项性质</label></td>
+<td class="aws-form-ux-content">[#KXXZ]</td>
+<td class="awsui-ux-title"><label for="DKLB" class="aws-form-ux-label">到款类别</label></td>
+<td class="aws-form-ux-content">[#DKLB]</td>
+<td class="awsui-ux-title"><label for="QKJN_DATE" class="aws-form-ux-label">全款缴纳时间</label></td>
+<td class="aws-form-ux-content">[#QKJN_DATE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="LYQYP">联营区域（省份）</label></td>
+<td class="aws-form-ux-content">[#LYQYP]</td>
+<td class="awsui-ux-title"><label for="LYQUC" class="aws-form-ux-label">联营区域（地市）</label></td>
+<td class="aws-form-ux-content">[#LYQUC]</td>
+<td class="awsui-ux-title"><label for="LYQUA" class="aws-form-ux-label">联营区域（区县）</label></td>
+<td class="aws-form-ux-content">[#LYQUA]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="LJQJS_DATE">冷静期结束时间</label></td>
+<td class="aws-form-ux-content">[#LJQJS_DATE]</td>
+<td class="awsui-ux-title"><label for="XMJSBL" class="aws-form-ux-label">项目结算比例</label></td>
+<td class="aws-form-ux-content">[#XMJSBL]</td>
+<td class="awsui-ux-title"><label for="YJSJE" class="aws-form-ux-label">应结算金额</label></td>
+<td class="aws-form-ux-content">[#YJSJE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="HTBH">合同编号</label></td>
+<td class="aws-form-ux-content">[#HTBH]</td>
+<td class="awsui-ux-title"><label for="DDBH" class="aws-form-ux-label">订单编号</label></td>
+<td class="aws-form-ux-content">[#DDBH]</td>
+<td class="awsui-ux-title"><label for="HX_XMNM_LV1" class="aws-form-ux-label">项目名称一级（收款单回写）</label></td>
+<td class="aws-form-ux-content">[#HX_XMNM_LV1]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label class="aws-form-ux-label" for="HX_XMNM_LV2">项目名称二级（收款单回写）</label></td>
+<td class="aws-form-ux-content">[#HX_XMNM_LV2]</td>
+<td class="awsui-ux-title"><label for="HX_XMNM_LV3" class="aws-form-ux-label">项目名称三级（收款单回写）</label></td>
+<td class="aws-form-ux-content">[#HX_XMNM_LV3]</td>
+<td class="awsui-ux-title"></td>
+<td class="aws-form-ux-content"></td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="XMMC" class="aws-form-ux-label">项目名称</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#XMMC]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="DZDW" class="aws-form-ux-label">到帐单位</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#DZDW]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="HKKHNM" class="aws-form-ux-label">汇款人名称</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#HKKHNM]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="KHNM" class="aws-form-ux-label">客户姓名</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#KHNM]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="WKBH" class="aws-form-ux-label">尾款对应的定金对款编号</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#WKBH]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="SSQY" class="aws-form-ux-label">所属区域</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#SSQY]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSJT" class="aws-form-ux-label">员工所属集团</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSJT]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSSYB" class="aws-form-ux-label">所属事业部</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSSYB]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSGS" class="aws-form-ux-label">所属公司</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSGS]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSZJLTD" class="aws-form-ux-label">所属总经理团队</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSZJLTD]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSZJTD" class="aws-form-ux-label">所属总监团队</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSZJTD]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="YGSSJLTD" class="aws-form-ux-label">所属经理团队</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#YGSSJLTD]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="CYZXM" class="aws-form-ux-label">服秘姓名</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#CYZXM]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label for="CYZGZDW" class="aws-form-ux-label">发工资单位</label></td>
+<td colspan="5" class="aws-form-ux-content colspan_3">[#CYZGZDW]</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr class="aws-form-bottom">
+<td class="aws-form-ux-actionsoft">[#Actionsoft]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</form>
+</body>
+</html>

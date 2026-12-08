@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dictionary>
+    <id>8d0dda45-6070-4da2-bd50-166af1d7a70d</id>
+    <createUser>admin</createUser>
+    <createTime>2026-05-15 11:04:52</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2026-05-15 11:04:52</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrLo2XsKemKs5Ydt0uV+dTPiwLJKjskIzwDBBJWoch3v9zj9FmqRakcHYgHw9//TOy</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <categoryName>业务线提报</categoryName>
+    <title>预算与资金科目现金支出</title>
+    <data>select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where (SFQY='1'or SFQY='2' ) and (XL_LV2_PK like 'LC%'OR XL_LV2_PK like 'SZ%') and XL_LV2_NM&lt;&gt;'品牌和营销费用'  order by XL_LV2_PK</data>
+    <sql>select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where (SFQY='1'or SFQY='2' ) and (XL_LV2_PK like 'LC%'OR XL_LV2_PK like 'SZ%') and XL_LV2_NM&lt;&gt;'品牌和营销费用'  order by XL_LV2_PK</sql>
+    <page>100</page>
+    <line>100</line>
+    <wordWrap>false</wordWrap>
+    <saveForm>false</saveForm>
+    <checkNotNull>true</checkNotNull>
+    <aftersaveAlert>true</aftersaveAlert>
+    <showChoose>false</showChoose>
+    <administrator>admin</administrator>
+    <target></target>
+    <field>
+        <name>XL_LV2_NM</name>
+        <targetName>YSZJKM</targetName>
+        <nameType>文本</nameType>
+        <title>预算和资金科目</title>
+        <width>169</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>预算和资金科目</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>XL_LV2_PK</name>
+        <targetName>未指定</targetName>
+        <nameType>文本</nameType>
+        <title>预算科目编码</title>
+        <width>223</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle></targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <configParam>{}</configParam>
+    <insert-after-javascript></insert-after-javascript>
+    <insert-before-javascript></insert-before-javascript>
+    <loadAfter></loadAfter>
+    <allowPage>true</allowPage>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where (SFQY='1'or SFQY='2' ) and (XL_LV2_PK like 'LC%'OR XL_LV2_PK like 'SZ%') and XL_LV2_NM&lt;&gt;'品牌和营销费用'  order by XL_LV2_PK"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"7f5f32d9-f772-484d-bf37-d0ba5700a16a","appId":"com.awspaas.user.apps.fundingplan","name":" 资金现金支出","id":"c213099b-6689-4764-9482-712b02ea7a14","categoryName":"资金计划"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
+    <designVersion>2</designVersion>
+    <targetInfo>{}</targetInfo>
+    <defaultSelectData>true</defaultSelectData>
+</dictionary>

@@ -1,0 +1,9 @@
+package com.awspaas.user.apps.tjhtgl.Const;
+
+public class tjhtglConst {
+    public static final String TJHT_FILE_PATH = "D:/software/AWS/doccenter/com.awspaas.user.apps.tjhtgl/!form-ui-file-/";
+    public static final String TJHT_DJTX_NODES = "obj_ca070b942be00001f52d70301bde4740,obj_c9f370f6ef900001b584a614db3e1690,obj_c9f376488be000011075e24aecc0c640,obj_c9f37662db100001ec711fc31d974dc0,obj_ca0234119c800001db991700c9e41529,obj_105c0196081d4f958ccffe9a9d9262c0";
+    public static final String TJHT_YGLGY_NODES = "obj_ca7ae55fd10000014e7e1f80a430127b,obj_ca7ae7690970000145161a9c85f01810,obj_ca7ae780522000015b519760f050f890,obj_ca7ae7932a40000134801b50d976193b,obj_ca7ae7b515b00001c459d480e0bddf90,obj_ca7ae7cb5ca00001eb9867ae1f311d2f,obj_ca7ae7e64c100001bbad1ad02ad011c8";
+    public static final String TJHT_HTGD_JBR_NODES = "obj_ca7ae5693ab00001369a1bf3c27077b0,obj_ca7ae76d39a00001d3f61f3086009f40,obj_ca7ae785e8400001df291d708cfd18ea,obj_ca7ae799afb000013ff71a50c6201c71,obj_ca7ae7ba36500001e5111e50388a73b0,obj_ca7ae7d240d00001efe3319018408e20,obj_ca7ae7edbb800001b4cc14101bf0110e";
+    public static final String TJHT_HTGD_DAGL_NODES = "obj_ca7ae56c05300001a68ad6a5ef203ba0,obj_ca7ae77763d000015f19d2d09174bdb0,obj_ca7ae789d52000012cb61f47aa9017f7,obj_ca7ae79c8920000188831c62170076c0,obj_ca7ae7bcf9f00001e5151de01a601407,obj_ca7ae7d581200001c0dc1bd0bc907620,obj_ca7ae7f0641000011e7b1ec01e812600";
+}

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<boModel>
+    <id>840222d5-8059-4f74-a88f-6bc696ae3e2d</id>
+    <createUser>admin</createUser>
+    <createTime>2023-09-19 17:12:18</createTime>
+    <updateUser></updateUser>
+    <updateTime>2023-09-19 17:12:18</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr9w3xJgSYNFap3GhYR/RqGvbFhD3xzkaJPBSiQFVLZ4UscFGxO5EA9964aYm33wV5</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <title>对公业务数据视图</title>
+    <name>VIEW_EU_APMGT_DGM</name>
+    <collection>false</collection>
+    <system>false</system>
+    <deleted>false</deleted>
+    <categoryName>对公付款</categoryName>
+    <administrator>admin</administrator>
+    <entityType>VIEW</entityType>
+    <viewType>BOVIEW</viewType>
+    <viewSql>SELECT
+	DOCUMENT_NUMBER AS DJBH,
+	OPERATOR AS JBR,
+	OPERATOR_DEPARTMENT AS JBRBM,
+	SETTLEMENT_METHOD AS JSFS,
+	CONTRACT_NUMBER AS HTDH,
+	CONTRACT_AMOUNT AS HTJE,
+	ABSTRACT AS FKSY,
+	REMARKS AS DJBZMSG,
+	PAYEE AS SKDW,
+	PAYMENT_UNIT AS FKDW,
+	PAYMENT_TYPE AS FKTYPE,
+	TOTAL_PAYMENT AS FKJEHJ,
+	REIMBURSEMENT_TYPE AS YFTYPE,
+	TOTAL_REIMBURSEMENT AS BXJEHJ,
+	PAYMENT_DATE AS ZFRQ,
+	PAYMENT_UNIT_PK AS FKDW_PK,
+	ID,
+	BINDID,
+	CREATEDATE,
+	CREATEUSER,
+	UPDATEDATE,
+	UPDATEUSER,
+	PROCESSDEFID,
+	ORGID,
+	ISEND 
+FROM
+	BO_EU_APMGT_DGM 
+WHERE
+	PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27' UNION ALL
+SELECT
+	DJBH,
+	JBR,
+	JBRBM,
+	JSFS,
+	HTDH,
+	HTJE,
+	FKSY,
+	DJBZMSG,
+	SKDW,
+	FKDW,
+	FKTYPE,
+	FKJEHJ,
+	YFTYPE,
+	BXJEHJ,
+	ZFRQ,
+	FKDW_PK,
+	ID,
+	BINDID,
+	CREATEDATE,
+	CREATEUSER,
+	UPDATEDATE,
+	UPDATEUSER,
+	PROCESSDEFID,
+	ORGID,
+	ISEND 
+FROM
+	BO_TJ_YC_FKBX_M 
+WHERE
+	PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+	OR PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
+	OR PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'</viewSql>
+    <securityLevel>0</securityLevel>
+    <target>_local</target>
+    <itemProps></itemProps>
+    <designVersion>2</designVersion>
+    <upgrade>false</upgrade>
+    <boItems/>
+    <boIndexs>
+        <boIndex>
+            <id>0a5e077e-5cb0-46a5-8250-de6666e11a23</id>
+            <name></name>
+            <type>INDEX</type>
+            <boItems>BINDID</boItems>
+            <comment></comment>
+        </boIndex>
+    </boIndexs>
+    <boRelations/>
+    <hashFields></hashFields>
+</boModel>

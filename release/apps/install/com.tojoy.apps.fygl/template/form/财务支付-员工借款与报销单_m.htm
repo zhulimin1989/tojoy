@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+	<head>
+<meta name="renderer" content="webkit">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+		<title>员工借款与报销单</title>
+		<meta http-equiv='Content-Type' content='text/html; charset=UTF-8' />
+		<meta name="viewport" content="initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width">
+<script>
+var userZoneOffset = 8.0;
+var isSaaSModel = false;
+var isYijingCloud = false;
+var isDingDingDaRuntime = false;
+var isAppStoreService = true;
+var isHighSecurity = false;
+var isDingDingAdmin = false;
+</script>
+		
+		[#AWSImport]
+		[#AWSUIImport]
+		
+		<link rel='stylesheet' id='schemeCss' href='../apps/_bpm.platform/css/colorschemes/scheme_aws.css'  name='schemeCss'/>
+	
+<link type='text/css' rel='stylesheet' id='themeCss' href='../apps/_bpm.platform/css/theme/theme_m.css' name='themeCss'/>
+</head>
+	<body>
+<form id="frmMain" name="frmMain" method="post">
+<div id="aws-form-container" class="mui-scroll-wrapper mobile-main-form" border="0"><!--class="aws-form-ux-container"-->
+<table id="aws-form-maintable" class="awsui-ux aws-form-ux-maintable" style="table-layout: auto;" align="center" border="0" cellpadding="0" cellspacing="0">
+<tbody>
+<tr id="aws-form-titlebg" class="aws-form-ux-titlebg" style="display: none;">
+<td id="aws-form-title" class="aws-form-ux-header">员工借款与报销单</td>
+</tr>
+<tr class="aws-form-ux-formcontent" id="aws-form-formcontent">
+<td>
+<table id="table_container" class="awsui-ux table-striped" style="padding: 0px;" width="100%" cellspacing="0" cellpadding="0"><colgroup> <col style="width: 31%;" /> <col style="width: 69%;" /> </colgroup>
+<tbody>
+<tr>
+<td class="awsui-ux-title"><label id="JBRLabel" for="JBR">经办人</label></td>
+<td class="aws-form-ux-content">[#JBR]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="JBRBMLabel" for="JBRBM">经办人部门</label></td>
+<td class="aws-form-ux-content">[#JBRBM]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="DJBHLabel" for="DJBH">单据编号</label></td>
+<td class="aws-form-ux-content">[#DJBH]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="JSFSLabel" for="JSFS">结算方式</label></td>
+<td class="aws-form-ux-content">[#JSFS]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="FKSYLabel" for="FKSY">摘要</label></td>
+<td class="aws-form-ux-content">[#FKSY]</td>
+</tr>
+<tr id="ca3e33ea_6d30_0001_99c0_1fe0c30a134e">
+<td class="awsui-ux-title updown" colspan="2">备注[#DJBZMSG]</td>
+</tr>
+<tr id="ca6bda82_1600_0001_3bba_125057009fe0">
+<td class="awsui-ux-title updown" colspan="2">附件[#ATTACHMENT_NAME]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="SKYGLabel" for="SKYG">收款员工</label></td>
+<td class="aws-form-ux-content">[#SKYG]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="SKYGZHLabel" for="SKYGZH">银行账号</label></td>
+<td class="aws-form-ux-content">[#SKYGZH]</td>
+</tr>
+<tr id="ca5dec89_a450_0001_2db3_1dc012ad1247">
+<td class="awsui-ux-title">银行类别</td>
+<td class="aws-form-ux-content">[#YHLB]</td>
+</tr>
+<tr id="ca5dec8d_5120_0001_ada3_10701fb015f0">
+<td class="awsui-ux-title">开户行</td>
+<td class="aws-form-ux-content">[#KHHDZ]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="FKDWLabel" for="FKDW">付款单位</label></td>
+<td class="aws-form-ux-content">[#FKDW]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="HSBMLabel" for="HSBM">核算部门</label></td>
+<td class="aws-form-ux-content">[#HSBM]</td>
+</tr>
+<tr id="ca16dda0_21f0_0001_cec9_83c49f601c98">
+<td class="awsui-ux-title"><label id="FKTYPELabel" for="FKTYPE">付款类型</label></td>
+<td class="aws-form-ux-content">[#FKTYPE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="FKJEHJLabel" for="FKJEHJ">付款金额合计</label></td>
+<td class="aws-form-ux-content">[#FKJEHJ]</td>
+</tr>
+<tr class="tr1">
+<td colspan="2" class="aws-form-ux-gridbg">[#Grid2]</td>
+</tr>
+<tr id="ca16dda2_2920_0001_444a_13b9c9ec110a">
+<td class="awsui-ux-title"><label id="YFTYPELabel" for="YFTYPE">报销类型</label></td>
+<td class="aws-form-ux-content">[#YFTYPE]</td>
+</tr>
+<tr>
+<td class="awsui-ux-title"><label id="BXJEHJLabel" for="BXJEHJ">报销金额合计</label></td>
+<td class="aws-form-ux-content">[#BXJEHJ]</td>
+</tr>
+<tr class="tr1">
+<td colspan="2" class="aws-form-ux-gridbg">[#Grid3]</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr class="aws-form-bottom">
+<td class="aws-form-ux-actionsoft">[#Actionsoft]
+<div id="hiddenArea" border="0" style="display: none;">[#SKYGSFZ][#FKDW_PK][#HSBM_PK][#SYNZT][#FKFTBUUT][#YGBH]</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</form>
+<script>
+  function onComboboxChangeEvent(boItemName, $combobox, val) {
+    if (boItemName == "JSFS") {
+	  if (val == "冲销") {
+	    uiRequiredClass("YFTYPE", true);
+	    uiRequiredClass("FKTYPE", false);
+	  } else {
+	    uiRequiredClass("YFTYPE", false);
+	    uiRequiredClass("FKTYPE", true);
+	  }
+    }
+  }
+</script>
+</body>
+</html>

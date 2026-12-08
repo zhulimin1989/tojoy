@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dictionary>
+    <id>c475e916-7e1d-48f4-aa79-5c91807dd62e</id>
+    <createUser>admin</createUser>
+    <createTime>2024-05-14 14:53:34</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2024-05-14 14:53:34</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrSiLG7kZG2aje9eDUUjNNs7oGvysSxMPB6ZfKySsAAfgCYsTJGYi+x19Vyoi38Ukd</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <categoryName>对公付款</categoryName>
+    <title>付款单位</title>
+    <data>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)</data>
+    <sql>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)</sql>
+    <page>10</page>
+    <line>10</line>
+    <wordWrap>false</wordWrap>
+    <saveForm>false</saveForm>
+    <checkNotNull>true</checkNotNull>
+    <aftersaveAlert>true</aftersaveAlert>
+    <showChoose>false</showChoose>
+    <administrator>admin</administrator>
+    <target></target>
+    <field>
+        <name>UNIFIED_CD</name>
+        <targetName>PAYMENT_UNIT_PK</targetName>
+        <nameType>文本</nameType>
+        <title>单位编码</title>
+        <width>143</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>付款单位PK</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>DEPARTMENTNAME</name>
+        <targetName>PAYMENT_UNIT</targetName>
+        <nameType>文本</nameType>
+        <title>付款单位</title>
+        <width>226</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>付款单位</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <configParam>{}</configParam>
+    <insert-after-javascript></insert-after-javascript>
+    <insert-before-javascript></insert-before-javascript>
+    <loadAfter></loadAfter>
+    <allowPage>true</allowPage>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"9c6437d9-a223-43cc-a318-c0f77c1e244b","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款主表","id":"278c1174-6409-470a-a216-e55ed9d31dfa","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
+    <designVersion>2</designVersion>
+    <targetInfo>{}</targetInfo>
+    <defaultSelectData>true</defaultSelectData>
+</dictionary>

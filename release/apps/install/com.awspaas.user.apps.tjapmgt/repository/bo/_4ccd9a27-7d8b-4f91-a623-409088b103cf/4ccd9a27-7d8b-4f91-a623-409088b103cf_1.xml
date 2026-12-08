@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<boModel>
+    <id>4ccd9a27-7d8b-4f91-a623-409088b103cf</id>
+    <createUser>admin</createUser>
+    <createTime>2024-05-11 10:54:48</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2024-08-07 11:20:56</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrsIxCGYkBZ+kj59F9z5QhgH0GR/uIjUZDB+AgBvhex7xyF0mpAIlT6px2Fyvsyn4H</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <title>对公业务查询明细</title>
+    <name>VIEW_EU_DGYWMX</name>
+    <collection>false</collection>
+    <system>false</system>
+    <deleted>false</deleted>
+    <categoryName>对公付款</categoryName>
+    <administrator>admin</administrator>
+    <entityType>VIEW</entityType>
+    <viewType>BOVIEW</viewType>
+    <viewSql>SELECT
+	m.DOCUMENT_NUMBER AS DJBH,
+	m.OPERATOR AS JBR,
+	m.OPERATOR_DEPARTMENT AS JBRBM,
+	m.SETTLEMENT_METHOD AS JSFS,
+	m.CONTRACT_NUMBER AS HTDH,
+	m.CONTRACT_AMOUNT AS HTJE,
+	m.ABSTRACT AS FKSY,
+	m.REMARKS AS DJBZMSG,
+	m.PAYEE AS SKDW,
+	m.COLLECTION_ACCOUNT as SKDWZH,
+		g.KHHNM,
+	m.PAYMENT_UNIT AS FKDW,
+	case when m.PAYMENT_TYPE=1 then '付款' else '还款' end  AS FKTYPE,
+	m.TOTAL_PAYMENT AS FKJEHJ,
+	m.TOTAL_REIMBURSEMENT AS BXJEHJ,
+	m.PAYMENT_DATE AS ZFRQ,
+	m.PAYMENT_UNIT_PK AS FKDW_PK,
+	m.ID,
+	m.BINDID,
+	to_date(to_CHAR(m.CREATEDATE,'YYYY-MM-dd'),'YYYY-MM-dd')   AS djrq,
+      m.CREATEDATE，
+	m.CREATEUSER,
+	m.UPDATEDATE,
+	m.UPDATEUSER,
+	m.PROCESSDEFID,
+	m.ORGID,
+	TO_CHAR( m.ISEND )  AS  END，
+     n.BUSINESS_TYPE,
+     n.ENTRY_NAME AS XMMC,
+     o.XL_LV1_NM,
+     o.XL_LV2_NM,
+     o.XL_LV3_NM,
+     n.DETAILED_AMOUNT,
+     n.PURPOSE  as FKYT,
+       m.FKJT   
+	
+FROM
+	BO_EU_APMGT_DGM  m left join BO_TJ_GYS_DA g on m.COLLECTION_ACCOUNT=g.GYSACCTNO and g.UNIFIED_CD=m.PAYEE_pk
+	                   left join BO_EU_APMGT_DGPD n on m.bindid=n.bindid
+			   left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.BUSINESS_TYPE_PK
+ left join WFC_PROCESS p on p.id=m.bindid
+WHERE
+	m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  and nvl(n.id,'~')&lt;&gt;'~' 
+	and p.CONTROLSTATE&lt;&gt;'terminate'
+	UNION  ALL
+    
+    
+    SELECT
+
+	m.DOCUMENT_NUMBER AS DJBH,
+	m.OPERATOR AS JBR,
+	m.OPERATOR_DEPARTMENT AS JBRBM,
+	m.SETTLEMENT_METHOD AS JSFS,
+	m.CONTRACT_NUMBER AS HTDH,
+	m.CONTRACT_AMOUNT AS HTJE,
+	m.ABSTRACT AS FKSY,
+	m.REMARKS AS DJBZMSG,
+	m.PAYEE AS SKDW,
+	m.COLLECTION_ACCOUNT as SKDWZH,
+		g.KHHNM,
+	m.PAYMENT_UNIT AS FKDW,
+	case when m.REIMBURSEMENT_TYPE=1 then '收票' else '退票' end  AS FKTYPE,
+	m.TOTAL_PAYMENT AS FKJEHJ,
+	m.TOTAL_REIMBURSEMENT AS BXJEHJ,
+	m.PAYMENT_DATE AS ZFRQ,
+	m.PAYMENT_UNIT_PK AS FKDW_PK,
+	m.ID,
+	m.BINDID,
+	to_date(to_CHAR(m.CREATEDATE,'YYYY-MM-dd'),'YYYY-MM-dd')   AS djrq,
+      m.CREATEDATE，
+	m.CREATEUSER,
+	m.UPDATEDATE,
+	m.UPDATEUSER,
+	m.PROCESSDEFID,
+	m.ORGID,
+	TO_CHAR( m.ISEND )  AS  END，
+     n.BUSINESS_TYPE,
+     n.ENTRY_NAME AS XMMC,
+     o.XL_LV1_NM,
+     o.XL_LV2_NM,
+     o.XL_LV3_NM，
+     n.DETAILED_AMOUNT,
+	null  as FKYT,
+       m.FKJT  
+FROM
+	BO_EU_APMGT_DGM  m left join BO_TJ_GYS_DA g on m.COLLECTION_ACCOUNT=g.GYSACCTNO and g.UNIFIED_CD=m.PAYEE_pk
+	                   left join BO_EU_APMGT_DGRD n on m.bindid=n.bindid
+			   left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.BUSINESS_TYPE_PK
+ left join WFC_PROCESS p on p.id=m.bindid
+WHERE
+	m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'   and nvl(n.id,'~')&lt;&gt;'~' 
+		and p.CONTROLSTATE&lt;&gt;'terminate'
+	
+		UNION  ALL
+		
+		
+		SELECT
+	m.DJBH,
+	m.JBR,
+	m.JBRBM,
+	m.JSFS,
+	m.HTDH,
+	m.HTJE,
+	m.FKSY,
+	m.DJBZMSG,
+	m.SKDW,
+	m.SKDWZH,
+	g.KHHNM,
+	m.FKDW,
+   case when m.FKTYPE=1 then '付款' else '还款' end  AS FKTYPE,
+	m.FKJEHJ,
+
+	m.BXJEHJ,
+	m.ZFRQ,
+	m.FKDW_PK,
+	m.ID,
+	m.BINDID,
+	to_date(to_CHAR(m.CREATEDATE,'YYYY-MM-dd'),'YYYY-MM-dd')   AS djrq,
+      m.CREATEDATE，
+	m.CREATEUSER,
+	m.UPDATEDATE,
+	m.UPDATEUSER,
+	m.PROCESSDEFID,
+	m.ORGID,
+	TO_CHAR( m.ISEND )  AS  END，
+     n.XJLMXXM AS BUSINESS_TYPE,
+     n.XMMC ,
+     o.XL_LV1_NM,
+     o.XL_LV2_NM,
+     o.XL_LV3_NM，
+     n.FKMXJE AS DETAILED_AMOUNT,
+    n.FKYT,
+      m.FKJT    
+FROM
+	BO_TJ_YC_FKBX_M  m left join BO_TJ_GYS_DA g on m.SKDWZH=g.GYSACCTNO and g.UNIFIED_CD=m.SKDW_PK
+	                                    left join BO_TJ_YC_FK_S n on m.bindid=n.bindid
+			                            left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.XJLMXXM_PK
+ left join WFC_PROCESS p on p.id=m.bindid
+WHERE
+（	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+	OR m.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
+	OR m.PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'
+     OR m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  ） and nvl(n.id,'~')&lt;&gt;'~'  
+	and p.CONTROLSTATE&lt;&gt;'terminate'
+
+ UNION ALL
+SELECT
+	m.DJBH,
+	m.JBR,
+	m.JBRBM,
+	m.JSFS,
+	m.HTDH,
+	m.HTJE,
+	m.FKSY,
+	m.DJBZMSG,
+	m.SKDW,
+	m.SKDWZH,
+	g.KHHNM,
+	m.FKDW,
+   case when m.YFTYPE=1 then  '收票' else '退票'  end  AS FKTYPE,
+	m.FKJEHJ,
+
+	m.BXJEHJ,
+	m.ZFRQ,
+	m.FKDW_PK,
+	m.ID,
+	m.BINDID,
+	to_date(to_CHAR(m.CREATEDATE,'YYYY-MM-dd'),'YYYY-MM-dd')   AS djrq,
+      m.CREATEDATE，
+	m.CREATEUSER,
+	m.UPDATEDATE,
+	m.UPDATEUSER,
+	m.PROCESSDEFID,
+	m.ORGID,
+	TO_CHAR( m.ISEND )  AS  END，
+     n.FZLRMXXM AS BUSINESS_TYPE,
+     n.XMMC ,
+     o.XL_LV1_NM,
+     o.XL_LV2_NM,
+     o.XL_LV3_NM，
+     n.BXMXJE AS DETAILED_AMOUNT,
+       null as FKYT,
+      m.FKJT   
+FROM
+	BO_TJ_YC_FKBX_M  m left join BO_TJ_GYS_DA g on m.SKDWZH=g.GYSACCTNO and g.UNIFIED_CD=m.SKDW_PK
+	                                    left join BO_TJ_YC_BX_S n on m.bindid=n.bindid 
+			                            left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.XMMC_PK
+ left join WFC_PROCESS p on p.id=m.bindid
+WHERE
+(	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+	OR m.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
+	OR m.PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'
+     OR m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27')  and nvl(n.id,'~')&lt;&gt;'~' 
+	and p.CONTROLSTATE&lt;&gt;'terminate'</viewSql>
+    <securityLevel>0</securityLevel>
+    <target>_local</target>
+    <itemProps></itemProps>
+    <designVersion>2</designVersion>
+    <upgrade>false</upgrade>
+    <boItems>
+        <boItem>
+            <id>cf2a75e8-7ae6-4d5e-b1db-c3c907ffe634</id>
+            <name>DJBH</name>
+            <title>单据编号</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue>@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>fbd319c2-2bcc-47f6-aa09-27e18251bc15</id>
+            <name>JBR</name>
+            <title>经办人</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue>@uid</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>941c170b-a81b-4ca3-8d92-73ed27554632</id>
+            <name>JBRBM</name>
+            <title>经办人部门</title>
+            <columnType>TEXT</columnType>
+            <length>1000</length>
+            <nullable>true</nullable>
+            <defaultValue>@departmentPathName</defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>69fca8e5-9615-4d15-8319-0dbe4a1a8bcb</id>
+            <name>JSFS</name>
+            <title>结算方式</title>
+            <columnType>TEXT</columnType>
+            <length>50</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>60</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b99ff656-57ea-42be-85f3-15c4138b1bc9</id>
+            <name>HTDH</name>
+            <title>合同单号</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>650c210c-41f6-4a31-889b-ed27e60611e5</id>
+            <name>HTJE</name>
+            <title>合同金额</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>7abd08a3-263c-4a30-b3f3-338fad37f0de</id>
+            <name>FKSY</name>
+            <title>银行摘要</title>
+            <columnType>TEXT</columnType>
+            <length>20</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>60</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>5c890b20-4069-490a-9494-2f358f1cf0c0</id>
+            <name>DJBZMSG</name>
+            <title>备注</title>
+            <columnType>TEXT</columnType>
+            <length>500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ff832870-c638-4e44-a432-1c0df4525e66</id>
+            <name>SKDW</name>
+            <title>收款单位</title>
+            <columnType>TEXT</columnType>
+            <length>256</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>150</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>e9241fbe-04c9-4249-af50-984b4b0db31c</id>
+            <name>SKDWZH</name>
+            <title>银行账号</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>2c5ec177-e7fe-4ac4-8938-97aefca8e82e</id>
+            <name>KHHNM</name>
+            <title>开户行名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ed383553-f0f0-48e7-965e-82250f05ef76</id>
+            <name>FKDW</name>
+            <title>付款单位</title>
+            <columnType>TEXT</columnType>
+            <length>256</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>150</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>70e065e0-f87e-4958-af40-e1917e524623</id>
+            <name>FKTYPE</name>
+            <title>付款类型</title>
+            <columnType>TEXT</columnType>
+            <length>2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c4ba5de6-a226-4878-b80d-446f7d3bab56</id>
+            <name>FKJEHJ</name>
+            <title>付款金额合计</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>9a2a1ddb-4367-465c-a996-b82ffd125cb2</id>
+            <name>BXJEHJ</name>
+            <title>报销金额合计</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d642dc09-5310-4f46-80ad-756f73f01dd7</id>
+            <name>ZFRQ</name>
+            <title>付款日期</title>
+            <columnType>DATE</columnType>
+            <length>0</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>8ae6140d-d1d1-4366-a573-5acff0c1b541</id>
+            <name>FKDW_PK</name>
+            <title>付款单位PK</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>7e6dd221-3f90-4385-b9a6-397b3033df6c</id>
+            <name>DJRQ</name>
+            <title>DJRQ</title>
+            <columnType>DATE</columnType>
+            <length>7</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>4b74937d-464b-4582-9657-d8dd42f7e1e8</id>
+            <name>END</name>
+            <title>END</title>
+            <columnType>TEXT</columnType>
+            <length>40</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>5ecb09b6-5697-49fe-8833-cb8daf47d713</id>
+            <name>BUSINESS_TYPE</name>
+            <title>BUSINESS_TYPE</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>188</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>65d577d2-e2d0-4f64-ad8c-0085e88973ba</id>
+            <name>XMMC</name>
+            <title>项目名称</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>286</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_3340e2a10cbf4fdf8294ce094a886335.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>362787a5-ec1b-475e-84ac-a7f52dafee82</id>
+            <name>XL_LV1_NM</name>
+            <title>业务分类一级</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>7f2635d5-fa69-4622-b954-918887f0647d</id>
+            <name>XL_LV2_NM</name>
+            <title>业务分类二级</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>7ab8cd4a-73ad-4958-a77e-6a08c9860e0e</id>
+            <name>XL_LV3_NM</name>
+            <title>业务分类三级</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>e86ac1fe-09c5-4552-b291-6869ee1d6279</id>
+            <name>DETAILED_AMOUNT</name>
+            <title>明细人民币金额</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>139</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"明细人民币金额","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"16,2","format":["thousandsSeparator"],"label":"明细人民币金额","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>45f8244d-3cfc-4bf1-9440-4ca362662085</id>
+            <name>FKYT</name>
+            <title>用途</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>325</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"list","boUrlFormData":{"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_78a7919bfa854b869e22aeddcdd3b522.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>983bd520-ceb2-4c50-85a6-38a896bdec5e</id>
+            <name>FKJT</name>
+            <title>付款集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@sqlValue(select JTNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='@form(BO_EU_APMGT_DGM,PAYMENT_UNIT_PK)')</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+    </boItems>
+    <boIndexs>
+        <boIndex>
+            <id>c3db3b03-e68b-4ed3-9d9a-fda6c8c10567</id>
+            <name></name>
+            <type>INDEX</type>
+            <boItems>BINDID</boItems>
+            <comment></comment>
+        </boIndex>
+    </boIndexs>
+    <boRelations/>
+    <hashFields></hashFields>
+</boModel>

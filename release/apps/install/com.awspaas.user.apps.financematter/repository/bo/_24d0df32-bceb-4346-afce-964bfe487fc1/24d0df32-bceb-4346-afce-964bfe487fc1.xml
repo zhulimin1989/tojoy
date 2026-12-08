@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<boModel>
+    <id>24d0df32-bceb-4346-afce-964bfe487fc1</id>
+    <createUser>admin</createUser>
+    <createTime>2023-07-05 10:49:43</createTime>
+    <updateUser></updateUser>
+    <updateTime>2023-07-05 10:49:49</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrO3XOvdaUNxNUL202IsiMpqw+ik/qP0lWPzjriWHxMaq/tcW5YrcEHoerDVWBkgqT</signature>
+    <managed>false</managed>
+    <title>差旅成本中心档案</title>
+    <name>VIEW_EU_TRIPXM_DA</name>
+    <collection>false</collection>
+    <system>false</system>
+    <deleted>false</deleted>
+    <categoryName>出差申请</categoryName>
+    <administrator>admin</administrator>
+    <entityType>VIEW</entityType>
+    <viewType>COMMON</viewType>
+    <viewSql>SELECT
+	PRJNM1,
+	PRJNM2,
+	PRJNM3,
+	PRJPK 
+FROM
+	(
+	SELECT
+		XM_LV1_NM AS PRJNM1,
+		XM_LV2_NM AS PRJNM2,
+		XM_LV3_NM AS PRJNM3,
+		XM_LV3_PK AS PRJPK 
+	FROM
+		BO_TJ_JTXM_DA 
+	WHERE
+		CLOSED = 0 
+		AND XM_LV1_NM != '开发项目' 
+		AND IS_TRIPXM = 1 UNION ALL
+	SELECT
+		PRJ_NM_LVL1 AS PRJNM1,
+		PRJ_NM_LVL2 AS PRJNM2,
+		PRJ_NM_LVL3 AS PRJNM3,
+		PRJ_CODE AS PRJPK 
+	FROM
+		BO_TJ_XMZD 
+	WHERE
+	PRJ_NM_LVL1 = '开发项目' 
+	)</viewSql>
+    <securityLevel>0</securityLevel>
+    <target>_local</target>
+    <itemProps></itemProps>
+    <boItems>
+        <boItem>
+            <id>a77ae1e8-1af1-4f6c-be81-6343a76afb8b</id>
+            <name>PRJNM1</name>
+            <title>PRJNM1</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+        <boItem>
+            <id>4d88625c-c5ec-4372-b559-4e6fdc854c3b</id>
+            <name>PRJNM2</name>
+            <title>PRJNM2</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+        <boItem>
+            <id>9c3450db-ab1d-40b5-9123-52fd5f517602</id>
+            <name>PRJNM3</name>
+            <title>PRJNM3</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+        <boItem>
+            <id>8c5e2ca6-82db-4327-a993-f0461844ed6a</id>
+            <name>PRJPK</name>
+            <title>PRJPK</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+        <boItem>
+            <id>eb6d0752-c9ae-4fa0-b0cc-34deebee8455</id>
+            <name>ROWNUM_</name>
+            <title>ROWNUM_</title>
+            <columnType>NUMBER</columnType>
+            <length>39</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+    </boItems>
+    <boIndexs>
+        <boIndex>
+            <id>0b11d000-72c0-4304-bd43-b20b8b6f70f2</id>
+            <name></name>
+            <type>INDEX</type>
+            <boItems>BINDID</boItems>
+        </boIndex>
+    </boIndexs>
+    <boRelations/>
+    <hashFields></hashFields>
+</boModel>

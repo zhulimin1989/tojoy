@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions targetNamespace="http://www.omg.org/spec/BPMN/20100524/MODEL" aws:signature="tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrr1Het3JRfhP/b17naSKYMD8RrFPWoIuTf27ypculFKwCqbkPpcA550ofKEJyHDNN" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:aws="http://www.actionsoft.com.cn/bpmn" xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL">
+  <collaboration id="obj_de13c95dc7284c3cb4703350f02a3e3f">
+    <participant aws:poolType="verticalPool" id="obj_a6d949cde40c435ba14eadde9313d885" name="控股总部服务费结算方案" processRef="obj_bc080ee596dc4b768b63d7b34fc5647d"/>
+  </collaboration>
+  <process id="obj_bc080ee596dc4b768b63d7b34fc5647d" name="控股总部服务费结算方案" isClosed="false" processType="None" isExecutable="true">
+    <documentation/>
+    <extensionElements>
+      <aws:extendProcess accessSecurityType="0" archivesId="0" cancelProcessExclusiveActivities="" cancelProcessExclusiveRule="1" defaultInstanceTitle="" extendProperty="" IOBD="" IOR="" IOS="" IOC="" description="" iconFontColor="#287FF4" iconFontCode="&amp;#xe665;" processLevelType="0" shortMessageNotifyTemplate="" mailNotifyTemplate="" timeDuration="0" timeDurationText="" trackDiagramType="0" taskOpenType="" wariningTimeDuration="0" wariningTimeDurationText="" isFormSummary="false" formSummary="[]" dataTrigger="[]" isAutoArchives="false" isCancelProcess="true" isCancelTask="false" isDataShare="false" isDraftRemove="true" isMobileStart="true" isQuickStart="false" isSecurityLayer="false" isTrackForm="false" isWorklistPopMini="true" isTransferPriority="false" isMatrixDistributed="false" isResetLostHistory="true" isTpl="false" tplSource="" tplUpdateLog="" tplLockedInfo="" processAccessPerm="" notifyConfig="{&quot;taskReminder&quot;:[]}" initSecurityLayer="-1" theme="" versionId="obj_bc080ee596dc4b768b63d7b34fc5647d" processGroupId="obj_f2577df0279f4a03815a504868313e7e" processGroupName="控股总部服务费结算方案" categoryName="控股总部服务费结算方案" engineType="0" processVer="1" versionStatus="0" processAdministrator="admin" createUser="admin" createTime="2026-04-16 16:06:57" updateUser="admin" updateTime="2026-04-21 14:07:55" historyMaxVersion="2" releaseUser="" releaseTime="" messageDigest="" isManaged="false" isIgnoreMapRoleSelect="true" isMapRoleSelectAtStart="false">
+        <aws:listener clazz="com.tojoy.apps.fundingplan.event.KGJSApplyCompletedAfterTH" event="PROCESS_AFTER_COMPLETE"/>
+      </aws:extendProcess>
+    </extensionElements>
+    <laneSet id="obj_c183bbf6e7564fbba6b39bbf27f6dd52">
+      <lane id="obj_6f26053e90dc4a758637e84eaecbe361" name="填写">
+        <flowNodeRef>obj_193f33939f5b43108a5b4b36fc18cd66</flowNodeRef>
+        <flowNodeRef>obj_03db8a748066467c972d321764d5fede</flowNodeRef>
+      </lane>
+      <lane id="obj_0e2a8b2349134f59b4397be348b847f4" name="审批">
+        <flowNodeRef>obj_0f583b9a39754634a5d6524ef4872896</flowNodeRef>
+      </lane>
+    </laneSet>
+    <sequenceFlow id="obj_fb6143964cfd4fa88459c832ebfee834" name="提交" sourceRef="obj_193f33939f5b43108a5b4b36fc18cd66" targetRef="obj_0f583b9a39754634a5d6524ef4872896">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="2" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="obj_576c412bfc234f44b4b556b00f3b7c6a" sourceRef="obj_03db8a748066467c972d321764d5fede" targetRef="obj_193f33939f5b43108a5b4b36fc18cd66">
+      <extensionElements>
+        <aws:extendSequenceFlow orderIndex="1" compensateSQL=""/>
+      </extensionElements>
+    </sequenceFlow>
+    <startEvent id="obj_03db8a748066467c972d321764d5fede" name="开始事件">
+      <extensionElements>
+        <aws:extendStartEvent no="0"/>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="obj_0f583b9a39754634a5d6524ef4872896" name="结束事件">
+      <extensionElements>
+        <aws:extendEndEvent isNotifyAll="false" isNotifyInstanceOwner="true" notifyUsers="" notifyRange="" no="0"/>
+      </extensionElements>
+    </endEvent>
+    <userTask id="obj_193f33939f5b43108a5b4b36fc18cd66" name="填写" implementation="" isForCompensation="false">
+      <extensionElements>
+        <aws:extendUserTask opinionOption="0" commentPosition="0" isBatchComplete="false" rendering="" isCCTask="false" ccTaskButtonLabel="抄送" isClaimTask="false" completeButtonLabel="办理" isDelegateTask="false" delegateTaskButtonLabel="转办" dynamicBehaviorType="" isDynamicJump="false" isDynamicTask="false" emailNotifyTemplate="" emailNotifyType="2" isCommentsLib="false" commentsLibFilter="" commentsCycleCoverRule="" commentsStyle="" operatingAuthorization="[{&quot;6e91d528-f522-4e4f-aed3-9da5ddffbcc4&quot;:{&quot;isFormDataSnapshot&quot;:false,&quot;isFormDataModify&quot;:true,&quot;isFormDataSnapshotList&quot;:false,&quot;isEditSecurity&quot;:false,&quot;isSaveRequired&quot;:true},&quot;5cb61b9c-5e6b-4e0d-82f6-da1135d96ab7&quot;:{&quot;isFIRefBtn&quot;:false,&quot;isFormDataRemove&quot;:true,&quot;isFISaveMainWhenAdded&quot;:false,&quot;isFormDataAdd&quot;:true},&quot;mainFormID&quot;:&quot;6e91d528-f522-4e4f-aed3-9da5ddffbcc4&quot;}]" addressConfig="eyJmaWx0ZXIiOnsicmVhZG9ubHkiOmZhbHNlLCJhZGRyZXNzU2V0dGluZyI6eyJsYXllclRvIjoiIiwiZmlsdGVyQ2xhc3MiOiIiLCJyYW5nZSI6ImRlcGFydG1lbnR8cm9sZXx0ZWFtIiwiaXNEaXNwbGF5TWFwIjpmYWxzZSwic291cmNlRGF0YUNsYXNzIjoiIiwiaXNEaXNwbGF5T3RoZXJNYXAiOmZhbHNlLCJyb290RGV0cElkIjoiIiwibGF5ZXJGcm9tIjoiIn19LCJmb3JSYW5nZSI6ImFkcl9jY3xhZHJfZGVsfGFkcl9zaWdufGFkcl90ZWFtIiwiZGVsQWRyU2V0dGluZyI6eyJmaWx0ZXIiOnsicmVhZG9ubHkiOmZhbHNlLCJhZGRyZXNzU2V0dGluZyI6eyJsYXllclRvIjoiIiwiaXNEZXBhcnRtZW50Ijp0cnVlLCJmaWx0ZXJDbGFzcyI6IiIsImlzUm9sZSI6dHJ1ZSwicmFuZ2UiOiJkZXBhcnRtZW50fHJvbGV8dGVhbSIsImlzUG9zaXRpb24iOmZhbHNlLCJpc0Rpc3BsYXlNYXAiOmZhbHNlLCJzb3VyY2VEYXRhQ2xhc3MiOiIiLCJpc0Rpc3BsYXlPdGhlck1hcCI6ZmFsc2UsImlzVGVhbSI6dHJ1ZSwicm9vdERldHBJZCI6IiIsImxheWVyRnJvbSI6IiJ9fX0sInNpZ25BZHJTZXR0aW5nIjp7ImZpbHRlciI6eyJyZWFkb25seSI6ZmFsc2UsImFkZHJlc3NTZXR0aW5nIjp7ImxheWVyVG8iOiIiLCJpc0RlcGFydG1lbnQiOnRydWUsImZpbHRlckNsYXNzIjoiIiwiaXNSb2xlIjp0cnVlLCJyYW5nZSI6ImRlcGFydG1lbnR8cm9sZXx0ZWFtIiwiaXNQb3NpdGlvbiI6ZmFsc2UsImlzRGlzcGxheU1hcCI6ZmFsc2UsInNvdXJjZURhdGFDbGFzcyI6IiIsImlzRGlzcGxheU90aGVyTWFwIjpmYWxzZSwiaXNUZWFtIjp0cnVlLCJyb290RGV0cElkIjoiIiwibGF5ZXJGcm9tIjoiIn19fSwidGVhbUFkclNldHRpbmciOnsiZmlsdGVyIjp7InJlYWRvbmx5IjpmYWxzZSwiYWRkcmVzc1NldHRpbmciOnsibGF5ZXJUbyI6IiIsImlzRGVwYXJ0bWVudCI6dHJ1ZSwiZmlsdGVyQ2xhc3MiOiIiLCJpc1JvbGUiOnRydWUsInJhbmdlIjoiZGVwYXJ0bWVudHxyb2xlfHRlYW0iLCJpc1Bvc2l0aW9uIjpmYWxzZSwiaXNEaXNwbGF5TWFwIjpmYWxzZSwic291cmNlRGF0YUNsYXNzIjoiIiwiaXNEaXNwbGF5T3RoZXJNYXAiOmZhbHNlLCJpc1RlYW0iOnRydWUsInJvb3REZXRwSWQiOiIiLCJsYXllckZyb20iOiIifX19LCJyZWlzc3VlQWRyU2V0dGluZyI6eyJmaWx0ZXIiOnsicmVhZG9ubHkiOmZhbHNlLCJhZGRyZXNzU2V0dGluZyI6eyJsYXllclRvIjoiIiwiaXNEZXBhcnRtZW50Ijp0cnVlLCJmaWx0ZXJDbGFzcyI6IiIsImlzUm9sZSI6dHJ1ZSwicmFuZ2UiOiJkZXBhcnRtZW50fHJvbGV8dGVhbSIsImlzUG9zaXRpb24iOmZhbHNlLCJpc0Rpc3BsYXlNYXAiOmZhbHNlLCJzb3VyY2VEYXRhQ2xhc3MiOiIiLCJpc0Rpc3BsYXlPdGhlck1hcCI6ZmFsc2UsImlzVGVhbSI6dHJ1ZSwicm9vdERldHBJZCI6IiIsImxheWVyRnJvbSI6IiJ9fX0sImNjQWRyU2V0dGluZyI6eyJmaWx0ZXIiOnsicmVhZG9ubHkiOmZhbHNlLCJhZGRyZXNzU2V0dGluZyI6eyJsYXllclRvIjoiIiwiaXNEZXBhcnRtZW50Ijp0cnVlLCJmaWx0ZXJDbGFzcyI6IiIsImlzUm9sZSI6dHJ1ZSwicmFuZ2UiOiJkZXBhcnRtZW50fHJvbGV8dGVhbSIsImlzUG9zaXRpb24iOmZhbHNlLCJpc0Rpc3BsYXlNYXAiOmZhbHNlLCJzb3VyY2VEYXRhQ2xhc3MiOiIiLCJpc0Rpc3BsYXlPdGhlck1hcCI6ZmFsc2UsImlzVGVhbSI6dHJ1ZSwicm9vdERldHBJZCI6IiIsImxheWVyRnJvbSI6IiJ9fX19" formToKMSOption="{&quot;cardName&quot;:&quot;&quot;,&quot;cardCreateUser&quot;:&quot;@uid&quot;,&quot;dimensionIdJsonArray&quot;:[],&quot;option&quot;:&quot;none&quot;}" isHiddenFormToolbar="false" isIgnoreTask="false" no="1" isPrintForm="false" printFormMaxTimes="-1" printConfig="{&quot;printCommentControl&quot;:&quot;&quot;,&quot;printTemplateFormDefId&quot;:&quot;&quot;,&quot;optionName&quot;:&quot;不指定&quot;,&quot;printPageSize&quot;:&quot;&quot;}" isSupplyComment="true" isShareOpinion="true" isShortMessageNotify="false" isSupplyUnusualTransfer="false" timeDuration="0" timeDurationText="" isTraceOpinion="true" transferRestriction="" transferRestrictionType="0" dwAppSchemaPolicy="" wariningTimeDuration="0" dynamicJumpNums="" wariningTimeDurationText="" extendProperty="" customUniqueId="" notifyMessageTpl="" customExtButtons="" buttonsCustomOrder="" notifyConfig="{&quot;taskReceived&quot;:[],&quot;taskReminder&quot;:[],&quot;taskCC&quot;:[{&quot;notifyType&quot;:&quot;enterpriseWechat&quot;},{&quot;notifyType&quot;:&quot;dingTalk&quot;}]}" IOBD="" IOR="" IOS="" IOC="" addUser="false" removeUser="false" incomingGatewayType="Parallel" branchGatewayType="Parallel">
+          <aws:comment actionName="提交" isDefault="true" orderIndex="1" id="obj_cb9fe068c3900001a6ea1ee19530173f" actionType="" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="true" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:comment actionName="作废" isDefault="false" orderIndex="2" id="obj_cb9fe068c3900001a0241cfdc7601441" actionType="END_EVENT" isBack="false" targetDefId="" remindType="" remindClazz="" isValidateForm="false" isBackToAll="false" compensateSQL="" defaultMsg="" msgRequired="-1"/>
+          <aws:formSet id="obj_a777e0595fe44b57a3c2a3d45ec78626" formId="6e91d528-f522-4e4f-aed3-9da5ddffbcc4" copyConfig="{&quot;isAllowCopy&quot;:false,&quot;isCopyFormType&quot;:false,&quot;selectField&quot;:{&quot;0&quot;:&quot;71dd1f33-d501-4cd8-9c93-d196936af0e1;10a488e9-8132-471a-a8c4-fefb13bd6f89;5909b63a-08ed-4531-80cc-1ed0ebd923e4;SSYF&quot;,&quot;1&quot;:&quot;33ea3b4b-0b1a-49de-be9a-fa3ae397f73b;f26ba83f-6037-448d-8d26-1c61d2567a8f;5909b63a-08ed-4531-80cc-1ed0ebd923e4;JSYF&quot;,&quot;2&quot;:&quot;4c43ea40-cb02-46b2-abd6-16b4d190ca96;2537ae50-f753-453e-a3d8-266c165af962;5909b63a-08ed-4531-80cc-1ed0ebd923e4;JBR&quot;,&quot;3&quot;:&quot;2d1c1a3e-7ca5-48b9-b911-10e6ddb47028;6572c6a9-b9d6-4531-8cd7-5319bd22e131;5909b63a-08ed-4531-80cc-1ed0ebd923e4;DW&quot;,&quot;4&quot;:&quot;1a3d4913-e748-41c8-b6bb-e6f2cd73b4a0;050d8431-d63b-48ca-b028-b363fdcde39d;88395a20-5a93-4561-9782-b3c28e9a1902;YWX&quot;,&quot;5&quot;:&quot;517beb55-b751-46f4-a1d6-d12a673c15ec;52a58d3a-496d-4dbf-b9b7-eff89181274a;88395a20-5a93-4561-9782-b3c28e9a1902;JSBL&quot;,&quot;6&quot;:&quot;388e30a5-1b9a-4a67-ac44-9d1ffd1f04f2;b045815e-8079-46e4-88ba-5819efab7a3f;88395a20-5a93-4561-9782-b3c28e9a1902;JSJE&quot;,&quot;7&quot;:&quot;a7b14ddc-46d3-4e42-b41a-7a8be6a5615c;729f38f4-f9e5-47c9-b6b8-ee621e7d41d3;88395a20-5a93-4561-9782-b3c28e9a1902;JSBLS&quot;,&quot;8&quot;:&quot;70d4c214-ae0c-4e92-8097-2f777734f86c;ea2d3974-a467-4b9c-a2e8-63aa76a02c22;88395a20-5a93-4561-9782-b3c28e9a1902;XH&quot;,&quot;9&quot;:&quot;0233fe2c-378c-43e2-8428-67e3452584e3;ef3d0095-c1fd-4119-92cc-ac3e23f55a4e;88395a20-5a93-4561-9782-b3c28e9a1902;SSJT&quot;},&quot;fixForm&quot;:{},&quot;copyFormType&quot;:&quot;singleTmp&quot;}" orderIndex="0" historyConfig="" shareLinkConfig="">
+            <aws:boProperty id="obj_d2eaf536f0f74adbba1b83d2076f93fd" boId="5909b63a-08ed-4531-80cc-1ed0ebd923e4" fieldName="SSYF" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_73ad424c63b44a58aa88f06be14afa98" boId="5909b63a-08ed-4531-80cc-1ed0ebd923e4" fieldName="JSYF" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_6e34adb72ee84153af1e2e0cfb87263d" boId="5909b63a-08ed-4531-80cc-1ed0ebd923e4" fieldName="JBR" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_288343b781c04c7da60d9758e8ac529b" boId="5909b63a-08ed-4531-80cc-1ed0ebd923e4" fieldName="DW" isDisplay="true" isModify="false" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_8f5bf061a15742e68e3b53bb84cb12ac" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="YWX" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_17c56a93af244d318545f519264a2a67" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="JSBL" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_8991f66820a445a09976e4cff52e85af" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="JSJE" isDisplay="true" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_967ff03c6fff4a0da5dbccc029f9646b" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="JSBLS" isDisplay="false" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_81f635b00fac485293a674e2af342fe8" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="XH" isDisplay="false" isModify="true" isACSetting="true" ext=""/>
+            <aws:boProperty id="obj_e7baef80c3eb4842b286ce7863419322" boId="88395a20-5a93-4561-9782-b3c28e9a1902" fieldName="SSJT" isDisplay="false" isModify="true" isACSetting="true" ext=""/>
+          </aws:formSet>
+          <aws:listener clazz="com.tojoy.apps.fundingplan.event.KGJSSaveAfter_CWGTX" event="FORM_AFTER_SAVE"/>
+          <aws:routeTxt>{"isSupportMap":false,"customRuleVal":"","ignoreOptionVal":"auto","isHistoryRoute":true,"routeGroupValue":"user","ignoreOptions":"","multiSelectDisabledCheckBox":false,"includeSelf":true,"addressSetting":{},"isEnableAddressSetting":false,"userOrderPolicy":"none","routeType":"com.actionsoft.bpms.commons.performer.impl.user.DynamicUsers","multiSelect":true}</aws:routeTxt>
+        </aws:extendUserTask>
+      </extensionElements>
+      <potentialOwner id="obj_35c26ad9f87947b4801600dcdd072b13">
+        <resourceAssignmentExpression>
+          <formalExpression/>
+        </resourceAssignmentExpression>
+      </potentialOwner>
+    </userTask>
+  </process>
+  <bpmndi:BPMNDiagram id="bpmnDiagramModel_1" name="bpmnDiagramModel_1" documentation="backgroundColor=255,255,255;gridSize=15;width=1600;height=2500;showGrid=true;padding=60">
+    <bpmndi:BPMNPlane id="AWS_obj_bc080ee596dc4b768b63d7b34fc5647d" bpmnElement="obj_bc080ee596dc4b768b63d7b34fc5647d">
+      <bpmndi:BPMNShape id="AWS_obj_a6d949cde40c435ba14eadde9313d885" bpmnElement="obj_a6d949cde40c435ba14eadde9313d885" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[&quot;obj_6f26053e90dc4a758637e84eaecbe361&quot;,&quot;obj_0e2a8b2349134f59b4397be348b847f4&quot;]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:40},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:40},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:683,&quot;x&quot;:10,&quot;h&quot;:40,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalPool</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:10,&quot;w&quot;:703,&quot;x&quot;:217,&quot;h&quot;:522,&quot;y&quot;:94,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalPool" text="控股总部服务费结算方案" title="控股总部服务费结算方案" name="verticalPool">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":16,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="217.0" y="94.0" width="703.0" height="522.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="217.0" y="94.0" width="683.0" height="40.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_6f26053e90dc4a758637e84eaecbe361" bpmnElement="obj_6f26053e90dc4a758637e84eaecbe361" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="obj_a6d949cde40c435ba14eadde9313d885" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:305,&quot;x&quot;:10,&quot;h&quot;:30,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalLane</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:11,&quot;w&quot;:325,&quot;x&quot;:217,&quot;h&quot;:482,&quot;y&quot;:134,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalLane" text="填写" title="填写" name="verticalLane">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="217.0" y="134.0" width="325.0" height="482.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="217.0" y="134.0" width="305.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_193f33939f5b43108a5b4b36fc18cd66" bpmnElement="obj_193f33939f5b43108a5b4b36fc18cd66" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markers&quot;:[],&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;116,218,116&quot;,&quot;beginColor&quot;:&quot;153,255,100&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="task" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineColor&quot;:&quot;0,100,0&quot;,&quot;lineWidth&quot;:1},&quot;fillStyle&quot;:{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.30&quot;,&quot;y2&quot;:&quot;60*0.1+ 60/55*16*0.3 - 60/55*16*0.4*2/3&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;,&quot;x2&quot;:&quot;100*0.05+ 100/11*2*0.5+100/11*2*0.2&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.5-100/11*2*0.2&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.3&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.1&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;y1&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;,&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.68&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.95&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.77&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.77&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.23&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.05&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.96&quot;},{&quot;action&quot;:&quot;close&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.38&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.32&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.43&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.27&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.46&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.24&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.68&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.35&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.40&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.62&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.42&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.60&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.58&quot;},{&quot;x&quot;:&quot;100*0.05+ 100/11*2*0.0 + 100/11*2*0.35&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;60*0.1+ 60/55*16*0.0 + 60/55*16*0.45&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineWidth&quot;:0},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;y1&quot;:&quot;0&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;4&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;w-4&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;4&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;y1&quot;:&quot;h&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;quadraticCurve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h-4&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:80,&quot;x&quot;:10,&quot;h&quot;:70,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>userTask</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:2,&quot;w&quot;:100,&quot;x&quot;:379,&quot;h&quot;:70,&quot;y&quot;:327,&quot;angle&quot;:0}" orderIndex="1" defaultLine="" bpmnName="userTask" text="填写" title="填写" name="userTask">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"0,0,0","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_c99af9ec6b900001a5e41f40140b45c0","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_c99af9ec6b9000014e32141077908980","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_c99af9ec6b900001fa731c9059e01da9","type":"string","category":"default","value":""},{"listItems":["","StandardLoopCharacteristics","MultipleLoopCharacteristics"],"name":"loopCharacteristics","id":"obj_c99af9ec6b900001eb6417ad1cb12350","type":"list","category":"default","value":""},{"name":"isSequantial","id":"obj_c99af9ec6b900001bbe513bc7830ac10","type":"boolean","category":"default","value":"false"},{"name":"isForCompensation","id":"obj_c99af9ec6b90000148ea2909df7610d6","type":"boolean","category":"default","value":"false"},{"name":"renderings","id":"obj_c99af9ec6b900001482a706018a619f6","type":"string","category":"default","value":""},{"name":"implementation","id":"obj_c99af9ec6b900001b66d1ab11e708c50","type":"string","category":"default","value":""},{"name":"resources","id":"obj_c99af9ec6b9000016a23f26015fb161b","type":"string","category":"default","value":""},{"name":"ioSpecification","id":"obj_c99af9ec6b900001fdc0fc036e2515cb","type":"string","category":"default","value":""},{"name":"dataInputAssociations","id":"obj_c99af9ec6b900001c89b15f01cd66930","type":"string","category":"default","value":""},{"name":"dataOutputAssociations","id":"obj_c99af9ec6b90000157489b56e460ac00","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="379.0" y="327.0" width="100.0" height="70.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="379.0" y="327.0" width="80.0" height="70.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="AWS_obj_fb6143964cfd4fa88459c832ebfee834" bpmnElement="obj_fb6143964cfd4fa88459c832ebfee834">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:479,&quot;y&quot;:362,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_193f33939f5b43108a5b4b36fc18cd66&quot;}" to="{&quot;x&quot;:733,&quot;y&quot;:362,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_0f583b9a39754634a5d6524ef4872896&quot;}" linkerType="broken" points="[{&quot;x&quot;:606,&quot;y&quot;:362},{&quot;x&quot;:606,&quot;y&quot;:362}]" parent="" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:7}" orderIndex="2" defaultLine="" bpmnName="linker" text="提交" title="提交" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="479.0" y="362.0"/>
+        <di:waypoint x="733.0" y="362.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AWS_obj_576c412bfc234f44b4b556b00f3b7c6a" bpmnElement="obj_576c412bfc234f44b4b556b00f3b7c6a">
+        <di:extension>
+          <aws:linkerExtension from="{&quot;x&quot;:306,&quot;y&quot;:362,&quot;angle&quot;:3.141592653589793,&quot;id&quot;:&quot;obj_03db8a748066467c972d321764d5fede&quot;}" to="{&quot;x&quot;:379,&quot;y&quot;:362,&quot;angle&quot;:0,&quot;id&quot;:&quot;obj_193f33939f5b43108a5b4b36fc18cd66&quot;}" linkerType="broken" points="[{&quot;x&quot;:342.5,&quot;y&quot;:362},{&quot;x&quot;:342.5,&quot;y&quot;:362}]" parent="" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>linker</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:linkerExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:6}" orderIndex="1" defaultLine="" bpmnName="linker" text="" title="" name="linker">
+            <aws:fontStyle>{"fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","beginArrowStyle":"none","endArrowStyle":"solidArrow","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"AWSProperties","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <di:waypoint x="306.0" y="362.0"/>
+        <di:waypoint x="379.0" y="362.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="0.0" y="0.0" width="0.0" height="0.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="AWS_obj_0e2a8b2349134f59b4397be348b847f4" bpmnElement="obj_0e2a8b2349134f59b4397be348b847f4" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[]" attribute="{&quot;container&quot;:true,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:false,&quot;markerOffset&quot;:5}" category="lane" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;type&quot;:&quot;solid&quot;}" groupName="" link="" parent="obj_a6d949cde40c435ba14eadde9313d885" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;action&quot;:&quot;close&quot;}]},{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;fillStyle&quot;:{&quot;type&quot;:&quot;none&quot;},&quot;actions&quot;:[{&quot;x&quot;:0,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:0},{&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;x&quot;:0,&quot;action&quot;:&quot;line&quot;,&quot;y&quot;:30},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;l&quot;,&quot;b&quot;,&quot;r&quot;]" textBlock="{&quot;w&quot;:358,&quot;x&quot;:10,&quot;h&quot;:30,&quot;y&quot;:0}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>verticalLane</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:13,&quot;w&quot;:378,&quot;x&quot;:542,&quot;h&quot;:482,&quot;y&quot;:134,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="verticalLane" text="审批" title="审批" name="verticalLane">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"50,50,50","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="542.0" y="134.0" width="378.0" height="482.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="542.0" y="134.0" width="358.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_03db8a748066467c972d321764d5fede" bpmnElement="obj_03db8a748066467c972d321764d5fede" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;0,180,0&quot;,&quot;beginColor&quot;:&quot;0,255,0&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="startEvent" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;y1&quot;:&quot;-h/6&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y2&quot;:&quot;-h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;w&quot;},{&quot;y1&quot;:&quot;h+h/6&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y2&quot;:&quot;h+h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;0&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-40,&quot;h&quot;:30,&quot;y&quot;:40}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>startEvent</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:1,&quot;w&quot;:40,&quot;x&quot;:266,&quot;h&quot;:40,&quot;y&quot;:342,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="startEvent" text="开始事件" title="开始事件" name="startEvent">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"0,100,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_c99af9ebe8300001a229b290648db100","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_c99af9ebe8300001608d189013451096","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_c99af9ebe8300001df951c50af002680","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="266.0" y="342.0" width="40.0" height="40.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="266.0" y="342.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AWS_obj_0f583b9a39754634a5d6524ef4872896" bpmnElement="obj_0f583b9a39754634a5d6524ef4872896" isHorizontal="false" isMarkerVisible="false">
+        <di:extension>
+          <aws:nodeExtension anchors="[{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;0&quot;},{&quot;x&quot;:&quot;w/2&quot;,&quot;y&quot;:&quot;h&quot;},{&quot;x&quot;:&quot;0&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;x&quot;:&quot;w&quot;,&quot;y&quot;:&quot;h/2&quot;}]" attribute="{&quot;container&quot;:false,&quot;rotatable&quot;:false,&quot;visible&quot;:true,&quot;editable&quot;:true,&quot;linkable&quot;:true,&quot;markerOffset&quot;:5}" category="bpmn" children="[]" fillStyle="{&quot;color&quot;:&quot;255,255,255&quot;,&quot;endColor&quot;:&quot;160,0,0&quot;,&quot;beginColor&quot;:&quot;255,0,0&quot;,&quot;angle&quot;:0,&quot;gradientType&quot;:&quot;linear&quot;,&quot;type&quot;:&quot;gradient&quot;}" groupName="endEvent" link="" parent="" path="[{&quot;lineStyle&quot;:{&quot;lineStyle&quot;:&quot;solid&quot;,&quot;lineWidth&quot;:&quot;lineWidth + 2&quot;},&quot;actions&quot;:[{&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;move&quot;,&quot;y&quot;:&quot;h/2&quot;},{&quot;y1&quot;:&quot;-h/6&quot;,&quot;x&quot;:&quot;w&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;0&quot;,&quot;y2&quot;:&quot;-h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;w&quot;},{&quot;y1&quot;:&quot;h+h/6&quot;,&quot;x&quot;:&quot;0&quot;,&quot;action&quot;:&quot;curve&quot;,&quot;x1&quot;:&quot;w&quot;,&quot;y2&quot;:&quot;h+h/6&quot;,&quot;y&quot;:&quot;h/2&quot;,&quot;x2&quot;:&quot;0&quot;},{&quot;action&quot;:&quot;close&quot;}]}]" resizeDir="[&quot;tl&quot;,&quot;tr&quot;,&quot;br&quot;,&quot;bl&quot;]" textBlock="{&quot;w&quot;:120,&quot;x&quot;:-40,&quot;h&quot;:30,&quot;y&quot;:40}" shapeStyle="{&quot;alpha&quot;:1}" childrenElement="[]" parentId="obj_bc080ee596dc4b768b63d7b34fc5647d">
+            <aws:elementNodeType>
+              <aws:nodeType>endEvent</aws:nodeType>
+              <aws:name/>
+              <aws:group/>
+            </aws:elementNodeType>
+          </aws:nodeExtension>
+          <aws:elementSchema locked="false" group="" props="{&quot;zindex&quot;:5,&quot;w&quot;:40,&quot;x&quot;:733,&quot;h&quot;:40,&quot;y&quot;:342,&quot;angle&quot;:0}" orderIndex="0" defaultLine="" bpmnName="endEvent" text="结束事件" title="结束事件" name="endEvent">
+            <aws:fontStyle>{"orientation":"vertical","fontFamily":"Arial","size":13,"color":"50,50,50","underline":false,"textAlign":"center","bold":false,"italic":false,"vAlign":"middle"}</aws:fontStyle>
+            <aws:lineStyle>{"lineStyle":"solid","lineColor":"100,0,0","lineWidth":2}</aws:lineStyle>
+            <aws:dataAttributes>[{"name":"Name","id":"obj_c99af9ee471000018c94b0b018341cd9","type":"string","category":"default","value":""},{"name":"documentation","id":"obj_c99af9ee4710000132111b2d14401fb0","type":"string","category":"default","value":""},{"name":"AWSProperties","id":"obj_c99af9ee47100001424b5490462080c0","type":"string","category":"default","value":""}]</aws:dataAttributes>
+          </aws:elementSchema>
+        </di:extension>
+        <dc:Bounds x="733.0" y="342.0" width="40.0" height="40.0"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="733.0" y="342.0" width="120.0" height="30.0"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

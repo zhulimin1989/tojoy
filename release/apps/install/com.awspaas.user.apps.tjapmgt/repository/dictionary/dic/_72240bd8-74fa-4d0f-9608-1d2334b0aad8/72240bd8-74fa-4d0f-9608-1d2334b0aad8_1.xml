@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dictionary>
+    <id>72240bd8-74fa-4d0f-9608-1d2334b0aad8</id>
+    <createUser>admin</createUser>
+    <createTime>2023-09-03 16:04:44</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2024-03-16 15:39:12</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrdLY/kLQiL2a6y+KIB3tMwYN6TnFf5ip/oZ5XM563Y1/euNlxpr60aZEVZC5EiyK3</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <categoryName>员工付款</categoryName>
+    <title>员工付款业务</title>
+    <data>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and DJJZBS IN ('1','3','4','8','10','12','13')</data>
+    <sql>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and DJJZBS IN ('1','3','4','8','10','12','13')</sql>
+    <page>10</page>
+    <line>10</line>
+    <wordWrap>false</wordWrap>
+    <saveForm>false</saveForm>
+    <checkNotNull>true</checkNotNull>
+    <aftersaveAlert>true</aftersaveAlert>
+    <showChoose>false</showChoose>
+    <administrator>admin</administrator>
+    <target></target>
+    <field>
+        <name>XL_LV1_NM</name>
+        <targetName>未指定</targetName>
+        <nameType>文本</nameType>
+        <title>业务类型(一级)</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle></targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>XL_LV2_NM</name>
+        <targetName>未指定</targetName>
+        <nameType>文本</nameType>
+        <title>业务类型(二级)</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle></targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>XL_LV3_NM</name>
+        <targetName>BUSINESS_TYPE</targetName>
+        <nameType>文本</nameType>
+        <title>业务类型(三级)</title>
+        <width>100</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>业务类型</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>XL_LV3_PK</name>
+        <targetName>BUSINESS_TYPE_PK</targetName>
+        <nameType>文本</nameType>
+        <title>业务类型PK</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>true</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>业务类型PK</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <query id="dc1edcd3-6af0-41fd-b83f-e08a0ccbc64c" user="wengweipeng" name="按业务类型(三级)搜索" share="false">[{"op":"=","field":"XL_LV3_NM","type":"text","value":"差旅"}]</query>
+    <query id="f8c818ca-f025-43d1-8919-e9f9a11e8123" user="fuzihui" name="按业务类型(一级)搜索" share="false">[{"op":"=","field":"XL_LV1_NM","type":"text","value":"幸福关怀"}]</query>
+    <query id="a4d95b88-17c1-4e26-bea4-3ea6591f8b61" user="liangyaqin" name="按业务类型(三级)搜索" share="false">[{"op":"not like","field":"XL_LV3_NM","type":"text","value":"结婚关怀"}]</query>
+    <query id="4ded6163-eca2-43b1-b931-3cbaf04d9e8a" user="zhaolele" name="按业务类型(一级)搜索" share="false">[{"op":"=","field":"XL_LV1_NM","type":"text","value":"差旅住宿"}]</query>
+    <query id="2f916174-2ce9-4d2a-b89f-1c98783ddf7a" user="wangyanying02" name="按业务类型(一级)搜索" share="false">[{"op":"=","field":"XL_LV1_NM","type":"text","value":"下沉补助"}]</query>
+    <configParam>{}</configParam>
+    <insert-after-javascript></insert-after-javascript>
+    <insert-before-javascript></insert-before-javascript>
+    <loadAfter></loadAfter>
+    <allowPage>true</allowPage>
+    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and DJJZBS IN ('1','3','4','8','10','12','13')"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"734e735b-8168-4b7f-b439-706e4af67a9f","appId":"com.awspaas.user.apps.tjapmgt","name":"付款明细","id":"5a8df6d1-49ca-46f2-8768-2b0758b56ba9","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
+    <designVersion>2</designVersion>
+    <targetInfo>{}</targetInfo>
+    <defaultSelectData>true</defaultSelectData>
+</dictionary>
