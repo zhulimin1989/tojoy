@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>组织权限导入导出首页</title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<!--语法高亮-->
+    <script type="text/javascript" src="../commons/plug-in/CodeMirror/lib/codemirror.js"></script>
+    <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/placeholder.js"></script>
+    <script type="text/javascript" src="../commons/plug-in/CodeMirror/addon/display/fullscreen.js"></script>
+    <script type="text/javascript" src="../commons/plug-in/CodeMirror/mode/javascript/javascript.js"></script>
+    <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/lib/codemirror.css"/>
+    <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/addon/display/fullscreen.css"/>
+    <link type="text/css" rel="stylesheet" href="../commons/plug-in/CodeMirror/theme/night.css"/>
+    
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.textchange.js"></script>
+	<!-- AWS UI -->
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.apps.css">
+    
+	<!-- 自定义 -->
+	<link rel="stylesheet" href="../apps/com.actionsoft.apps.addons.orgimp/css/orgimport.css" type="text/css" media="screen">
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.orgimp/js/orgimport.home.js"></script>
+   	<script type="text/javascript">
+   		var sid = '<#sid>';
+		var uid = "<#uid>";
+		var appId = "<#appId>";
+		var expInstName = "<#expInstName>";
+		var BPMInstanceName = "<#BPMInstanceName>";
+		var list = <#list>;
+	</script>
+		<style>
+   		.orgimpdlg.awsui-dialog .dlg-close {
+			width: 24px;
+			height: 24px;
+			background: transparent url(../apps/com.actionsoft.apps.skins.menuportal1/img/dlg_closed.png) 0px 0px no-repeat;
+			top: 14px;
+			right: 15px;
+		}
+		.orgimpdlg.awsui-dialog .dlg-close:hover {
+			background-position: 0px 0px;
+		}
+	</style>
+</head>
+<body>
+	<div class="orgimpcls">
+		<div class="orgimp_tools">
+			<button type="button" id="expbtn" class="button green expbtn">导出</button>
+			<button type="button" id="impbtn" class="button impbtn">导入</button>
+		</div>
+		<div class="orgimp_content">
+			<div class="orgimpcontent_left">
+				<table id="logListTable" class="orgimp_content_left_table" border="0" cellspacing="0" cellpadding="0">
+				</table>
+			</div>
+			<div class="orgimpcontent_right">
+				<div class="orgimp_info">
+					<div class="import_user">用户名：<span id="username" class="username"></span></div>
+				    <div class="import_ip">IP：<span id="ip" class="ip"></span></div>
+					<div class="import_start">开始时间 <span id="starttime" class="orgimp_start"></span></div>
+					<div class="import_end">结束时间 <span id="endtime" class="orgimp_end"></span></div>
+					<a id="downloadlog"><span class="orgimp_downloadlog button">下载日志</span></a>
+				</div>
+				<!-- 导入导出信息版块 -->
+				<div class="orgimp_msg" id="info">
+                     <textarea id="mycode" class="awsui-textarea" style="height:100%;width:100%" placeholder="日志信息"></textarea>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- 导出对话框 -->
+	<div id="exportdlg" class="orgimpdlg awsui-dialog">
+		<div class="title">
+        	<span id="exportdlg_title_tit" class="title-tit">导出</span>
+        	<span id="exportdlg_title_info" class="title-info">选择导出的文件类型</span>
+        </div>
+        <div class="dlgContent">
+        	<div id="exportstep_1">
+        		<table class="orgimp_content_left_table" style="padding-top: 20px;" border="0" cellspacing="0" cellpadding="0">
+        			<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="exportradio" id="exportdept" value="1" type="radio">
+							<label class="awsui-radio-label" for="exportdept">部门</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="exportradio" id="exportrole" value="2" type="radio">
+							<label class="awsui-radio-label" for="exportrole">角色</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="exportradio" id="exportmember" value="3" type="radio">
+							<label class="awsui-radio-label" for="exportmember">人员</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="exportradio" id="exportsec" value="4" type="radio">
+							<label class="awsui-radio-label" for="exportsec">权限</label>
+						</td>
+					</tr>
+        		</table>
+        	</div>
+        	<div id="exportstep_2">
+        	<div class="step_2_content">
+				<div class="step_2_content_titlepanel">
+					<div class="step_2_content_fileicon"><img src="../apps/com.actionsoft.apps.addons.orgimp/img/file_icon.png"/></div>
+				    <div class="step_2_content_filename">文件名称</div>
+				    <!-- 下载进度条 -->
+					<div class="step_2_content_progressbar">
+						<div class="progress_slider_bar" id="progressviewRatio" >
+						</div>
+					</div>
+					<span id="export_progress" class="num">0%</span>
+				</div>
+				<!-- 导入导出信息版块 -->
+				<div class="orgimp_msg">
+					<textarea id="exportmsg" class="awsui-textarea" style="height:100%;width:100%" placeholder="导出日志信息"></textarea>
+				</div>
+			</div>
+        	</div>
+        	<div id="exportstep_3">
+        	</div>
+        </div>
+       <div id="exportdlgbutton" class="orgimpdlg_btn" style="width:110px;">
+			<button type="button" id="export_next" class="button green">下一步</button>
+			<a id="export_download"><button type="button" class="button green">下载</button></a>
+			<!-- <span id="export_close" class="button green">关闭</span> -->
+	   </div>
+	   <div class="clear"></div>
+	</div>
+	<!-- 导入对话框 -->
+	<div id="importdlg" class="orgimpdlg awsui-dialog">
+		<div class="title">
+        	<span id="importdlg_title_tit" class="title-tit">导入</span>
+        	<span id="importdlg_title_info" class="title-info">提供导入文件的模板，提升导入成功率</span>
+        </div>
+        <div class="dlgContent">
+        	<div id="importstep_1">
+        		<table class="orgimp_content_left_table" style="padding-top: 20px;" border="0" cellspacing="0" cellpadding="0">
+        			<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="importradio" id="importdept" value="1" type="radio">
+							<label class="awsui-radio-label" for="importdept">部门</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="importradio" id="importrole" value="2" type="radio">
+							<label class="awsui-radio-label" for="importrole">角色</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="importradio" id="importmember" value="3" type="radio">
+							<label class="awsui-radio-label" for="importmember">人员</label>
+						</td>
+					</tr>
+					<tr>
+						<td class="td_msg_content">
+							<input class="awsui-radio" name="importradio" id="importsec" value="4" type="radio">
+							<label class="awsui-radio-label" for="importsec">权限</label>
+						</td>
+					</tr>
+        		</table>
+        	</div>
+        	<div id="importstep_2">
+        		<div style="padding: 20px 15px;color: #CACACA;">点击上传EXCEL文件</div>
+        	</div>
+        	<div id="importstep_3">
+	        	<div class="step_2_content">
+					<!-- 导入导出信息版块 -->
+					<div class="orgimp_msg">
+						<textarea id="checkmsg" class="awsui-textarea" style="height:100%;width:100%" placeholder="校验信息"></textarea>
+					</div>
+				</div>
+        	</div>
+        	<div id="importstep_4">
+	        	<div class="step_2_content">
+					<div id="titlepanel" class="step_2_content_titlepanel">
+						<div class="step_2_content_fileicon"><img src="../apps/com.actionsoft.apps.addons.orgimp/img/file_icon.png"/></div>
+					    <div class="step_2_content_filename">文件名称</div>
+					     <!-- 下载进度条 -->
+					<div class="step_2_content_progressbar">
+						<div class="progress_slider_bar" id="improgressviewRatio" >
+						</div>
+					</div>
+					<span id="import_progress" class="num">0%</span>
+						<!-- <div class="step_2_content_progressbar"></div>
+						<span class="num">0%</span> -->
+					</div>
+					<!-- 导入导出信息版块 -->
+					<div class="orgimp_msg">
+						<textarea id="importmsg" class="awsui-textarea" style="height:100%;width:100%" placeholder="导入日志信息"></textarea>
+					</div>
+				</div>
+        	</div>
+        </div>
+        <div id="importdlgbutton" class="orgimpdlg_btn" style="bottom: 0px;right: 0px;">
+        	<a id="import_download_excel" class="button impbtn">下载EXCEL模板</a>
+			<button type="button" id="import_next" class="button green">下一步</button>
+	   </div>
+	   <!-- 点击下一步显示的按钮 -->
+	   <div id="importdlgbutton_back" class="orgimpdlg_btn" style="bottom: 13px;right: -13px;display:none;">
+			<button id="import_back" class="button green">上一步</button>
+			<button id="import_upload" class="button green">上传EXCEL文件</button>
+	   </div>
+	   <!-- 继续导入 -->
+	   <div id="importdlgbutton_continue" class="orgimpdlg_btn" style="width: 355px ;bottom: 13px;right: -13px;display:none;">
+			<button type="button" id="import_back2" class="button green">上一步</button>
+			<button type="button" id="import_continue" class="button green">继续导入</button>
+			<button type="button" id="import_stop" class="button red">终止导入</button>
+	   </div>
+	   <!-- 关闭按钮 -->
+	   <div id="importdlgbutton_closed" class="orgimpdlg_btn" style="width:110px;bottom: 0px;right: -10px;display:none;">
+			<button type="button" id="import_closed" class="button impbtn">关闭</button>
+	   </div>
+	   <div class="clear"></div>
+	</div>
+</body>
+</html>

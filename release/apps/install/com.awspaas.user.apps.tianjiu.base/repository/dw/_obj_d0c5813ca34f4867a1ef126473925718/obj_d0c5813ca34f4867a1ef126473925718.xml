@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AWSDWModel>
+    <id>obj_d0c5813ca34f4867a1ef126473925718</id>
+    <createUser>admin</createUser>
+    <createTime>2023-12-29 14:02:00</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2023-12-29 14:20:18</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrUwqCo9Mbz4VoQlzZapKMzfVRMKWi1QJLJBJ8KHCmV+Jc+/Gpq4aHmQ5S3Jdi9a4Y</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <version>1.0</version>
+    <processGroupId>obj_d0c5813ca34f4867a1ef126473925718</processGroupId>
+    <processGroupName></processGroupName>
+    <categoryName>基础数据</categoryName>
+    <dwType>1</dwType>
+    <processAdministrator>admin</processAdministrator>
+    <title id="obj_dcacfee2853641789631859c89e70cc7" label="数据导出法人单位规则" extendcode="" event=""/>
+    <dataView id="obj_98d510989290428399009a6d01a01dad" label="首页" showType="link" orderIndex="0" dwReportType="-1" isDefault="false" category="普通视图" implClassName="com.actionsoft.bpms.dw.design.dataview.CommonDataView" security="" event="" url="" userExtendJs="" show="true">
+        <showHighSecurity>false</showHighSecurity>
+        <dataParams>%7B%22dataMode%22%3A%7B%22mobile%22%3A%7B%22type%22%3A%22list%22%7D%2C%22pc%22%3A%7B%22type%22%3A%22table%22%2C%22templateJSON%22%3A%7B%7D%7D%7D%7D</dataParams>
+        <layoutECategoryType></layoutECategoryType>
+        <layoutECategoryTypeLast></layoutECategoryTypeLast>
+        <layoutFConfig>{}</layoutFConfig>
+        <layoutKConfig>{}</layoutKConfig>
+        <layoutPConfig>{}</layoutPConfig>
+        <layoutMConfig>{}</layoutMConfig>
+        <layoutRConfig>{}</layoutRConfig>
+        <layoutLConfig>{}</layoutLConfig>
+        <afterLoadEventCall></afterLoadEventCall>
+        <afterLoadEventScript></afterLoadEventScript>
+        <toolbar id="obj_de91083af3a247259397a252663bd50a" isshow="true" extendcode="" event="">
+            <button id="obj_df24cb01b8b04cf48a194883f7084613" label="" refbuttonid="save" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="1" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_8cd67757dcf640db86c3e6301f26f697" label="" refbuttonid="new" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="2" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_e5fe9537245543edae7e1f2baa3bca5c" label="" refbuttonid="delete" cls="" fontColor="" bgColor="" security="" isshow="false" orderindex="3" mobileShow="false" event="" setting="{}" selectShow="true"/>
+            <button id="obj_51ed0aa2e12c4055a30dfae33ec65844" label="" refbuttonid="print" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="4" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_eb6b437ad25f45a99e28593c4a461f50" label="" refbuttonid="refresh" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="5" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_76e1dfa539a44b068f86325f8ca82d17" label="" refbuttonid="exportDWData" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="6" mobileShow="false" event="" setting="{}" selectShow="false"/>
+        </toolbar>
+        <searcher id="obj_7d765c8fdd224cd4a09a6e7eab1b2443" isshow="true" layoutType="tile" tdGroup="4" tileLayout="y" textCls="" dwLeftCls="" dwRightCls="" extendcode="" event="" xconditionEvent="" tileOpen="false">
+            <likecondition id="obj_7528c7f310d142f3992cc829f6101863" field="ZTFRNPK" coltable="BO_EU_ZTFRGZ_M" extend1="" label="ZTFRNPK" comparetype="like" uiname="TEXT" relationship="" uidefault="" uicomponent="文本" uiref="" required="false" security="" orderindex="0" event=""/>
+        </searcher>
+        <navTree id="obj_301015da124444d58f3fe49f0f63be5e" isshow="false" type="" rootcls="" leafcls="" ismultiple="false" isexpanded="true" orderindex="" config="" event=""/>
+        <layout id="obj_f26da6e9d28f4e17b211a49d19f6e0ed" label="" classname="com.actionsoft.bpms.dw.exec.layout.LayoutA" event=""/>
+        <datagrid id="obj_5d60aa82a569447c88d450ca2ed26a68" isshow="true" autoSearch="true" customSet="true" select="false" datasource="sql:SELECT M.GZJTNM,M.ZTFRNM,M.ZTFRNPK,M.SQUSER,D.SPWD,D.SPJSNM,D.SPJSNO,D.SPUSRR from  BO_EU_ZTFRGZ_M M , BO_EU_ZTFRGZ_D D  where M.bindid = D.bindid and  M.ZTFRNPK  in (select  UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where  JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  )" countSql="" pagesize="15" event="" rowDefHeight="36" showCheckBox="true" ismultiple="true" isshownumbercol="true" numberCellTotal="false" shownumbercolwidth="40px" freezeCols="0" wrap="false" nowrapTitle="false" refbehaviorid="|_title{}title_||||" behaviortarget="" behaviorConfig="" extendsql="" identifier="ZTFRNPK" extend1="" multiHeader="" tableConfig="{&quot;toolbar&quot;:{&quot;bottom&quot;:{&quot;button&quot;:[]},&quot;list&quot;:{&quot;button&quot;:[]}},&quot;treeTableConfig&quot;:{&quot;publicField&quot;:&quot;GZJTNM&quot;,&quot;structure&quot;:&quot;serialStructure&quot;,&quot;childField&quot;:&quot;ZTFRNM&quot;},&quot;tablePattern&quot;:&quot;standard&quot;,&quot;groupColumn&quot;:[{&quot;col&quot;:&quot;GZJTNM&quot;,&quot;label&quot;:&quot;集团名称&quot;,&quot;sort&quot;:&quot;ASC&quot;,&quot;type&quot;:&quot;TEXT&quot;}]}" groupSet="true" filterSet="true" sortSet="true" dwShareQuerySet="false" dwSummarySet="false">
+            <dataBaseConn></dataBaseConn>
+            <sourceConfig>{"sqlget":"","dbsource":"local","sqlshow":"","columList":[],"sqlFieldIsChange":false,"sqlselect":"SELECT M.GZJTNM,M.ZTFRNM,M.ZTFRNPK,M.SQUSER,D.SPWD,D.SPJSNM,D.SPJSNO,D.SPUSRR from  BO_EU_ZTFRGZ_M M , BO_EU_ZTFRGZ_D D  where M.bindid = D.bindid and  M.ZTFRNPK  in (select  UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where  JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  )","name":"SQL数据","valueTrans":"","sortFirstMenuList":[],"type":"SQL","colTableList":[],"config":{}}</sourceConfig>
+            <freezeField>_TASKTITLE</freezeField>
+            <column id="6c8ab4ce-5c04-4ea0-97bc-5bff36ac8404" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="150" colALias="" colTableAlias="M" colTable="BO_EU_ZTFRGZ_M" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="GZJTNM" label="集团名称" remark="" orderindex="0" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="c224b2e8-51bd-4a5d-9aa8-a070b0213de2" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="326" colALias="" colTableAlias="M" colTable="BO_EU_ZTFRGZ_M" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="ZTFRNM" label="法人单位名称" remark="" orderindex="1" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="1bfd3606-0ab3-4786-a204-be9ac5f7c9e7" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="240" colALias="" colTableAlias="M" colTable="BO_EU_ZTFRGZ_M" length="36" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="ZTFRNPK" label="法人单位PK" remark="" orderindex="2" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="8d20bf0f-2551-4b6a-a559-05c0b7573394" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="200" colALias="" colTableAlias="M" colTable="BO_EU_ZTFRGZ_M" length="1000" required="0" align="left" showrule="{&quot;type&quot;:&quot;org&quot;,&quot;orgtype&quot;:&quot;user&quot;}" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="SQUSER" label="特殊授权用户" remark="" orderindex="3" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="03785aba-b2f6-4972-9ab1-53075c00b2c5" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="184" colALias="" colTableAlias="D" colTable="BO_EU_ZTFRGZ_D" length="7" required="0" align="left" showrule="{&quot;type&quot;:&quot;NORMAL&quot;,&quot;cons&quot;:&quot;ZTGN000:财务中台|ZTGN001:合同办理|ZTGN002:财务支付&quot;,&quot;showAdv&quot;:true}" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="SPWD" label="审批维度" remark="" orderindex="4" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="08d85fb2-1f5d-452a-b429-0eff457af06f" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="150" colALias="" colTableAlias="D" colTable="BO_EU_ZTFRGZ_D" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="SPJSNM" label="角色" remark="" orderindex="5" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="9ef6cfc7-56bf-4fe9-8600-a0c50ea201a8" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="193" colALias="" colTableAlias="D" colTable="BO_EU_ZTFRGZ_D" length="4" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="SPJSNO" label="角色编码" remark="" orderindex="6" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="23c6d6ea-01d8-46ea-b344-265f9109be0f" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="150" colALias="" colTableAlias="D" colTable="BO_EU_ZTFRGZ_D" length="128" required="0" align="left" showrule="{&quot;type&quot;:&quot;org&quot;,&quot;orgtype&quot;:&quot;user&quot;}" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="SPUSRR" label="用户账号" remark="" orderindex="7" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <dynamicRule></dynamicRule>
+            <showCountType>rightBottom</showCountType>
+        </datagrid>
+        <reportSetting></reportSetting>
+        <chartSetting></chartSetting>
+    </dataView>
+    <userextendbuttons/>
+    <userextendbehaviors/>
+    <iconFontCode></iconFontCode>
+    <iconFontColor></iconFontColor>
+    <manualSave>false</manualSave>
+</AWSDWModel>

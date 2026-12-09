@@ -4,10 +4,9 @@
     <createUser>admin</createUser>
     <createTime>2023-03-28 15:38:05</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-24 09:27:18</updateTime>
+    <updateTime>2023-03-28 15:41:36</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrgob6kdjyCYVMb7nNPYsFUZCyyAIQNyRozTM3FJzGkfFcoGarq4+QFPqqpIw1MUGI</signature>
     <managed>false</managed>
-    <schemaVersion>1</schemaVersion>
     <title>合同专岗</title>
     <name>BO_EU_CWZTZG_HT</name>
     <collection>false</collection>
@@ -21,74 +20,18 @@
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
-    <designVersion>1</designVersion>
-    <upgrade>false</upgrade>
     <boItems>
         <boItem>
             <id>bf251275-4fca-4df9-9635-52a011464eaa</id>
             <name>HTFLNM</name>
-            <title>单据分类</title>
+            <title>合同分类</title>
             <columnType>TEXT</columnType>
             <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.awspaas.user.apps.tianjiu.base","placeholder":"","separator":",","dictionryName":"dic_5a27f3970143442b90f18bfaa336461f.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule>{"type":"org","orgtype":""}</displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
-        </boItem>
-        <boItem>
-            <id>657abb35-e192-4679-88fa-68bbc40d7700</id>
-            <name>HTFLPK</name>
-            <title>单据类型</title>
-            <columnType>TEXT</columnType>
-            <length>36</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.ComboBox</componentId>
-            <componentSetting>{"mode":"common","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"boItemId":"d58c8c6d-0109-434c-abc5-9c907fba9afd","data":"0:付款合同|1:收款合同|2:开发项目合同|3:保密意向合同|4:非合同","exportDataValidity":true,"isAdvance":false,"dataType":"sampleText","placeholder":"","setunival":true}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>false</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule>{"type":"org","orgtype":""}</displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
-        </boItem>
-        <boItem>
-            <id>f98282df-e92e-4841-bf68-429899af9494</id>
-            <name>ZGUSER</name>
-            <title>审批专岗</title>
-            <columnType>TEXT</columnType>
-            <length>36</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Address</componentId>
-            <componentSetting>{"sourceField":"UID","targetField":"ZGUSER","companyList":"","addressType":"user","addressSetting":{"itemDisplayType":"all","filterClass":"","leafType":"user","range":"department|team","isDisplayMap":true,"sourceDataClass":"","choiceType":"single","layerTo":"","hideSubDeptAsCompany":false,"delimiter":" ","teamId":"","isMapFormat":false,"rootDetpId":"","layerFrom":""},"isLiveSearch":true,"isAdvMode":true,"placeholder":""}</componentSetting>
+            <componentId>AWSUI.TreeDictionary</componentId>
+            <componentSetting>{"leafField":"PARENT_CON_TYPE_ID","leafValue":"0","leafS":"notEql","filterField":"","filterS":"","filterValue":"","filter":[],"multiselect":false,"checkInherit":true,"separator":",","allPath":false,"allPathSeparator":",","searchShow":"table","fileName":"$[CON_TYPE_NM]","getFields":"CON_TYPE_NM|CON_TYPE_ID","displayField":"","fillBackFields":"HTFLNM|HTFLPK","pId":"PARENT_CON_TYPE_ID","dId":"CON_TYPE_ID","mapping":{"source":"CON_TYPE_NM|CON_TYPE_ID","target":"HTFLNM|HTFLPK"},"placeholder":"","dialogName":"","mappingRule":"leaf;parent;","iconCls":"","advCls":"","dataType":"localJDBC","data":{"sql":"select * from BO_TJ_HTFL where PARENT_CON_TYPE_ID='0'","rootSql":""},"boUrlFormData":{"hrefSelVal":"nothing"}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -103,7 +46,58 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>657abb35-e192-4679-88fa-68bbc40d7700</id>
+            <name>HTFLPK</name>
+            <title>合同分类PK</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+        </boItem>
+        <boItem>
+            <id>f98282df-e92e-4841-bf68-429899af9494</id>
+            <name>ZGUSER</name>
+            <title>审批专岗</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Address</componentId>
+            <componentSetting>{"placeholder":"","addressType":"user","isLiveSearch":true,"isAdvMode":true,"companyList":"","addressSetting":{"rootDetpId":"","teamId":"","isDisplayMap":true,"isMapFormat":false,"hideSubDeptAsCompany":false,"layerFrom":"","layerTo":"","range":"department|team","delimiter":" ","choiceType":"single","itemDisplayType":"all","leafType":"user","filterClass":"","sourceDataClass":""},"sourceField":"UID","targetField":"ZGUSER"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
         </boItem>
     </boItems>
     <boIndexs>
@@ -112,7 +106,6 @@
             <name>AWS_IN_818BD7E77871</name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
-            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

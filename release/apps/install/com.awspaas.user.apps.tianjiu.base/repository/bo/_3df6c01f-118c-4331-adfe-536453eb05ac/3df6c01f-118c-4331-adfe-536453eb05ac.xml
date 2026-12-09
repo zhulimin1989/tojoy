@@ -4,10 +4,9 @@
     <createUser>admin</createUser>
     <createTime>2023-03-27 10:38:26</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-23 11:34:12</updateTime>
+    <updateTime>2023-03-28 15:43:51</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr3NPaMnqh3Frl0wxD5H7iR1yRlpO70t21LXQtRz653ywNB4Vk/KT/4dyBeNEpUXkU</signature>
     <managed>false</managed>
-    <schemaVersion>1</schemaVersion>
     <title>合同办理审批规则</title>
     <name>BO_EU_HTBLGZ</name>
     <collection>false</collection>
@@ -21,8 +20,6 @@
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
-    <designVersion>1</designVersion>
-    <upgrade>false</upgrade>
     <boItems>
         <boItem>
             <id>c2511eee-cdbf-41d6-bb6e-96eb932b81bc</id>
@@ -34,7 +31,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"boUrlFormData":{"hrefSelVal":"nothing"},"search":"0","data":{"sql":""},"dataType":"localJDBC","placeholder":"","scanCodeAutoSubmit":false,"extendType":"text","isClearAllText":true,"barCode":false}</componentSetting>
+            <componentSetting>{"search":"0","placeholder":"","dataType":"localJDBC","data":{"sql":""},"isClearAllText":true,"barCode":false,"boUrlFormData":{"hrefSelVal":"nothing"},"extendType":"text","scanCodeAutoSubmit":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -49,7 +46,6 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>22024086-2643-4e1f-8c22-82c6b92ca232</id>
@@ -61,7 +57,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Address</componentId>
-            <componentSetting>{"isFullDeptPath":false,"addressType":"dept","addressSetting":{"choiceType":"single","delimiter":",","leafType":"dept"},"deptTargetField":"GZJTNO,GZJTNM","isLiveSearch":true,"range":"all","deptSourceField":"DEPTID,DEPTNAME","placeholder":""}</componentSetting>
+            <componentSetting>{"placeholder":"","addressType":"dept","isLiveSearch":true,"addressSetting":{"delimiter":",","choiceType":"single","leafType":"dept"},"range":"all","isFullDeptPath":false,"deptSourceField":"DEPTID,DEPTNAME","deptTargetField":"GZJTNO,GZJTNM"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -76,14 +72,13 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>030351cd-185f-4bf4-8101-bd06b56011cd</id>
             <name>HTFLPK</name>
-            <title>单据类型</title>
+            <title>合同分类PK</title>
             <columnType>TEXT</columnType>
-            <length>128</length>
+            <length>36</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -103,19 +98,18 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>5b1feabf-9c56-4fff-9fa0-449b33b9b200</id>
             <name>HTFLNM</name>
-            <title>单据分类</title>
+            <title>合同分类</title>
             <columnType>TEXT</columnType>
-            <length>1000</length>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"multiple":true,"sourceAppId":"com.awspaas.user.apps.tianjiu.base","placeholder":"","separator":",","dictionryName":"dic_1024ea27d13b4312bfa3351db98eb7b1.xml","xmlShowRule":false,"validate":false,"clearData":true}</componentSetting>
+            <componentId>AWSUI.TreeDictionary</componentId>
+            <componentSetting>{"leafField":"PARENT_CON_TYPE_ID","leafValue":"0","leafS":"notEql","filterField":"","filterS":"","filterValue":"","filter":[],"multiselect":false,"checkInherit":true,"separator":",","allPath":false,"allPathSeparator":",","searchShow":"table","fileName":"$[CON_TYPE_NM]","getFields":"CON_TYPE_NM|CON_TYPE_ID","displayField":"","fillBackFields":"HTFLNM|HTFLPK","pId":"PARENT_CON_TYPE_ID","dId":"CON_TYPE_ID","mapping":{"source":"CON_TYPE_NM|CON_TYPE_ID","target":"HTFLNM|HTFLPK"},"placeholder":"","dialogName":"","mappingRule":"leaf;parent;","iconCls":"","advCls":"","dataType":"localJDBC","data":{"sql":"select * from BO_TJ_HTFL where PARENT_CON_TYPE_ID='0'","rootSql":""},"boUrlFormData":{"hrefSelVal":"nothing"}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -127,10 +121,9 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>4e2c329f-9b75-4b65-ad7d-ffabf14a4c5b</id>
@@ -157,7 +150,6 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>19a72f02-46f6-418d-b679-1b6af56b96cf</id>
@@ -169,7 +161,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.awspaas.user.apps.tianjiu.base","placeholder":"","separator":",","dictionryName":"dic_4ef81abdfab74cb3a6d4aa3ef7597cf4.xml","xmlShowRule":false,"validate":false,"clearData":true}</componentSetting>
+            <componentSetting>{"placeholder":"","mode":"dialog","separator":",","dictionryName":"dic_4ef81abdfab74cb3a6d4aa3ef7597cf4.xml","sourceAppId":"com.awspaas.user.apps.tianjiu.base","multiple":false,"xmlShowRule":false,"validate":false,"clearData":false,"boUrlFormData":{"hrefSelVal":"nothing"}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -181,10 +173,9 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>fd8a7158-d4cb-42b3-b848-fe8afc64547e</id>
@@ -196,7 +187,7 @@
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.CheckboxGroups</componentId>
-            <componentSetting>{"mapping":{"source":"JSBM","target":"this"},"data":{"sql":"SELECT JSNM,JSBM FROM BO_EU_CWZT_JSDA"},"num":"5","readonlyDisplayAll":true,"display":"JSNM","dataType":"localJDBC","separator":"|"}</componentSetting>
+            <componentSetting>{"num":"5","readonlyDisplayAll":true,"separator":"|","mapping":{"source":"JSBM","target":"this"},"display":"JSNM","dataType":"localJDBC","data":{"sql":"SELECT JSNM,JSBM FROM BO_EU_CWZT_JSDA"}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -211,46 +202,18 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>54b6bb69-70de-4b25-991f-37cb35140e04</id>
             <name>GZYWXNM</name>
-            <title>部门名称</title>
+            <title>业务线名称</title>
             <columnType>TEXT</columnType>
-            <length>1000</length>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Address</componentId>
-            <componentSetting>{"isFullDeptPath":false,"addressType":"dept","addressSetting":{"choiceType":"multiple","delimiter":",","leafType":"dept"},"deptTargetField":"GZYWXNM_PK,GZYWXNM","isLiveSearch":true,"range":"all","deptSourceField":"DEPTID,DEPTNAME","placeholder":""}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule>{"type":"org","orgtype":""}</displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
-        </boItem>
-        <boItem>
-            <id>ab137547-320d-47de-b619-fa35fed6233e</id>
-            <name>GZYWXNM_PK</name>
-            <title>部门PK</title>
-            <columnType>TEXT</columnType>
-            <length>1000</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>200</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <componentSetting>{"placeholder":"","addressType":"dept","isLiveSearch":true,"addressSetting":{"delimiter":",","choiceType":"single","leafType":"dept"},"range":"all","isFullDeptPath":false,"deptSourceField":"DEPTID,DEPTNAME","deptTargetField":"GZYWXBM,GZYWXNM"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -265,7 +228,32 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>cb759198-b07f-4908-acd5-fbc809ab060b</id>
+            <name>GZYWXBM</name>
+            <title>部门PK</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
         </boItem>
     </boItems>
     <boIndexs>
@@ -274,7 +262,6 @@
             <name>AWS_IN_5E3A663C9929</name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
-            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

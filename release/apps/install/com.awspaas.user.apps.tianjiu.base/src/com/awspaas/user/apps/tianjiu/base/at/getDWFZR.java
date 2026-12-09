@@ -7,7 +7,14 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSExpressionException;
 
-public class getDWFZR  extends AbstExpression {
+public class getDWFZR extends AbstExpression {
+
+    private static final int MAX_PARENT_WALK = 10;
+    private static final int WORK_NO_LENGTH = 8;
+    private static final String DEFAULT_LEVEL = "1";
+    private static final String LEVEL_11 = "11";
+    private static final String[] WORK_NO_PREFIXES = {"TJ", "XN", "JZ"};
+
     public String getDescription() {
         return "获取当前流程的单位负责人/中心负责人";
     }
@@ -22,91 +29,103 @@ public class getDWFZR  extends AbstExpression {
 
     public getDWFZR(ExpressionContext atContext, String expressionValue) {
         super(atContext, expressionValue);
-        // TODO Auto-generated constructor stub
     }
+
+    /**
+     * 从经办部门往上找到目标层级（默认一级；特殊部门表按 BMCJ；层级 11 按 11），
+     * 再取该部门 EXT2 负责人工号对应的 userid。
+     */
     @Override
     public String execute(String expression) throws AWSExpressionException {
-        //通过代码查找单位负责人：输入参数：部门id 。 从当前经办部门往上找到部门层级为一级的部门，过一级部门的负责人（增加一个表，这个表里的部门不找一级找二级，例如健康小屋）
+        // 通过代码查找单位负责人：输入参数：部门id 。从当前经办部门往上找到部门层级为一级的部门，取一级部门的负责人（增加一个表，这个表里的部门不找一级找二级，例如健康小屋）
         String strUid = getParameter(expression, 1); // 流程创建人的uid
-        String strDeptPathid= getParameter(expression, 2); // 流程经办部门的id全路径
+        String strDeptPathid = getParameter(expression, 2); // 流程经办部门的id全路径
         String strDeptid = getParameter(expression, 3); // 流程经办部门的id
 
-        String dwfzr="";
-        String deptid=strDeptid;
-        String dwfzrGH="";
+        String dwfzr = "";
+        String deptid = strDeptid;
+        String dwfzrGH = "";
+        String level = resolveTargetLevel(trimDeptPath(strDeptPathid));
         int loopCount = 0;
-        while (true && loopCount<10){
+        while (loopCount < MAX_PARENT_WALK && UtilString.isNotEmpty(deptid)) {
             loopCount++;
-            String chkDeptSql="select " +
-            //03debcc2-ec3a-44bf-a733-6863ad29c5f5的角色是共享员工     ab2d12cd-6f5d-4e66-8cce-5bdfc4c1c94c才是单位负责人
-//            		"  (select count(*) from orguser where userid='"+strUid+"' and departmentid='"+strDeptid+"' and roleid='03debcc2-ec3a-44bf-a733-6863ad29c5f5' and closed=0) " +
-//            		"+ (select count(*) from orgusermap where userid='"+strUid+"' and departmentid='"+strDeptid+"' and roleid='03debcc2-ec3a-44bf-a733-6863ad29c5f5' and isshow=1 )  " +
-                    "  (select count(*) from orguser where userid='"+strUid+"' and departmentid='"+strDeptid+"' and roleid='ab2d12cd-6f5d-4e66-8cce-5bdfc4c1c94c' and closed=0) " +
-                    "+ (select count(*) from orgusermap where userid='"+strUid+"' and departmentid='"+strDeptid+"' and roleid='ab2d12cd-6f5d-4e66-8cce-5bdfc4c1c94c' and isshow=1 )  " +
-                    "  as totalcount from DUAL";
-            //System.out.println("getDWFZR--chkDeptSql:"+chkDeptSql);
-            int deptCount=DBSql.getInt(chkDeptSql,"totalcount");
-            if (deptCount == 0) {
-
+            String bmcjSql = "select EXT2,EXT4,PARENTDEPARTMENTID from ORGDEPARTMENT where CLOSED=0 and ID='"
+                    + deptid + "'";
+            RowMap deptData = DBSql.getMap(bmcjSql, new Object[0]);
+            if (deptData == null) break;
+            String dept_hierarchy_level_id = deptData.getString("EXT4");
+            if (LEVEL_11.equals(dept_hierarchy_level_id)) {
+                level = LEVEL_11;
             }
-
-            if(UtilString.isNotEmpty(deptid)){
-
-                String bmcjSql="select ext4,departmentname  from orgdepartment where closed=0 and id='"+deptid+"'";
-                //System.out.println("getDWFZR--bmcjSql:"+bmcjSql);
-                RowMap deptData =DBSql.getMap(bmcjSql,new Object[0]);
-                String dept_hierarchy_level_id=deptData.getString("ext4");
-                String deptName=deptData.getString("departmentname");
-
-                // 判断最后一位是不是 /
-                if (strDeptPathid.endsWith("/")) {
-                    // 截取 0 ~ 倒数第二位
-                    strDeptPathid= strDeptPathid.substring(0, strDeptPathid.length() - 1);
+            if (UtilString.isNotEmpty(dept_hierarchy_level_id) && level.equals(dept_hierarchy_level_id)) {
+                String bmfzr = deptData.getString("EXT2");
+                dwfzrGH = extractWorkNo(bmfzr);
+                String dwfzrid = findUserIdByWorkNo(dwfzrGH);
+                if (UtilString.isNotEmpty(dwfzrid)) {
+                    dwfzr = dwfzrid;
                 }
-                String chkSql="select * from BO_EU_OTHERDEPART where instr('"+strDeptPathid+"',DEPARTMENTID)>0" +
-                        " and SUBSTR('"+strDeptPathid+"', -LENGTH(departmentid)) <>departmentid";
-                //System.out.println("getDWFZR--chkSql:"+chkSql);
-                RowMap rmCkData = DBSql.getMap(chkSql, new Object[0]);//判断是否是特殊部门表里的部门，特殊部门单位负责人不取一级 取二级
-
-                String level="1";
-                if(rmCkData!=null){
-                    level=rmCkData.getString("bmcj");
-                }
-                if("11".equals(dept_hierarchy_level_id)){
-                    level="11";
-                }
-                //System.out.println("getDWFZR--dept_hierarchy_level_id:"+dept_hierarchy_level_id);
-                if(UtilString.isNotEmpty(dept_hierarchy_level_id) && level.equals(dept_hierarchy_level_id)) {
-                String bmfzrSql="select ext2 from orgdepartment where closed=0 and id='"+deptid+"'";
-                //System.out.println("getDWFZR--bmfzrSql:"+bmfzrSql);
-
-                String bmfzr=DBSql.getString(bmfzrSql);
-                if(UtilString.isNotEmpty(bmfzr)&&bmfzr.contains("TJ")){
-                    dwfzrGH=bmfzr.substring(bmfzr.indexOf("TJ"),bmfzr.indexOf("TJ")+8);
-                }else if(UtilString.isNotEmpty(bmfzr)&&bmfzr.contains("XN")){
-                    dwfzrGH=bmfzr.substring(bmfzr.indexOf("XN"),bmfzr.indexOf("XN")+8);
-                }else if(UtilString.isNotEmpty(bmfzr)&&bmfzr.contains("JZ")){
-                    dwfzrGH=bmfzr.substring(bmfzr.indexOf("JZ"),bmfzr.indexOf("JZ")+8);
-                }
-
-               String dwfzridSql="select userid from orguser where userno='"+dwfzrGH+"' and closed=0";
-                //System.out.println("getDWFZR--dwfzridSql:"+dwfzridSql);
-               String dwfzrid=DBSql.getString(dwfzridSql);
-
-               if(UtilString.isNotEmpty(dwfzrid)){
-                   dwfzr=dwfzrid;
-                   //System.out.println("getDWFZR--dwfzr111:"+dwfzr);
-               }
-                    break;
-                }else{
-                    String bmSql="select parentdepartmentid from orgdepartment where closed=0 and id='"+deptid+"'";
-                    //System.out.println("getDWFZR--else--bmSql:"+bmSql);
-                    deptid=DBSql.getString(bmSql);
-                }
-
+                break;
             }
-
+            deptid = deptData.getString("PARENTDEPARTMENTID");
         }
         return dwfzr;
+    }
+
+    /**
+     * 去掉部门全路径末尾的 /。
+     */
+    private static String trimDeptPath(String strDeptPathid) {
+        if (UtilString.isEmpty(strDeptPathid)) {
+            return "";
+        }
+        if (strDeptPathid.endsWith("/")) {
+            return strDeptPathid.substring(0, strDeptPathid.length() - 1);
+        }
+        return strDeptPathid;
+    }
+
+    /**
+     * 路径落在 BO_EU_OTHERDEPART 时用表里的 BMCJ（如健康小屋取二级），否则取一级。
+     */
+    private static String resolveTargetLevel(String strDeptPathid) {
+        if (UtilString.isEmpty(strDeptPathid)) {
+            return DEFAULT_LEVEL;
+        }
+        String chkSql = "select BMCJ from BO_EU_OTHERDEPART where instr('" + strDeptPathid + "',DEPARTMENTID)>0"
+                + " and SUBSTR('" + strDeptPathid + "', -LENGTH(departmentid)) <>departmentid";
+        RowMap rmCkData = DBSql.getMap(chkSql, new Object[0]);
+        if (rmCkData == null) {
+            return DEFAULT_LEVEL;
+        }
+        String level = rmCkData.getString("BMCJ");
+        return UtilString.isEmpty(level) ? DEFAULT_LEVEL : level;
+    }
+
+    /**
+     * 从部门 EXT2 中截取 TJ/XN/JZ 开头的 8 位工号。
+     */
+    private static String extractWorkNo(String bmfzr) {
+        if (UtilString.isEmpty(bmfzr)) {
+            return "";
+        }
+        for (int i = 0; i < WORK_NO_PREFIXES.length; i++) {
+            String prefix = WORK_NO_PREFIXES[i];
+            int index = bmfzr.indexOf(prefix);
+            if (index >= 0 && index + WORK_NO_LENGTH <= bmfzr.length()) {
+                return bmfzr.substring(index, index + WORK_NO_LENGTH);
+            }
+        }
+        return "";
+    }
+
+    /**
+     * 按工号取未关闭用户的 USERID。
+     */
+    private static String findUserIdByWorkNo(String dwfzrGH) {
+        if (UtilString.isEmpty(dwfzrGH)) {
+            return "";
+        }
+        String dwfzrid = DBSql.getString("select userid from orguser where userno='" + dwfzrGH + "' and closed=0");
+        return UtilString.isEmpty(dwfzrid) ? "" : dwfzrid;
     }
 }
