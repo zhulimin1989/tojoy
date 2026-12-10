@@ -78,26 +78,10 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
             }
         }
 
-        List<BO> lsYGFK = ctx.getBOQuery("BO_EU_APMGT_YGPD").list();
-        if (lsYGFK.size() > 0) {
-            for (BO boYgFK : lsYGFK) {
-                BigDecimal DETAILED_AMOUNT = new BigDecimal(boYgFK.getString("DETAILED_AMOUNT"));
-                if (DETAILED_AMOUNT == null || BigDecimal.ZERO.equals(DETAILED_AMOUNT)) {
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "付款明细金额不能为空或为0");
-                }
-            }
-        }
-
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_YGRD").list();
         if (lsYgBx.size() > 0) {
             String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
             for (BO boYgBx : lsYgBx) {
-
-                BigDecimal DETAILED_AMOUNT=new BigDecimal(boYgBx.getString("DETAILED_AMOUNT"));
-                if(DETAILED_AMOUNT==null || BigDecimal.ZERO.equals(DETAILED_AMOUNT)){
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "冲销明细金额不能为空或为0");
-                }
-
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
                 String strHsbmPk = boYgBx.getString("ACCOUNT_DEPARTMENT_PK");
                 String strHsbmCkSql = "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='"

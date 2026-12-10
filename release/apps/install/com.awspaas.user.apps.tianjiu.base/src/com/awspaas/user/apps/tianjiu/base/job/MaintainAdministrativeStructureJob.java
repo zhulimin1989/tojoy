@@ -16,12 +16,14 @@ import com.awspaas.user.apps.tianjiu.base.po.orgDept;
 import com.awspaas.user.apps.tianjiu.base.po.orgUser;
 import com.awspaas.user.apps.tianjiu.base.po.psnJobs;
 import com.awspaas.user.apps.tianjiu.base.util.tianjiuBaseConst;
+import groovy.util.logging.Slf4j;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import org.apache.log4j.Logger;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
@@ -45,6 +47,7 @@ import java.util.concurrent.TimeUnit;
  * 部门按 parentId 先父后子写入，dept_hierarchy_level_id 写入 ORGDEPARTMENT.EXT3 和 EXT4。
  * 人员挂到主岗部门；同一批账号里的汇报上级先入库。
  */
+@Slf4j
 public class MaintainAdministrativeStructureJob implements IJob {
     private static final int PAGE_SIZE = 300;
     private static final int MAX_PAGE = 500;
@@ -72,6 +75,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
     private static final int DEPT_SKIP = 0;
     private static final int DEPT_DONE = 1;
     private static final int DEPT_DEFER = 2;
+    private static final Logger log = Logger.getLogger(MaintainAdministrativeStructureJob.class);
 
     private String resolvedCompanyId;
     private String resolvedEmployeeRoleId;
@@ -121,13 +125,13 @@ public class MaintainAdministrativeStructureJob implements IJob {
         }
 
         try {
-            System.err.println("行政架构人员数据同步服务========开始");
-            System.err.println("同步开始时间:" + beginDate);
-            System.err.println("同步结束时间:" + endDate);
+            log.info("行政架构人员数据同步服务========开始");
+            log.info("同步开始时间:" + beginDate);
+            log.info("同步结束时间:" + endDate);
             syncDepartments(indexDepartments(getTimeMethodAddCompanyInfoData(beginDate, endDate)));
             syncUsers(beginDate, endDate);
             syncConcurrentPosts(beginDate, endDate);
-            System.err.println("行政架构人员数据同步服务========结束");
+            log.info("行政架构人员数据同步服务========结束");
         } catch (Exception e) {
             LogAPI.getLogger(this.getClass()).error("行政架构人员数据同步服务异常", e);
         }
@@ -188,14 +192,14 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 } catch (Exception e) {
                     progressed = true;
                     skipped++;
-                    logError("同步部门失败, id=" + dept.getId() + ", name=" + dept.getName(), e);
+                    log.error("同步部门失败, id=" + dept.getId() + ", name=" + dept.getName(), e);
                 }
             }
             if (deferred.isEmpty() || !progressed) {
                 for (int i = 0; i < deferred.size(); i++) {
                     orgDept dept = deferred.get(i);
                     skipped++;
-                    logError("上级部门不存在，跳过部门同步。deptId=" + dept.getId()
+                    log.error("上级部门不存在，跳过部门同步。deptId=" + dept.getId()
                             + ", parentId=" + dept.getParentId()
                             + ", hierarchyLevelId=" + dept.getDept_hierarchy_level_id(), null);
                 }
@@ -208,7 +212,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 missingLevel++;
             }
         }
-        System.err.println("组织同步完成, 成功=" + done + ", 跳过=" + skipped
+        log.info("组织同步完成, 成功=" + done + ", 跳过=" + skipped
                 + ", 未提供dept_hierarchy_level_id=" + missingLevel);
     }
 
@@ -384,7 +388,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
         List<orgUser> orderedUsers = orderUsersByReportLeader(users);
         boolean financeUserTableExists = DBSql.isExists("BO_EU_YWCW", "USERID");
         if (!financeUserTableExists) {
-            System.err.println("财务人员表 BO_EU_YWCW 不存在或为空，跳过财务人员过滤");
+            log.error("财务人员表 BO_EU_YWCW 不存在或为空，跳过财务人员过滤");
         }
         int done = 0;
         int skipped = 0;
@@ -412,10 +416,10 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 }
             } catch (Exception e) {
                 skipped++;
-                logError("同步账号失败, account=" + user.getAccountNo(), e);
+                log.error("同步账号失败, account=" + user.getAccountNo(), e);
             }
         }
-        System.err.println("人员同步完成, 成功=" + done + ", 跳过=" + skipped);
+        log.info("人员同步完成, 成功=" + done + ", 跳过=" + skipped);
     }
 
     /**
@@ -470,7 +474,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
         try {
             orgApi.unfreezeUser(uid);
         } catch (Exception e) {
-            logError("激活账户失败, uid=" + uid, e);
+            log.error("激活账户失败, uid=" + uid, e);
         }
     }
 
@@ -550,7 +554,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
             throw new IllegalStateException("未找到员工角色，请检查 ORGROLE 数据");
         }
         resolvedEmployeeRoleId = roleId;
-        System.err.println("员工角色ID不存在，使用当前环境角色: " + roleId);
+        log.error("员工角色ID不存在，使用当前环境角色: " + roleId);
         return resolvedEmployeeRoleId;
     }
 
@@ -640,12 +644,12 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 }
             } catch (Exception e) {
                 skipped++;
-                logError("同步兼职失败, postId=" + post.getConcurrent_post_id()
+                log.error("同步兼职失败, postId=" + post.getConcurrent_post_id()
                         + ", userNo=" + post.getPersonnumber()
                         + ", deptNo=" + post.getConcurrent_post_department_id(), e);
             }
         }
-        System.err.println("兼职同步完成, 成功=" + done + ", 结束态处理=" + ended + ", 跳过=" + skipped);
+        log.info("兼职同步完成, 成功=" + done + ", 结束态处理=" + ended + ", 跳过=" + skipped);
     }
 
     /**
@@ -801,13 +805,13 @@ public class MaintainAdministrativeStructureJob implements IJob {
             }
             if (UtilString.isEmpty(matched) && companies.size() == 1 && companies.get(0) != null) {
                 matched = emptyIfNull(companies.get(0).getId());
-                System.err.println("未找到单位编号 " + tianjiuBaseConst.COMPANYNO_TOJOY
+                log.error("未找到单位编号 " + tianjiuBaseConst.COMPANYNO_TOJOY
                         + "，单单位环境使用实际单位ID=" + matched);
             }
         }
         if (UtilString.isEmpty(matched)) {
             matched = tianjiuBaseConst.COMPANYID_TOJOY;
-            logError("未找到天九公司单位，回退使用配置ID=" + matched
+            log.error("未找到天九公司单位，回退使用配置ID=" + matched
                     + "，如创建部门仍失败请检查 BPM 单位数据", null);
         }
         resolvedCompanyId = matched;
@@ -973,7 +977,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
             String code = result.getString("Code");
             String totalText = result.getString("Total");
             if (!"200".equals(code)) {
-                System.err.println("IDM接口返回非200, url=" + url + ", page=" + pageIndex + ", code=" + code);
+                log.error("IDM接口返回非200, url=" + url + ", page=" + pageIndex + ", code=" + code);
                 break;
             }
             int total = parseTotal(totalText);
@@ -983,7 +987,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
             Object data = result.get("Data");
             List<T> page = data == null ? null : JSON.parseArray(JSON.toJSONString(data), clazz);
             int size = page == null ? 0 : page.size();
-            System.out.println(url + " page=" + pageIndex + ", total=" + totalText + ", size=" + size);
+            log.info(url + " page=" + pageIndex + ", total=" + totalText + ", size=" + size);
             if (size == 0) {
                 break;
             }
@@ -1064,17 +1068,6 @@ public class MaintainAdministrativeStructureJob implements IJob {
         return emptyIfNull(left).equals(emptyIfNull(right));
     }
 
-    /**
-     * 同时打控制台和 AWS 日志；exception 为空只记消息。
-     */
-    private void logError(String message, Exception exception) {
-        System.err.println(message);
-        if (exception == null) {
-            LogAPI.getLogger(this.getClass()).error(message);
-        } else {
-            LogAPI.getLogger(this.getClass()).error(message, exception);
-        }
-    }
 
     /**
      * 按部门 EXT2 负责人工号同步直属领导和单位负责人。定时入口当前未调用。

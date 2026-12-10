@@ -2,16 +2,16 @@
 <dictionary>
     <id>a332d325-71c6-4a05-b6c3-da977cc744d2</id>
     <createUser>liangxuedong</createUser>
-    <createTime>2024-12-27 14:23:42</createTime>
-    <updateUser>liangxuedong</updateUser>
-    <updateTime>2024-12-27 14:23:42</updateTime>
+    <createTime>2025-12-31 11:48:59</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2025-12-31 11:48:59</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrR8kgIK3ZCjBN1MxS6b4TxqfLzOeTe3z8ca7eqBBhQq3GpMa7HMAIN2BnxsTbTUaQ</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>员工付款</categoryName>
     <title>员工业务线</title>
-    <data>SELECT * from BO_EU_YWXWH WHERE  YWXSQ='$getForm(SSJT)'or  '$getForm(SSJT)'='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e' </data>
-    <sql>SELECT * from BO_EU_YWXWH WHERE  YWXSQ='$getForm(SSJT)'or  '$getForm(SSJT)'='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e' </sql>
+    <data>SELECT * from BO_EU_YWXWH where  YWXFW='1' order by SSJT desc</data>
+    <sql>SELECT * from BO_EU_YWXWH where  YWXFW='1' order by SSJT desc</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -26,8 +26,8 @@
         <targetName>SSJT</targetName>
         <nameType>文本</nameType>
         <title>所属集团</title>
-        <width>100</width>
-        <filter>false</filter>
+        <width>197</width>
+        <filter>true</filter>
         <hidden>false</hidden>
         <DWID></DWID>
         <uicomponent></uicomponent>
@@ -43,7 +43,7 @@
         <targetName>YWX</targetName>
         <nameType>文本</nameType>
         <title>业务线</title>
-        <width>100</width>
+        <width>155.00604248046875</width>
         <filter>true</filter>
         <hidden>false</hidden>
         <DWID></DWID>
@@ -60,8 +60,8 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"SELECT * from BO_EU_YWXWH WHERE  YWXSQ='$getForm(SSJT)'or  '$getForm(SSJT)'='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e' "},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
-    <targetSourceConfig>{"formSourceSetting":{"id":"45e63526-9851-4f6e-a196-6c1dd060d871","name":"员工付款主表","categoryName":"应付管理","appId":"com.awspaas.user.apps.tjapmgt","formID":"a6bec430-c3b8-47db-a99c-3c2641811d2b"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT * from BO_EU_YWXWH where  YWXFW='1' order by SSJT desc"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"a6bec430-c3b8-47db-a99c-3c2641811d2b","appId":"com.awspaas.user.apps.tjapmgt","name":"员工付款主表","id":"45e63526-9851-4f6e-a196-6c1dd060d871","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>
     <defaultSelectData>true</defaultSelectData>

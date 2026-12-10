@@ -77,14 +77,14 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                         " SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ" +
                         " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
                         " WHERE M.BINDID = P.ID" +
-                        " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID='obj_fd6a8933299e4d4481e7dbd75ed0dadc' " +
+                        " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  " +
                         " AND M.HTDH = '" + strHtbh + "'" +
                         " GROUP BY M.HTDH" +
                         " UNION ALL" +
                         " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
                         " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
                         " WHERE M.BINDID = P.ID" +
-                        " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID='obj_e51d4f13cde74312abada482104e0c27' " +
+                        " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')    " +
                         " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                         " GROUP BY M.CONTRACT_NUMBER )";
                 String strJehj = DBSql.getString(strJehjSql);

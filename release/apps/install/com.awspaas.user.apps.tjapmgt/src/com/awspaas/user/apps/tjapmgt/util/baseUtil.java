@@ -1,5 +1,10 @@
 package com.awspaas.user.apps.tjapmgt.util;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.List;
 
@@ -33,6 +38,498 @@ public class baseUtil {
         }
         return ro.toString();
     }
+	
+	//回写人力成本及成本费用支出通用执行数	
+		public static  void  hxzxsSumNDDCL(String bindId,String table,String yf){
+			
+			 System.out.println("apps.fundingplan.util.baseUtil.hxzxsSumNDDCL:"+"开始！！！！！！！！！！！！！ ");
+		        System.out.println("capps.fundingplan.util.baseUtil.hxzxsSumNDDCL_CWGTX——bindId:"+bindId);
+		    
+				        DBSql.update("update  "+table+"  set  JEW=(select sum(JEW) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  NDYSHJ=(select sum(NDYSHJ) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  ONEM=(select sum(ONEM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TWOM=(select sum(TWOM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  THREEM=(select sum(THREEM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  FOURM=(select sum(FOURM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  FIVEM=(select sum(FIVEM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  SIXM=(select sum(SIXM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  SEVENM=(select sum(SEVENM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  EIGHTM=(select sum(EIGHTM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  NINEM=(select sum(NINEM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TENM=(select sum(TENM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  ELEVENM=(select sum(ELEVENM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TWELVEM=(select sum(TWELVEM) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				    	
+				        DBSql.update("update  "+table+"  set  JEW=(select JEW*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  NDYSHJ=(select NDYSHJ*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  ONEM=(select ONEM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TWOM=(select TWOM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  THREEM=(select THREEM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  FOURM=(select FOURM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  FIVEM=(select FIVEM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  SIXM=(select SIXM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  SEVENM=(select SEVENM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  EIGHTM=(select EIGHTM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  NINEM=(select NINEM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TENM=(select TENM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  ELEVENM=(select ELEVENM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  TWELVEM=(select TWELVEM*0.3 from "+table+" where BINDID='"+bindId+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindId+"' ");
+				    
+				        DBSql.update("update  "+table+"  set  NDYSHJ=NVL(JEW, 0)+NVL(YSTZJ, 0) where "
+				        		+ "BINDID='"+bindId+"'  ");
+				        
+				        baseUtil.hxzxsSum(bindId,table,"ONEM"); 
+				        baseUtil.hxzxsSum(bindId,table,"TWOM"); 
+				        baseUtil.hxzxsSum(bindId,table,"THREEM"); 
+				        baseUtil.hxzxsSum(bindId,table,"FOURM"); 
+				        baseUtil.hxzxsSum(bindId,table,"FIVEM"); 
+				        baseUtil.hxzxsSum(bindId,table,"SIXM"); 
+				        baseUtil.hxzxsSum(bindId,table,"SEVENM"); 
+				        baseUtil.hxzxsSum(bindId,table,"EIGHTM"); 
+				        baseUtil.hxzxsSum(bindId,table,"NINEM"); 
+				        baseUtil.hxzxsSum(bindId,table,"TENM"); 
+				        baseUtil.hxzxsSum(bindId,table,"ELEVENM"); 
+				        baseUtil.hxzxsSum(bindId,table,"TWELVEM"); 
+				        baseUtil.hxzxsSum(bindId,table,"JEW"); 
+				        baseUtil.hxzxsSum(bindId,table,"NDYSHJ"); 
+				        
+				        
+				        
+				        DBSql.update("update  "+table+"  set  LYSJZX=ONEM+TWOM+THREEM+FOURM+FIVEM+SIXM+SEVENM+EIGHTM+NINEM+TENM+ELEVENM+TWELVEM where  BINDID='"+bindId+"' ");
+				        DBSql.update("update  "+table+"  set  LYSJZX=(select sum(LYSJZX) from "+table+" where BINDID='"+bindId+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindId+"' ");
+				        
+				        DBSql.update("update  "+table+"  set  LYSJZX=(select sum(LYSJZX) from "+table+" where BINDID='"+bindId+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum(LYSJZX) from "+table+" where BINDID='"+bindId+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindId+"' ");
+				        baseUtil.hxzxsSum(bindId,table,"LYSJZX"); 
+				       
+				        String ETSql="select * from  "+table+"  where bindid='"+bindId+"' ";
+				    	   	List<RowMap> dataLists = DBSql.getMaps(ETSql);
+				    	 	if  (dataLists != null && dataLists.size() > 0) {
+				    	 		for (RowMap rowMaps : dataLists) {
+				    	 			 try {
+				    	 				 //累月实际执行
+				    	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+				    	 			     //年度预算
+				    	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+				    	 			    //年度预算达成率
+				    	 			BigDecimal NDYSDC=new BigDecimal("0");
+				    	 			String ID=rowMaps.getString("ID");  
+				    	 			
+				    	 			//预算>0  执行/预算   	 			预算=0  空				预算<0 2-执行/预算
+				    	 		  
+				    	 			int result = NDYSHJ.compareTo(BigDecimal.ZERO);
+
+				    	 	        if (result > 0) {
+				    	 	            System.out.println(NDYSHJ + " 大于 0");
+				    	 	           NDYSDC=LYSJZX.divide(NDYSHJ, 6, RoundingMode.HALF_UP);
+				    	 	           NDYSDC=NDYSDC.multiply(new BigDecimal("100")).setScale(6, RoundingMode.HALF_UP);
+				    	 	            
+				    	 	        } else if (result == 0) {
+				    	 	        	 NDYSDC=new BigDecimal("0");
+				    	 	        } else {
+				    	 	            System.out.println(NDYSHJ + " 小于 0");
+				    	 	            NDYSDC= LYSJZX.divide(NDYSHJ, 6, RoundingMode.HALF_UP);
+				    	 	            NDYSDC= new BigDecimal("2").subtract(NDYSDC);
+				    	 	            NDYSDC=NDYSDC.multiply(new BigDecimal("100")).setScale(6, RoundingMode.HALF_UP);
+				    	 	        }
+				    	 			
+				    	 	       DBSql.update(" update   "+table+"  set  NDYSDC='"+NDYSDC+"'  where  ID='"+ID+"' ");
+				    	 			} catch (NumberFormatException e) {
+				    	 	            // 处理字符串格式不正确的情况
+				    	 	            System.err.println("字符串格式错误，无法转换为BigDecimal: " + e.getMessage());
+				    	 	        }
+				    	 			
+				    	 			
+				    	 		     }
+				    	 		}
+					
+			  DBSql.update("update  "+table+" set DYZX="+yf+"  where  bindid='"+bindId+"'"  );
+			
+		}
+	  
+		//回写人力成本及成本费用支出通用执行数	
+		public static  void  hxzxsSum(String bindid,String table,String zname){
+			
+//			System.out.println("baseUtil.hxzxsSum:bindid_"+bindid+"_table_"+table+"_zname_"+zname);
+//			System.out.println("baseUtil.hxzxsSum_2.8"+"update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
+//			System.out.println("baseUtil.hxzxsSum_2.12"+"update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
+			
+			DBSql.update("update  "+table+"  set  "+zname+"=(select "+zname+"*0.3 from "+table+"  where BINDID='"+bindid+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindid+"' ");
+			DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
+			DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.12','4.3'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('4.2'))   where BM='4.4' and BINDID='"+bindid+"' ");
+			
+			
+		   
+			
+		}	
+	
+	
+//回写对公执行数	
+public static  void  hxzxsDG(String BINDID, BO boFkbxM){
+	//付款类型： 1付款   2还款
+	 String  PAYMENT_TYPE =  boFkbxM.getString("PAYMENT_TYPE");
+	 //业务线
+	 String  YWX = boFkbxM.getString("YWX");
+	 //付款单位
+	 String  PAYMENT_UNIT = boFkbxM.getString("PAYMENT_UNIT");
+	 //收款单位
+	 String  PAYEE = boFkbxM.getString("PAYEE");
+	 
+	 if((PAYMENT_UNIT.equals("海南天九叁号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九二号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九一号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九五号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))){
+	 
+		 return;
+	 }
+	 if((PAYEE.equals("海南天九叁号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九二号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九一号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九五号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))){
+		 
+		 return;
+	 }
+	 
+
+	
+	 //集团
+	 String  SSJT = DBSql.getString("SELECT SSJT from BO_EU_YWXWH  where   ywx='"+YWX+"'");
+	 
+  	 String  SPDH = DBSql.getString("select DOCUMENT_NUMBER from  BO_EU_APMGT_DGM  where  bindid='"+BINDID+"'");
+
+	 
+     // 获取当前日期
+     LocalDate currentDate = LocalDate.now();
+     
+     // 定义格式化模式为 "yyyy-MM"
+     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMM");
+     
+     // 格式化当前日期为年月格式
+     String formattedDate = currentDate.format(formatter);
+     
+     int currentYear = currentDate.getYear();
+     int currentMonth = currentDate.getMonthValue();
+     
+     String result;
+     if (currentMonth < 3) {
+         // 如果当前月份小于3，输出（当前年-1）'03'-'当前年' '02'
+         String startYear = String.valueOf(currentYear - 1);
+         result = startYear + "03-" + currentYear + "02";
+     } else {
+         // 如果当前月份大于3，输出'2026' '03'-'2027' '02'
+         String startYear = String.valueOf(currentYear);
+         String endYear = String.valueOf(currentYear + 1);
+         result = startYear + "03-" + endYear + "02";
+     }
+     
+     
+     DBSql.update("UPDATE BO_EU_APMGT_DGPD t2  set   t2.XL_LV2_NM = ( SELECT t1.XL_LV2_NM FROM BO_TJ_XJLLXM_DA t1 WHERE t1.XL_LV3_NM = t2.BUSINESS_TYPE) WHERE t2.BINDID = '"+BINDID+"' ");
+     String ETSql="select BUSINESS_TYPE,DETAILED_AMOUNT,XL_LV2_NM from  BO_EU_APMGT_DGPD  where bindid='"+BINDID+"'  and   BUSINESS_TYPE not in (select YWLX  from  BO_EU_ZXSBQ)   and PURPOSE <> '计入阿米巴人力成本'";
+     //资金计划BINDID
+     String  ONEBINDID=DBSql.getString("select  bindid  from  BO_EU_NDJY_M  where  SSYF='"+result+"'  and  TBZX='"+YWX+"'");
+     //资金集团计划BINDID
+     String  TWOBINDID=DBSql.getString("select  bindid  from  BO_EU_1769762790931  where  SSYF='"+result+"'  and  SSJT='"+SSJT+"'");
+     
+     //天九集团计划BINDID
+     String  THREEBINDID=DBSql.getString("select  bindid  from  BO_EU_NDJYHZM_TJJT  where  SSYF='"+result+"'");
+     String yf=mounthP();
+     
+     if(ONEBINDID.equals("")||TWOBINDID.equals("")||THREEBINDID.equals("")){
+    	 
+    	 System.out.println("回写对公执行数_FALSE_BINDID:"+BINDID);
+    	   return ;
+       }
+     
+     List<RowMap> dataLists = DBSql.getMaps(ETSql);
+     if  (dataLists != null && dataLists.size() > 0) {
+			 for (RowMap rowMaps : dataLists) {
+				 //业务类型二级
+				 String YSZJKM=rowMaps.getString("XL_LV2_NM");
+				 //明细人民币金额
+				 String DETAILED_AMOUNT=rowMaps.getString("DETAILED_AMOUNT");
+				 
+				  if(YSZJKM.equals("经营到款")){
+    	        	  YSZJKM="经营收入"; 
+    	          }
+    	          
+    	          if(YSZJKM.equals("内部结算到款")){
+    	        	  YSZJKM="内部结算收入"; 
+    	          }
+    	          if(YSZJKM.equals("战略项目到款")){
+    	        	  YSZJKM="战略项目净到款V3"; 
+    	          }
+    	          
+    	          
+    	          String BUSINESS_TYPE=rowMaps.getString("BUSINESS_TYPE");
+    				if(BUSINESS_TYPE.equals("代收代付款-外籍人员增值税")){
+    					YSZJKM="咨询服务费用"; 
+    				}
+    				
+    				if(BUSINESS_TYPE.equals("代收代付款-外籍人员企业所得税")){
+    					YSZJKM="咨询服务费用"; 
+    				}
+    				
+    				if(BUSINESS_TYPE.equals("个税代扣代缴-劳务报酬所得")){
+    					YSZJKM="劳务费"; 
+    				}
+    				if(BUSINESS_TYPE.equals("个税代扣代缴-离职补偿")){
+    					YSZJKM="招聘解聘费"; 
+    				}
+    				
+    				if(BUSINESS_TYPE.equals("利息补偿")){
+    					YSZJKM="财务费用"; 
+    				}
+    				
+    				
+    				if(BUSINESS_TYPE.equals("合伙人服务费")){
+    					YSZJKM="合伙人权益兑付成本"; 
+    				}
+    			  String LYSJZXSql="";	
+    			  String DYZXSql="";	
+    			  String yfSql="";	
+    			  BO boFkbxm = new BO();
+    			   if(PAYMENT_TYPE.endsWith("1")){
+    		        	  LYSJZXSql="update  BO_EU_NDJY_S  set LYSJZX =" +"NVL( LYSJZX, 0) +"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        	  DYZXSql="update  BO_EU_NDJY_S  set DYZX =" +" NVL( DYZX, 0)+"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        	  yfSql="update  BO_EU_NDJY_S  set "+yf+" =NVL(" +yf+", 0) +"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        		 boFkbxm.set("JE", StringDivideBy10000(DETAILED_AMOUNT)); //金额  
+    			   }else{
+    		        	  LYSJZXSql="update  BO_EU_NDJY_S  set LYSJZX =" +" NVL( LYSJZX, 0)-"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        	  DYZXSql="update  BO_EU_NDJY_S  set DYZX =" +" NVL( DYZX, 0)-"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        	  yfSql="update  BO_EU_NDJY_S  set "+yf+" =NVL(" +yf+", 0) -"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+    		        		 boFkbxm.set("JE", "-"+StringDivideBy10000(DETAILED_AMOUNT)); //金额   
+    			   }
+    	          
+    			   
+    	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_LYSJZXSql:"+LYSJZXSql);
+    	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_DYZXSql:"+DYZXSql);
+    	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_yfSql:"+yfSql);
+    	          DBSql.update(LYSJZXSql);
+    	          // DBSql.update(DYZXSql);
+    	          DBSql.update(yfSql);
+    	          
+    	          
+    	          
+    	          hxzxsSumNDDCL(ONEBINDID,"BO_EU_NDJY_S", yf);
+    	          boFkbxm.set("YWX", YWX); // 业务线
+	    	 		 boFkbxm.set("SSJT", SSJT); // 业务集团
+	    	 		 
+	    	 		 boFkbxm.set("SSMK", "回写对公执行数"); // 所属月份
+	    	 		 boFkbxm.set("YSZJKM", YSZJKM); //业务类型二级
+	    	 		 boFkbxm.set("SSYF", result); //业务类型二级
+	    	 	
+	    	 		 boFkbxm.set("LYSJZXsql", LYSJZXSql); //业务类型二级
+	    	 		 boFkbxm.set("DYZXsql", DYZXSql); //业务类型二级
+	    	 		 boFkbxm.set("yfsql", yfSql); //业务类型二级
+	    	 		 boFkbxm.set("ZXLX", "1"); //业务类型二级
+	    	 		 boFkbxm.set("SPDH", SPDH); //审批单号
+	    	 		 SDK.getBOAPI().createDataBO("BO_EU_ZXS_GC", boFkbxm, null);
+        }	 				    
+    }  
+	   
+	   String bind=DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='"+TWOBINDID+"' ");
+	   //更新集团数据
+	   DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+	   DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+	   DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+	  
+	    hxzxsSumNDDCL(TWOBINDID,"BO_EU_NDJYHZ_JT", yf);
+	   
+//	   bind=DBSql.getString("select  BID   from  BO_EU_NDJYHZM_TJJT  where bindid ='"+THREEBINDID+"' ");
+//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+//	   hxzxsSumNDDCL(THREEBINDID,"BO_EU_NDJYHZS_TJJT", yf);
+
+}
+
+//回写员工执行数	
+public static  void  hxzxsYG(String BINDID, BO boFkbxM){
+	//付款类型： 1付款   2还款
+	String  PAYMENT_TYPE =  boFkbxM.getString("PAYMENT_TYPE");
+	//业务线
+	String  YWX = boFkbxM.getString("YWX");
+	 //业务线
+	//集团
+	String  SSJT = boFkbxM.getString("SSJT");
+	
+	
+	 //付款单位
+	 String  PAYMENT_UNIT = boFkbxM.getString("PAYMENT_UNIT");
+	 //收款单位
+	 String  PAYEE = boFkbxM.getString("PAYEE");
+	 
+	 if((PAYMENT_UNIT.equals("海南天九叁号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九二号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九一号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))||(PAYMENT_UNIT.equals("海南天九五号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("1"))){
+	 
+		 return;
+	 }
+	 if((PAYEE.equals("海南天九叁号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九二号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九一号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))||(PAYEE.equals("海南天九五号飞享管理咨询中心（有限合伙）")&&PAYMENT_TYPE.equals("2"))){
+		 
+		 return;
+	 }
+	
+	// 获取当前日期
+	LocalDate currentDate = LocalDate.now();
+	
+	// 定义格式化模式为 "yyyy-MM"
+	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM");
+	
+	// 格式化当前日期为年月格式
+	String formattedDate = currentDate.format(formatter);
+	
+	int currentYear = currentDate.getYear();
+	int currentMonth = currentDate.getMonthValue();
+	
+	String result;
+	if (currentMonth < 3) {
+		// 如果当前月份小于3，输出（当前年-1）'03'-'当前年' '02'
+		String startYear = String.valueOf(currentYear - 1);
+		result = startYear + "03-" + currentYear + "02";
+	} else {
+		// 如果当前月份大于3，输出'2026' '03'-'2027' '02'
+		String startYear = String.valueOf(currentYear);
+		String endYear = String.valueOf(currentYear + 1);
+		result = startYear + "03-" + endYear + "02";
+	}
+	
+	String LV2_NM="UPDATE BO_EU_APMGT_YGPD t2  set   t2.XL_LV2_NM = ( SELECT t1.XL_LV2_NM FROM BO_TJ_XJLLXM_DA t1 WHERE t1.XL_LV3_NM = t2.BUSINESS_TYPE) WHERE t2.BINDID = '"+BINDID+"' ";
+	DBSql.update(LV2_NM);
+	
+	System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG:"+LV2_NM);
+	String ETSql="select BUSINESS_TYPE,DETAILED_AMOUNT,XL_LV2_NM from  BO_EU_APMGT_YGPD  where bindid='"+BINDID+"'  and  BUSINESS_TYPE not in (select YWLX  from  BO_EU_ZXSBQ)  and PURPOSE <> '计入阿米巴人力成本'";
+	//资金计划BINDID
+	String  ONEBINDID=DBSql.getString("select  bindid  from  BO_EU_NDJY_M  where  SSYF='"+result+"'  and  TBZX='"+YWX+"'");
+	//资金集团计划BINDID
+	String  TWOBINDID=DBSql.getString("select  bindid  from  BO_EU_1769762790931  where  SSYF='"+result+"'  and  SSJT='"+SSJT+"'");
+	
+	//天九集团计划BINDID
+	String  THREEBINDID=DBSql.getString("select  bindid  from  BO_EU_NDJYHZM_TJJT  where  SSYF='"+result+"'");
+	
+	 if(ONEBINDID.equals("")||TWOBINDID.equals("")||THREEBINDID.equals("")){
+    	 
+    	 System.out.println("回写员工执行数_FALSE_BINDID:"+BINDID);
+    	   return ;
+       }
+       
+	
+	 String yf=mounthP();
+	List<RowMap> dataLists = DBSql.getMaps(ETSql);
+	if  (dataLists != null && dataLists.size() > 0) {
+		for (RowMap rowMaps : dataLists) {
+			//业务类型二级
+			String YSZJKM=rowMaps.getString("XL_LV2_NM");
+			//明细人民币金额
+			String DETAILED_AMOUNT=rowMaps.getString("DETAILED_AMOUNT");
+			
+			if(YSZJKM.equals("经营到款")){
+				YSZJKM="经营收入"; 
+			}
+			
+			if(YSZJKM.equals("内部结算到款")){
+				YSZJKM="内部结算收入"; 
+			}
+			if(YSZJKM.equals("战略项目到款")){
+				YSZJKM="战略项目净到款V3"; 
+			}
+			String BUSINESS_TYPE=rowMaps.getString("BUSINESS_TYPE");
+			if(BUSINESS_TYPE.equals("代收代付款-外籍人员增值税")){
+				YSZJKM="咨询服务费用"; 
+			}
+			
+			if(BUSINESS_TYPE.equals("代收代付款-外籍人员企业所得税")){
+				YSZJKM="咨询服务费用"; 
+			}
+			
+			if(BUSINESS_TYPE.equals("个税代扣代缴-劳务报酬所得")){
+				YSZJKM="劳务费"; 
+			}
+			if(BUSINESS_TYPE.equals("个税代扣代缴-离职补偿")){
+				YSZJKM="招聘解聘费"; 
+			}
+			
+			if(BUSINESS_TYPE.equals("利息补偿")){
+				YSZJKM="财务费用"; 
+			}
+			
+			if(BUSINESS_TYPE.equals("合伙人服务费")){
+				YSZJKM="合伙人权益兑付成本"; 
+			}
+			
+			  String LYSJZXSql="";	
+			  String DYZXSql="";	
+			  String yfSql="";	
+			  BO boFkbxm = new BO();
+	          if(PAYMENT_TYPE.endsWith("1")){
+	        	  LYSJZXSql="update  BO_EU_NDJY_S  set LYSJZX =" +"NVL( LYSJZX, 0) +"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  DYZXSql="update  BO_EU_NDJY_S  set DYZX =" +" NVL( DYZX, 0)+"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  yfSql="update  BO_EU_NDJY_S  set "+yf+" =NVL(" +yf+", 0) +"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  boFkbxm.set("JE", StringDivideBy10000(DETAILED_AMOUNT)); //金额
+	          }else{
+	        	  LYSJZXSql="update  BO_EU_NDJY_S  set LYSJZX =" +" NVL( LYSJZX, 0)-"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  DYZXSql="update  BO_EU_NDJY_S  set DYZX =" +" NVL( DYZX, 0)-"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  yfSql="update  BO_EU_NDJY_S  set "+yf+" =NVL(" +yf+", 0) -"+StringDivideBy10000(DETAILED_AMOUNT)  +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
+	        	  boFkbxm.set("JE", "-"+StringDivideBy10000(DETAILED_AMOUNT)); //金额
+	          }
+	          
+	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_LYSJZXSql:"+LYSJZXSql);
+	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_DYZXSql:"+DYZXSql);
+	          System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_yfSql:"+yfSql);
+	          
+	          
+	          
+  	          
+	  		  	 String  SPDH = DBSql.getString("select DOCUMENT_NUMBER from  BO_EU_APMGT_YGM  where  bindid='"+BINDID+"'");
+	  		        
+	    	 		 boFkbxm.set("YWX", YWX); // 业务线
+	    	 		 boFkbxm.set("SSJT", SSJT); // 业务集团
+	    	 		
+	    	 		 boFkbxm.set("SSMK", "回写员工执行数"); // 所属月份
+	    	 		 boFkbxm.set("YSZJKM", YSZJKM); //业务类型二级
+	    	 		 boFkbxm.set("SSYF", result); //业务类型二级
+	    	 		 
+	    	 		 boFkbxm.set("LYSJZXsql", LYSJZXSql); //业务类型二级
+	    	 		 boFkbxm.set("DYZXsql", DYZXSql); //业务类型二级
+	    	 		 boFkbxm.set("yfsql", yfSql); //业务类型二级
+	    	 		 boFkbxm.set("ZXLX", "1"); //业务类型二级
+	    	 		 boFkbxm.set("SPDH", SPDH); //业务类型二级
+	    	 		 SDK.getBOAPI().createDataBO("BO_EU_ZXS_GC", boFkbxm, null);
+	          
+	          DBSql.update(LYSJZXSql);
+	          // DBSql.update(DYZXSql);
+	          DBSql.update(yfSql);
+	          
+	          
+	   	   hxzxsSumNDDCL(THREEBINDID,"BO_EU_NDJY_S", yf);
+		}	 				    
+	}  
+	
+	String bind=DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='"+TWOBINDID+"' ");
+	//更新集团数据
+	DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+	DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+	DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+TWOBINDID+"' ");
+
+	   hxzxsSumNDDCL(TWOBINDID,"BO_EU_NDJYHZ_JT", yf);
+//	   bind=DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='"+THREEBINDID+"' ");   
+//	//更新天九数据
+//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
+// 
+//	   hxzxsSumNDDCL(THREEBINDID,"BO_EU_NDJYHZS_TJJT", yf);
+}	
+
+//金额转万元
+public static String StringDivideBy10000(String value) {
+
+    // 将字符串转换为BigDecimal
+    BigDecimal bigDecimal = new BigDecimal(value);
+
+    // 转换为万元（除以10000）
+    BigDecimal decimal = bigDecimal.divide(new BigDecimal("10000"));
+
+    // 保留两位小数并四舍五入
+    DecimalFormat formatter = new DecimalFormat("0.000000");
+    formatter.setRoundingMode(RoundingMode.HALF_UP);
+
+    // 格式化输出结果
+    String formatNum = formatter.format(decimal);
+	return formatNum;
+}
+	
 public static  void  lshttb(String sqls,String sqls1,String BINDID ){
         //执行跟踪的补偿事件
 		
@@ -58,7 +555,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 	                        " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
 	                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 	                        " WHERE M.BINDID = P.ID" +
-	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 	                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 	                        " GROUP BY M.CONTRACT_NUMBER )");
 	              //冲销总额
@@ -73,7 +570,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 		                        " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" +
 		                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 		                        " WHERE M.BINDID = P.ID" +
-		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 		                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 		                        " GROUP BY M.CONTRACT_NUMBER )");
 			     
@@ -138,7 +635,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 		                        " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" +
 		                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 		                        " WHERE M.BINDID = P.ID" +
-		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 		                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 		                        ")";
 			         
@@ -190,7 +687,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 	                        " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
 	                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 	                        " WHERE M.BINDID = P.ID" +
-	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 	                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 	                        " GROUP BY M.CONTRACT_NUMBER )");
 	              //冲销总额
@@ -205,7 +702,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 		                        " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" +
 		                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 		                        " WHERE M.BINDID = P.ID" +
-		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 		                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 		                        " GROUP BY M.CONTRACT_NUMBER )");
 			     
@@ -244,7 +741,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 		                        " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" +
 		                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 		                        " WHERE M.BINDID = P.ID" +
-		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+		                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 		                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 		                        ")";
 			         
@@ -303,7 +800,7 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 	                        " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" +
 	                        " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
 	                        " WHERE M.BINDID = P.ID" +
-	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86')" +
+	                        " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" +
 	                        " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 	                        ")";
 		         
@@ -342,6 +839,72 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 			Calendar cal = Calendar.getInstance();
 			int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
 			System.out.println(month);
+			
+			
+		        if(month==0){
+		        	month=12;
+		        }
+			
+			String  Lname="";
+			if(month==1){
+				Lname="ONEM";
+			}
+			
+			if(month==2){
+				Lname="TWOM";
+			}
+			
+			if(month==3){
+				Lname="THREEM";
+			}
+			
+			if(month==4){
+				Lname="FOURM";
+			}
+			
+			if(month==5){
+				Lname="FIVEM";
+			}
+			
+			if(month==6){
+				Lname="SIXM";
+			}
+			
+			if(month==7){
+				Lname="SEVENM";
+			}
+			
+			if(month==8){
+				Lname="EIGHTM";
+			}
+			
+			if(month==9){
+				Lname="NINEM";
+			}
+			
+			if(month==10){
+				Lname="TENM";
+			}
+			if(month==11){
+				Lname="ELEVENM";
+			}
+			if(month==12){
+				Lname="TWELVEM";
+			}
+			
+			return Lname;
+		}
+//需要回写的月份
+		public static String mounthP(int month){
+			
+			Calendar cal = Calendar.getInstance();
+			System.out.println(month);
+			
+			
+			
+		        if(month==0){
+		        	month=12;
+		        }
 			String  Lname="";
 			if(month==1){
 				Lname="ONEM";
@@ -2002,18 +2565,18 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 				         TWELVEM=DBSql.getString("SELECT SUM(TWELVEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
 				        DBSql.update("update "+tb+" set  ONEM='"+ONEM+"',TWOM='"+TWOM+"',THREEM='"+THREEM+"',FOURM='"+FOURM+"',FIVEM='"+FIVEM+"',SIXM='"+SIXM+"',SEVENM='"+SEVENM+"',EIGHTM='"+EIGHTM+"',NINEM='"+NINEM+"',TENM='"+TENM+"',ELEVENM='"+ELEVENM+"',TWELVEM='"+TWELVEM+"' where  BINDID='"+bindId+"' and BM in ('2') ");
 			        
-		                DBSql.update("UPDATE   "+tb+"  SET ONEM= (SELECT SUM(ONEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ONEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET TWOM= (SELECT SUM(TWOM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWOM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET THREEM= (SELECT SUM(THREEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(THREEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");    
-						DBSql.update("UPDATE   "+tb+"  SET FOURM= (SELECT SUM(FOURM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FOURM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET FIVEM= (SELECT SUM(FIVEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FIVEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET SIXM= (SELECT SUM(SIXM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SIXM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET SEVENM= (SELECT SUM(SEVENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SEVENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET EIGHTM= (SELECT SUM(EIGHTM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(EIGHTM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET NINEM= (SELECT SUM(NINEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(NINEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET TENM= (SELECT SUM(TENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET ELEVENM= (SELECT SUM(ELEVENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ELEVENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-						DBSql.update("UPDATE   "+tb+"  SET TWELVEM= (SELECT SUM(TWELVEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.2','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWELVEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+		                DBSql.update("UPDATE   "+tb+"  SET ONEM= (SELECT SUM(ONEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ONEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET TWOM= (SELECT SUM(TWOM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWOM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET THREEM= (SELECT SUM(THREEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(THREEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");    
+						DBSql.update("UPDATE   "+tb+"  SET FOURM= (SELECT SUM(FOURM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FOURM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET FIVEM= (SELECT SUM(FIVEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FIVEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET SIXM= (SELECT SUM(SIXM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SIXM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET SEVENM= (SELECT SUM(SEVENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SEVENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET EIGHTM= (SELECT SUM(EIGHTM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(EIGHTM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET NINEM= (SELECT SUM(NINEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(NINEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET TENM= (SELECT SUM(TENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET ELEVENM= (SELECT SUM(ELEVENM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ELEVENM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
+						DBSql.update("UPDATE   "+tb+"  SET TWELVEM= (SELECT SUM(TWELVEM)   from   "+tb+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWELVEM)   from   "+tb+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
 						
 			        
 			        DBSql.update("UPDATE "+tb+"  SET HJM = (SELECT HJM FROM "+tb+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT HJM FROM "+tb+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
@@ -2219,8 +2782,6 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 									 
 									 //明细金额
 									 String DETAILED_AMOUNT=rowMap1.getString("DETAILED_AMOUNT");
-									 
-									 
 									 String  SK_UNIFIED_CD=SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYEE_PK+"'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
 									 String  FK_UNIFIED_CD=SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYMENT_UNIT_PK+"'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
 								     
@@ -2298,7 +2859,6 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 //											 String jtbid=DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='"+SK_UNIFIED_CD+"' and bindid='"+bindid+"' and LCZT='1' ");
 //											 DBSql.update("update  BO_EU_JTTB_Z  set  "+YF+"='"+YF+"+"+DETAILED_AMOUNT+"'   where bindid='"+jtbid+"' and ZBMC='"+FKZBMC+"'");
 											
-											 
 										 }
 									 
 									 }else{
@@ -2523,6 +3083,20 @@ public static  void  lshttb(String sqls,String sqls1,String BINDID ){
 						    
 				    }
 
-				
+//				//回写人力成本及成本费用支出通用执行数	
+//				public static  void  hxzxsSum(String bindid,String table,String zname){
+//					
+//					DBSql.update("update  "+table+"  set  "+zname+"=(select "+zname+"*0.3 from "+table+"  where BINDID='"+bindid+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindid+"' ");
+//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
+//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
+//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.12','4.3'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('4.2'))   where BM='4.4' and BINDID='"+bindid+"' ");
+//					
+//					
+//				     DBSql.update("update   "+table+"   set  LYSJZX=ONEM+TWOM+THREEM+FOURM+FIVEM+SIXM+SEVENM+EIGHTM+NINEM+TENM+ELEVENM+TWELVEM where  BINDID='"+bindid+"' ");
+//				     DBSql.update("update   "+table+"   set  LYSJZX=(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
+//				     DBSql.update("update   "+table+"   set  LYSJZX=(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
+//				    
+//					
+//				}	
 
 }

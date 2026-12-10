@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2024-05-07 13:43:00</createTime>
     <updateUser></updateUser>
-    <updateTime>2024-08-07 17:15:05</updateTime>
+    <updateTime>2026-06-08 14:20:10</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrIO/VvS44h5Oc0PvkUIDCKdZFFr4dsE83XqH4JXtLOY4V+o7C96hm9YnrHjetja/5</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -19,6 +19,8 @@
     <viewType>BOVIEW</viewType>
     <viewSql>SELECT distinct
 	M.DOCUMENT_NUMBER AS DJBH,
+       M.YGGZJF,
+      M.YWX,m.SSJT,
 	M.OPERATOR AS JBR,
 	M.OPERATOR_DEPARTMENT AS JBRBM,
 	M.SETTLEMENT_METHOD AS JSFS,
@@ -50,6 +52,7 @@
 	fk.ENTRY_NAME as XMMC,
 	fk.DETAILED_AMOUNT as mxje,
 	fk.PURPOSE  as FKYT,
+      null as hsbm,
      M.FKJT 
 FROM
 	BO_EU_APMGT_YGM m left join BO_TJ_YGSKZHMX g on m.COLLECTION_ACCOUNT=g.yhkh
@@ -57,13 +60,15 @@ FROM
    left join WFC_PROCESS p on p.id=m.bindid
    left join BO_TJ_XJLLXM_DA ywlx on ywlx.XL_LV3_PK=fk.BUSINESS_TYPE_PK
 WHERE
-	M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df' 
-	and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(fk.id,'~')&lt;&gt;'~' 
+	(M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df'  or  M.PROCESSDEFID ='obj_b22e5061f70545098c7c47a6adccee38'   or  M.PROCESSDEFID =  'obj_340259ded6614f5599bdd153b61ec11d' ) 
+	and p.CONTROLSTATE  in('end','active')  and nvl(fk.id,'~')&lt;&gt;'~' 
 	UNION ALL
 	
 	
 SELECT distinct
 	M.DOCUMENT_NUMBER AS DJBH,
+       M.YGGZJF,
+      M.YWX,m.SSJT,
 	M.OPERATOR AS JBR,
 	M.OPERATOR_DEPARTMENT AS JBRBM,
 	M.SETTLEMENT_METHOD AS JSFS,
@@ -95,6 +100,7 @@ SELECT distinct
 	cx.ENTRY_NAME as XMMC,
 	cx.DETAILED_AMOUNT as mxje,
 	null  as FKYT,
+      ACCOUNT_DEPARTMENT as hsbm,
      M.FKJT 
 FROM
 	BO_EU_APMGT_YGM m left join BO_TJ_YGSKZHMX g on m.COLLECTION_ACCOUNT=g.yhkh
@@ -102,13 +108,15 @@ FROM
  left join WFC_PROCESS p on p.id=m.bindid
   left join BO_TJ_XJLLXM_DA ywlx on ywlx.XL_LV3_PK=cx.BUSINESS_TYPE_PK
 WHERE
-	M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df' 
-	and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~' 
+	(M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df'  or  M.PROCESSDEFID ='obj_b22e5061f70545098c7c47a6adccee38'    or  M.PROCESSDEFID =  'obj_340259ded6614f5599bdd153b61ec11d' ) 
+  and p.CONTROLSTATE  in('end','active')  and nvl(cx.id,'~')&lt;&gt;'~' 
 	union all
 	
 	
 SELECT distinct
 	M.DJBH,
+       M.YGGZJF,
+      M.YWX,m.SSJT,
 	M.JBR,
 	M.JBRBM,
 	M.JSFS,
@@ -140,6 +148,7 @@ SELECT distinct
 	fk.XMMC,
 	fk.FKMXJE as mxje,
 	fk.FKYT,
+      null as hsbm,
      M.FKJT 
 FROM
 	BO_TJ_YC_FKBX_M m left join BO_TJ_YGSKZHMX g on m.SKYGZH=g.yhkh
@@ -147,12 +156,14 @@ FROM
  left join WFC_PROCESS p on p.id=m.bindid
   left join BO_TJ_XJLLXM_DA ywlx on  ywlx.XL_LV3_PK=fk.XJLMXXM_PK
 WHERE
-	M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'
-	and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(fk.id,'~')&lt;&gt;'~' 
+	(M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'  OR  M.PROCESSDEFID ='obj_923eee9a81494eb18cec3612187fe486' )
+	 and p.CONTROLSTATE  in('end','active')  and nvl(fk.id,'~')&lt;&gt;'~' 
 	union all
 	
 	SELECT distinct
 	M.DJBH,
+       M.YGGZJF,
+      M.YWX,m.SSJT,
 	M.JBR,
 	M.JBRBM,
 	M.JSFS,
@@ -184,6 +195,7 @@ WHERE
 	cx.XMMC,
 	cx.BXMXJE as mxje,
 	null as FKYT,
+      ACCOUNT_DEPARTMENT as hsbm,
      M.FKJT 
 FROM
 	BO_TJ_YC_FKBX_M m left join BO_TJ_YGSKZHMX g on m.SKYGZH=g.yhkh
@@ -191,8 +203,8 @@ FROM
  left join WFC_PROCESS p on p.id=m.bindid
   left join BO_TJ_XJLLXM_DA ywlx on ywlx.XL_LV3_PK=cx.FZLRMXXM_PK
 WHERE
-	M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'
-and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
+	(M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'  OR  M.PROCESSDEFID ='obj_923eee9a81494eb18cec3612187fe486' )
+and p.CONTROLSTATE  in('end','active') and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -213,6 +225,87 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>136d9073-0189-4181-9491-e65ee09b1863</id>
+            <name>YGGZJF</name>
+            <title>工作经费</title>
+            <columnType>NUMBER</columnType>
+            <length>1</length>
+            <nullable>true</nullable>
+            <defaultValue>0</defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:不使用|1:使用","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:不使用|1:使用"},"overCol":"#1CB789"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0267c043-2c03-4c3b-8f07-f2db7d41a178</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>50</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"员工业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"a332d325-71c6-4a05-b6c3-da977cc744d2.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>be420409-0dd3-4c80-9bcc-2a0f5c59a4f3</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>@getRLJT(@departmentPathId(org,@sqlValue(SELECT CREATEUSERDEPTID from  WFC_PROCESS  WHERE  id='@processId')))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -416,7 +509,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>9699b257-536b-4db0-b25c-c70a29735474</id>
+            <id>7685b396-d27f-4b6e-83f9-5b51dfa1a01b</id>
             <name>KHHNM</name>
             <title>KHHNM</title>
             <columnType>TEXT</columnType>
@@ -470,7 +563,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>acb38353-ef9f-47ee-8d82-6b74eb085f6d</id>
+            <id>6c540071-e52c-4624-9d7b-30eba3c740f2</id>
             <name>DJTYPE</name>
             <title>DJTYPE</title>
             <columnType>TEXT</columnType>
@@ -497,7 +590,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>f9211b82-b3ae-4763-87f5-5b2f0cc96f4a</id>
+            <id>3a7680d7-e75e-4d59-955b-bbe701c7375f</id>
             <name>JEHJ</name>
             <title>JEHJ</title>
             <columnType>NUMBER</columnType>
@@ -578,7 +671,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>b5172fa9-2ee6-4032-bbcd-871452657cf9</id>
+            <id>4390d7bf-b43e-46f7-9a8b-77aeb1f7d6e0</id>
             <name>DJRQ</name>
             <title>DJRQ</title>
             <columnType>DATE</columnType>
@@ -605,7 +698,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>16431963-a7f8-43d4-9278-e88df9387daf</id>
+            <id>a37a674f-45b3-4c13-b008-1e3f02ec578c</id>
             <name>ENDFLAG</name>
             <title>ENDFLAG</title>
             <columnType>TEXT</columnType>
@@ -740,7 +833,7 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>8d898140-f737-4f40-bb0d-adb3b55c7901</id>
+            <id>92457f83-a5ef-4fe7-89ce-ddbb807fc87b</id>
             <name>MXJE</name>
             <title>MXJE</title>
             <columnType>NUMBER</columnType>
@@ -792,6 +885,33 @@ and p.CONTROLSTATE&lt;&gt;'terminate'  and nvl(cx.id,'~')&lt;&gt;'~'</viewSql>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>f5143793-f7f8-4619-8c52-8eb962f1920f</id>
+            <name>HSBM</name>
+            <title>HSBM</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
             <id>8dc279bd-72bf-41a3-9924-b7069bb406fb</id>

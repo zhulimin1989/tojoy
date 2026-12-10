@@ -2,16 +2,18 @@
 <dictionary>
     <id>c475e916-7e1d-48f4-aa79-5c91807dd62e</id>
     <createUser>admin</createUser>
-    <createTime>2024-05-14 14:53:34</createTime>
+    <createTime>2026-10-18 21:39:55</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2024-07-19 15:32:08</updateTime>
+    <updateTime>2026-10-18 21:39:55</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrSiLG7kZG2aje9eDUUjNNs7oGvysSxMPB6ZfKySsAAfgCYsTJGYi+x19Vyoi38Ukd</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>对公付款</categoryName>
     <title>付款单位</title>
-    <data>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)</data>
-    <sql>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)</sql>
+    <data>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where bindid &lt;&gt; 'null'  and  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where  CLOSED='0' and t1.UNIFIED_CD=t2.UNIFIED_CD) and ( (t1.UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]'))  or (t1.DEPARTMENTNAME like '%工会%' )  )   and CLOSED='0'
+</data>
+    <sql>select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where bindid &lt;&gt; 'null'  and  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where  CLOSED='0' and t1.UNIFIED_CD=t2.UNIFIED_CD) and ( (t1.UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]'))  or (t1.DEPARTMENTNAME like '%工会%' )  )   and CLOSED='0'
+</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -55,13 +57,12 @@
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
-    <query id="b20225b6-78ce-4133-81da-9873644f37f2" user="zhaodandan1" name="按付款单位搜索" share="false">[{"op":"=","field":"DEPARTMENTNAME","type":"text","value":"天智平台企业服务（珠海）有限公司北京企业管理咨询第一分公司"}]</query>
     <configParam>{}</configParam>
     <insert-after-javascript></insert-after-javascript>
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where closed&lt;&gt;1 and t1.UNIFIED_CD=t2.UNIFIED_CD)and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"select    UNIFIED_CD,DEPARTMENTNAME,ACCTNO,KHHNM,ID from BO_TJ_TJFRDW_DA t1 where bindid &lt;&gt; 'null'  and  t1.ROWID in (select min(rowid) from BO_TJ_TJFRDW_DA t2 where  CLOSED='0' and t1.UNIFIED_CD=t2.UNIFIED_CD) and ( (t1.UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]'))  or (t1.DEPARTMENTNAME like '%工会%' )  )   and CLOSED='0'\n"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"9c6437d9-a223-43cc-a318-c0f77c1e244b","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款主表","id":"278c1174-6409-470a-a216-e55ed9d31dfa","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

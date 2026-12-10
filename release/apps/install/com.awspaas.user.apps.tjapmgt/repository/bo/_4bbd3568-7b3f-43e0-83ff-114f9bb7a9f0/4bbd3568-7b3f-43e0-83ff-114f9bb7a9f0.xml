@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-12-19 17:49:44</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-12-29 09:14:49</updateTime>
+    <updateTime>2025-08-19 10:04:40</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrK4ewEoPzCiqR+IxMc3Z9uHnhlqUtru0UvfpstgadzXhxwL2sd+6Pak4i1ZRi0dPk</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -17,9 +17,9 @@
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
     <viewType>COMMON</viewType>
-    <viewSql>select   OPERATOR,CREATEDATE,DOCUMENT_NUMBER,PAYEE,PAYMENT_UNIT,TOTAL_PAYMENT,TOTAL_REIMBURSEMENT,isend,bindid,createuser    from  BO_EU_APMGT_DGM where PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  
+    <viewSql>select   OPERATOR,CREATEDATE,DOCUMENT_NUMBER,PAYEE,PAYMENT_UNIT,TOTAL_PAYMENT,TOTAL_REIMBURSEMENT,isend,bindid,createuser    from  BO_EU_APMGT_DGM where PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  or  PROCESSDEFID = 'obj_865d8b46b8ac483c9c4d7020db7d8e86'  
 UNION
-select   OPERATOR,CREATEDATE,DOCUMENT_NUMBER,PAYEE,PAYMENT_UNIT,TOTAL_PAYMENT,TOTAL_REIMBURSEMENT,isend,bindid,createuser      from  BO_EU_APMGT_YGM WHERE PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df' 
+select   OPERATOR,CREATEDATE,DOCUMENT_NUMBER,PAYEE,PAYMENT_UNIT,TOTAL_PAYMENT,TOTAL_REIMBURSEMENT,isend,bindid,createuser      from  BO_EU_APMGT_YGM WHERE PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df'   or  PROCESSDEFID = 'obj_b22e5061f70545098c7c47a6adccee38'  
 UNION
 select   JBR as OPERATOR,CREATEDATE,DJBH as DOCUMENT_NUMBER, SKDW as PAYEE,FKDW as PAYMENT_UNIT,FPJEHJ as TOTAL_PAYMENT, SKJEHJ as TOTAL_REIMBURSEMENT,isend,bindid,createuser      from  BO_TJ_YC_SKYS_M
 UNION
@@ -37,7 +37,7 @@ WHERE
     <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>4ed2ddcc-03df-491d-bcb9-80327236112e</id>
+            <id>d1771d9b-f2df-41dd-8597-b648b71ae0e2</id>
             <name>OPERATOR</name>
             <title>经办人</title>
             <columnType>TEXT</columnType>
@@ -64,7 +64,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>9104abcb-75e8-4c7f-86cc-9bd76bea7642</id>
+            <id>b74c4a94-2c1f-424f-a13d-83ea93ad34a1</id>
             <name>CREATEDATE</name>
             <title>单据日期</title>
             <columnType>DATE</columnType>
@@ -91,7 +91,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>237323a5-5dc8-4b9f-9314-7f1550f5d0bb</id>
+            <id>297ff2be-136a-4e37-aba5-7ce21c4a3123</id>
             <name>DOCUMENT_NUMBER</name>
             <title>支付单号</title>
             <columnType>TEXT</columnType>
@@ -118,7 +118,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6182d670-27ad-4d48-a862-afc3c13cd512</id>
+            <id>54947454-a2e4-4716-b5a5-f332fc4be4eb</id>
             <name>PAYEE</name>
             <title>收款单位</title>
             <columnType>TEXT</columnType>
@@ -145,7 +145,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>f0c4451c-905f-4895-8d66-356614510a23</id>
+            <id>e7c39eec-edca-4c1a-8d92-6433b2bf5f04</id>
             <name>PAYMENT_UNIT</name>
             <title>付款单位</title>
             <columnType>TEXT</columnType>
@@ -172,7 +172,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>8477ddd5-7001-4df0-b901-e28ca31c287b</id>
+            <id>e985d4b2-e579-4598-9315-98761c9bc11f</id>
             <name>TOTAL_PAYMENT</name>
             <title>支付总金额</title>
             <columnType>NUMBER</columnType>
@@ -199,7 +199,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>e92cfa15-c80c-494e-a0bc-827bfa752e7b</id>
+            <id>6418a8a4-015f-48b3-9ceb-4aa0381912e4</id>
             <name>TOTAL_REIMBURSEMENT</name>
             <title>收票总额</title>
             <columnType>NUMBER</columnType>
@@ -226,7 +226,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>7c3fc028-e9af-4add-a325-64eb7495cc92</id>
+            <id>8f39f29f-c050-41a3-8408-ea91b4a57f58</id>
             <name>ISEND</name>
             <title>是否流转中</title>
             <columnType>NUMBER</columnType>
@@ -253,7 +253,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>17168492-b6b4-4edd-82d6-6c44d5d99160</id>
+            <id>cd41356d-c9df-4792-bb25-1f2f23d49307</id>
             <name>BINDID</name>
             <title>BINDID</title>
             <columnType>TEXT</columnType>
@@ -280,7 +280,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6c350def-6d6e-4ec1-9b2b-d08069e30e97</id>
+            <id>bb4b3adc-0153-48d8-b6a7-e80df5460768</id>
             <name>CREATEUSER</name>
             <title>CREATEUSER</title>
             <columnType>TEXT</columnType>
@@ -307,7 +307,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>d0055b68-1ac0-484d-9fe4-0d325ef43b6d</id>
+            <id>4b903fae-ffb2-43f8-94db-84e529f8868d</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>

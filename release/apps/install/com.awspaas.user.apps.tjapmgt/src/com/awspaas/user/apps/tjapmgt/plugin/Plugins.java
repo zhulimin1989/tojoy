@@ -8,6 +8,9 @@ import com.actionsoft.apps.resource.AppContext;
 import com.actionsoft.apps.resource.plugin.profile.AWSPluginProfile;
 import com.actionsoft.apps.resource.plugin.profile.AtFormulaPluginProfile;
 import com.awspaas.user.apps.tjapmgt.at.getAuthorizedPerson;
+import com.awspaas.user.apps.tjapmgt.at.getBMFZR;
+import com.awspaas.user.apps.tjapmgt.at.getBMIDbyCreatuser;
+import com.awspaas.user.apps.tjapmgt.at.getDWFZR;
 import com.awspaas.user.apps.tjapmgt.at.getMangerByDeptid;
 import com.awspaas.user.apps.tjapmgt.at.getMangerByRoleid;
 import com.awspaas.user.apps.tjapmgt.at.getTjapmgtDeptidWhere;
@@ -31,6 +34,10 @@ public class Plugins implements PluginListener {
         		"获取角色人员", "根据角色ID 获取角色对应人员"));
         list.add(new AtFormulaPluginProfile("应付管理", "@getTjapmgtDeptidWhere(@departmentPathId)", getTjapmgtDeptidWhere.class.getName(),
         		"获取角色人员", "根据角色ID 获取角色对应人员"));
+        list.add(new AtFormulaPluginProfile("应付管理", "@getDWFZRT(@departmentPathId)", getDWFZR.class.getName(),
+        		"获取单位负责人", "根据部门全路径 部门id"));
+        list.add(new AtFormulaPluginProfile("应付管理", "@getBMIDbyCreatuser(@processId)", getBMIDbyCreatuser.class.getName(),
+        		"获取经办人部门ID", "根据流程实例ID获取经办人部门id"));
         return list;
     }
 }

@@ -2,16 +2,14 @@
 <dictionary>
     <id>72564e80-61b5-4f60-8cdd-65b9913c3544</id>
     <createUser>admin</createUser>
-    <createTime>2024-01-31 09:40:56</createTime>
-    <updateUser>liangxuedong</updateUser>
-    <updateTime>2024-01-31 09:40:56</updateTime>
+    <createTime>2026-03-20 16:48:30</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2026-06-08 18:03:35</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGru5aTFUWGuO1IXgulPQbY9W0EReCA+4FtQSTOtWQ7DWdrBiup/ct/8PA0yDR7ZRDI</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>对公付款</categoryName>
     <title>付款信息用途</title>
-    <data>select DA_ID,FKYWYT_NM from BO_TJ_FKYWYT_DA where CLOSED='0'</data>
-    <sql>select DA_ID,FKYWYT_NM from BO_TJ_FKYWYT_DA where CLOSED='0'</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -25,7 +23,7 @@
         <name>DA_ID</name>
         <targetName>PURPOSE_PK</targetName>
         <nameType>文本</nameType>
-        <title>用途编码</title>
+        <title>档案编号</title>
         <width>100</width>
         <filter>false</filter>
         <hidden>true</hidden>
@@ -34,7 +32,7 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>用途PK</targetTitle>
-        <info>{}</info>
+        <info>{"parentName":"cf792f50-b78a-4454-9252-22f70b7430d0","originalTitle":"档案编号"}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
@@ -42,7 +40,7 @@
         <name>FKYWYT_NM</name>
         <targetName>PURPOSE</targetName>
         <nameType>文本</nameType>
-        <title>用途</title>
+        <title>用途名称</title>
         <width>206</width>
         <filter>true</filter>
         <hidden>false</hidden>
@@ -51,16 +49,17 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>用途</targetTitle>
-        <info>{}</info>
+        <info>{"parentName":"cf792f50-b78a-4454-9252-22f70b7430d0","originalTitle":"用途名称"}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
+    <query id="809ac9bf-5829-4a26-b5f7-42013b7a4154" user="wanghaifeng02" name="按用途名称搜索" share="false">[{"op":"like","field":"FKYWYT_NM","type":"text","value":"飞书"}]</query>
     <configParam>{}</configParam>
     <insert-after-javascript></insert-after-javascript>
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"select DA_ID,FKYWYT_NM from BO_TJ_FKYWYT_DA where CLOSED='0'"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{"boItems":[{"id":"cf792f50-b78a-4454-9252-22f70b7430d0","name":"付款业务用途档案","categoryName":"基础数据","appId":"com.tojoy.apps.fygl"}],"joins":[],"filters":[[{"boId":"cf792f50-b78a-4454-9252-22f70b7430d0","boName":"付款业务用途档案","boField":"CLOSED","boFieldName":"是否注销","columnType":"NUMBER","cp":"=","cv":"0"}],[{"boId":"cf792f50-b78a-4454-9252-22f70b7430d0","boName":"付款业务用途档案","boField":"SHOUQUAN","boFieldName":"授权人","columnType":"TEXT","cp":"like","cv":"@uid"}]],"orders":[]},"sqlDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"boDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"9c6437d9-a223-43cc-a318-c0f77c1e244b","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款明细","id":"e8dba089-f9d4-4b7f-bc6d-40cbe3fa7a96","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

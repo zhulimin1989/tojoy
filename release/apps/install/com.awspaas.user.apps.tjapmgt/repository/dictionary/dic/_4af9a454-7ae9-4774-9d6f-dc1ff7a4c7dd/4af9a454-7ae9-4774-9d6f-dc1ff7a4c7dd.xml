@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dictionary>
+    <id>4af9a454-7ae9-4774-9d6f-dc1ff7a4c7dd</id>
+    <createUser>admin</createUser>
+    <createTime>2026-07-22 16:35:30</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2026-07-22 16:35:30</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr3WzaHc8ulPY3eeSsjXvHks8tx7jLN4OmwkoyFeSdK87muE9D2VlsWu8A4EAi0lOx</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <categoryName>对公付款</categoryName>
+    <title>对公预算科目</title>
+    <data>select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where  SFQY='1' and (XL_LV2_PK like 'LC%' or XL_LV2_PK like 'SZ%')    order by XL_LV2_PK</data>
+    <sql>select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where  SFQY='1' and (XL_LV2_PK like 'LC%' or XL_LV2_PK like 'SZ%')    order by XL_LV2_PK</sql>
+    <page>10</page>
+    <line>10</line>
+    <wordWrap>false</wordWrap>
+    <saveForm>false</saveForm>
+    <checkNotNull>true</checkNotNull>
+    <aftersaveAlert>true</aftersaveAlert>
+    <showChoose>false</showChoose>
+    <administrator>admin</administrator>
+    <target></target>
+    <field>
+        <name>XL_LV2_PK</name>
+        <targetName>XL_LV1_CD</targetName>
+        <nameType>文本</nameType>
+        <title>预算科目编码</title>
+        <width>208</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>预算科目编码</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>XL_LV2_NM</name>
+        <targetName>YSKM</targetName>
+        <nameType>文本</nameType>
+        <title>预算科目</title>
+        <width>284.00048828125</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>预算科目</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>HTZF</name>
+        <targetName>HTZF</targetName>
+        <nameType>文本</nameType>
+        <title>合同支付</title>
+        <width>95.0150146484375</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>合同支付</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <configParam>{}</configParam>
+    <insert-after-javascript></insert-after-javascript>
+    <insert-before-javascript></insert-before-javascript>
+    <loadAfter></loadAfter>
+    <allowPage>true</allowPage>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select distinct XL_LV2_PK,XL_LV2_NM,HTZF from BO_TJ_XJLLXM_DA where  SFQY='1' and (XL_LV2_PK like 'LC%' or XL_LV2_PK like 'SZ%')    order by XL_LV2_PK"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"309d3cad-74e7-44fa-a354-d54213c6e0b5","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款主表","id":"278c1174-6409-470a-a216-e55ed9d31dfa","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
+    <designVersion>2</designVersion>
+    <targetInfo>{}</targetInfo>
+    <defaultSelectData>true</defaultSelectData>
+</dictionary>

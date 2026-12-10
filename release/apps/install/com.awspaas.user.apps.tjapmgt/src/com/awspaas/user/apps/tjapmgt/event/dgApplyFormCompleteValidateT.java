@@ -193,7 +193,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                              " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
                              " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
                              " WHERE M.BINDID = P.ID" +  
-                             " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86') " +
+                             " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9') " +
                              " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                              " GROUP BY M.CONTRACT_NUMBER )";
                      String strJehj = DBSql.getString(strJehjSql);
@@ -226,25 +226,10 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
             }
         }
 
-        List<BO> lsDGFK = ctx.getBOQuery("BO_EU_APMGT_DGPD").list();
-        if (lsDGFK.size() > 0) {
-            for (BO boDgFK : lsDGFK) {
-                BigDecimal DETAILED_AMOUNT = new BigDecimal(boDgFK.getString("DETAILED_AMOUNT"));
-                if (DETAILED_AMOUNT == null || BigDecimal.ZERO.equals(DETAILED_AMOUNT)) {
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "付款明细金额不能为空或为0");
-                }
-            }
-        }
-
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
         if (lsYgBx.size() > 0) {
             String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
             for (BO boYgBx : lsYgBx) {
-                BigDecimal DETAILED_AMOUNT=new BigDecimal(boYgBx.getString("DETAILED_AMOUNT"));
-                if(DETAILED_AMOUNT==null || BigDecimal.ZERO.equals(DETAILED_AMOUNT)){
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "冲销明细金额不能为空或为0");
-                }
-
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
                 String strHsbmPk = boYgBx.getString("ACCOUNT_DEPARTMENT_PK");
                 String strHsbmCkSql = "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='"

@@ -2,16 +2,16 @@
 <dictionary>
     <id>c3c29444-49e8-4966-9aff-07c6f4419467</id>
     <createUser>admin</createUser>
-    <createTime>2024-07-03 10:25:18</createTime>
+    <createTime>2026-02-02 16:32:07</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2024-07-03 10:25:18</updateTime>
+    <updateTime>2026-09-04 13:53:12</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrQK78F+hpqqwCiCrbFjfn/D7X9nQYdQ1RomLtV8hLk0IvPVUijXJbZyB+4W4OTYE9</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>对公付款</categoryName>
     <title>合同单号</title>
-    <data>SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))</data>
-    <sql>SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))</sql>
+    <data> SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))  and ENDTIME is NOT NULL</data>
+    <sql> SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))  and ENDTIME is NOT NULL</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -57,7 +57,7 @@
     </field>
     <field>
         <name>CON_NM</name>
-        <targetName>未指定</targetName>
+        <targetName>CON_NM</targetName>
         <nameType>文本</nameType>
         <title>合同名称</title>
         <width>231.00692749023438</width>
@@ -67,7 +67,7 @@
         <uicomponent></uicomponent>
         <exact>false</exact>
         <uiref>{}</uiref>
-        <targetTitle></targetTitle>
+        <targetTitle>合同名称</targetTitle>
         <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
@@ -242,12 +242,49 @@
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
+    <field>
+        <name>YWBH</name>
+        <targetName>YWBH</targetName>
+        <nameType>文本</nameType>
+        <title>YWBH</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>业务编号</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>YWSM</name>
+        <targetName>YWSM</targetName>
+        <nameType>文本</nameType>
+        <title>YWSM</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>业务说明</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <query id="f859bd6f-2d16-40ac-aa63-18e5d7dbb407" user="wanghaifeng02" name="按审批单编号搜索" share="false">[{"op":"=","field":"SPDH","type":"text","value":"2026031100001"}]</query>
+    <query id="6fd4e8ab-a005-4cc6-bc90-4c9233c2c80b" user="wanghaifeng02" name="按审批单编号搜索" share="false">[{"op":"=","field":"SPDH","type":"text","value":"2026031100001"}]</query>
+    <query id="6fb50b67-9c82-456f-854e-5704c1a40aea" user="yuyanxi" name="按审批单编号搜索" share="false">[{"op":"=","field":"SPDH","type":"text","value":"2026081700009"}]</query>
     <configParam>{}</configParam>
     <insert-after-javascript></insert-after-javascript>
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":" SELECT * FROM VIEW_EU_FKHTCD_INFO WHERE (@getAuthorizedPerson(@uid))  and ENDTIME is NOT NULL"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"9c6437d9-a223-43cc-a318-c0f77c1e244b","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款主表","id":"278c1174-6409-470a-a216-e55ed9d31dfa","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

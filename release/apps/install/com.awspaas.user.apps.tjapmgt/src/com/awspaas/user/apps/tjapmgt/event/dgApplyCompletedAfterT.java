@@ -70,7 +70,11 @@ public class dgApplyCompletedAfterT extends ExecuteListener
 
         //新旧数据实行分来处理
     	
-    	
+    	String  PAYMENT_TYPE=boFkbxM.getString("PAYMENT_TYPE");
+    	if(PAYMENT_TYPE.equals("2")){
+    		DBSql.update("update  BO_EU_APMGT_DGM  set  PAYMENT_DATE=SYSDATE  where  bindid='"+BINDID+"' ");
+    		
+    	}
     //=========旧数据处理	
 
       //统计付款记录 单据编号数量
@@ -342,7 +346,7 @@ public class dgApplyCompletedAfterT extends ExecuteListener
        }
       } 
       baseUtil.htEHYtb( boFkbxM.getString("CONTRACT_NUMBER"),boFkbxM.getString("APV_BINDID")); 
-      //baseUtil.hxzxsDG( BINDID,boFkbxM);    ncm
+      baseUtil.hxzxsDG( BINDID,boFkbxM);    
     
 //      String YWX = boFkbxM.getString("YWX");
 //      String SSYF = boFkbxM.getString("SSYF");

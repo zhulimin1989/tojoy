@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-09-19 17:12:18</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2025-01-07 15:13:50</updateTime>
+    <updateTime>2026-05-27 17:24:14</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr9w3xJgSYNFap3GhYR/RqGvbFhD3xzkaJPBSiQFVLZ4UscFGxO5EA9964aYm33wV5</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -49,12 +49,14 @@
    m.CON_TYPE_NM，
    m.PRJ_NM_LVL1，
      m.PRJ_NM_LVL2，
-     m.PRJ_NM_LVL3   
+     m.PRJ_NM_LVL3 ，
+     m.YWX
 FROM
 	BO_EU_APMGT_DGM  m left join BO_TJ_GYS_DA g on m.COLLECTION_ACCOUNT=g.GYSACCTNO and g.UNIFIED_CD=m.PAYEE_pk
+ left join WFC_PROCESS p on p.id=m.bindid
 WHERE
-	m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'   or m.PROCESSDEFID = 'obj_865d8b46b8ac483c9c4d7020db7d8e86'  
-	
+	(m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'   or m.PROCESSDEFID = 'obj_865d8b46b8ac483c9c4d7020db7d8e86'   or m.PROCESSDEFID =   'obj_38af3ac728c4486a984d1f07b21f7be9'   or m.PROCESSDEFID = 'obj_55410262622e4820a35d27d71cbf6deb' )
+	 and p.CONTROLSTATE  in('end','active') 
 	UNION ALL
 SELECT
 	m.DJBH,
@@ -88,15 +90,18 @@ SELECT
    m.CON_TYPE_NM，
    m.PRJ_NM_LVL1，
      m.PRJ_NM_LVL2，
-     m.PRJ_NM_LVL3   
+     m.PRJ_NM_LVL3，
+      m.YWX
 FROM
 	BO_TJ_YC_FKBX_M  m left join BO_TJ_GYS_DA g on m.SKDWZH=g.GYSACCTNO and g.UNIFIED_CD=m.SKDW_PK
+ left join WFC_PROCESS p on p.id=m.bindid
 WHERE
-	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+(	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
 	OR m.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
 	OR m.PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'
      OR m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'
-    OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464'</viewSql>
+    OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464')
+ and p.CONTROLSTATE  in('end','active')</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -359,7 +364,7 @@ WHERE
             <componentSetting>{"search":"0"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
-            <modify>false</modify>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -368,7 +373,7 @@ WHERE
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -590,7 +595,7 @@ WHERE
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>7bd30f77-20de-4558-b8f2-af1c411a640e</id>
+            <id>6fdb34d1-c186-4ee2-8e72-08800b534c17</id>
             <name>DJRQ</name>
             <title>DJRQ</title>
             <columnType>DATE</columnType>
@@ -617,7 +622,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6c8340b4-4faf-4028-a2b4-a4256d07be2c</id>
+            <id>a4196797-1dcb-48ac-b75b-7c876c068d9e</id>
             <name>END</name>
             <title>END</title>
             <columnType>TEXT</columnType>
@@ -747,6 +752,33 @@ WHERE
             <tooltip></tooltip>
             <copy>false</copy>
             <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b42cb87a-93fd-4ccf-80b7-1cbebac3c0e1</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"对公业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"dd63d575-de2d-419a-9b33-bd9e3fda13b6.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>

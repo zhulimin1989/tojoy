@@ -21,11 +21,7 @@ import com.actionsoft.sdk.local.api.ProcessExecuteQuery;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.apache.commons.lang3.StringUtils;
-
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -265,10 +261,8 @@ public class BpmSyncApiDeclare {
 
                 // =====================  WHERE 条件 =====================
                 " (  a.OPERATOR='"+jbr+"' " +
-                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.MA_CON_NO||'(,|$)'))"+
-                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.spdh||'(,|$)')) )"+
-                        //" or (a.MA_CON_NO in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1') ) " +
-                        //" or (a.spdh in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"'  and SQ_DJLX='1') ))" +
+                        " or (a.MA_CON_NO in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1') ) " +
+                        " or (a.spdh in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"'  and SQ_DJLX='1') ))" +
                         " and ENDTIME is NOT NULL " ,
                 //" AND ( '"+(fkdw==null?"":fkdw)+"' = '' OR spd.rev_comp_pk = '"+fkdw+"') " +
                 // " AND ( '"+(skdw==null?"":skdw)+"' = '' OR qsf.CUST_CODE = '"+skdw+"')",
@@ -664,59 +658,6 @@ public class BpmSyncApiDeclare {
                 }
 
                 System.out.println("旅途管家接口BpmSyncApi.syncDGM 附件处理后");
-
-//                System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理前应付管理模块");
-//                //附件
-//                JSONArray fp = fkbxm.getJSONArray("fp");
-//                StringBuffer fpFileNames=new StringBuffer();
-//                if (fp != null && fp.size() > 0) {
-//                    String appId = "com.awspaas.user.apps.tjapmgt";  // 你们BPM固定APPID
-//                    DCPluginProfile dcProfile = SDK.getDCAPI().getDCProfile(appId, "!form-ui-file-");
-//
-//                    for (int i = 0; i < fp.size(); i++) {
-//                        JSONObject fpattach = fp.getJSONObject(i);
-//                        String fileName = fpattach.getString("fileName");
-//                        fpFileNames.append(fileName+"@@@@");
-//                        System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理fileName："+fileName);
-//                        String fileStream = fpattach.getString("fileStream");
-//                        System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理fileStream："+fileStream);
-//
-//                        try {
-//                            // 1. Base64 → 字节数组
-//                            byte[] byteArray = new sun.misc.BASE64Decoder().decodeBuffer(fileStream);
-//
-//                            // 2. 组装DC参数
-//                            JSONObject groupValue = new JSONObject();
-//                            groupValue.put("processInstId", processInstance.getId());      // BPM会自动赋值
-//                            groupValue.put("taskInstId", processInstance.getStartTaskInstId());
-//                            groupValue.put("boId", boDGM.getId());     // 主单据ID
-//                            groupValue.put("formFileId", "");
-//                            groupValue.put("boDefId", "278c1174-6409-470a-a216-e55ed9d31dfa"); // 主单据模型ID
-//                            groupValue.put("boItemName", "FP"); // ←你的附件字段
-//                            groupValue.put("remark", "旅途管家发票附件");
-//
-//                            // 3. DC上下文
-//                            DCContext dc = new DCContext(
-//                                    UserContext.fromUID(jbr),
-//                                    dcProfile,
-//                                    appId,
-//                                    groupValue.toString(),
-//                                    "FP",  // ←你的附件字段
-//                                    fileName
-//                            );
-//
-//                            // 4. 上传附件
-//                            boolean r = SDK.getDCAPI().write(new ByteArrayInputStream(byteArray), dc);
-//
-//                        } catch (Exception e) {
-//                            return error("附件上传失败：" + e.getMessage());
-//                        }
-//                    }
-//                    boDGM.set("ATTACHMENT_NAME",fpFileNames.toString().substring(0,fpFileNames.length()-4));
-//                    SDK.getBOAPI().update("BO_EU_APMGT_DGM", boDGM);
-//                }
-//
-//                System.out.println("旅途管家接口BpmSyncApi.syncDGM 附件处理后");
 
                 String uncommit=fkbxm.getString("uncommit");
                 if((StringUtils.isEmpty(uncommit)) || (!"Y".equals(uncommit))){ //uncommit为是否不自动提交标识，如果为空 或者不为Y就自动提交；为Y就不自动提交，传到BPM是保存态

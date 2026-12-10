@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2024-05-11 10:54:48</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2025-01-03 15:28:51</updateTime>
+    <updateTime>2026-11-11 11:40:25</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrsIxCGYkBZ+kj59F9z5QhgH0GR/uIjUZDB+AgBvhex7xyF0mpAIlT6px2Fyvsyn4H</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -19,11 +19,14 @@
     <viewType>BOVIEW</viewType>
     <viewSql>SELECT
 	m.DOCUMENT_NUMBER AS DJBH,
+      m.YWX,m.SSJT,
+      m.YGGZJF,
 	m.OPERATOR AS JBR,
 	m.OPERATOR_DEPARTMENT AS JBRBM,
 	m.SETTLEMENT_METHOD AS JSFS,
 	m.CONTRACT_NUMBER AS HTDH,
 	m.CONTRACT_AMOUNT AS HTJE,
+      ht.con_nm,
 	m.ABSTRACT AS FKSY,
 	m.REMARKS AS DJBZMSG,
 	m.PAYEE AS SKDW,
@@ -52,27 +55,34 @@
      o.XL_LV3_NM,
      n.DETAILED_AMOUNT,
      n.PURPOSE  as FKYT,
-       m.FKJT   
+       m.FKJT   ,
+       null as hsbm,
+        TO_CHAR(m.ATTACHMENT_NAME) as ATTACHMENT_NAME
 	
 FROM
 	BO_EU_APMGT_DGM  m left join BO_TJ_GYS_DA g on m.COLLECTION_ACCOUNT=g.GYSACCTNO and g.UNIFIED_CD=m.PAYEE_pk
 	                   left join BO_EU_APMGT_DGPD n on m.bindid=n.bindid
 			   left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.BUSINESS_TYPE_PK
  left join WFC_PROCESS p on p.id=m.bindid
+left join VIEW_EU_FKHTCD_INFO ht on ht.bindid=m.APV_BINDID
 WHERE
-	m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  and nvl(n.id,'~')&lt;&gt;'~' 
-	and p.CONTROLSTATE&lt;&gt;'terminate'
+	(m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  or  m.PROCESSDEFID ='obj_865d8b46b8ac483c9c4d7020db7d8e86' or m.PROCESSDEFID =   'obj_38af3ac728c4486a984d1f07b21f7be9'  or m.PROCESSDEFID = 'obj_55410262622e4820a35d27d71cbf6deb')    
+     and nvl(n.id,'~')&lt;&gt;'~' 
+	and p.CONTROLSTATE  in('end','active')
 	UNION  ALL
     
     
     SELECT
 
 	m.DOCUMENT_NUMBER AS DJBH,
+      m.YWX,m.SSJT,
+      m.YGGZJF,
 	m.OPERATOR AS JBR,
 	m.OPERATOR_DEPARTMENT AS JBRBM,
 	m.SETTLEMENT_METHOD AS JSFS,
 	m.CONTRACT_NUMBER AS HTDH,
 	m.CONTRACT_AMOUNT AS HTJE,
+        ht.con_nm,
 	m.ABSTRACT AS FKSY,
 	m.REMARKS AS DJBZMSG,
 	m.PAYEE AS SKDW,
@@ -101,26 +111,33 @@ WHERE
      o.XL_LV3_NM，
      n.DETAILED_AMOUNT,
 	null  as FKYT,
-       m.FKJT  
+       m.FKJT  ,
+      ACCOUNT_DEPARTMENT as hsbm,
+     TO_CHAR(m.ATTACHMENT_NAME) as ATTACHMENT_NAME
 FROM
 	BO_EU_APMGT_DGM  m left join BO_TJ_GYS_DA g on m.COLLECTION_ACCOUNT=g.GYSACCTNO and g.UNIFIED_CD=m.PAYEE_pk
 	                   left join BO_EU_APMGT_DGRD n on m.bindid=n.bindid
 			   left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.BUSINESS_TYPE_PK
  left join WFC_PROCESS p on p.id=m.bindid
+left join VIEW_EU_FKHTCD_INFO ht on ht.bindid=m.APV_BINDID
 WHERE
-	m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'   and nvl(n.id,'~')&lt;&gt;'~' 
-		and p.CONTROLSTATE&lt;&gt;'terminate'
+		(m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  or  m.PROCESSDEFID ='obj_865d8b46b8ac483c9c4d7020db7d8e86' or m.PROCESSDEFID =   'obj_38af3ac728c4486a984d1f07b21f7be9')    
+       and nvl(n.id,'~')&lt;&gt;'~' 
+	and p.CONTROLSTATE  in('end','active')
 	
 		UNION  ALL
 		
 		
 		SELECT
 	m.DJBH,
+      m.ywx,m.SSJT,
+      m.YGGZJF,
 	m.JBR,
 	m.JBRBM,
 	m.JSFS,
 	m.HTDH,
 	m.HTJE,
+        ht.con_nm,
 	m.FKSY,
 	m.DJBZMSG,
 	m.SKDW,
@@ -150,27 +167,34 @@ WHERE
      o.XL_LV3_NM，
      n.FKMXJE AS DETAILED_AMOUNT,
     n.FKYT,
-      m.FKJT    
+      m.FKJT    ,
+       null as hsbm,
+        TO_CHAR(m.ATTACHMENT_NAME) as ATTACHMENT_NAME
 FROM
 	BO_TJ_YC_FKBX_M  m left join BO_TJ_GYS_DA g on m.SKDWZH=g.GYSACCTNO and g.UNIFIED_CD=m.SKDW_PK
 	                                    left join BO_TJ_YC_FK_S n on m.bindid=n.bindid
 			                            left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.XJLMXXM_PK
  left join WFC_PROCESS p on p.id=m.bindid
+left join VIEW_EU_FKHTCD_INFO ht on ht.id=m.HTSQID
 WHERE
 （	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+   OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464' 
 	OR m.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
 	OR m.PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'
      OR m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27'  ） and nvl(n.id,'~')&lt;&gt;'~'  
-	and p.CONTROLSTATE&lt;&gt;'terminate'
+ and p.CONTROLSTATE  in('end','active')
 
  UNION ALL
 SELECT
 	m.DJBH,
+      m.ywx,m.SSJT,
+      m.YGGZJF,
 	m.JBR,
 	m.JBRBM,
 	m.JSFS,
 	m.HTDH,
 	m.HTJE,
+        ht.con_nm,
 	m.FKSY,
 	m.DJBZMSG,
 	m.SKDW,
@@ -200,18 +224,22 @@ SELECT
      o.XL_LV3_NM，
      n.BXMXJE AS DETAILED_AMOUNT,
        null as FKYT,
-      m.FKJT   
+      m.FKJT    ,
+         ACCOUNT_DEPARTMENT as hsbm,
+    TO_CHAR(m.ATTACHMENT_NAME) as ATTACHMENT_NAME
 FROM
 	BO_TJ_YC_FKBX_M  m left join BO_TJ_GYS_DA g on m.SKDWZH=g.GYSACCTNO and g.UNIFIED_CD=m.SKDW_PK
 	                                    left join BO_TJ_YC_BX_S n on m.bindid=n.bindid 
 			                            left join BO_TJ_XJLLXM_DA o on o.XL_LV3_PK=n.FZLRMXXM_PK
  left join WFC_PROCESS p on p.id=m.bindid
+left join VIEW_EU_FKHTCD_INFO ht on ht.id=m.HTSQID
 WHERE
 (	m.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc' 
+   OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464' 
 	OR m.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a' 
 	OR m.PROCESSDEFID = 'obj_d17385dfb16c4783889739d6cf319a0f'
      OR m.PROCESSDEFID = 'obj_e51d4f13cde74312abada482104e0c27')  and nvl(n.id,'~')&lt;&gt;'~' 
-	and p.CONTROLSTATE&lt;&gt;'terminate'</viewSql>
+	 and p.CONTROLSTATE  in('end','active')</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -241,6 +269,87 @@ WHERE
             <tooltip></tooltip>
             <copy>false</copy>
             <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b42cb87a-93fd-4ccf-80b7-1cbebac3c0e1</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"对公业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"dd63d575-de2d-419a-9b33-bd9e3fda13b6.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>bd74f55e-b0bc-42fb-851b-e4ba6a50d2fa</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>23177887-199e-4376-974a-2bf39aa99e95</id>
+            <name>YGGZJF</name>
+            <title>工作经费</title>
+            <columnType>NUMBER</columnType>
+            <length>1</length>
+            <nullable>true</nullable>
+            <defaultValue>0</defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:不使用|1:使用","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:不使用|1:使用"},"overCol":"#1CB789"}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -381,6 +490,33 @@ WHERE
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
+            <id>39eb85c1-6e1b-499d-b932-f69fe7e782d1</id>
+            <name>CON_NM</name>
+            <title>合同名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
             <id>7abd08a3-263c-4a30-b3f3-338fad37f0de</id>
             <name>FKSY</name>
             <title>银行摘要</title>
@@ -474,7 +610,7 @@ WHERE
             <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
-            <modify>false</modify>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -483,7 +619,7 @@ WHERE
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -678,7 +814,7 @@ WHERE
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>ea13bf77-56d4-42c9-b672-558cd95810c8</id>
+            <id>ebeed5e7-54cb-4fa9-9741-30ba52a4f83f</id>
             <name>DJRQ</name>
             <title>DJRQ</title>
             <columnType>DATE</columnType>
@@ -705,7 +841,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>e0ce86a0-d210-4a6b-a07b-0db0f1017b29</id>
+            <id>25bf9feb-7982-40a8-8948-6c6d5c11f094</id>
             <name>END</name>
             <title>END</title>
             <columnType>TEXT</columnType>
@@ -943,6 +1079,60 @@ WHERE
             <tooltip></tooltip>
             <copy>false</copy>
             <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>aae80790-24bc-4af5-8e17-cfac252ebcf7</id>
+            <name>HSBM</name>
+            <title>HSBM</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c004e73d-74c5-4dfb-9b7c-12bc658cc83f</id>
+            <name>ATTACHMENT_NAME</name>
+            <title>附件</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.File</componentId>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":true}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>

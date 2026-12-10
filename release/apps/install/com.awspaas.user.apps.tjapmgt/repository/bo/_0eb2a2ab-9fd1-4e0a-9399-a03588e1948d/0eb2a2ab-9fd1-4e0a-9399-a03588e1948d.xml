@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-09-20 14:14:14</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2025-01-07 15:15:25</updateTime>
+    <updateTime>2025-12-31 12:39:28</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrxxtWF5P8gbyUYE2rCnS9ABtvjmiMzWKHmXlqTgZy4jNAKmVKyvvYhWdFV3IUhM8N</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -19,6 +19,9 @@
     <viewType>BOVIEW</viewType>
     <viewSql>SELECT
 	M.DOCUMENT_NUMBER AS DJBH,
+     M.CONTRACT_NUMBER,
+    M.YGGZJF,
+     M.YWX,
 	M.OPERATOR AS JBR,
 	M.OPERATOR_DEPARTMENT AS JBRBM,
 	M.SETTLEMENT_METHOD AS JSFS,
@@ -45,11 +48,16 @@
 	M.ISEND 
 FROM
 	BO_EU_APMGT_YGM m left join BO_TJ_YGSKZHMX g on m.COLLECTION_ACCOUNT=g.yhkh
+left join WFC_PROCESS p on p.id=m.bindid
 WHERE
-	M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df' or M.PROCESSDEFID = 'obj_b22e5061f70545098c7c47a6adccee38'
+	(M.PROCESSDEFID = 'obj_3a0c7996be6d4a578c143116beaa14df' or M.PROCESSDEFID = 'obj_b22e5061f70545098c7c47a6adccee38' or  M.PROCESSDEFID =  'obj_340259ded6614f5599bdd153b61ec11d')
+and p.CONTROLSTATE  in('end','active')  
 UNION ALL
 SELECT
 	M.DJBH,
+      null as CONTRACT_NUMBER,
+     M.YGGZJF,
+      null  as YWX,
 	M.JBR,
 	M.JBRBM,
 	M.JSFS,
@@ -76,8 +84,10 @@ SELECT
 	M.ISEND 
 FROM
 	BO_TJ_YC_FKBX_M m left join BO_TJ_YGSKZHMX g on m.SKYGZH=g.yhkh
+left join WFC_PROCESS p on p.id=m.bindid
 WHERE
-	M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'</viewSql>
+	M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'
+and p.CONTROLSTATE  in('end','active')</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -107,6 +117,87 @@ WHERE
             <tooltip></tooltip>
             <copy>false</copy>
             <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>a8708423-d6fd-4416-a810-d0376666935c</id>
+            <name>CONTRACT_NUMBER</name>
+            <title>合同审批单号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[CONTRACT_NUMBER]","disabled":false,"placeholder":"","dicTitle":"合同单号","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"f255a3e2-1516-49ab-ad42-c92c13ad4e9e.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>136d9073-0189-4181-9491-e65ee09b1863</id>
+            <name>YGGZJF</name>
+            <title>工作经费</title>
+            <columnType>NUMBER</columnType>
+            <length>1</length>
+            <nullable>true</nullable>
+            <defaultValue>0</defaultValue>
+            <columnWidth>80</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:不使用|1:使用","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"不使用","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"使用","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"1","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:不使用|1:使用"},"overCol":"#1CB789"}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0267c043-2c03-4c3b-8f07-f2db7d41a178</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>50</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"员工业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"a332d325-71c6-4a05-b6c3-da977cc744d2.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -301,7 +392,7 @@ WHERE
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>d50eae3e-5df3-4fb3-938f-b6fd97be874d</id>
+            <id>550c4cb4-1545-431f-9dc2-acb37a6318c1</id>
             <name>KHHNM</name>
             <title>KHHNM</title>
             <columnType>TEXT</columnType>

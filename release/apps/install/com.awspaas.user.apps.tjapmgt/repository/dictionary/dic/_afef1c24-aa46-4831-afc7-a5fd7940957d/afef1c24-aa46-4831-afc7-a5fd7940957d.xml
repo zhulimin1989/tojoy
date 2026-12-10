@@ -2,16 +2,16 @@
 <dictionary>
     <id>afef1c24-aa46-4831-afc7-a5fd7940957d</id>
     <createUser>admin</createUser>
-    <createTime>2024-01-31 09:37:26</createTime>
-    <updateUser>liangxuedong</updateUser>
-    <updateTime>2024-01-31 09:37:26</updateTime>
+    <createTime>2025-09-17 10:56:33</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2026-11-26 14:02:12</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrjIKEVC0OwdD3o+L5bxWaQI488Oh0ZgHbAZKczYhVBKUCmqceHYCTJ83Jetglai3a</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>对公付款</categoryName>
     <title>收款单位</title>
-    <data>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD</data>
-    <sql>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD</sql>
+    <data>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD,MEMO FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD</data>
+    <sql>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD,MEMO FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -57,10 +57,27 @@
     </field>
     <field>
         <name>KHHNM</name>
-        <targetName>未指定</targetName>
+        <targetName>KHHNM</targetName>
         <nameType>文本</nameType>
         <title>开户支行</title>
         <width>254.99996948242188</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>开户行名称</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>MEMO</name>
+        <targetName>未指定</targetName>
+        <nameType>文本</nameType>
+        <title>备注</title>
+        <width>100</width>
         <filter>false</filter>
         <hidden>false</hidden>
         <DWID></DWID>
@@ -89,12 +106,20 @@
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
+    <query id="a9bf2687-6406-484f-9496-ffe1af9bd049" user="hanguangyi" name="按供应商账号搜索" share="false">[{"op":"=","field":"GYSACCTNO","type":"text","value":"7559016582106213974024325"}]</query>
+    <query id="e4593c29-650b-43f2-9fa3-f60fb297ddc9" user="luoquan01" name="按供应商账号搜索" share="false">[{"op":"=","field":"GYSACCTNO","type":"text","value":"686000177621954481829801"}]</query>
+    <query id="273ff3db-f11e-443d-897e-7b8e1695a2e8" user="wangyoupeng" name="按供应商搜索" share="false">[{"op":"like","field":"GYSNM","type":"text","value":"天津津泽青诚项目管理有限公司"}]</query>
+    <query id="9497ebfd-144f-4e83-a266-b7f6dd93cd3f" user="wangyoupeng" name="按供应商搜索" share="false">[{"op":"like","field":"GYSNM","type":"text","value":"天津津泽青诚项目管理有限公司"}]</query>
+    <query id="2b095ed2-fbdf-45e5-b166-9a21251c968b" user="wangyoupeng" name="按供应商搜索" share="false">[{"op":"like","field":"GYSNM","type":"text","value":"天津津泽青诚项目管理有限公司"}]</query>
+    <query id="e09ef082-f5fc-4522-b20e-647d9a39fc3c" user="wangyoupeng" name="按供应商搜索" share="false">[{"op":"=","field":"GYSNM","type":"text","value":"天津津泽青诚项目管理有限公司"}]</query>
+    <query id="d176f32a-f1c6-4ccb-98fa-360388065d5b" user="wangyoupeng" name="按供应商搜索" share="false">[{"op":"=","field":"GYSNM","type":"text","value":"天津津泽青诚项目管理有限公司"}]</query>
+    <query id="0fa61d50-9808-4d8b-94a0-91d72b53c78c" user="yuyanxi" name="按供应商搜索" share="false">[{"op":"=","field":"GYSNM","type":"text","value":"财付通支付科技有限公司"}]</query>
     <configParam>{}</configParam>
     <insert-after-javascript></insert-after-javascript>
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD,MEMO FROM VIEW_TJ_SKGYS_DA ORDER BY UNIFIED_CD"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"9c6437d9-a223-43cc-a318-c0f77c1e244b","appId":"com.awspaas.user.apps.tjapmgt","name":"对公付款主表","id":"278c1174-6409-470a-a216-e55ed9d31dfa","categoryName":"应付管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

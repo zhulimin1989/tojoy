@@ -39,8 +39,8 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         JSONObject joFkbxMData = new JSONObject();
-        
-        
+
+
         BO boFkbxM = ctx.getBO("BO_EU_APMGT_DGM");
         joFkbxMData.put("zfdw", boFkbxM.get("PAYMENT_UNIT_PK")); // 应付组织（组织机构码）
         joFkbxMData.put("sfzh", ""); // 员工身份证号
@@ -67,6 +67,10 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
         joFkbxMData.put("wbflag", boFkbxM.get("WBFLAG")); // 是否外币
         joFkbxMData.put("remarks", boFkbxM.get("REMARKS")); // 备注
         joFkbxMData.put("fkyhzh", boFkbxM.get("PAYMENT_ACCOUNT")); // 付款账号
+        joFkbxMData.put("ywx", boFkbxM.get("YWX")); // 业务线
+        joFkbxMData.put("jbrbm", boFkbxM.get("OPERATOR_DEPARTMENT")); // 经办人部门全路径
+        String fkjt=DBSql.getString(" SELECT  DEPARTMENTNAME  from   ORGDEPARTMENT  where  ID=( SELECT  SSJT  from   BO_EU_YWXWH  where  YWX='"+boFkbxM.get("YWX")+"')");
+        joFkbxMData.put("fkjt",fkjt); // 付款集团
 
         // 付款信息
         JSONArray jaFks = new JSONArray();
@@ -74,10 +78,10 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
         if (lsBoFksData.size() > 0) {
             for (BO boFks : lsBoFksData) {
                 JSONObject joFksData = new JSONObject();
-                String ywlx=DBSql.getString("select XL_LV3_PK  from  BO_TJ_XJLLXM_DA where XL_LV3_NM='"+boFks.get("BUSINESS_TYPE")+"'");
-                joFksData.put("xjllxm", ywlx); // 业务类型
-             	if(boFks.getString("COST_TYPE_PK")==null||boFks.getString("COST_TYPE_PK").isEmpty()){
-				    joFksData.put("fylx",ywlx); // 业务类型	
+                //String ywlx=DBSql.getString("select XL_LV3_PK  from  BO_TJ_XJLLXM_DA where XL_LV3_NM='"+boFks.get("BUSINESS_TYPE")+"'");
+                joFksData.put("xjllxm", boFks.get("BUSINESS_TYPE_PK")); // 业务类型
+            	if(boFks.getString("COST_TYPE_PK")==null||boFks.getString("COST_TYPE_PK").isEmpty()){
+				    joFksData.put("fylx", boFks.get("BUSINESS_TYPE_PK")); // 业务类型	
 					}else{
 					joFksData.put("fylx", boFks.get("COST_TYPE_PK")); // 费用类型
 					}
@@ -97,6 +101,7 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
             for (BO boBxs : lsBoBxsData) {
                 JSONObject joBxsData = new JSONObject();
                 joBxsData.put("zclrmx", boBxs.get("BUSINESS_TYPE_PK")); // 业务类型
+                joBxsData.put("fylx", boBxs.get("COST_TYPE_PK")); // 费用类型
                 joBxsData.put("xmmc", boBxs.get("ENTRY_NAME_PK")); // 项目名称
                 joBxsData.put("money", boBxs.get("DETAILED_AMOUNT")); // 金额
                 joBxsData.put("billbid", boBxs.getId()); // BPM子表主键
@@ -112,38 +117,136 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                 JSONObject joFjData = new JSONObject();
                 FormFile iform = lsFF.get(m);
                 DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
-                joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+//                joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                joFjData.put("filename", "单据_"+dccFile.getFileName()); // 附件名称
                 joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
                 jaFjs.add(joFjData);
             }
-        }                     
+        }
 
+//        // 合同附件
+//        String strLsHtfjSql = "select ID,CONTRACTNO,HTSMJ,FILES_2 from BO_EU_HT_MAIN where CONTRACTNO='" + boFkbxM.get("CONTRACT_NUMBER")
+//                + "' and (HTSMJ is not null or FILES_2 is not null)";
+//        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[] {});
+//        if (lsLsHtfj.size() > 0) {
+//            for (RowMap rmLsHtfj : lsLsHtfj) {
+//                JSONObject joLsHtfj = new JSONObject();
+//                if (!UtilString.isEmpty(rmLsHtfj.get("HTSMJ"))) {
+//                    joLsHtfj.put("filename", rmLsHtfj.get("HTSMJ")); // 附件名称
+//                    // 附件url
+//                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "HTSMJ");
+//                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
+//                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
+//                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
+//                    jaFjs.add(joLsHtfj);
+//                }
+//                joLsHtfj = new JSONObject();
+//                if (!UtilString.isEmpty(rmLsHtfj.get("FILES_2"))) {
+//                    joLsHtfj.put("filename", rmLsHtfj.get("FILES_2")); // 附件名称
+//                    // 附件url
+//                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "FILES_2");
+//                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
+//                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
+//                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
+//                    jaFjs.add(joLsHtfj);
+//                }
+//            }
+//        }
+        
+        
         // 合同附件
-        String strLsHtfjSql = "select ID,CONTRACTNO,HTSMJ,FILES_2 from BO_EU_HT_MAIN where CONTRACTNO='" + boFkbxM.get("CONTRACT_NUMBER")
-                + "' and (HTSMJ is not null or FILES_2 is not null)";
+        String strLsHtfjSql = "select ID,SPDH,ORIG_FILE,OTH_FILE,ARCHIVES_FILE,QZSPFJ from VIEW_EU_TJHTGLP_SPD  where SPDH='" + boFkbxM.get("CONTRACT_NUMBER")
+                + "' and (ORIG_FILE is not null or OTH_FILE is not null or ARCHIVES_FILE is not null or QZSPFJ is not null)";
         List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[] {});
         if (lsLsHtfj.size() > 0) {
             for (RowMap rmLsHtfj : lsLsHtfj) {
                 JSONObject joLsHtfj = new JSONObject();
-                if (!UtilString.isEmpty(rmLsHtfj.get("HTSMJ"))) {
-                    joLsHtfj.put("filename", rmLsHtfj.get("HTSMJ")); // 附件名称
+                if (!UtilString.isEmpty(rmLsHtfj.get("ORIG_FILE"))) {
+                    joLsHtfj.put("filename", rmLsHtfj.get("ORIG_FILE")); // 附件名称
                     // 附件url
-                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "HTSMJ");
-                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
-                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
-                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
-                    jaFjs.add(joLsHtfj);
+                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "ORIG_FILE");
+//                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
+//                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
+//                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
+//                    jaFjs.add(joLsHtfj);
+//                    
+//                    
+                    if (lsLsHtFiles.size() > 0) {
+                        for (int m = 0; m < lsLsHtFiles.size(); m++) {
+                            JSONObject joFjData = new JSONObject();
+                            FormFile iform = lsLsHtFiles.get(m);
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+//                            joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                            joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                            joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                            jaFjs.add(joFjData);
+                        }
+                    }
                 }
                 joLsHtfj = new JSONObject();
-                if (!UtilString.isEmpty(rmLsHtfj.get("FILES_2"))) {
-                    joLsHtfj.put("filename", rmLsHtfj.get("FILES_2")); // 附件名称
+                if (!UtilString.isEmpty(rmLsHtfj.get("OTH_FILE"))) {
+                    joLsHtfj.put("filename", rmLsHtfj.get("OTH_FILE")); // 附件名称
                     // 附件url
-                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "FILES_2");
-                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
-                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
-                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
-                    jaFjs.add(joLsHtfj);
+                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "OTH_FILE");
+//                    FormFile ffLsHtFile = lsLsHtFiles.get(0);
+//                    DCContext dccLsHtFile = SDK.getBOAPI().getFileDCContext(ffLsHtFile);
+//                    joLsHtfj.put("fileurl", dccLsHtFile.getDownloadURL().substring(1));
+//                    jaFjs.add(joLsHtfj);
+                    
+                    if (lsLsHtFiles.size() > 0) {
+                        for (int m = 0; m < lsLsHtFiles.size(); m++) {
+                            JSONObject joFjData = new JSONObject();
+                            FormFile iform = lsLsHtFiles.get(m);
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+//                            joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                            joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                            joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                            jaFjs.add(joFjData);
+                        }
+                    }
                 }
+                
+                
+                
+                lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "QZSPFJ");
+                   if (lsFF.size() > 0) {
+                       for (int m = 0; m < lsFF.size(); m++) {
+                           JSONObject joFjData = new JSONObject();
+                           FormFile iform = lsFF.get(m);
+                           DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+//                           joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                           joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                           joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                           jaFjs.add(joFjData);
+                           
+                       }
+                   }
+                   lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "FP");
+                   if (lsFF.size() > 0) {
+                	   for (int m = 0; m < lsFF.size(); m++) {
+                		   JSONObject joFjData = new JSONObject();
+                		   FormFile iform = lsFF.get(m);
+                		   DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+//                           joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                		   joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                		   joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                		   jaFjs.add(joFjData);
+                		   
+                	   }
+                   }
+                   lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "ARCHIVES_FILE");
+                   if (lsFF.size() > 0) {
+                   	for (int m = 0; m < lsFF.size(); m++) {
+                   		JSONObject joFjData = new JSONObject();
+                   		FormFile iform = lsFF.get(m);
+                   		DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+//                           joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
+                   		joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                   		joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                   		jaFjs.add(joFjData);
+                   		
+                   	}
+                   }
             }
         }
 
@@ -174,6 +277,8 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                 }
             }
         }
+        
+
 
         joFkbxMData.put("fkbodys", jaFks); // 付款明细信息
         joFkbxMData.put("yfbodys", jaBxs); // 应付明细信息
