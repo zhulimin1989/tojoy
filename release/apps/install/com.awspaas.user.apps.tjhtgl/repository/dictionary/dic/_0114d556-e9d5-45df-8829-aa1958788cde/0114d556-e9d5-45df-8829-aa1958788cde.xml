@@ -2,16 +2,16 @@
 <dictionary>
     <id>0114d556-e9d5-45df-8829-aa1958788cde</id>
     <createUser>admin</createUser>
-    <createTime>2023-10-25 10:43:00</createTime>
+    <createTime>2024-12-24 09:55:21</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-25 10:43:00</updateTime>
+    <updateTime>2024-12-24 09:55:21</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrZAE9Kk9MjQapuNE4SSGx1hnneQjWg0tuL9sE7X0wP3EBL/SRFmmnZELTk7DOb2hi</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>基础数据</categoryName>
     <title>合同查询权限项目字典</title>
-    <data>select PRJ_CODE,PRJ_NM_LVL1,PRJ_NM_LVL2,PRJ_NM_LVL3 from BO_TJ_XMZD where IS_ACTIVE='0'</data>
-    <sql>select PRJ_CODE,PRJ_NM_LVL1,PRJ_NM_LVL2,PRJ_NM_LVL3 from BO_TJ_XMZD where IS_ACTIVE='0'</sql>
+    <data>select PRJNM1 ,PRJNM2 ,PRJNM3,PRJPK as PRJ_CODE,PRJTYPE from VIEW_TJ_HTPROJECT  </data>
+    <sql>select PRJNM1 ,PRJNM2 ,PRJNM3,PRJPK as PRJ_CODE,PRJTYPE from VIEW_TJ_HTPROJECT  </sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -22,7 +22,7 @@
     <administrator>admin</administrator>
     <target></target>
     <field>
-        <name>PRJ_NM_LVL1</name>
+        <name>PRJNM1</name>
         <targetName>未指定</targetName>
         <nameType>文本</nameType>
         <title>项目名称(一级)</title>
@@ -39,7 +39,7 @@
         <filterTargetField>false</filterTargetField>
     </field>
     <field>
-        <name>PRJ_NM_LVL2</name>
+        <name>PRJNM2</name>
         <targetName>未指定</targetName>
         <nameType>文本</nameType>
         <title>项目名称(二级)</title>
@@ -56,7 +56,7 @@
         <filterTargetField>false</filterTargetField>
     </field>
     <field>
-        <name>PRJ_NM_LVL3</name>
+        <name>PRJNM3</name>
         <targetName>PRJ_NM_LVL3</targetName>
         <nameType>文本</nameType>
         <title>项目名称(三级)</title>
@@ -77,7 +77,7 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"select PRJ_CODE,PRJ_NM_LVL1,PRJ_NM_LVL2,PRJ_NM_LVL3 from BO_TJ_XMZD where IS_ACTIVE='0'"},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select PRJNM1 ,PRJNM2 ,PRJNM3,PRJPK as PRJ_CODE,PRJTYPE from VIEW_TJ_HTPROJECT  "},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"16f92cb8-8b7b-4d89-9ac3-1496f75576d9","appId":"com.awspaas.user.apps.tjhtgl","name":"合同查询权限","id":"ee0a0b75-5b78-4f3e-aced-040b754efea4","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

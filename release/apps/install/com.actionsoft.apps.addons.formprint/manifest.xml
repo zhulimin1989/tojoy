@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>PDF表单打印</name>  
+  <version>1.0</version>  
+  <buildNo>30</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" tablePrefix="ACT" url="http://www.actionsoft.com.cn">北京炎黄盈动科技发展有限责任公司</developer>  
+  <categoryVisible>false</categoryVisible>  
+  <description><![CDATA[为AWS PaaS用户提供自定义PDF表单打印模板服务]]></description>  
+  <details><![CDATA[ PDF表单打印是一个AWS平台Addons扩展应用，为用户提供可视化设计打印模板的功能，用户可依据需求，个性化设计和选择打印模板。
+
+<b>主要功能</b>
+- 模板管理（支持新建、编辑、删除、导入、导出、另存为等功能）
+- 模板设计（可将字段、子表、审批意见、二维码数据链等数据源拖拽到设计器上；可根据节点和审核菜单对审批意见进行过滤配置；模板设计器支持常用快捷键；
+可对设计器内容的字体、大小、颜色等样式进行设置等；可插入背景图、单元格图片；可个性化配置纸张大小、方向及页眉、页脚、水印等）
+- 模板可用字体可通过应用参数进行增删配置
+- 模板总行数和总列数可通过应用参数进行配置
+- 设计器左侧数据源支持的UI可通过应用参数进行配置
+- 打印模板设计器支持平台AT公式
+
+<b>主要应用场景</b>
+- 数据窗口工具条可配置显示批量打印按钮，运行时可将流程数据批量生成PDF后打印
+- 表单设计器界面可增删和查看相关打印模板
+- 流程节点开启打印功能后，可根据节点相关表单应用配置打印模板
+
+<b>主要ASLP接口</b>
+- tpl2PDF  // 用模板生成的PDF文件，返回PDF文件的DC地址
+- mergePDF  //合并PDF，返回合并后PDF文件的DC地址
+- formTpl  // 返回指定表单的模板列表
+- detailTpl  //获取模板详细信息
+
+<b>特别说明</b>
+- 本应用为免费版本，最多支持10个打印模板
+- 安装启用“表单打印模板企业版”不限打印模板数，并提供自定义模板水印等高级功能
+
+<b>注意事项</b>
+- 对应的表单UI组件应用如手写签批，电子签章，里程碑等需要升级到最新版本
+- 该应用仅支持Firefox 、Chrome 、 IE11浏览器，不支持IE10及以下浏览器
+- AWS PaaS平台版本号不低于6.3.GA
+
+ ]]></details>  
+  <installListener/>  
+  <pluginListener>com.actionsoft.apps.addons.formprint.listener.Plugins</pluginListener>  
+  <startListener/>  
+  <stopListener/>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <reloadable>true</reloadable>  
+  <requires> 
+    <require appId="com.actionsoft.apps.formui.cachet" notActiveHandler="none" res="false"/>  
+    <require appId="com.actionsoft.apps.formui.hwsignature" notActiveHandler="none" res="false"/>  
+    <require appId="com.actionsoft.apps.formui.processmilestone" notActiveHandler="none" res="false"/> 
+  </requires>  
+  <properties> 
+    <property action="edit" group="设计器设置" name="showDefaultSheetData" title="新模板是否显示默认数据" type="combox" isSystem="false" desc="当模板对应的关联的表单已有其他对应的模板时，是否使用该关联表单的其他模板数据作为默认数据" ref="使用:0|不使用:1">1</property>  
+    <property action="edit" group="设计器设置" name="eidtorRowLen" title="设计器总行数" type="input" isSystem="false" desc="设计器总行数，修改后对新模板生效，建议出厂设置后不要随意改动">66</property>  
+    <property action="edit" group="设计器设置" name="editorColumnLen" title="设计器总列数" type="input" isSystem="false" desc="设计器总列数，修改后对新模板生效，建议出厂设置后不要随意改动">26</property>  
+    <property action="hidden" group="设计器设置" name="autoWrap" title="设计器单元格是否自动换行" type="combox" isSystem="false" desc="设计器单元格是否自动换行 true自动换行,false不自动换行 " ref="true|false">true</property>  
+    <property action="edit" group="设计器设置" name="minRowHeight" title="设计器单元格最小行高" type="input" isSystem="false" desc="设计器单元格可拖动到的最小行高,请输入数值">15</property>  
+    <property action="edit" group="设计器设置" name="minColumnWidth" title="设计单元格器最小列宽" type="input" isSystem="false" desc="设计器单元格可拖动到最小列宽,请输入数值">40</property>  
+    <property action="edit" group="设计器设置" name="editorShowOpinion" title="当表单只被DW引用时左侧数据源是否显示审批意见" type="combox" isSystem="false" desc="当表单只被DW引用时左侧数据源是否显示审批意见 true显示,false不显示 " ref="true|false">false</property>  
+    <property action="edit" group="打印设置" name="cellSplit" title="单元格解析时是否跨页显示" type="combox" isSystem="false" desc="单元格解析时是否跨页显示 true跨页,false不跨页 " ref="true|false">false</property>  
+    <property action="hidden" group="打印设置" name="filterOutSpace" title="解析时是否过滤掉前后空格" type="combox" isSystem="false" desc="解析时是否过滤掉前后空格 true过滤掉,false不过滤掉" ref="true|false">true</property>  
+    <property action="edit" group="打印设置" name="showOpinionEndState" title="审批意见留言是否显示结束状态" type="combox" isSystem="false" desc="打印时审批意见留言是否显示结束状态 true显示,false不显示 " ref="true|false">true</property>  
+    <property action="edit" group="打印设置" name="printSheetByPage" title="分页打印sheet" type="combox" isSystem="false" desc="是否分页打印sheet true是,false否 默认true " ref="true|false">true</property>  
+    <property action="edit" group="打印设置" name="useContainerSizeForQRCode" title="组件二维码大小" type="combox" isSystem="false" desc="组件中的二维码是否使用容器大小 true是,false否 " ref="true|false">false</property>  
+    <property action="edit" group="打印设置" name="pageHeaderLogo" title="页眉logo" type="input" isSystem="false" desc="请填写一个可正常访问的logo图片地址,为空不显示" ref=""></property>  
+    <property action="edit" group="打印模板字体" name="仿宋" title="仿宋" type="input" isSystem="false" desc="仿宋">simfang.ttf</property>  
+    <property action="edit" group="打印模板字体" name="黑体" title="黑体" type="input" isSystem="false" desc="黑体">simhei.ttf</property>  
+    <property action="edit" group="打印模板字体" name="楷体" title="楷体" type="input" isSystem="false" desc="楷体">simkai.ttf</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Text" title="单行" type="input" isSystem="false" desc="单行" ref="">AWSUI.Text</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Textarea" title="多行" type="input" isSystem="false" desc="多行" ref="">AWSUI.Textarea</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Number" title="数值" type="input" isSystem="false" desc="数值" ref="">AWSUI.Number</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Currency" title="货币" type="input" isSystem="false" desc="货币" ref="">AWSUI.Currency</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.ComboBox" title="列表" type="input" isSystem="false" desc="列表" ref="">AWSUI.ComboBox</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.RadioGroups" title="单选组" type="input" isSystem="false" desc="单选组" ref="">AWSUI.RadioGroups</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.CheckboxGroups" title="复选组" type="input" isSystem="false" desc="复选组" ref="">AWSUI.CheckboxGroups</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.File" title="附件" type="input" isSystem="false" desc="附件" ref="">AWSUI.File</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Date" title="日期" type="input" isSystem="false" desc="日期" ref="">AWSUI.Date</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Time" title="时间" type="input" isSystem="false" desc="时间" ref="">AWSUI.Time</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.DateTime" title="日期时间" type="input" isSystem="false" desc="日期时间" ref="">AWSUI.DateTime</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.HTMLEditor" title="HTML排版" type="input" isSystem="false" desc="HTML排版" ref="">AWSUI.HTMLEditor</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Slider" title="滑竿" type="input" isSystem="false" desc="滑竿" ref="">AWSUI.Slider</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Rating" title="星级打分" type="input" isSystem="false" desc="星级打分" ref="">AWSUI.Rating</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.SwitchButton" title="开关" type="input" isSystem="false" desc="开关" ref="">AWSUI.SwitchButton</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.GridDictionary" title="网格数据字典" type="input" isSystem="false" desc="网格数据字典" ref="">AWSUI.GridDictionary</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.FlatDictionary" title="平板数据字典" type="input" isSystem="false" desc="平板数据字典" ref="">AWSUI.FlatDictionary</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.TreeDictionary" title="树形数据字典" type="input" isSystem="false" desc="树形数据字典" ref="">AWSUI.TreeDictionary</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Address" title="地址簿" type="input" isSystem="false" desc="地址簿" ref="">AWSUI.Address</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressUser" title="人员" type="input" isSystem="false" desc="人员" ref="">AWSUI.AddressUser</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressDepartment" title="部门" type="input" isSystem="false" desc="部门" ref="">AWSUI.AddressDepartment</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressCompany" title="组织" type="input" isSystem="false" desc="组织" ref="">AWSUI.AddressCompany</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressRole" title="角色" type="input" isSystem="false" desc="角色" ref="">AWSUI.AddressRole</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressPosition" title="岗位" type="input" isSystem="false" desc="岗位" ref="">AWSUI.AddressPosition</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressTeam" title="群组" type="input" isSystem="false" desc="群组" ref="">AWSUI.AddressTeam</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.Team" title="群组" type="input" isSystem="false" desc="群组" ref="">AWSUI.Team</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AddressSelector" title="省市县" type="input" isSystem="false" desc="省市县" ref="">AWSUI.AddressSelector</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.RelatedProcessTask" title="关联任务" type="input" isSystem="false" desc="关联任务" ref="">AWSUI.RelatedProcessTask</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.ProcessDefScope" title="流程范围" type="input" isSystem="false" desc="流程范围" ref="">AWSUI.ProcessDefScope</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.milestone" title="流程里程碑" type="input" isSystem="false" desc="流程里程碑" ref="">AWSUI.milestone</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.LogoPhoto" title="图片标识" type="input" isSystem="false" desc="图片标识" ref="">AWSUI.LogoPhoto</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.XCode" title="条形/二维码" type="input" isSystem="false" desc="条形/二维码" ref="">AWSUI.XCode</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.AWSCachet" title="电子印章" type="input" isSystem="false" desc="电子印章" ref="">AWSUI.AWSCachet</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.hwsignature" title="手写签批" type="input" isSystem="false" desc="手写签批" ref="">AWSUI.hwsignature</property>  
+    <property action="disabled" group="设计器数据源支持的UI" name="AWSUI.BizNo" title="流水号" type="input" isSystem="false" desc="流水号" ref="">AWSUI.BizNo</property> 
+  </properties>  
+  <allowStartup>true</allowStartup>  
+  <allowUpgradeByStore>true</allowUpgradeByStore>  
+  <depend versions="6.3" env="6.3.GA">_bpm.portal</depend>  
+  <modelAdministrator/>  
+  <installDate>2026-12-11 09:09:02</installDate>  
+  <productId>1e68a65a-374e-4c8f-85cf-556fc0d1de29</productId>  
+  <icon code="&amp;#xe7b1;" color="#3383da"/>  
+  <releaseDate>2026-12-11</releaseDate>  
+  <upgradeDate>2023-07-17 21:28:35</upgradeDate> 
+</app>

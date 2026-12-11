@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>表单打印</title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+	<!-- AWS UI -->
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.addons.formprint/css/formprint.home.css">
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/js/formprint.home.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/js/formprint.util.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/lib/math.uuid.js"></script>
+	<script>
+		var fileMaxSize="<#fileMaxSize>";
+	</script>
+
+</head>
+<body>
+<div class="formprint-content">
+	<div class="formprint-toobar">
+		<div style="display:inline-block;float:left;margin-left:25px;">
+		   <input type="checkbox" id="checkallchk" name="checkallchk" class="checkallchk check-group" />
+		</div>
+		<div class="awsui-iconfont refreshPrintTplBtn" >&#58999;</div>
+
+		<div class="awsui-btn-group" style="margin: 10px 0px -8px 0px;">
+			<button type="button" class="newprintbtn awsui-btn awsui-btn-blue" style="padding: 0 14px;">
+				<div style="display:inline-block;font-size:14px;vertical-align: middle;height:28px;line-height:24px;">+</div>&nbsp;&nbsp;新建
+			</button>
+			<button type="button" class="mutiDeletePrintBtn awsui-btn awsui-btn-danger showoncheckcls" style="padding: 0px 10px;">
+				<i class="awsui-iconfont" style="font-size: 13px;">&nbsp;删除</i>
+			</button>
+		</div>
+
+		<button type="button" class="saveAsBtn awsui-btn" style="padding: 0px 14px;margin:-5px 10px 0px 10px">
+			另存为
+		</button>
+
+		<div class="awsui-btn-group" style="margin: 10px 0px -8px 0px;">
+			<button type="button" class="importPrintTplBtn awsui-btn" style="padding: 0px 14px;">
+				导入
+			</button>
+			<button type="button" class="exportPrintTplBtn awsui-btn" style="padding: 0px 14px;">
+				导出
+			</button>
+		</div>
+
+
+		<div class="prinTtpl-filter-panel">
+			<input type="text" name='searchValue' id='searchValue' placeholder="请输入模板名称或ID"   value=''  style="margin-top:12px;">
+			<select id ='appTypeSel'   class="js-example-basic-single" style="width: 200px;">
+			</select>
+			<!--
+							<input type="text" name='searchAppId' id='searchAppId' placeholder="请选择应用" value='' class="awsui-input" style="width:150px;margin-top:12px;">
+			-->
+		</div>
+
+	</div>
+	<div class="formprint-list-panel">
+	</div>
+</div>
+<form action="./w" method="post" id="frmMain" name="frmMain">
+	<!-- dialog -->
+	<div    id="formPrint-add-dlg" style="display:none;">
+		<div id="formPrint-add-dlg-content" style="padding-top: 10px; height: 220px; overflow:hidden;">
+			<input type="hidden" id="templateId"/>
+			<input type="hidden" id="formFlag" value="0"/>
+			<input type="hidden" id="oldFormTplId" value=""/>
+			<input type="hidden" id="isActive" value="1"/>
+			<table style="width: 100%; height: 100px;" class="awsui-ux" cellspacing="0" cellpadding="0">
+				<tbody>
+				<tr height="45">
+					<td width="85"><I18N#模板类型></td>
+					<td>
+						<input class="awsui-radio" name="templateTypeGroup" id="formTpl" value="1" type="radio" >
+						<label class="awsui-radio-label" for="formTpl">表单模板</label>
+						<input class="awsui-radio" name="templateTypeGroup" id="customTpl" value="2" type="radio">
+						<label class="awsui-radio-label" for="customTpl">自定义模板</label>
+					</td>
+				</tr>
+				<tr height="45" class="formTplCls">
+					<td><I18N#关联表单></td>
+					<td class="required">
+						<input type="hidden" name='formAppId' id='formAppId' >
+						<input type="hidden" name='formModelId' id='formModelId' >
+						<input type="text" name='bindReportName' id='bindReportName' placeholder='<I18N#请选择表单>' readonly value='' class="awsui-input" style="width:322px">
+						<input type='button' id="formprint-selbut" class="awsui-btn" value='<I18N#选择表单>' style="padding-left: 15px;padding-right: 15px;margin-right: 0px;" onClick='openForms();return false;'>
+					</td>
+				</tr>
+				<tr height="45" class="customTplCls">
+					<td><I18N#关联应用></td>
+					<td class="required">
+						<select id ='customAppId'   class="awsui-input" style="width: 200px;">
+						</select>
+					</td>
+				</tr>
+				<tr height="45">
+					<td width="90"><I18N#模板名称></td><td class="required"><input type="text" id="templateName" class="awsui-input" maxlength="100" /></td>
+				</tr>
+				<tr height="45">
+					<td><I18N#随应用分发></td>
+					<td>
+					   <input type="checkbox" id='isDist' name="isDist" value='<#isDist>' >
+						<span style='font-size:12px;' class="formTplCls">开启后，该模板随"关联表单"所属应用安装、升级到表单打印模板库</span>
+						<span style='font-size:12px;display:none;' class="customTplCls">开启后，该模板随"关联应用"安装、升级到表单打印模板库</span>
+				    </td>
+				</tr>
+				</tbody>
+			</table>
+
+		</div>
+	</div>
+
+	<!--
+	<div id="formLibraryDialog" style="width:540px;display:none;" title='<I18N#表单库>'>
+		<iframe id="formLibraryFrame" name="formLibraryFrame" style="height:100%;width:100%;border: 0;display: block;"></iframe>
+	</div>
+	-->
+	<input type=hidden name=sid id="sid" value="<#sid>">
+	<input type=hidden name=cmd>
+	<input type=hidden name=appId id=appId>
+</form>
+<div id='DWdownFileDiv' style='display:none;'>
+	<iframe id='DWdownFileFrame' name='DWdownFileFrame' src='' width='100%' height='100%'></iframe>
+</div>
+</body>
+</html>

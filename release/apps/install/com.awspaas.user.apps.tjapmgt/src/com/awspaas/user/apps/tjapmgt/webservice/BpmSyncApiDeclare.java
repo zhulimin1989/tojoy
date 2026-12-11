@@ -21,7 +21,11 @@ import com.actionsoft.sdk.local.api.ProcessExecuteQuery;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.apache.commons.lang3.StringUtils;
+
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -261,8 +265,10 @@ public class BpmSyncApiDeclare {
 
                 // =====================  WHERE 条件 =====================
                 " (  a.OPERATOR='"+jbr+"' " +
-                        " or (a.MA_CON_NO in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1') ) " +
-                        " or (a.spdh in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"'  and SQ_DJLX='1') ))" +
+                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.MA_CON_NO||'(,|$)'))"+
+                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.spdh||'(,|$)')) )"+
+                        //" or (a.MA_CON_NO in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1') ) " +
+                        //" or (a.spdh in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"'  and SQ_DJLX='1') ))" +
                         " and ENDTIME is NOT NULL " ,
                 //" AND ( '"+(fkdw==null?"":fkdw)+"' = '' OR spd.rev_comp_pk = '"+fkdw+"') " +
                 // " AND ( '"+(skdw==null?"":skdw)+"' = '' OR qsf.CUST_CODE = '"+skdw+"')",
@@ -334,7 +340,7 @@ public class BpmSyncApiDeclare {
 
             // ==================== 【统一非空校验】 ====================
             // 必传字段
-             jbr = checkRequired(fkbxm, "jbr", "经办人");
+            jbr = checkRequired(fkbxm, "jbr", "经办人");
             String jbrSql="select userid,userno,username from orguser where userid='"+jbr+"'";
             RowMap jbrMap = DBSql.getMap(jbrSql, new Object[]{});
             if(jbrMap!=null && jbrMap.size()>0){
@@ -355,25 +361,30 @@ public class BpmSyncApiDeclare {
 
             boDGM.set("REMARKS", fkbxm.getString("remarks"));//20260811增加备注字段
 
-            String contract_apply_id = checkRequired(fkbxm, "contract_apply_id", "合同申请ID");
-            String apv_bindid = checkRequired(fkbxm, "apv_bindid", "审批单号ID");
 
-            String htSql="select m.spdh,m.MA_CON_NO,m.con_nm,m.con_amt,m.ZFPHJ_AMT,m.con_pty,m.CON_TYPE_NM " +
-                    " from VIEW_EU_FKHTCD_INFO m where bindid='"+apv_bindid+"'  and m.ENDTIME is NOT NULL";
-            RowMap htMap = DBSql.getMap(htSql, new Object[]{});
+            //String contract_apply_id = checkRequired(fkbxm, "contract_apply_id", "合同申请ID");
+            //String apv_bindid = checkRequired(fkbxm, "apv_bindid", "审批单号ID");
+            String contract_apply_id =fkbxm.getString("contract_apply_id")!=null?fkbxm.getString("contract_apply_id"):null;
+            String apv_bindid =fkbxm.getString("apv_bindid")!=null?fkbxm.getString("apv_bindid"):null;
+            if(!StringUtils.isEmpty(apv_bindid)){
+                String htSql="select m.spdh,m.MA_CON_NO,m.con_nm,m.con_amt,m.ZFPHJ_AMT,m.con_pty,m.CON_TYPE_NM " +
+                        " from VIEW_EU_FKHTCD_INFO m where bindid='"+apv_bindid+"'  and m.ENDTIME is NOT NULL";
+                RowMap htMap = DBSql.getMap(htSql, new Object[]{});
 
-            if(htMap!=null && htMap.size()>0){
-                boDGM.set("CONTRACT_NUMBER", htMap.getString("spdh"));
-                boDGM.set("CONTRACT_AMOUNT", htMap.getString("con_amt"));
-                boDGM.set("CON_NM", htMap.getString("con_nm"));
-                boDGM.set("ZFPHJ_AMT", htMap.getString("ZFPHJ_AMT"));
-                boDGM.set("CON_TYPE_NM", htMap.getString("CON_TYPE_NM"));
-                boDGM.set("CONTRACT_NUMBER_CHILD", htMap.getString("MA_CON_NO"));
-                boDGM.set("CONTRACT_APPLY_ID", contract_apply_id);
-                boDGM.set("APV_BINDID", apv_bindid);
-            }else{
-                return error("合同apv_bindid【"+apv_bindid+"】不存在");
+                if(htMap!=null && htMap.size()>0){
+                    boDGM.set("CONTRACT_NUMBER", htMap.getString("spdh"));
+                    boDGM.set("CONTRACT_AMOUNT", htMap.getString("con_amt"));
+                    boDGM.set("CON_NM", htMap.getString("con_nm"));
+                    boDGM.set("ZFPHJ_AMT", htMap.getString("ZFPHJ_AMT"));
+                    boDGM.set("CON_TYPE_NM", htMap.getString("CON_TYPE_NM"));
+                    boDGM.set("CONTRACT_NUMBER_CHILD", htMap.getString("MA_CON_NO"));
+                    boDGM.set("CONTRACT_APPLY_ID", contract_apply_id);
+                    boDGM.set("APV_BINDID", apv_bindid);
+                }else{
+                    return error("合同apv_bindid【"+apv_bindid+"】不存在");
+                }
             }
+
 
             String ywx = checkRequired(fkbxm, "ywx", "业务线");
             String ywxSql="select YWX,SSJT,SSJTID from BO_EU_YWXWH where ywx='"+ywx+"'";
@@ -659,6 +670,59 @@ public class BpmSyncApiDeclare {
 
                 System.out.println("旅途管家接口BpmSyncApi.syncDGM 附件处理后");
 
+//                System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理前应付管理模块");
+//                //附件
+//                JSONArray fp = fkbxm.getJSONArray("fp");
+//                StringBuffer fpFileNames=new StringBuffer();
+//                if (fp != null && fp.size() > 0) {
+//                    String appId = "com.awspaas.user.apps.tjapmgt";  // 你们BPM固定APPID
+//                    DCPluginProfile dcProfile = SDK.getDCAPI().getDCProfile(appId, "!form-ui-file-");
+//
+//                    for (int i = 0; i < fp.size(); i++) {
+//                        JSONObject fpattach = fp.getJSONObject(i);
+//                        String fileName = fpattach.getString("fileName");
+//                        fpFileNames.append(fileName+"@@@@");
+//                        System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理fileName："+fileName);
+//                        String fileStream = fpattach.getString("fileStream");
+//                        System.out.println("旅途管家接口BpmSyncApi.syncDGM 发票附件处理fileStream："+fileStream);
+//
+//                        try {
+//                            // 1. Base64 → 字节数组
+//                            byte[] byteArray = new sun.misc.BASE64Decoder().decodeBuffer(fileStream);
+//
+//                            // 2. 组装DC参数
+//                            JSONObject groupValue = new JSONObject();
+//                            groupValue.put("processInstId", processInstance.getId());      // BPM会自动赋值
+//                            groupValue.put("taskInstId", processInstance.getStartTaskInstId());
+//                            groupValue.put("boId", boDGM.getId());     // 主单据ID
+//                            groupValue.put("formFileId", "");
+//                            groupValue.put("boDefId", "278c1174-6409-470a-a216-e55ed9d31dfa"); // 主单据模型ID
+//                            groupValue.put("boItemName", "FP"); // ←你的附件字段
+//                            groupValue.put("remark", "旅途管家发票附件");
+//
+//                            // 3. DC上下文
+//                            DCContext dc = new DCContext(
+//                                    UserContext.fromUID(jbr),
+//                                    dcProfile,
+//                                    appId,
+//                                    groupValue.toString(),
+//                                    "FP",  // ←你的附件字段
+//                                    fileName
+//                            );
+//
+//                            // 4. 上传附件
+//                            boolean r = SDK.getDCAPI().write(new ByteArrayInputStream(byteArray), dc);
+//
+//                        } catch (Exception e) {
+//                            return error("附件上传失败：" + e.getMessage());
+//                        }
+//                    }
+//                    boDGM.set("ATTACHMENT_NAME",fpFileNames.toString().substring(0,fpFileNames.length()-4));
+//                    SDK.getBOAPI().update("BO_EU_APMGT_DGM", boDGM);
+//                }
+//
+//                System.out.println("旅途管家接口BpmSyncApi.syncDGM 附件处理后");
+
                 String uncommit=fkbxm.getString("uncommit");
                 if((StringUtils.isEmpty(uncommit)) || (!"Y".equals(uncommit))){ //uncommit为是否不自动提交标识，如果为空 或者不为Y就自动提交；为Y就不自动提交，传到BPM是保存态
 
@@ -700,9 +764,9 @@ public class BpmSyncApiDeclare {
                 SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGPD",bindid);
                 SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGRD",bindid);
             }
-           if((!StringUtils.isNotEmpty(processInstanceId))&& (!StringUtils.isNotEmpty(jbr) )){
-               SDK.getProcessAPI().deleteById(processInstanceId, jbr);
-           }
+            if((!StringUtils.isNotEmpty(processInstanceId))&& (!StringUtils.isNotEmpty(jbr) )){
+                SDK.getProcessAPI().deleteById(processInstanceId, jbr);
+            }
 
             return error("系统异常：" + e.getMessage());
         }
@@ -818,7 +882,7 @@ public class BpmSyncApiDeclare {
         //合同号
         String CONTRACT_NUMBER = boFkbx.getString("CONTRACT_NUMBER");
 
-       System.out.println("旅途管家提交前校验：——CONTRACT_NUMBER:"+CONTRACT_NUMBER+"PAYMENT_UNIT_PK:"+PAYMENT_UNIT_PK+"OPERATOR_DEPARTMENT:"+OPERATOR_DEPARTMENT+"bindId:"+bindId+"");
+        System.out.println("旅途管家提交前校验：——CONTRACT_NUMBER:"+CONTRACT_NUMBER+"PAYMENT_UNIT_PK:"+PAYMENT_UNIT_PK+"OPERATOR_DEPARTMENT:"+OPERATOR_DEPARTMENT+"bindId:"+bindId+"");
 
         String DGPD=DBSql.getString("select count(*) from BO_EU_APMGT_DGPD  where  bindId='"+bindId+"' ");
         String APMGT=DBSql.getString("select count(*) from BO_EU_APMGT_DGPD  where  bindId='"+bindId+"' AND  BUSINESS_TYPE_PK IN('LC040508','LC040519','LC040520','LC040521','LC040504','LC040503','LC040502','LC040518','LC040501','LC160106','LC040514','LC040512','LC040511','LC040507','LC040513','LC040517','LC040515','LC150102')  ");
@@ -851,7 +915,7 @@ public class BpmSyncApiDeclare {
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
         if(strHtsqId==null||strHtsqId.isEmpty()){
-         //   return true;
+            //   return true;
         }
         System.out.println("旅途管家提交前校验：strHtsqId:"+strHtsqId);
         //根据合同ID获取合同申请表

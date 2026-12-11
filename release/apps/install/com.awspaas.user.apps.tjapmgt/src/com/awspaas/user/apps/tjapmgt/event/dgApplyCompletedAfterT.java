@@ -202,7 +202,7 @@ public class dgApplyCompletedAfterT extends ExecuteListener
         boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
         //增加新的付款记录      
         if (boHtsq.getBindId().length() == 0) {
-          UserContext uc = UserContext.fromUID(boFkbxM.getString("JBR"));
+          UserContext uc = UserContext.fromUID(boFkbxM.getString("OPERATOR"));
           SDK.getBOAPI().createDataBO("BO_TJ_SJFKJL", boSjfkjl, uc);
         } else {
           SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, boHtsq.getBindId(), boFkbxM.getString("OPERATOR"));

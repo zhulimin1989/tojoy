@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+    <title>x-spreadsheet</title>
+    <link rel="stylesheet" type="text/css" href="https://docs.awspaas.com/help/commons/css/font/iconfont.css">
+    <link rel="stylesheet" type="text/css" href="https://docs.awspaas.com/help/commons/css/awsui.css">
+    <style type="text/css">
+        .design-tpl-content-warp {
+            overflow-x: hidden !important;
+        }
+
+        .collapse-table {
+            position: absolute;
+            right: 0;
+            left: 200px;
+            top: 0;
+            overflow: auto;
+            z-index: 2;
+        }
+
+        .design-tpl-left-panel {
+
+        }
+
+        .left-form-tplname {
+            text-align: center;
+            height: 40px;
+            line-height: 40px;
+            background: #e8e8e8;
+            font-size: 14px;
+            color: #323232;
+        }
+
+        .left-form-tplname input {
+            width: 150px;
+            background: #fff;
+            color: #000000;
+            border-radius: 3px;
+            height: 25px;
+            line-height: 25px;
+            outline: 0;
+            vertical-align: middle;
+            border: none;
+            padding: 0 5px 0 10px
+        }
+
+        .tpldesignconfig {
+            padding-right: 10px;
+            font-size: 16px;
+            float: right;
+            cursor: pointer;
+        }
+
+        .opinionconfig {
+            padding-right: 10px;
+            font-size: 14px;
+            float: right;
+            cursor: pointer;
+        }
+
+        .left-form-title {
+            height: 30px;
+            line-height: 30px;
+            padding-left: 10px;
+        }
+
+        .left-form-item {
+            width: 175px;
+            height: 30px;
+            line-height: 30px;
+            padding-left: 10px;
+            margin: 5px;
+            border: 1px dashed #d8d8d8;
+            overflow: hidden;
+            font-size: 12px;
+            background: #f9f9f9;
+        }
+
+        .left-form-item i, .left-form-subitem i {
+            padding-right: 5px;
+            font-size: 12px;
+
+        }
+
+        .left-form-item:hover {
+            color: #108ee9;
+            background-color: #fff;
+            border-color: #108ee9;
+        }
+
+        .left-form-subitem-panel {
+            width: 175px;
+            padding-left: 10px;
+            margin: 5px;
+            border: 1px dashed #d8d8d8;
+        }
+
+        .left-form-sub-tplname {
+            text-align: left;
+            height: 30px;
+            line-height: 30px;
+        }
+
+        .left-form-subitem {
+            width: 155px;
+            height: 30px;
+            line-height: 30px;
+            padding-left: 10px;
+            margin: 5px 0px;
+            border: 1px dashed #d8d8d8;
+            overflow: hidden;
+            font-size: 12px;
+            background: #f9f9f9;
+        }
+
+        .systemfield {
+            color: #cc6600;
+        }
+
+        .left-form-item img {
+            padding-right: 5px;
+        }
+
+        .left-form-subitem img {
+            padding-right: 5px;
+        }
+
+        .saveBtn {
+            float: right;
+            padding-right: 10px;
+            color: #0982df;
+        }
+
+        .hidepanelicon {
+            padding-right: 10px;
+            font-size: 12px;
+            display: none;
+            float: right;
+            cursor: pointer;
+        }
+
+        .showpanelicon {
+            padding-right: 10px;
+            font-size: 12px;
+            float: right;
+            cursor: pointer;
+        }
+
+        .subtableicon {
+            padding: 0px 10px;
+            font-size: 12px;
+            float: left;
+        }
+
+        .systemeleicon {
+            padding: 0px 10px;
+            font-size: 12px;
+            float: left;
+        }
+
+        .awsui-sidebar-collapse {
+            z-index: 3;
+        }
+
+        .drag-ele-cls {
+            position: absolute;
+            top: 0px;
+            z-index: 1;
+        }
+
+        .field-table {
+            width: 200px;
+            height: 23px;
+            font-size: 12px;
+            border: 1px dashed #108ee9;
+        }
+
+        .field-table td {
+            text-align: center;
+            height: 23px;
+            line-height: 23px;
+            overflow: hidden;
+        }
+
+        .field-table td:last-child {
+            border-left: 1px dashed #108ee9;
+        }
+
+        .field-var {
+            width: 50%;
+            height: 23px;
+        }
+
+        .option-table {
+            height: 23px;
+            font-size: 12px;
+            border-bottom: 1px dashed #108ee9;
+            border-left: 1px dashed #108ee9;
+        }
+
+        .option-table td {
+            width: 100px;
+            text-align: center;
+            height: 23px;
+            line-height: 23px;
+            overflow: hidden;
+            border-top: 1px dashed #108ee9;
+            border-right: 1px dashed #108ee9;
+        }
+
+        .qrcode-table {
+            border: 1px dashed #108ee9;
+        }
+
+        .qrcode-table .itemicon {
+            color: #f1f1f1;
+            font-size: 100px;
+            line-height: 100px;
+        }
+
+        #customOpinionForm table td {
+            height: 45px;
+        }
+
+        #customOpinionForm td.awsui-ux-title {
+            padding-left: 0px;
+        }
+
+    </style>
+<link href="xspreadsheet.css" rel="stylesheet"></head>
+<body onload="load()">
+    <!--<div style="position: fixed; right: 0; top: .3em;">
+        <iframe src="https://ghbtns.com/github-btn.html?user=myliang&repo=x-spreadsheet&type=star&count=true&size=large"
+                frameborder="0" scrolling="0" width="160px" height="30px"></iframe>
+    </div>-->
+    <div class="collapse-content">
+        <div class="sidebarCollapseBasic">
+            <div class="design-tpl-left-panel" style="position:absolute;top:0;">
+                <div class="left-form-item candragele" did="3df7dd5c-4cf1-4b96-a6db-ababce4e91a5" dtype="field" dname="TITLE"
+                     dtitle="标题" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.LogoPhoto.png">标题
+                </div>
+                <div class="left-form-item candragele" did="61c46f15-5498-4e3f-9a67-dfda62c51530" dtype="field" dname="FJ"
+                     dtitle="附件" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.File.png">附件
+                </div>
+                <div class="left-form-item candragele" did="f254e44e-8136-4203-b871-4a091589ea21" dtype="field" dname="XR"
+                     dtitle="分组" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.File.png">分组
+                </div>
+                <div class="left-form-item candragele" did="2a932bb0-3eb8-41d0-9479-f97bab1b1fec" dtype="field" dname="FJFZ"
+                     dtitle="附件分组" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.File.png">附件分组
+                </div>
+                <div class="left-form-item candragele" did="53c5303c-6595-4df0-a51a-95dbea11a414" dtype="field" dname="CONTENT"
+                     dtitle="内容" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.LogoPhoto.png">内容
+                </div>
+                <div class="left-form-item candragele" did="03f864ae-d1bb-42a0-8a0b-dcc70a0eab3f" dtype="field" dname="BMYJ"
+                     dtitle="部门意见" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.LogoPhoto.png">部门意见
+                </div>
+                <div class="left-form-item candragele" did="fbc12884-ccab-43ea-9f05-b28e2a5a8c76" dtype="field" dname="BGSYJ"
+                     dtitle="办公室意见" draggable="true">
+                    <img src="https://my.awspaas.com/apps/_bpm.platform/img/ui/AWSUI.LogoPhoto.png">办公室意见
+                </div>
+            </div>
+            <div id="drag-ele" class="drag-ele-cls"></div>
+        </div>
+        <div class="design-tpl-content-warp collapse-table">
+            <div id="x-spreadsheet-demo" class="spreadsheet"></div>
+        </div>
+    </div>
+    <script type="text/javascript" src="https://docs.awspaas.com/help/commons/js/jquery/scripts/jquery.js"></script>
+    <script type="text/javascript" src="https://docs.awspaas.com/help/commons/js/awsui.js"></script>
+    <script>
+		var inDragState = false;
+		var selectedCell = {};
+		var prevRI = 0;
+		var prevCI = 0;
+		var prevSelectedCellWidth = 0;
+		var prevSelectedCellHeight = 0;
+		const customFont = [
+            { key: '方正舒体', title: '方正舒体' },
+            { key: '方正姚体', title: '方正姚体' },
+            { key: '微软雅黑', title: '微软雅黑' },
+            { key: '仿宋', title: '仿宋' },
+            { key: '黑体', title: '黑体' },
+            { key: '楷体', title: '楷体' },
+            { key: '隶书', title: '隶书' },
+            { key: '新宋体', title: '新宋体' },
+            { key: '幼圆', title: '幼圆' },
+            { key: '华文彩云', title: '华文彩云' },
+            { key: '华文琥珀', title: '华文琥珀' },
+            { key: '华文楷体', title: '华文楷体' }
+        ];
+        function initPage(){
+        }
+        function load() {
+            var isExpand = true;
+            var wH = $(window).height();
+            var width = 200;
+            $('.sidebarCollapseBasic').sidebarCollapse({
+                width: width,//侧边栏宽度
+                height: wH,//侧边栏高度
+                cssStyle: { //改变侧边栏的展现风格，这里按自己的需求来增加css样式
+                    border: "1px solid #e9e9e9",
+                    background: "#fff"
+                },
+                isExpand: isExpand,
+                content:$(".design-tpl-left-panel").html(),
+                initComponent: initPage, //页面上要引用其它组件时，初始化其它组件的方法
+                callback:
+                    function (item) {
+                        //点击事件的回调函数
+                        if (item.attr('data-expand') == 'true') {
+                            $('.design-tpl-content-warp').css('left', width + 'px');
+                        } else {
+                            $('.design-tpl-content-warp').css('left', 0);
+                        }
+                        var view = {
+                            width: () => document.documentElement.clientWidth - parseFloat($(".design-tpl-content-warp").css('left'))
+                        };
+						xss.resize(view);
+                    }
+            });
+
+            const rows10 = {len: 20};
+            for (let i = 0; i < 20; i += 1) {
+                rows10[i] = {
+                    cells: {
+                        0: {text: 'A-' + i},
+                        1: {text: 'B-' + i},
+                        2: {text: 'C-' + i},
+                        3: {text: 'D-' + i},
+                        4: {text: 'E-' + i},
+                        5: {text: 'F-' + i},
+                    }
+                };
+            }
+            const rows = {
+                len: 80, //类型必须是数字
+                1: {
+                    height: 33,
+                    cells: {
+                        0: {
+                            text: 'testingtesttestetst',
+                            title: '显示提示',
+                            id: '101'
+                        },
+                        2: {
+                            text: 'testing',
+                            style:1,
+                        },
+                        5: {
+                            text: 'https://www.baidu.com/img/flexible/logo/pc/result.png',
+                            type: 'image'
+                        }
+                    },
+                },
+                2: {
+                    height: 100,
+                    cells: {
+                        0: {
+                            text: 'render',
+                            title: '鼠标滑过文字',
+                            style: 0
+                        },
+                        1: {
+                            text: 'Hello',
+                            merge:[1,1]
+                        },
+                        3: {
+                            text: 'https://my.awspaas.com/apps/com.actionsoft.apps.workbench/img/icon96.png',
+                            type: 'image'
+                        }
+                    }
+                },
+                8: {
+                    cells: {
+                        4: {
+                            text: 'border test',
+                            style: 0
+                        },
+                    }
+                }
+            };
+            var json = {
+                backgroundObj:{
+                    scale:true, //是否缩放背景图，不设置背景图原图显示
+                    background: 'https://my.awspaas.com/apps/com.actionsoft.apps.skins.mportal2/img/bg_005_big.jpg',
+                    width:1920, //图片原始尺寸
+                    height:1200 //图片原始尺寸
+                },
+                paperSet: {
+                    type: 'A4',
+                    size: { //纸张大小
+                        width: 210,
+                        height: 297
+                    },
+                    orientation: 'portrait', //'portrait' 纵向, 'landscape' 横向
+                    padding: { //页边距
+                        top: 20.3,
+                        bottom: 20,
+                        left: 20,
+                        right: 20
+                    },
+                    isBackground: false,
+                    header: { //页眉
+                        isOpen: true,  //是否增加页眉
+                        content: "", //页眉内容
+                        align: 'left', //对齐方式
+                        line: 0  //横线
+                    },
+                    footer: {//页角
+                        isOpen: true,//是否增加页角
+                        content: "", //内容
+                        align: 'center',//对齐方式
+                        line: 0  //横线
+                    },
+                    showWaterMarkConfig: true, //是否显示水印配置
+                    waterMark: {//水印
+                        isOpen: true, //是否增加水印
+                        type:'image', //水印类型  text和image两种方式
+                        content:"123",
+                        //content: "https://my.awspaas.com/apps/com.actionsoft.apps.workbench/img/icon96.png", //内容
+                        fontObj: {
+                            font: 'Arial',//字体
+                            size: '12', //大小
+                            color: '#0170c1', //颜色
+                            weight: 'bold', //精细
+                            opacity: '0.6', //透明度 0~0.8之间
+                            angle: '45', //角度
+                        }
+                    }
+                },
+                sheetData: [
+                    {
+                        name: 'sheet1',
+                        styles: [
+                            {
+                                bgcolor: '#f4f5f8',
+                                textwrap: true,
+                                color: '#900b09',
+                                border: {
+                                    top: ['thin', '#0366d6'],
+                                    bottom: ['thin', '#0366d6'],
+                                    right: ['thin', '#0366d6'],
+                                    left: ['thin', '#0366d6'],
+                                },
+                                font: {
+                                    name: 'Helvetica',
+                                    size: 20,
+                                    bold: false,
+                                    italic: false,
+                                }
+                            },
+                            {
+                                bgcolor: '#900b09'
+                            }
+                        ],
+                        merges: [
+                            'B3:C4',
+                        ],
+                        rows,
+                        cols: {
+                            3: {width: 200},
+                            5: {width: 110},
+                            len: 26, //类型必须是数字
+                            width: 100
+                        }
+                    },
+                    {
+                        name: 'sheet2',
+                        rows: rows10
+                    }
+                ]
+            };
+
+
+            var xss = x_spreadsheet('#x-spreadsheet-demo', {
+                view: {
+                    width: () => document.documentElement.clientWidth - parseFloat($(".design-tpl-content-warp").css('left'))
+                },
+                customFont:customFont,
+                showToolbar: true,
+                showGrid: true,
+                readOnly:false,
+                autoWrap:true,
+				minRowHeight: 15,//最小行高
+				minColumnWidth: 40,//最小列宽
+                backgroundObj: json.backgroundObj,
+                paperSet: json.paperSet,
+            });
+			xss.loadData(json.sheetData);
+            xss.loadData(json.sheetData);
+            /*xs.loadData(json.sheetData).change((cdata) => {
+                //console.log('>>>', xs.getData());
+            });
+            xss.on('cell-selected', (cell, ri, ci) => {
+                console.log('cell:', cell, ', ri:', ri, ', ci:', ci);
+            })
+            .on('cell-edited', (text, ri, ci) => {
+                console.log('text:', text, ', ri: ', ri, ', ci:', ci);
+            });
+            */
+            /*setTimeout(() => {
+                // xss.loadData([{ rows }]);
+                xss.cellText(14, 3, 'cell-text').reRender();
+                xss.cellTextTip(2, 1, '测试title提示').reRender();
+                console.log('cell(8, 8):', xss.cell(8, 8));
+                console.log('cellStyle(8, 8):', xss.cellStyle(8, 8));
+            }, 100);*/
+
+            //保存
+            $(".x-spreadsheet-icon .save").off('click').on('click', function () {
+                var data = xss.getData();
+                debugger
+                console.log(data);
+            });
+            //拖拽处理
+            $(".candragele").bind('dragstart', function (e) {
+
+                inDragState = true;
+                var data = e.originalEvent.dataTransfer;
+                var target = e.target;
+                //e.originalEvent.target.style.opacity = .5;
+                var did = $(this).attr("did");
+                var dtype = $(this).attr("dtype");
+                var name = $(this).attr("dname");
+                var title = $(this).attr("dtitle");
+                var tablename = $(this).attr("dtablename");
+                var namevar = "$[" + name + "]";
+                var jsonData = {};
+                jsonData.dtype = dtype;
+                if (dtype == "field") {
+                    jsonData.text = title + "," + namevar;
+                    var jsonDataStr = JSON.stringify(jsonData);
+                    data.setData("text", jsonDataStr);
+                    //主表字段
+                    $("#drag-ele").empty();
+                    var html = "";
+                    html += "<table class='field-table' border='0' cellspacing='0' cellpadding='0' ><tr>";
+                    html += "<td class='field-var'>" + title + "</td>";
+                    html += "<td class='field-var'>" + namevar + "</td>";
+                    html += "</tr></table>";
+                    $("#drag-ele").append(html);
+                    let dragEle = document.querySelector('#drag-ele');
+                    data.setDragImage(dragEle, 0, 0);
+                }
+                //当拖拽时
+				/*
+				$(".x-spreadsheet-overlayer").on('dragenter', (evt) => {
+				   console.log("dragenter");
+				   $(".x-spreadsheet-overlayer").css("pointer-events", "auto");
+				   xss.sheet.cellSelectedWhenHover(evt);
+				});
+				*/
+
+
+				$(".x-spreadsheet-overlayer").on('dragover', (evt) => {
+					if(evt.offsetX > prevSelectedCellWidth  || evt.offsetY > prevSelectedCellHeight){
+						$(".x-spreadsheet-overlayer").css("pointer-events", "auto");
+						var cellInfo = xss.sheet.cellSelectedIndex(evt);
+						if(cellInfo.ri!= -1  && cellInfo.ci != -1){
+							xss.sheet.selectorSetPublic(cellInfo.ri,cellInfo.ci);
+						}
+						if(prevRI != cellInfo.ri  && prevCI != cellInfo.ci){
+							if(prevRI != cellInfo.ri  && prevCI != cellInfo.ci){
+								if(cellInfo.ri!= -1  && cellInfo.ci != -1){
+									xss.sheet.cellSelectedWhenHover(evt);
+								}
+							}
+						}
+						prevRI = cellInfo.ri;
+						prevCI = cellInfo.ci;
+						prevSelectedCellWidth = $(".x-spreadsheet-selector:visible").find(".x-spreadsheet-selector-area").width();
+						prevSelectedCellHeight = $(".x-spreadsheet-selector:visible").find(".x-spreadsheet-selector-area").height();
+					}
+					evt.preventDefault();
+				})
+
+				if (inDragState) {
+					renderDragEventOnStart();
+				}
+
+            });
+
+            $(".candragele").bind('dragend', function (e) {
+                $(".x-spreadsheet-overlayer").off('dragenter');
+                $(".x-spreadsheet-overlayer").off('dragover');
+
+                inDragState = false;
+				xss.on('cell-selected', (cell, ri, ci) => {
+                    console.log("2222");
+                    $(".x-spreadsheet-selector-area").css("pointer-events", "none");
+                });
+            });
+			function  rememberSheetInfo(cell, ri, ci){
+				var sCell = {};
+				sCell.cell = cell;
+				sCell.ri = ri;
+				sCell.ci = ci;
+				selectedCell = sCell;
+				//获取当前sheetIndex
+				var items = xss.bottombar.items;
+				for (var i = 0; i < items.length; i++) {
+					var ele = items[i].el;
+					if ($(ele).hasClass("active")) {
+						currentSheetIndex = i;
+						break;
+					}
+				}
+			}
+
+
+            function renderDragEventOnStart() {
+                xss.on('cell-selected', (cell, ri, ci) => {
+					rememberSheetInfo(cell, ri, ci);
+					$(".x-spreadsheet-selector-area").css("pointer-events", "auto");
+					$(".x-spreadsheet-selector-area").off("dragover").on('dragover', function (e) {
+						e.preventDefault();
+					});
+					$(".x-spreadsheet-selector-area").off("drop").on('drop', function (e) {
+						drop(e);
+					});
+
+                });
+            }
+
+            function drop(ev) {
+                $("#drag-ele").empty();
+                //多种情况 普通主表字段 子表 审批记录 二维码数据链
+                ev.preventDefault();
+                var data = ev.originalEvent.dataTransfer.getData("text");
+                var jsonObj = JSON.parse(data);
+                if (jsonObj.dtype == "field") {
+                    var arr = jsonObj.text.split(",");
+                    //先判断这两个单元格是否是空的 如果是空的给两个单元格赋值
+                    //有合并单元格的情况也需要单独处理（！！！）
+                    if (arr.length == 2) {
+                        //给两个单元格赋值
+						var selectedCellRi= selectedCell.ri;
+						if(selectedCellRi==-1){
+							selectedCellRi = 0
+						}
+						var selectedCellCi= selectedCell.ci;
+						if(selectedCellCi==-1){
+							selectedCellCi = 0
+						}
+						xss.cellText(selectedCellRi, selectedCellCi, arr[0], currentSheetIndex,true).reRender();
+						xss.cellText(selectedCellRi, selectedCellCi + 1, arr[1], currentSheetIndex,true).reRender();
+                    }
+                }
+                //当拖拽时
+                $(".x-spreadsheet-overlayer").off('dragenter');
+            }
+        }
+    </script>
+<script type="text/javascript" src="xspreadsheet.js"></script></body>
+
+</html>

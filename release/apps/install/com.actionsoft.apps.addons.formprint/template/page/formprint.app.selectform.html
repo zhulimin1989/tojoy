@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script type="text/javascript">
+		var 初始化失败 = "<I18N#初始化失败>";
+	</script>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<title><I18N#设置表单></title>
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/themes/default/global.css?v=1'/>
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+	<link href="../commons/css/awsui.css" rel="stylesheet">
+
+	<link type='text/css' rel='stylesheet' href='../apps/_bpm.platform/js/designer/extend/css/designer.properties.css'/>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/js/formprint.app.selectform.js"></script>
+	<style type='text/css'>
+		.formTreeGroup .x-tree-node-icon{background:transparent url(../commons/img/model/biz/form16.png);background-repeat: no-repeat;background-size: 16px !important;}
+		.formTreeForm .x-tree-node-icon{background:transparent url(../apps/_bpm.platform/img/model/aws_img/process.form.gif);background-repeat: no-repeat;}
+		.formTreeRoot .x-tree-node-icon{background:transparent url(../aws_img/profile2.gif);background-repeat: no-repeat;}
+		.treeCategoryTask{
+			background-image: url(../commons/img/model/biz/form16.png) !important;
+			background-size: 16px !important;
+		}
+		.treeBMCategory {
+			background: url(../commons/img/model/category16.png) 0% 0% / 16px no-repeat !important;
+		}
+	</style>
+</head>
+<body>
+<form action="./w" method="post" name="frmMain">
+	<table border='0'  cellpadding='0' cellspacing='0' width='100%'>
+		<tr>
+			<td style="height: 38px;width:84%;padding-left: 5px;" nowrap="nowrap">
+				<input type='text' class='txt' style='width:97%; vertical-align: top' placeholder="请输入表单名称，或该表单的分类名称"  id='queryValue' onkeydown='if(event.keyCode==13){queryForm();return false;}'>
+			</td>
+
+		</tr>
+		<tr>
+			<td colspan="2">
+				<div id='formSelect'></div>
+			</td>
+		</tr>
+	</table>
+	<input type="hidden" name='processDefId' id='processDefId' value='<#processDefId>'>
+	<input type="hidden" name='elementId' id='elementId' value='<#elementId>'>
+	<input type="hidden" name='appId' id='appId' value='<#appId>'>
+	<input type="hidden" name='from' id='from' value='<#from>'>
+	<input type="hidden" name='sid' id='sid' value='<#sid>'>
+	<input type="hidden" name='cmd' id='cmd'>
+</form>
+</body>
+</html>

@@ -2,14 +2,16 @@
 <dictionary>
     <id>f1b8e3c5-87c4-4aea-9fa0-a06c2ddc1ff2</id>
     <createUser>admin</createUser>
-    <createTime>2023-10-25 10:20:01</createTime>
+    <createTime>2024-04-11 16:35:24</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-25 10:20:01</updateTime>
+    <updateTime>2024-04-11 16:35:24</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrk03kIW/VQod3uEd2oTGDug9o6juJG6FyteV+FOBfVr2s1EmVigLIXIFVAe4Hkd/1</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>基础数据</categoryName>
     <title>查询权限审核单位字典</title>
+    <data>select  * from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD) and CLOSED='0'</data>
+    <sql>select  * from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD) and CLOSED='0'</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -23,22 +25,22 @@
         <name>UNIFIED_CD</name>
         <targetName>REV_COMP</targetName>
         <nameType>文本</nameType>
-        <title>统一编码</title>
+        <title>业务审核单位</title>
         <width>244</width>
-        <filter>false</filter>
+        <filter>true</filter>
         <hidden>false</hidden>
         <DWID></DWID>
         <uicomponent></uicomponent>
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>审核单位</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"统一编码"}</info>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
     <field>
-        <name>HSDW_NM</name>
-        <targetName>未指定</targetName>
+        <name>DEPARTMENTNAME</name>
+        <targetName>HSDW_NM</targetName>
         <nameType>文本</nameType>
         <title>单位名称</title>
         <width>304.0069274902344</width>
@@ -48,8 +50,8 @@
         <uicomponent></uicomponent>
         <exact>false</exact>
         <uiref>{}</uiref>
-        <targetTitle></targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"单位名称"}</info>
+        <targetTitle>单位名称</targetTitle>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
@@ -58,8 +60,8 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{"formItems":[{"id":"b38958b6-d226-4f0e-a196-d90d4902a66d","name":"天九核算单位维护单","categoryName":"基础数据","appId":"com.awspaas.user.apps.tjhtgl"}],"joins":[],"filters":[],"orders":[]},"boDataSetting":{},"sqlDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"formDataSource"}</dataSourceConfig>
-    <targetSourceConfig>{"formSourceSetting":{"id":"ee0a0b75-5b78-4f3e-aced-040b754efea4","name":"合同查询权限","categoryName":"天九合同管理","appId":"com.awspaas.user.apps.tjhtgl","formID":"16f92cb8-8b7b-4d89-9ac3-1496f75576d9"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select  * from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD) and CLOSED='0'"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"16f92cb8-8b7b-4d89-9ac3-1496f75576d9","appId":"com.awspaas.user.apps.tjhtgl","name":"合同查询权限","id":"ee0a0b75-5b78-4f3e-aced-040b754efea4","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>
     <defaultSelectData>true</defaultSelectData>

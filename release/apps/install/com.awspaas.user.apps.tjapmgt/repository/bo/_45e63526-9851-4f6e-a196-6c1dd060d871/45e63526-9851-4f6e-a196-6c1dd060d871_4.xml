@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-08-16 09:38:21</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-17 16:16:43</updateTime>
+    <updateTime>2025-01-02 17:50:05</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrG9shEr1fdm/ZxqLOAiQhO+U8pjcv2sApedzU4iDMK0IesQ4a11At2TR992gjp1rS</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -85,7 +85,7 @@
             <columnType>TEXT</columnType>
             <length>1000</length>
             <nullable>true</nullable>
-            <defaultValue>@departmentPathName</defaultValue>
+            <defaultValue>@departmentPathName(process,@processId)</defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[OPERATOR_DEPARTMENT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
@@ -115,7 +115,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.ComboBox</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"银行付款|线下已付|冲销","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":false,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[SETTLEMENT_METHOD]","isMilestoneShowMobile":true,"placeholder":"","Rwidth":"","notStartFontCol":"#000000","clearable":true,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":false,"label":"列表","formModelId":"","separator":",","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"银行付款","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"线下已付","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"冲销","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"银行付款","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"线下已付","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"冲销","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"银行付款|线下已付|冲销"},"overCol":"#1CB789"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"银企直联|网银支付|线下已付|冲销","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":false,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[SETTLEMENT_METHOD]","isMilestoneShowMobile":true,"placeholder":"","Rwidth":"","notStartFontCol":"#000000","clearable":true,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":false,"label":"列表","formModelId":"","separator":",","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"银企直联","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"网银支付","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"线下已付","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"冲销","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"银企直联","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"网银支付","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"线下已付","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"冲销","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"银企直联|网银支付|线下已付|冲销"},"overCol":"#1CB789"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -192,11 +192,11 @@
             <title>附件</title>
             <columnType>TEXT</columnType>
             <length>1500</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.File</componentId>
-            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":true}</componentSetting>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":true}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -249,11 +249,11 @@
             <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[COLLECTION_ACCOUNT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[COLLECTION_ACCOUNT]","disabled":false,"placeholder":"","dicTitle":"员工收款账户明细","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"1c2b616d-9446-4d9e-a6e5-aae31699557a.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
-            <modify>false</modify>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -262,7 +262,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>true</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -300,14 +300,14 @@
             <title>付款账号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[PAYMENT_ACCOUNT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[PAYMENT_ACCOUNT]","disabled":false,"placeholder":"","dicTitle":"员工付款账号","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"008b59eb-b350-4c73-8495-fdfa78540d9b.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
-            <modify>false</modify>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -316,7 +316,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>true</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -683,6 +683,141 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.SwitchButton</componentId>
             <componentSetting>{"offColor":"#7a7a7a","defaultValue":"","dataType":"yesflag","Color":"#287ff4","switchWidth":"80","onColor":"#393B3B","secondColor":"#d1d4da","label":"开关","switchHeight":"20","jackColor":"#ffffff","readonly":false,"size":"20","width":"100%","closeText":"","disabled":false,"fontSize":"13","openText":"","dataSource":{"type":""},"storeFlag":"0","customVal":"1|0"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>fad19c3c-7c0a-42ec-b961-0804934c9ddc</id>
+            <name>SSSID</name>
+            <title>获取sid</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@sid()</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSSID]","columnWidth":150,"disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>8dc279bd-72bf-41a3-9924-b7069bb406fb</id>
+            <name>FKJT</name>
+            <title>付款集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@sqlValue(select JTNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='@form(BO_EU_APMGT_YGM,PAYMENT_UNIT_PK)')</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[FKJT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>be420409-0dd3-4c80-9bcc-2a0f5c59a4f3</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>@getRLJT(@departmentPathId(org,@sqlValue(SELECT CREATEUSERDEPTID from  WFC_PROCESS  WHERE  id='@processId')))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>aaf643e7-f3c2-44bc-ab94-93ce34b29245</id>
+            <name>SSJTID</name>
+            <title>所属集团ID</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJTID]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0267c043-2c03-4c3b-8f07-f2db7d41a178</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"员工业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"a332d325-71c6-4a05-b6c3-da977cc744d2.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>

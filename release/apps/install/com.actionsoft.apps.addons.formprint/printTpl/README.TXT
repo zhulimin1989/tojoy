@@ -1,0 +1,1 @@
+This directory stores form print templates for applications.

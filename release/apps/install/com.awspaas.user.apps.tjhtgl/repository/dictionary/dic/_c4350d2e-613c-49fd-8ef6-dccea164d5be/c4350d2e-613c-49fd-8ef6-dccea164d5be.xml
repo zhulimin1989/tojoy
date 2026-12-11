@@ -2,14 +2,16 @@
 <dictionary>
     <id>c4350d2e-613c-49fd-8ef6-dccea164d5be</id>
     <createUser>admin</createUser>
-    <createTime>2023-10-11 16:34:47</createTime>
+    <createTime>2025-11-04 10:23:00</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-11 16:34:47</updateTime>
+    <updateTime>2025-11-04 10:23:00</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr6ATOVSRxXb/x/sXaJALmn2cehCBwIMb5z24Se/0M99I2Cvmm+e5Ts/n/JxQL9Hif</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>合同管理</categoryName>
-    <title>合同业务审核单位字典</title>
+    <title>业务单位</title>
+    <data>select  distinct UNIFIED_CD,departmentname,hsdw_short_nm,hsdw_short_cd from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and  ( (UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]') ) or departmentname like '%工会%'  )   and @getShangshiByUID($[JBRBMNM],UNIFIED_CD,UNIFIED_CD) and CLOSED='0' and hsdw_short_cd is not null </data>
+    <sql>select  distinct UNIFIED_CD,departmentname,hsdw_short_nm,hsdw_short_cd from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and  ( (UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]') ) or departmentname like '%工会%'  )   and @getShangshiByUID($[JBRBMNM],UNIFIED_CD,UNIFIED_CD) and CLOSED='0' and hsdw_short_cd is not null </sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -32,15 +34,15 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>审核单位PK</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"统一编码"}</info>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
     <field>
-        <name>HSDW_NM</name>
+        <name>DEPARTMENTNAME</name>
         <targetName>REV_COMP</targetName>
         <nameType>文本</nameType>
-        <title>单位名称</title>
+        <title>审核单位</title>
         <width>235</width>
         <filter>true</filter>
         <hidden>false</hidden>
@@ -48,8 +50,8 @@
         <uicomponent></uicomponent>
         <exact>false</exact>
         <uiref>{}</uiref>
-        <targetTitle>审核单位</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"单位名称"}</info>
+        <targetTitle>业务单位</targetTitle>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
@@ -57,7 +59,7 @@
         <name>HSDW_SHORT_NM</name>
         <targetName>REV_COMP_JC</targetName>
         <nameType>文本</nameType>
-        <title>单位简称</title>
+        <title>审核单位简称</title>
         <width>100</width>
         <filter>false</filter>
         <hidden>false</hidden>
@@ -66,7 +68,7 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>审核单位简称</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"单位简称"}</info>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
@@ -74,7 +76,7 @@
         <name>HSDW_SHORT_CD</name>
         <targetName>REV_COMP_JCID</targetName>
         <nameType>文本</nameType>
-        <title>单位简码</title>
+        <title>审核单位简码</title>
         <width>100</width>
         <filter>false</filter>
         <hidden>false</hidden>
@@ -83,7 +85,7 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>简称编码</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"单位简码"}</info>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
@@ -92,8 +94,8 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{"boItems":[{"id":"c8f2493e-4c9c-4084-bc42-b5230334306e","name":"天九核算单位字典","categoryName":"基础数据","appId":"com.awspaas.user.apps.tjhtgl"}],"joins":[],"filters":[],"orders":[]},"sqlDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"boDataSource"}</dataSourceConfig>
-    <targetSourceConfig>{"formSourceSetting":{"id":"0d354166-a43d-46c8-821b-33565e720dc5","name":"合同业务主表","categoryName":"天九合同管理","appId":"com.awspaas.user.apps.tjhtgl","formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select  distinct UNIFIED_CD,departmentname,hsdw_short_nm,hsdw_short_cd from  BO_TJ_TJFRDW_DA  where bindid &lt;&gt; 'null'  and  ( (UNIFIED_CD in( select Y.UNIFIED_CD  from BO_EU_FRDW_YWX Y where Y.YWX='$[YWX]') ) or departmentname like '%工会%'  )   and @getShangshiByUID($[JBRBMNM],UNIFIED_CD,UNIFIED_CD) and CLOSED='0' and hsdw_short_cd is not null "},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497","appId":"com.awspaas.user.apps.tjhtgl","name":"合同业务主表","id":"0d354166-a43d-46c8-821b-33565e720dc5","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>
     <defaultSelectData>true</defaultSelectData>

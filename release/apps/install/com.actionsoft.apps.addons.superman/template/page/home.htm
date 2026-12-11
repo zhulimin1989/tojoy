@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>SuperMan</title>
+<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css"/>
+<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+<script type="text/javascript" src="../commons/js/awsui.js"></script>
+</head>
+
+<body>
+<form id="frmMain" name="frmMain">
+<br/>
+<div class="awsui-box" style="background-color:#2c2c2c;padding:30px;height:50px">
+<input type="password" id='adminPwd' name='adminPwd' style='width:320px;size:18px;height:18px' placeholder='请输入正确的管理员口令'/>
+<input type="text" id='userId' name='userId' style='width:320px;size:18px;height:18px' placeholder='请输入要进入系统的用户登录账户，区分大小写'/>
+<span class="button red" onclick="submitLogin();return false;">进入</span>
+</div>
+<#sid>
+<input type="hidden" id="cmd" name="cmd" value="com.actionsoft.apps.addons.superman_login"/>
+<script>
+function submitLogin(){
+    if(frmMain.adminPwd.value==''){
+        alert('验证口令不能为空!');
+        return;
+    }
+    if(frmMain.userId.value==''){
+        alert('登录账户名不能为空!');
+        return;
+    }    
+    frmMain.action='./w';
+    frmMain.target='_blank';
+    frmMain.method='post';
+    frmMain.submit();
+}
+</script>
+</form>	
+</body>
+</html>

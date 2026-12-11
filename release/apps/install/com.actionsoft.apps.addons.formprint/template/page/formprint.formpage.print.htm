@@ -1,0 +1,223 @@
+<html dir="ltr" mozdisallowselectionprint>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta name="google" content="notranslate">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>PDF.js viewer</title>
+	<link rel="stylesheet" type="text/css" href="../commons/js/jquery/themes/default/public.css">
+    <script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css" />
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+<style>
+	body{
+		font-size:13px;
+	}
+	.selection{
+		text-align:left;
+	}
+
+	.formprintMask{
+		position:absolute;
+		top:0px;
+		left:0px;
+		height:100%;
+		width:100%;
+		background-color: #fff;
+		z-index:789;
+		user-select: none;
+	}
+	.formprintMask .loadingContent{
+		position: absolute;
+		top: 45%;
+		left: 47%;
+	}
+	.formprintMask .loadingContent img{
+		width:60px;
+	}
+</style>
+
+ <script>
+
+	 var sid = "<#sid>";
+	 var processInstId = "<#processInstId>";
+	 var taskInstId = "<#taskInstId>";
+	 var formDefId = "<#formDefId>";
+ 	 var pdfDownloadUrl = "<#pdfDownloadUrl>";
+	 var pdfUrl = "<#pdfUrl>";
+	 var isFormSelectShow = "<#isFormSelectShow>";
+	 var hostUrl = "<#hostUrl>";
+	 var hostUrlPortal = "<#hostUrl>";
+	 pdfUrl = encodeURIComponent(pdfUrl);
+	 //var ua = navigator.userAgent.toLowerCase();
+	 //alert(ua);
+	 //https://github.com/mozilla/pdf.js/releases
+
+	 var pdfjsVersion = "pdfjs-3.6.172-legacy-dist";
+	 /*if($.browser.isWechat  || $.browser.isWxWork){
+		 pdfjsVersion = "pdfjs-3.6.172-dist";
+	 }else{
+		 pdfjsVersion = "pdfjs-3.6.172-legacy-dist";
+	 }*/
+	 var ieFlag = $.browser.isIE6  || $.browser.isIE7 || $.browser.isIE8 || $.browser.isIE9 || $.browser.isIE10;
+	 if (ieFlag && !$.browser.isIE11) {
+	 }else{
+		 var container=window.document.body;
+		 loadCssFile("../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/"+pdfjsVersion+"/web/viewer.css",container);
+		 loadJsFile("../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/"+pdfjsVersion+"/build/pdf.js",container);
+		 loadJsFile("../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/"+pdfjsVersion+"/web/debugger.js",container);
+		 loadJsFile("../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/"+pdfjsVersion+"/web/viewer.js",container);
+	 }
+
+	$(function () {
+		if(isFormSelectShow ==""){
+			var  width = $("#formId").width();
+			if(width > $(".awsui-toolbar").width()){
+				width = $(".awsui-toolbar").width();
+			}
+			var opt = {
+				width:width + 10
+			};
+			$("#formId").select2(opt);
+		}
+
+
+		if(isFormSelectShow==""){
+			var wHegiht=$(window).height();
+			$("#showPdf").css("height",(wHegiht-40)+"px");
+		}else{
+			$("#showPdf").css("height",wHegiht+"px");
+		}
+
+		loadPdfData();
+	});
+
+	 function loadPdfData(){
+		 var params = {
+			 "processInstId":processInstId,
+			 "taskInstId":taskInstId,
+			 "formDefId":formDefId
+		 };
+		 var url = './jd?sid=' + sid + '&cmd=com.actionsoft.apps.addons.formprint_generate_pdf';
+		 awsui.ajax.post(url, params, function (responseObject) {
+			 if (responseObject['result'] == 'ok') {
+				 pdfDownloadUrl = responseObject["data"]["pdfDownloadUrl"];
+				 pdfUrl = responseObject["data"]["pdfUrl"];
+				 hostUrl = responseObject["data"]["hostUrl"];
+				 hostUrlPortal = responseObject["data"]["hostUrl"];
+				 //展示
+				 showPdf();
+			 } else {
+				 $("#formprintMask").hide();
+				 $("#showPdf").hide();
+				 $("#showIE").hide();
+				 $("#errorPanel .title").html(responseObject['msg']);
+				 $("#errorPanel").show();
+				 //$.simpleAlert(responseObject['msg'], responseObject['result']);
+			 }
+		 }, 'json');
+		 return false;
+	 }
+
+	 function showPdf(){
+		 //处理pdf显示
+		 if (ieFlag && !$.browser.isIE11) {
+			 hostUrl = getRootPath();
+			 //pdfUrl = decodeURIComponent(pdfUrl);
+			 $("#pdfContainer").attr("src",pdfUrl);
+			 $("#showPdf").hide();
+			 $("#showIE").show();
+			 $("#formprintMask").hide();
+		 }else{
+			 $("#formprintMask").hide();
+			 $("#showPdf").show();
+			 $("#showIE").hide();
+			 var viewerUrl ="../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/"+pdfjsVersion+"/web/viewer.html";
+			 //var viewerUrl ="../apps/com.actionsoft.apps.addons.formprint/lib/pdfjs/pdfjs-2.15.349/web/viewer.html";
+			 //要在viewer.html页隐藏掉propertiesMaker这个loading 所以需要解决掉跨域问题
+			 hostUrl = getRootPath();
+			 viewerUrl = hostUrl + "/" + viewerUrl.replace("../", "");
+			 pdfDownloadUrl = hostUrl + "/" + pdfDownloadUrl.replace("./", "r/");
+			 pdfDownloadUrl = encodeURIComponent(pdfDownloadUrl);
+
+			 pdfUrl = encodeURIComponent(pdfUrl);
+			 $("#pdfContainer").attr("src", viewerUrl+"?file="+pdfDownloadUrl+"#page=1");
+		 }
+	 }
+
+
+     // js获取项目根路径，如： http://localhost:8088/portal
+     function getRootPath(){
+         var curWwwPath=window.document.location.href;
+         var pathName=window.document.location.pathname;
+         var pos=curWwwPath.indexOf(pathName);
+         var localhostPaht=curWwwPath.substring(0,pos);
+         var projectName=pathName.substring(0,pathName.substr(1).indexOf('/')+1);
+		 if(projectName == "/r"){
+			 projectName = "";
+		 }
+         return(localhostPaht+projectName);
+     }
+	function openReportForm() {
+		if (ieFlag && !$.browser.isIE11) {
+		}else{
+			$("body").css("background","#FFFFFF");
+			setTimeout(function(){
+				$("#pdfContainer").attr("src","../commons/wait.htm");
+			},"100");
+
+		}
+  		printForm.tagert = '_self';
+		printForm.formDefId.value = $("#formId").val();
+		printForm.submit();
+		return false;
+	}
+
+	 function loadJsFile(filename,parentContainer){
+		 var links=$("<script  type='text/javascript' src='"+filename+"'  media='screen'/>");
+		 $(parentContainer).parent().find("head").append(links);
+	 }
+	 function loadCssFile(filename,parentContainer){
+		 var links=$("<link rel='stylesheet'  type='text/css' href='"+filename+"'/>");
+		 $(parentContainer).parent().find("head").append(links);
+	 }
+ </script>
+</head>
+<body>
+<div class="awsui-toolbar" style="text-align: right;display:<#isFormSelectShow>;"  >
+	<form name="printForm" style="display: none;">
+		<input type="hidden" name="cmd" value="CLIENT_BPM_FORM_PAGE_PRINT"/>
+		<input type="hidden" name="sid" value="<#sid>"/>
+		<input type="hidden" name="processInstId" value="<#processInstId>"/>
+		<input type="hidden" name="taskInstId"  value="<#taskInstId>"/>
+		<input type="hidden" name="formDefId"/>
+	</form>
+	<select name="formId" id="formId"   style=" display:<#isFormSelectShow>;float: right;opacity: 1;border-color:#e8e8e8;" onchange="openReportForm();">
+		<#subForm>
+	</select>
+</div>
+<div id="errorPanel" class="errorPanel" style="display:none;">
+	<div class="awsui-message-page">
+		<div class="content">
+			<span class="icon" message-type="warning" width="120" height="120"></span>
+			<span class="title">访问被拒绝(403)</span>
+		</div>
+	</div>
+</div>
+<div id="formprintMask" class="formprintMask">
+	<div class="loadingContent"><img src="../commons/img/waiting.gif"/></div>
+</div>
+<div id="showPdf" style="overflow-y:hidden;">
+	<iframe id="pdfContainer"  name="pdfContainer" src="../commons/wait.htm" width="100%" height="100%" frameborder="0"></iframe>
+</div>
+<div id="showIE" style="overflow-y:hidden;display:none;height:600px;">
+	<div class="awsui-message-page">
+		<div class="content">
+			<span class="icon" message-type="warning"></span>
+			<span class="title">提示</span>
+			<span class="description">IE11以下版本不支持PDF预览</span>
+		</div>
+	</div>
+ </div>
+</body>
+</html>

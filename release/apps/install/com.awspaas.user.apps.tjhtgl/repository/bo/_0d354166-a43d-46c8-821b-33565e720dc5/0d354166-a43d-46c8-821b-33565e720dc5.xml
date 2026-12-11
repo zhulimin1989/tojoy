@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-10-09 11:08:49</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-31 15:00:33</updateTime>
+    <updateTime>2026-06-01 09:52:13</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrT0erueRJsPBSJDExA4cGuw7oQjK+n1AjS9aw8+lbNn8/uDTmTNegm84mc0hQfLU0</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -61,7 +61,7 @@
             <defaultValue>@uid</defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.AddressUser</componentId>
-            <componentSetting>{"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","choiceType":"single","sourceField":"","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"placeholder":"","layerFrom":"","clearable":false,"addressType":"user","leafType":"user","label":"人员","isDisplayMap":false,"separator":",","targetField":"","advancedConfig":false,"width":"100%","customSource":false,"dataSource":{"type":""}}</componentSetting>
+            <componentSetting>{"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","choiceType":"single","sourceField":"","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"selectType":"","placeholder":"","layerFrom":"","clearable":false,"addressType":"user","leafType":"user","label":"人员","isDisplayMap":false,"separator":",","targetField":"","advancedConfig":false,"width":"100%","customSource":false,"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -88,7 +88,7 @@
             <defaultValue>@departmentPathName(process,@processId)</defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[JBRBMNM]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[JBRBMNM]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -100,7 +100,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>true</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -108,14 +108,14 @@
         <boItem>
             <id>57726f18-2094-4a25-9728-7acbabd60d06</id>
             <name>REV_COMP</name>
-            <title>审核单位</title>
+            <title>业务单位</title>
             <columnType>TEXT</columnType>
             <length>256</length>
             <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>150</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[REV_COMP]","disabled":false,"placeholder":"","dicTitle":"合同业务审核单位字典","clearable":true,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"c4350d2e-613c-49fd-8ef6-dccea164d5be.xml"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"sourceAppId":"com.awspaas.user.apps.tjhtgl","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","boItemId":"57726f18-2094-4a25-9728-7acbabd60d06","readonly":false,"fromType":"formulamixin","dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[REV_COMP]","disabled":false,"placeholder":"","dicTitle":"合同业务审核单位字典","clearable":true,"winPosition":"newWin","multiple":false,"label":"业务单位","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","boItemName":"REV_COMP","dataSource":{"type":""},"append":"","dictionryName":"c4350d2e-613c-49fd-8ef6-dccea164d5be.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -136,13 +136,13 @@
             <id>e92117e0-1deb-4982-825b-f2f0d8c71627</id>
             <name>APPLY_TYPE</name>
             <title>申请类型</title>
-            <columnType>NUMBER</columnType>
-            <length>1</length>
+            <columnType>TEXT</columnType>
+            <length>128</length>
             <nullable>false</nullable>
-            <defaultValue>0</defaultValue>
+            <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.RadioGroups</componentId>
-            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:新建|1:变更合同|2:终止合同|3:变更单据","defaultValue":"","colorSwitchInfo":[],"num":"4","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"新建","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"变更合同","bgColor":"#72349D","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"终止合同","bgColor":"#FFC12A","isEdit":false,"checked":"操作","sort":true,"value":"2","showIcon":false},{"showValue":"变更单据","bgColor":"#D9D9D9","isEdit":false,"checked":"操作","sort":true,"value":"3","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"新建","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"变更合同","bgColor":"#72349D","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"终止合同","bgColor":"#FFC12A","isEdit":false,"checked":"操作","sort":true,"value":"2","showIcon":false},{"showValue":"变更单据","bgColor":"#D9D9D9","isEdit":false,"checked":"操作","sort":true,"value":"3","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:新建|1:变更合同|2:终止合同|3:变更单据"},"overCol":"#1CB789"}</componentSetting>
+            <componentId>AWSUI.ComboBox</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":true,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[APPLY_TYPE]","isMilestoneShowMobile":true,"placeholder":"变更单据不过用印和归档","Rwidth":"","notStartFontCol":"#000000","clearable":false,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":false,"label":"列表","formModelId":"","separator":"|","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"sqlget":"ITEMNO","dbsource":"local","sqlshow":"CNNAME","sqlFieldIsChange":false,"colorSwitchInfo":[],"sqlselect":"  SELECT * FROM BO_ACT_DICT_KV_ITEM  WHERE DICTKEY='tjhtgl.sqlx'  and  EXTTEXT1 =  '$[SQLX]'","name":"SQL数据","valueTrans":"","type":"SQL","config":{},"isShowColorSwitch":false},"overCol":"#1CB789"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -162,14 +162,14 @@
         <boItem>
             <id>92a61cbc-ac27-4a94-8a77-ebb64eeb1b3a</id>
             <name>MA_CON_NO</name>
-            <title>单据编号</title>
+            <title>合同号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[MA_CON_NO]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[MA_CON_NO]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"合同号","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -189,17 +189,17 @@
         <boItem>
             <id>69fadd64-822a-4d9d-885d-68d55fbf3e74</id>
             <name>CON_NO</name>
-            <title>子单据编号</title>
+            <title>子合同号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[CON_NO]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>false</display>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[CON_NO]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"子合同号","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
             <deleted>false</deleted>
-            <modify>true</modify>
+            <modify>false</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -223,8 +223,8 @@
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.File</componentId>
-            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
-            <display>true</display>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -251,7 +251,7 @@
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Textarea</componentId>
             <componentSetting>{"lineFeed":false,"listHeight":"100","clearable":true,"autoHeight":true,"remainingWords":false,"defaultValue":"","pageSize":"100","label":"多行","limitHeight":false,"limitNumber":false,"barCode":false,"search":"0","readonly":false,"width":"100%","disabled":false,"fnKey1":false,"placeholder":"","fnKey2":true,"fnKey3":false,"quickKey":false,"dataSource":{"type":"SQL"},"key":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -270,14 +270,14 @@
         <boItem>
             <id>dfc60e99-0ae3-4fae-84f7-5fb007d57658</id>
             <name>CON_TYPE_NM</name>
-            <title>单据分类</title>
+            <title>业务分类</title>
             <columnType>TEXT</columnType>
             <length>128</length>
             <nullable>false</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
+            <columnWidth>50</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"sourceAppId":"com.awspaas.user.apps.tjhtgl","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","boItemId":"dfc60e99-0ae3-4fae-84f7-5fb007d57658","readonly":false,"fromType":"formulamixin","dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[CON_TYPE_NM]","disabled":false,"placeholder":"","dicTitle":"单据分类数据字典","clearable":true,"winPosition":"newWin","multiple":true,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","boItemName":"CON_TYPE_NM","dataSource":{"type":""},"append":"","dictionryName":"778c2111-f16a-45cf-bf11-7f3d6135938c.xml"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"sourceAppId":"com.awspaas.user.apps.tjhtgl","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","boItemId":"dfc60e99-0ae3-4fae-84f7-5fb007d57658","readonly":false,"fromType":"formulamixin","dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[CON_TYPE_NM]","disabled":false,"placeholder":"","dicTitle":"单据分类数据字典","clearable":true,"winPosition":"newWin","multiple":false,"label":"业务分类","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","boItemName":"CON_TYPE_NM","dataSource":{"type":""},"append":"","dictionryName":"778c2111-f16a-45cf-bf11-7f3d6135938c.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -304,7 +304,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.ComboBox</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":true,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[WORKPLACE]","isMilestoneShowMobile":true,"placeholder":"","Rwidth":"","notStartFontCol":"#000000","clearable":true,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":true,"label":"列表","formModelId":"","separator":",","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"sqlget":"BGZCNM","dbsource":"local","sqlshow":"BGZCNM","sqlFieldIsChange":false,"colorSwitchInfo":[],"sqlselect":"select BGZCNM from BO_TJ_BGZCZD where CLOSED=0","name":"SQL数据","valueTrans":"","type":"SQL","config":{},"isShowColorSwitch":true},"overCol":"#1CB789"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":true,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[WORKPLACE]","isMilestoneShowMobile":true,"placeholder":"","Rwidth":"","notStartFontCol":"#000000","clearable":true,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":false,"label":"列表","formModelId":"","separator":",","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"sqlget":"BGZCNM","dbsource":"local","sqlshow":"BGZCNM","sqlFieldIsChange":false,"colorSwitchInfo":[],"sqlselect":"select BGZCNM from BO_TJ_BGZCZD where CLOSED=0","name":"SQL数据","valueTrans":"","type":"SQL","config":{},"isShowColorSwitch":true},"overCol":"#1CB789"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -332,7 +332,7 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[LEASE_ADD]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -359,7 +359,7 @@
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Number</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -386,7 +386,7 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Date</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -413,7 +413,7 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Date</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -440,7 +440,7 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[RENT_FREE]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -467,7 +467,7 @@
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
             <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -494,7 +494,7 @@
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
             <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -521,7 +521,7 @@
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[JSFS]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -548,7 +548,7 @@
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[PAY_PERIOD]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -575,7 +575,7 @@
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
             <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -621,14 +621,14 @@
         <boItem>
             <id>345a52ce-aa21-48f9-8e54-b7afcd5fccad</id>
             <name>ORIG_FILE</name>
-            <title>审批文件</title>
+            <title>合同文本</title>
             <columnType>TEXT</columnType>
             <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.File</componentId>
-            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":false,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","fileCount":"1","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","fileCount":"0","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"fileMaxSize":"0","ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"合同文本","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"list","imgMode":"imgList","fileTypeFormat":"pdf","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -638,7 +638,7 @@
             <validateRule></validateRule>
             <validateTip></validateTip>
             <validateErr>0</validateErr>
-            <tooltip></tooltip>
+            <tooltip>上传本流程需要用印、存档的所有文件（包括但不限于补充文件、声明等）;文件命名请不要添加特殊符号</tooltip>
             <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
@@ -648,14 +648,14 @@
         <boItem>
             <id>382e18c9-02bb-4201-9945-f8263cea6430</id>
             <name>OTH_FILE</name>
-            <title>其它附件</title>
+            <title>附件</title>
             <columnType>TEXT</columnType>
-            <length>500</length>
+            <length>2000</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.File</componentId>
-            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -682,7 +682,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.File</componentId>
-            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","fileCount":"1","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","fileCount":"2","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"list","imgMode":"imgList","fileTypeFormat":"pdf,docx","autoPlay":false,"dataSource":{"type":""},"isEncrypt":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -705,7 +705,7 @@
             <title>存档地点</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
@@ -732,11 +732,11 @@
             <title>关键条款</title>
             <columnType>TEXT</columnType>
             <length>1000</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Textarea</componentId>
-            <componentSetting>{"lineFeed":false,"listHeight":"100","clearable":true,"autoHeight":true,"remainingWords":false,"defaultValue":"","pageSize":"100","label":"多行","limitHeight":false,"limitNumber":false,"barCode":false,"search":"0","readonly":false,"width":"100%","disabled":false,"fnKey1":false,"placeholder":"","fnKey2":true,"fnKey3":false,"quickKey":false,"dataSource":{"type":"SQL"},"key":""}</componentSetting>
+            <componentSetting>{"lineFeed":false,"listHeight":"50","clearable":true,"autoHeight":true,"remainingWords":false,"defaultValue":"","pageSize":"100","label":"多行","limitHeight":false,"limitNumber":false,"barCode":false,"search":"0","readonly":false,"width":"100%","disabled":false,"fnKey1":false,"placeholder":"","fnKey2":true,"fnKey3":false,"quickKey":false,"dataSource":{"type":"SQL"},"key":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -839,7 +839,7 @@
             <name>PRJ_NM_LVL3</name>
             <title>项目名称(三级)</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>100</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -924,8 +924,8 @@
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
-            <componentId>AWSUI.Slider</componentId>
-            <componentSetting>{"max":"50","minIncrement":1,"defaultValue":"","label":"滑杆","unit":"","unitFontStyle":[],"min":"0","unitColor":"#808080","readonly":false,"activeColor":"blue","suffixLimit":true,"width":"100%","disabled":false,"dataSource":{"type":""},"unitFontsize":12,"direction":"h","isEvent":false}</componentSetting>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"clearable":false,"defaultValue":"","prefix":{"color":"","icon":""},"isShowZero":"0","prepend":"","format":[],"label":"数值","suffix":{"color":"","icon":""},"content":"","limitNumber":false,"barCode":false,"readonly":false,"autoZero":false,"numScope":{"min":"","max":""},"keepDecimal":"1","scientificCounting":false,"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -1006,7 +1006,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Date</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"minDate":"@dateAdd(year,-3,@date(),holidays)","fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","dateLimit":true,"width":"100%","maxDate":"@dateAdd(year,10,@date(),holidays)","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -1054,13 +1054,13 @@
             <id>18e04b3c-c811-4c13-a71a-6895164d0df9</id>
             <name>JS_ST</name>
             <title>是否交印花税</title>
-            <columnType>NUMBER</columnType>
-            <length>1</length>
-            <nullable>true</nullable>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.RadioGroups</componentId>
-            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:否|1:是","defaultValue":"","colorSwitchInfo":[],"num":"2","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"否","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"是","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"否","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"是","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:否|1:是"},"overCol":"#1CB789"}</componentSetting>
+            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:否|1:是","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"否","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"是","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"否","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"是","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:否|1:是"},"overCol":"#1CB789"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -1087,7 +1087,7 @@
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
-            <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
+            <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -1215,14 +1215,14 @@
         <boItem>
             <id>ae1f1c8b-7322-42d4-9e24-f08944de70d4</id>
             <name>OCCURRED_AMT</name>
-            <title>支付总额</title>
+            <title>已付累计金额</title>
             <columnType>NUMBER</columnType>
             <length>16,2</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
-            <componentSetting>{"symbol":"￥","clearable":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
+            <componentSetting>{"symbol":"￥","clearable":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"已付累计金额","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -1273,7 +1273,7 @@
             <columnType>NUMBER</columnType>
             <length>16,2</length>
             <nullable>true</nullable>
-            <defaultValue></defaultValue>
+            <defaultValue>!@numSub(@gridSum(BO_EU_TJHTGLS_ZFR,FKJEHJ),@gridSum(BO_EU_TJHTGLS_ZFR,BXJEHJ))</defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
             <componentSetting>{"symbol":"￥","clearable":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
@@ -1304,7 +1304,7 @@
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[APV_ST]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>false</modify>
             <componentExtendCode></componentExtendCode>
@@ -1331,7 +1331,7 @@
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[CON_ST]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>false</modify>
             <componentExtendCode></componentExtendCode>
@@ -1489,7 +1489,7 @@
             <columnType>TEXT</columnType>
             <length>1000</length>
             <nullable>true</nullable>
-            <defaultValue></defaultValue>
+            <defaultValue>!@sqlSet(select  CUST_NM  from BO_EU_TJHTGLS_QSF  where bindid='@processId',|)</defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[CON_PTY]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
@@ -1540,13 +1540,13 @@
             <id>95bdde33-c5ed-45e4-924f-3a5846adfdeb</id>
             <name>CON_CATEGORY</name>
             <title>单据类型</title>
-            <columnType>NUMBER</columnType>
-            <length>1</length>
+            <columnType>TEXT</columnType>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
-            <componentId>AWSUI.Number</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"0:付款业务|1:收款合同|2:开发项目合同|3:保密意向合同","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"付款业务","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"收款合同","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"开发项目合同","bgColor":"#72349D","isEdit":false,"checked":"操作","sort":true,"value":"2","showIcon":false},{"showValue":"保密意向合同","bgColor":"#FFC12A","isEdit":false,"checked":"操作","sort":true,"value":"3","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"付款业务","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"0","showIcon":false},{"showValue":"收款合同","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"开发项目合同","bgColor":"#72349D","isEdit":false,"checked":"操作","sort":true,"value":"2","showIcon":false},{"showValue":"保密意向合同","bgColor":"#FFC12A","isEdit":false,"checked":"操作","sort":true,"value":"3","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"0:付款业务|1:收款合同|2:开发项目合同|3:保密意向合同"},"overCol":"#1CB789"}</componentSetting>
             <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -1558,7 +1558,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>true</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -1647,14 +1647,14 @@
         <boItem>
             <id>1f20bf4a-249d-49d9-ab40-e26d55407bcd</id>
             <name>ZFPHJ_AMT</name>
-            <title>支付总额</title>
+            <title>付款总额</title>
             <columnType>NUMBER</columnType>
             <length>16,2</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Currency</componentId>
-            <componentSetting>{"symbol":"￥","clearable":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
+            <componentSetting>{"symbol":"￥","clearable":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"付款总额","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -1697,6 +1697,600 @@
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"isDataLinkage":false,"dataSource":{"isDataLinkage":false}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>be31be97-4a4b-4a9e-bc3a-150d40dea072</id>
+            <name>HT_SFZF</name>
+            <title>是否支付</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"是|否","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"是","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"否","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"是","showIcon":false},{"showValue":"","bgColor":"#287FF4","isEdit":false,"checked":"操作","sort":true,"value":"否","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"是|否"},"overCol":"#1CB789"}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>e1fffc14-bca3-458b-8b5a-94b655be0c32</id>
+            <name>TSY</name>
+            <title>节点名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@activityDefName(taskInstId)</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[TSY]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>936dec0c-84d9-4c40-9c3c-eaf29880de90</id>
+            <name>SFFHTJH</name>
+            <title>有无合同</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.ComboBox</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"1:无|0:有","defaultValue":"","isAdvance":true,"colorSwitchInfo":[],"barTitle":"","Rheight":"","relateFieldVal":"","resultsSearch":false,"readonly":false,"isRM":false,"overFontCol":"#FFFFFF","sourceFieldVal":"$[SFFHTJH]","isMilestoneShowMobile":true,"placeholder":"","Rwidth":"","notStartFontCol":"#000000","clearable":false,"exportDataValidity":true,"winPosition":"newWin","isMilestone":false,"multiple":false,"label":"有无合同","formModelId":"","separator":",","urlVal":"","curCol":"#0494D1","hrefSelVal":"mainForm","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"无","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"有","bgColor":"#287FF4","isEdit":true,"checked":"操作","sort":true,"value":"0","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"无","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"1","showIcon":false},{"showValue":"有","bgColor":"#287FF4","isEdit":true,"checked":"操作","sort":true,"value":"0","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"1:无|0:有"},"overCol":"#1CB789"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>9b576bfb-3ffb-4e19-89c8-b89e02b4be5b</id>
+            <name>SQLX</name>
+            <title>合同创建类型</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue>新建</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SQLX]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>f0de3156-55c2-4e73-a727-d5e373d7d68a</id>
+            <name>SFBQ</name>
+            <title>是否补签</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"Y:是|F:否","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"是","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"Y","showIcon":false},{"showValue":"否","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"F","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"是","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"Y","showIcon":false},{"showValue":"否","bgColor":"#00AF57","isEdit":true,"checked":"操作","sort":true,"value":"F","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"Y:是|F:否"},"overCol":"#1CB789"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>2bbe03b4-119b-449b-9af4-e5036c1ffe30</id>
+            <name>BGJLSX</name>
+            <title>变更记录主要事项</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[BGJLSX]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0518298c-0526-4fc7-ba07-4f98e62fbcc3</id>
+            <name>KFZJ</name>
+            <title>开发总监</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.AddressUser</componentId>
+            <componentSetting>{"hrefSelect":false,"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","choiceType":"single","sourceField":"","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"placeholder":"","layerFrom":"","clearable":false,"addressType":"user","leafType":"user","label":"人员","isDisplayMap":false,"separator":",","targetField":"","advancedConfig":false,"width":"100%","customSource":false,"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>8151be3e-ec91-4d14-a67d-80ff0fb86c4e</id>
+            <name>DQPT</name>
+            <title>电签平台</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[DQPT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ee2fbaf9-fc6c-4d04-be5a-a419667afab8</id>
+            <name>DQSPJD</name>
+            <title>当前审批节点</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue>!@taskTitle</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[DQSPJD]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>00e6ce9a-76f0-4396-a2de-30d0ef06915b</id>
+            <name>YWFLBS</name>
+            <title>灵活获取业务分类</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>@sqlValue(select  DJ_DEPT from BO_EU_TJHTGL_DJTYPE  where   INSTR('@departmentPathId(process,@processId)', DJ_DEPT)&gt;0 )</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[YWFLBS]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3738ea57-f862-4558-a0d9-e1d22b21e8c1</id>
+            <name>BMPATH</name>
+            <title>经办部门</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue>@departmentPathName</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.AddressDepartment</componentId>
+            <componentSetting>{"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","choiceType":"multiple","sourceField":"DEPTFULLPATHNAME","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"placeholder":"","layerFrom":"","clearable":false,"addressType":"dept","leafType":"dept","label":"经办部门","isDisplayMap":false,"separator":",","targetField":"JBRBMNM","advancedConfig":false,"width":"100%","customSource":true,"dataSource":{"type":""}}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ffcb10cd-738a-4a43-80e5-4075a9fdc77a</id>
+            <name>SPDH</name>
+            <title>审批单号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>@getyyyymmdd()@sequence(@year@month@date(),5,0,1)</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SPDH]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ff278b5a-6a93-457a-80e8-0dce38edfbd9</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>@getRLJT(@departmentPathId(org,@sqlValue(SELECT CREATEUSERDEPTID from  WFC_PROCESS  WHERE  id='@processId')))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d81a663d-57b7-4628-86d9-43780f8b0310</id>
+            <name>KYYE</name>
+            <title>可用余额</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue>!@numSub(@form(BO_EU_TJHTGLP_SPD,CON_AMT),@gridSum(BO_EU_TJHTGLS_ZFR,FKJEHJ))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Currency</componentId>
+            <componentSetting>{"symbol":"￥","clearable":false,"hrefSelect":false,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"currencySymbol":"￥","label":"货币","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3f7a0013-e679-4e44-8b62-12433d01a36c</id>
+            <name>SSJTID</name>
+            <title>所属集团ID</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[SSJTID]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>29e4d946-de39-433f-9673-43169e0ef72b</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[YWX]","disabled":false,"placeholder":"","dicTitle":"合同业务线","clearable":false,"winPosition":"newWin","multiple":false,"label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","width":"100%","dataSource":{"type":""},"append":"","dictionryName":"27c0ccac-2713-4a19-b9bd-c167758148e5.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"isDataLinkage":false,"dataSource":{"formDataSetting":{"joins":[],"formItems":[],"orders":[],"filters":[]},"boDataSetting":{"joins":[],"boItems":[{"appId":"com.awspaas.user.apps.tjhtgl","name":"合同业务主表","id":"0d354166-a43d-46c8-821b-33565e720dc5"}],"orders":[],"filters":[[{"boName":"合同业务主表","boFieldName":"经办部门","boId":"0d354166-a43d-46c8-821b-33565e720dc5","cp":"like","columnType":"TEXT","cv":"企服","boField":"JBRBMNM","isContainSubDept":false,"isContainUserMap":false,"isManageDept":false,"id":"7812fa87-6128-496b-a08a-88f22fdbc818","acType":"custom","isAc":false}]],"dataSetLocationShowValue":{},"dataSetLocationValue":{}},"isDataLinkage":false,"name":"关联存储","type":"RELATEBO","fields":[{"columnType":"TEXT","boName":"合同业务主表","boField":"YWX","targetFieldName":"业务线","boId":"0d354166-a43d-46c8-821b-33565e720dc5","sourceFieldId":{"columnType":"TEXT","parentName":"合同业务主表","name":"业务线","id":"YWX","parentId":"0d354166-a43d-46c8-821b-33565e720dc5"},"targetFieldId":"YWX","isShowDelete":false,"fieldType":"TEXT","sourceFieldIdBo":{"columnType":"TEXT","parentName":"合同业务主表","name":"业务线","id":"YWX","parentId":"0d354166-a43d-46c8-821b-33565e720dc5"}}]}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3e498470-5f41-4d63-b5d9-fd10b8b5d7ae</id>
+            <name>TZHI</name>
+            <title>通知人</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[TZHI]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>db93b04f-b050-466f-bb2e-a5b1b5fe37a2</id>
+            <name>YWBH</name>
+            <title>业务编号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[YWBH]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>false</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d60f6d2e-d48d-4546-93c8-6a013758f08a</id>
+            <name>YWSM</name>
+            <title>业务说明</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>cd00bc71-f6a1-4a17-88df-7d7b62b52928</id>
+            <name>SFQZSP</name>
+            <title>是否符合</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue>否</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.RadioGroups</componentId>
+            <componentSetting>{"notStartCol":"#E0E0E0","curFontCol":"#FFFFFF","data":"是|否","defaultValue":"","colorSwitchInfo":[],"num":"5","interactiveMode":"common","Rheight":"","readonly":false,"isRM":false,"overFontCol":"#FFFFFF","Rwidth":"","direction":"horizontal","notStartFontCol":"#000000","exportDataValidity":true,"readonlyDisplayAll":false,"isMilestone":false,"label":"单选组","curCol":"#0494D1","selectMode":"1","width":"100%","showMaxNum":"","fontSize":"","dataSource":{"colorSwitchInfo":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"是","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"否","showIcon":false}],"name":"常量","type":"NORMAL","list":[{"showValue":"","bgColor":"#E2534D","isEdit":false,"checked":"操作","sort":true,"value":"是","showIcon":false},{"showValue":"","bgColor":"#00AF57","isEdit":false,"checked":"操作","sort":true,"value":"否","showIcon":false}],"config":{},"isShowColorSwitch":false,"cons":"是|否"},"overCol":"#1CB789"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0bc4c10e-addc-4b09-81bc-0522ceb445ce</id>
+            <name>QZSPFJ</name>
+            <title>前置审批附件</title>
+            <columnType>TEXT</columnType>
+            <length>1500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.File</componentId>
+            <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":true,"hrefSelect":false,"disabledDownload":false,"fileWatermarkFontFamily":"","thumbnailSize":"medium","manualSort":false,"waterMarkFontColor":"#666","moreFileTypeFormat":"","fileClassificationList":"","compressFlag":"350px","fileWatermarkFontColor":"#666","wpsAppKey":"","readonly":false,"ifCamera":false,"sortField":"CREATEDATE","imageTypeFormat":"gif,jpg,jpeg,png,bmp,tif,pcx,tga,eps,wmf,emf,dxf,svg,psd,jpeg2000,tiff,mp4","isCompressMark":false,"filewaterMarkFontStyle":[],"waterMarkTemplateData":{},"waterMarkPosition":"leftbottom","fileWatermarkFont":"","waterMarkFontSize":"","noFileTypeFormat":"","thumbnail":false,"waterMarkFontStyle":[],"waterMarkFontFamily":"","watermark":"daka","wpsAppId":"","label":"附件","uploadField":"CREATEUSER,CREATEDATE,FILESIZE","hideInfo":true,"ifWaterOriginalDc":true,"timeLimit":"","sortType":"asc","fileWatermark":"","width":"100%","uiType":"anyFile","imgMode":"imgList","fileTypeFormat":"doc,docx,wps,xls,xlsx,et,ppt,pptx,dps,pdf,txt","autoPlay":false,"dataSource":{"type":""},"isEncrypt":true}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c4275b52-67e8-40cd-8cb5-c4a9e6e21895</id>
+            <name>DKBH</name>
+            <title>对款码</title>
+            <columnType>TEXT</columnType>
+            <length>2000</length>
+            <nullable>true</nullable>
+            <defaultValue>!@sqlSet(select  distinct DKM  from BO_EU_TJHTGLS_QSF  where bindid='@processId',|)</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>

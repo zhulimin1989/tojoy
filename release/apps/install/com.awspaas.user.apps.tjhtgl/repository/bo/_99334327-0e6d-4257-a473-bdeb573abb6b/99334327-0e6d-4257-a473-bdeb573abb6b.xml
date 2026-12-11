@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-10-09 14:10:03</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-31 15:00:33</updateTime>
+    <updateTime>2026-05-11 17:20:27</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrfET9Q2GrLc3HamhA1EwbMk3lSbV1Dbs0++RkBfX/arJRbNGikP7Xt3qdZQ5UACEX</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -30,11 +30,11 @@
             <title>收款单位</title>
             <columnType>TEXT</columnType>
             <length>256</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>243</columnWidth>
+            <columnWidth>161</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","title":"收款单位","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[PAYEE]","disabled":false,"placeholder":"","dicTitle":"合同和支付付款计划收款单位字典","clearable":true,"winPosition":"newWin","multiple":false,"length":"256","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":false,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"bfb38bd7-e2c3-4e2f-9a40-3b7a9b907c9c.xml"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","title":"收款单位","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[PAYEE]","disabled":false,"placeholder":"","dicTitle":"合同和支付付款计划收款单位字典","clearable":true,"winPosition":"newWin","multiple":false,"length":"256","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":true,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"bfb38bd7-e2c3-4e2f-9a40-3b7a9b907c9c.xml"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -57,11 +57,11 @@
             <title>金额</title>
             <columnType>NUMBER</columnType>
             <length>16,2</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>120</columnWidth>
+            <columnWidth>94</columnWidth>
             <componentId>AWSUI.Currency</componentId>
-            <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"length":"16,2","currencySymbol":"￥","label":"货币","title":"金额","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"isNullable":false,"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
+            <componentSetting>{"symbol":"￥","clearable":true,"defaultValue":"","isShowZero":"0","format":["thousandsSeparator","keepDecimalDigit"],"length":"16,2","currencySymbol":"￥","label":"货币","title":"金额","content":"","limitNumber":false,"readonly":false,"numScope":{"min":"","max":""},"isNullable":true,"width":"100%","disabled":false,"placeholder":"","dataSource":{"type":""},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -84,11 +84,11 @@
             <title>付款条件</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>132</columnWidth>
+            <columnWidth>173</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"付款条件","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[FK_WHERE]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"付款条件","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[FK_WHERE]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -108,41 +108,14 @@
         <boItem>
             <id>9cdc19e9-1b6b-4d0f-860f-1fa95536a52f</id>
             <name>FK_PLAN_DATE</name>
-            <title>日期</title>
+            <title>付款日期</title>
             <columnType>DATE</columnType>
             <length>0</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Date</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"日期","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","length":"0","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>true</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
-        </boItem>
-        <boItem>
-            <id>5870342e-1b53-4fad-844f-c805c97481f7</id>
-            <name>FK_SZXM</name>
-            <title>业务类型</title>
-            <columnType>TEXT</columnType>
-            <length>128</length>
-            <nullable>false</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>123</columnWidth>
-            <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","title":"业务类型","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[FK_SZXM]","disabled":false,"placeholder":"","dicTitle":"合同和支付付款计划业务类型字典","clearable":true,"winPosition":"newWin","multiple":false,"length":"128","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":false,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"4b3d19f8-5e83-4169-9338-120a1b0af275.xml"}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"付款日期","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":true,"winPosition":"newWin","length":"0","label":"付款日期","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -155,6 +128,87 @@
             <tooltip></tooltip>
             <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>5870342e-1b53-4fad-844f-c805c97481f7</id>
+            <name>FK_SZXM</name>
+            <title>业务类型</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","title":"业务类型","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjhtgl"},"sourceFieldVal":"$[FK_SZXM]","disabled":false,"placeholder":"","dicTitle":"合同和支付付款计划业务类型字典","clearable":true,"winPosition":"newWin","multiple":false,"length":"128","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":true,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"4b3d19f8-5e83-4169-9338-120a1b0af275.xml"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3ead97f6-f572-4535-bf64-b994628e8bd6</id>
+            <name>F_IJ3N620O</name>
+            <title>收款账号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>150</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"F_IJ3N620O","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"收款账号","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[F_IJ3N620O]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"3ead97f6-f572-4535-bf64-b994628e8bd6","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"收款账号","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
+            <displayRule>{}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"isDataLinkage":false,"isOpenCheck":false,"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b5577c4d-e106-4ada-b0b7-362e60c69877</id>
+            <name>PAYEE_PK</name>
+            <title>收款单位PK</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"收款单位PK","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[PAYEE_PK]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"收款单位PK","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>

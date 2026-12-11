@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="user-scalable=no, initial-scale=1, maximum-scale=1, minimum-scale=1, width=device-width, height=device-height" />
+	<title><#templateName> - 设计</title>
+	<!-- JQuery -->
+	<script type="text/javascript" src="../commons/js/jquery/scripts/jquery.js"></script>
+
+	<!-- AWS UI -->
+	<script type="text/javascript" src="../commons/js/public.js"></script>
+	<link rel="stylesheet" type="text/css" href="../commons/css/awsui.css">
+	<script type="text/javascript" src="../commons/js/awsui.js"></script>
+
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.addons.formprint/lib/x-spreadsheet/xspreadsheet.css">
+	<link rel="stylesheet" type="text/css" href="../apps/com.actionsoft.apps.addons.formprint/css/formprint.design.css">
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/js/formprint.design.js"></script>
+	<script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/js/formprint.util.js"></script>
+
+	<script>
+		var sid = "<#sid>";
+		var appId = '<#appId>';
+		var userId = "<#userId>";
+		var userName = "<#userName>";
+		var userNameAlias = "<#userNameAlias>";
+		var templateType = "<#templateType>";
+		var templateId = "<#templateId>";
+		var columnLen = "<#columnLen>";
+		var rowLen = "<#rowLen>";
+		var minRowHeight = "<#minRowHeight>";
+		var minColumnWidth = "<#minColumnWidth>";
+		var maxWaterMarkOpacity = "<#maxWaterMarkOpacity>";
+		var xss;
+		var oldTplContent;
+		var isSave = true;
+		var showDefaultSheetData = "<#showDefaultSheetData>";
+		var autoWrap = "<#autoWrap>";
+		var opinionDlgIsOpen = false;
+ 		var isEnterprise = <#isEnterprise>;
+		var onlyRelateByDw = <#onlyRelateByDw>;
+		var showWaterMarkConfig = <#showWaterMarkConfig>;
+		var tplContentByRelation = <#tplContentByRelation>;
+		var isReadOnlyAppAuth = <#isReadOnlyAppAuth>;
+		var customFont = <#customFont>;
+  	</script>
+	<style>
+		 .design-tpl-content-warp{
+			 overflow-x: hidden !important;
+		 }
+	</style>
+</head>
+<body>
+ <div class="collapse-content">
+	<div class="sidebarCollapseBasic">
+		<div id="drag-ele" class="drag-ele-cls"></div>
+	</div>
+	<div class="design-tpl-content-warp collapse-table">
+		<div id="x-spreadsheet-formprint" class="spreadsheet"></div>
+	</div>
+</div>
+
+
+ <div title="审批记录设置"   id="custom-opinion-dlg" style="display:none;">
+	 <div id="custom-opinion-dlg-content" style="padding-top: 10px; height: 350px; overflow-x:hidden;overflow-y: auto;">
+		 <form id="customOpinionForm"  method="post">
+			 <table style="width: 100%;" class="awsui-ux" cellspacing="0" cellpadding="0">
+				 <tbody>
+				 <tr>
+					 <td class='awsui-ux-title'>节点</td>
+				 </tr>
+				 <tr>
+					 <td>
+ 						 <select   name="customOpinionNode" id="customOpinionNode"></select>
+						 <div class="opinion-text" style="display:none;padding-top:5px;">
+							 节点中有无效的配置数据，请<div class="opinion-text-op" style="cursor:pointer;display: inline-block; color: blue;">点击清除</div>
+						 </div>
+					 </td>
+				 </tr>
+				 <tr>
+					 <td class='awsui-ux-title'>操作</td>
+				 </tr>
+				 <tr>
+					 <td>
+						 <select   name="customOpinionOperate" id="customOpinionOperate"></select>
+					 </td>
+				 </tr>
+				 <tr>
+					 <td class='awsui-ux-title'>非审核类操作</td>
+				 </tr>
+				 <tr>
+					 <td>
+						 <select   name="unCommentOperate" id="unCommentOperate"></select>
+					 </td>
+				 </tr>
+				 <tr>
+					 <td class='awsui-ux-title'>审批记录电子签名显示职位名称／角色名称</td>
+				 </tr>
+				 <tr>
+					 <td>
+						 <select   name="customOpinionSign" id="customOpinionSign"></select>
+					 </td>
+				 </tr>
+				 <tr>
+					 <td width="100%" style="white-space: normal;line-height:30px;">
+						 说明：<br/>
+						 选择要打印的节点名称和审核菜单名称，留空打印全部。
+						 <!--<font style="font-size:12px;">可对“节点”做简单的过滤条件（如只打印“领导审批”节点的意见）<br/>
+						 可对“操作”做简单的过滤条件（如只打印审核菜单为“同意”、“办理”节点的意见）-->
+						 </font>
+					 </td>
+				 </tr>
+				 </tbody>
+			 </table>
+		 </form>
+	 </div>
+ </div>
+<form action="./w" method="post" id="frmMain" name="frmMain">
+	<input type=hidden name=sid id="sid" value="<#sid>">
+	<input type=hidden name=opinionIsOpen id="opinionIsOpen" value="false">
+	<textarea   name=templateName id="templateName" style="display:none;"><#templateName></textarea>
+   </form>
+ <script type="text/javascript" src="../apps/com.actionsoft.apps.addons.formprint/lib/x-spreadsheet/xspreadsheet.js"></script>
+ </body>
+</html>

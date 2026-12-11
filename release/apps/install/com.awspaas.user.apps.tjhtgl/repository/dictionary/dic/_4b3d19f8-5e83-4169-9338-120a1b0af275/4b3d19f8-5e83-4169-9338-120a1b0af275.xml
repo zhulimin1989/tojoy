@@ -2,16 +2,16 @@
 <dictionary>
     <id>4b3d19f8-5e83-4169-9338-120a1b0af275</id>
     <createUser>admin</createUser>
-    <createTime>2023-10-18 10:26:28</createTime>
+    <createTime>2026-01-07 14:30:31</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-18 10:26:28</updateTime>
+    <updateTime>2026-01-07 14:30:31</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrrIwC7MqhDOmn3RdRf/P2xDY9SxImrELZOTcOk4m9asWuZjpaZX7vW1s+DDFFjUnY</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>合同管理</categoryName>
-    <title>合同和支付付款计划业务类型字典</title>
-    <data>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and (INSTR(XL_LV1_PK,'LC')&gt;0 or INSTR(XL_LV1_PK,'SZ')&gt;0 or XL_LV3_PK='LR020101' or XL_LV3_PK='LR020102')</data>
-    <sql>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and (INSTR(XL_LV1_PK,'LC')&gt;0 or INSTR(XL_LV1_PK,'SZ')&gt;0 or XL_LV3_PK='LR020101' or XL_LV3_PK='LR020102')</sql>
+    <title>付款信息业务类型</title>
+    <data>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where closed=0 and SFQY='1'  and (INSTR(XL_LV3_PK,'LC')&gt;0 or INSTR(XL_LV3_PK,'SZ')&gt;0 )</data>
+    <sql>select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where closed=0 and SFQY='1'  and (INSTR(XL_LV3_PK,'LC')&gt;0 or INSTR(XL_LV3_PK,'SZ')&gt;0 )</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -43,8 +43,8 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where CLOSED=0 and (INSTR(XL_LV1_PK,'LC')&gt;0 or INSTR(XL_LV1_PK,'SZ')&gt;0 or XL_LV3_PK='LR020101' or XL_LV3_PK='LR020102')"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
-    <targetSourceConfig>{"formSourceSetting":{"id":"99334327-0e6d-4257-a473-bdeb573abb6b","name":"付款计划","categoryName":"天九合同管理","appId":"com.awspaas.user.apps.tjhtgl","formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA where closed=0 and SFQY='1'  and (INSTR(XL_LV3_PK,'LC')&gt;0 or INSTR(XL_LV3_PK,'SZ')&gt;0 )"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497","appId":"com.awspaas.user.apps.tjhtgl","name":"付款计划","id":"99334327-0e6d-4257-a473-bdeb573abb6b","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>
     <defaultSelectData>true</defaultSelectData>

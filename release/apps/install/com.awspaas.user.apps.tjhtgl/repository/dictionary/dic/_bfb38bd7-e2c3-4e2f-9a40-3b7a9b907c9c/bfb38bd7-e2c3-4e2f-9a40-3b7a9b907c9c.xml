@@ -2,14 +2,16 @@
 <dictionary>
     <id>bfb38bd7-e2c3-4e2f-9a40-3b7a9b907c9c</id>
     <createUser>admin</createUser>
-    <createTime>2023-10-18 10:24:09</createTime>
+    <createTime>2024-07-24 15:54:41</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-18 10:24:09</updateTime>
+    <updateTime>2025-12-30 16:10:13</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrtddltUSmqHZCe2oavSczBE9DWXg5hMarnJwF1rg07ktlGYIiMWvT26B379BSwCuJ</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
     <categoryName>合同管理</categoryName>
-    <title>合同和支付付款计划收款单位字典</title>
+    <title>收款单位</title>
+    <data>SELECT distinct UNIFIED_CD, QSF,QSFTYPE, ACCTNO FROM VIEW_TJ_HTF_DA   </data>
+    <sql>SELECT distinct UNIFIED_CD, QSF,QSFTYPE, ACCTNO FROM VIEW_TJ_HTF_DA   </sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -20,10 +22,10 @@
     <administrator>admin</administrator>
     <target></target>
     <field>
-        <name>HSDW_NM</name>
+        <name>QSF</name>
         <targetName>PAYEE</targetName>
         <nameType>文本</nameType>
-        <title>单位名称</title>
+        <title>收款单位</title>
         <width>324</width>
         <filter>true</filter>
         <hidden>false</hidden>
@@ -32,17 +34,53 @@
         <exact>false</exact>
         <uiref>{}</uiref>
         <targetTitle>收款单位</targetTitle>
-        <info>{"parentName":"c8f2493e-4c9c-4084-bc42-b5230334306e","originalTitle":"单位名称"}</info>
+        <info>{}</info>
         <ccQueryPath></ccQueryPath>
         <filterTargetField>false</filterTargetField>
     </field>
+    <field>
+        <name>UNIFIED_CD</name>
+        <targetName>PAYEE_PK</targetName>
+        <nameType>文本</nameType>
+        <title>收款单位编码</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>收款单位PK</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>ACCTNO</name>
+        <targetName>F_IJ3N620O</targetName>
+        <nameType>文本</nameType>
+        <title>银行账号</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>收款账号</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <query id="2b1c4e6e-618e-416f-aab6-6954154cac2a" user="liguohuan" name="按收款单位搜索" share="false">[{"op":"=","field":"QSF","type":"text","value":"7559016582106212058891622"}]</query>
+    <query id="00fffd3f-da19-47f7-8814-518725208527" user="hanguangyi" name="按收款单位编码搜索" share="false">[{"op":"=","field":"UNIFIED_CD","type":"text","value":"7559016582106213974024325"}]</query>
     <configParam>{}</configParam>
     <insert-after-javascript></insert-after-javascript>
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{"boItems":[{"id":"c8f2493e-4c9c-4084-bc42-b5230334306e","name":"天九核算单位字典","categoryName":"基础数据","appId":"com.awspaas.user.apps.tjhtgl"}],"joins":[],"filters":[],"orders":[]},"sqlDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"boDataSource"}</dataSourceConfig>
-    <targetSourceConfig>{"formSourceSetting":{"id":"99334327-0e6d-4257-a473-bdeb573abb6b","name":"付款计划","categoryName":"天九合同管理","appId":"com.awspaas.user.apps.tjhtgl","formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT distinct UNIFIED_CD, QSF,QSFTYPE, ACCTNO FROM VIEW_TJ_HTF_DA   "},"boDataSetting":{},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"formID":"c3d33c0f-0bab-4b35-b4cf-407fdabfe497","appId":"com.awspaas.user.apps.tjhtgl","name":"付款计划","id":"99334327-0e6d-4257-a473-bdeb573abb6b","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>
     <defaultSelectData>true</defaultSelectData>
