@@ -40,8 +40,11 @@ public class BpmSyncYGApiDeclare {
     private static final String PARTNER_SECRET = "xR07DhKH9sP2k7aGz8mQ5wE1rT6yU";
     // 目前用员工借款与报销流程v3.0版本
     private static final String PROCESS_DEF_ID = "obj_340259ded6614f5599bdd153b61ec11d";
+    // 员工付款主表
     private static final String BO_YGM = "BO_EU_APMGT_YGM";
+    // 员工付款明细子表
     private static final String BO_YGPD = "BO_EU_APMGT_YGPD";
+    // 员工报销冲账明细子表
     private static final String BO_YGRD = "BO_EU_APMGT_YGRD";
     private static final String YGM_BO_DEF_ID = "45e63526-9851-4f6e-a196-6c1dd060d871";
     private static final String APP_ID = "com.awspaas.user.apps.tjapmgt";
