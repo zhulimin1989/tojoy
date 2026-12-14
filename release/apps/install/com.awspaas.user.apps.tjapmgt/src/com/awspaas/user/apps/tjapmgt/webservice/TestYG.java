@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 员工借款与报销 OpenAPI 本地联调，调用方式对齐 {@link Test}。
+ * 员工借款与报销 OpenAPI 本地联调，调用方式对齐 {@link TestYG}。
  * <p>
  * 主数据来自本地 Oracle TJBPM/TJBPM：ORGUSER、BO_EU_YWXWH、BO_TJ_XJLLXM_DA、
  * BO_TJ_YGSKZHMX、BO_TJ_TJFRDW_DA、BO_EU_FRDW_YWX、BO_TJ_FKYWYT_DA、
@@ -28,7 +28,7 @@ public class TestYG {
 
     /** 改这里切换场景，取值见 main 里的 case 列表。 */
     private static final String CASE = "PAY_WY_1";
-    private static final boolean RUN_ALL = false;
+    private static final boolean RUN_ALL = true;
 
     private static final String API_SERVER = "http://localhost:8088/portal/api";
     private static final String ACCESS_KEY = "LTGJ";
@@ -58,17 +58,19 @@ public class TestYG {
 
     public static void main(String[] args) {
         List<String> cases;
+        List<String> passed = new java.util.ArrayList<String>();
+        List<String> failed = new java.util.ArrayList<String>();
         if (RUN_ALL) {
             cases = Arrays.asList(
                     "QUERY_YWX", "QUERY_YSKM", "QUERY_XMMC", "QUERY_YT", "QUERY_HSBM", "QUERY_YHZH", "QUERY_HT",
                     "PAY_WY_1", "PAY_WY_1_CX_1", "PAY_WY_2", "PAY_WY_2_CX_2",
                     "PAY_YQZL_1", "PAY_XX_1", "CX_1", "CX_2",
-                    "UNCOMMIT", "ATTACH", "YGGZJF", "WITH_CONTRACT", "MULTI_FK",
+                    "UNCOMMIT", "ATTACH", "YGGZJF", "WITH_CONTRACT", "MULTI_FK", "ABSTRACT_DEFAULT",
                     "JBR_MISS", "JBR_NOT_EXIST", "YWX_NOT_EXIST", "YSKM_NOT_EXIST",
                     "PAYEE_NOT_EXIST", "FKDW_NOT_EXIST", "FKDW_YWX_MISMATCH",
-                    "CX_WITH_FK", "MISS_FKBODY", "BXTYPE_NO_CX", "CX_NO_CXBODY",
-                    "YWLX_NOT_EXIST", "YT_NOT_EXIST", "HSBM_NOT_EXIST",
-                    "SENSITIVE", "YGGZJF_NO_QUOTA", "YGGZJF_BAD_YT", "CONTRACT_NOT_FOUND"
+                    "CX_WITH_FK", "MISS_FKBODY", "PAY_TYPE_MISS", "BXTYPE_NO_CX", "CX_NO_CXBODY",
+                    "YWLX_NOT_EXIST", "XMMC_NOT_EXIST", "YT_NOT_EXIST", "HSBM_NOT_EXIST",
+                    "SENSITIVE", "YGGZJF_NO_QUOTA", "YGGZJF_BAD_YT", "CONTRACT_NOT_FOUND", "HT_NO_CONTRACT"
             );
         } else {
             cases = Arrays.asList(CASE);
@@ -77,9 +79,19 @@ public class TestYG {
             System.out.println("======== " + name + " ========");
             try {
                 runCase(name);
+                passed.add(name);
+                System.out.println("RESULT " + name + " PASS");
             } catch (Exception e) {
+                failed.add(name + " -> " + e.getMessage());
+                System.out.println("RESULT " + name + " FAIL " + e.getMessage());
                 e.printStackTrace();
             }
+        }
+        System.out.println("======== SUMMARY ========");
+        System.out.println("PASS " + passed.size() + "/" + cases.size() + " " + passed);
+        System.out.println("FAIL " + failed.size() + " " + failed);
+        if (!failed.isEmpty()) {
+            System.exit(1);
         }
     }
 
@@ -120,11 +132,17 @@ public class TestYG {
             data.put("fkbodys", oneFk(YWLX_NO_HT, YT_NO_HT, 10));
         } else if ("WITH_CONTRACT".equals(name)) {
             pay(data, "网银支付", "1", null, true);
+            // 本地该合同已付累计超过合同额，自动提交会校验失败；先覆盖关联合同建单
+            data.put("uncommit", "Y");
         } else if ("MULTI_FK".equals(name)) {
             pay(data, "网银支付", "1", null, false);
             JSONArray fks = oneFk(YWLX_NO_HT, YT_NO_HT, 10);
             fks.add(fkBody(YWLX_NO_HT, YT_NO_HT, 5.5));
             data.put("fkbodys", fks);
+        } else if ("ABSTRACT_DEFAULT".equals(name)) {
+            pay(data, "网银支付", "1", null, false);
+            data.remove("abstract");
+            data.put("uncommit", "Y");
         } else if ("JBR_MISS".equals(name)) {
             expectOk = false;
             pay(data, "网银支付", "1", null, false);
@@ -161,6 +179,10 @@ public class TestYG {
             expectOk = false;
             pay(data, "网银支付", "1", null, false);
             data.remove("fkbodys");
+        } else if ("PAY_TYPE_MISS".equals(name)) {
+            expectOk = false;
+            pay(data, "网银支付", "1", null, false);
+            data.remove("payment_type");
         } else if ("BXTYPE_NO_CX".equals(name)) {
             expectOk = false;
             pay(data, "网银支付", "1", null, false);
@@ -173,6 +195,14 @@ public class TestYG {
             expectOk = false;
             pay(data, "网银支付", "1", null, false);
             data.put("fkbodys", oneFk("NO_SUCH_YWLX", YT_NO_HT, 10));
+        } else if ("XMMC_NOT_EXIST".equals(name)) {
+            expectOk = false;
+            pay(data, "网银支付", "1", null, false);
+            JSONObject body = fkBody(YWLX_NO_HT, YT_NO_HT, 10);
+            body.put("xmmc", "NO_SUCH_XM");
+            JSONArray fks = new JSONArray();
+            fks.add(body);
+            data.put("fkbodys", fks);
         } else if ("YT_NOT_EXIST".equals(name)) {
             expectOk = false;
             pay(data, "网银支付", "1", null, false);
@@ -201,6 +231,11 @@ public class TestYG {
             pay(data, "网银支付", "1", null, false);
             data.put("contract_apply_id", "00000000-0000-0000-0000-000000000000");
             data.put("apv_bindid", "00000000-0000-0000-0000-000000000000");
+        } else if ("HT_NO_CONTRACT".equals(name)) {
+            expectOk = false;
+            pay(data, "网银支付", "1", null, false);
+            data.put("yskm", YSKM_HT);
+            data.put("fkbodys", oneFk(YWLX_HT, YT_HT, 10));
         } else {
             throw new IllegalArgumentException("未知 CASE=" + name);
         }
@@ -329,7 +364,7 @@ public class TestYG {
     private static void exec(String apiMethod, Map<String, Object> args, boolean expectOk) throws Exception {
         System.out.println("apiMethod=" + apiMethod);
         System.out.println("args=" + JSONObject.toJSONString(args));
-        OpenApiClient client = new OpenApiClient(API_SERVER, ACCESS_KEY, SECRET);
+        OpenApiClient client = new OpenApiClient(API_SERVER, ACCESS_KEY, SECRET, "HmacSHA256", 15000, 120000);
         String r = client.exec(apiMethod, args, String.class);
         JSONObject result = JSONObject.parseObject(r, Feature.DisableSpecialKeyDetect);
         System.out.println(result.toJSONString());

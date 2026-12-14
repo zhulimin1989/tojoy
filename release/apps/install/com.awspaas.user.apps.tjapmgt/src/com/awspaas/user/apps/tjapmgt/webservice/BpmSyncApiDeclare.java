@@ -936,11 +936,13 @@ public class BpmSyncApiDeclare {
             }
         }
         System.out.println("旅途管家提交前校验：IS_KAIKOU`:"+IS_KAIKOU+"state:"+state);
-        String bindid=boHtsq.getString("BINDID");
-        //审核单位PK
-        String REV_COMP_PK=boHtsq.getString("REV_COMP_PK");
-
-
+        String bindid="";
+        String REV_COMP_PK="";
+        if(boHtsq!=null){
+            bindid=boHtsq.getString("BINDID");
+            //审核单位PK
+            REV_COMP_PK=boHtsq.getString("REV_COMP_PK");
+        }
 
         if(state.equals("0")&&HTZF.equals("是")){
 
@@ -954,7 +956,10 @@ public class BpmSyncApiDeclare {
             }
         }
         //合同金额
-        BigDecimal bdHtamt = new BigDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
+        BigDecimal bdHtamt = BigDecimal.ZERO;
+        if(boFkbx.get("CONTRACT_AMOUNT")!=null){
+            bdHtamt=new BigDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
+        }
 
 
         //合同单号
@@ -971,14 +976,6 @@ public class BpmSyncApiDeclare {
                 throw new BPMNError("PayeeError", "收款单位与合同资金不符！");
             }
         }
-
-
-
-
-
-
-
-
 
 //        List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
 //        if (lsYgBx.size() > 0) {

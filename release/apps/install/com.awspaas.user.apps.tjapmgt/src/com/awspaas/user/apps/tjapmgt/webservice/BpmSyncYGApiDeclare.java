@@ -48,6 +48,7 @@ public class BpmSyncYGApiDeclare {
     private static final String BO_YGRD = "BO_EU_APMGT_YGRD";
     private static final String YGM_BO_DEF_ID = "45e63526-9851-4f6e-a196-6c1dd060d871";
     private static final String APP_ID = "com.awspaas.user.apps.tjapmgt";
+
     private static final Logger logger = LoggerFactory.getLogger(BpmSyncYGApiDeclare.class);
 
     @Mapping(value = "BpmSyncYGApi.syncYGM")
@@ -82,8 +83,8 @@ public class BpmSyncYGApiDeclare {
             BigDecimal bdFkjehj = new BigDecimal("0.00");
             BigDecimal bdBxjehj = new BigDecimal("0.00");
             BO boYGM = new BO();
-            List lsFks = new ArrayList();
-            List lsBxs = new ArrayList();
+            List<BO> lsFks = new ArrayList<>();
+            List<BO> lsBxs = new ArrayList<>();
 
             jbr = checkRequired(fkbxm, "jbr", "经办人");
             RowMap jbrMap = DBSql.getMap(
@@ -672,8 +673,8 @@ public class BpmSyncYGApiDeclare {
         }
     }
 
-    private String success(Map<String, Object> data) {
-        Map<String, Object> res = new HashMap<String, Object>();
+    private static String success(Map<String, Object> data) {
+        Map<String, Object> res = new HashMap<String, Object>(3);
         res.put("code", "200");
         res.put("message", "成功");
         if (data.get("djbh") != null) {
@@ -682,7 +683,7 @@ public class BpmSyncYGApiDeclare {
         return JSONObject.toJSONString(res);
     }
 
-    private String error(String msg) {
+    private static String error(String msg) {
         Map<String, Object> res = new HashMap<String, Object>(6);
         res.put("code", "-1");
         res.put("message", msg);
