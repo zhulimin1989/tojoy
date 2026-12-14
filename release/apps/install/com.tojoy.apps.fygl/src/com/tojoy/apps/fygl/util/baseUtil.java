@@ -850,7 +850,7 @@ public class baseUtil {
 	    						 DYZXsql="update  BO_EU_NDJY_S  set DYZX =" +" NVL(DYZX, 0)+"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
 	    						 yfsql="update  BO_EU_NDJY_S  set "+yf+" =NVL(" +yf+", 0) +"+StringDivideBy10000(DETAILED_AMOUNT) +" where bindid='"+ONEBINDID+"' and ZBMC='"+YSZJKM+"'";
 	    				 		 boFkbxm.set("JE", StringDivideBy10000(DETAILED_AMOUNT)); // 金额
-	    					 } 
+	    					 }
 	    	          
 	    			    bind=DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='"+TWOBINDID+"' ");
 	    			    

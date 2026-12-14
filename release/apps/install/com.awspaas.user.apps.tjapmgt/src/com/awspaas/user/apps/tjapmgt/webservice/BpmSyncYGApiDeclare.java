@@ -38,7 +38,8 @@ public class BpmSyncYGApiDeclare {
 
     private static final String PARTNER_ACCESS_KEY = "LTGJ";
     private static final String PARTNER_SECRET = "xR07DhKH9sP2k7aGz8mQ5wE1rT6yU";
-    private static final String PROCESS_DEF_ID = "obj_b22e5061f70545098c7c47a6adccee38";
+    // 目前用员工借款与报销流程v3.0版本
+    private static final String PROCESS_DEF_ID = "obj_340259ded6614f5599bdd153b61ec11d";
     private static final String BO_YGM = "BO_EU_APMGT_YGM";
     private static final String BO_YGPD = "BO_EU_APMGT_YGPD";
     private static final String BO_YGRD = "BO_EU_APMGT_YGRD";
@@ -71,8 +72,9 @@ public class BpmSyncYGApiDeclare {
             if (!"true".equals(checkSign(args))) {
                 return error("签名校验失败");
             }
-
+            // 付款明细
             JSONArray fkbodys = fkbxm.getJSONArray("fkbodys");
+            // 冲销明细
             JSONArray cxbodys = fkbxm.getJSONArray("cxbodys");
             BigDecimal bdFkjehj = new BigDecimal("0.00");
             BigDecimal bdBxjehj = new BigDecimal("0.00");
@@ -91,11 +93,16 @@ public class BpmSyncYGApiDeclare {
             String strDeptId = DBSql.getString("SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + sql(jbr) + "'");
             String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
             boYGM.set("OPERATOR_DEPARTMENT", strPathName);
-
+            // 结算方式
             String jsfs = checkRequired(fkbxm, "jsfs", "结算方式");
             boYGM.set("SETTLEMENT_METHOD", jsfs);
+            // 备注
             boYGM.set("REMARKS", fkbxm.getString("remarks"));
-            boYGM.set("ABSTRACT", fkbxm.getString("abstract"));
+            String zy = fkbxm.getString("abstract");
+            if (StringUtils.isEmpty(zy)) {
+                zy = "往来款";
+            }
+            boYGM.set("ABSTRACT", zy);
             if (StringUtils.isNotEmpty(fkbxm.getString("yggzjf"))) {
                 boYGM.set("YGGZJF", fkbxm.getString("yggzjf"));
             }
@@ -108,10 +115,14 @@ public class BpmSyncYGApiDeclare {
                 return error("业务线【" + ywx + "】不存在");
             }
             boYGM.set("YWX", ywx);
+            boYGM.set("F_BYSFLB11", ywx);
             boYGM.set("FKJT", ywxMap.getString("SSJTID"));
             boYGM.set("SSJT", ywxMap.getString("SSJT"));
             boYGM.set("SSJTID", ywxMap.getString("SSJTID"));
-
+            if (StringUtils.isEmpty(boYGM.getString("SFQZSP"))) {
+                boYGM.set("SFQZSP", "否");
+            }
+            // 预算科目
             String yskm = checkRequired(fkbxm, "yskm", "预算科目");
             RowMap yskmMap = DBSql.getMap(
                     "select XL_LV2_PK,XL_LV2_nm,HTZF from BO_TJ_XJLLXM_DA where XL_LV2_PK='"
@@ -149,8 +160,9 @@ public class BpmSyncYGApiDeclare {
                 boYGM.set("CONTRACT_APPLY_ID", contractApplyId);
                 boYGM.set("APV_BINDID", apvBindId);
             }
-
+            // 收款员工工号
             String payee = checkRequired(fkbxm, "payee", "收款员工");
+            // 收款银行账号
             String collectionAccount = checkRequired(fkbxm, "collection_account", "收款账号");
             RowMap skdwMap = DBSql.getMap(
                     "select ZHBH,ZHMC,ZHZJH,YHLB,KHHDZ,YHKH from BO_TJ_YGSKZHMX "
@@ -160,9 +172,13 @@ public class BpmSyncYGApiDeclare {
             if (skdwMap == null || skdwMap.isEmpty()) {
                 return error("收款员工【" + payee + "】或收款账号【" + collectionAccount + "】不存在");
             }
+            // 收款员工
             boYGM.set("PAYEE", skdwMap.getString("ZHMC"));
+            // 收款员工工号（TJ开头）
             boYGM.set("PAYEE_NO", skdwMap.getString("ZHBH"));
+            // 收款单位PK
             boYGM.set("PAYEE_PK", skdwMap.getString("ZHBH"));
+            // 收款员工身份证号
             boYGM.set("PAYEE_CARD", skdwMap.getString("ZHZJH"));
             boYGM.set("PAYEE_BANK", skdwMap.getString("YHLB"));
             boYGM.set("PAYEE_BANK_SUB", skdwMap.getString("KHHDZ"));
@@ -179,17 +195,21 @@ public class BpmSyncYGApiDeclare {
             if (fkdwMap == null || fkdwMap.isEmpty()) {
                 return error("付款单位【" + paymentUnit + "】不存在");
             }
+            // 付款单位纳税识别号
             boYGM.set("PAYMENT_UNIT", fkdwMap.getString("DEPARTMENTNAME"));
+            // 付款单位PK
             boYGM.set("PAYMENT_UNIT_PK", fkdwMap.getString("UNIFIED_CD"));
             RowMap fkdwYHZHMap = DBSql.getMap(
                     "select DISTINCT UNIFIED_CD,ACCTNO,KHHNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='"
                             + sql(paymentUnit) + "' and nvl(DEF,'')='Y' and CLOSED=0",
                     new Object[]{});
             if (fkdwYHZHMap != null && !fkdwYHZHMap.isEmpty()) {
+                // 付款账号
                 boYGM.set("PAYMENT_ACCOUNT", fkdwYHZHMap.getString("ACCTNO"));
             }
-
+            // 付款类型 1：付款 2：还款
             String paymentType = fkbxm.getString("payment_type");
+            // 报销类型 1：收票 2：退票
             String reimbursementType = fkbxm.getString("reimbursement_type");
             if (!"冲销".equals(jsfs)) {
                 checkRequired(fkbxm, "payment_type", "付款类型");
@@ -211,10 +231,15 @@ public class BpmSyncYGApiDeclare {
                     return error("冲销明细不能为空");
                 }
             }
+            // 付款类型 1：付款 2：还款
             boYGM.set("PAYMENT_TYPE", paymentType);
+            // 报销类型 1：收票 2：退票
             boYGM.set("REIMBURSEMENT_TYPE", reimbursementType);
+            // 单据状态回调url
             boYGM.set("CALLBACKNOTIFYURL", fkbxm.getString("callbackNotifyUrl"));
+            // 单据状态回调方法名
             boYGM.set("CALLBACKMETHOD", fkbxm.getString("callbackMethod"));
+            // 透传参数
             boYGM.set("BUSINESSEXTRAPARAM", fkbxm.getString("businessExtraParam"));
 
             if (fkbodys != null && !fkbodys.isEmpty()) {
@@ -295,7 +320,7 @@ public class BpmSyncYGApiDeclare {
             JSONArray attachments = fkbxm.getJSONArray("attachments");
             if (attachments != null && !attachments.isEmpty()) {
                 DCPluginProfile dcProfile = SDK.getDCAPI().getDCProfile(APP_ID, "!form-ui-file-");
-                StringBuffer fileNames = new StringBuffer();
+                StringBuilder fileNames = new StringBuilder();
                 for (int i = 0; i < attachments.size(); i++) {
                     JSONObject attach = attachments.getJSONObject(i);
                     String fileName = attach.getString("fileName");
@@ -324,7 +349,7 @@ public class BpmSyncYGApiDeclare {
                     SDK.getBOAPI().update(BO_YGM, boYGM);
                 }
             }
-
+            // 是否自动提交标识
             String uncommit = fkbxm.getString("uncommit");
             if (StringUtils.isEmpty(uncommit) || !"Y".equals(uncommit)) {
                 try {
@@ -361,12 +386,13 @@ public class BpmSyncYGApiDeclare {
                 throw new BPMNError("ygApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
             }
         } else {
+            // 收款账号
             String collectionAccount = boFkbx.getString("COLLECTION_ACCOUNT");
             if (collectionAccount == null || collectionAccount.isEmpty()) {
                 throw new BPMNError("收款账号不能为空！");
             }
         }
-
+        // 付款单位PK
         String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
         List<RowMap> dataList = DBSql.getMaps("SELECT * from " + BO_YGRD + " WHERE bindid='" + sql(bindId) + "'");
         if (dataList != null) {
@@ -474,6 +500,7 @@ public class BpmSyncYGApiDeclare {
         }
 
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
+            // 备注
             String strSy = boFkbx.getString("REMARKS");
             List<RowMap> lsMgzf = DBSql.getMaps("select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0", new Object[]{});
             String strMgzfMsg = "";
@@ -490,7 +517,7 @@ public class BpmSyncYGApiDeclare {
                 throw new BPMNError("ygApplyFormCompleteValidate01", "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
             }
         }
-
+        // 工作经费
         if ("1".equals(boFkbx.get("YGGZJF"))) {
             String strYgbh = boFkbx.getString("PAYEE_NO");
             RowMap rmGzjf = DBSql.getMap(
@@ -539,6 +566,7 @@ public class BpmSyncYGApiDeclare {
         if (ywlxMap == null || ywlxMap.isEmpty()) {
             return "业务类型【" + ywlx + "】在预算科目【" + yskm + "】下级不存在";
         }
+
         detail.set("BUSINESS_TYPE", ywlxMap.getString("XL_LV3_NM"));
         detail.set("BUSINESS_TYPE_PK", ywlxMap.getString("XL_LV3_PK"));
         detail.set("XL_LV2_NM", ywlxMap.getString("XL_LV2_NM"));

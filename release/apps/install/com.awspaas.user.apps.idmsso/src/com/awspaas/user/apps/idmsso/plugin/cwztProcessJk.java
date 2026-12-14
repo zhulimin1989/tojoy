@@ -33,6 +33,10 @@ public class cwztProcessJk extends ProcessPubicListener {
     @Override
     public void call(String eventName, TaskInstance taskInstance, ProcessExecutionContext processExecutionContext) {
         System.out.println("待办集成eventName------>" + eventName);
+        // PROCESS_CREATE / PROCESS_UPDATE / PROCESS_DELETE 等事件没有任务实例
+        if (taskInstance == null) {
+            return;
+        }
         System.out.println("待办集成标题taskInstance.getTitle()------>" + taskInstance.getTitle());
         if ("TASK_DELEGATE".equals(eventName)) {//转办 eventName - 事件名称，见PublicEventConst常量
             String strScopeId = taskInstance.getScopeId();
