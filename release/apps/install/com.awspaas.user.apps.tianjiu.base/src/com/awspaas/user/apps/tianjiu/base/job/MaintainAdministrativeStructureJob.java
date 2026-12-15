@@ -173,7 +173,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
         int missingLevel = 0;
         int maxRound = pending.size();
         for (int round = 0; round < maxRound && !pending.isEmpty(); round++) {
-            List<orgDept> deferred = new ArrayList<orgDept>();
+            List<orgDept> deferred = new ArrayList<>();
             boolean progressed = false;
             for (int i = 0; i < pending.size(); i++) {
                 orgDept dept = pending.get(i);
@@ -342,9 +342,9 @@ public class MaintainAdministrativeStructureJob implements IJob {
             children.add(dept);
         }
         Collections.sort(roots, HIERARCHY_LEVEL_ORDER);
-        List<orgDept> ordered = new ArrayList<orgDept>();
-        List<orgDept> queue = new ArrayList<orgDept>(roots);
-        Set<String> visited = new HashSet<String>();
+        List<orgDept> ordered = new ArrayList<>();
+        List<orgDept> queue = new ArrayList<>(roots);
+        Set<String> visited = new HashSet<>();
         int cursor = 0;
         while (cursor < queue.size()) {
             orgDept current = queue.get(cursor);
@@ -482,7 +482,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
      * 组装 updateUser 入参：部门、邮箱、证件/银行卡扩展字段、姓名工号、直接上级。
      */
     private Map<String, Object> buildUserMap(orgUser user, String pkDept, String departmentId) {
-        Map<String, Object> mapUser = new HashMap<String, Object>();
+        Map<String, Object> mapUser = new HashMap<>(10);
         mapUser.put("departmentId", departmentId);
         mapUser.put("email", user.getEmail());
         mapUser.put("ext1", user.getPk_psndoc());
@@ -585,7 +585,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
             }
             firstIndexByWorkNo.put(user.getNewWorkNo(), Integer.valueOf(i));
         }
-        List<orgUser> ordered = new ArrayList<orgUser>();
+        List<orgUser> ordered = new ArrayList<>();
         boolean[] visited = new boolean[users.size()];
         boolean[] visiting = new boolean[users.size()];
         for (int i = 0; i < users.size(); i++) {

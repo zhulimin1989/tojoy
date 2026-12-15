@@ -38,6 +38,7 @@ public class BpmSyncYGApiDeclare {
 
     private static final String PARTNER_ACCESS_KEY = "LTGJ";
     private static final String PARTNER_SECRET = "xR07DhKH9sP2k7aGz8mQ5wE1rT6yU";
+
     // 目前用员工借款与报销流程v3.0版本
     private static final String PROCESS_DEF_ID = "obj_340259ded6614f5599bdd153b61ec11d";
     // 员工付款主表
@@ -93,10 +94,13 @@ public class BpmSyncYGApiDeclare {
             if (jbrMap == null || jbrMap.isEmpty()) {
                 return error("经办人【" + jbr + "】不存在");
             }
+            // 经办人
             boYGM.set("OPERATOR", jbr);
             String strDeptId = DBSql.getString("SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + sql(jbr) + "'");
             String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
+            // 经办人部门名称
             boYGM.set("OPERATOR_DEPARTMENT", strPathName);
+
             // 结算方式
             String jsfs = checkRequired(fkbxm, "jsfs", "结算方式");
             boYGM.set("SETTLEMENT_METHOD", jsfs);
@@ -184,9 +188,13 @@ public class BpmSyncYGApiDeclare {
             boYGM.set("PAYEE_PK", skdwMap.getString("ZHBH"));
             // 收款员工身份证号
             boYGM.set("PAYEE_CARD", skdwMap.getString("ZHZJH"));
+            // 开户行
             boYGM.set("PAYEE_BANK", skdwMap.getString("YHLB"));
+            // 开户支行
             boYGM.set("PAYEE_BANK_SUB", skdwMap.getString("KHHDZ"));
+            // 收款账号
             boYGM.set("COLLECTION_ACCOUNT", skdwMap.getString("YHKH"));
+            // 开户行名称
             boYGM.set("KHHNM", skdwMap.getString("YHLB"));
 
             String paymentUnit = checkRequired(fkbxm, "payment_unit", "付款单位");
@@ -296,7 +304,9 @@ public class BpmSyncYGApiDeclare {
                 }
             }
 
+            // 付款合计
             boYGM.set("TOTAL_PAYMENT", bdFkjehj);
+            // 报销合计
             boYGM.set("TOTAL_REIMBURSEMENT", bdBxjehj);
 
             String djbh = SDK.getRuleAPI().executeAtScript(
@@ -307,7 +317,9 @@ public class BpmSyncYGApiDeclare {
                     + "(付款方:" + boYGM.getString("PAYMENT_UNIT")
                     + "-收款方:" + boYGM.getString("PAYEE")
                     + "-付款:" + bdFkjehj + "-报销:" + bdBxjehj + ")";
-            ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(PROCESS_DEF_ID, jbr, title);
+
+            ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
+                    PROCESS_DEF_ID, jbr, title);
             TaskInstance taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
             SDK.getProcessAPI().setTrash(processInstance.getId(), false);
             SDK.getTaskAPI().setTrash(taskInst.getId(), false);
@@ -349,6 +361,7 @@ public class BpmSyncYGApiDeclare {
                     }
                 }
                 if (fileNames.length() >= 4) {
+                    // 附件
                     boYGM.set("ATTACHMENT_NAME", fileNames.substring(0, fileNames.length() - 4));
                     SDK.getBOAPI().update(BO_YGM, boYGM);
                 }
