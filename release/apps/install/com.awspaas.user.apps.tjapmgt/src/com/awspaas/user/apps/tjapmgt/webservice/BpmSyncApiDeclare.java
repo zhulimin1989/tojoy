@@ -340,21 +340,43 @@ public class BpmSyncApiDeclare {
 
             // ==================== 【统一非空校验】 ====================
             // 必传字段
-            jbr = checkRequired(fkbxm, "jbr", "经办人");
+             jbr = checkRequired(fkbxm, "jbr", "经办人");
+            String strDeptId="";
+            String zzdeptno="";
+            String strPathName="";
             String jbrSql="select userid,userno,username from orguser where userid='"+jbr+"'";
             RowMap jbrMap = DBSql.getMap(jbrSql, new Object[]{});
             if(jbrMap!=null && jbrMap.size()>0){
                 boDGM.set("OPERATOR", jbr);
                 boDGM.set("OPERATOR_NO", jbrMap.getString("userno"));
 
-                String strDeptSql = "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + jbr+ "'";
-                String strDeptId = DBSql.getString(strDeptSql);
-                String strPathName = SDK.getRuleAPI()
-                        .executeAtScript("@departmentPathName(org," + strDeptId + ")");
-                boDGM.set("OPERATOR_DEPARTMENT", strPathName);
+                String strDeptSql = "SELECT d.ID,d.DEPARTMENTNO FROM ORGUSER u left join orgdepartment d on d.id=u.departmentid WHERE u.USERID='" + jbr+ "'";
+                RowMap zzdeptMap = DBSql.getMap(strDeptSql, new Object[]{});
+                if(zzdeptMap!=null && zzdeptMap.size()>0){
+                    strDeptId = zzdeptMap.getString("DEPARTMENTID");
+                    zzdeptno=zzdeptMap.getString("DEPARTMENTNO");
+                    strPathName= SDK.getRuleAPI()
+                            .executeAtScript("@departmentPathName(org," + strDeptId + ")");
+                }
+
             }else{
                 return error("经办人【"+jbr+"】不存在");
             }
+
+            //主职兼职身份适配
+            String jbrbmno=fkbxm.getString("initiator_dept");
+
+            if(!StringUtils.isEmpty(jbrbmno)){
+                String jbrbmSql="select d.id  from orgdepartment d left join orgusermap m on d.id=m.departmentid where m.userid='"+jbr+"' and d.departmentno='"+jbrbmno+"'";
+                strDeptId=DBSql.getString(jbrbmSql);
+                if(StringUtils.isEmpty(strDeptId)&&(!zzdeptno.equals(jbrbmno))){
+                    return error("经办人发起身份【"+jbrbmno+"】不存在");
+                }
+                strPathName= SDK.getRuleAPI()
+                        .executeAtScript("@departmentPathName(org," + strDeptId + ")");
+            }
+
+            boDGM.set("OPERATOR_DEPARTMENT", strPathName);
 
             String jsfs = checkRequired(fkbxm, "jsfs", "结算方式");
             boDGM.set("SETTLEMENT_METHOD", jsfs);
@@ -595,8 +617,11 @@ public class BpmSyncApiDeclare {
                 System.out.println("旅途管家接口BpmSyncApi.syncDGM UserContext：---"+uc);
                 String title = "【对公付款与报销】"+jbrMap.getString("username")+"的申请"+djbh+"(付款方:"+boDGM.getString("PAYMENT_UNIT")+"-收款方:"+boDGM.getString("PAYEE")+"-付款:"+bdFkjehj+"-报销:"+bdBxjehj+")";
                 System.out.println("旅途管家接口BpmSyncApi.syncDGM title：---"+title);
+//                ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
+//                        "obj_38af3ac728c4486a984d1f07b21f7be9", jbr, title);
+
                 ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
-                        "obj_38af3ac728c4486a984d1f07b21f7be9", jbr, title);
+                       "obj_38af3ac728c4486a984d1f07b21f7be9", jbr, strDeptId,null,title,null);
                 System.out.println("旅途管家接口BpmSyncApi.syncDGM processInstance：---"+processInstance.getId());
                 TaskInstance taskInst =SDK.getProcessAPI().start(processInstance).fetchActiveTasks()
                         .get(0);
@@ -764,9 +789,9 @@ public class BpmSyncApiDeclare {
                 SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGPD",bindid);
                 SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGRD",bindid);
             }
-            if((!StringUtils.isNotEmpty(processInstanceId))&& (!StringUtils.isNotEmpty(jbr) )){
-                SDK.getProcessAPI().deleteById(processInstanceId, jbr);
-            }
+           if((!StringUtils.isNotEmpty(processInstanceId))&& (!StringUtils.isNotEmpty(jbr) )){
+               SDK.getProcessAPI().deleteById(processInstanceId, jbr);
+           }
 
             return error("系统异常：" + e.getMessage());
         }
@@ -882,7 +907,7 @@ public class BpmSyncApiDeclare {
         //合同号
         String CONTRACT_NUMBER = boFkbx.getString("CONTRACT_NUMBER");
 
-        System.out.println("旅途管家提交前校验：——CONTRACT_NUMBER:"+CONTRACT_NUMBER+"PAYMENT_UNIT_PK:"+PAYMENT_UNIT_PK+"OPERATOR_DEPARTMENT:"+OPERATOR_DEPARTMENT+"bindId:"+bindId+"");
+       System.out.println("旅途管家提交前校验：——CONTRACT_NUMBER:"+CONTRACT_NUMBER+"PAYMENT_UNIT_PK:"+PAYMENT_UNIT_PK+"OPERATOR_DEPARTMENT:"+OPERATOR_DEPARTMENT+"bindId:"+bindId+"");
 
         String DGPD=DBSql.getString("select count(*) from BO_EU_APMGT_DGPD  where  bindId='"+bindId+"' ");
         String APMGT=DBSql.getString("select count(*) from BO_EU_APMGT_DGPD  where  bindId='"+bindId+"' AND  BUSINESS_TYPE_PK IN('LC040508','LC040519','LC040520','LC040521','LC040504','LC040503','LC040502','LC040518','LC040501','LC160106','LC040514','LC040512','LC040511','LC040507','LC040513','LC040517','LC040515','LC150102')  ");
@@ -915,7 +940,7 @@ public class BpmSyncApiDeclare {
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
         if(strHtsqId==null||strHtsqId.isEmpty()){
-            //   return true;
+         //   return true;
         }
         System.out.println("旅途管家提交前校验：strHtsqId:"+strHtsqId);
         //根据合同ID获取合同申请表

@@ -94,11 +94,37 @@ public class BpmSyncYGApiDeclare {
             if (jbrMap == null || jbrMap.isEmpty()) {
                 return error("经办人【" + jbr + "】不存在");
             }
+
             // 经办人
             boYGM.set("OPERATOR", jbr);
-            String strDeptId = DBSql.getString("SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + sql(jbr) + "'");
-            String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
-            // 经办人部门名称
+            // initiator_dept 为 4A pk_dept，对应 ORGDEPARTMENT.DEPARTMENTNO；不传按主岗。
+            String initiatorDept = fkbxm.getString("initiator_dept");
+            String createUserDeptId;
+            String createUserRoleId = null;
+            if (StringUtils.isNotEmpty(initiatorDept)) {
+                RowMap deptMap = DBSql.getMap(
+                        "select ID, DEPARTMENTNAME from ORGDEPARTMENT where DEPARTMENTNO='"
+                                + sql(initiatorDept) + "'",
+                        new Object[]{});
+                if (deptMap == null || deptMap.isEmpty()) {
+                    return error("发起身份部门【" + initiatorDept + "】不存在");
+                }
+                createUserDeptId = deptMap.getString("ID");
+                RowMap userMap = DBSql.getMap(
+                        "select ROLEID from ORGUSERMAP where DEPARTMENTID='" + sql(createUserDeptId)
+                                + "' and USERID='" + sql(jbr) + "'",
+                        new Object[]{});
+                if (userMap == null || userMap.isEmpty()) {
+                    return error("经办人【" + jbr + "】在部门【" + initiatorDept + "】下无任职，无法按该身份发起");
+                }
+                createUserRoleId = userMap.getString("ROLEID");
+            } else {
+                createUserDeptId = DBSql.getString(
+                        "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + sql(jbr) + "'");
+            }
+            String strPathName = SDK.getRuleAPI().executeAtScript(
+                    "@departmentPathName(org," + createUserDeptId + ")");
+            // 经办人部门名称（主岗或 initiator_dept 对应部门全路径）
             boYGM.set("OPERATOR_DEPARTMENT", strPathName);
 
             // 结算方式
@@ -318,8 +344,13 @@ public class BpmSyncYGApiDeclare {
                     + "-收款方:" + boYGM.getString("PAYEE")
                     + "-付款:" + bdFkjehj + "-报销:" + bdBxjehj + ")";
 
-            ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
-                    PROCESS_DEF_ID, jbr, title);
+            ProcessInstance processInstance;
+            if (StringUtils.isNotEmpty(initiatorDept)) {
+                processInstance = SDK.getProcessAPI().createProcessInstance(
+                        PROCESS_DEF_ID, jbr, createUserDeptId, createUserRoleId, title, null);
+            } else {
+                processInstance = SDK.getProcessAPI().createProcessInstance(PROCESS_DEF_ID, jbr, title);
+            }
             TaskInstance taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
             SDK.getProcessAPI().setTrash(processInstance.getId(), false);
             SDK.getTaskAPI().setTrash(taskInst.getId(), false);
