@@ -1,10 +1,8 @@
 package com.awspaas.user.apps.tjhtgl.event;
 
-import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
-import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
 
 public class dgSendMassage extends ExecuteListener implements ExecuteListenerInterface {
@@ -24,16 +22,14 @@ public class dgSendMassage extends ExecuteListener implements ExecuteListenerInt
     }
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
-    	//获取bindId 
+        //获取bindId
         String bindId = ctx.getProcessInstance().getId();
-       //获取任务ID
+        //获取任务ID
         String TaskId = ctx.getTaskInstance().getId();
         //获取办理人
-        String uid=ctx.getTaskInstance().getTarget();
-        
-        
+        String uid = ctx.getTaskInstance().getTarget();
         SDK.getTaskAPI().completeTask(TaskId, uid);
     }
-    
-    
+
+
 }

@@ -17,7 +17,7 @@ public class htSecurityLabelThread implements Runnable {
         while (!isStop) {
             synchronized (htSecurityLabelThread.class) {
                 try {
-                    Thread.sleep(1500);
+                    Thread.sleep(1500L);
                     // 右上角添加条码
                     tjhtglUtil.addSecurityFlg(this.barCode, this.filePathNm);
                 } catch (Exception ex) {

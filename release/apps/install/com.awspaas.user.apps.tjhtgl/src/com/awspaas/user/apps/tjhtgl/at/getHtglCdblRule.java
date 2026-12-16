@@ -7,6 +7,7 @@ import com.actionsoft.sdk.local.SDK;
 import com.awspaas.user.apps.tjhtgl.Const.tjhtglConst;
 
 public class getHtglCdblRule extends AbstExpression {
+
     public String getDescription() {
         return "获取配置的合同办理归档字段是否必须录入控制规则";
     }
@@ -29,10 +30,8 @@ public class getHtglCdblRule extends AbstExpression {
         String strTaskId = getParameter(s, 2);
         String strRtn = "0";
         String strNodeDefId = SDK.getTaskAPI().getTaskInstance(strTaskId).getActivityDefId();
-        if (tjhtglConst.TJHT_YGLGY_NODES.indexOf(strNodeDefId) != -1) {
-            if ("1".equals(strQsfs)) {
-                strRtn = "1";
-            }
+        if (tjhtglConst.TJHT_YGLGY_NODES.indexOf(strNodeDefId) != -1 && "1".equals(strQsfs)) {
+            strRtn = "1";
         }
         if (tjhtglConst.TJHT_HTGD_JBR_NODES.indexOf(strNodeDefId) != -1) {
             strRtn = "1";

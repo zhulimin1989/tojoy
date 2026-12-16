@@ -1,4 +1,4 @@
-  package com.awspaas.user.apps.tjhtgl.event;
+package com.awspaas.user.apps.tjhtgl.event;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
@@ -23,26 +23,23 @@ public class htDqFormCompleteValidate extends InterruptListener implements Inter
     }
 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
-    
-
-      //获取bindId 
-    	 BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
+        //获取bindId
+        BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
         //使用事件上下文，直接判断 审核菜单是不是电签
         Boolean c1 = ctx.isChoiceActionMenu("电签");
-        
-         if(c1){
-        	//存档文件
-             String ARCHIVES_FILE = boHtzb.getString("ARCHIVES_FILE");
+        if (c1) {
+            //存档文件
+            String ARCHIVES_FILE = boHtzb.getString("ARCHIVES_FILE");
             //电签平台
-             String DQPT = boHtzb.getString("DQPT"); 
-             if(ARCHIVES_FILE.isEmpty()){
+            String DQPT = boHtzb.getString("DQPT");
+            if (ARCHIVES_FILE.isEmpty()) {
                 throw new BPMNError("电签合同请上传存档文件！");
-             }
-             if(DQPT.isEmpty()){
-                 throw new BPMNError("电签合同请填写电签平台！");
-              }
-         }
-      
+            }
+            if (DQPT.isEmpty()) {
+                throw new BPMNError("电签合同请填写电签平台！");
+            }
+        }
         return true;
     }
+
 }

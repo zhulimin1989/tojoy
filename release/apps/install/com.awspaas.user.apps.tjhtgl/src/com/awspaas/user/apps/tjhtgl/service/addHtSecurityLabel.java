@@ -8,6 +8,7 @@ import com.awspaas.user.apps.tjhtgl.Const.tjhtglConst;
 import com.awspaas.user.apps.tjhtgl.event.htSecurityLabelThread;
 
 public class addHtSecurityLabel extends ServiceDelegate {
+
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boHt = ctx.getBO("BO_EU_TJHTGLP_SPD");
@@ -20,25 +21,23 @@ public class addHtSecurityLabel extends ServiceDelegate {
         }
         String strFileId = boHt.getString("ORIG_FILE");
         String strId = boHt.getString("ID");
-
-        String strWfcSql = "select ID from WFC_FORMFILES WHERE BOID='" + strId + "' and BOFIELDNAME='ORIG_FILE'";
+        String strWfcSql = "SELECT ID FROM WFC_FORMFILES WHERE BOID='" + strId + "' AND BOFIELDNAME='ORIG_FILE'";
         String strWfcFileId = DBSql.getString(strWfcSql);
-        if(strWfcFileId.length()<3){
-        	return true;
+        if (strWfcFileId.length() < 3) {
+            return true;
         }
         String strFilePath = tjhtglConst.TJHT_FILE_PATH + "/" + strWfcFileId.substring(strWfcFileId.length() - 3) + "/"
                 + strWfcFileId + "/ILE/ORIG_FILE/" + strFileId;
         String strClPath = strFilePath.replaceAll("/", "\\\\");
-
         // 自定义电子合同添加防伪条码线程
         htSecurityLabelThread runnable = new htSecurityLabelThread(strClPath, strDjbh);
         Thread thread = new Thread(runnable, "电子合同添加防伪条码子线程");
         thread.start();
         // 睡9秒
-        Thread.sleep(5000);
+        Thread.sleep(5000L);
         // 停止线程
         runnable.stopThread(true);
-
         return true;
     }
+
 }

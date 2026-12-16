@@ -5,6 +5,7 @@ import com.actionsoft.bpms.commons.at.ExpressionContext;
 import com.actionsoft.exception.AWSExpressionException;
 
 public class getRLJT extends AbstExpression {
+
     public String getDescription() {
         return "根据部门id全路径获取所属集团";
     }
@@ -23,10 +24,11 @@ public class getRLJT extends AbstExpression {
 
     @Override
     public String execute(String s) throws AWSExpressionException {
-        String deptId = getParameter(s, 1);//bindid
-    	String[] arrDep = deptId.split("/");
-		String strJtId = arrDep[0]; // 集团
-        
+        //bindid
+        String deptId = getParameter(s, 1);
+        String[] arrDep = deptId.split("/");
+        // 集团
+        String strJtId = arrDep[0];
         return strJtId;
     }
 }

@@ -6,17 +6,18 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
 import com.actionsoft.sdk.local.SDK;
 
 public class ztActivAfLvForDgz extends ExecuteListener implements ExecuteListenerInterface {
-    @Override
+
+    public ztActivAfLvForDgz() {
+    }
+
     public String getDescription() {
         return "添加防伪标识后，更新单据状态为待盖章";
     }
 
-    @Override
     public String getProvider() {
         return "张志东";
     }
 
-    @Override
     public String getVersion() {
         return "1.0";
     }
