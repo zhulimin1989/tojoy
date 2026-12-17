@@ -353,7 +353,7 @@ public class BpmSyncApiDeclare {
                 String strDeptSql = "SELECT d.ID,d.DEPARTMENTNO FROM ORGUSER u left join orgdepartment d on d.id=u.departmentid WHERE u.USERID='" + jbr+ "'";
                 RowMap zzdeptMap = DBSql.getMap(strDeptSql, new Object[]{});
                 if(zzdeptMap!=null && zzdeptMap.size()>0){
-                    strDeptId = zzdeptMap.getString("DEPARTMENTID");
+                    strDeptId = zzdeptMap.getString("ID");
                     zzdeptno=zzdeptMap.getString("DEPARTMENTNO");
                     strPathName= SDK.getRuleAPI()
                             .executeAtScript("@departmentPathName(org," + strDeptId + ")");
