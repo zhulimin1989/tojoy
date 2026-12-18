@@ -50,7 +50,7 @@ import java.util.Map;
  * 逐条提交，部分失败返回 code=206。主表不必落 BATCH_ID。
  */
 @Controller(type = HandlerType.OPENAPI, apiName = "SyncContractToBpmApi",
-        desc = "老板对接系统(LBDJ)合同同步到BPM合同台账，支持单条/批量、新建/变更/终止")
+        desc = "老板对接系统(LBDJ)合同同步到BPM合同台账，支持单条/批量、新建单据/终止合同")
 public class SyncContractToBpmApi {
 
     /**
@@ -855,8 +855,8 @@ public class SyncContractToBpmApi {
         if (qsfList == null) {
             return "";
         }
-        for (int i = 0; i < qsfList.size(); i++) {
-            String nm = nvl(qsfList.get(i).getString("CUST_NM")).trim();
+        for (BO bo : qsfList) {
+            String nm = nvl(bo.getString("CUST_NM")).trim();
             if (StringUtils.isEmpty(nm)) {
                 continue;
             }
@@ -887,8 +887,8 @@ public class SyncContractToBpmApi {
         if (rows == null) {
             return "";
         }
-        for (int i = 0; i < rows.size(); i++) {
-            String nm = nvl(rows.get(i).getString("CUST_NM")).trim();
+        for (RowMap row : rows) {
+            String nm = nvl(row.getString("CUST_NM")).trim();
             if (StringUtils.isEmpty(nm)) {
                 continue;
             }
@@ -1747,12 +1747,10 @@ public class SyncContractToBpmApi {
                     public int read() throws IOException {
                         return in.read();
                     }
-
                     @Override
                     public int read(byte @NonNull [] b, int off, int len) throws IOException {
                         return in.read(b, off, len);
                     }
-
                     @Override
                     public void close() throws IOException {
                         try {
