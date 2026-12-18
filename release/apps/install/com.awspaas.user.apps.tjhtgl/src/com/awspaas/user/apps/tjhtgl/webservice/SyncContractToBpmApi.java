@@ -6,6 +6,8 @@ import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.TaskInstance;
 import com.actionsoft.bpms.commons.database.RowMap;
+import com.actionsoft.bpms.org.model.CompanyModel;
+import com.actionsoft.bpms.org.model.DepartmentModel;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.server.bind.annotation.Controller;
 import com.actionsoft.bpms.server.bind.annotation.HandlerType;
@@ -17,6 +19,7 @@ import com.actionsoft.sdk.local.SDK;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import org.apache.commons.lang3.StringUtils;
+import org.checkerframework.checker.nullness.qual.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,6 +27,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
@@ -40,51 +44,168 @@ import java.util.Map;
  * 老板对接(LBDJ)合同同步到 BPM：历史与实时共用一个 OpenAPI。
  * 新建/变更：每条独立建合同审批 v3.0 实例，填单后跳到结束事件，台账写成审批完成。
  * 合同状态只写 APPLY_TYPE（0新建/1变更合同/2终止/3变更单据），不用 CON_ST 区分。
- * SQLX 一律「新建」。终止：不新开流程，按 src_parent_id 把原单 APPLY_TYPE 改为 2。
- * 幂等键 SRC_ID；逐条提交，部分失败返回 code=206。主表不必落 BATCH_ID。
+ * SQLX 一律「新建」。不依赖 src_parent_id（对方可能不传）。
+ * 同一合同历次事件 src_id 不同、合同号也可能不同：先按 src_id 幂等；
+ * apply_type=0/1/3 且 src_id 未落库则新开流程；apply_type=2 按合同号定位已有台账，原地改 APPLY_TYPE=2。
+ * 逐条提交，部分失败返回 code=206。主表不必落 BATCH_ID。
  */
 @Controller(type = HandlerType.OPENAPI, apiName = "SyncContractToBpmApi",
         desc = "老板对接系统(LBDJ)合同同步到BPM合同台账，支持单条/批量、新建/变更/终止")
 public class SyncContractToBpmApi {
 
-    private static final String PARTNER_ACCESS_KEY_LBDJ = "LTGJ";
+    /**
+     * OpenAPI 调用方 access_key，须与连接中心发布的合作伙伴一致（当前为老板对接 LBDJ）。
+     */
+    private static final String PARTNER_ACCESS_KEY_LBDJ = "LBDJ";
+    /**
+     * OpenAPI 验签密钥，与连接中心该合作伙伴的 secret 一致。
+     */
     private static final String PARTNER_SECRET = "xR07DhKH9sP2k7aGz8mQ5wE1rT6yU";
-
+    /**
+     * 合同审批 v3.0 流程定义 ID。
+     */
     private static final String PROCESS_DEF_ID = "obj_ef8381b637db415cad05b08175cf0b92";
+    /**
+     * 合同审批 v3.0 结束事件定义 ID，同步完成后跳转到此节点。
+     */
     private static final String END_EVENT_DEF_ID = "obj_63cb80eaf2904a58b101d8b5ce6ca3e6";
-    // 合同业务主表
+    /**
+     * 合同业务主表 BO 表名。
+     */
     private static final String BO_CONTRACT_P = "BO_EU_TJHTGLP_SPD";
-    // 合同业务履约方子表
+    /**
+     * 合同履约方子表 BO 表名。
+     */
     private static final String BO_CONTRACT_LY_S = "BO_EU_TJHTGLS_QSF";
+    /**
+     * 合同业务主表 BO 模型定义 ID，写表单 DC 附件时使用。
+     */
     private static final String CONTRACT_BO_P_DEF_ID = "0d354166-a43d-46c8-821b-33565e720dc5";
+    /**
+     * 合同管理应用 ID。
+     */
     private static final String APP_ID = "com.awspaas.user.apps.tjhtgl";
-
+    /**
+     * 默认经办人账号：对方未传 operator 时使用。
+     */
     private static final String DEFAULT_JBR = "contractor";
+    /**
+     * 默认业务线名称：对方未传 ywx 时使用。
+     */
     private static final String DEFAULT_YWX = "老板对接";
+    /**
+     * 默认业务单位全称（企座）。
+     */
     private static final String DEFAULT_REV_COMP = "北京企座数字科技集团有限公司";
+    /**
+     * 默认业务单位统一社会信用代码。
+     */
     private static final String DEFAULT_REV_COMP_PK = "91110105335497258Y";
+    /**
+     * 默认业务单位简称。
+     */
     private static final String DEFAULT_REV_COMP_JC = "数字科技";
+    /**
+     * 默认业务单位简称 ID。
+     */
     private static final String DEFAULT_REV_COMP_JCID = "SZKJ";
+    /**
+     * 默认业务分类。
+     */
     private static final String DEFAULT_CON_TYPE = "收款业务-数科收入（标准化）";
+    /**
+     * 台账来源系统标识，写入 SYSTEM，并作为 SRC_ID 幂等查询条件。
+     */
     private static final String DEFAULT_SYSTEM = "LBDJ";
-    private static final String DEFAULT_DEPT_NO_4A = "2405186959980042148";
-    private static final String DEFAULT_DEPT_NAME = "老板对接事业部";
-    private static final int FILE_NAME_MAX = 120;
+    /**
+     * 老板对接事业部在 ORGDEPARTMENT 中的主键。
+     * 经办部门路径、归属单位、所属集团都按该 ID 用 ORGAPI 解析，不写死部门名称。
+     */
+    private static final String DEFAULT_DEPT_ID = "df51a5cd-80de-43ef-a409-6e0e0db82b32";
+    /**
+     * 主表多附件文件名拼接分隔符。
+     */
+    private static final String FILE_NAME_SEPARATOR = "@@@@";
+    /**
+     * 主表 ORIG_FILE（合同文本）列最大字符数，对应 NVARCHAR2(256)。
+     */
+    private static final int FILE_LEN_ORIG = 256;
+    /**
+     * 主表 ARCHIVES_FILE（存档文件）列最大字符数，对应 NVARCHAR2(256)。
+     */
+    private static final int FILE_LEN_ARCHIVES = 256;
+    /**
+     * 主表 DJ_FILE（合同附件）列最大字符数，对应 NVARCHAR2(1000)。
+     */
+    private static final int FILE_LEN_DJ = 1000;
+    /**
+     * 主表 QZSPFJ（前置审批附件）列最大字符数，对应 NVARCHAR2(3000)。
+     */
+    private static final int FILE_LEN_QZSPFJ = 3000;
+    /**
+     * 主表 OTH_FILE（其他附件）列最大字符数，对应 NVARCHAR2(4000)。
+     */
+    private static final int FILE_LEN_OTH = 4000;
+    /**
+     * 单个附件允许的最大字节数：80MB，超出则拒绝。
+     */
     private static final int FILE_MAX_BYTES = 80 * 1024 * 1024;
-    // 超过 20MB 的附件改走 HTTP Range 分片下载，每片 8MB，单片失败最多重试 3 次
+    /**
+     * 请求 JSON 中合同文本/待签署文件字段的别名，写入 ORIG_FILE。
+     */
+    private static final String[] FILE_KEYS_ORIG = {
+            "orig_files", "origFiles", "orig_file", "合同文本", "待签署文件"};
+    /**
+     * 请求 JSON 中存档/已签署文件字段的别名，写入 ARCHIVES_FILE。
+     */
+    private static final String[] FILE_KEYS_ARCHIVES = {
+            "archives_files", "archivesFiles", "archives_file", "存档文件", "已签署文件"};
+    /**
+     * 请求 JSON 中前置审批附件字段的别名，写入 QZSPFJ。
+     */
+    private static final String[] FILE_KEYS_QZSPFJ = {
+            "qzsp_files", "qzspFiles", "qzspfj", "前置审批附件"};
+    /**
+     * 请求 JSON 中合同附件字段的别名，写入 DJ_FILE。
+     */
+    private static final String[] FILE_KEYS_DJ = {
+            "dj_files", "djFiles", "dj_file", "attachments", "合同附件", "附件"};
+    /**
+     * 请求 JSON 中其他附件字段的别名，写入 OTH_FILE。
+     */
+    private static final String[] FILE_KEYS_OTH = {
+            "oth_files", "othFiles", "oth_file"};
+    /**
+     * 附件超过该大小（20MB）改走 HTTP Range 分片下载。
+     */
     private static final long FILE_RANGE_THRESHOLD_BYTES = 20L * 1024 * 1024;
+    /**
+     * HTTP Range 分片大小：每片 8MB。
+     */
     private static final int FILE_RANGE_CHUNK_BYTES = 8 * 1024 * 1024;
+    /**
+     * 单个分片下载失败后的最大重试次数。
+     */
     private static final int FILE_RANGE_MAX_RETRY = 3;
+    /**
+     * 单次批量请求允许的最大合同条数。
+     */
+    private static final int MAX_BATCH_SIZE = 50;
+    /**
+     * 单次请求体最大 UTF-8 字节数：200MB。
+     */
+    private static final long MAX_REQUEST_BYTES = 200L * 1024 * 1024;
 
-    private static final Logger logger = LoggerFactory.getLogger(SyncContractToBpmApi.class);
+    private static final Logger log = LoggerFactory.getLogger(SyncContractToBpmApi.class);
 
     /**
      * 对外唯一入口：历史补数与实时增量都走这一条 OpenAPI。
      * 主要逻辑：
-     * 1. 校验 access_key / 签名；
-     * 2. 解析 data（单条对象、contracts/list 数组、或带 batchId 的包装对象）；
-     * 3. 逐条调用 {@link #syncOne}，单条失败不影响其他条（不整批事务）；
-     * 4. 按成功/失败条数返回 200 / 206 / -1，并把对方 batchId 原样回写。
+     * 1. 校验请求体大小、access_key / 签名；
+     * 2. 解析 data（单条对象、contracts/list 数组、或带 batchId 的包装对象），单次只解析一次并复用；
+     * 3. 校验单批条数不超过 MAX_BATCH_SIZE；
+     * 4. 逐条调用 {@link #syncOne}，单条失败不影响其他条（不整批事务）；
+     * 5. 按成功/失败条数及附件失败情况返回 200 / 206 / -1，并把对方 batchId 原样回写。
      *
      * @param data      合同 JSON：一条对象，或 {batchId, contracts:[...]}
      * @param accessKey 调用方标识，须为 LBDJ
@@ -92,7 +213,7 @@ public class SyncContractToBpmApi {
      * @param sig       签名
      * @param sigMethod 签名算法
      * @param format    返回格式
-     * @return JSON 字符串，含 code、message、batchId、total、successCount、failCount、data
+     * @return JSON 字符串，含 code、message、batchId、total、successCount、failCount、attachFailCount、data
      */
     @Mapping(value = "SyncContractToBpmApi.syncContract")
     public String syncContract(@Param(value = "data", required = true) String data,
@@ -102,8 +223,12 @@ public class SyncContractToBpmApi {
                                @Param(value = "sig_method", required = true) String sigMethod,
                                @Param(value = "format", required = true) String format) {
         try {
-            logger.info("SyncContractToBpmApi.syncContract 收到请求, dataLen={}",
-                    data == null ? 0 : data.length());
+            log.info("SyncContractToBpmApi.syncContract 收到请求, dataLen={}", data == null ? 0 : data.length());
+            long requestBytes = data == null ? 0L : utf8Length(data);
+            if (requestBytes > MAX_REQUEST_BYTES) {
+                log.warn("SyncContractToBpmApi.syncContract 请求体过大 bytes={} limit={}", requestBytes, MAX_REQUEST_BYTES);
+                return error("请求体超过" + (MAX_REQUEST_BYTES / 1024 / 1024) + "MB限制：" + requestBytes + "字节");
+            }
             Map<String, Object> args = new HashMap<String, Object>(7);
             args.put("accessKey", accessKey);
             args.put("timestamp", timestamp);
@@ -116,46 +241,62 @@ public class SyncContractToBpmApi {
                 return error("签名校验失败");
             }
             String batchId = "";
-            JSONArray contracts;
             Object parsed = JSONObject.parse(data);
-            if (parsed instanceof JSONArray) {
-                contracts = (JSONArray) parsed;
-            } else if (parsed instanceof JSONObject) {
+            if (parsed instanceof JSONObject) {
                 JSONObject root = (JSONObject) parsed;
                 batchId = first(root, "batchId", "batch_id", "batchNo");
-                contracts = extractContracts(data);
-            } else {
-                contracts = new JSONArray();
             }
+            // 直接复用已解析的 JSON 对象，避免 extractContracts 重新 parse 大报文
+            JSONArray contracts = extractContracts(parsed);
             if (contracts.isEmpty()) {
                 return error("data 中没有合同：请传对象，或 contracts/list 数组");
             }
-            List<Map<String, Object>> results = new ArrayList<Map<String, Object>>();
+            if (contracts.size() > MAX_BATCH_SIZE) {
+                log.warn("SyncContractToBpmApi.syncContract 单批条数超限 size={} limit={}",
+                        contracts.size(), MAX_BATCH_SIZE);
+                return error("单批合同数量不能超过" + MAX_BATCH_SIZE + "条，本次共"
+                        + contracts.size() + "条");
+            }
+            List<Map<String, Object>> results = new ArrayList<>();
             int successCount = 0;
             int failCount = 0;
+            int attachFailCount = 0;
             for (int i = 0; i < contracts.size(); i++) {
-                JSONObject one = contracts.getJSONObject(i);
                 Map<String, Object> item;
+                JSONObject one = null;
                 try {
+                    // 取元素和类型判断也放在单条 try 内，避免 null/字符串等异常元素拖垮整批
+                    Object element = contracts.get(i);
+                    if (!(element instanceof JSONObject)) {
+                        throw new Exception("第" + (i + 1) + "条数据不是JSON对象");
+                    }
+                    one = (JSONObject) element;
                     item = syncOne(one, i);
                 } catch (Exception ex) {
-                    logger.error("SyncContractToBpmApi 第{}条失败", i, ex);
-                    item = failItem(i,
-                            first(one, "src_id", "srcId", "SRC_ID"),
-                            first(one, "src_parent_id", "srcParentId", "SRC_PARENT_ID"),
-                            first(one, "ma_con_no", "conNo", "合同号", "合同编号"),
-                            ex.getMessage());
+                    log.error("SyncContractToBpmApi 第{}条失败", i, ex);
+                    if (one != null) {
+                        item = failItem(i,
+                                first(one, "src_id", "srcId", "SRC_ID"),
+                                first(one, "src_parent_id", "srcParentId", "SRC_PARENT_ID"),
+                                first(one, "ma_con_no", "conNo", "合同号", "合同编号"),
+                                ex.getMessage());
+                    } else {
+                        item = failItem(i, "", "", "", ex.getMessage());
+                    }
                 }
                 results.add(item);
                 if (Boolean.TRUE.equals(item.get("success"))) {
                     successCount++;
+                    if (Boolean.FALSE.equals(item.get("attachOk"))) {
+                        attachFailCount++;
+                    }
                 } else {
                     failCount++;
                 }
             }
-            return batchResult(batchId, contracts.size(), successCount, failCount, results);
+            return batchResult(batchId, contracts.size(), successCount, failCount, attachFailCount, results);
         } catch (Exception e) {
-            logger.error("SyncContractToBpmApi.syncContract 异常", e);
+            log.error("SyncContractToBpmApi.syncContract 异常", e);
             return error("系统异常：" + e.getMessage());
         }
     }
@@ -163,12 +304,12 @@ public class SyncContractToBpmApi {
     /**
      * 处理一条合同。
      * 主要逻辑：
-     * 1. 校验 src_id、合同号；规范化申请类型；
-     * 2. apply_type=2 终止：不建流程，转 {@link #terminateInPlace}；
-     * 3. 按 SRC_ID 查已有台账，命中则幂等返回；
-     * 4. 变更(1/3)必须带 src_parent_id，且原合同已存在，新开一条流程并回写 OLDBINDID；
+     * 1. 校验 src_id、合同号；规范化申请类型；src_parent_id 可空，不参与是否终止/新建的判断；
+     * 2. apply_type=2 终止：不建流程，按合同号（及可选 src_id）找已有台账改 APPLY_TYPE=2；
+     * 3. 按 SRC_ID 查已有台账，命中则视为同一事件重推，校验流程是否结束并补附件，不因本次 apply_type 另开单；
+     * 4. apply_type=0/1/3 且 src_id 未落库：一律新开流程。变更时若能按合同号或可选 src_parent_id 找到未终止原单，只回写 OLDBINDID，找不到也照样建单；
      * 5. 校验每个签署方 CUST_NM 非空；填主表/履约方默认值（经办人 contractor、业务线老板对接、电签、企座全称、READ_LABEL=1、SFBQ=F 等）；
-     * 6. 创建合同审批 v3.0、启动、落 BO、传附件、跳到结束事件；
+     * 6. 创建合同审批 v3.0、启动、落 BO、传附件、跳到结束事件；跳转后必须 isEndById=true，否则按失败回滚，不当作成功；
      * 7. 跳转后回写审批完成、APPLY_TYPE、SQLX=新建及 SRC_ID；失败则回滚本条；唯一冲突视为并发重复。
      *
      * @param src   一条合同 JSON
@@ -184,29 +325,29 @@ public class SyncContractToBpmApi {
         String sqlx = "新建";
 
         if ("2".equals(applyType)) {
-            if (StringUtils.isEmpty(srcParentId)) {
-                throw new Exception("终止合同必须传 src_parent_id，指向原合同 SRC_ID");
-            }
-            return terminateInPlace(src, index, srcId, srcParentId, maConNo);
+            return terminateInPlace(index, srcId, srcParentId, maConNo);
         }
 
         RowMap existed = findBySrcId(srcId);
         if (existed != null) {
-            Map<String, Object> ok = successItem(index, srcId, nvl(existed.getString("SRC_PARENT_ID")),
-                    existed.getString("MA_CON_NO"), existed.getString("BINDID"),
-                    existed.getString("SPDH"), nvl(existed.getString("APPLY_TYPE")), true);
-            ok.put("message", "已存在，幂等返回");
-            return ok;
+            return handleExisting(existed, src, index, srcId, maConNo, applyType);
         }
 
+        // 变更不强制 src_parent_id：同一合同可能换合同号、换 src_id。能按合同号找到未终止原单则回写 OLDBINDID
         RowMap parent = null;
         if ("1".equals(applyType) || "3".equals(applyType)) {
-            if (StringUtils.isEmpty(srcParentId)) {
-                throw new Exception("变更合同必须传 src_parent_id，指向原合同 SRC_ID");
-            }
-            parent = findBySrcId(srcParentId);
-            if (parent == null) {
-                throw new Exception("变更原合同不存在 SRC_ID=" + srcParentId);
+            parent = findRelatedForChange(srcParentId, maConNo);
+            if (parent != null) {
+                if ("2".equals(nvl(parent.getString("APPLY_TYPE")))) {
+                    throw new Exception("该合同号对应原合同已终止，不能再次发起变更 合同号=" + maConNo);
+                }
+                if (!"审批完成".equals(nvl(parent.getString("APV_ST")))) {
+                    throw new Exception("该合同号对应原合同审批状态不是【审批完成】（当前="
+                            + nvl(parent.getString("APV_ST")) + "），不能发起变更 合同号=" + maConNo);
+                }
+                if (StringUtils.isEmpty(srcParentId)) {
+                    srcParentId = nvl(parent.getString("SRC_ID"));
+                }
             }
         }
 
@@ -220,12 +361,10 @@ public class SyncContractToBpmApi {
         if (jbrMap == null || jbrMap.isEmpty()) {
             throw new Exception("经办人【" + jbr + "】不存在");
         }
-        String createUserDeptId = resolveDeptId(first(src, "operator_dept", "initiator_dept", "经办部门"),
-                jbrMap.getString("DEPARTMENTID"));
-        String deptPathName = SDK.getRuleAPI().executeAtScript(
-                "@departmentPathName(org," + createUserDeptId + ")");
-        String deptPathId = SDK.getRuleAPI().executeAtScript(
-                "@departmentPathId(org," + createUserDeptId + ")");
+        DepartmentModel lbdjDept = loadLbdjDepartment();
+        String deptPathId = orgPathId(lbdjDept);
+        String deptPathName = orgPathName(lbdjDept);
+        String ownership = orgCompanyId(lbdjDept);
 
         String ywx = first(src, "ywx", "业务线");
         if (StringUtils.isEmpty(ywx)) {
@@ -247,7 +386,7 @@ public class SyncContractToBpmApi {
             ssjt = nvl(ywxMap.getString("SSJT"));
             ssjtid = nvl(ywxMap.getString("SSJTID"));
         } else {
-            logger.warn("业务线字典无【{}】，仍按该名称回填，所属集团留空", ywx);
+            log.warn("业务线字典无【{}】，仍按该名称回填，所属集团留空", ywx);
         }
 
         String conNm = first(src, "con_nm", "conNm", "合同名称");
@@ -300,12 +439,7 @@ public class SyncContractToBpmApi {
         } else if ("是".equals(jsSt)) {
             jsSt = "1";
         }
-        String htqsfh = first(src, "htqsfh", "签署方式");
-        if (StringUtils.isEmpty(htqsfh) || "电签".equals(htqsfh)) {
-            htqsfh = "1";
-        } else if ("线下".equals(htqsfh)) {
-            htqsfh = "0";
-        }
+        String htqsfh = normalizeHtqsfh(first(src, "htqsfh", "签署方式"));
 
         BO boP = new BO();
         boP.set("OPERATOR", jbr);
@@ -313,6 +447,11 @@ public class SyncContractToBpmApi {
         boP.set("BMPATH", deptPathName);
         boP.set("RESP_DEPT", deptPathId);
         boP.set("YWX", ywx);
+        // 所属集团写数科集团组织主键，不用业务线字典里的名称
+        if (StringUtils.isNotEmpty(ownership)) {
+            ssjt = ownership;
+            ssjtid = ownership;
+        }
         boP.set("SSJT", ssjt);
         boP.set("SSJTID", ssjtid);
         boP.set("REV_COMP", DEFAULT_REV_COMP);
@@ -326,7 +465,7 @@ public class SyncContractToBpmApi {
         boP.set("CON_NM", conNm);
         boP.set("CON_TYPE_NM", conType);
         boP.set("CON_CATEGORY", "1");
-        boP.set("SFQZSP", sfqzsp);
+        boP.set("SFQZSP", "0");
         boP.set("KEY_CLAUSES", keyClauses);
         boP.set("FILING_LOCALE", filingLocale);
         boP.set("HTQSFH", htqsfh);
@@ -343,10 +482,7 @@ public class SyncContractToBpmApi {
         boP.set("APV_ST", "审批完成");
         // CON_ST 仅作表单默认（有效），业务状态以 APPLY_TYPE 为准
         boP.set("CON_ST", "有效");
-        boP.set("PRJ_NM_LVL1", first(src, "prj_nm_lvl1", "prjNmLvl1", "项目名称（一级）", "项目名称(一级)"));
-        boP.set("PRJ_NM_LVL2", first(src, "prj_nm_lvl2", "prjNmLvl2", "项目名称（二级）", "项目名称(二级)"));
-        boP.set("PRJ_NM_LVL3", first(src, "prj_nm_lvl3", "prjNmLvl3", "项目名称（三级）", "项目名称(三级)"));
-        boP.set("PRJ_CODE", first(src, "prj_code", "prjCode", "项目编号"));
+        fillProjectFields(boP, src);
         String conAmt = first(src, "con_amt", "conAmt", "合同金额");
         if (StringUtils.isNotEmpty(conAmt)) {
             boP.set("CON_AMT", conAmt);
@@ -364,7 +500,6 @@ public class SyncContractToBpmApi {
             boP.set("EXP_DT", expDt);
         }
         boP.set("DJCJRQ", new Date());
-        String ownership = firstPathId(deptPathId);
         if (StringUtils.isNotEmpty(ownership)) {
             boP.set("OWNERSHIP", ownership);
         }
@@ -381,8 +516,7 @@ public class SyncContractToBpmApi {
             firstParty.put("role", "收款方");
             signers.add(firstParty);
         }
-        StringBuilder pty = new StringBuilder();
-        List<BO> qsfList = new ArrayList<BO>();
+        List<BO> qsfList = new ArrayList<>();
         for (int i = 0; i < signers.size(); i++) {
             JSONObject s = signers.getJSONObject(i);
             BO qsf = new BO();
@@ -412,114 +546,266 @@ public class SyncContractToBpmApi {
                 qsf.set("DKM", dkm);
             }
             qsfList.add(qsf);
-            if (StringUtils.isNotEmpty(custNm)) {
-                if (pty.length() > 0) {
-                    pty.append("|");
-                }
-                pty.append(custNm);
-            }
         }
-        boP.set("CON_PTY", pty.toString());
+        // 主表签署方 CON_PTY = 子表 CUST_NM 用 | 拼接，与表单 !@sqlSet(...,|) 一致
+        boP.set("CON_PTY", joinCustNm(qsfList));
 
-        String spdh = SDK.getRuleAPI().executeAtScript(
-                "@getyyyymmdd()@sequence(@year@month@date(),5,0,1)");
+        String spdh = nextSpdh();
         boP.set("SPDH", spdh);
 
         UserContext uc = UserContext.fromUID(jbr);
         String title = "【合同审批】" + conNm + " " + maConNo;
-        ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
-                PROCESS_DEF_ID, jbr, title);
-        String bindId = processInstance.getId();
-        TaskInstance taskInst;
-        boolean attachOk = true;
+        String bindId = null;
+        boolean mainBoCreated = false;
+        boolean childBoCreated = false;
+        List<DCContext> uploadedDcs = new ArrayList<>();
+        boolean attachOk;
+        int attachDeclared;
+        int attachSuccess;
+        int attachFail;
         try {
-            taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
+            // 流程创建也纳入统一 try，创建失败或后续步骤失败都走同一套回滚与错误处理
+            ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
+                    PROCESS_DEF_ID, jbr, title);
+            if (processInstance == null || StringUtils.isEmpty(processInstance.getId())) {
+                throw new Exception("创建合同审批流程实例失败：返回流程实例为空");
+            }
+            bindId = processInstance.getId();
+            List<TaskInstance> activeTasks = SDK.getProcessAPI().start(processInstance).fetchActiveTasks();
+            if (activeTasks == null || activeTasks.isEmpty() || activeTasks.get(0) == null
+                    || StringUtils.isEmpty(activeTasks.get(0).getId())) {
+                throw new Exception("启动合同审批流程后没有活动任务，无法继续提交 BINDID=" + bindId);
+            }
+            TaskInstance taskInst = activeTasks.get(0);
             SDK.getProcessAPI().setTrash(processInstance.getId(), false);
             SDK.getTaskAPI().setTrash(taskInst.getId(), false);
             SDK.getBOAPI().create(BO_CONTRACT_P, boP, processInstance, uc);
+            mainBoCreated = true;
             if (!qsfList.isEmpty()) {
                 SDK.getBOAPI().create(BO_CONTRACT_LY_S, qsfList, processInstance, uc);
+                childBoCreated = true;
             }
-            attachOk = uploadAllFiles(src, processInstance, taskInst, boP, jbr);
+            refreshConPty(bindId, joinCustNm(qsfList));
+            UploadOutcome uploadOutcome = uploadAllFiles(src, processInstance, taskInst, boP, jbr, uploadedDcs);
+            attachOk = uploadOutcome.attachOk;
+            attachDeclared = uploadOutcome.declaredCount;
+            attachSuccess = uploadOutcome.successCount;
+            attachFail = uploadOutcome.failCount;
             SDK.getTaskAPI().commitComment(taskInst.getId(), jbr, "提交", "LBDJ同步自动结束", true);
             SDK.getTaskAPI().jumpActivity(taskInst.getId(), jbr, END_EVENT_DEF_ID);
-            restoreAfterJump(bindId, srcId, srcParentId, maConNo, applyType, spdh);
+            restoreAfterJump(bindId, srcId, srcParentId, maConNo, applyType, spdh, htqsfh);
+            // 未落到 end 不能当成功：否则对方会按成功处理，重推又被 handleExisting 判失败
+            if (!SDK.getProcessAPI().isEndById(bindId)) {
+                throw new Exception("流程未落到end（BINDID=" + bindId + "），请检查结束事件跳转");
+            }
         } catch (Exception ex) {
-            rollbackCreated(bindId, jbr);
+            List<String> rollbackErrors = rollbackCreated(bindId, jbr, uploadedDcs,
+                    mainBoCreated, childBoCreated);
             if (isUniqueConflict(ex)) {
                 RowMap raced = findBySrcId(srcId);
                 if (raced != null) {
-                    Map<String, Object> ok = successItem(index, srcId, srcParentId,
-                            raced.getString("MA_CON_NO"), raced.getString("BINDID"),
-                            raced.getString("SPDH"), applyType, true);
-                    ok.put("message", "并发重复，幂等返回");
-                    return ok;
+                    Map<String, Object> existing = handleExisting(raced, src, index, srcId, maConNo, applyType);
+                    if (!rollbackErrors.isEmpty()) {
+                        log.error("并发重复处理时本次回滚失败 srcId={} bindId={} errors={}",
+                                srcId, bindId, rollbackErrors);
+                        existing.put("message", nvl((String) existing.get("message"))
+                                + "；本次并发流程回滚异常：" + joinMessages(rollbackErrors));
+                    }
+                    return existing;
                 }
+            }
+            if (!rollbackErrors.isEmpty()) {
+                log.error("SyncContractToBpmApi 回滚未完成 srcId={} bindId={} errors={}",
+                        srcId, bindId, rollbackErrors, ex);
+                throw new Exception(nvl(ex.getMessage()) + "；回滚未完成（bindId=" + nvl(bindId)
+                        + "）：" + joinMessages(rollbackErrors), ex);
             }
             throw ex;
         }
         Map<String, Object> ok = successItem(index, srcId, srcParentId, maConNo, bindId, spdh, applyType, attachOk);
         if (!attachOk) {
-            ok.put("message", "台账已落库，部分附件失败");
-        }
-        if (!SDK.getProcessAPI().isEndById(bindId)) {
-            ok.put("message", nvl((String) ok.get("message")) + "；流程未落到end，请检查结束事件跳转");
+            ok.put("message", "台账已落库，附件失败" + attachFail + "个（共声明" + attachDeclared
+                    + "个，成功" + attachSuccess + "个）");
         }
         return ok;
     }
 
     /**
-     * 终止合同：对方会另给一个新 src_id，并用 src_parent_id 指向原合同。
+     * 幂等命中已存在的 LBDJ 台账时，校验该单是否真正处理完整，并尽量修复可修复项。
      * 主要逻辑：
-     * 1. 不创建新流程、不插新主表行；
-     * 2. 用 src_parent_id（找不到再试本条 src_id）定位原合同；
-     * 3. 原单 APPLY_TYPE 已是 2 则幂等成功；否则只把原单 APPLY_TYPE 改为 2（不改 CON_ST）；
-     * 4. 终止事件自己的 src_id 不覆盖原单 SRC_ID；SQLX 保持「新建」。
+     * 1. BINDID 为空、流程实例不存在或流程未结束：直接返回单条失败并说明原因，不当作成功；
+     * 2. 流程已结束但 APV_ST 不是「审批完成」：按同步口径修复审批状态及关键字段；
+     * 3. 校验履约方子表至少存在一条记录，缺失说明可能为回滚残留，返回失败要求人工核查；
+     * 4. 按本次请求声明的附件核对主表附件字段：已存在的不重复上传，缺失的补传；补传后仍失败则 attachOk=false；
+     * 5. 仅当流程结束、APV_ST 已为审批完成且附件完整时，才返回 attachOk=true。
      *
-     * @param src         本条请求（预留，当前不落附件）
-     * @param index       批次下标
-     * @param srcId       终止事件的新主键，仅回写给对方
-     * @param srcParentId 原合同 SRC_ID
-     * @param maConNo     合同号，仅用于报错信息
-     * @return 本条结果，bindId/spdh 取原合同
+     * @param existed   已存在台账记录
+     * @param src       本次请求的合同 JSON，用于核对和补传附件
+     * @param index     批次下标
+     * @param srcId     对方主键
+     * @param maConNo   本次请求合同号
+     * @param applyType 本次规范后的申请类型
+     * @return 本条校验/修复后的结果明细
      */
-    private Map<String, Object> terminateInPlace(JSONObject src, int index, String srcId,
-                                                 String srcParentId, String maConNo) throws Exception {
-        RowMap already = findBySrcId(srcId);
-        if (already != null && "2".equals(nvl(already.getString("APPLY_TYPE")))) {
-            Map<String, Object> ok = successItem(index, srcId, nvl(already.getString("SRC_PARENT_ID")),
-                    already.getString("MA_CON_NO"), already.getString("BINDID"),
-                    already.getString("SPDH"), "2", true);
-            ok.put("message", "已终止，幂等返回");
-            return ok;
+    private Map<String, Object> handleExisting(RowMap existed, JSONObject src, int index,
+                                               String srcId, String maConNo, String applyType) throws Exception {
+        String bindId = nvl(existed.getString("BINDID"));
+        String storedParentId = nvl(existed.getString("SRC_PARENT_ID"));
+        String storedMaConNo = nvl(existed.getString("MA_CON_NO"));
+        if (StringUtils.isEmpty(storedMaConNo)) {
+            storedMaConNo = maConNo;
         }
-        RowMap target = null;
-        if (StringUtils.isNotEmpty(srcParentId)) {
-            target = findBySrcId(srcParentId);
-        }
-        if (target == null) {
-            target = findBySrcId(srcId);
-        }
-        if (target == null) {
-            throw new Exception("终止失败：找不到原合同 SRC_ID=" + nvl(srcParentId)
-                    + "（src_parent_id）/ " + srcId + "，合同号=" + maConNo);
-        }
-        String bindId = target.getString("BINDID");
+        String storedApplyType = nvl(existed.getString("APPLY_TYPE"));
+        String storedHtqsfh = normalizeHtqsfh(nvl(existed.getString("HTQSFH")));
+        String spdh = nvl(existed.getString("SPDH"));
+        String apvSt = nvl(existed.getString("APV_ST"));
         if (StringUtils.isEmpty(bindId)) {
-            throw new Exception("终止失败：原合同 BINDID 为空 SRC_ID=" + nvl(srcParentId));
+            throw new Exception("已存在台账但BINDID为空，无法确认流程和附件状态，请人工核查：SRC_ID=" + srcId);
         }
-        if ("2".equals(nvl(target.getString("APPLY_TYPE")))) {
-            Map<String, Object> ok = successItem(index, srcId, nvl(srcParentId),
-                    target.getString("MA_CON_NO"), bindId, target.getString("SPDH"), "2", true);
-            ok.put("message", "原合同已终止，幂等返回");
-            return ok;
+        boolean ended;
+        try {
+            ended = SDK.getProcessAPI().isEndById(bindId);
+        } catch (Exception e) {
+            throw new Exception("已存在台账但查询流程状态失败（BINDID=" + bindId + "）：" + e.getMessage(), e);
         }
-        DBSql.update("update " + BO_CONTRACT_P
-                + " set APPLY_TYPE='2', SQLX='新建'"
-                + " where BINDID='" + sql(bindId) + "'");
+        if (!ended) {
+            throw new Exception("已存在台账但流程未结束（APV_ST=" + apvSt + "，BINDID=" + bindId
+                    + "），请人工检查流程实例后重试");
+        }
+        StringBuilder repairMsg = new StringBuilder();
+        if (!"审批完成".equals(apvSt)) {
+            restoreAfterJump(bindId, srcId, storedParentId, storedMaConNo, storedApplyType, spdh,
+                    storedHtqsfh);
+            repairMsg.append("审批状态已由【").append(apvSt).append("】修复为【审批完成】");
+        }
+        int childCount = DBSql.getInt("select count(1) CNT from " + BO_CONTRACT_LY_S
+                + " where BINDID='" + sql(bindId) + "'", "CNT");
+        if (childCount <= 0) {
+            throw new Exception("已存在台账但履约方子表无数据（BINDID=" + bindId
+                    + "），疑似回滚残留，请人工核查");
+        }
+        BO boP;
+        try {
+            boP = SDK.getBOAPI().query(BO_CONTRACT_P).detailByBindId(bindId);
+        } catch (Exception e) {
+            throw new Exception("已存在台账但读取主表BO失败（BINDID=" + bindId + "）：" + e.getMessage(), e);
+        }
+        if (boP == null) {
+            throw new Exception("已存在台账但读取主表BO为空（BINDID=" + bindId + "）");
+        }
+        ProcessInstance processInstance;
+        try {
+            processInstance = SDK.getProcessAPI().getInstanceById(bindId);
+        } catch (Exception e) {
+            throw new Exception("已存在台账但读取流程实例失败（BINDID=" + bindId + "）：" + e.getMessage(), e);
+        }
+        if (processInstance == null) {
+            throw new Exception("已存在台账但流程实例不存在（BINDID=" + bindId + "），请人工核查残留数据");
+        }
+        String jbr = nvl(existed.getString("OPERATOR"));
+        if (StringUtils.isEmpty(jbr)) {
+            jbr = first(src, "operator", "jbr", "经办人");
+            if (StringUtils.isEmpty(jbr)) {
+                jbr = DEFAULT_JBR;
+            }
+        }
+        List<DCContext> repairedDcs = new ArrayList<DCContext>();
+        UploadOutcome repair;
+        try {
+            repair = repairAllFiles(src, processInstance, boP, jbr, repairedDcs);
+        } catch (Exception e) {
+            List<String> cleanupErrors = cleanupUploadedDc(repairedDcs);
+            if (!cleanupErrors.isEmpty()) {
+                log.error("幂等补传失败后清理DC附件未完成 bindId={} errors={}", bindId, cleanupErrors, e);
+            }
+            throw e;
+        }
+        boolean attachOk = repair.attachOk;
+        Map<String, Object> ok = successItem(index, srcId, storedParentId, storedMaConNo, bindId, spdh,
+                StringUtils.isNotEmpty(storedApplyType) ? storedApplyType : applyType, attachOk);
+        if (!attachOk) {
+            ok.put("message", "已存在台账，补传附件失败" + repair.failCount + "个（共声明"
+                    + repair.declaredCount + "个，成功" + repair.successCount + "个）"
+                    + (repairMsg.length() > 0 ? "；" + repairMsg : ""));
+        } else if (repair.uploadedCount > 0) {
+            ok.put("message", "已存在，幂等返回（已补传附件" + repair.uploadedCount + "个"
+                    + (repairMsg.length() > 0 ? "；" + repairMsg : "") + "）");
+        } else if (repairMsg.length() > 0) {
+            ok.put("message", "已存在，幂等返回（" + repairMsg + "）");
+        } else {
+            ok.put("message", "已存在，幂等校验通过");
+        }
+        return ok;
+    }
+
+    /**
+     * 终止合同：不新开流程、不插新主表行，按已有台账把 APPLY_TYPE 改为 2。
+     * 主要逻辑：
+     * 1. 不依赖 src_parent_id。定位顺序：可选 src_parent_id → 本条 src_id → 本次合同号（SYSTEM=LBDJ）；
+     * 2. 按合同号命中时，同一合同号下未终止的台账全部改为 2（变更若沿用旧号会有多行）；
+     * 3. 已全部是 2 则幂等成功；更新后校验影响行数；
+     * 4. 终止事件自己的 src_id 不覆盖原单 SRC_ID；SQLX 保持「新建」。
+     * 合同号已换成新号时，对方必须传要停掉的那张单的合同号，否则按新号找不到旧号那一行。
+     *
+     * @param index       批次下标
+     * @param srcId       终止事件主键，仅回写给对方
+     * @param srcParentId 可选，有则优先按它定位
+     * @param maConNo     本次合同号，无父 id 时用它定位
+     * @return 本条结果，bindId/spdh 取被终止台账
+     */
+    private Map<String, Object> terminateInPlace(int index, String srcId,
+                                                 String srcParentId, String maConNo) throws Exception {
+        List<RowMap> targets = new ArrayList<RowMap>();
+        if (StringUtils.isNotEmpty(srcParentId)) {
+            RowMap byParent = findBySrcId(srcParentId);
+            if (byParent != null) {
+                targets.add(byParent);
+            }
+        }
+        if (targets.isEmpty()) {
+            RowMap bySrc = findBySrcId(srcId);
+            if (bySrc != null) {
+                targets.add(bySrc);
+            }
+        }
+        if (targets.isEmpty()) {
+            targets.addAll(findByMaConNo(maConNo));
+        }
+        if (targets.isEmpty()) {
+            throw new Exception("终止失败：按src_id/合同号找不到已有台账 src_id=" + srcId
+                    + "，合同号=" + maConNo);
+        }
+        int updatedTotal = 0;
+        RowMap last = targets.get(0);
+        for (RowMap target : targets) {
+            String bindId = nvl(target.getString("BINDID"));
+            if (StringUtils.isEmpty(bindId)) {
+                throw new Exception("终止失败：原合同 BINDID 为空，合同号=" + maConNo);
+            }
+            if ("2".equals(nvl(target.getString("APPLY_TYPE")))) {
+                last = target;
+                continue;
+            }
+            int updated = DBSql.update("update " + BO_CONTRACT_P
+                    + " set APPLY_TYPE='2', SQLX='新建'"
+                    + " where BINDID='" + sql(bindId) + "'");
+            if (updated <= 0) {
+                throw new Exception("终止失败：更新原合同状态影响行数为" + updated
+                        + "，BINDID=" + bindId + "，请核查原合同是否仍存在");
+            }
+            updatedTotal++;
+            last = target;
+        }
         Map<String, Object> ok = successItem(index, srcId, nvl(srcParentId),
-                nvl(target.getString("MA_CON_NO")), bindId, target.getString("SPDH"), "2", true);
-        ok.put("message", "原合同已终止");
+                nvl(last.getString("MA_CON_NO")), last.getString("BINDID"),
+                last.getString("SPDH"), "2", true);
+        if (updatedTotal == 0) {
+            ok.put("message", "原合同已终止，幂等返回");
+        } else if (updatedTotal > 1) {
+            ok.put("message", "原合同已终止（共" + updatedTotal + "条，合同号=" + maConNo + "）");
+        } else {
+            ok.put("message", "原合同已终止");
+        }
         return ok;
     }
 
@@ -530,13 +816,15 @@ public class SyncContractToBpmApi {
      *
      * @param bindId      流程实例 ID
      * @param srcId       对方主键
-     * @param srcParentId 变更时的原合同主键，新建可空
+     * @param srcParentId 可选父主键，无则写空
      * @param maConNo     对方合同号
      * @param applyType   0/1/3
      * @param spdh        本条审批单号
+     * @param htqsfh      签署方式：0=线下，1=电签
      */
     private void restoreAfterJump(String bindId, String srcId, String srcParentId,
-                                  String maConNo, String applyType, String spdh) {
+                                  String maConNo, String applyType, String spdh, String htqsfh) {
+        String conPty = joinConPtyFromQsf(bindId);
         DBSql.update("UPDATE " + BO_CONTRACT_P
                 + " SET MA_CON_NO='" + sql(maConNo)
                 + "', APV_ST='审批完成'"
@@ -545,11 +833,90 @@ public class SyncContractToBpmApi {
                 + ", SRC_PARENT_ID='" + sql(nvl(srcParentId)) + "'"
                 + ", APPLY_TYPE='" + sql(applyType) + "'"
                 + ", SQLX='新建'"
-                + ", HTQSFH='1'"
-                + ", FILING_LOCALE='电签'"
+                + ", HTQSFH='" + sql(normalizeHtqsfh(htqsfh)) + "'"
+                + ", FILING_LOCALE='电签合同，无纸质合同存档'"
                 + ", REV_COMP='" + sql(DEFAULT_REV_COMP) + "'"
                 + ", REV_COMP_PK='" + sql(DEFAULT_REV_COMP_PK) + "'"
                 + ", SPDH='" + sql(spdh) + "'"
+                + ", CON_PTY='" + sql(conPty) + "'"
+                + " WHERE BINDID='" + sql(bindId) + "'");
+    }
+
+    /**
+     * 把履约方子表 CUST_NM 按 | 拼成主表 CON_PTY。
+     * 主要逻辑：与表单默认 !@sqlSet(select CUST_NM from BO_EU_TJHTGLS_QSF where bindid=...,|) 以及
+     * 经办人节点完成后的拼接规则一致，例如 A公司|B公司|C公司。
+     *
+     * @param qsfList 即将或已经写入的签署方行
+     * @return 拼接串，无名称则空串
+     */
+    private static String joinCustNm(List<BO> qsfList) {
+        StringBuilder pty = new StringBuilder();
+        if (qsfList == null) {
+            return "";
+        }
+        for (int i = 0; i < qsfList.size(); i++) {
+            String nm = nvl(qsfList.get(i).getString("CUST_NM")).trim();
+            if (StringUtils.isEmpty(nm)) {
+                continue;
+            }
+            if (pty.length() > 0) {
+                pty.append("|");
+            }
+            pty.append(nm);
+        }
+        return pty.toString();
+    }
+
+    /**
+     * 从已落库的履约方子表按 BINDID 读取 CUST_NM 并拼接 CON_PTY。
+     *
+     * @param bindId 流程实例 ID
+     * @return 如 用友网络科技股份有限公司北京分公司|用友网络科技股份有限公司|天九共享控股集团有限公司
+     */
+    private String joinConPtyFromQsf(String bindId) {
+        if (StringUtils.isEmpty(bindId)) {
+            return "";
+        }
+        List<RowMap> rows = DBSql.getMaps(
+                "select CUST_NM from " + BO_CONTRACT_LY_S
+                        + " where BINDID='" + sql(bindId) + "'"
+                        + " order by CREATEDATE, ID",
+                new Object[]{});
+        StringBuilder pty = new StringBuilder();
+        if (rows == null) {
+            return "";
+        }
+        for (int i = 0; i < rows.size(); i++) {
+            String nm = nvl(rows.get(i).getString("CUST_NM")).trim();
+            if (StringUtils.isEmpty(nm)) {
+                continue;
+            }
+            if (pty.length() > 0) {
+                pty.append("|");
+            }
+            pty.append(nm);
+        }
+        return pty.toString();
+    }
+
+    /**
+     * 子表落库后回写主表 CON_PTY。
+     * 主要逻辑：优先用库里的 CUST_NM 拼接；查不到时用本次内存中的签署方名称，避免公式在子表写入前算空。
+     *
+     * @param bindId   流程实例 ID
+     * @param fallback 子表尚未可读时的备用拼接串
+     */
+    private void refreshConPty(String bindId, String fallback) {
+        String pty = joinConPtyFromQsf(bindId);
+        if (StringUtils.isEmpty(pty)) {
+            pty = nvl(fallback);
+        }
+        if (StringUtils.isEmpty(pty) || StringUtils.isEmpty(bindId)) {
+            return;
+        }
+        DBSql.update("UPDATE " + BO_CONTRACT_P
+                + " SET CON_PTY='" + sql(pty) + "'"
                 + " WHERE BINDID='" + sql(bindId) + "'");
     }
 
@@ -558,132 +925,381 @@ public class SyncContractToBpmApi {
      * 主要逻辑：
      * 合同文本→ORIG_FILE（未盖章），存档文件→ARCHIVES_FILE（盖章），
      * 前置审批→QZSPFJ（有则 SFQZSP=是），合同附件→DJ_FILE，其它→OTH_FILE。
-     * 某字段声明了附件但全部失败时返回 false，台账仍保留。
+     * 汇总各字段的声明数、成功数、失败数；只要有一个声明附件失败，attachOk 即为 false，台账仍保留。
      *
-     * @return true 表示各有附件字段都至少成功一件，或本来就没有附件
+     * @return 附件上传汇总结果
      */
-    private boolean uploadAllFiles(JSONObject src, ProcessInstance processInstance,
-                                   TaskInstance taskInst, BO boP, String jbr) {
-        boolean ok = true;
-        String orig = uploadField(src, processInstance, taskInst, boP, jbr, "ORIG_FILE",
-                new String[]{"orig_files", "origFiles", "orig_file", "合同文本", "待签署文件"});
-        String arch = uploadField(src, processInstance, taskInst, boP, jbr, "ARCHIVES_FILE",
-                new String[]{"archives_files", "archivesFiles", "archives_file", "存档文件", "已签署文件"});
-        String qz = uploadField(src, processInstance, taskInst, boP, jbr, "QZSPFJ",
-                new String[]{"qzsp_files", "qzspFiles", "qzspfj", "前置审批附件"});
-        String dj = uploadField(src, processInstance, taskInst, boP, jbr, "DJ_FILE",
-                new String[]{"dj_files", "djFiles", "dj_file", "attachments", "合同附件", "附件"});
-        String oth = uploadField(src, processInstance, taskInst, boP, jbr, "OTH_FILE",
-                new String[]{"oth_files", "othFiles", "oth_file"});
-        if (orig == null || arch == null || qz == null || dj == null || oth == null) {
-            ok = false;
-        }
+    private UploadOutcome uploadAllFiles(JSONObject src, ProcessInstance processInstance,
+                                         TaskInstance taskInst, BO boP, String jbr,
+                                         List<DCContext> uploadedDcs) {
+        // 合同文本
+        FieldUploadResult orig = uploadField(src, processInstance, taskInst, boP, jbr, "ORIG_FILE",
+                FILE_KEYS_ORIG, uploadedDcs);
+        // 存档文件
+        FieldUploadResult arch = uploadField(src, processInstance, taskInst, boP, jbr, "ARCHIVES_FILE",
+                FILE_KEYS_ARCHIVES, uploadedDcs);
+        FieldUploadResult qz = uploadField(src, processInstance, taskInst, boP, jbr, "QZSPFJ",
+                FILE_KEYS_QZSPFJ, uploadedDcs);
+        FieldUploadResult dj = uploadField(src, processInstance, taskInst, boP, jbr, "DJ_FILE",
+                FILE_KEYS_DJ, uploadedDcs);
+        FieldUploadResult oth = uploadField(src, processInstance, taskInst, boP, jbr, "OTH_FILE",
+                FILE_KEYS_OTH, uploadedDcs);
+        int declared = orig.declaredCount + arch.declaredCount + qz.declaredCount
+                + dj.declaredCount + oth.declaredCount;
+        int success = orig.successCount + arch.successCount + qz.successCount
+                + dj.successCount + oth.successCount;
+        int fail = orig.failCount + arch.failCount + qz.failCount + dj.failCount + oth.failCount;
+        int uploaded = orig.uploadedCount + arch.uploadedCount + qz.uploadedCount
+                + dj.uploadedCount + oth.uploadedCount;
         boolean changed = false;
-        if (StringUtils.isNotEmpty(orig)) {
-            boP.set("ORIG_FILE", cutName(orig));
+        if (StringUtils.isNotEmpty(orig.names)) {
+            boP.set("ORIG_FILE", orig.names);
             changed = true;
         }
-        if (StringUtils.isNotEmpty(arch)) {
-            boP.set("ARCHIVES_FILE", cutName(arch));
+        if (StringUtils.isNotEmpty(arch.names)) {
+            boP.set("ARCHIVES_FILE", arch.names);
             changed = true;
         }
-        if (StringUtils.isNotEmpty(qz)) {
-            boP.set("QZSPFJ", qz);
+        if (StringUtils.isNotEmpty(qz.names)) {
+            boP.set("QZSPFJ", qz.names);
             if (StringUtils.isEmpty(boP.getString("SFQZSP")) || "否".equals(boP.getString("SFQZSP"))) {
                 boP.set("SFQZSP", "是");
             }
             changed = true;
         }
-        if (StringUtils.isNotEmpty(dj)) {
-            boP.set("DJ_FILE", cutName(dj));
+        if (StringUtils.isNotEmpty(dj.names)) {
+            boP.set("DJ_FILE", dj.names);
             changed = true;
         }
-        if (StringUtils.isNotEmpty(oth)) {
-            boP.set("OTH_FILE", oth);
+        if (StringUtils.isNotEmpty(oth.names)) {
+            boP.set("OTH_FILE", oth.names);
             changed = true;
         }
         if (changed) {
             SDK.getBOAPI().update(BO_CONTRACT_P, boP);
         }
-        return ok;
+        return new UploadOutcome(fail == 0, declared, success, fail, uploaded);
+    }
+
+    /**
+     * 幂等命中时按本次请求核对并补传附件。
+     * 主要逻辑：
+     * 1. 对五个附件字段分别比较主表已保存文件名与本次声明，已存在的同名附件不重复上传；
+     * 2. 缺失的附件按新上传同样的规则校验容量、下载并写 DC，成功后追加到字段文件名后；
+     * 3. 仅当本次声明的全部附件都已在主表存在或补传成功时，attachOk 才为 true。
+     * 补传发生在流程已结束后：没有活动任务，写 DC 只用流程实例上的 startTaskInstId，
+     * 不传 TaskInstance，也不去 fetchActiveTasks。
+     *
+     * @return 附件核对/补传汇总结果
+     */
+    private UploadOutcome repairAllFiles(JSONObject src, ProcessInstance processInstance,
+                                         BO boP, String jbr, List<DCContext> uploadedDcs) {
+        // 合同文本
+        FieldUploadResult orig = repairField(src, processInstance, boP, jbr, "ORIG_FILE",
+                FILE_KEYS_ORIG, uploadedDcs);
+        // 存档文件
+        FieldUploadResult arch = repairField(src, processInstance, boP, jbr, "ARCHIVES_FILE",
+                FILE_KEYS_ARCHIVES, uploadedDcs);
+        // 前置审批附件
+        FieldUploadResult qz = repairField(src, processInstance, boP, jbr, "QZSPFJ",
+                FILE_KEYS_QZSPFJ, uploadedDcs);
+        FieldUploadResult dj = repairField(src, processInstance, boP, jbr, "DJ_FILE",
+                FILE_KEYS_DJ, uploadedDcs);
+        FieldUploadResult oth = repairField(src, processInstance, boP, jbr, "OTH_FILE",
+                FILE_KEYS_OTH, uploadedDcs);
+        int declared = orig.declaredCount + arch.declaredCount + qz.declaredCount
+                + dj.declaredCount + oth.declaredCount;
+        int success = orig.successCount + arch.successCount + qz.successCount
+                + dj.successCount + oth.successCount;
+        int fail = orig.failCount + arch.failCount + qz.failCount + dj.failCount + oth.failCount;
+        int uploaded = orig.uploadedCount + arch.uploadedCount + qz.uploadedCount
+                + dj.uploadedCount + oth.uploadedCount;
+        boolean changed = false;
+        if (StringUtils.isNotEmpty(orig.names)) {
+            boP.set("ORIG_FILE", orig.names);
+            changed = true;
+        }
+        if (StringUtils.isNotEmpty(arch.names)) {
+            boP.set("ARCHIVES_FILE", arch.names);
+            changed = true;
+        }
+        if (StringUtils.isNotEmpty(qz.names)) {
+            boP.set("QZSPFJ", qz.names);
+            String sfqz = boP.getString("SFQZSP");
+            if (StringUtils.isEmpty(sfqz) || "否".equals(sfqz)) {
+                boP.set("SFQZSP", "是");
+            }
+            changed = true;
+        }
+        if (StringUtils.isNotEmpty(dj.names)) {
+            boP.set("DJ_FILE", dj.names);
+            changed = true;
+        }
+        if (StringUtils.isNotEmpty(oth.names)) {
+            boP.set("OTH_FILE", oth.names);
+            changed = true;
+        }
+        if (changed) {
+            SDK.getBOAPI().update(BO_CONTRACT_P, boP);
+        }
+        return new UploadOutcome(fail == 0, declared, success, fail, uploaded);
     }
 
     /**
      * 上传某一个 BO 附件字段下的文件列表。
      * 主要逻辑（对齐 BpmSyncYGApiDeclare）：
      * 1. 从 JSON 取出数组/对象/URL 字符串；
-     * 2. 优先 fileUrl 服务端下载，否则 fileStream Base64 解码；
-     * 3. 写入表单 DC（!form-ui-file-），文件名用 @@@@ 拼接；
-     * 4. 没有附件返回空串；有附件但全部失败返回 null。
+     * 2. 校验单个文件名及拼接后的总长度不超过字段实际容量，超限直接按该附件失败处理，不截断文件名、不写 DC；
+     * 3. 优先 fileUrl 服务端下载，否则 fileStream Base64 解码；
+     * 4. 写入表单 DC（!form-ui-file-），成功文件名用 @@@@ 完整拼接；
+     * 5. 按声明文件数统计成功数和失败数，任何单个文件失败都计入 failCount。
      *
      * @param boItemName 主表附件字段名，如 ORIG_FILE
      * @param keys       对方 JSON 里可能的键名
+     * @return 该字段的上传结果，names 为成功文件名完整拼接串
      */
-    private String uploadField(JSONObject src, ProcessInstance processInstance, TaskInstance taskInst,
-                               BO boP, String jbr, String boItemName, String[] keys) {
+    private FieldUploadResult uploadField(JSONObject src, ProcessInstance processInstance, TaskInstance taskInst,
+                                          BO boP, String jbr, String boItemName, String[] keys,
+                                          List<DCContext> uploadedDcs) {
         JSONArray files = extractFiles(src, keys);
         if (files == null || files.isEmpty()) {
-            return "";
+            return new FieldUploadResult("", 0, 0, 0, 0);
         }
-        DCPluginProfile dcProfile = SDK.getDCAPI().getDCProfile(APP_ID, "!form-ui-file-");
         StringBuilder names = new StringBuilder();
+        int maxNameLength = fileFieldMaxLength(boItemName);
+        int declared = files.size();
         int ok = 0;
-        for (int i = 0; i < files.size(); i++) {
-            JSONObject attach = files.getJSONObject(i);
-            String fileName = first(attach, "fileName", "file_name", "name");
-            String fileUrl = first(attach, "fileUrl", "file_url", "url");
-            String fileStream = attach.getString("fileStream");
-            if (StringUtils.isEmpty(fileName)) {
-                fileName = guessFileName(fileUrl, boItemName, i);
-            }
-            DownloadSource downloaded = null;
+        for (int i = 0; i < declared; i++) {
+            String fileName = "";
             try {
-                if (StringUtils.isNotEmpty(fileUrl)) {
-                    downloaded = downloadUrl(fileUrl);
-                } else if (StringUtils.isNotEmpty(fileStream)) {
-                    downloaded = DownloadSource.fromBytes(
-                            new sun.misc.BASE64Decoder().decodeBuffer(fileStream));
-                } else {
-                    logger.warn("附件缺少 fileUrl/fileStream, field={}, name={}", boItemName, fileName);
-                    continue;
+                // 附件元素类型判断也放在单文件 try 内，单个坏元素只计为附件失败
+                Object element = files.get(i);
+                if (!(element instanceof JSONObject)) {
+                    throw new Exception("第" + (i + 1) + "个附件不是JSON对象");
                 }
-                JSONObject groupValue = new JSONObject();
-                groupValue.put("processInstId", processInstance.getId());
-                String startTaskId = processInstance.getStartTaskInstId();
-                if (StringUtils.isEmpty(startTaskId) && taskInst != null) {
-                    startTaskId = taskInst.getId();
-                }
-                groupValue.put("taskInstId", startTaskId);
-                groupValue.put("boId", boP.getId());
-                groupValue.put("formFileId", "");
-                groupValue.put("boDefId", CONTRACT_BO_P_DEF_ID);
-                groupValue.put("boItemName", boItemName);
-                groupValue.put("remark", "LBDJ合同附件");
-                DCContext dc = new DCContext(UserContext.fromUID(jbr), dcProfile, APP_ID,
-                        groupValue.toString(), boItemName, fileName);
-                InputStream in = downloaded.openStream();
-                try {
-                    SDK.getDCAPI().write(in, dc);
-                } finally {
-                    closeQuietly(in);
-                }
+                JSONObject attach = (JSONObject) element;
+                fileName = resolveAttachmentName(attach, boItemName, i);
+                // 不截断文件名：单个文件名超长或拼接后超过字段容量时，该附件计为失败且不写 DC
+                checkFileNameCapacity(boItemName, fileName, names, maxNameLength);
+                writeAttachmentToDC(attach, fileName, processInstance, taskInst, boP, jbr, boItemName,
+                        uploadedDcs);
                 if (names.length() > 0) {
-                    names.append("@@@@");
+                    names.append(FILE_NAME_SEPARATOR);
                 }
                 names.append(fileName);
                 ok++;
             } catch (Exception e) {
-                logger.error("附件上传失败 field={} name={}", boItemName, fileName, e);
-            } finally {
-                if (downloaded != null) {
-                    downloaded.cleanup();
-                }
+                log.error("附件上传失败 field={} name={} index={}", boItemName, fileName, i, e);
             }
         }
-        if (ok == 0) {
-            return null;
+        return new FieldUploadResult(ok > 0 ? names.toString() : "", declared, ok, declared - ok, ok);
+    }
+
+    /**
+     * 幂等命中时核对并补传某一个 BO 附件字段下的文件。
+     * 主要逻辑：
+     * 1. 读取主表字段中已保存的文件名列表，同名附件按已上传处理，不重复下载和写 DC；
+     * 2. 本次声明但字段中不存在的附件，按与首次上传相同的容量校验和下载/写 DC 规则补传；
+     * 3. 补传成功的文件名按 @@@@ 追加到已有文件名之后，已有但本次未声明的保留不动；
+     * 4. 返回旧的声明/成功/失败统计以及本次实际补传数量，names 仅在发生变化时返回完整新值。
+     *
+     * @param boItemName 主表附件字段名
+     * @param keys       对方 JSON 里可能的键名
+     * @return 该字段的核对/补传结果
+     */
+    private FieldUploadResult repairField(JSONObject src, ProcessInstance processInstance,
+                                          BO boP, String jbr, String boItemName, String[] keys,
+                                          List<DCContext> uploadedDcs) {
+        JSONArray files = extractFiles(src, keys);
+        if (files == null || files.isEmpty()) {
+            return new FieldUploadResult("", 0, 0, 0, 0);
         }
-        return names.toString();
+        String existing = nvl(boP.getString(boItemName));
+        StringBuilder names = new StringBuilder(existing);
+        Map<String, Integer> remain = new HashMap<String, Integer>();
+        for (String name : splitFileNames(existing)) {
+            Integer count = remain.get(name);
+            remain.put(name, count == null ? 1 : count + 1);
+        }
+        int maxNameLength = fileFieldMaxLength(boItemName);
+        int declared = files.size();
+        int ok = 0;
+        int uploadedNow = 0;
+        boolean changed = false;
+        for (int i = 0; i < declared; i++) {
+            String fileName = "";
+            try {
+                Object element = files.get(i);
+                if (!(element instanceof JSONObject)) {
+                    throw new Exception("第" + (i + 1) + "个附件不是JSON对象");
+                }
+                JSONObject attach = (JSONObject) element;
+                fileName = resolveAttachmentName(attach, boItemName, i);
+                Integer count = remain.get(fileName);
+                if (count != null && count > 0) {
+                    remain.put(fileName, count - 1);
+                    ok++;
+                    continue;
+                }
+                checkFileNameCapacity(boItemName, fileName, names, maxNameLength);
+                writeAttachmentToDC(attach, fileName, processInstance, null, boP, jbr, boItemName,
+                        uploadedDcs);
+                if (names.length() > 0) {
+                    names.append(FILE_NAME_SEPARATOR);
+                }
+                names.append(fileName);
+                uploadedNow++;
+                changed = true;
+                ok++;
+            } catch (Exception e) {
+                log.error("附件补传失败 field={} name={} index={}", boItemName, fileName, i, e);
+            }
+        }
+        return new FieldUploadResult(changed ? names.toString() : "", declared, ok, declared - ok, uploadedNow);
+    }
+
+    /**
+     * 解析附件文件名：优先 fileName/file_name/name，缺省时从 fileUrl 路径截取或无地址则按字段名生成。
+     */
+    private String resolveAttachmentName(JSONObject attach, String boItemName, int i) {
+        String fileName = first(attach, "fileName", "file_name", "name");
+        if (StringUtils.isEmpty(fileName)) {
+            fileName = guessFileName(first(attach, "fileUrl", "file_url", "url"), boItemName, i);
+        }
+        return fileName;
+    }
+
+    /**
+     * 校验单个文件名以及用 @@@@ 追加到当前拼接串后的总长度不超过字段容量，不截断文件名。
+     */
+    private static void checkFileNameCapacity(String boItemName, String fileName, StringBuilder names,
+                                              int maxNameLength) throws Exception {
+        if (fileName.length() > maxNameLength) {
+            throw new Exception("附件文件名长度" + fileName.length()
+                    + "超过字段" + boItemName + "容量" + maxNameLength + "：" + fileName);
+        }
+        int separatorLength = names.length() > 0 ? FILE_NAME_SEPARATOR.length() : 0;
+        if (names.length() + separatorLength + fileName.length() > maxNameLength) {
+            throw new Exception("附件文件名拼接后超过字段" + boItemName + "容量"
+                    + maxNameLength + "，无法继续保存：" + fileName);
+        }
+    }
+
+    /**
+     * 下载或解码单个附件并写入表单 DC，不负责文件名拼接和 BO 字段回写。
+     */
+    private void writeAttachmentToDC(JSONObject attach, String fileName, ProcessInstance processInstance,
+                                     TaskInstance taskInst, BO boP, String jbr, String boItemName,
+                                     List<DCContext> uploadedDcs) throws Exception {
+        String fileUrl = first(attach, "fileUrl", "file_url", "url");
+        String fileStream = attach.getString("fileStream");
+        DownloadSource downloaded = null;
+        try {
+            if (StringUtils.isNotEmpty(fileUrl)) {
+                downloaded = downloadUrl(fileUrl);
+            } else if (StringUtils.isNotEmpty(fileStream)) {
+                downloaded = DownloadSource.fromBytes(decodeBase64WithLimit(fileStream));
+            } else {
+                throw new Exception("附件缺少fileUrl/fileStream");
+            }
+            JSONObject groupValue = new JSONObject();
+            groupValue.put("processInstId", processInstance.getId());
+            String startTaskId = processInstance.getStartTaskInstId();
+            if (StringUtils.isEmpty(startTaskId) && taskInst != null) {
+                startTaskId = taskInst.getId();
+            }
+            groupValue.put("taskInstId", startTaskId);
+            groupValue.put("boId", boP.getId());
+            groupValue.put("formFileId", "");
+            groupValue.put("boDefId", CONTRACT_BO_P_DEF_ID);
+            groupValue.put("boItemName", boItemName);
+            groupValue.put("remark", "LBDJ合同附件");
+            DCPluginProfile dcProfile = SDK.getDCAPI().getDCProfile(APP_ID, "!form-ui-file-");
+            DCContext dc = new DCContext(UserContext.fromUID(jbr), dcProfile, APP_ID,
+                    groupValue.toString(), boItemName, fileName);
+            InputStream in = downloaded.openStream();
+            boolean written;
+            try {
+                written = SDK.getDCAPI().write(in, dc);
+            } finally {
+                closeQuietly(in);
+            }
+            if (!written) {
+                throw new Exception("附件写入DC失败：" + fileName);
+            }
+            // 记录本次成功写入的 DC 上下文，流程后续步骤失败回滚时按此清理附件
+            if (uploadedDcs != null) {
+                uploadedDcs.add(dc);
+            }
+        } finally {
+            if (downloaded != null) {
+                downloaded.cleanup();
+            }
+        }
+    }
+
+    /**
+     * 解码 Base64 附件内容，并执行与 URL 下载一致的 80MB 上限校验。
+     * 主要逻辑：
+     * 1. 解码前按有效 Base64 字符数（忽略空白换行）估算解码后字节数，超过 FILE_MAX_BYTES 直接拒绝，避免占用大堆内存；
+     * 2. 解码后再按实际字节数复核不超过 FILE_MAX_BYTES。
+     *
+     * @param fileStream 附件 Base64 字符串
+     * @return 解码后的文件字节
+     */
+    private static byte[] decodeBase64WithLimit(String fileStream) throws Exception {
+        long effectiveChars = 0L;
+        int padding = 0;
+        for (int i = 0; i < fileStream.length(); i++) {
+            char c = fileStream.charAt(i);
+            if (c == '\r' || c == '\n' || c == ' ' || c == '\t') {
+                continue;
+            }
+            effectiveChars++;
+            if (c == '=' && padding < 2) {
+                padding++;
+            }
+        }
+        if (effectiveChars == 0) {
+            throw new Exception("附件Base64内容为空");
+        }
+        // 每 4 个有效 Base64 字符最多解码为 3 字节；非 4 倍数按向上取整保守估算，再扣除尾部填充
+        long groups = (effectiveChars + 3L) / 4L;
+        long estimatedBytes = groups * 3L - padding;
+        if (estimatedBytes > FILE_MAX_BYTES) {
+            throw new Exception("附件Base64内容超过" + (FILE_MAX_BYTES / 1024 / 1024)
+                    + "MB限制：估算" + estimatedBytes + "字节");
+        }
+        byte[] decoded = new sun.misc.BASE64Decoder().decodeBuffer(fileStream);
+        if (decoded.length > FILE_MAX_BYTES) {
+            throw new Exception("附件Base64解码后超过" + (FILE_MAX_BYTES / 1024 / 1024)
+                    + "MB限制：" + decoded.length + "字节");
+        }
+        return decoded;
+    }
+
+    /**
+     * 按 @@@@ 拆分 BO 附件字段中的文件名拼接串，忽略空段。
+     */
+    private static List<String> splitFileNames(String value) {
+        List<String> names = new ArrayList<String>();
+        if (StringUtils.isEmpty(value)) {
+            return names;
+        }
+        int start = 0;
+        int sepLen = FILE_NAME_SEPARATOR.length();
+        while (start <= value.length()) {
+            int idx = value.indexOf(FILE_NAME_SEPARATOR, start);
+            String part = idx < 0 ? value.substring(start) : value.substring(start, idx);
+            if (StringUtils.isNotEmpty(part)) {
+                names.add(part);
+            }
+            if (idx < 0) {
+                break;
+            }
+            start = idx + sepLen;
+        }
+        return names;
     }
 
     /**
@@ -717,7 +1333,7 @@ public class SyncContractToBpmApi {
                     File partFile = downloadByRange(fileUrl);
                     return DownloadSource.fromFile(partFile);
                 } catch (RangeNotSupportedException e) {
-                    logger.warn("附件不支持Range分片下载，回退整文件下载: {}", e.getMessage());
+                    log.warn("附件不支持Range分片下载，回退整文件下载: {}", e.getMessage());
                     return DownloadSource.fromBytes(downloadWholeFile(fileUrl));
                 }
             }
@@ -783,7 +1399,7 @@ public class SyncContractToBpmApi {
                 // 首次请求为正常尝试，之后最多再重试 FILE_RANGE_MAX_RETRY 次
                 for (int attempt = 0; attempt <= FILE_RANGE_MAX_RETRY; attempt++) {
                     if (attempt > 0) {
-                        logger.warn("附件分片下载重试 range={}-{} retry={}/{} err={}",
+                        log.warn("附件分片下载重试 range={}-{} retry={}/{} err={}",
                                 offset, end, attempt, FILE_RANGE_MAX_RETRY,
                                 lastErr.getMessage());
                         try {
@@ -829,9 +1445,7 @@ public class SyncContractToBpmApi {
         } catch (Exception e) {
             closeQuietly(raf);
             raf = null;
-            if (temp != null && temp.exists() && !temp.delete()) {
-                logger.warn("临时附件文件删除失败: {}", temp.getAbsolutePath());
-            }
+            cleanupTempFile(temp);
             throw e;
         } finally {
             closeQuietly(raf);
@@ -846,11 +1460,11 @@ public class SyncContractToBpmApi {
      * 3. 将响应体写入 RandomAccessFile，严格校验读取字节数等于分片预期长度；
      * 4. 不修改外层文件偏移，返回 {本片写入字节数, 文件总大小} 供外层推进。
      *
-     * @param fileUrl     下载地址
-     * @param raf         临时文件
-     * @param offset      本片起始偏移
-     * @param end         本片结束偏移（闭区间）
-     * @param knownTotal  已知文件总大小，首次下载时为 -1
+     * @param fileUrl    下载地址
+     * @param raf        临时文件
+     * @param offset     本片起始偏移
+     * @param end        本片结束偏移（闭区间）
+     * @param knownTotal 已知文件总大小，首次下载时为 -1
      * @return 长度为 2 的数组：[本片写入字节数, 文件总大小]
      */
     private long[] downloadRangeChunk(String fileUrl, RandomAccessFile raf, long offset, long end,
@@ -1009,6 +1623,25 @@ public class SyncContractToBpmApi {
     }
 
     /**
+     * 删除 Range 分片下载产生的临时附件文件。
+     * 删除失败时记录错误日志并登记 deleteOnExit 作为 JVM 退出时的兜底清理。
+     */
+    private static void cleanupTempFile(File file) {
+        if (file == null) {
+            return;
+        }
+        try {
+            if (file.exists() && !file.delete()) {
+                file.deleteOnExit();
+                log.error("临时附件文件删除失败，已登记JVM退出清理: {}", file.getAbsolutePath());
+            }
+        } catch (Exception e) {
+            file.deleteOnExit();
+            log.error("临时附件文件删除异常，已登记JVM退出清理: {}", file.getAbsolutePath(), e);
+        }
+    }
+
+    /**
      * 安静关闭可关闭资源，忽略关闭异常。
      */
     private static void closeQuietly(Closeable closeable) {
@@ -1018,6 +1651,56 @@ public class SyncContractToBpmApi {
             } catch (Exception ignore) {
                 // ignore
             }
+        }
+    }
+
+    /**
+     * 单个附件字段的上传统计结果。
+     * names 为成功文件名拼接串；declaredCount 为对方声明文件数；
+     * successCount 为成功数（幂等补传时包含已存在数）；failCount 为失败数；
+     * uploadedCount 为本次实际新写入 DC 的数量。
+     */
+    private static class FieldUploadResult {
+        private final String names;
+        private final int declaredCount;
+        private final int successCount;
+        private final int failCount;
+        private final int uploadedCount;
+
+        /**
+         * 构造单个附件字段上传结果。
+         */
+        FieldUploadResult(String names, int declaredCount, int successCount, int failCount,
+                          int uploadedCount) {
+            this.names = names;
+            this.declaredCount = declaredCount;
+            this.successCount = successCount;
+            this.failCount = failCount;
+            this.uploadedCount = uploadedCount;
+        }
+    }
+
+    /**
+     * 一条合同全部附件字段的上传汇总结果。
+     * 只要任一附件失败，attachOk 即 false；同时保留声明数、成功数、失败数和本次补传数用于返回提示。
+     */
+    private static class UploadOutcome {
+        private final boolean attachOk;
+        private final int declaredCount;
+        private final int successCount;
+        private final int failCount;
+        private final int uploadedCount;
+
+        /**
+         * 构造合同附件上传汇总结果。
+         */
+        UploadOutcome(boolean attachOk, int declaredCount, int successCount, int failCount,
+                      int uploadedCount) {
+            this.attachOk = attachOk;
+            this.declaredCount = declaredCount;
+            this.successCount = successCount;
+            this.failCount = failCount;
+            this.uploadedCount = uploadedCount;
         }
     }
 
@@ -1054,21 +1737,40 @@ public class SyncContractToBpmApi {
 
         /**
          * 打开文件输入流，供 DC API 流式写入。
+         * 临时文件在流关闭后立即删除，即使调用方遗漏 cleanup 也不会遗留。
          */
         InputStream openStream() throws Exception {
             if (file != null) {
-                return Files.newInputStream(file.toPath());
+                final InputStream in = Files.newInputStream(file.toPath());
+                return new InputStream() {
+                    @Override
+                    public int read() throws IOException {
+                        return in.read();
+                    }
+
+                    @Override
+                    public int read(byte @NonNull [] b, int off, int len) throws IOException {
+                        return in.read(b, off, len);
+                    }
+
+                    @Override
+                    public void close() throws IOException {
+                        try {
+                            in.close();
+                        } finally {
+                            cleanupTempFile(file);
+                        }
+                    }
+                };
             }
             return new ByteArrayInputStream(bytes == null ? new byte[0] : bytes);
         }
 
         /**
-         * 清理临时文件，删除失败仅记录日志。
+         * 清理临时文件，删除失败会记录日志并登记 JVM 退出兜底清理。
          */
         void cleanup() {
-            if (file != null && file.exists() && !file.delete()) {
-                logger.warn("临时附件文件删除失败: {}", file.getAbsolutePath());
-            }
+            cleanupTempFile(file);
         }
     }
 
@@ -1091,16 +1793,15 @@ public class SyncContractToBpmApi {
     }
 
     /**
-     * 从 data 中抽出合同数组。
+     * 从已解析的 JSON 中抽出合同数组，不再重复 parse 原始报文。
      * 主要逻辑：已是数组则直接用；对象则依次看 contracts / list / data；
      * 都没有则把整个对象当成一条合同。
      */
-    private JSONArray extractContracts(String data) {
+    private JSONArray extractContracts(Object parsed) {
         JSONArray arr = new JSONArray();
-        if (StringUtils.isEmpty(data)) {
+        if (parsed == null) {
             return arr;
         }
-        Object parsed = JSONObject.parse(data);
         if (parsed instanceof JSONArray) {
             return (JSONArray) parsed;
         }
@@ -1120,6 +1821,32 @@ public class SyncContractToBpmApi {
         }
         arr.add(root);
         return arr;
+    }
+
+    /**
+     * 计算字符串按 UTF-8 编码后的字节数，用于请求体大小校验，避免再分配一份字节数组。
+     */
+    private static long utf8Length(String value) {
+        if (value == null) {
+            return 0L;
+        }
+        long bytes = 0L;
+        int len = value.length();
+        for (int i = 0; i < len; i++) {
+            char c = value.charAt(i);
+            if (c < 0x80) {
+                bytes += 1;
+            } else if (c < 0x800) {
+                bytes += 2;
+            } else if (Character.isHighSurrogate(c) && i + 1 < len
+                    && Character.isLowSurrogate(value.charAt(i + 1))) {
+                bytes += 4;
+                i++;
+            } else {
+                bytes += 3;
+            }
+        }
+        return bytes;
     }
 
     /**
@@ -1181,38 +1908,203 @@ public class SyncContractToBpmApi {
     }
 
     /**
-     * 解析经办部门 BPM UUID。
-     * 主要逻辑：先按 4A 部门号 DEPARTMENTNO 查；没有再用「老板对接事业部」名称；
-     * 再没有用经办人主岗部门。本接口不考虑兼职身份。
+     * 按老板对接事业部主键加载组织部门。
+     * 主要逻辑：不写死部门名称，用 DEFAULT_DEPT_ID 调 ORGAPI.getDepartmentById。
      *
-     * @param deptNo          对方传入的部门号或部门名
-     * @param fallbackDeptId  经办人 ORGUSER.DEPARTMENTID
+     * @return 老板对接事业部 DepartmentModel
      */
-    private String resolveDeptId(String deptNo, String fallbackDeptId) {
-        if (StringUtils.isNotEmpty(deptNo)) {
-            RowMap dept = DBSql.getMap(
-                    "select ID from ORGDEPARTMENT where DEPARTMENTNO='" + sql(deptNo) + "'",
-                    new Object[]{});
-            if (dept != null && !dept.isEmpty()) {
-                return dept.getString("ID");
+    private DepartmentModel loadLbdjDepartment() throws Exception {
+        DepartmentModel dept = SDK.getORGAPI().getDepartmentById(DEFAULT_DEPT_ID);
+        if (dept == null || StringUtils.isEmpty(dept.getId())) {
+            throw new Exception("经办部门不存在：ORGDEPARTMENT.ID=" + DEFAULT_DEPT_ID);
+        }
+        return dept;
+    }
+
+    /**
+     * 部门 ID 全路径，写入 RESP_DEPT。
+     * 主要逻辑：优先 ORGAPI 缓存路径；没有则拼 公司ID/部门ID/，保证末尾斜杠。
+     *
+     * @param dept 老板对接事业部
+     * @return 如 数科集团ID/事业部ID/
+     */
+    private String orgPathId(DepartmentModel dept) {
+        String pathId = nvl(dept.getPathIdOfCache());
+        if (StringUtils.isEmpty(pathId)) {
+            String companyId = nvl(dept.getCompanyId());
+            pathId = (StringUtils.isNotEmpty(companyId) ? companyId + "/" : "") + dept.getId();
+        }
+        return ensureSlash(pathId);
+    }
+
+    /**
+     * 部门名称全路径，写入 BMPATH / JBRBMNM。
+     * 主要逻辑：优先 ORGAPI 缓存路径名；没有则用公司名称 + 部门名称拼接。
+     *
+     * @param dept 老板对接事业部
+     * @return 如 数科集团/老板对接事业部/
+     */
+    private String orgPathName(DepartmentModel dept) {
+        String pathName = nvl(dept.getPathNameOfCache());
+        if (StringUtils.isEmpty(pathName)) {
+            String companyName = "";
+            if (StringUtils.isNotEmpty(dept.getCompanyId())) {
+                CompanyModel company = SDK.getORGAPI().getCompanyById(dept.getCompanyId());
+                if (company != null) {
+                    companyName = nvl(company.getName());
+                }
+            }
+            pathName = (StringUtils.isNotEmpty(companyName) ? companyName + "/" : "") + nvl(dept.getName());
+        }
+        return ensureSlash(pathName);
+    }
+
+    /**
+     * 数科集团组织主键，写入 OWNERSHIP、SSJT。
+     * 主要逻辑：先取部门路径第一段，没有再用 DepartmentModel.companyId。
+     *
+     * @param dept 老板对接事业部
+     * @return 根级单位 ID
+     */
+    private String orgCompanyId(DepartmentModel dept) {
+        String ownership = firstPathId(orgPathId(dept));
+        if (StringUtils.isEmpty(ownership)) {
+            ownership = nvl(dept.getCompanyId());
+        }
+        return ownership;
+    }
+
+    /**
+     * 组织路径补末尾斜杠，与表单 @departmentPathId / PathName 口径一致。
+     */
+    private static String ensureSlash(String path) {
+        if (StringUtils.isEmpty(path)) {
+            return "";
+        }
+        return path.endsWith("/") ? path : path + "/";
+    }
+
+    /**
+     * 回填项目编号和一/二/三级名称。
+     * 主要逻辑：prj_code、prj_nm_lvl3 必填，有值用对方的；
+     * prj_nm_lvl1 或 prj_nm_lvl2 为空时按 prj_code 查 VIEW_TJ_HTPROJECT，
+     * 查到则把空的一级/二级名称用 PRJNM1/PRJNM2 补上，查不到空字段保持空。
+     *
+     * @param boP 合同主表 BO
+     * @param src 对方合同 JSON
+     */
+    private void fillProjectFields(BO boP, JSONObject src) throws Exception {
+        String prjCode = checkRequired(src, new String[]{"prj_code", "prjCode", "项目编号"}, "项目编号prj_code");
+        String lvl3 = checkRequired(src, new String[]{
+                "prj_nm_lvl3", "prjNmLvl3", "项目名称（三级）", "项目名称(三级)"}, "项目名称（三级）prj_nm_lvl3");
+        String lvl1 = first(src, "prj_nm_lvl1", "prjNmLvl1", "项目名称（一级）", "项目名称(一级)");
+        String lvl2 = first(src, "prj_nm_lvl2", "prjNmLvl2", "项目名称（二级）", "项目名称(二级)");
+        if (StringUtils.isEmpty(lvl1) || StringUtils.isEmpty(lvl2)) {
+            RowMap row = lookupHtProject(prjCode);
+            if (row != null && !row.isEmpty()) {
+                if (StringUtils.isEmpty(lvl1)) {
+                    lvl1 = nvl(row.getString("PRJNM1"));
+                }
+                if (StringUtils.isEmpty(lvl2)) {
+                    lvl2 = nvl(row.getString("PRJNM2"));
+                }
             }
         }
-        RowMap named = DBSql.getMap(
-                "select ID from ORGDEPARTMENT where DEPARTMENTNAME='" + sql(DEFAULT_DEPT_NAME) + "'",
+        boP.set("PRJ_CODE", prjCode);
+        boP.set("PRJ_NM_LVL1", lvl1);
+        boP.set("PRJ_NM_LVL2", lvl2);
+        boP.set("PRJ_NM_LVL3", lvl3);
+    }
+
+    /**
+     * 按项目编号查合同项目视图，补一级/二级名称。
+     *
+     * @param prjCode 对方项目编号 PRJPK
+     * @return 聚合后的一行；没有则 null
+     */
+    private RowMap lookupHtProject(String prjCode) {
+        if (StringUtils.isEmpty(prjCode)) {
+            return null;
+        }
+        return DBSql.getMap(
+                "select MAX(PRJNM1) as PRJNM1, MAX(PRJNM2) as PRJNM2, MAX(PRJNM3) as PRJNM3,"
+                        + " PRJPK as PRJ_CODE from VIEW_TJ_HTPROJECT"
+                        + " where PRJPK='" + sql(prjCode) + "' group by PRJPK",
                 new Object[]{});
-        if (named != null && !named.isEmpty()) {
-            return named.getString("ID");
+    }
+
+    /**
+     * 生成审批单号 SPDH：yyyyMMdd + 当日 5 位流水，与主表默认规则一致。
+     * 主要逻辑：不用 getyyyymmdd 公式，该公式在 OpenAPI 线程里不会展开，会原样落库；
+     * 日期用 Java 格式化，流水仍走 AT 的 sequence（当天、5 位、补零）。
+     *
+     * @return 如 2026121700016
+     */
+    private String nextSpdh() {
+        String ymd = new SimpleDateFormat("yyyyMMdd").format(new Date());
+        String seq = SDK.getRuleAPI().executeAtScript("@sequence(" + ymd + ",5,0,1)");
+        if (StringUtils.isEmpty(seq) || seq.indexOf('@') >= 0) {
+            seq = "00001";
         }
-        if (StringUtils.isNotEmpty(fallbackDeptId)) {
-            return fallbackDeptId;
+        return ymd + seq;
+    }
+
+    /**
+     * 变更时尝试关联原单。
+     * 主要逻辑：有 src_parent_id 先按它查；否则按本次合同号查 LBDJ 台账。
+     * 优先返回未终止行供回写 OLDBINDID；若该合同号下全是已终止，返回其中一条让调用方拒绝再变更。
+     * 合同号已换成新号且从未同步过该新号时，返回 null，变更仍按新单创建。
+     *
+     * @param srcParentId 可选父主键
+     * @param maConNo     本次合同号
+     * @return 可关联的原单，没有则 null
+     */
+    private RowMap findRelatedForChange(String srcParentId, String maConNo) {
+        if (StringUtils.isNotEmpty(srcParentId)) {
+            RowMap byParent = findBySrcId(srcParentId);
+            if (byParent != null) {
+                return byParent;
+            }
         }
-        throw new RuntimeException("经办部门不存在：4A=" + DEFAULT_DEPT_NO_4A + " / " + DEFAULT_DEPT_NAME);
+        List<RowMap> byNo = findByMaConNo(maConNo);
+        RowMap terminated = null;
+        for (RowMap row : byNo) {
+            if (!"2".equals(nvl(row.getString("APPLY_TYPE")))) {
+                return row;
+            }
+            if (terminated == null) {
+                terminated = row;
+            }
+        }
+        return terminated;
+    }
+
+    /**
+     * 按合同号查 LBDJ 台账，CREATEDATE 倒序。
+     * 用于终止定位、变更可选关联原单。不按 src_parent_id。
+     *
+     * @param maConNo 合同号
+     * @return 匹配行，可能多条（原单与沿用旧号的变更单）
+     */
+    private List<RowMap> findByMaConNo(String maConNo) {
+        List<RowMap> empty = new ArrayList<RowMap>();
+        if (StringUtils.isEmpty(maConNo)) {
+            return empty;
+        }
+        List<RowMap> list = DBSql.getMaps(
+                "SELECT ID,BINDID,APPLY_TYPE,APV_ST,CON_ST,SPDH,MA_CON_NO,"
+                        + "HTQSFH,SRC_ID,SRC_PARENT_ID,OPERATOR FROM "
+                        + BO_CONTRACT_P + " WHERE SYSTEM='" + sql(DEFAULT_SYSTEM)
+                        + "' AND MA_CON_NO='" + sql(maConNo)
+                        + "' ORDER BY CREATEDATE DESC",
+                new Object[]{});
+        return list == null ? empty : list;
     }
 
     /**
      * 按外部主键查 LBDJ 台账最新一条。
      * 主要逻辑：SYSTEM=LBDJ 且 SRC_ID 相等，按 CREATEDATE 倒序取 rownum=1。
-     * 用于幂等、变更找原单、终止定位。
+     * 用于同一事件幂等；src_id 每次变更都不同时，查不到即视为新事件。
      */
     private RowMap findBySrcId(String srcId) {
         if (StringUtils.isEmpty(srcId)) {
@@ -1220,7 +2112,7 @@ public class SyncContractToBpmApi {
         }
         return DBSql.getMap(
                 "select * from (select ID,BINDID,APPLY_TYPE,APV_ST,CON_ST,SPDH,MA_CON_NO,"
-                        + "SRC_ID,SRC_PARENT_ID from "
+                        + "HTQSFH,SRC_ID,SRC_PARENT_ID,OPERATOR from "
                         + BO_CONTRACT_P + " where SYSTEM='" + sql(DEFAULT_SYSTEM)
                         + "' and SRC_ID='" + sql(srcId)
                         + "' order by CREATEDATE desc) t where rownum=1",
@@ -1229,28 +2121,154 @@ public class SyncContractToBpmApi {
 
     /**
      * 本条创建失败时回滚，不影响批次里已成功的其他合同。
-     * 主要逻辑：先删履约方子表和主表，再删流程实例。
+     * 主要逻辑：
+     * 1. 依次删除履约方子表、合同主表、流程实例，并检查删除返回值与残留行数；
+     * 2. 仅当主表已删除成功（或主表尚未创建）时，清理本次已写入 DC 的附件；主表删除失败时保留 DC 附件避免台账引用悬空；
+     * 3. 任一步失败不中断后续清理，错误全部记录日志并汇总返回，由调用方拼入异常提示，不再静默吞掉。
+     *
+     * @param processBindId  流程实例 ID（BINDID）
+     * @param jbr            经办人
+     * @param uploadedDcs    本次已成功写入 DC 的附件上下文集合
+     * @param mainBoCreated  本次是否已成功创建合同主表
+     * @param childBoCreated 本次是否已成功创建履约方子表
+     * @return 回滚过程中出现的错误信息列表，空列表表示回滚完整
      */
-    private void rollbackCreated(String processBindId, String jbr) {
+    private List<String> rollbackCreated(String processBindId, String jbr, List<DCContext> uploadedDcs,
+                                         boolean mainBoCreated, boolean childBoCreated) {
+        List<String> errors = new ArrayList<String>();
+        boolean mainBoRemoved = !mainBoCreated;
         if (StringUtils.isNotEmpty(processBindId)) {
             try {
-                SDK.getBOAPI().removeByBindId(BO_CONTRACT_LY_S, processBindId);
-            } catch (Exception ignore) {
-                // ignore
+                int rows = SDK.getBOAPI().removeByBindId(BO_CONTRACT_LY_S, processBindId);
+                if (childBoCreated && rows <= 0) {
+                    int left = countRowsByBindId(BO_CONTRACT_LY_S, processBindId);
+                    if (left != 0) {
+                        String msg = "回滚删除履约方子表未生效 bindId=" + processBindId
+                                + " deleted=" + rows + " remain=" + left;
+                        errors.add(msg);
+                        log.error(msg);
+                    }
+                }
+            } catch (Exception e) {
+                String msg = "回滚删除履约方子表异常 bindId=" + processBindId + "：" + e.getMessage();
+                errors.add(msg);
+                log.error("回滚删除履约方子表异常 bindId={}", processBindId, e);
             }
             try {
-                SDK.getBOAPI().removeByBindId(BO_CONTRACT_P, processBindId);
-            } catch (Exception ignore) {
-                // ignore
+                int rows = SDK.getBOAPI().removeByBindId(BO_CONTRACT_P, processBindId);
+                if (mainBoCreated) {
+                    int left = countRowsByBindId(BO_CONTRACT_P, processBindId);
+                    if (left == 0) {
+                        mainBoRemoved = true;
+                    } else {
+                        mainBoRemoved = false;
+                        String msg = "回滚删除合同主表未完成 bindId=" + processBindId
+                                + " deleted=" + rows + " remain=" + left;
+                        errors.add(msg);
+                        log.error(msg);
+                    }
+                }
+            } catch (Exception e) {
+                mainBoRemoved = false;
+                String msg = "回滚删除合同主表异常 bindId=" + processBindId + "：" + e.getMessage();
+                errors.add(msg);
+                log.error("回滚删除合同主表异常 bindId={}", processBindId, e);
             }
+        }
+        if (!mainBoRemoved) {
+            log.error("合同主表回滚未完成，保留本次已上传DC附件以避免残留台账引用悬空 bindId={} dcCount={}",
+                    processBindId, uploadedDcs == null ? 0 : uploadedDcs.size());
+        } else if (uploadedDcs != null && !uploadedDcs.isEmpty()) {
+            errors.addAll(cleanupUploadedDc(uploadedDcs));
         }
         if (StringUtils.isNotEmpty(processBindId) && StringUtils.isNotEmpty(jbr)) {
             try {
-                SDK.getProcessAPI().deleteById(processBindId, jbr);
+                boolean deleted = SDK.getProcessAPI().deleteById(processBindId, jbr);
+                if (!deleted) {
+                    String msg = "回滚删除流程实例失败（返回false）bindId=" + processBindId;
+                    errors.add(msg);
+                    log.error(msg);
+                }
             } catch (Exception e) {
-                logger.warn("回滚删除流程失败 bindId={}", processBindId, e);
+                String msg = "回滚删除流程实例异常 bindId=" + processBindId + "：" + e.getMessage();
+                errors.add(msg);
+                log.error("回滚删除流程实例异常 bindId={}", processBindId, e);
             }
         }
+        return errors;
+    }
+
+    /**
+     * 按 BINDID 统计 BO 表剩余行数；查询异常返回 -1，供回滚判断是否真正删干净。
+     */
+    private int countRowsByBindId(String boName, String bindId) {
+        try {
+            return DBSql.getInt("select count(1) CNT from " + boName
+                    + " where BINDID='" + sql(bindId) + "'", "CNT");
+        } catch (Exception e) {
+            log.error("回滚后查询残留数据异常 bo={} bindId={}", boName, bindId, e);
+            return -1;
+        }
+    }
+
+    /**
+     * 清理本次已成功写入 DC 的附件，逆序删除；删除失败或异常都记录日志并返回错误信息。
+     */
+    private List<String> cleanupUploadedDc(List<DCContext> uploadedDcs) {
+        List<String> errors = new ArrayList<String>();
+        if (uploadedDcs == null || uploadedDcs.isEmpty()) {
+            return errors;
+        }
+        for (int i = uploadedDcs.size() - 1; i >= 0; i--) {
+            DCContext dc = uploadedDcs.get(i);
+            if (dc == null) {
+                continue;
+            }
+            String fileName = nvl(dc.getFileName());
+            try {
+                boolean deleted = dc.delete();
+                if (!deleted) {
+                    String msg = "回滚清理DC附件失败（delete返回false）：" + fileName;
+                    errors.add(msg);
+                    log.error(msg);
+                }
+            } catch (Exception e) {
+                String msg = "回滚清理DC附件异常：" + fileName + " - " + e.getMessage();
+                errors.add(msg);
+                log.error("回滚清理DC附件异常 fileName={}", fileName, e);
+            }
+        }
+        return errors;
+    }
+
+    /**
+     * 拼接多条错误信息，用于异常提示和失败明细。
+     */
+    private static String joinMessages(List<String> messages) {
+        if (messages == null || messages.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String msg : messages) {
+            if (sb.length() > 0) {
+                sb.append("；");
+            }
+            sb.append(nvl(msg));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 规范签署方式 HTQSFH：0=线下，1=电签；兼容中文值和数字字符串，空值默认电签 1。
+     */
+    private static String normalizeHtqsfh(String raw) {
+        if (StringUtils.isEmpty(raw) || "1".equals(raw) || "电签".equals(raw)) {
+            return "1";
+        }
+        if ("0".equals(raw) || "线下".equals(raw)) {
+            return "0";
+        }
+        return raw;
     }
 
     /**
@@ -1308,14 +2326,26 @@ public class SyncContractToBpmApi {
     }
 
     /**
-     * 截断附件文件名拼接串，避免超过主表 TEXT 长度（按 120 字切）。
+     * 返回主表附件字段的实际最大长度（按 Oracle 物理列容量）。
+     * 文件名拼接串不做截断，超限时由 uploadField 在校验阶段直接判定该附件失败。
      */
-    private static String cutName(String names) {
-        if (names == null) return "";
-        if (names.length() <= FILE_NAME_MAX) {
-            return names;
+    private static int fileFieldMaxLength(String boItemName) {
+        if ("ORIG_FILE".equals(boItemName)) {
+            return FILE_LEN_ORIG;
         }
-        return names.substring(0, FILE_NAME_MAX);
+        if ("ARCHIVES_FILE".equals(boItemName)) {
+            return FILE_LEN_ARCHIVES;
+        }
+        if ("DJ_FILE".equals(boItemName)) {
+            return FILE_LEN_DJ;
+        }
+        if ("QZSPFJ".equals(boItemName)) {
+            return FILE_LEN_QZSPFJ;
+        }
+        if ("OTH_FILE".equals(boItemName)) {
+            return FILE_LEN_OTH;
+        }
+        return FILE_LEN_ORIG;
     }
 
     /**
@@ -1381,7 +2411,7 @@ public class SyncContractToBpmApi {
     }
 
     /**
-     * OpenAPI 签名校验，算法与旅途管家接口相同（ApiUtils.makeSig）。
+     * OpenAPI 签名校验，<老板对接系统同步到BPM合同台账秘钥策略>（ApiUtils.makeSig）。
      * 主要逻辑：access_key 必须是 LBDJ；用约定密钥重算 sig，一致返回 "true"，否则返回错误 JSON。
      */
     private String checkSign(Map<String, Object> args) {
@@ -1454,26 +2484,36 @@ public class SyncContractToBpmApi {
 
     /**
      * 汇总本批次返回。
-     * 主要逻辑：全部成功 code=200，全部失败 -1，部分成功 206；
-     * batchId 原样回写，不落合同主表。
+     * 主要逻辑：
+     * 1. 全部合同处理成功且附件全部成功：code=200；
+     * 2. 全部合同处理失败：code=-1；
+     * 3. 其余情况（部分合同失败，或合同已落库但存在附件失败）：code=206；
+     * 4. attachFailCount 表示已落库但附件存在失败的合同条数，batchId 原样回写，不落合同主表。
      */
     private static String batchResult(String batchId, int total, int successCount, int failCount,
-                                      List<Map<String, Object>> data) {
-        Map<String, Object> res = new HashMap<String, Object>(7);
-        if (failCount == 0) {
+                                      int attachFailCount, List<Map<String, Object>> data) {
+        Map<String, Object> res = new HashMap<String, Object>(8);
+        if (failCount == 0 && attachFailCount == 0) {
             res.put("code", "200");
             res.put("message", "全部成功");
         } else if (successCount == 0) {
             res.put("code", "-1");
             res.put("message", "全部失败");
-        } else {
+        } else if (failCount == 0) {
+            res.put("code", "206");
+            res.put("message", "部分成功，部分附件失败");
+        } else if (attachFailCount == 0) {
             res.put("code", "206");
             res.put("message", "部分成功");
+        } else {
+            res.put("code", "206");
+            res.put("message", "部分成功，部分合同或附件失败");
         }
         res.put("batchId", nvl(batchId));
         res.put("total", total);
         res.put("successCount", successCount);
         res.put("failCount", failCount);
+        res.put("attachFailCount", attachFailCount);
         res.put("data", data);
         return JSONObject.toJSONString(res);
     }
@@ -1509,7 +2549,9 @@ public class SyncContractToBpmApi {
         res.put("total", 0);
         res.put("successCount", 0);
         res.put("failCount", 0);
+        res.put("attachFailCount", 0);
         res.put("data", null);
         return JSONObject.toJSONString(res);
     }
+
 }
