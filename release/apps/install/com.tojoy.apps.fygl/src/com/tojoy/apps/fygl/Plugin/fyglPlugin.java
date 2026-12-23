@@ -53,6 +53,8 @@ public class fyglPlugin implements PluginListener {
                 "人力成本台账查询条件", "根据登录用户返回已经配置的人力成本台账查询条件"));
         lsFy.add(new AtFormulaPluginProfile("财务中台规则公式", "@getTzcxtjByFrdwNm(*str)", getTzcxtjByFrdwNm.class.getName(),
                 "法人公司数据权限", "获取当前登录可以查询的法人公司数据权限"));
+        lsFy.add(new AtFormulaPluginProfile("财务中台规则公式", "@getShangshiByUID(*str)", getShangshiByUID.class.getName(),
+                "根据uid获取上市非上市的报表查询权限", "根据部门路径返回上市或非上市法人单位查询条件"));
         lsFy.add(new AtFormulaPluginProfile("获取当前年月日", "@getyyyymmdd()", getyyyymmdd.class.getName(),
         		"获取当前年月日", "获取当前年月日格式：yyyymmdd"));
         return lsFy;

@@ -48,13 +48,10 @@ public class getHtglSelqxRule extends AbstExpression {
      * 按登录人拼台账 WHERE。查全部时返回 1=1；否则本人经办 OR 法人单位 OR 权限配置。
      */
     public String execute(String s) throws AWSExpressionException {
-        System.out.println("111111111111111111111111111111111");
         String userId = this.getParameter(s, 1);
         if (UtilString.isEmpty(userId)) return "1 = 0";
-
         String selQx = getHtSelQx(userId);
         if ("SELALL".equals(selQx)) return "1 = 1";
-
         List<String> parts = new ArrayList<>();
         parts.add("OPERATOR='" + sql(userId) + "'");
         String frdwWhere = getFrdwCxtj(userId);
@@ -155,13 +152,9 @@ public class getHtglSelqxRule extends AbstExpression {
      * 把逗号多选拆成独立值，去空白、去重后写入目标集合。单引号按 SQL 转义。
      */
     private static void addCsv(Set<String> target, String raw) {
-        if (raw == null) {
-            return;
-        }
+        if (raw == null) return;
         String text = raw.trim();
-        if (text.length() == 0) {
-            return;
-        }
+        if (text.length() == 0) return;
         String[] items = text.split(",");
         for (int i = 0; i < items.length; i++) {
             String item = items[i].trim();
@@ -209,9 +202,7 @@ public class getHtglSelqxRule extends AbstExpression {
      * SQL 字符串转义。
      */
     private static String sql(String value) {
-        if (value == null) {
-            return "";
-        }
+        if (value == null) return "";
         return value.replace("'", "''");
     }
 

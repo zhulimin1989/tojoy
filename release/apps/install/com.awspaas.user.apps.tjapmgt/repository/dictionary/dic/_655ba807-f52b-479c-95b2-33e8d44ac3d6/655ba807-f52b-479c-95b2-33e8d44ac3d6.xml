@@ -10,8 +10,8 @@
     <schemaVersion>1</schemaVersion>
     <categoryName>基础数据</categoryName>
     <title>合同合并流程子合同单号</title>
-    <data>SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE @getHtglSelqxRule(@uid())</data>
-    <sql>SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE @getHtglSelqxRule(@uid())</sql>
+    <data>SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE (@getHtglSelqxRule(@uid()) OR @getLbdjContractScope(@uid()))</data>
+    <sql>SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE (@getHtglSelqxRule(@uid()) OR @getLbdjContractScope(@uid()))</sql>
     <page>10</page>
     <line>10</line>
     <wordWrap>false</wordWrap>
@@ -94,7 +94,7 @@
     <insert-before-javascript></insert-before-javascript>
     <loadAfter></loadAfter>
     <allowPage>true</allowPage>
-    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE @getHtglSelqxRule(@uid())"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"SELECT * FROM VIEW_EU_TJHTGLP_SPD WHERE (@getHtglSelqxRule(@uid()) OR @getLbdjContractScope(@uid()))"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
     <targetSourceConfig>{"formSourceSetting":{"formID":"c48ed49a-f8b3-496a-9430-3195087b90fc","appId":"com.awspaas.user.apps.tjapmgt","name":"合并合同流程子表","id":"394d6322-bc58-438d-a0bf-9c616ba70dfd","categoryName":"天九合同管理"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
     <designVersion>2</designVersion>
     <targetInfo>{}</targetInfo>

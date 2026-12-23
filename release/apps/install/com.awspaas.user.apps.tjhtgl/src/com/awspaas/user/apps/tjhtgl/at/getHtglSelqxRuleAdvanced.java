@@ -6,6 +6,7 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.exception.AWSExpressionException;
 import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +38,6 @@ public class getHtglSelqxRuleAdvanced extends AbstExpression {
         if (strFrdwWhere.length() > 0) {
             strSqlWhere = strSqlWhere + " OR " + strFrdwWhere;
         }
-
         return strSqlWhere;
     }
 
@@ -46,12 +46,10 @@ public class getHtglSelqxRuleAdvanced extends AbstExpression {
         String strFrgzSql = "SELECT ZTFRNPK FROM ( SELECT ZTFRNPK FROM BO_EU_ZTFRGZ_M M,BO_EU_ZTFRGZ_D D WHERE M.BINDID = D.BINDID AND ( D.SPUSRR = '" + strUserid + "' OR INSTR( M.SQUSER, '" + strUserid + "' ) > 0 ) UNION ALL" + " SELECT FRDW_PK AS ZTFRNPK" + " FROM BO_TJ_REVIEWER_FR" + " WHERE ( CWBP = '" + strUserid + "'" + " OR CWJH = '" + strUserid + "'" + " OR CWYZ = '" + strUserid + "'" + " OR CWDA = '" + strUserid + "'" + " OR CWCN = '" + strUserid + "'" + " OR CWKJ = '" + strUserid + "'" + " OR INSTR( SQ_USER, '" + strUserid + "' ) > 0" + " ) ) GROUP BY ZTFRNPK";
         List<RowMap> lsFrgzData = DBSql.getMaps(strFrgzSql, new Object[0]);
         if (lsFrgzData.size() > 0) {
-            List<String> lsFrdw = new ArrayList();
-
-            for(RowMap frgzData : lsFrgzData) {
+            List<String> lsFrdw = new ArrayList<>();
+            for (RowMap frgzData : lsFrgzData) {
                 lsFrdw.add(frgzData.getString("ZTFRNPK"));
             }
-
             strFrdwWhere = tjhtglUtil.getOracleSQLIn(lsFrdw, lsFrdw.size(), REV_COMP);
         }
 
