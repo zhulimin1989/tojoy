@@ -8,7 +8,6 @@ import com.actionsoft.apps.resource.AppContext;
 import com.actionsoft.apps.resource.plugin.profile.AWSPluginProfile;
 import com.actionsoft.apps.resource.plugin.profile.AtFormulaPluginProfile;
 import com.awspaas.user.apps.tjapmgt.at.getAuthorizedPerson;
-import com.awspaas.user.apps.tjapmgt.at.getBMFZR;
 import com.awspaas.user.apps.tjapmgt.at.getBMIDbyCreatuser;
 import com.awspaas.user.apps.tjapmgt.at.getDWFZR;
 import com.awspaas.user.apps.tjapmgt.at.getMangerByDeptid;

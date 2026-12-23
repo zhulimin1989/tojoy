@@ -35,8 +35,10 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -48,9 +50,10 @@ import java.util.Map;
  * 同一合同历次事件 src_id 不同、合同号也可能不同：先按 src_id 幂等；
  * apply_type=0/1/3 且 src_id 未落库则新开流程；apply_type=2 按合同号定位已有台账，原地改 APPLY_TYPE=2。
  * 逐条提交，部分失败返回 code=206。主表不必落 BATCH_ID。
+ * 另提供只读查询 queryContract：按 src_id（可附带 ma_con_no）查是否已落库，不建流程、不改表。
  */
 @Controller(type = HandlerType.OPENAPI, apiName = "SyncContractToBpmApi",
-        desc = "老板对接系统(LBDJ)合同同步到BPM合同台账，支持单条/批量、新建单据/终止合同")
+        desc = "老板对接系统(LBDJ)合同同步到BPM合同台账，支持同步与按src_id查询是否落库")
 public class SyncContractToBpmApi {
 
     /**
@@ -118,6 +121,11 @@ public class SyncContractToBpmApi {
      */
     private static final String DEFAULT_SYSTEM = "LBDJ";
     /**
+     * 同一 src_id 串行锁分段：避免并发重推穿越“查无记录→落库”窗口重复建单。
+     * 单 JVM 内有效；生产库仍建议保留 SYSTEM+SRC_ID 唯一索引兜底跨节点并发。
+     */
+    private static final Object[] SRC_ID_LOCKS = initSrcIdLocks();
+    /**
      * 老板对接事业部在 ORGDEPARTMENT 中的主键。
      * 经办部门路径、归属单位、所属集团都按该 ID 用 ORGAPI 解析，不写死部门名称。
      */
@@ -179,6 +187,7 @@ public class SyncContractToBpmApi {
      * 附件超过该大小（20MB）改走 HTTP Range 分片下载。
      */
     private static final long FILE_RANGE_THRESHOLD_BYTES = 20L * 1024 * 1024;
+
     /**
      * HTTP Range 分片大小：每片 8MB。
      */
@@ -302,6 +311,88 @@ public class SyncContractToBpmApi {
     }
 
     /**
+     * 只读查询合同是否已同步到 BPM 台账。
+     * 主要逻辑：
+     * 1. 验签（access_key 须为 LBDJ），不建流程、不改表、不补附件；
+     * 2. 解析 data 中的 src_ids / src_id，可附带 ma_con_no / ma_con_nos；只查 SYSTEM=LBDJ；
+     * 3. 有 src_id 先按 SRC_ID 查，没有命中再用 ma_con_no；都没有则 found=false（未同步，不是入口失败）；
+     * 4. 找到则回写 bindId、spdh、apply_type、APV_ST、流程是否结束、附件是否齐；
+     * 5. 找到 + 审批完成 + 流程结束 + 附件齐 → syncOk=true；附件不齐则台账在、需重推附件。
+     *
+     * @param data      查询 JSON：{src_ids:[...]}，或 {src_id, ma_con_no}，或 items 数组
+     * @param accessKey 调用方标识，须为 LBDJ
+     * @param timestamp 签名时间戳
+     * @param sig       签名
+     * @param sigMethod 签名算法
+     * @param format    返回格式
+     * @return JSON，含 code、foundCount、notFoundCount、syncOkCount、data
+     */
+    @Mapping(value = "SyncContractToBpmApi.queryContract")
+    public String queryContract(@Param(value = "data", required = true) String data,
+                                @Param(value = "access_key", required = true) String accessKey,
+                                @Param(value = "timestamp", required = true) String timestamp,
+                                @Param(value = "sig", required = true) String sig,
+                                @Param(value = "sig_method", required = true) String sigMethod,
+                                @Param(value = "format", required = true) String format) {
+        try {
+            log.info("SyncContractToBpmApi.queryContract 收到请求, dataLen={}",
+                    data == null ? 0 : data.length());
+            Map<String, Object> args = new HashMap<String, Object>(7);
+            args.put("accessKey", accessKey);
+            args.put("timestamp", timestamp);
+            args.put("sigMethod", sigMethod);
+            args.put("format", format);
+            args.put("sig", sig);
+            args.put("cmd", "SyncContractToBpmApi.queryContract");
+            args.put("data", data);
+            if (!"true".equals(checkSign(args))) {
+                return error("签名校验失败");
+            }
+            if (data == null || data.trim().isEmpty()) {
+                return error("data 不能为空：请传 src_ids 或 ma_con_no");
+            }
+            Object parsed = JSONObject.parse(data);
+            JSONArray items = extractQueryItems(parsed);
+            if (items.isEmpty()) {
+                return error("data 中没有查询条件：请传 src_ids / src_id，可附带 ma_con_no");
+            }
+            if (items.size() > MAX_BATCH_SIZE) {
+                return error("单批查询数量不能超过" + MAX_BATCH_SIZE + "条，本次共" + items.size() + "条");
+            }
+            List<Map<String, Object>> results = new ArrayList<Map<String, Object>>();
+            int foundCount = 0;
+            int notFoundCount = 0;
+            int syncOkCount = 0;
+            for (int i = 0; i < items.size(); i++) {
+                Map<String, Object> item;
+                try {
+                    Object element = items.get(i);
+                    if (!(element instanceof JSONObject)) {
+                        throw new Exception("第" + (i + 1) + "条查询条件不是JSON对象");
+                    }
+                    item = queryOne((JSONObject) element, i);
+                } catch (Exception ex) {
+                    log.error("SyncContractToBpmApi.queryContract 第{}条失败", i, ex);
+                    item = queryMissItem(i, "", "", "查询失败：" + ex.getMessage());
+                }
+                results.add(item);
+                if (Boolean.TRUE.equals(item.get("found"))) {
+                    foundCount++;
+                } else {
+                    notFoundCount++;
+                }
+                if (Boolean.TRUE.equals(item.get("syncOk"))) {
+                    syncOkCount++;
+                }
+            }
+            return queryResult(items.size(), foundCount, notFoundCount, syncOkCount, results);
+        } catch (Exception e) {
+            log.error("SyncContractToBpmApi.queryContract 异常", e);
+            return error("系统异常：" + e.getMessage());
+        }
+    }
+
+    /**
      * 处理一条合同。
      * 主要逻辑：
      * 1. 校验 src_id、合同号；规范化申请类型；src_parent_id 可空，不参与是否终止/新建的判断；
@@ -318,6 +409,21 @@ public class SyncContractToBpmApi {
      */
     private Map<String, Object> syncOne(JSONObject src, int index) throws Exception {
         String srcId = checkRequired(src, new String[]{"src_id", "srcId", "SRC_ID"}, "外部系统数据主键src_id");
+        // 同一 src_id 在单 JVM 内串行处理，避免并发重推在“查无记录→建流程/落库”窗口内重复建单
+        synchronized (srcIdLock(srcId)) {
+            return syncOneLocked(src, index, srcId);
+        }
+    }
+
+    /**
+     * 已按 src_id 加锁的单条同步实现，参数校验与幂等/新建逻辑见 syncOne。
+     *
+     * @param src   一条合同 JSON
+     * @param index 在本批次中的下标
+     * @param srcId 已校验的外部系统数据主键
+     * @return 本条成功或失败明细
+     */
+    private Map<String, Object> syncOneLocked(JSONObject src, int index, String srcId) throws Exception {
         String maConNo = checkRequired(src, new String[]{"ma_con_no", "conNo", "合同号", "合同编号", "MA_CON_NO"}, "合同号");
         String applyType = normalizeApplyType(first(src, "apply_type", "applyType", "申请类型", "APPLY_TYPE"));
         String srcParentId = first(src, "src_parent_id", "srcParentId", "SRC_PARENT_ID");
@@ -371,11 +477,11 @@ public class SyncContractToBpmApi {
             ywx = DEFAULT_YWX;
         }
         RowMap ywxMap = DBSql.getMap(
-                "select YWX,SSJT,SSJTID from BO_EU_YWXWH where ywx='" + sql(ywx) + "'",
+                "SELECT YWX,SSJT,SSJTID from BO_EU_YWXWH where ywx='" + sql(ywx) + "'",
                 new Object[]{});
         if (ywxMap == null || ywxMap.isEmpty()) {
             ywxMap = DBSql.getMap(
-                    "select YWX,SSJT,SSJTID from " + BO_CONTRACT_P
+                    "SELECT YWX,SSJT,SSJTID from " + BO_CONTRACT_P
                             + " where YWX='" + sql(ywx)
                             + "' and SSJT is not null and rownum=1",
                     new Object[]{});
@@ -489,16 +595,13 @@ public class SyncContractToBpmApi {
         }
         Date signDt = parseDate(first(src, "sign_dt", "signDt", "签订日期", "签署日期"));
         Date effDt = parseDate(first(src, "eff_dt", "effDt", "生效日期"));
-        Date expDt = parseDate(first(src, "exp_dt", "expDt", "到期日期"));
         if (signDt != null) {
             boP.set("SIGN_DT", signDt);
         }
         if (effDt != null) {
             boP.set("EFF_DT", effDt);
         }
-        if (expDt != null) {
-            boP.set("EXP_DT", expDt);
-        }
+        fillExpDt(boP, src, effDt);
         boP.set("DJCJRQ", new Date());
         if (StringUtils.isNotEmpty(ownership)) {
             boP.set("OWNERSHIP", ownership);
@@ -1822,6 +1925,247 @@ public class SyncContractToBpmApi {
     }
 
     /**
+     * 从查询报文抽出查询项，每项含 src_id 和/或 ma_con_no。
+     * 主要逻辑：支持 {src_ids:[...]}、{src_id, ma_con_no}、{ma_con_nos:[...]}、
+     * items/list 对象数组，或字符串数组（视为 src_id）。
+     *
+     * @param parsed 已解析的 data
+     * @return 查询项数组，可能为空
+     */
+    private JSONArray extractQueryItems(Object parsed) {
+        JSONArray items = new JSONArray();
+        if (parsed == null) {
+            return items;
+        }
+        if (parsed instanceof JSONArray) {
+            appendQueryElements(items, (JSONArray) parsed, true);
+            return items;
+        }
+        if (!(parsed instanceof JSONObject)) {
+            return items;
+        }
+        JSONObject root = (JSONObject) parsed;
+        JSONArray named = firstJsonArray(root, "items", "list", "queries");
+        if (named != null) {
+            appendQueryElements(items, named, true);
+            return items;
+        }
+        JSONArray srcIds = firstJsonArray(root, "src_ids", "srcIds", "SRC_IDS");
+        JSONArray maNos = firstJsonArray(root, "ma_con_nos", "maConNos", "合同号列表");
+        if (srcIds != null) {
+            appendQueryElements(items, srcIds, true);
+        }
+        if (maNos != null) {
+            appendQueryElements(items, maNos, false);
+        }
+        String srcOne = first(root, "src_id", "srcId", "SRC_ID");
+        String noOne = first(root, "ma_con_no", "conNo", "合同号", "合同编号", "MA_CON_NO");
+        if (srcIds == null && maNos == null) {
+            if (StringUtils.isNotEmpty(srcOne) || StringUtils.isNotEmpty(noOne)) {
+                items.add(queryKey(srcOne, noOne));
+            }
+        } else {
+            if (srcIds == null && StringUtils.isNotEmpty(srcOne)) {
+                items.add(queryKey(srcOne, ""));
+            }
+            if (maNos == null && StringUtils.isNotEmpty(noOne)) {
+                items.add(queryKey("", noOne));
+            }
+        }
+        return items;
+    }
+
+    /**
+     * 把数组元素追加为查询项。字符串按 src_id 或合同号解释。
+     */
+    private static void appendQueryElements(JSONArray items, JSONArray arr, boolean asSrcId) {
+        if (arr == null) {
+            return;
+        }
+        for (int i = 0; i < arr.size(); i++) {
+            Object el = arr.get(i);
+            if (el instanceof JSONObject) {
+                items.add(el);
+            } else if (el != null) {
+                String s = String.valueOf(el).trim();
+                if (s.length() > 0) {
+                    items.add(asSrcId ? queryKey(s, "") : queryKey("", s));
+                }
+            }
+        }
+    }
+
+    /**
+     * 组装一条查询键。
+     */
+    private static JSONObject queryKey(String srcId, String maConNo) {
+        JSONObject one = new JSONObject();
+        if (StringUtils.isNotEmpty(srcId)) {
+            one.put("src_id", srcId);
+        }
+        if (StringUtils.isNotEmpty(maConNo)) {
+            one.put("ma_con_no", maConNo);
+        }
+        return one;
+    }
+
+    /**
+     * 按候选键取第一个 JSONArray；值为单个字符串时包成单元素数组。
+     */
+    private static JSONArray firstJsonArray(JSONObject root, String... keys) {
+        if (root == null) {
+            return null;
+        }
+        for (int i = 0; i < keys.length; i++) {
+            if (!root.containsKey(keys[i])) {
+                continue;
+            }
+            Object v = root.get(keys[i]);
+            if (v instanceof JSONArray) {
+                return (JSONArray) v;
+            }
+            if (v != null && StringUtils.isNotEmpty(String.valueOf(v).trim())) {
+                JSONArray arr = new JSONArray();
+                arr.add(String.valueOf(v).trim());
+                return arr;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 查一条 LBDJ 台账并组装明细。
+     * 主要逻辑：src_id 优先；未命中再用 ma_con_no；都没有则未同步。
+     * 终止单（APPLY_TYPE=2）不要求存档附件。
+     *
+     * @param src   一条查询条件
+     * @param index 本批下标
+     * @return 查询明细
+     */
+    private Map<String, Object> queryOne(JSONObject src, int index) {
+        String srcId = first(src, "src_id", "srcId", "SRC_ID");
+        String maConNo = first(src, "ma_con_no", "conNo", "合同号", "合同编号", "MA_CON_NO");
+        if (StringUtils.isEmpty(srcId) && StringUtils.isEmpty(maConNo)) {
+            return queryMissItem(index, "", "", "请传src_id或ma_con_no");
+        }
+        RowMap row = null;
+        if (StringUtils.isNotEmpty(srcId)) {
+            row = findQueryBySrcId(srcId);
+        }
+        if (row == null && StringUtils.isNotEmpty(maConNo)) {
+            row = findQueryByMaConNo(maConNo);
+        }
+        if (row == null || row.isEmpty()) {
+            return queryMissItem(index, srcId, maConNo, "未同步");
+        }
+        String bindId = nvl(row.getString("BINDID"));
+        String applyType = nvl(row.getString("APPLY_TYPE"));
+        String apvSt = nvl(row.getString("APV_ST"));
+        boolean processEnded = false;
+        if (StringUtils.isNotEmpty(bindId)) {
+            try {
+                processEnded = SDK.getProcessAPI().isEndById(bindId);
+            } catch (Exception e) {
+                log.warn("queryContract 读取流程结束状态失败 bindId={}", bindId, e);
+            }
+        }
+        boolean attachOk = "2".equals(applyType) || StringUtils.isNotEmpty(nvl(row.getString("ARCHIVES_FILE")));
+        boolean syncOk = "审批完成".equals(apvSt) && processEnded && attachOk;
+        String message;
+        if (syncOk) {
+            message = "同步成功";
+        } else if (!attachOk) {
+            message = "台账已存在，附件未齐，请用同一src_id重推附件";
+        } else if (!processEnded || !"审批完成".equals(apvSt)) {
+            message = "台账已存在但流程未完成";
+        } else {
+            message = "台账已存在";
+        }
+        Map<String, Object> item = new LinkedHashMap<String, Object>();
+        item.put("index", index);
+        item.put("found", Boolean.TRUE);
+        item.put("src_id", nvl(row.getString("SRC_ID")));
+        item.put("ma_con_no", nvl(row.getString("MA_CON_NO")));
+        item.put("bindId", bindId);
+        item.put("spdh", nvl(row.getString("SPDH")));
+        item.put("apply_type", applyType);
+        item.put("apv_st", apvSt);
+        item.put("processEnded", Boolean.valueOf(processEnded));
+        item.put("attachOk", Boolean.valueOf(attachOk));
+        item.put("syncOk", Boolean.valueOf(syncOk));
+        item.put("message", message);
+        return item;
+    }
+
+    /**
+     * 未找到或条件不足时的查询明细，found/syncOk 均为 false。
+     */
+    private static Map<String, Object> queryMissItem(int index, String srcId, String maConNo, String message) {
+        Map<String, Object> item = new LinkedHashMap<String, Object>();
+        item.put("index", index);
+        item.put("found", Boolean.FALSE);
+        item.put("src_id", nvl(srcId));
+        item.put("ma_con_no", nvl(maConNo));
+        item.put("bindId", "");
+        item.put("spdh", "");
+        item.put("apply_type", "");
+        item.put("apv_st", "");
+        item.put("processEnded", Boolean.FALSE);
+        item.put("attachOk", Boolean.FALSE);
+        item.put("syncOk", Boolean.FALSE);
+        item.put("message", message);
+        return item;
+    }
+
+    /**
+     * 组装查询批次返回。查询本身成功即为 code=200，找不到不算失败。
+     */
+    private static String queryResult(int total, int foundCount, int notFoundCount, int syncOkCount,
+                                      List<Map<String, Object>> data) {
+        Map<String, Object> res = new LinkedHashMap<String, Object>();
+        res.put("code", "200");
+        res.put("message", "查询完成");
+        res.put("total", total);
+        res.put("foundCount", foundCount);
+        res.put("notFoundCount", notFoundCount);
+        res.put("syncOkCount", syncOkCount);
+        res.put("data", data);
+        return JSONObject.toJSONString(res);
+    }
+
+    /**
+     * 按外部主键查 LBDJ 台账最新一条，供只读查询（含存档附件字段）。
+     */
+    private RowMap findQueryBySrcId(String srcId) {
+        if (StringUtils.isEmpty(srcId)) {
+            return null;
+        }
+        return DBSql.getMap(
+                "select * from (select ID,BINDID,APPLY_TYPE,APV_ST,CON_ST,SPDH,MA_CON_NO,"
+                        + "HTQSFH,SRC_ID,SRC_PARENT_ID,OPERATOR,ARCHIVES_FILE from "
+                        + BO_CONTRACT_P + " where SYSTEM='" + sql(DEFAULT_SYSTEM)
+                        + "' and SRC_ID='" + sql(srcId)
+                        + "' order by CREATEDATE desc) t where rownum=1",
+                new Object[]{});
+    }
+
+    /**
+     * 按合同号查 LBDJ 台账最新一条，供只读查询。
+     */
+    private RowMap findQueryByMaConNo(String maConNo) {
+        if (StringUtils.isEmpty(maConNo)) {
+            return null;
+        }
+        return DBSql.getMap(
+                "select * from (select ID,BINDID,APPLY_TYPE,APV_ST,CON_ST,SPDH,MA_CON_NO,"
+                        + "HTQSFH,SRC_ID,SRC_PARENT_ID,OPERATOR,ARCHIVES_FILE from "
+                        + BO_CONTRACT_P + " where SYSTEM='" + sql(DEFAULT_SYSTEM)
+                        + "' and MA_CON_NO='" + sql(maConNo)
+                        + "' order by CREATEDATE desc) t where rownum=1",
+                new Object[]{});
+    }
+
+    /**
      * 计算字符串按 UTF-8 编码后的字节数，用于请求体大小校验，避免再分配一份字节数组。
      */
     private static long utf8Length(String value) {
@@ -1984,40 +2328,129 @@ public class SyncContractToBpmApi {
 
     /**
      * 回填项目编号和一/二/三级名称。
-     * 主要逻辑：prj_code、prj_nm_lvl3 必填，有值用对方的；
-     * prj_nm_lvl1 或 prj_nm_lvl2 为空时按 prj_code 查 VIEW_TJ_HTPROJECT，
-     * 查到则把空的一级/二级名称用 PRJNM1/PRJNM2 补上，查不到空字段保持空。
+     * 主要逻辑：对方不再传 prj_code；prj_nm_lvl3 必填，语义是三级项目编码，写入主表 PRJ_CODE。
+     * 一级/二级名称：传了用对方的；没传则按三级编码查 VIEW_TJ_HTPROJECT 的 PRJNM1/PRJNM2，仍空则报一级/二级项目为空。
+     * 三级名称：一律按三级编码查视图 PRJNM3 回填主表 PRJ_NM_LVL3，不用对方值当名称。
+     * 视图里一/二/三级名称都没有时，提示未找到对应项目。
      *
      * @param boP 合同主表 BO
      * @param src 对方合同 JSON
      */
     private void fillProjectFields(BO boP, JSONObject src) throws Exception {
-        String prjCode = checkRequired(src, new String[]{"prj_code", "prjCode", "项目编号"}, "项目编号prj_code");
-        String lvl3 = checkRequired(src, new String[]{
-                "prj_nm_lvl3", "prjNmLvl3", "项目名称（三级）", "项目名称(三级)"}, "项目名称（三级）prj_nm_lvl3");
+        String prjCode = checkRequired(src, new String[]{
+                "prj_nm_lvl3", "prjNmLvl3", "三级项目编码", "项目名称（三级）", "项目名称(三级)"},
+                "三级项目编码prj_nm_lvl3");
         String lvl1 = first(src, "prj_nm_lvl1", "prjNmLvl1", "项目名称（一级）", "项目名称(一级)");
         String lvl2 = first(src, "prj_nm_lvl2", "prjNmLvl2", "项目名称（二级）", "项目名称(二级)");
-        if (StringUtils.isEmpty(lvl1) || StringUtils.isEmpty(lvl2)) {
-            RowMap row = lookupHtProject(prjCode);
-            if (row != null && !row.isEmpty()) {
-                if (StringUtils.isEmpty(lvl1)) {
-                    lvl1 = nvl(row.getString("PRJNM1"));
-                }
-                if (StringUtils.isEmpty(lvl2)) {
-                    lvl2 = nvl(row.getString("PRJNM2"));
-                }
-            }
+        RowMap row = lookupHtProject(prjCode);
+        String db1 = "";
+        String db2 = "";
+        String db3 = "";
+        if (row != null && !row.isEmpty()) {
+            db1 = nvl(row.getString("PRJNM1")).trim();
+            db2 = nvl(row.getString("PRJNM2")).trim();
+            db3 = nvl(row.getString("PRJNM3")).trim();
+        }
+        if (StringUtils.isEmpty(db1) && StringUtils.isEmpty(db2) && StringUtils.isEmpty(db3)) {
+            throw new Exception("未找到三级项目编码" + prjCode + "对应的一级、二级、三级项目");
+        }
+        if (StringUtils.isEmpty(lvl1)) {
+            lvl1 = db1;
+        }
+        if (StringUtils.isEmpty(lvl1)) {
+            throw new Exception("一级项目为空");
+        }
+        if (StringUtils.isEmpty(lvl2)) {
+            lvl2 = db2;
+        }
+        if (StringUtils.isEmpty(lvl2)) {
+            throw new Exception("二级项目为空");
+        }
+        if (StringUtils.isEmpty(db3)) {
+            throw new Exception("三级项目名称为空");
         }
         boP.set("PRJ_CODE", prjCode);
         boP.set("PRJ_NM_LVL1", lvl1);
         boP.set("PRJ_NM_LVL2", lvl2);
-        boP.set("PRJ_NM_LVL3", lvl3);
+        boP.set("PRJ_NM_LVL3", db3);
     }
 
     /**
-     * 按项目编号查合同项目视图，补一级/二级名称。
+     * 回填到期日期 EXP_DT。
+     * 主要逻辑：exp_dt 有值则原样写入，不再校验、不再用服务期限重算；
+     * 没传则服务期限 service_period、期限单位 period_unit（年/月/日）必填，
+     * 在生效日期 eff_dt 上按期限加算得到到期日。
      *
-     * @param prjCode 对方项目编号 PRJPK
+     * @param boP   合同主表 BO
+     * @param src   对方合同 JSON
+     * @param effDt 已解析的生效日期，计算到期日时必填
+     */
+    private void fillExpDt(BO boP, JSONObject src, Date effDt) throws Exception {
+        String expRaw = first(src, "exp_dt", "expDt", "到期日期");
+        if (StringUtils.isNotEmpty(expRaw)) {
+            Date expDt = parseDate(expRaw);
+            if (expDt == null) {
+                throw new Exception("到期日期exp_dt格式不正确");
+            }
+            boP.set("EXP_DT", expDt);
+            return;
+        }
+        if (effDt == null) {
+            throw new Exception("到期日期为空时，生效日期eff_dt不能为空");
+        }
+        String periodRaw = first(src, "service_period", "servicePeriod", "服务期限");
+        if (StringUtils.isEmpty(periodRaw)) {
+            throw new Exception("到期日期为空时，服务期限service_period不能为空");
+        }
+        String unitRaw = first(src, "period_unit", "periodUnit", "服务期限单位");
+        if (StringUtils.isEmpty(unitRaw)) {
+            throw new Exception("到期日期为空时，服务期限单位period_unit不能为空");
+        }
+        int period = parsePositiveInt(periodRaw, "服务期限service_period");
+        int field = periodCalendarField(unitRaw);
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(effDt);
+        cal.add(field, period);
+        boP.set("EXP_DT", cal.getTime());
+    }
+
+    /**
+     * 把服务期限解析为正整数；小数或非数字抛中文异常。
+     */
+    private static int parsePositiveInt(String raw, String label) throws Exception {
+        int n;
+        try {
+            n = Integer.parseInt(raw.trim());
+        } catch (NumberFormatException e) {
+            throw new Exception(label + "须为正整数");
+        }
+        if (n <= 0) {
+            throw new Exception(label + "须为正整数");
+        }
+        return n;
+    }
+
+    /**
+     * 服务期限单位映射到 Calendar 字段。只认年/月/日（及常见英文别名）。
+     */
+    private static int periodCalendarField(String unit) throws Exception {
+        String u = unit.trim();
+        if ("年".equals(u) || "year".equalsIgnoreCase(u)) {
+            return Calendar.YEAR;
+        }
+        if ("月".equals(u) || "month".equalsIgnoreCase(u)) {
+            return Calendar.MONTH;
+        }
+        if ("日".equals(u) || "天".equals(u) || "day".equalsIgnoreCase(u)) {
+            return Calendar.DATE;
+        }
+        throw new Exception("服务期限单位period_unit须为年/月/日");
+    }
+
+    /**
+     * 按三级项目编码查合同项目视图，取一/二/三级名称。
+     *
+     * @param prjCode 入参 prj_nm_lvl3，对应视图 PRJPK
      * @return 聚合后的一行；没有则 null
      */
     private RowMap lookupHtProject(String prjCode) {
@@ -2372,9 +2805,21 @@ public class SyncContractToBpmApi {
             return "";
         }
         for (String key : keys) {
-            String v = json.getString(key);
+            Object raw = json.get(key);
+            if (raw == null) {
+                continue;
+            }
+            String v;
+            if (raw instanceof String) {
+                v = ((String) raw).trim();
+            } else if (raw instanceof Number) {
+                v = String.valueOf(raw).trim();
+            } else {
+                v = json.getString(key);
+                v = v == null ? "" : v.trim();
+            }
             if (StringUtils.isNotEmpty(v)) {
-                return v.trim();
+                return v;
             }
         }
         return "";
@@ -2404,6 +2849,22 @@ public class SyncContractToBpmApi {
     /**
      * null 转空串，避免 JSON 回写出现 null 或 SQL 拼出 "null"。
      */
+    private static Object[] initSrcIdLocks() {
+        Object[] locks = new Object[64];
+        for (int i = 0; i < locks.length; i++) {
+            locks[i] = new Object();
+        }
+        return locks;
+    }
+
+    /**
+     * 按 src_id 取分段锁。
+     */
+    private static Object srcIdLock(String srcId) {
+        int hash = srcId == null ? 0 : srcId.hashCode();
+        return SRC_ID_LOCKS[(hash & Integer.MAX_VALUE) % SRC_ID_LOCKS.length];
+    }
+
     private static String nvl(String v) {
         return v == null ? "" : v;
     }

@@ -1,0 +1,219 @@
+======== NEW_ONE ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"181d1c7d-4ec8-4f65-aa37-19fd03a08e60","spdh":"2026122200086","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TEST-1797930016269","attachOk":true,"bindId":"5e18de52-5bdc-45e5-8709-e558d6b2c066","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT NEW_ONE PASS
+======== NEW_ALIAS ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"0565d1c9-b809-4f63-a603-23c56680c458","spdh":"2026122200087","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-ALIAS-1797930017783","attachOk":true,"bindId":"df55b6d9-1e14-4063-9242-8b57c97d62eb","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT NEW_ALIAS PASS
+======== DOC_ALIAS ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"-1","data":[{"src_id":"97522eb9-0f27-4672-ad07-574dc689406d","spdh":"","src_parent_id":"","success":false,"index":0,"message":"未找到三级项目编码企座标准化对应的一级、二级、三级项目","ma_con_no":"LBDJ-ALIAS2-1797930019150","attachOk":false,"bindId":""}],"failCount":1,"successCount":0,"message":"全部失败","batchId":""}
+RESULT DOC_ALIAS FAIL 期望 code=200 实际=-1 全部失败
+java.lang.Exception: 期望 code=200 实际=-1 全部失败
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.execWithKey(TestContract.java:2447)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.exec(TestContract.java:2323)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.runCase(TestContract.java:904)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.main(TestContract.java:87)
+======== DEFAULTS_OMIT ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"0a47e4d7-d735-4ad5-b9c8-3800021676af","spdh":"2026122200088","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-DEF-1797930019191","attachOk":true,"bindId":"f64bad37-e909-456d-ac91-f7c46377749e","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT DEFAULTS_OMIT PASS
+======== DATE_FORMATS ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"a8ec3326-a922-4b40-a818-bb3f8c395b5d","spdh":"2026122200089","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-DATE-1797930020526","attachOk":true,"bindId":"158c4563-1e02-4c90-a4c7-0f5c5bfa2f92","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"0e4c13a0-6190-4c57-adb9-71f2b66b03fb","spdh":"2026122200090","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-DATEBAD-1797930022009","attachOk":true,"bindId":"8c8e6cb3-b3c1-41ba-a38f-109a6bc473c9","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT DATE_FORMATS PASS
+======== EXP_CALC_YEAR ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"a75bc3dd-b051-484f-a87f-55b824113f4c","spdh":"2026122200091","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EXPY-1797930023390","attachOk":true,"bindId":"b60d9e2b-d558-464b-a197-e07661d4fae2","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+EXP bindId=b60d9e2b-d558-464b-a197-e07661d4fae2 exp_dt=2027-01-01
+RESULT EXP_CALC_YEAR PASS
+======== EXP_CALC_MONTH ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"b439d56f-5bd2-4f62-bd22-8dd9a1207118","spdh":"2026122200092","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EXPM-1797930025900","attachOk":true,"bindId":"9112818b-c82e-47cf-81ec-1868c264d73e","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+EXP bindId=9112818b-c82e-47cf-81ec-1868c264d73e exp_dt=2026-07-01
+RESULT EXP_CALC_MONTH PASS
+======== EXP_CALC_DAY ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"8a011d5b-9169-4dc2-9300-534b545dbba0","spdh":"2026122200093","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EXPD-1797930027267","attachOk":true,"bindId":"e74a5ea9-9678-4576-bc29-485a49a14daf","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+EXP bindId=e74a5ea9-9678-4576-bc29-485a49a14daf exp_dt=2026-01-13
+RESULT EXP_CALC_DAY PASS
+======== EXP_GIVEN_SKIP_PERIOD ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"81b2eec0-d4a4-4445-af27-b4b9b9ca4b7d","spdh":"2026122200094","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EXPSKIP-1797930028648","attachOk":true,"bindId":"ff42c434-8657-494a-8422-c9451a9ece01","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+EXP bindId=ff42c434-8657-494a-8422-c9451a9ece01 exp_dt=2027-12-31
+RESULT EXP_GIVEN_SKIP_PERIOD PASS
+======== EXP_GIVEN_KEEP ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"f0088e1e-6200-4ba1-9b48-8e312b298c18","spdh":"2026122200095","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EXPKEEP-1797930030073","attachOk":true,"bindId":"de35c76d-0995-4ba8-a2a6-3d5749c74e26","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+EXP bindId=de35c76d-0995-4ba8-a2a6-3d5749c74e26 exp_dt=2028-06-30
+RESULT EXP_GIVEN_KEEP PASS
+======== MISS_EXP_PERIOD ========
+api=SyncContractToBpmApi.syncContract expect=-1
+{"total":1,"attachFailCount":0,"code":"-1","data":[{"src_id":"6ff7a397-ee4c-4830-b489-3b4b0950c862","spdh":"","src_parent_id":"","success":false,"index":0,"message":"到期日期为空时，服务期限service_period不能为空","ma_con_no":"LBDJ-NOEXP-1797930031577","attachOk":false,"bindId":""}],"failCount":1,"successCount":0,"message":"全部失败","batchId":""}
+RESULT MISS_EXP_PERIOD PASS
+======== MISS_PERIOD_UNIT ========
+api=SyncContractToBpmApi.syncContract expect=-1
+{"total":1,"attachFailCount":0,"code":"-1","data":[{"src_id":"fb9a7972-e8b2-458b-a58e-02f789f5a1c9","spdh":"","src_parent_id":"","success":false,"index":0,"message":"到期日期为空时，服务期限单位period_unit不能为空","ma_con_no":"LBDJ-NOUNIT-1797930031609","attachOk":false,"bindId":""}],"failCount":1,"successCount":0,"message":"全部失败","batchId":""}
+RESULT MISS_PERIOD_UNIT PASS
+======== MISS_EFF_FOR_EXP ========
+api=SyncContractToBpmApi.syncContract expect=-1
+{"total":1,"attachFailCount":0,"code":"-1","data":[{"src_id":"69465104-8413-4590-951d-adab90c6412e","spdh":"","src_parent_id":"","success":false,"index":0,"message":"到期日期为空时，生效日期eff_dt不能为空","ma_con_no":"LBDJ-NOEFF-1797930031636","attachOk":false,"bindId":""}],"failCount":1,"successCount":0,"message":"全部失败","batchId":""}
+RESULT MISS_EFF_FOR_EXP PASS
+======== BAD_PERIOD_UNIT ========
+api=SyncContractToBpmApi.syncContract expect=-1
+{"total":1,"attachFailCount":0,"code":"-1","data":[{"src_id":"b2a11d03-f61c-4dc8-8993-39a2840a4689","spdh":"","src_parent_id":"","success":false,"index":0,"message":"服务期限单位period_unit须为年/月/日","ma_con_no":"LBDJ-BADUNIT-1797930031678","attachOk":false,"bindId":""}],"failCount":1,"successCount":0,"message":"全部失败","batchId":""}
+RESULT BAD_PERIOD_UNIT PASS
+======== APPLY_ILLEGAL ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"d6f957be-89be-4fe9-a9d0-73bea0abf545","spdh":"2026122200096","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-AT9-1797930031716","attachOk":true,"bindId":"11d8d988-3258-431b-b52b-7b972a0b94ea","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT APPLY_ILLEGAL PASS
+======== OPERATOR_DEPT ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"4c0bcbdd-539b-4463-b519-31e83aa622c2","spdh":"2026122200097","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-DEPT-1797930033292","attachOk":true,"bindId":"f427db39-c96c-486d-8754-3ce0f9ed8b08","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT OPERATOR_DEPT PASS
+======== BATCH ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":2,"attachFailCount":0,"code":"200","data":[{"src_id":"2178a5cd-7ff2-4eef-b59e-04d602d05e32","spdh":"2026122200098","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-BATCH-A-1797930034742","attachOk":true,"bindId":"858eb6c7-4050-412c-9aee-006847ef7e0a","apply_type":"0"},{"src_id":"3e7b77ea-03e4-44c2-82ea-cedb2c653eba","spdh":"2026122200099","src_parent_id":"","success":true,"index":1,"ma_con_no":"LBDJ-BATCH-B-1797930034742","attachOk":true,"bindId":"ea1a4d32-8437-4eca-a4b5-c388d7f17da9","apply_type":"0"}],"failCount":0,"successCount":2,"message":"全部成功","batchId":"BATCH-1797930034742"}
+RESULT BATCH PASS
+======== LIST_WRAP ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"47f809a7-9dcf-402c-ba15-5daae1d27d86","spdh":"2026122200100","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-LIST-1797930037568","attachOk":true,"bindId":"02b7531c-3aca-491f-81f8-01d0c6c68850","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT LIST_WRAP PASS
+======== DATA_WRAP ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"44972945-b0df-42fb-a1e4-c57a6c166154","spdh":"2026122200101","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-DATA-1797930039008","attachOk":true,"bindId":"4906efaa-3c9a-4c0b-b833-530644d4e496","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT DATA_WRAP PASS
+======== RAW_ARRAY ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"5e609ce4-b141-4016-927b-a299ef5f555a","spdh":"2026122200102","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-ARR-1797930040451","attachOk":true,"bindId":"e30256da-8679-477b-8bd9-506135cfa838","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT RAW_ARRAY PASS
+======== BATCH_ID_ALIAS ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"68c237e4-4383-410d-b753-00d4b83c7c90","spdh":"2026122200103","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-BID-1797930041831","attachOk":true,"bindId":"468bff46-9e50-4b63-a34e-c465cae59b3e","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":"BID-1797930041831"}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"81922301-affa-4668-9d9e-e42603ac5408","spdh":"2026122200104","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-BNO-1797930043147","attachOk":true,"bindId":"75cced1a-a2e8-48c7-8f5b-f6a67df55bf6","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":"BNO-1797930043147"}
+RESULT BATCH_ID_ALIAS PASS
+======== CHANGE_SAME_NO ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"2202044f-4a9b-4d9a-9052-53b877a714a2","spdh":"2026122200105","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHG-SAME-1797930044684","attachOk":true,"bindId":"bbb59ccd-3662-4585-8954-b88f75aee877","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"24fdafaa-31ed-43c4-9e25-6d25baee6397","spdh":"2026122200106","src_parent_id":"2202044f-4a9b-4d9a-9052-53b877a714a2","success":true,"index":0,"ma_con_no":"LBDJ-CHG-SAME-1797930044684","attachOk":true,"bindId":"2da2aedf-58ef-4573-ad1d-8967fdeb343f","apply_type":"1"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CHANGE_SAME_NO PASS
+======== CHANGE_NEW_NO ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"68ff0871-94ed-4792-87fa-c93039e5982f","spdh":"2026122200107","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHG-OLD-1797930047937","attachOk":true,"bindId":"65023301-ff68-4eb4-a924-17c45a36f80b","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"218fb293-018c-4762-8d17-f61edbb8fa2d","spdh":"2026122200108","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHG-NEW-1797930049756","attachOk":true,"bindId":"17e9b170-842f-40ef-b66d-24ec113d11cc","apply_type":"1"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CHANGE_NEW_NO PASS
+======== CHANGE_TYPE_3 ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"cc1b5100-3c46-4b28-b6d6-c69d046a0a92","spdh":"2026122200109","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHG3-1797930051406","attachOk":true,"bindId":"14e6f3aa-96a7-4577-8eb4-6908173cc7d0","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"30bac14b-dac9-4766-a4f7-41dc761b3f69","spdh":"2026122200110","src_parent_id":"cc1b5100-3c46-4b28-b6d6-c69d046a0a92","success":true,"index":0,"ma_con_no":"LBDJ-CHG3-1797930051406","attachOk":true,"bindId":"b8c875b1-e530-42b3-b651-4710ef261137","apply_type":"3"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"5d025512-4a2a-4675-bc5d-36386c3e001e","spdh":"2026122200111","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHG3B-1797930054569","attachOk":true,"bindId":"527eebfd-610c-4100-aad3-27741bd3309d","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"983d6547-e730-4df7-93f1-79f711d89562","spdh":"2026122200112","src_parent_id":"5d025512-4a2a-4675-bc5d-36386c3e001e","success":true,"index":0,"ma_con_no":"LBDJ-CHG3B-1797930054569","attachOk":true,"bindId":"0639766c-ce67-4b54-9332-848f306fcedd","apply_type":"3"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CHANGE_TYPE_3 PASS
+======== CHANGE_CN ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"c72353ac-6b47-4975-b42f-007041dfde5d","spdh":"2026122200113","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHGCN-1797930057799","attachOk":true,"bindId":"86dfeade-9088-44be-a254-35de2c097244","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"d59f1076-db3d-43a2-aaf6-a1813496bf95","spdh":"2026122200114","src_parent_id":"c72353ac-6b47-4975-b42f-007041dfde5d","success":true,"index":0,"ma_con_no":"LBDJ-CHGCN-1797930057799","attachOk":true,"bindId":"353a257e-986e-4363-8eba-66b81be269dc","apply_type":"1"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CHANGE_CN PASS
+======== CHANGE_WITH_PARENT ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"e7b3edda-1c73-4761-9ea9-4da82ee03882","spdh":"2026122200115","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-CHGP-1797930061268","attachOk":true,"bindId":"84dda92a-0e22-49ac-a3ec-ff64c5157978","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"93bae197-5de7-462d-8b07-a13eacfcb1ec","spdh":"2026122200116","src_parent_id":"e7b3edda-1c73-4761-9ea9-4da82ee03882","success":true,"index":0,"ma_con_no":"LBDJ-CHGP-1797930061268-01","attachOk":true,"bindId":"6b67fcfd-670d-4a95-a3c3-bb5d447710f8","apply_type":"1"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CHANGE_WITH_PARENT PASS
+======== TERMINATE_BY_NO ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"c0067f3b-2258-4ca9-9eff-bba72f3fe2d6","spdh":"2026122200117","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERM-NO-1797930064328","attachOk":true,"bindId":"62af6437-8672-4a8f-89c1-da745dfa7cec","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"cb33f3d6-86af-404d-8227-1f7286e2f9f9","spdh":"2026122200117","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-TERM-NO-1797930064328","attachOk":true,"bindId":"62af6437-8672-4a8f-89c1-da745dfa7cec","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_BY_NO PASS
+======== TERMINATE_BY_SRC ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"a52c87be-a135-4e77-8c15-5269d34a23c2","spdh":"2026122200118","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERMSRC-1797930065847","attachOk":true,"bindId":"d895da92-6999-462e-aa1a-9c1b8e51c354","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"a52c87be-a135-4e77-8c15-5269d34a23c2","spdh":"2026122200118","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-TERMSRC-1797930065847","attachOk":true,"bindId":"d895da92-6999-462e-aa1a-9c1b8e51c354","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_BY_SRC PASS
+======== TERMINATE_CN ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"059d1dac-73eb-468a-8d02-1e32f1775d1a","spdh":"2026122200119","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERMCN-1797930067423","attachOk":true,"bindId":"f18d32f6-946e-4475-a89d-4d3beb158b48","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"5f899f20-0ac9-4e16-a180-04577c67e931","spdh":"2026122200119","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-TERMCN-1797930067423","attachOk":true,"bindId":"f18d32f6-946e-4475-a89d-4d3beb158b48","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"f2e89b75-2db7-4fee-8617-e985ca1d1886","spdh":"2026122200120","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-JIEYUE-1797930069044","attachOk":true,"bindId":"f0344141-a634-4387-bd46-13d3ef7827e1","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"90453126-18ea-4eaf-97db-d1266c4cd60e","spdh":"2026122200120","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-JIEYUE-1797930069044","attachOk":true,"bindId":"f0344141-a634-4387-bd46-13d3ef7827e1","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"968d902e-1d68-48b7-be38-c07131a03219","spdh":"2026122200121","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-JIECHU-1797930070629","attachOk":true,"bindId":"7a3f456b-4066-4861-89da-97eb2d21a188","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"b310f871-d60b-4381-9a02-4d5d5fb0a2a8","spdh":"2026122200121","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-JIECHU-1797930070629","attachOk":true,"bindId":"7a3f456b-4066-4861-89da-97eb2d21a188","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_CN PASS
+======== TERMINATE_IDEM ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"c38d1547-330c-44af-be4e-5d5f18d4cc5f","spdh":"2026122200122","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERM-IDEM-1797930072265","attachOk":true,"bindId":"1147d3a8-b9fe-4216-bfd4-6b7401ad18f0","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"ed07cc01-9f87-4a6d-a915-ef67a37e70a9","spdh":"2026122200122","src_parent_id":"","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-TERM-IDEM-1797930072265","attachOk":true,"bindId":"1147d3a8-b9fe-4216-bfd4-6b7401ad18f0","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"8c446d2d-3f3c-4c51-b8ee-e67d0566390d","spdh":"2026122200122","src_parent_id":"","success":true,"index":0,"message":"原合同已终止，幂等返回","ma_con_no":"LBDJ-TERM-IDEM-1797930072265","attachOk":true,"bindId":"1147d3a8-b9fe-4216-bfd4-6b7401ad18f0","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_IDEM PASS
+======== TERMINATE_WITH_PARENT ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"dc939b15-b0a0-410f-a2b0-6a2e50a853e2","spdh":"2026122200123","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERM-P-1797930073880","attachOk":true,"bindId":"f85a878f-cf95-4782-8abe-2df0bb29356f","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"b61b9590-a7ca-4376-a963-2eefc518460f","spdh":"2026122200123","src_parent_id":"dc939b15-b0a0-410f-a2b0-6a2e50a853e2","success":true,"index":0,"message":"原合同已终止","ma_con_no":"LBDJ-TERM-P-1797930073880","attachOk":true,"bindId":"f85a878f-cf95-4782-8abe-2df0bb29356f","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_WITH_PARENT PASS
+======== TERMINATE_MULTI_NO ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"5f3a1a03-9a5e-4350-9871-fb213509806f","spdh":"2026122200124","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-TERMM-1797930075417","attachOk":true,"bindId":"4185ff44-ee27-4ecc-be1a-d7916aa76204","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"8e269f43-e4a6-4a44-8ad7-23793a65cefe","spdh":"2026122200125","src_parent_id":"5f3a1a03-9a5e-4350-9871-fb213509806f","success":true,"index":0,"ma_con_no":"LBDJ-TERMM-1797930075417","attachOk":true,"bindId":"ff553d2d-ecd3-497b-81ff-ef7eefd6a9aa","apply_type":"1"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"696d3e97-f5d5-44c0-bcd8-0a7b173fcffc","spdh":"2026122200124","src_parent_id":"","success":true,"index":0,"message":"原合同已终止（共2条，合同号=LBDJ-TERMM-1797930075417）","ma_con_no":"LBDJ-TERMM-1797930075417","attachOk":true,"bindId":"4185ff44-ee27-4ecc-be1a-d7916aa76204","apply_type":"2"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT TERMINATE_MULTI_NO PASS
+======== IDEMPOTENT ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"acd1737c-3c98-4c65-b225-3a9e0b8c5455","spdh":"2026122200126","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-IDEM-1797930078515","attachOk":true,"bindId":"f3d67e1c-0501-4a61-a252-2d340676eff0","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"acd1737c-3c98-4c65-b225-3a9e0b8c5455","spdh":"2026122200126","src_parent_id":"","success":true,"index":0,"message":"已存在，幂等校验通过","ma_con_no":"LBDJ-IDEM-1797930078515","attachOk":true,"bindId":"f3d67e1c-0501-4a61-a252-2d340676eff0","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT IDEMPOTENT PASS
+======== IDEMPOTENT_REPAIR ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"c1719e37-e907-4af7-97b8-7a719b953bdf","spdh":"2026122200127","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-REPAIR-1797930080049","attachOk":true,"bindId":"91da4bae-2ebd-4b1a-8847-65d6eccfa91b","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"c1719e37-e907-4af7-97b8-7a719b953bdf","spdh":"2026122200127","src_parent_id":"","success":true,"index":0,"message":"已存在，幂等返回（已补传附件1个）","ma_con_no":"LBDJ-REPAIR-1797930080049","attachOk":true,"bindId":"91da4bae-2ebd-4b1a-8847-65d6eccfa91b","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT IDEMPOTENT_REPAIR PASS
+======== IDEMPOTENT_IGNORE_TYPE ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"b37a5372-e61d-4b8c-9a84-05dd84da1924","spdh":"2026122200128","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-IDEMT-1797930081533","attachOk":true,"bindId":"c9ae264f-9ad9-4bf0-ac88-936a2719ad2d","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"b37a5372-e61d-4b8c-9a84-05dd84da1924","spdh":"2026122200128","src_parent_id":"","success":true,"index":0,"message":"已存在，幂等校验通过","ma_con_no":"LBDJ-IDEMT-1797930081533","attachOk":true,"bindId":"c9ae264f-9ad9-4bf0-ac88-936a2719ad2d","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT IDEMPOTENT_IGNORE_TYPE PASS
+======== CONCURRENT_UNIQUE ========
+CONCURRENT t0 {"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"6df1b40e-e901-4a70-a987-77aabf5a6bab","spdh":"2026122200129","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-RACE-1797930083115","attachOk":true,"bindId":"1c578b65-654a-45b8-a47f-074c5de7128f","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+CONCURRENT t1 {"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"6df1b40e-e901-4a70-a987-77aabf5a6bab","spdh":"2026122200131","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-RACE-1797930083115","attachOk":true,"bindId":"33d4ccd3-a3d5-479d-b4fb-d4059e5fb986","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+CONCURRENT t2 {"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"6df1b40e-e901-4a70-a987-77aabf5a6bab","spdh":"2026122200130","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-RACE-1797930083115","attachOk":true,"bindId":"99f8612c-0674-4782-b044-adbf839f89d5","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT CONCURRENT_UNIQUE FAIL 并发成功条 bindId 不唯一 [99f8612c-0674-4782-b044-adbf839f89d5, 33d4ccd3-a3d5-479d-b4fb-d4059e5fb986, 1c578b65-654a-45b8-a47f-074c5de7128f]
+java.lang.Exception: 并发成功条 bindId 不唯一 [99f8612c-0674-4782-b044-adbf839f89d5, 33d4ccd3-a3d5-479d-b4fb-d4059e5fb986, 1c578b65-654a-45b8-a47f-074c5de7128f]
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.assertConcurrentUnique(TestContract.java:2070)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.runConcurrentUnique(TestContract.java:2028)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.runCase(TestContract.java:1035)
+	at com.awspaas.user.apps.tjhtgl.webservice.TestContract.main(TestContract.java:87)
+======== HTQSFH_OFFLINE ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"21e02ccf-9c1f-4b4f-9ac8-521e748b7b7f","spdh":"2026122200132","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-OFFLINE-1797930085216","attachOk":true,"bindId":"3bc1fdbd-74bc-4222-8f76-5d3b469202c0","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT HTQSFH_OFFLINE PASS
+======== HTQSFH_EQIAN ========
+api=SyncContractToBpmApi.syncContract expect=200
+{"total":1,"attachFailCount":0,"code":"200","data":[{"src_id":"07bd94a3-f226-457d-a96f-7bbdf6cbef1c","spdh":"2026122200133","src_parent_id":"","success":true,"index":0,"ma_con_no":"LBDJ-EQIAN-1797930086750","attachOk":true,"bindId":"539c6704-548f-4b94-836c-a2a3c2ad682f","apply_type":"0"}],"failCount":0,"successCount":1,"message":"全部成功","batchId":""}
+RESULT HTQSFH_EQIAN PASS
+======== SUMMARY ========
+PASS 36/38 [NEW_ONE, NEW_ALIAS, DEFAULTS_OMIT, DATE_FORMATS, EXP_CALC_YEAR, EXP_CALC_MONTH, EXP_CALC_DAY, EXP_GIVEN_SKIP_PERIOD, EXP_GIVEN_KEEP, MISS_EXP_PERIOD, MISS_PERIOD_UNIT, MISS_EFF_FOR_EXP, BAD_PERIOD_UNIT, APPLY_ILLEGAL, OPERATOR_DEPT, BATCH, LIST_WRAP, DATA_WRAP, RAW_ARRAY, BATCH_ID_ALIAS, CHANGE_SAME_NO, CHANGE_NEW_NO, CHANGE_TYPE_3, CHANGE_CN, CHANGE_WITH_PARENT, TERMINATE_BY_NO, TERMINATE_BY_SRC, TERMINATE_CN, TERMINATE_IDEM, TERMINATE_WITH_PARENT, TERMINATE_MULTI_NO, IDEMPOTENT, IDEMPOTENT_REPAIR, IDEMPOTENT_IGNORE_TYPE, HTQSFH_OFFLINE, HTQSFH_EQIAN]
+FAIL 2 [DOC_ALIAS -> 期望 code=200 实际=-1 全部失败, CONCURRENT_UNIQUE -> 并发成功条 bindId 不唯一 [99f8612c-0674-4782-b044-adbf839f89d5, 33d4ccd3-a3d5-479d-b4fb-d4059e5fb986, 1c578b65-654a-45b8-a47f-074c5de7128f]]

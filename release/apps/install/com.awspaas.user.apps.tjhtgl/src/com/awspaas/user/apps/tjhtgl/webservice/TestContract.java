@@ -46,6 +46,8 @@ public class TestContract {
     private static final String ACCESS_KEY = "LBDJ";
     private static final String SECRET = "xR07DhKH9sP2k7aGz8mQ5wE1rT6yU";
     private static final String API = "SyncContractToBpmApi.syncContract";
+    /** 只读查询是否已同步。 */
+    private static final String QUERY_API = "SyncContractToBpmApi.queryContract";
     private static final String REV_COMP = "北京企座数字科技集团有限公司";
     private static final String REV_COMP_PK = "91110105335497258Y";
     private static final int RANGE_FILE_BYTES = 21 * 1024 * 1024;
@@ -53,7 +55,7 @@ public class TestContract {
     private static final String JDBC_URL = "jdbc:oracle:thin:@localhost:1521:ORCL";
     private static final String JDBC_USER = "TJBPM";
     private static final String JDBC_PASS = "TJBPM";
-    /** VIEW_TJ_HTPROJECT 里真实存在的项目编号，用于回填一级/二级。 */
+    /** VIEW_TJ_HTPROJECT 里真实存在的三级项目编码（PRJPK），入参 prj_nm_lvl3 用它回填名称。 */
     private static final String KNOWN_PRJ_CODE = "202300125-X-001";
 
     private static String fileBase = "";
@@ -112,6 +114,15 @@ public class TestContract {
                 "DOC_ALIAS",
                 "DEFAULTS_OMIT",
                 "DATE_FORMATS",
+                "EXP_CALC_YEAR",
+                "EXP_CALC_MONTH",
+                "EXP_CALC_DAY",
+                "EXP_GIVEN_SKIP_PERIOD",
+                "EXP_GIVEN_KEEP",
+                "MISS_EXP_PERIOD",
+                "MISS_PERIOD_UNIT",
+                "MISS_EFF_FOR_EXP",
+                "BAD_PERIOD_UNIT",
                 "APPLY_ILLEGAL",
                 "OPERATOR_DEPT",
                 "BATCH",
@@ -154,14 +165,23 @@ public class TestContract {
                 "ENUM_FIELDS",
                 "MISS_SRC",
                 "MISS_NO",
-                "MISS_PRJ_CODE",
                 "MISS_PRJ_LVL3",
                 "PRJ_ALL_PROVIDED",
                 "PRJ_LOOKUP",
                 "PRJ_LOOKUP_LVL1",
                 "PRJ_LOOKUP_LVL2",
                 "PRJ_LOOKUP_MISS",
+                "PRJ_IGNORE_OLD_CODE",
                 "PARTIAL",
+                "RETRY_SINGLE_VALIDATION",
+                "RETRY_SINGLE_ATTACH",
+                "RETRY_BATCH_PARTIAL",
+                "RETRY_BATCH_FIXED_ITEM_ONLY",
+                "RETRY_BATCH_ATTACH_FAIL",
+                "RETRY_BATCH_ALL_FAIL",
+                "RETRY_BATCH_MIXED_VALIDATION",
+                "RETRY_BATCH_TERMINATE_AFTER_CREATE",
+                "DUPLICATE_IN_BATCH",
                 "EMPTY_CONTRACTS",
                 "BATCH_OVERSIZE",
                 "NON_JSON_ITEM",
@@ -176,7 +196,36 @@ public class TestContract {
                 "ATTACH_BAD_URL",
                 "BAD_SIGN",
                 "BAD_ACCESS_KEY",
-                "APPLY_EMPTY"
+                "APPLY_EMPTY",
+                "QUERY_FOUND",
+                "QUERY_MISS",
+                "QUERY_BY_NO",
+                "QUERY_BATCH",
+                "QUERY_EMPTY",
+                "QUERY_SHAPES",
+                "QUERY_FALLBACK",
+                "QUERY_ITEM_EMPTY",
+                "QUERY_SRCIDS_PLUS_NO",
+                "QUERY_OVERSIZE",
+                "QUERY_ENTRY",
+                "QUERY_AFTER_CHANGE",
+                "QUERY_AFTER_TERM",
+                "QUERY_ATTACH_FAIL",
+                "QUERY_NO_ARCHIVE",
+                "QUERY_IDEMPOTENT",
+                "QUERY_ALIASES",
+                "QUERY_MIXED_SKIP",
+                "QUERY_MA_NOS_PLUS_SRC",
+                "QUERY_BY_NO_LATEST",
+                "QUERY_BY_NO_AFTER_TERM",
+                "QUERY_CHANGE_NEW_NO",
+                "QUERY_CHANGE_PARENT",
+                "QUERY_TERM_NO_ARCHIVE",
+                "QUERY_TERM_IDEM",
+                "QUERY_CHANGE_AFTER_TERM",
+                "QUERY_IGNORE_TYPE",
+                "QUERY_BATCH_SYNC",
+                "QUERY_PROCESS_OPEN"
         );
     }
 
@@ -328,10 +377,6 @@ public class TestContract {
             JSONObject bad = oneContract(newId(), "", "", "0");
             bad.remove("ma_con_no");
             exec(bad, "-1");
-        } else if ("MISS_PRJ_CODE".equals(name)) {
-            JSONObject bad = oneContract(newId(), "", "LBDJ-NOPRJ-" + now(), "0");
-            bad.remove("prj_code");
-            exec(bad, "-1");
         } else if ("MISS_PRJ_LVL3".equals(name)) {
             JSONObject bad = oneContract(newId(), "", "LBDJ-NOLVL3-" + now(), "0");
             bad.remove("prj_nm_lvl3");
@@ -339,17 +384,15 @@ public class TestContract {
         } else if ("PRJ_ALL_PROVIDED".equals(name)) {
             Map<String, String> known = loadKnownProject();
             JSONObject c = oneContract(newId(), "", "LBDJ-PRJALL-" + now(), "0");
-            c.put("prj_code", known.get("PRJPK"));
             c.put("prj_nm_lvl1", "对方一级不覆盖");
             c.put("prj_nm_lvl2", "对方二级不覆盖");
-            c.put("prj_nm_lvl3", "对方三级必传");
+            c.put("prj_nm_lvl3", known.get("PRJPK"));
             String bindId = execBindId(c);
-            assertPrj(bindId, known.get("PRJPK"), "对方一级不覆盖", "对方二级不覆盖", "对方三级必传");
+            assertPrj(bindId, known.get("PRJPK"), "对方一级不覆盖", "对方二级不覆盖", known.get("PRJNM3"));
         } else if ("PRJ_LOOKUP".equals(name)) {
             Map<String, String> known = loadKnownProject();
             JSONObject c = oneContract(newId(), "", "LBDJ-PRJLK-" + now(), "0");
-            c.put("prj_code", known.get("PRJPK"));
-            c.put("prj_nm_lvl3", known.get("PRJNM3"));
+            c.put("prj_nm_lvl3", known.get("PRJPK"));
             c.remove("prj_nm_lvl1");
             c.remove("prj_nm_lvl2");
             String bindId = execBindId(c);
@@ -357,36 +400,396 @@ public class TestContract {
         } else if ("PRJ_LOOKUP_LVL1".equals(name)) {
             Map<String, String> known = loadKnownProject();
             JSONObject c = oneContract(newId(), "", "LBDJ-PRJL1-" + now(), "0");
-            c.put("prj_code", known.get("PRJPK"));
             c.put("prj_nm_lvl1", "只传一级");
-            c.put("prj_nm_lvl3", known.get("PRJNM3"));
+            c.put("prj_nm_lvl3", known.get("PRJPK"));
             c.remove("prj_nm_lvl2");
             String bindId = execBindId(c);
             assertPrj(bindId, known.get("PRJPK"), "只传一级", known.get("PRJNM2"), known.get("PRJNM3"));
         } else if ("PRJ_LOOKUP_LVL2".equals(name)) {
             Map<String, String> known = loadKnownProject();
             JSONObject c = oneContract(newId(), "", "LBDJ-PRJL2-" + now(), "0");
-            c.put("prj_code", known.get("PRJPK"));
             c.put("prj_nm_lvl2", "只传二级");
-            c.put("prj_nm_lvl3", known.get("PRJNM3"));
+            c.put("prj_nm_lvl3", known.get("PRJPK"));
             c.remove("prj_nm_lvl1");
             String bindId = execBindId(c);
             assertPrj(bindId, known.get("PRJPK"), known.get("PRJNM1"), "只传二级", known.get("PRJNM3"));
         } else if ("PRJ_LOOKUP_MISS".equals(name)) {
             JSONObject c = oneContract(newId(), "", "LBDJ-PRJMISS-" + now(), "0");
-            String missCode = "NO-SUCH-PRJ-" + now();
-            c.put("prj_code", missCode);
-            c.put("prj_nm_lvl3", "三级必传");
+            c.put("prj_nm_lvl3", "NO-SUCH-PRJ-" + now());
             c.remove("prj_nm_lvl1");
             c.remove("prj_nm_lvl2");
+            exec(c, "-1");
+        } else if ("PRJ_IGNORE_OLD_CODE".equals(name)) {
+            Map<String, String> known = loadKnownProject();
+            JSONObject c = oneContract(newId(), "", "LBDJ-PRJOLD-" + now(), "0");
+            c.put("prj_code", "SHOULD-NOT-USE");
+            c.put("prj_nm_lvl3", known.get("PRJPK"));
             String bindId = execBindId(c);
-            assertPrj(bindId, missCode, "", "", "三级必传");
+            assertPrj(bindId, known.get("PRJPK"), "数科集团", "企座老板对接", known.get("PRJNM3"));
         } else if ("PARTIAL".equals(name)) {
             JSONObject root = wrap("contracts",
                     oneContract(newId(), "", "LBDJ-P-OK-" + now(), "0"),
                     missNo());
             root.put("batchId", "PARTIAL-" + now());
             exec(root, "206");
+        } else if ("RETRY_SINGLE_VALIDATION".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-RS-VAL-" + now();
+            JSONObject bad = oneContract(srcId, "", no, "0");
+            bad.remove("ma_con_no");
+            exec(bad, "-1");
+            JSONObject qMiss = new JSONObject();
+            qMiss.put("src_id", srcId);
+            JSONObject missItem = execQueryItem(qMiss, 0);
+            assertQueryMiss(missItem, "未同步");
+            assertEq("失败后残留行数", "0", String.valueOf(dbCountMainBySrcId(srcId)));
+            JSONObject r = exec(oneContract(srcId, "", no, "0"), "200");
+            JSONObject item = itemAt(r, 0);
+            assertSuccessItem(item, srcId, "0");
+            String bindId = item.getString("bindId");
+            assertTrue("重试成功.find", execQueryItem(qMiss, 0).get("syncOk"));
+            assertEq("主表行数", "1", String.valueOf(dbCountMainBySrcId(srcId)));
+            assertEq("子表行数", "2", String.valueOf(dbCountChildByBindId(bindId)));
+            JSONObject again = exec(oneContract(srcId, "", no, "0"), "200");
+            assertEq("再次幂等.bindId", bindId, itemAt(again, 0).getString("bindId"));
+            assertMsg(again, "已存在");
+            assertEq("幂等后主表行数", "1", String.valueOf(dbCountMainBySrcId(srcId)));
+            assertEq("幂等后子表行数", "2", String.valueOf(dbCountChildByBindId(bindId)));
+        } else if ("RETRY_SINGLE_ATTACH".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-RS-ATT-" + now();
+            JSONObject badAttach = oneContract(srcId, "", no, "0");
+            badAttach.put("archives_files", badArchivesFiles());
+            JSONObject r1 = exec(badAttach, "206");
+            if (r1.getIntValue("attachFailCount") != 1) {
+                throw new Exception("首次附件失败 attachFailCount 期望1 实际=" + r1.getIntValue("attachFailCount"));
+            }
+            JSONObject item1 = itemAt(r1, 0);
+            assertEq("首次.success", "true", String.valueOf(item1.get("success")));
+            assertEq("首次.attachOk", "false", String.valueOf(item1.get("attachOk")));
+            String bindId = item1.getString("bindId");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject q1 = execQueryItem(q, 0);
+            assertTrue("失败后.found", q1.get("found"));
+            assertFalse("失败后.attachOk", q1.get("attachOk"));
+            assertFalse("失败后.syncOk", q1.get("syncOk"));
+            JSONObject fixed = oneContract(srcId, "", no, "0");
+            fixed.put("archives_files", fileArr("retry-seal.txt", "retry-archives"));
+            JSONObject r2 = exec(fixed, "200");
+            JSONObject item2 = itemAt(r2, 0);
+            assertEq("补传.bindId", bindId, item2.getString("bindId"));
+            assertTrue("补传.attachOk", item2.get("attachOk"));
+            assertMsg(r2, "补传附件1个");
+            JSONObject q2 = execQueryItem(q, 0);
+            assertTrue("补传后.attachOk", q2.get("attachOk"));
+            assertTrue("补传后.syncOk", q2.get("syncOk"));
+            assertTrue("补传后存档文件名", dbArchivesByBindId(bindId).indexOf("retry-seal.txt") >= 0);
+            assertEq("补传后主表行数", "1", String.valueOf(dbCountMainBySrcId(srcId)));
+            assertEq("补传后子表行数", "2", String.valueOf(dbCountChildByBindId(bindId)));
+        } else if ("RETRY_BATCH_PARTIAL".equals(name)) {
+            String batchId = "RETRY-PARTIAL-" + now();
+            String srcA = newId();
+            String noA = "LBDJ-RP-A-" + now();
+            String srcB = newId();
+            String noB = "LBDJ-RP-B-" + now();
+            JSONObject a = oneContract(srcA, "", noA, "0");
+            JSONObject bBad = oneContract(srcB, "", noB, "0");
+            bBad.remove("ma_con_no");
+            JSONObject root = wrap("contracts", a, bBad);
+            root.put("batchId", batchId);
+            JSONObject r1 = exec(root, "206");
+            assertBatchSummary(r1, batchId, 2, 1, 1, 0);
+            JSONObject itemA1 = itemAt(r1, 0);
+            JSONObject itemB1 = itemAt(r1, 1);
+            assertSuccessItem(itemA1, srcA, "0");
+            assertFailItem(itemB1, srcB, "合同号");
+            String bindA = itemA1.getString("bindId");
+            JSONObject qa = new JSONObject();
+            qa.put("src_id", srcA);
+            JSONObject qb = new JSONObject();
+            qb.put("src_id", srcB);
+            assertTrue("首次A.syncOk", execQueryItem(qa, 0).get("syncOk"));
+            assertQueryMiss(execQueryItem(qb, 0), "未同步");
+            assertEq("首次A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("首次B主表行数", "0", String.valueOf(dbCountMainBySrcId(srcB)));
+            // 原样重试：成功项幂等，不改 bindId、不重复落库；失败项仍失败
+            JSONObject r2 = exec(root, "206");
+            assertBatchSummary(r2, batchId, 2, 1, 1, 0);
+            JSONObject itemA2 = itemAt(r2, 0);
+            JSONObject itemB2 = itemAt(r2, 1);
+            assertEq("原样重试A.bindId", bindA, itemA2.getString("bindId"));
+            assertMsgItem(itemA2, "已存在");
+            assertFailItem(itemB2, srcB, "合同号");
+            assertEq("原样重试A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            // 修复失败项后整批重试：A 幂等，B 新建，全部成功
+            JSONObject bFixed = oneContract(srcB, "", noB, "0");
+            JSONObject retryRoot = wrap("contracts", a, bFixed);
+            retryRoot.put("batchId", batchId);
+            JSONObject r3 = exec(retryRoot, "200");
+            assertBatchSummary(r3, batchId, 2, 2, 0, 0);
+            JSONObject itemA3 = itemAt(r3, 0);
+            JSONObject itemB3 = itemAt(r3, 1);
+            assertEq("修复重试A.bindId", bindA, itemA3.getString("bindId"));
+            assertSuccessItem(itemB3, srcB, "0");
+            String bindB = itemB3.getString("bindId");
+            if (bindA.equals(bindB)) {
+                throw new Exception("A/B 不应共用 bindId=" + bindA);
+            }
+            assertTrue("修复后A.syncOk", execQueryItem(qa, 0).get("syncOk"));
+            assertTrue("修复后B.syncOk", execQueryItem(qb, 0).get("syncOk"));
+            assertEq("修复后A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("修复后B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+            assertEq("修复后A子表行数", "2", String.valueOf(dbCountChildByBindId(bindA)));
+            assertEq("修复后B子表行数", "2", String.valueOf(dbCountChildByBindId(bindB)));
+            // 再整批重试：两条都幂等，不新增行
+            JSONObject r4 = exec(retryRoot, "200");
+            assertBatchSummary(r4, batchId, 2, 2, 0, 0);
+            assertEq("再次A.bindId", bindA, itemAt(r4, 0).getString("bindId"));
+            assertEq("再次B.bindId", bindB, itemAt(r4, 1).getString("bindId"));
+            assertEq("再次A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("再次B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+        } else if ("RETRY_BATCH_FIXED_ITEM_ONLY".equals(name)) {
+            String srcA = newId();
+            String noA = "LBDJ-RF-A-" + now();
+            String srcB = newId();
+            String noB = "LBDJ-RF-B-" + now();
+            JSONObject a = oneContract(srcA, "", noA, "0");
+            JSONObject bBad = missingSignerContract(srcB, noB);
+            JSONObject root = wrap("contracts", a, bBad);
+            root.put("batchId", "RETRY-ONLY-" + now());
+            JSONObject r1 = exec(root, "206");
+            assertBatchSummary(r1, null, 2, 1, 1, 0);
+            JSONObject itemA1 = itemAt(r1, 0);
+            assertSuccessItem(itemA1, srcA, "0");
+            assertFailItem(itemAt(r1, 1), srcB, "CUST_NM");
+            String bindA = itemA1.getString("bindId");
+            JSONObject qb = new JSONObject();
+            qb.put("src_id", srcB);
+            assertQueryMiss(execQueryItem(qb, 0), "未同步");
+            // 下次只重试失败的那条
+            JSONObject bFixed = oneContract(srcB, "", noB, "0");
+            JSONObject r2 = exec(bFixed, "200");
+            JSONObject itemB2 = itemAt(r2, 0);
+            assertSuccessItem(itemB2, srcB, "0");
+            String bindB = itemB2.getString("bindId");
+            assertTrue("单条重试B.syncOk", execQueryItem(qb, 0).get("syncOk"));
+            JSONObject qa = new JSONObject();
+            qa.put("src_id", srcA);
+            JSONObject qaItem = execQueryItem(qa, 0);
+            assertEq("A仍为原bindId", bindA, qaItem.getString("bindId"));
+            assertTrue("A仍syncOk", qaItem.get("syncOk"));
+            assertEq("A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+            assertEq("B子表行数", "2", String.valueOf(dbCountChildByBindId(bindB)));
+            // 再次重试失败项：幂等不新增
+            JSONObject r3 = exec(bFixed, "200");
+            assertEq("再次B.bindId", bindB, itemAt(r3, 0).getString("bindId"));
+            assertMsg(r3, "已存在");
+            assertEq("再次B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+        } else if ("RETRY_BATCH_ATTACH_FAIL".equals(name)) {
+            String srcA = newId();
+            String noA = "LBDJ-RA-A-" + now();
+            String srcB = newId();
+            String noB = "LBDJ-RA-B-" + now();
+            JSONObject a = oneContract(srcA, "", noA, "0");
+            JSONObject bBad = oneContract(srcB, "", noB, "0");
+            bBad.put("archives_files", badArchivesFiles());
+            JSONObject root = wrap("contracts", a, bBad);
+            root.put("batchId", "RETRY-ATT-" + now());
+            JSONObject r1 = exec(root, "206");
+            assertBatchSummary(r1, null, 2, 2, 0, 1);
+            JSONObject itemA1 = itemAt(r1, 0);
+            JSONObject itemB1 = itemAt(r1, 1);
+            assertSuccessItem(itemA1, srcA, "0");
+            assertEq("首次B.success", "true", String.valueOf(itemB1.get("success")));
+            assertEq("首次B.attachOk", "false", String.valueOf(itemB1.get("attachOk")));
+            String bindA = itemA1.getString("bindId");
+            String bindB = itemB1.getString("bindId");
+            JSONObject qb = new JSONObject();
+            qb.put("src_id", srcB);
+            JSONObject qB1 = execQueryItem(qb, 0);
+            assertTrue("首次B.found", qB1.get("found"));
+            assertFalse("首次B.attachOk", qB1.get("attachOk"));
+            assertFalse("首次B.syncOk", qB1.get("syncOk"));
+            // 重试整批，只把 B 的附件修好
+            JSONObject bFixed = oneContract(srcB, "", noB, "0");
+            bFixed.put("archives_files", fileArr("batch-retry-seal.txt", "batch-retry"));
+            JSONObject retryRoot = wrap("contracts", a, bFixed);
+            retryRoot.put("batchId", root.getString("batchId"));
+            JSONObject r2 = exec(retryRoot, "200");
+            assertBatchSummary(r2, root.getString("batchId"), 2, 2, 0, 0);
+            JSONObject itemA2 = itemAt(r2, 0);
+            JSONObject itemB2 = itemAt(r2, 1);
+            assertEq("重试A.bindId", bindA, itemA2.getString("bindId"));
+            assertEq("重试B.bindId", bindB, itemB2.getString("bindId"));
+            assertTrue("重试B.attachOk", itemB2.get("attachOk"));
+            assertMsgItem(itemB2, "补传附件1个");
+            JSONObject qa = new JSONObject();
+            qa.put("src_id", srcA);
+            JSONObject qA2 = execQueryItem(qa, 0);
+            assertTrue("重试后A.syncOk", qA2.get("syncOk"));
+            JSONObject qB2 = execQueryItem(qb, 0);
+            assertTrue("重试后B.attachOk", qB2.get("attachOk"));
+            assertTrue("重试后B.syncOk", qB2.get("syncOk"));
+            assertTrue("重试后B存档文件名", dbArchivesByBindId(bindB).indexOf("batch-retry-seal.txt") >= 0);
+            assertEq("重试后A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("重试后B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+            assertEq("重试后B子表行数", "2", String.valueOf(dbCountChildByBindId(bindB)));
+        } else if ("RETRY_BATCH_ALL_FAIL".equals(name)) {
+            String batchId = "RETRY-ALLFAIL-" + now();
+            String srcA = newId();
+            String srcB = newId();
+            String noA = "LBDJ-RFALL-A-" + now();
+            String noB = "LBDJ-RFALL-B-" + now();
+            JSONObject badA = oneContract(srcA, "", noA, "0");
+            badA.remove("ma_con_no");
+            JSONObject badB = missingSignerContract(srcB, noB);
+            JSONObject root = wrap("contracts", badA, badB);
+            root.put("batchId", batchId);
+            JSONObject r1 = exec(root, "-1");
+            assertBatchSummary(r1, batchId, 2, 0, 2, 0);
+            assertFailItem(itemAt(r1, 0), srcA, "合同号");
+            assertFailItem(itemAt(r1, 1), srcB, "CUST_NM");
+            assertEq("全失败后A行数", "0", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("全失败后B行数", "0", String.valueOf(dbCountMainBySrcId(srcB)));
+            JSONObject fixed = wrap("contracts",
+                    oneContract(srcA, "", noA, "0"),
+                    oneContract(srcB, "", noB, "0"));
+            fixed.put("batchId", batchId);
+            JSONObject r2 = exec(fixed, "200");
+            assertBatchSummary(r2, batchId, 2, 2, 0, 0);
+            assertSuccessItem(itemAt(r2, 0), srcA, "0");
+            assertSuccessItem(itemAt(r2, 1), srcB, "0");
+            JSONObject qa = new JSONObject();
+            qa.put("src_id", srcA);
+            JSONObject qb = new JSONObject();
+            qb.put("src_id", srcB);
+            assertTrue("修复后A.syncOk", execQueryItem(qa, 0).get("syncOk"));
+            assertTrue("修复后B.syncOk", execQueryItem(qb, 0).get("syncOk"));
+            assertEq("修复后A主表行数", "1", String.valueOf(dbCountMainBySrcId(srcA)));
+            assertEq("修复后B主表行数", "1", String.valueOf(dbCountMainBySrcId(srcB)));
+        } else if ("RETRY_BATCH_MIXED_VALIDATION".equals(name)) {
+            Map<String, String> known = loadKnownProject();
+            String batchId = "RETRY-MIX-" + now();
+            String srcOk = newId();
+            String srcExp = newId();
+            String srcPrj = newId();
+            String srcSigner = newId();
+            String noOk = "LBDJ-RM-OK-" + now();
+            String noExp = "LBDJ-RM-EXP-" + now();
+            String noPrj = "LBDJ-RM-PRJ-" + now();
+            String noSigner = "LBDJ-RM-SIG-" + now();
+            JSONObject okItem = oneContract(srcOk, "", noOk, "0");
+            JSONObject badExp = oneContract(srcExp, "", noExp, "0");
+            badExp.remove("exp_dt");
+            JSONObject badPrj = oneContract(srcPrj, "", noPrj, "0");
+            badPrj.put("prj_nm_lvl3", "NO-SUCH-PRJ-" + now());
+            badPrj.remove("prj_nm_lvl1");
+            badPrj.remove("prj_nm_lvl2");
+            JSONObject badSigner = missingSignerContract(srcSigner, noSigner);
+            JSONObject root = wrap("contracts", okItem, badExp, badPrj, badSigner);
+            root.put("batchId", batchId);
+            JSONObject r1 = exec(root, "206");
+            assertBatchSummary(r1, batchId, 4, 1, 3, 0);
+            assertSuccessItem(itemAt(r1, 0), srcOk, "0");
+            assertFailItem(itemAt(r1, 1), srcExp, "service_period");
+            assertFailItem(itemAt(r1, 2), srcPrj, "未找到三级项目编码");
+            assertFailItem(itemAt(r1, 3), srcSigner, "CUST_NM");
+            String bindOk = itemAt(r1, 0).getString("bindId");
+            JSONObject fixedExp = oneContract(srcExp, "", noExp, "0");
+            fixedExp.remove("exp_dt");
+            fixedExp.put("eff_dt", "2026-01-01");
+            fixedExp.put("service_period", 6);
+            fixedExp.put("period_unit", "月");
+            JSONObject fixedPrj = oneContract(srcPrj, "", noPrj, "0");
+            fixedPrj.put("prj_nm_lvl3", known.get("PRJPK"));
+            fixedPrj.remove("prj_nm_lvl1");
+            fixedPrj.remove("prj_nm_lvl2");
+            JSONObject fixedSigner = oneContract(srcSigner, "", noSigner, "0");
+            JSONObject fixedRoot = wrap("contracts", okItem, fixedExp, fixedPrj, fixedSigner);
+            fixedRoot.put("batchId", batchId);
+            JSONObject r2 = exec(fixedRoot, "200");
+            assertBatchSummary(r2, batchId, 4, 4, 0, 0);
+            assertEq("幂等OK.bindId", bindOk, itemAt(r2, 0).getString("bindId"));
+            JSONObject expItem = itemAt(r2, 1);
+            JSONObject prjItem = itemAt(r2, 2);
+            JSONObject signerItem = itemAt(r2, 3);
+            assertSuccessItem(expItem, srcExp, "0");
+            assertSuccessItem(prjItem, srcPrj, "0");
+            assertSuccessItem(signerItem, srcSigner, "0");
+            assertExpDt(expItem.getString("bindId"), "2026-07-01");
+            assertPrj(prjItem.getString("bindId"), known.get("PRJPK"),
+                    known.get("PRJNM1"), known.get("PRJNM2"), known.get("PRJNM3"));
+            String[] ids = {srcOk, srcExp, srcPrj, srcSigner};
+            for (int i = 0; i < ids.length; i++) {
+                JSONObject q = new JSONObject();
+                q.put("src_id", ids[i]);
+                assertTrue("混合重试.syncOk[" + i + "]", execQueryItem(q, 0).get("syncOk"));
+                assertEq("混合重试主表行数[" + i + "]", "1", String.valueOf(dbCountMainBySrcId(ids[i])));
+            }
+        } else if ("RETRY_BATCH_TERMINATE_AFTER_CREATE".equals(name)) {
+            String batchId = "RETRY-TERM-" + now();
+            String srcA = newId();
+            String noA = "LBDJ-RT-A-" + now();
+            String srcTerm = newId();
+            String termNo = "LBDJ-RT-T-" + now();
+            String srcOrig = newId();
+            JSONObject a = oneContract(srcA, "", noA, "0");
+            JSONObject term = oneContract(srcTerm, "", termNo, "2");
+            JSONObject root = wrap("contracts", a, term);
+            root.put("batchId", batchId);
+            JSONObject r1 = exec(root, "206");
+            assertBatchSummary(r1, batchId, 2, 1, 1, 0);
+            String bindA = itemAt(r1, 0).getString("bindId");
+            assertSuccessItem(itemAt(r1, 0), srcA, "0");
+            assertFailItem(itemAt(r1, 1), srcTerm, "终止失败");
+            JSONObject qTerm = new JSONObject();
+            qTerm.put("src_id", srcTerm);
+            assertQueryMiss(execQueryItem(qTerm, 0), "未同步");
+            assertEq("终止失败不落行", "0", String.valueOf(dbCountMainBySrcId(srcTerm)));
+            // 补建原合同后重试同一批
+            String bindOrig = execBindId(oneContract(srcOrig, "", termNo, "0"));
+            JSONObject origQ = new JSONObject();
+            origQ.put("src_id", srcOrig);
+            JSONObject before = execQueryItem(origQ, 0);
+            assertEq("终止前.apply_type", "0", before.getString("apply_type"));
+            JSONObject r2 = exec(root, "200");
+            assertBatchSummary(r2, batchId, 2, 2, 0, 0);
+            assertEq("重试A.bindId", bindA, itemAt(r2, 0).getString("bindId"));
+            JSONObject termOk = itemAt(r2, 1);
+            assertTrue("重试终止.success", termOk.get("success"));
+            assertEq("重试终止.apply_type", "2", termOk.getString("apply_type"));
+            assertEq("重试终止.bindId", bindOrig, termOk.getString("bindId"));
+            JSONObject after = execQueryItem(origQ, 0);
+            assertEq("终止后.apply_type", "2", after.getString("apply_type"));
+            assertTrue("终止后.syncOk", after.get("syncOk"));
+            assertEq("终止后原单行数", "1", String.valueOf(dbCountMainBySrcId(srcOrig)));
+            assertEq("终止事件自身不落行", "0", String.valueOf(dbCountMainBySrcId(srcTerm)));
+            // 再整批重试：A 与终止均幂等
+            JSONObject r3 = exec(root, "200");
+            assertBatchSummary(r3, batchId, 2, 2, 0, 0);
+            assertEq("再次A.bindId", bindA, itemAt(r3, 0).getString("bindId"));
+            assertMsgItem(itemAt(r3, 1), "幂等");
+            assertEq("再次终止原单行数", "1", String.valueOf(dbCountMainBySrcId(srcOrig)));
+        } else if ("DUPLICATE_IN_BATCH".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-DUP-" + now();
+            JSONObject a = oneContract(srcId, "", no, "0");
+            JSONObject b = oneContract(srcId, "", no, "0");
+            b.put("con_nm", "批内重复应走幂等");
+            JSONObject root = wrap("contracts", a, b);
+            root.put("batchId", "DUP-" + now());
+            JSONObject r = exec(root, "200");
+            assertBatchSummary(r, root.getString("batchId"), 2, 2, 0, 0);
+            JSONObject item0 = itemAt(r, 0);
+            JSONObject item1 = itemAt(r, 1);
+            assertSuccessItem(item0, srcId, "0");
+            assertSuccessItem(item1, srcId, "0");
+            assertEq("批内重复.bindId一致", item0.getString("bindId"), item1.getString("bindId"));
+            assertMsgItem(item1, "已存在");
+            assertEq("批内重复主表行数", "1", String.valueOf(dbCountMainBySrcId(srcId)));
+            assertEq("批内重复子表行数", "2", String.valueOf(dbCountChildByBindId(item0.getString("bindId"))));
         } else if ("EMPTY_CONTRACTS".equals(name)) {
             JSONObject root = new JSONObject();
             root.put("contracts", new JSONArray());
@@ -513,6 +916,67 @@ public class TestContract {
             JSONObject bad = oneContract(newId(), "", "LBDJ-DATEBAD-" + now(), "0");
             bad.put("sign_dt", "not-a-date");
             exec(bad, "200");
+        } else if ("EXP_CALC_YEAR".equals(name)) {
+            JSONObject c = oneContract(newId(), "", "LBDJ-EXPY-" + now(), "0");
+            c.remove("exp_dt");
+            c.put("eff_dt", "2026-01-01");
+            c.put("service_period", 1);
+            c.put("period_unit", "年");
+            String bindId = execBindId(c);
+            assertExpDt(bindId, "2027-01-01");
+        } else if ("EXP_CALC_MONTH".equals(name)) {
+            JSONObject c = oneContract(newId(), "", "LBDJ-EXPM-" + now(), "0");
+            c.remove("exp_dt");
+            c.put("eff_dt", "2026-01-01");
+            c.put("service_period", 6);
+            c.put("period_unit", "月");
+            String bindId = execBindId(c);
+            assertExpDt(bindId, "2026-07-01");
+        } else if ("EXP_CALC_DAY".equals(name)) {
+            JSONObject c = oneContract(newId(), "", "LBDJ-EXPD-" + now(), "0");
+            c.remove("exp_dt");
+            c.put("eff_dt", "2026-01-01");
+            c.put("service_period", 12);
+            c.put("period_unit", "日");
+            String bindId = execBindId(c);
+            assertExpDt(bindId, "2026-01-13");
+        } else if ("EXP_GIVEN_SKIP_PERIOD".equals(name)) {
+            JSONObject c = oneContract(newId(), "", "LBDJ-EXPSKIP-" + now(), "0");
+            c.put("exp_dt", "2027-12-31");
+            c.remove("service_period");
+            c.remove("period_unit");
+            String bindId = execBindId(c);
+            assertExpDt(bindId, "2027-12-31");
+        } else if ("EXP_GIVEN_KEEP".equals(name)) {
+            JSONObject c = oneContract(newId(), "", "LBDJ-EXPKEEP-" + now(), "0");
+            c.put("eff_dt", "2026-01-01");
+            c.put("exp_dt", "2028-06-30");
+            c.put("service_period", 1);
+            c.put("period_unit", "年");
+            String bindId = execBindId(c);
+            assertExpDt(bindId, "2028-06-30");
+        } else if ("MISS_EXP_PERIOD".equals(name)) {
+            JSONObject bad = oneContract(newId(), "", "LBDJ-NOEXP-" + now(), "0");
+            bad.remove("exp_dt");
+            exec(bad, "-1");
+        } else if ("MISS_PERIOD_UNIT".equals(name)) {
+            JSONObject bad = oneContract(newId(), "", "LBDJ-NOUNIT-" + now(), "0");
+            bad.remove("exp_dt");
+            bad.put("service_period", 3);
+            exec(bad, "-1");
+        } else if ("MISS_EFF_FOR_EXP".equals(name)) {
+            JSONObject bad = oneContract(newId(), "", "LBDJ-NOEFF-" + now(), "0");
+            bad.remove("exp_dt");
+            bad.remove("eff_dt");
+            bad.put("service_period", 3);
+            bad.put("period_unit", "月");
+            exec(bad, "-1");
+        } else if ("BAD_PERIOD_UNIT".equals(name)) {
+            JSONObject bad = oneContract(newId(), "", "LBDJ-BADUNIT-" + now(), "0");
+            bad.remove("exp_dt");
+            bad.put("service_period", 3);
+            bad.put("period_unit", "周");
+            exec(bad, "-1");
         } else if ("APPLY_ILLEGAL".equals(name)) {
             JSONObject r = exec(oneContract(newId(), "", "LBDJ-AT9-" + now(), "9"), "200");
             assertApply(r, 0, "0");
@@ -676,6 +1140,477 @@ public class TestContract {
                     && msg.indexOf("签名") < 0) {
                 throw new Exception("期望非法调用者，实际=" + raw);
             }
+        } else if ("QUERY_FOUND".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QOK-" + now();
+            String bindId = execBindId(oneContract(srcId, "", no, "0"));
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject item = execQueryItem(q, 0);
+            assertQueryOk(item, srcId, no, "0", bindId);
+        } else if ("QUERY_MISS".equals(name)) {
+            JSONObject q = new JSONObject();
+            q.put("src_ids", Arrays.asList("NO-SUCH-" + now()));
+            JSONObject item = execQueryItem(q, 0);
+            assertQueryMiss(item, "未同步");
+        } else if ("QUERY_BY_NO".equals(name)) {
+            String no = "LBDJ-QNO-" + now();
+            String srcId = newId();
+            execBindId(oneContract(srcId, "", no, "0"));
+            JSONObject q = new JSONObject();
+            q.put("ma_con_no", no);
+            JSONObject item = execQueryItem(q, 0);
+            assertTrue("found", item.get("found"));
+            assertTrue("syncOk", item.get("syncOk"));
+            assertEq("src_id", srcId, item.getString("src_id"));
+            assertEq("ma_con_no", no, item.getString("ma_con_no"));
+        } else if ("QUERY_BATCH".equals(name)) {
+            String srcOk = newId();
+            String srcMiss = "NO-SUCH-" + now();
+            execBindId(oneContract(srcOk, "", "LBDJ-QBAT-" + now(), "0"));
+            JSONObject q = new JSONObject();
+            JSONArray ids = new JSONArray();
+            ids.add(srcOk);
+            ids.add(srcMiss);
+            q.put("src_ids", ids);
+            JSONObject r = execQuery(q, "200");
+            if (r.getIntValue("foundCount") != 1 || r.getIntValue("notFoundCount") != 1
+                    || r.getIntValue("syncOkCount") != 1) {
+                throw new Exception("批量查询计数不符 " + r.toJSONString());
+            }
+            assertTrue("data[0].syncOk", r.getJSONArray("data").getJSONObject(0).get("syncOk"));
+            assertEq("data[1].message", "未同步", r.getJSONArray("data").getJSONObject(1).getString("message"));
+        } else if ("QUERY_EMPTY".equals(name)) {
+            execQuery(new JSONObject(), "-1");
+        } else if ("QUERY_SHAPES".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QSHP-" + now();
+            String bindId = execBindId(oneContract(srcId, "", no, "0"));
+            JSONObject alias = new JSONObject();
+            alias.put("srcId", srcId);
+            assertQueryOk(execQueryItem(alias, 0), srcId, no, "0", bindId);
+            JSONObject upper = new JSONObject();
+            upper.put("SRC_ID", srcId);
+            assertTrue("SRC_ID.found", execQueryItem(upper, 0).get("found"));
+            JSONObject cn = new JSONObject();
+            cn.put("合同号", no);
+            assertEq("合同号.src_id", srcId, execQueryItem(cn, 0).getString("src_id"));
+            JSONObject srcIdsStr = new JSONObject();
+            srcIdsStr.put("src_ids", srcId);
+            assertTrue("src_ids字符串.found", execQueryItem(srcIdsStr, 0).get("found"));
+            JSONArray raw = new JSONArray();
+            raw.add(srcId);
+            assertTrue("rawArray.found", execQueryItem(raw, 0).get("found"));
+            JSONObject items = new JSONObject();
+            JSONArray itemArr = new JSONArray();
+            JSONObject one = new JSONObject();
+            one.put("src_id", srcId);
+            one.put("ma_con_no", no);
+            itemArr.add(one);
+            items.put("items", itemArr);
+            assertTrue("items.found", execQueryItem(items, 0).get("found"));
+            JSONObject list = new JSONObject();
+            list.put("list", itemArr);
+            assertTrue("list.found", execQueryItem(list, 0).get("found"));
+            JSONObject queries = new JSONObject();
+            queries.put("queries", itemArr);
+            assertTrue("queries.found", execQueryItem(queries, 0).get("found"));
+            JSONObject srcIdsCamel = new JSONObject();
+            JSONArray camelIds = new JSONArray();
+            camelIds.add(srcId);
+            srcIdsCamel.put("srcIds", camelIds);
+            assertTrue("srcIds.found", execQueryItem(srcIdsCamel, 0).get("found"));
+            JSONObject nos = new JSONObject();
+            JSONArray noArr = new JSONArray();
+            noArr.add(no);
+            nos.put("ma_con_nos", noArr);
+            assertEq("ma_con_nos.src_id", srcId, execQueryItem(nos, 0).getString("src_id"));
+            JSONObject nosCamel = new JSONObject();
+            nosCamel.put("maConNos", noArr);
+            assertTrue("maConNos.found", execQueryItem(nosCamel, 0).get("found"));
+            JSONObject nosCn = new JSONObject();
+            nosCn.put("合同号列表", noArr);
+            assertTrue("合同号列表.found", execQueryItem(nosCn, 0).get("found"));
+            JSONObject srcIdsUpper = new JSONObject();
+            JSONArray upperIds = new JSONArray();
+            upperIds.add(srcId);
+            srcIdsUpper.put("SRC_IDS", upperIds);
+            assertTrue("SRC_IDS.found", execQueryItem(srcIdsUpper, 0).get("found"));
+        } else if ("QUERY_FALLBACK".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QFB-" + now();
+            execBindId(oneContract(srcId, "", no, "0"));
+            JSONObject q = new JSONObject();
+            q.put("src_id", "NO-SUCH-" + now());
+            q.put("ma_con_no", no);
+            JSONObject item = execQueryItem(q, 0);
+            assertTrue("fallback.found", item.get("found"));
+            assertEq("fallback.src_id", srcId, item.getString("src_id"));
+        } else if ("QUERY_ITEM_EMPTY".equals(name)) {
+            JSONObject q = new JSONObject();
+            JSONArray items = new JSONArray();
+            items.add(new JSONObject());
+            q.put("items", items);
+            JSONObject item = execQueryItem(q, 0);
+            assertQueryMiss(item, "请传src_id或ma_con_no");
+        } else if ("QUERY_SRCIDS_PLUS_NO".equals(name)) {
+            String srcA = newId();
+            String noA = "LBDJ-QA-" + now();
+            String srcB = newId();
+            String noB = "LBDJ-QB-" + now();
+            execBindId(oneContract(srcA, "", noA, "0"));
+            execBindId(oneContract(srcB, "", noB, "0"));
+            JSONObject q = new JSONObject();
+            JSONArray ids = new JSONArray();
+            ids.add(srcA);
+            q.put("src_ids", ids);
+            q.put("ma_con_no", noB);
+            JSONObject r = execQuery(q, "200");
+            if (r.getIntValue("total") != 2 || r.getIntValue("foundCount") != 2
+                    || r.getIntValue("syncOkCount") != 2) {
+                throw new Exception("src_ids+ma_con_no 计数不符 " + r.toJSONString());
+            }
+        } else if ("QUERY_OVERSIZE".equals(name)) {
+            JSONObject q = new JSONObject();
+            JSONArray ids = new JSONArray();
+            for (int i = 0; i < 51; i++) {
+                ids.add("OVER-" + i);
+            }
+            q.put("src_ids", ids);
+            execQuery(q, "-1");
+        } else if ("QUERY_ENTRY".equals(name)) {
+            Map<String, Object> blankArgs = new HashMap<String, Object>();
+            blankArgs.put("data", "   ");
+            OpenApiClient blankClient = new OpenApiClient(API_SERVER, ACCESS_KEY, SECRET,
+                    "HmacSHA256", 15000, 180000);
+            String blankRaw = blankClient.exec(QUERY_API, blankArgs, String.class);
+            System.out.println(blankRaw);
+            JSONObject blankRes = JSONObject.parseObject(blankRaw, Feature.DisableSpecialKeyDetect);
+            String blankCode = nvl(blankRes.getString("code"));
+            String blankErr = nvl(blankRes.getString("errorCode"));
+            if (!"-1".equals(blankCode) && !"400".equals(blankErr)) {
+                throw new Exception("期望空 data 被拒绝，实际=" + blankRaw);
+            }
+            execQueryRaw("1", "-1");
+            execQueryRaw("not-json{", "-1");
+            JSONObject emptyArr = new JSONObject();
+            emptyArr.put("src_ids", new JSONArray());
+            execQuery(emptyArr, "-1");
+            Map<String, Object> badSig = new HashMap<String, Object>();
+            JSONObject miss = new JSONObject();
+            miss.put("src_id", "x");
+            badSig.put("data", miss);
+            OpenApiClient badSecret = new OpenApiClient(API_SERVER, ACCESS_KEY, "wrong-secret-xxxxx",
+                    "HmacSHA256", 15000, 180000);
+            String rawSig = badSecret.exec(QUERY_API, badSig, String.class);
+            System.out.println(rawSig);
+            JSONObject sigRes = JSONObject.parseObject(rawSig, Feature.DisableSpecialKeyDetect);
+            String sigMsg = nvl(sigRes.getString("msg")) + nvl(sigRes.getString("message"));
+            if (!"-1".equals(sigRes.getString("code")) && !"401".equals(sigRes.getString("errorCode"))
+                    && sigMsg.indexOf("签名") < 0) {
+                throw new Exception("期望查询签名失败，实际=" + rawSig);
+            }
+            OpenApiClient badKey = new OpenApiClient(API_SERVER, "NOTLBDJ", SECRET,
+                    "HmacSHA256", 15000, 180000);
+            String rawKey = badKey.exec(QUERY_API, badSig, String.class);
+            System.out.println(rawKey);
+            JSONObject keyRes = JSONObject.parseObject(rawKey, Feature.DisableSpecialKeyDetect);
+            String keyMsg = nvl(keyRes.getString("msg")) + nvl(keyRes.getString("message"));
+            if (!"-1".equals(keyRes.getString("code")) && !"401".equals(keyRes.getString("errorCode"))
+                    && keyMsg.indexOf("非法") < 0 && keyMsg.indexOf("签名") < 0) {
+                throw new Exception("期望查询非法调用者，实际=" + rawKey);
+            }
+        } else if ("QUERY_AFTER_CHANGE".equals(name)) {
+            String no = "LBDJ-QCHG-" + now();
+            String src0 = newId();
+            String src1 = newId();
+            execBindId(oneContract(src0, "", no, "0"));
+            execBindId(oneContract(src1, "", no, "1"));
+            JSONObject q0 = new JSONObject();
+            q0.put("src_id", src0);
+            assertEq("原单.apply_type", "0", execQueryItem(q0, 0).getString("apply_type"));
+            JSONObject q1 = new JSONObject();
+            q1.put("src_id", src1);
+            JSONObject chg = execQueryItem(q1, 0);
+            assertTrue("变更.found", chg.get("found"));
+            assertEq("变更.apply_type", "1", chg.getString("apply_type"));
+            assertTrue("变更.syncOk", chg.get("syncOk"));
+            String no3 = "LBDJ-QCHG3-" + now();
+            String src3a = newId();
+            String src3b = newId();
+            execBindId(oneContract(src3a, "", no3, "0"));
+            execBindId(oneContract(src3b, "", no3, "3"));
+            JSONObject q3 = new JSONObject();
+            q3.put("src_id", src3b);
+            assertEq("补充.apply_type", "3", execQueryItem(q3, 0).getString("apply_type"));
+        } else if ("QUERY_AFTER_TERM".equals(name)) {
+            String no = "LBDJ-QTERM-" + now();
+            String src0 = newId();
+            String srcTerm = newId();
+            execBindId(oneContract(src0, "", no, "0"));
+            exec(oneContract(srcTerm, "", no, "2"), "200");
+            JSONObject q0 = new JSONObject();
+            q0.put("src_id", src0);
+            JSONObject after = execQueryItem(q0, 0);
+            assertTrue("终止后.found", after.get("found"));
+            assertEq("终止后.apply_type", "2", after.getString("apply_type"));
+            assertTrue("终止后.attachOk", after.get("attachOk"));
+            assertTrue("终止后.syncOk", after.get("syncOk"));
+            JSONObject qTerm = new JSONObject();
+            qTerm.put("src_id", srcTerm);
+            assertQueryMiss(execQueryItem(qTerm, 0), "未同步");
+        } else if ("QUERY_ATTACH_FAIL".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QATT-" + now();
+            JSONObject c = oneContract(srcId, "", no, "0");
+            JSONArray files = new JSONArray();
+            JSONObject f = new JSONObject();
+            f.put("fileName", "empty-attach.txt");
+            files.add(f);
+            c.put("archives_files", files);
+            JSONObject r = exec(c, "206");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject item = execQueryItem(q, 0);
+            assertTrue("附件失败.found", item.get("found"));
+            assertFalse("附件失败.attachOk", item.get("attachOk"));
+            assertFalse("附件失败.syncOk", item.get("syncOk"));
+            if (nvl(item.getString("message")).indexOf("附件未齐") < 0) {
+                throw new Exception("期望附件未齐 实际=" + item.getString("message"));
+            }
+            String bindId = r.getJSONArray("data").getJSONObject(0).getString("bindId");
+            assertEq("附件失败.bindId", bindId, item.getString("bindId"));
+        } else if ("QUERY_NO_ARCHIVE".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QNA-" + now();
+            JSONObject c = oneContract(srcId, "", no, "0");
+            c.remove("archives_files");
+            exec(c, "200");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject item = execQueryItem(q, 0);
+            assertTrue("无存档.found", item.get("found"));
+            assertFalse("无存档.attachOk", item.get("attachOk"));
+            assertFalse("无存档.syncOk", item.get("syncOk"));
+        } else if ("QUERY_IDEMPOTENT".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QIDEM-" + now();
+            JSONObject first = oneContract(srcId, "", no, "0");
+            exec(first, "200");
+            exec(oneContract(srcId, "", no, "0"), "200");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject a = execQueryItem(q, 0);
+            JSONObject b = execQueryItem(q, 0);
+            assertTrue("幂等查询.syncOk", a.get("syncOk"));
+            assertEq("两次bindId", a.getString("bindId"), b.getString("bindId"));
+            assertEq("两次spdh", a.getString("spdh"), b.getString("spdh"));
+        } else if ("QUERY_ALIASES".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QALS-" + now();
+            execBindId(oneContract(srcId, "", no, "0"));
+            JSONObject conNo = new JSONObject();
+            conNo.put("conNo", no);
+            assertEq("conNo.src_id", srcId, execQueryItem(conNo, 0).getString("src_id"));
+            JSONObject cnNo = new JSONObject();
+            cnNo.put("合同编号", no);
+            assertEq("合同编号.src_id", srcId, execQueryItem(cnNo, 0).getString("src_id"));
+            JSONObject maUpper = new JSONObject();
+            maUpper.put("MA_CON_NO", no);
+            assertEq("MA_CON_NO.src_id", srcId, execQueryItem(maUpper, 0).getString("src_id"));
+            JSONObject camelBoth = new JSONObject();
+            camelBoth.put("srcId", srcId);
+            camelBoth.put("ma_con_no", no);
+            assertTrue("srcId+ma_con_no.syncOk", execQueryItem(camelBoth, 0).get("syncOk"));
+            JSONArray rawObjs = new JSONArray();
+            JSONObject objItem = new JSONObject();
+            objItem.put("src_id", srcId);
+            rawObjs.add(objItem);
+            assertTrue("raw对象数组.found", execQueryItem(rawObjs, 0).get("found"));
+        } else if ("QUERY_MIXED_SKIP".equals(name)) {
+            String srcId = newId();
+            execBindId(oneContract(srcId, "", "LBDJ-QMIX-" + now(), "0"));
+            JSONObject q = new JSONObject();
+            JSONArray ids = new JSONArray();
+            ids.add("");
+            ids.add("   ");
+            ids.add(srcId);
+            JSONObject obj = new JSONObject();
+            obj.put("src_id", srcId);
+            ids.add(obj);
+            q.put("src_ids", ids);
+            JSONObject r = execQuery(q, "200");
+            if (r.getIntValue("total") != 2 || r.getIntValue("foundCount") != 2
+                    || r.getIntValue("syncOkCount") != 2) {
+                throw new Exception("空串应跳过且对象+字符串各一条 " + r.toJSONString());
+            }
+        } else if ("QUERY_MA_NOS_PLUS_SRC".equals(name)) {
+            String srcA = newId();
+            String noA = "LBDJ-QMA-" + now();
+            String srcB = newId();
+            String noB = "LBDJ-QMB-" + now();
+            execBindId(oneContract(srcA, "", noA, "0"));
+            execBindId(oneContract(srcB, "", noB, "0"));
+            JSONObject q = new JSONObject();
+            JSONArray nos = new JSONArray();
+            nos.add(noA);
+            q.put("ma_con_nos", nos);
+            q.put("src_id", srcB);
+            JSONObject r = execQuery(q, "200");
+            if (r.getIntValue("total") != 2 || r.getIntValue("foundCount") != 2
+                    || r.getIntValue("syncOkCount") != 2) {
+                throw new Exception("ma_con_nos+src_id 计数不符 " + r.toJSONString());
+            }
+        } else if ("QUERY_BY_NO_LATEST".equals(name)) {
+            String no = "LBDJ-QLATEST-" + now();
+            String src0 = newId();
+            String src1 = newId();
+            String bind0 = execBindId(oneContract(src0, "", no, "0"));
+            String bind1 = execBindId(oneContract(src1, "", no, "1"));
+            JSONObject byNo = new JSONObject();
+            byNo.put("ma_con_no", no);
+            JSONObject latest = execQueryItem(byNo, 0);
+            assertEq("合同号最新.src_id", src1, latest.getString("src_id"));
+            assertEq("合同号最新.apply_type", "1", latest.getString("apply_type"));
+            assertEq("合同号最新.bindId", bind1, latest.getString("bindId"));
+            JSONObject q0 = new JSONObject();
+            q0.put("src_id", src0);
+            JSONObject old = execQueryItem(q0, 0);
+            assertEq("原单仍在.bindId", bind0, old.getString("bindId"));
+            assertEq("原单仍在.apply_type", "0", old.getString("apply_type"));
+        } else if ("QUERY_BY_NO_AFTER_TERM".equals(name)) {
+            String no = "LBDJ-QNOTERM-" + now();
+            String src0 = newId();
+            execBindId(oneContract(src0, "", no, "0"));
+            exec(oneContract(newId(), "", no, "2"), "200");
+            JSONObject byNo = new JSONObject();
+            byNo.put("ma_con_no", no);
+            JSONObject item = execQueryItem(byNo, 0);
+            assertEq("终止后按号.src_id", src0, item.getString("src_id"));
+            assertEq("终止后按号.apply_type", "2", item.getString("apply_type"));
+            assertTrue("终止后按号.syncOk", item.get("syncOk"));
+        } else if ("QUERY_CHANGE_NEW_NO".equals(name)) {
+            String noOld = "LBDJ-QOLD-" + now();
+            String noNew = "LBDJ-QNEW-" + now();
+            String srcOld = newId();
+            String srcNew = newId();
+            execBindId(oneContract(srcOld, "", noOld, "0"));
+            execBindId(oneContract(srcNew, "", noNew, "1"));
+            JSONObject qOld = new JSONObject();
+            qOld.put("src_id", srcOld);
+            assertEq("换号原单.apply_type", "0", execQueryItem(qOld, 0).getString("apply_type"));
+            JSONObject qNew = new JSONObject();
+            qNew.put("ma_con_no", noNew);
+            JSONObject neu = execQueryItem(qNew, 0);
+            assertEq("换号新单.src_id", srcNew, neu.getString("src_id"));
+            assertEq("换号新单.apply_type", "1", neu.getString("apply_type"));
+            JSONObject qOldNo = new JSONObject();
+            qOldNo.put("ma_con_no", noOld);
+            assertEq("换号旧号仍指向原单", srcOld, execQueryItem(qOldNo, 0).getString("src_id"));
+        } else if ("QUERY_CHANGE_PARENT".equals(name)) {
+            String parentId = newId();
+            String childId = newId();
+            String no = "LBDJ-QPAR-" + now();
+            execBindId(oneContract(parentId, "", no, "0"));
+            execBindId(oneContract(childId, parentId, no + "-01", "1"));
+            JSONObject qp = new JSONObject();
+            qp.put("src_id", parentId);
+            JSONObject parent = execQueryItem(qp, 0);
+            assertEq("父单.apply_type", "0", parent.getString("apply_type"));
+            assertTrue("父单.syncOk", parent.get("syncOk"));
+            JSONObject qc = new JSONObject();
+            qc.put("src_id", childId);
+            JSONObject child = execQueryItem(qc, 0);
+            assertEq("子单.apply_type", "1", child.getString("apply_type"));
+            assertTrue("子单.syncOk", child.get("syncOk"));
+        } else if ("QUERY_TERM_NO_ARCHIVE".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QTNA-" + now();
+            JSONObject c = oneContract(srcId, "", no, "0");
+            c.remove("archives_files");
+            exec(c, "200");
+            JSONObject before = new JSONObject();
+            before.put("src_id", srcId);
+            JSONObject missFile = execQueryItem(before, 0);
+            assertFalse("终止前无存档.attachOk", missFile.get("attachOk"));
+            exec(oneContract(newId(), "", no, "2"), "200");
+            JSONObject after = execQueryItem(before, 0);
+            assertEq("无存档终止.apply_type", "2", after.getString("apply_type"));
+            assertTrue("无存档终止.attachOk", after.get("attachOk"));
+            assertTrue("无存档终止.syncOk", after.get("syncOk"));
+            if (nvl(after.getString("message")).indexOf("同步成功") < 0) {
+                throw new Exception("终止单不要求存档附件，期望同步成功 实际=" + after.getString("message"));
+            }
+        } else if ("QUERY_TERM_IDEM".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QTID-" + now();
+            execBindId(oneContract(srcId, "", no, "0"));
+            exec(oneContract(newId(), "", no, "2"), "200");
+            exec(oneContract(newId(), "", no, "2"), "200");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject item = execQueryItem(q, 0);
+            assertEq("终止幂等.apply_type", "2", item.getString("apply_type"));
+            assertTrue("终止幂等.syncOk", item.get("syncOk"));
+        } else if ("QUERY_CHANGE_AFTER_TERM".equals(name)) {
+            String src0 = newId();
+            String srcChg = newId();
+            String no = "LBDJ-QCAT-" + now();
+            execBindId(oneContract(src0, "", no, "0"));
+            exec(oneContract(newId(), "", no, "2"), "200");
+            exec(oneContract(srcChg, "", no, "1"), "-1");
+            JSONObject q0 = new JSONObject();
+            q0.put("src_id", src0);
+            assertEq("终止后变更原单.apply_type", "2", execQueryItem(q0, 0).getString("apply_type"));
+            JSONObject qChg = new JSONObject();
+            qChg.put("src_id", srcChg);
+            assertQueryMiss(execQueryItem(qChg, 0), "未同步");
+        } else if ("QUERY_IGNORE_TYPE".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QIGN-" + now();
+            exec(oneContract(srcId, "", no, "0"), "200");
+            JSONObject r = exec(oneContract(srcId, "", no, "1"), "200");
+            assertApply(r, 0, "0");
+            JSONObject q = new JSONObject();
+            q.put("src_id", srcId);
+            JSONObject item = execQueryItem(q, 0);
+            assertEq("幂等忽略类型.apply_type", "0", item.getString("apply_type"));
+            assertTrue("幂等忽略类型.syncOk", item.get("syncOk"));
+        } else if ("QUERY_BATCH_SYNC".equals(name)) {
+            String srcA = newId();
+            String srcB = newId();
+            JSONArray batch = new JSONArray();
+            batch.add(oneContract(srcA, "", "LBDJ-QBS-A-" + now(), "0"));
+            batch.add(oneContract(srcB, "", "LBDJ-QBS-B-" + now(), "0"));
+            exec(batch, "200");
+            JSONObject q = new JSONObject();
+            JSONArray ids = new JSONArray();
+            ids.add(srcA);
+            ids.add(srcB);
+            q.put("src_ids", ids);
+            JSONObject r = execQuery(q, "200");
+            if (r.getIntValue("total") != 2 || r.getIntValue("foundCount") != 2
+                    || r.getIntValue("syncOkCount") != 2) {
+                throw new Exception("批量同步后再查计数不符 " + r.toJSONString());
+            }
+        } else if ("QUERY_PROCESS_OPEN".equals(name)) {
+            String srcId = newId();
+            String no = "LBDJ-QOPEN-" + now();
+            String bindId = execBindId(oneContract(srcId, "", no, "0"));
+            updateApvSt(bindId, "审批中");
+            try {
+                JSONObject q = new JSONObject();
+                q.put("src_id", srcId);
+                JSONObject item = execQueryItem(q, 0);
+                assertTrue("流程未完成.found", item.get("found"));
+                assertTrue("流程未完成.attachOk", item.get("attachOk"));
+                assertFalse("流程未完成.syncOk", item.get("syncOk"));
+                if (nvl(item.getString("message")).indexOf("流程未完成") < 0) {
+                    throw new Exception("期望流程未完成 实际=" + item.getString("message"));
+                }
+            } finally {
+                updateApvSt(bindId, "审批完成");
+            }
         } else {
             throw new IllegalArgumentException("未知 CASE=" + name);
         }
@@ -791,6 +1726,97 @@ public class TestContract {
     }
 
     /**
+     * 指定 src_id 但缺合同号的一条，用于重试场景。
+     */
+    private static JSONObject missingNoContract(String srcId) {
+        JSONObject bad = oneContract(srcId, "", "", "0");
+        bad.remove("ma_con_no");
+        return bad;
+    }
+
+    /**
+     * 签署方缺 CUST_NM 的一条，用于重试场景。
+     */
+    private static JSONObject missingSignerContract(String srcId, String maConNo) {
+        JSONObject c = oneContract(srcId, "", maConNo, "0");
+        JSONArray signers = new JSONArray();
+        JSONObject s = new JSONObject();
+        s.put("cust_code", "91110000TEST00001X");
+        signers.add(s);
+        c.put("signers", signers);
+        return c;
+    }
+
+    /**
+     * 缺 fileUrl/fileStream 的坏附件，用于模拟附件失败与后续补传。
+     */
+    private static JSONArray badArchivesFiles() {
+        JSONArray files = new JSONArray();
+        JSONObject f = new JSONObject();
+        f.put("fileName", "empty-attach.txt");
+        files.add(f);
+        return files;
+    }
+
+    /**
+     * 取返回 data[index]。
+     */
+    private static JSONObject itemAt(JSONObject r, int index) throws Exception {
+        JSONArray data = r.getJSONArray("data");
+        if (data == null || data.size() <= index || !(data.get(index) instanceof JSONObject)) {
+            throw new Exception("返回 data 缺少下标 " + index + " " + r.toJSONString());
+        }
+        return data.getJSONObject(index);
+    }
+
+    /**
+     * 断言批次汇总字段。
+     */
+    private static void assertBatchSummary(JSONObject r, String batchId, int total, int successCount,
+                                           int failCount, int attachFailCount) throws Exception {
+        if (batchId != null) {
+            assertEq("batchId", batchId, r.getString("batchId"));
+        }
+        assertEq("total", String.valueOf(total), String.valueOf(r.getIntValue("total")));
+        assertEq("successCount", String.valueOf(successCount), String.valueOf(r.getIntValue("successCount")));
+        assertEq("failCount", String.valueOf(failCount), String.valueOf(r.getIntValue("failCount")));
+        assertEq("attachFailCount", String.valueOf(attachFailCount),
+                String.valueOf(r.getIntValue("attachFailCount")));
+    }
+
+    /**
+     * 断言单条成功明细：success=true、附件齐、src_id/apply_type 匹配、bindId 非空。
+     */
+    private static void assertSuccessItem(JSONObject item, String srcId, String applyType) throws Exception {
+        assertTrue("item.success", item.get("success"));
+        assertTrue("item.attachOk", item.get("attachOk"));
+        assertEq("item.src_id", srcId, item.getString("src_id"));
+        assertEq("item.apply_type", applyType, item.getString("apply_type"));
+        if (nvl(item.getString("bindId")).length() == 0) {
+            throw new Exception("成功明细 bindId 为空 " + item.toJSONString());
+        }
+    }
+
+    /**
+     * 断言单条失败明细：success=false、src_id 匹配、message 含关键字。
+     */
+    private static void assertFailItem(JSONObject item, String srcId, String msgPart) throws Exception {
+        assertFalse("item.success", item.get("success"));
+        assertEq("item.src_id", srcId, item.getString("src_id"));
+        assertMsgItem(item, msgPart);
+    }
+
+    /**
+     * 断言明细 message 含关键字。
+     */
+    private static void assertMsgItem(JSONObject item, String part) throws Exception {
+        String msg = nvl(item.getString("message"));
+        if (msg.indexOf(part) < 0) {
+            throw new Exception("明细期望 message 含【" + part + "】实际=" + item.toJSONString());
+        }
+    }
+
+    /**
      * 包装成 {key:[...]}。
      */
     private static JSONObject wrap(String key, JSONObject... items) {
@@ -837,8 +1863,7 @@ public class TestContract {
         c.put("js_st", "0");
         c.put("prj_nm_lvl1", "数科集团");
         c.put("prj_nm_lvl2", "企座老板对接");
-        c.put("prj_nm_lvl3", "企座标准化");
-        c.put("prj_code", "QZ-TEST-001");
+        c.put("prj_nm_lvl3", KNOWN_PRJ_CODE);
         JSONArray signers = new JSONArray();
         JSONObject a = new JSONObject();
         a.put("cust_nm", REV_COMP);
@@ -887,7 +1912,7 @@ public class TestContract {
         c.put("是否交印花税", "0");
         c.put("项目名称（一级）", "数科集团");
         c.put("项目名称（二级）", "企座老板对接");
-        c.put("项目名称（三级）", "企座标准化");
+        c.put("项目名称（三级）", KNOWN_PRJ_CODE);
         c.put("项目编号", "QZ-ALIAS-001");
         JSONArray signers = new JSONArray();
         JSONObject a = new JSONObject();
@@ -1145,6 +2170,107 @@ public class TestContract {
     }
 
     /**
+     * 断言主表到期日为 yyyy-MM-dd。
+     */
+    private static void assertExpDt(String bindId, String expectYmd) throws Exception {
+        Connection conn = openDb();
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement(
+                    "select to_char(EXP_DT,'yyyy-MM-dd') EXP_YMD from BO_EU_TJHTGLP_SPD where BINDID=?");
+            ps.setString(1, bindId);
+            rs = ps.executeQuery();
+            if (!rs.next()) {
+                throw new Exception("主表无 BINDID=" + bindId);
+            }
+            assertEq("EXP_DT", expectYmd, rs.getString("EXP_YMD"));
+            System.out.println("EXP bindId=" + bindId + " exp_dt=" + nvl(rs.getString("EXP_YMD")).trim());
+        } finally {
+            closeDb(rs, ps, conn);
+        }
+    }
+
+    /**
+     * 改主表审批状态，用于模拟流程未完成后再查。测完须还原。
+     */
+    /**
+     * 按 src_id 统计 LBDJ 合同主表行数。
+     */
+    private static int dbCountMainBySrcId(String srcId) throws Exception {
+        Connection conn = openDb();
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement(
+                    "select count(1) CNT from BO_EU_TJHTGLP_SPD where SYSTEM='LBDJ' and SRC_ID=?");
+            ps.setString(1, srcId);
+            rs = ps.executeQuery();
+            rs.next();
+            return rs.getInt("CNT");
+        } finally {
+            closeDb(rs, ps, conn);
+        }
+    }
+
+    /**
+     * 按 bindId 统计履约方子表行数。
+     */
+    private static int dbCountChildByBindId(String bindId) throws Exception {
+        Connection conn = openDb();
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement("select count(1) CNT from BO_EU_TJHTGLS_QSF where BINDID=?");
+            ps.setString(1, bindId);
+            rs = ps.executeQuery();
+            rs.next();
+            return rs.getInt("CNT");
+        } finally {
+            closeDb(rs, ps, conn);
+        }
+    }
+
+    /**
+     * 读主表 ARCHIVES_FILE 存档文件字段。
+     */
+    private static String dbArchivesByBindId(String bindId) throws Exception {
+        Connection conn = openDb();
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement("select ARCHIVES_FILE from BO_EU_TJHTGLP_SPD where BINDID=?");
+            ps.setString(1, bindId);
+            rs = ps.executeQuery();
+            if (!rs.next()) {
+                throw new Exception("主表无 BINDID=" + bindId);
+            }
+            return nvl(rs.getString("ARCHIVES_FILE"));
+        } finally {
+            closeDb(rs, ps, conn);
+        }
+    }
+
+    /**
+     * 改主表审批状态，用于模拟流程未完成后再查。测完须还原。
+     */
+    private static void updateApvSt(String bindId, String apvSt) throws Exception {
+        Connection conn = openDb();
+        PreparedStatement ps = null;
+        try {
+            ps = conn.prepareStatement("update BO_EU_TJHTGLP_SPD set APV_ST=? where BINDID=?");
+            ps.setString(1, apvSt);
+            ps.setString(2, bindId);
+            int n = ps.executeUpdate();
+            if (n < 1) {
+                throw new Exception("更新 APV_ST 失败 BINDID=" + bindId);
+            }
+        } finally {
+            closeDb(null, ps, conn);
+        }
+    }
+
+    /**
      * 比较项目字段，null/空白都当空串。
      */
     private static void assertEq(String field, String expect, String actual) throws Exception {
@@ -1205,6 +2331,103 @@ public class TestContract {
      */
     private static String nvl(String v) {
         return v == null ? "" : v;
+    }
+
+    /**
+     * 断言值为 true（兼容 Boolean 与字符串）。
+     */
+    private static void assertTrue(String field, Object actual) throws Exception {
+        if (!Boolean.TRUE.equals(actual) && !"true".equals(String.valueOf(actual))) {
+            throw new Exception(field + " 期望 true 实际=" + actual);
+        }
+    }
+
+    /**
+     * 断言值为 false（兼容 Boolean 与字符串）。
+     */
+    private static void assertFalse(String field, Object actual) throws Exception {
+        if (Boolean.TRUE.equals(actual) || "true".equals(String.valueOf(actual))) {
+            throw new Exception(field + " 期望 false 实际=" + actual);
+        }
+    }
+
+    /**
+     * 断言查询命中且同步成功。
+     */
+    private static void assertQueryOk(JSONObject item, String srcId, String no, String applyType, String bindId)
+            throws Exception {
+        assertTrue("found", item.get("found"));
+        assertTrue("syncOk", item.get("syncOk"));
+        assertTrue("attachOk", item.get("attachOk"));
+        assertTrue("processEnded", item.get("processEnded"));
+        assertEq("src_id", srcId, item.getString("src_id"));
+        assertEq("ma_con_no", no, item.getString("ma_con_no"));
+        assertEq("bindId", bindId, item.getString("bindId"));
+        assertEq("apply_type", applyType, item.getString("apply_type"));
+        assertEq("apv_st", "审批完成", item.getString("apv_st"));
+        assertEq("message", "同步成功", item.getString("message"));
+        if (nvl(item.getString("spdh")).length() == 0) {
+            throw new Exception("spdh 为空");
+        }
+    }
+
+    /**
+     * 断言未找到，message 含期望片段。
+     */
+    private static void assertQueryMiss(JSONObject item, String msgPart) throws Exception {
+        assertFalse("found", item.get("found"));
+        assertFalse("syncOk", item.get("syncOk"));
+        if (nvl(item.getString("message")).indexOf(msgPart) < 0) {
+            throw new Exception("期望 message 含【" + msgPart + "】实际=" + item.getString("message"));
+        }
+    }
+
+    /**
+     * 调 queryContract 并取出 data[index]。
+     */
+    private static JSONObject execQueryItem(Object data, int index) throws Exception {
+        JSONObject r = execQuery(data, "200");
+        JSONArray arr = r.getJSONArray("data");
+        if (arr == null || arr.size() <= index || !(arr.get(index) instanceof JSONObject)) {
+            throw new Exception("查询返回缺少 data[" + index + "] " + r.toJSONString());
+        }
+        return arr.getJSONObject(index);
+    }
+
+    /**
+     * 调 queryContract 并校验顶层 code。
+     */
+    private static JSONObject execQuery(Object data, String expectCode) throws Exception {
+        Map<String, Object> args = new HashMap<String, Object>();
+        args.put("data", data);
+        OpenApiClient client = new OpenApiClient(API_SERVER, ACCESS_KEY, SECRET, "HmacSHA256", 15000, 180000);
+        System.out.println("api=" + QUERY_API + " expect=" + expectCode);
+        String raw = client.exec(QUERY_API, args, String.class);
+        JSONObject result = JSONObject.parseObject(raw, Feature.DisableSpecialKeyDetect);
+        System.out.println(result.toJSONString());
+        if (!expectCode.equals(result.getString("code"))) {
+            throw new Exception("期望 code=" + expectCode + " 实际=" + result.getString("code")
+                    + " " + result.getString("message"));
+        }
+        return result;
+    }
+
+    /**
+     * 用原始字符串作为 data 调 queryContract（空串、非 JSON）。
+     */
+    private static JSONObject execQueryRaw(String data, String expectCode) throws Exception {
+        Map<String, Object> args = new HashMap<String, Object>();
+        args.put("data", data);
+        OpenApiClient client = new OpenApiClient(API_SERVER, ACCESS_KEY, SECRET, "HmacSHA256", 15000, 180000);
+        System.out.println("api=" + QUERY_API + " rawData expect=" + expectCode);
+        String raw = client.exec(QUERY_API, args, String.class);
+        JSONObject result = JSONObject.parseObject(raw, Feature.DisableSpecialKeyDetect);
+        System.out.println(result.toJSONString());
+        if (!expectCode.equals(result.getString("code"))) {
+            throw new Exception("期望 code=" + expectCode + " 实际=" + result.getString("code")
+                    + " " + result.getString("message"));
+        }
+        return result;
     }
 
     /**
