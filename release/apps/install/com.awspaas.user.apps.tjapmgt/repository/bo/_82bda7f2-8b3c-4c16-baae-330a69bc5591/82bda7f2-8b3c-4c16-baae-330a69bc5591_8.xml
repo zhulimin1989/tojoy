@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-08-16 09:50:32</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-10-10 09:11:08</updateTime>
+    <updateTime>2026-12-24 10:49:20</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrRbdoekjgj01/ZXMK4lBeEjZylUSiZP4/4k96uvSicvMyU6ObEU2xleECGBTeomuO</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -81,14 +81,14 @@
         <boItem>
             <id>7965f1b4-2c9f-4ffa-a770-58dce5fe0d6e</id>
             <name>DETAILED_AMOUNT</name>
-            <title>明细金额</title>
+            <title>明细人民币金额</title>
             <columnType>NUMBER</columnType>
             <length>16,2</length>
             <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>147</columnWidth>
             <componentId>AWSUI.Number</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"明细金额","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"16,2","format":["thousandsSeparator"],"label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"明细人民币金额","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"16,2","format":["thousandsSeparator"],"label":"明细人民币金额","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -108,14 +108,14 @@
         <boItem>
             <id>35b7e284-ea0b-43c3-86ad-6602d54d5f20</id>
             <name>ACCOUNT_DEPARTMENT</name>
-            <title>核算部门</title>
+            <title>核算部门名称</title>
             <columnType>TEXT</columnType>
             <length>128</length>
             <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>237</columnWidth>
-            <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","title":"核算部门","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[ACCOUNT_DEPARTMENT]","disabled":false,"placeholder":"","dicTitle":"员工冲销核算部门字典","clearable":false,"winPosition":"newWin","multiple":false,"length":"128","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":false,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"1b94639f-010f-4f38-9c1a-25aecad8bb69.xml"}</componentSetting>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[ACCOUNT_DEPARTMENT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -128,6 +128,141 @@
             <tooltip></tooltip>
             <copy>false</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0b3e9cb9-801f-4ab0-83ec-284415a27622</id>
+            <name>OLDENTRY_NAME</name>
+            <title>项目名称（历史）</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"项目名称（历史）","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c71cd9c1-7873-43a6-9a48-ff2b3d645575</id>
+            <name>OLDENTRY_NAME_PK</name>
+            <title>项目名称PK（历史）</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"项目名称PK（历史）","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3ce1de7c-66e9-422c-98ab-6c5d207cf8fc</id>
+            <name>COST_TYPE</name>
+            <title>费用类型</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","suffix":{"color":"","icon":""},"barTitle":"","title":"费用类型","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[COST_TYPE]","disabled":false,"placeholder":"","dicTitle":"费用类型","clearable":false,"winPosition":"newWin","multiple":false,"length":"128","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":true,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"0d18da4a-d002-449e-9760-d416068ed36f.xml"}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0576a050-26b9-4f82-884d-bf581b7c414b</id>
+            <name>COST_TYPE_PK</name>
+            <title>费用类型PK</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"费用类型PK","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>false</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>003ee15d-4a11-440a-8e97-dd016b4d7670</id>
+            <name>XL_LV1_CD</name>
+            <title>XL_LV1_PK</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"XL_LV1_PK","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -216,14 +351,14 @@
         <boItem>
             <id>4c472c0b-97e9-4df4-84dc-9df019d95e9f</id>
             <name>ACCOUNT_DEPARTMENT_PK</name>
-            <title>核算部门PK</title>
+            <title>核算部门</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>128</length>
             <nullable>true</nullable>
-            <defaultValue></defaultValue>
+            <defaultValue>@departmentId()</defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"核算部门PK","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"36","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <componentId>AWSUI.AddressDepartment</componentId>
+            <componentSetting>{"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","choiceType":"multiple","sourceField":"DEPTNAME","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"placeholder":"","layerFrom":"","clearable":false,"addressType":"dept","leafType":"dept","label":"部门","isDisplayMap":false,"separator":",","targetField":"ACCOUNT_DEPARTMENT","advancedConfig":false,"width":"100%","customSource":true,"dataSource":{"type":""}}</componentSetting>
             <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -235,6 +370,33 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>f308cf35-fa28-497b-b25b-d69c60de745e</id>
+            <name>DEPT_EXPENSE_ATTRIBUTE</name>
+            <title>部门费用属性</title>
+            <columnType>TEXT</columnType>
+            <length>32</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>60</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"部门费用属性","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"32","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>

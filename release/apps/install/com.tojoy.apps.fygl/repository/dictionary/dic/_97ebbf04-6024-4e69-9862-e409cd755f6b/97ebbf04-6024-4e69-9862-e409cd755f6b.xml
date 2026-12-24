@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<dictionary>
+    <id>97ebbf04-6024-4e69-9862-e409cd755f6b</id>
+    <createUser>admin</createUser>
+    <createTime>2025-10-27 15:55:38</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2025-10-27 15:55:38</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrOOElHHS/TIIftCCNOZcM3dwf0+jqwSruCF+r4SbjhrS4cQ9CUzkJdcPbddM0pdp0</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <categoryName>经营核算</categoryName>
+    <title>结出方业务线</title>
+    <data>SELECT y.ywx,d.departmentname from BO_EU_YWXWH y left join orgdepartment d on y.SSJT=d.id where y.YWXFW&lt;&gt;'3' and y.YWX in( select DZ.YWX from BO_EU_FRDW_YWX DZ where DZ.UNIFIED_CD='$[JCFDW_PK]')</data>
+    <sql>SELECT y.ywx,d.departmentname from BO_EU_YWXWH y left join orgdepartment d on y.SSJT=d.id where y.YWXFW&lt;&gt;'3' and y.YWX in( select DZ.YWX from BO_EU_FRDW_YWX DZ where DZ.UNIFIED_CD='$[JCFDW_PK]')</sql>
+    <page>10</page>
+    <line>10</line>
+    <wordWrap>false</wordWrap>
+    <saveForm>false</saveForm>
+    <checkNotNull>true</checkNotNull>
+    <aftersaveAlert>true</aftersaveAlert>
+    <showChoose>false</showChoose>
+    <administrator>admin</administrator>
+    <target></target>
+    <field>
+        <name>YWX</name>
+        <targetName>JRYWX</targetName>
+        <nameType>文本</nameType>
+        <title>业务线</title>
+        <width>100</width>
+        <filter>true</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle>结出方业务线</targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <field>
+        <name>DEPARTMENTNAME</name>
+        <targetName>未指定</targetName>
+        <nameType>文本</nameType>
+        <title>所属集团</title>
+        <width>100</width>
+        <filter>false</filter>
+        <hidden>false</hidden>
+        <DWID></DWID>
+        <uicomponent></uicomponent>
+        <exact>false</exact>
+        <uiref>{}</uiref>
+        <targetTitle></targetTitle>
+        <info>{}</info>
+        <ccQueryPath></ccQueryPath>
+        <filterTargetField>false</filterTargetField>
+    </field>
+    <configParam>{}</configParam>
+    <insert-after-javascript></insert-after-javascript>
+    <insert-before-javascript></insert-before-javascript>
+    <loadAfter></loadAfter>
+    <allowPage>true</allowPage>
+    <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"SELECT y.ywx,d.departmentname from BO_EU_YWXWH y left join orgdepartment d on y.SSJT=d.id where y.YWXFW&lt;&gt;'3' and y.YWX in( select DZ.YWX from BO_EU_FRDW_YWX DZ where DZ.UNIFIED_CD='$[JCFDW_PK]')"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+    <targetSourceConfig>{"formSourceSetting":{"id":"ed09183d-6415-4087-8904-1949d0ead9cb","name":"分摊结算明细","categoryName":"财务中台","appId":"com.tojoy.apps.fygl"},"dwSourceSetting":{},"dsSourceSetting":{},"targetSourceType":"formTargetSource"}</targetSourceConfig>
+    <designVersion>2</designVersion>
+    <targetInfo>{}</targetInfo>
+    <defaultSelectData>true</defaultSelectData>
+</dictionary>

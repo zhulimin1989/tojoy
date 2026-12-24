@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AWSDWModel>
+    <id>obj_5b440e0763614d2583d81b281489dee3</id>
+    <createUser>admin</createUser>
+    <createTime>2023-12-22 15:18:24</createTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2024-01-04 10:40:40</updateTime>
+    <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrvNJufISl1Fi/+05oiZcnpGdJsTEx9RuTOIxsBI65Ijeog9VUgjl0nFsnosn23tLo</signature>
+    <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
+    <version>1.0</version>
+    <processGroupId>obj_5b440e0763614d2583d81b281489dee3</processGroupId>
+    <processGroupName></processGroupName>
+    <categoryName>基础数据</categoryName>
+    <dwType>1</dwType>
+    <processAdministrator>admin</processAdministrator>
+    <title id="obj_c066dfb0bc8d48fda482e143695b9f7d" label="收款供应商档案" extendcode="" event=""/>
+    <dataView id="obj_3506005b762f49fda44d9db23efad91e" label="首页" showType="link" orderIndex="0" dwReportType="-1" isDefault="false" category="普通视图" implClassName="com.actionsoft.bpms.dw.design.dataview.CommonDataView" security="" event="" url="" userExtendJs="" show="true">
+        <showHighSecurity>false</showHighSecurity>
+        <dataParams>%7B%22dataMode%22%3A%7B%22mobile%22%3A%7B%22type%22%3A%22list%22%7D%2C%22pc%22%3A%7B%22type%22%3A%22table%22%2C%22templateJSON%22%3A%7B%7D%7D%7D%7D</dataParams>
+        <layoutECategoryType></layoutECategoryType>
+        <layoutECategoryTypeLast></layoutECategoryTypeLast>
+        <layoutFConfig>{}</layoutFConfig>
+        <layoutKConfig>{}</layoutKConfig>
+        <layoutPConfig>{}</layoutPConfig>
+        <layoutMConfig>{}</layoutMConfig>
+        <layoutRConfig>{}</layoutRConfig>
+        <layoutLConfig>{}</layoutLConfig>
+        <afterLoadEventCall></afterLoadEventCall>
+        <afterLoadEventScript></afterLoadEventScript>
+        <toolbar id="obj_d73e96bc1c504d78b5ed0b5963f82f41" isshow="true" extendcode="" event="">
+            <button id="obj_cba0eb64bf794c7c82d89a9f81173a16" label="" refbuttonid="save" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="1" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_1826ad778eb7427f9bd7bcc2a0b84a36" label="" refbuttonid="new" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="2" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_7fab15507c7f4aeb96f6086eebab0007" label="" refbuttonid="delete" cls="" fontColor="" bgColor="" security="" isshow="false" orderindex="3" mobileShow="false" event="" setting="{}" selectShow="true"/>
+            <button id="obj_334d77de3bc14a21bd02a34184e4fea9" label="" refbuttonid="print" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="4" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_1f4581d883fb478fab064ac1045309a1" label="" refbuttonid="refresh" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="5" mobileShow="false" event="" setting="{}" selectShow="false"/>
+            <button id="obj_de97d463d061462ea4c1eaaa2d30b14f" label="" refbuttonid="exportDWData" cls="" fontColor="" bgColor="" security="" isshow="true" orderindex="6" mobileShow="false" event="" setting="{}" selectShow="false"/>
+        </toolbar>
+        <searcher id="obj_a20c48c8aca446a3be062cead5c95d96" isshow="true" layoutType="tile" tdGroup="4" tileLayout="y" textCls="" dwLeftCls="" dwRightCls="" extendcode="" event="" xconditionEvent="" tileOpen="false">
+            <likecondition id="obj_63069c190a5942808d07e2d20adf3f8b" field="GYSNM" coltable="VIEW_TJ_SKGYS_DA" extend1="" label="供应商" comparetype="like" uiname="TEXT" relationship="" uidefault="" uicomponent="文本" uiref="" required="false" security="" orderindex="0" event=""/>
+        </searcher>
+        <navTree id="obj_7d1d19b88f144b0ab4d6fffc98b5a910" isshow="false" type="" rootcls="" leafcls="" ismultiple="false" isexpanded="true" orderindex="" config="" event=""/>
+        <layout id="obj_d0be3b7e024b439e9ef6864097399f3f" label="" classname="com.actionsoft.bpms.dw.exec.layout.LayoutA" event=""/>
+        <datagrid id="obj_67b8ebf6a57c4ead846d566780657530" isshow="true" autoSearch="true" customSet="true" select="false" datasource="sql:select  *  from  VIEW_TJ_SKGYS_DA  where  @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)" countSql="" pagesize="15" event="" rowDefHeight="36" showCheckBox="true" ismultiple="true" isshownumbercol="true" numberCellTotal="false" shownumbercolwidth="40px" freezeCols="0" wrap="false" nowrapTitle="false" refbehaviorid="|_title{}title_||||" behaviortarget="" behaviorConfig="" extendsql="" identifier="UNIFIED_CD" extend1="" multiHeader="" tableConfig="{&quot;toolbar&quot;:{&quot;bottom&quot;:{&quot;button&quot;:[]},&quot;list&quot;:{&quot;button&quot;:[]}},&quot;treeTableConfig&quot;:{&quot;publicField&quot;:&quot;GYSNM&quot;,&quot;structure&quot;:&quot;serialStructure&quot;,&quot;childField&quot;:&quot;GYSACCTNO&quot;},&quot;tablePattern&quot;:&quot;standard&quot;,&quot;groupColumn&quot;:[{&quot;col&quot;:&quot;GYSNM&quot;,&quot;label&quot;:&quot;供应商&quot;,&quot;sort&quot;:&quot;ASC&quot;,&quot;type&quot;:&quot;TEXT&quot;}]}" groupSet="true" filterSet="true" sortSet="true" dwShareQuerySet="false" dwSummarySet="false">
+            <dataBaseConn></dataBaseConn>
+            <sourceConfig>{"sqlget":"","dbsource":"local","sqlshow":"","columList":[],"sqlFieldIsChange":false,"sqlselect":"select  *  from  VIEW_TJ_SKGYS_DA  where  @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)","name":"SQL数据","valueTrans":"","sortFirstMenuList":[],"type":"SQL","colTableList":[],"config":{}}</sourceConfig>
+            <freezeField>_TASKTITLE</freezeField>
+            <column id="34a5fe81-4995-47a7-8469-c113ae33b7c9" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="371" colALias="" colTableAlias="" colTable="VIEW_TJ_SKGYS_DA" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="GYSNM" label="供应商" remark="" orderindex="0" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="82b9f2d9-3d5c-482d-9813-fd9e2f393c49" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="285" colALias="" colTableAlias="" colTable="VIEW_TJ_SKGYS_DA" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="GYSACCTNO" label="银行账号" remark="" orderindex="1" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="0461529a-4f06-4b9b-9716-f9c493f233c1" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="370" colALias="" colTableAlias="" colTable="VIEW_TJ_SKGYS_DA" length="128" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="KHHNM" label="开户行" remark="" orderindex="2" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <column id="51878f13-9e5a-40f0-b321-c506c280866f" sort="" isfilter="false" bgcolor="" fontcolor="" fontsize="12px" width="110" colALias="" colTableAlias="" colTable="VIEW_TJ_SKGYS_DA" length="36" required="0" align="left" showrule="" upshowrule="" upDataClassName="" extend1="" extend2="" security="" securityLevel="0" event="" field="UNIFIED_CD" label="供应商编码" remark="" orderindex="3" colbehaviortarget="" ishidden="false" export="true" backHide="false" isusedvalue="false" tableheadsort="false" colrefbehaviorid="" columnAction="" datatype="TEXT" handleType="0" boType="" count="false" countType="" colorFullNote="false" isRowMerge="false" rowMergeType="" isSubtotal="false" isSubtotalDimension="false" colorFullNoteMap=""/>
+            <dynamicRule></dynamicRule>
+            <showCountType>rightBottom</showCountType>
+        </datagrid>
+        <reportSetting></reportSetting>
+        <chartSetting></chartSetting>
+    </dataView>
+    <userextendbuttons/>
+    <userextendbehaviors/>
+    <iconFontCode></iconFontCode>
+    <iconFontColor></iconFontColor>
+    <manualSave>false</manualSave>
+</AWSDWModel>

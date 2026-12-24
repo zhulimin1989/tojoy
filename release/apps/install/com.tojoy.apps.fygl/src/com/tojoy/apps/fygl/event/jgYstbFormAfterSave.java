@@ -8,6 +8,7 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
 
 public class jgYstbFormAfterSave extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "经管预算编报子表点击保存按钮保存数据后，按层级合算填报数据更新数据";
@@ -34,7 +35,7 @@ public class jgYstbFormAfterSave extends ExecuteListener {
 				+ "' and ISLAST='1' GROUP BY SUBJECTPNO";
 		List<RowMap> lsLeafData = DBSql.getMaps(strLeafSql, new Object[] {});
 		String strHjFw = "";
-		if (lsLeafData.size() > 0) {
+		if (!lsLeafData.isEmpty()) {
 			for (RowMap rmLeafData : lsLeafData) {
 				yujeHj(strBindId, rmLeafData.getString("SUBJECTPNO"));
 				strHjFw = strHjFw + "'";
@@ -46,13 +47,13 @@ public class jgYstbFormAfterSave extends ExecuteListener {
 			boolean bLoop = true;
 			do {
 				strLeafSql = "";
-				if (strHjFw.length() > 0) {
+				if (!strHjFw.isEmpty()) {
 					strHjFw = strHjFw.substring(0, strHjFw.length() - 1);
 				}
 				strLeafSql = "select SUBJECTPNO from BO_TJ_JG_YSBM where BINDID='" + strBindId + "' and SUBJECTNO in("
 						+ strHjFw + ") GROUP BY SUBJECTPNO";
 				lsLeafData = DBSql.getMaps(strLeafSql, new Object[] {});
-				if (lsLeafData.size() > 0) {
+				if (!lsLeafData.isEmpty()) {
 					strHjFw = "";
 					for (RowMap rmLeafData : lsLeafData) {
 						yujeHj(strBindId, rmLeafData.getString("SUBJECTPNO"));

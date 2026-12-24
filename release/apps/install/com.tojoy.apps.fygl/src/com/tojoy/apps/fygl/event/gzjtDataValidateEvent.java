@@ -10,6 +10,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 
 public class gzjtDataValidateEvent extends DataWindowValidateImport {
+
 	public String getDescription() {
 		return "工资计提数据导入校验事件";
 	}

@@ -9,6 +9,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.sdk.local.SDK;
 
 public class jgYstbProcessAfterCreated extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "经管预算编报流程创建后，自动生成经营预算明细数据";

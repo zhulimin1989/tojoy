@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2022-08-26 15:41:11</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2022-08-26 15:42:50</updateTime>
+    <updateTime>2024-03-22 16:48:35</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tYdZjijKqu0XikOaOwGjjbus+KdxBF6ZlMbZ7yibuguA9drMFde5rsXGn0jvhYWf3j</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>办公职场数据字典</title>
     <name>BO_TJ_BGZCZD</name>
     <collection>false</collection>
@@ -20,6 +21,8 @@
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
             <id>51ce0b2c-e785-4279-b338-65d14428f74b</id>
@@ -27,7 +30,7 @@
             <title>办公职场</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
@@ -46,6 +49,7 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>f16d8f3e-9ee1-40f8-8b47-757e8b5049c8</id>
@@ -53,7 +57,7 @@
             <title>是否被注销</title>
             <columnType>NUMBER</columnType>
             <length>1</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue>0</defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.Number</componentId>
@@ -72,6 +76,412 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d9033693-1fe8-4c8d-b8bc-e2a77f7b88f2</id>
+            <name>LEASE_ADD</name>
+            <title>租赁地址</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>913422af-8f25-42a1-bbaa-8f10977a4a42</id>
+            <name>LEASE_AREA</name>
+            <title>租赁面积(平米)</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"autoZero":true,"scientificCounting":false,"isShowZero":"0","placeholder":"","isClearAll":true}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>60faceac-e54d-4b29-9c33-e419bd679327</id>
+            <name>LEASE_START</name>
+            <title>起租期</title>
+            <columnType>DATE</columnType>
+            <length>0</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>fb0e20ef-8af4-44fa-acc8-42ccc975fbfd</id>
+            <name>LEASE_FINAL</name>
+            <title>终租期</title>
+            <columnType>DATE</columnType>
+            <length>0</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c4dfec79-3f54-4ba5-8b06-7a61c108b5b1</id>
+            <name>MLY_RENT</name>
+            <title>月租金</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ff1a9951-0749-40f9-b877-b966a1a3d5d5</id>
+            <name>YR_RENT</name>
+            <title>年租金</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>13c71428-1d0b-48be-83e4-e5dceff51907</id>
+            <name>JSFS</name>
+            <title>房租支付方式</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>c000363c-3542-4ee4-a0f9-64fd87591234</id>
+            <name>PAY_PERIOD</name>
+            <title>付款期间</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>47a3a2c2-76f5-4df6-991e-cdbc4f9ca891</id>
+            <name>LEASE_DEPOSIT</name>
+            <title>租赁保证金</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>53400387-8b82-45b1-b44c-e425d19d0d0a</id>
+            <name>MWY</name>
+            <title>月物业费</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>9cefe1a9-27c4-4e1c-a08c-1a0a7ff964a8</id>
+            <name>NWY</name>
+            <title>年物业费</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>dc9a8c42-f37a-4ae7-8087-37d999c1f474</id>
+            <name>WWS</name>
+            <title>工位数</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>22846c81-79c5-42ae-8fee-0ff1f3271f66</id>
+            <name>HYS</name>
+            <title>会议室</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>7cb3273b-d83c-4d38-93ae-f6532a003cf1</id>
+            <name>SSZC</name>
+            <title>所属职场</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b92cb1d6-52aa-4d9f-9576-080385e893d7</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -80,6 +490,7 @@
             <name>AWS_IN_F8C8EA8A96E2</name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2022-11-12 11:18:05</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2026-02-05 13:42:46</updateTime>
+    <updateTime>2025-11-18 11:01:10</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tYpVrhIGNS5xBLJLVpMGvAu2cZujKiRtnwIVB84QNyKiTI0dkJFqnZVGbvxFgyfqzI</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -58,7 +58,7 @@
             <columnType>TEXT</columnType>
             <length>1000</length>
             <nullable>true</nullable>
-            <defaultValue>@departmentPathName(process,@processId)</defaultValue>
+            <defaultValue>@departmentPathName</defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"boUrlFormData":{"hrefSelVal":"nothing"},"search":"0","data":{"sql":""},"dataType":"localJDBC","placeholder":"","scanCodeAutoSubmit":false,"extendType":"text","isClearAllText":true,"barCode":false}</componentSetting>
@@ -111,11 +111,11 @@
             <title>结算方式</title>
             <columnType>TEXT</columnType>
             <length>50</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.ComboBox</componentId>
-            <componentSetting>{"mode":"common","boUrlFormData":{"hrefSelVal":"nothing"},"boItemId":"78668e4e-4c77-44db-9cc9-e2ee5ce2c8b2","data":"银行付款|线下已付|冲销","exportDataValidity":true,"isAdvance":false,"dataType":"sampleText","placeholder":"","setunival":true}</componentSetting>
+            <componentSetting>{"mode":"common","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"boItemId":"78668e4e-4c77-44db-9cc9-e2ee5ce2c8b2","data":"银企直联|网银支付|线下已付|冲销|报销缓付","exportDataValidity":true,"isAdvance":false,"dataType":"sampleText","placeholder":"","setunival":true}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -127,7 +127,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -219,7 +219,7 @@
             <title>银行摘要</title>
             <columnType>TEXT</columnType>
             <length>20</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>60</columnWidth>
             <componentId>AWSUI.ComboBox</componentId>
@@ -246,7 +246,7 @@
             <title>收款单位</title>
             <columnType>TEXT</columnType>
             <length>256</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>150</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
@@ -273,14 +273,14 @@
             <title>银行账号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"search":"0"}</componentSetting>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"hrefSelect":false,"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_2b8e612b68e14e9a8da4302add754911.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
-            <modify>false</modify>
+            <modify>true</modify>
             <componentExtendCode></componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
@@ -289,7 +289,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -300,7 +300,7 @@
             <title>收款员工</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
@@ -327,7 +327,7 @@
             <title>银行账号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
@@ -354,11 +354,11 @@
             <title>付款单位</title>
             <columnType>TEXT</columnType>
             <length>256</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>150</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_1242b4aeb9914dd5aef2a9f83950d86d.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_1242b4aeb9914dd5aef2a9f83950d86d.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -370,7 +370,7 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
@@ -386,7 +386,7 @@
             <columnWidth>150</columnWidth>
             <componentId>AWSUI.TreeDictionary</componentId>
             <componentSetting>{"fileName":"$[DEPARTMENTNAME]","data":{"rootSql":"","sql":"select PARENT_ID,DEPT_ID,DEPARTMENTNAME,UNIFIED_CD from BO_TJ_TJFRBM_DA where PARENT_ID='1'"},"allPathSeparator":",","advCls":"","filterS":"","boUrlFormData":{"hrefSelVal":"nothing"},"leafS":"notEql","leafValue":"1","placeholder":"","dialogName":"","iconCls":"","dId":"DEPT_ID","mapping":{"source":"DEPARTMENTNAME|UNIFIED_CD","target":"HSBM|HSBM_PK"},"searchShow":"table","dataType":"localJDBC","pId":"PARENT_ID","filterField":"","separator":",","filter":[{"filterValue":"@form(BO_TJ_YC_FKBX_M,FKDW_PK)","filterS":"eql","filterField":"PK_ORG"},{"filterValue":"0","filterS":"eql","filterField":"CLOSED"}],"multiselect":false,"getFields":"DEPARTMENTNAME|UNIFIED_CD","filterValue":"","mappingRule":"leaf;","leafField":"PARENT_ID","allPath":false,"displayField":"","checkInherit":true,"fillBackFields":"HSBM|HSBM_PK"}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -732,7 +732,7 @@
             <title>银行类别</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.ComboBox</componentId>
@@ -759,7 +759,7 @@
             <title>开户行</title>
             <columnType>TEXT</columnType>
             <length>500</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Text</componentId>
@@ -786,7 +786,7 @@
             <title>工作经费</title>
             <columnType>NUMBER</columnType>
             <length>1</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue>0</defaultValue>
             <columnWidth>80</columnWidth>
             <componentId>AWSUI.RadioGroups</componentId>
@@ -845,6 +845,249 @@
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.File</componentId>
             <componentSetting>{"waterMarkFlag":"","canPreviewOfficeFlag":"0","uiSetting":{"anyFileExtList":""},"manualSort":false,"waterMarkFontColor":"","uploadField":"上传人|CREATEUSER||true,上传时间|CREATEDATE||true,大小|FILESIZE||true,授权|AUTHORIZATION||false,预览|PREVIEW||false","fileCount":"0","fileClassificationList":"","fileWatermarkFontColor":"","compressFlag":"","anyFile":true,"sortType":"asc","fileMaxSize":"","fileWatermark":"","sortField":"CREATEDATE","fileWatermarkFont":"","waterMarkPosition":"","isEncrypt":true,"waterMarkFontSize":30}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b311aaa2-0a7b-4de4-8805-f74a465bff0a</id>
+            <name>FKDWZH</name>
+            <title>付款账户</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"hrefSelect":false,"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_61133c1d91eb4c7a8ef3bc03db0164a4.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d763b13d-1b91-4e84-bc68-839dd69ebed3</id>
+            <name>CON_TYPE_NM</name>
+            <title>业务分类</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b97f7384-c8ae-489e-af11-6ad5d2c60170</id>
+            <name>PRJ_NM_LVL1</name>
+            <title>项目名称(一级)</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b9ba4b97-84c7-468e-8048-6ca520c8346f</id>
+            <name>PRJ_NM_LVL2</name>
+            <title>项目名称(二级)</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d8967af7-39ec-4484-a50f-1eef7171b3d6</id>
+            <name>PRJ_NM_LVL3</name>
+            <title>项目名称(三级)</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3bc74a6c-e768-43fa-8978-0c6a4b599b02</id>
+            <name>FKJT</name>
+            <title>付款集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@sqlValue(select JTNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='@form(BO_TJ_YC_FKBX_M,FKDW_PK)')</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>199969ae-43ac-4a23-a2e1-be1a4ae09139</id>
+            <name>SSJT</name>
+            <title>所属集团</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue>!@getRLJT(@departmentPathId(org,@sqlValue(SELECT CREATEUSERDEPTID from  WFC_PROCESS  WHERE  id='@processId')))</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Address</componentId>
+            <componentSetting>{"isFullDeptPath":false,"hrefSelect":false,"addressType":"dept","addressSetting":{"choiceType":"single","delimiter":",","leafType":"dept"},"deptTargetField":"SSJT","isLiveSearch":true,"range":"all","deptSourceField":"DEPTID","placeholder":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>bc63d771-b451-4909-a5af-289e723f64cb</id>
+            <name>SSJTID</name>
+            <title>所属集团ID</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>e980bc3e-7ead-4079-ad78-cd0f59be425c</id>
+            <name>YWX</name>
+            <title>业务线</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"hrefSelect":false,"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_23591d3c7b0d423b9e05db253b036291.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>

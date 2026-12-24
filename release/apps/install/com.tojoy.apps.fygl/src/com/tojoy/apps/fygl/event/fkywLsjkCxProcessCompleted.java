@@ -8,6 +8,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.sdk.local.SDK;
 
 public class fkywLsjkCxProcessCompleted extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "将审批通过后的本次冲销的金额反写到待冲历史借款数据，控制后续的冲销";

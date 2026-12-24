@@ -8,6 +8,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 
 public class htSprSaveTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
+
 	@Override
 	public String getDescription() {
 		return "为了方便后续查询，将流程的审批人账号拼接保存到合同审批人账号字段";
@@ -32,7 +33,7 @@ public class htSprSaveTaskAfterComplete extends ExecuteListener implements Execu
 			strSpr = strTarget;
 		} else {
 			String strSprs = boHtsqData.getString("HTSPRS");
-			if (strSprs.indexOf(strTarget) == -1) {
+			if (!strSprs.contains(strTarget)) {
 				strSpr = strSprs + ",";
 				strSpr = strSpr + strTarget;
 			}

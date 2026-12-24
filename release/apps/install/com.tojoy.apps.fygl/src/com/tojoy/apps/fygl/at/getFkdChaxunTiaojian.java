@@ -20,12 +20,12 @@ public class getFkdChaxunTiaojian extends AbstExpression {
 
 	public getFkdChaxunTiaojian(ExpressionContext atContext, String expressionValue) {
 		super(atContext, expressionValue);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public String execute(String arg0) throws AWSExpressionException {
-		String strUserId = getParameter(arg0, 1); // 当前登录用户
+		// 当前登录用户
+		String strUserId = getParameter(arg0, 1);
 		String strTj = "JBR='" + strUserId + "'";
 		// 法人单位审批规则表
 		String strCntSql = "select COUNT(FRDW_PK) AS FRDW_PK from BO_TJ_REVIEWER_FR " + " where INSTR(SQ_USER, '"

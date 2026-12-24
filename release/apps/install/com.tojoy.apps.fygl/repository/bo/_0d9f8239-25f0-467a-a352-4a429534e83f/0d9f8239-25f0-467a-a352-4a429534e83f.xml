@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2022-09-01 17:17:02</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2022-09-01 17:20:07</updateTime>
+    <updateTime>2024-11-18 11:07:17</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tYYnq4aThx7Uldnf3YyOOzSpBSCddgDMx2y6pzFUre3AyQR3WD6RO4OkyX2C84YcsS</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>印花税税目税率</title>
     <name>BO_TJ_YHSSMSL</name>
     <collection>false</collection>
@@ -20,6 +21,8 @@
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
             <id>a0854878-dfe6-49d0-9399-459a73f1b1f9</id>
@@ -31,7 +34,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"search":"0"}</componentSetting>
+            <componentSetting>{"boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"search":"0","hrefSelect":false,"data":{"sql":""},"dataType":"localJDBC","placeholder":"","scanCodeAutoSubmit":false,"extendType":"text","isClearAllText":true,"barCode":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -43,20 +46,21 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
-            <displayRule></displayRule>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>67c9bd55-ff4d-440b-9e14-020bb7dbf473</id>
             <name>YHSSL</name>
             <title>税率</title>
-            <columnType>TEXT</columnType>
-            <length>16</length>
+            <columnType>NUMBER</columnType>
+            <length>10,6</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>60</columnWidth>
-            <componentId>AWSUI.Text</componentId>
+            <componentId>AWSUI.Number</componentId>
             <componentSetting>{"search":"0"}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
@@ -72,6 +76,7 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>26ff04fb-51c6-4b3b-bce7-690cbfc353a2</id>
@@ -98,6 +103,34 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>bd6acfe0-f46d-461b-b6f3-514e9fa97ffc</id>
+            <name>MEMO</name>
+            <title>备注</title>
+            <columnType>TEXT</columnType>
+            <length>2000</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Textarea</componentId>
+            <componentSetting>{"lineFeed":"true","listHeight":"100","autoHeight":"false","search":"0","hrefSelect":false,"fnKey1":"false","placeholder":"","fnKey2":"false","fnKey3":"false","key":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -106,6 +139,7 @@
             <name>AWS_IN_B67798B02F5E</name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

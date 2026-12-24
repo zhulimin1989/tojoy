@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--AWS 字典描述文件,适用于6.0以上版本 \n-->
+<dictionary>
+  <id>dedd416f-fbc9-4a1d-b815-6845465d01b6</id>
+  <!--dataSourceConfig-->
+  <!--targetSourceConfig-->
+  <!--App分类-->
+  <categoryName>经营核算</categoryName>
+  <!--字典显示的标题-->
+  <title>结入业务线</title>
+  <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
+  <data><![CDATA[SELECT y.ywx,d.departmentname from BO_EU_YWXWH y left join orgdepartment d on y.SSJT=d.id where y.YWXFW<>'3' and   y.YWX <>'智慧企服' and y.YWX in( select DZ.YWX from BO_EU_FRDW_YWX DZ where DZ.UNIFIED_CD='$[JRFDW_PK]')]]></data>
+  <!--每页显示行数-->
+  <page>10</page>
+  <!--是否换行显示-->
+  <wordWrap>false</wordWrap>
+  <!--插入前保存表单-->
+  <saveForm>false</saveForm>
+  <!--插入前非空校验-->
+  <checkNotNull>true</checkNotNull>
+  <!--插入后非空提示-->
+  <aftersaveAlert>false</aftersaveAlert>
+  <!--数据字典多选时是否显示已选中项-->
+  <showChoose>false</showChoose>
+  <!--字典模型是否受管-->
+  <managed>false</managed>
+  <configParam><![CDATA[{}]]></configParam>
+  <!--管理员-->
+  <administrator>admin</administrator>
+  <!--创建人-->
+  <createUser>admin</createUser>
+  <!--参与显示的字段定义-->
+  <field>
+    <!--字段名称-->
+    <name>YWX</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>JRYWX</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>业务线</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>DEPARTMENTNAME</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>未指定</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>所属集团</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <!--连接数据源-->
+  <dataAdapter class="com.actionsoft.bpms.commons.dictionary.core.datasource.local.AWSDBData"/>
+</dictionary>
+<!--AWS 字典描述UUID-->

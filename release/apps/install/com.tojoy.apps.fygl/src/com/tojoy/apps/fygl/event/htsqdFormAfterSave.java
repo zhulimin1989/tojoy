@@ -1,7 +1,6 @@
 package com.tojoy.apps.fygl.event;
 
 import java.util.List;
-import java.util.Map;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
@@ -73,7 +72,7 @@ public class htsqdFormAfterSave extends InterruptListener implements InterruptLi
         }
 
         String strConPty = "";
-        if (strConPtyTmp.length() > 0) {
+        if (!strConPtyTmp.isEmpty()) {
             strConPty = strConPtyTmp.substring(0, strConPtyTmp.length() - 1);
         }
 
@@ -131,7 +130,7 @@ public class htsqdFormAfterSave extends InterruptListener implements InterruptLi
                     + "' OR CON_NO = '" + strMaConno + "' ) " + " AND ( BINDID != '" + strBindId
                     + "' OR BINDID IS NULL ) ORDER BY CREATEDATE";
             List<RowMap> rmbgjlData = DBSql.getMaps(strSqlsSql, new Object[]{});
-            if (rmbgjlData.size() > 0) {
+            if (!rmbgjlData.isEmpty()) {
                 for (RowMap mapSqls : rmbgjlData) {
                     BO boSqpcData = new BO();
                     boSqpcData.set("APV_BINDID", mapSqls.get("BINDID"));

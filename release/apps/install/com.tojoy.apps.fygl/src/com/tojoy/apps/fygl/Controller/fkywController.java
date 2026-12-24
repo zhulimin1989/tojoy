@@ -7,7 +7,6 @@ import java.util.List;
 
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
-
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.TaskInstance;
@@ -23,32 +22,25 @@ import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
 import com.tojoy.apps.fygl.util.fyglUtil;
 
+
 @Controller
 public class fkywController {
-
 
     /**
      * 费用查询同步台账
      *
      * @param uc
-     * @param jkdata
+     * @param djBindId
      * @return
      * @author 梁雪冬
      */
     @Mapping("com.tojoy.apps.fygl.fkyw.ReshFYTZH")
     public String ReshFYTZH(UserContext uc, String djBindId) {
         ResponseObject ro = ResponseObject.newOkResponse();
-
-        // ReshTZH( uc,  djBindId);
         try {
-
-
-
-
-
             DBSql.update(" DELETE  from  BO_TJ_FYCX");
-            String strMvSql = "SELECT  YWLX_LV3,FKJT,SUM(MXJE) AS JSJE   from  BO_TJ_XJL_ZFTZ    GROUP BY YWLX_LV3,FKJT  ";
-            List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[] {});
+            String strMvSql = "SELECT YWLX_LV3,FKJT,SUM(MXJE) AS JSJE FROM BO_TJ_XJL_ZFTZ GROUP BY YWLX_LV3,FKJT  ";
+            List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[]{});
             if (lsrmMv.size() > 0) {
                 for (RowMap rmMv : lsrmMv) {
                     //业务类型三级
@@ -56,18 +48,18 @@ public class fkywController {
                     //付款集团
                     String FKJT = rmMv.getString("FKJT");
                     //业务类型一级
-                    String FTYWLX = DBSql.getString("SELECT YWLX_LV1   from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='"+FTYWLX3+"' and FKJT='"+FKJT+"'");
+                    String FTYWLX = DBSql.getString("SELECT YWLX_LV1   from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='" + FTYWLX3 + "' and FKJT='" + FKJT + "'");
                     //业务类型二级
-                    String FTYWLX1 = DBSql.getString("SELECT YWLX_LV2   from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='"+FTYWLX3+"' and FKJT='"+FKJT+"'");
+                    String FTYWLX1 = DBSql.getString("SELECT YWLX_LV2   from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='" + FTYWLX3 + "' and FKJT='" + FKJT + "'");
                     //4-X月累计发生
-                    String ADDUP=DBSql.getString("SELECT SUM(MXJE) AS JSJE  from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='"+FTYWLX3+"' and FKJT='"+FKJT+"'   and  FKRQ > TO_DATE('2024-03-31', 'YYYY-MM-DD') AND FKRQ < TO_DATE('2025-05-01', 'YYYY-MM-DD')    ");
+                    String ADDUP = DBSql.getString("SELECT SUM(MXJE) AS JSJE  from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='" + FTYWLX3 + "' and FKJT='" + FKJT + "'   and  FKRQ > TO_DATE('2024-03-31', 'YYYY-MM-DD') AND FKRQ < TO_DATE('2025-05-01', 'YYYY-MM-DD')    ");
                     BO boXjl = new BO();
-                    String ZXFL=DBSql.getString("SELECT  ZXFL  from  BO_TJ_XJLLXM_DA  where  XL_LV3_NM='"+FTYWLX3+"'");
+                    String ZXFL = DBSql.getString("SELECT  ZXFL  from  BO_TJ_XJLLXM_DA  where  XL_LV3_NM='" + FTYWLX3 + "'");
                     //本月累计发生
-                    String JSJE = DBSql.getString("SELECT SUM(MXJE) AS JSJE  from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='"+FTYWLX3+"' and FKJT='"+FKJT+"'   and  TO_CHAR(FKRQ, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM')    ");
+                    String JSJE = DBSql.getString("SELECT SUM(MXJE) AS JSJE  from  BO_TJ_XJL_ZFTZ  WHERE  YWLX_LV3='" + FTYWLX3 + "' and FKJT='" + FKJT + "'   and  TO_CHAR(FKRQ, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM')    ");
                     //ZXFL="4" 其他专项
-                    if(ZXFL==null||ZXFL.isEmpty()){
-                        ZXFL="4";
+                    if (ZXFL == null || ZXFL.isEmpty()) {
+                        ZXFL = "4";
                     }
                     boXjl.set("ZXFL", ZXFL);
                     boXjl.set("FTYWLX", FTYWLX);
@@ -85,11 +77,12 @@ public class fkywController {
         }
         return ro.toString();
     }
+
     /**
      * 现金流支付台账同步
      *
      * @param uc
-     * @param jkdata
+     * @param djBindId
      * @return
      * @author 梁雪冬
      */
@@ -97,7 +90,6 @@ public class fkywController {
     public String ReshTZH(UserContext uc, String djBindId) {
         ResponseObject ro = ResponseObject.newOkResponse();
         try {
-
             String strMvSql = "SELECT * FROM (" +
                     " SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM," +
                     " M.HTDH,M.SKDW,M.SKYG,M.DJBH,M.JSFS,M.FKSY,M.FKDW,M.HSBM,M.HSBM_PK," +
@@ -107,11 +99,6 @@ public class fkywController {
                     " WHERE M.BINDID = WP.ID" +
                     " AND M.BINDID = MX.BINDID" +
                     " AND WP.CONTROLSTATE = 'end'" +
-//                    " AND (M.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc'   OR M.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464' " +
-//                    " OR M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'" +
-//                    " OR M.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a'" +
-//                    " OR M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')    " +
-//                    " OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464')" +
                     " AND M.JSFS != '冲销' UNION ALL" +
                     " SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR," +
                     " M.OPERATOR_DEPARTMENT AS JBRBM,M.CONTRACT_NUMBER AS HTDH,M.PAYEE AS SKDW," +
@@ -135,44 +122,7 @@ public class fkywController {
                     " WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end'" +
                     " AND M.SETTLEMENT_METHOD != '冲销' )" +
                     " WHERE DJBH NOT IN (SELECT DJBH FROM BO_TJ_XJL_ZFTZ)";
-//            String strMvSql = "SELECT * FROM (" +
-//            		" SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM," +
-//            		" M.HTDH,M.SKDW,M.SKYG,M.DJBH,M.JSFS,M.FKSY,M.FKDW,M.HSBM,M.HSBM_PK," +
-//            		" M.FKJEHJ,M.FKTYPE,M.FKDW_PK,M.ZFRQ,MX.FKYT,MX.FKMXJE,MX.XJLMXXM," +
-//            		" MX.XJLMXXM_PK,MX.XMMC,MX.XMMC_PK,M.YWX" +
-//            		" FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS WP,BO_TJ_YC_FK_S MX" +
-//            		" WHERE M.BINDID = WP.ID" +
-//            		" AND M.BINDID = MX.BINDID" +
-//            		" AND WP.CONTROLSTATE = 'end'" +
-//            		" AND (M.PROCESSDEFID = 'obj_fd6a8933299e4d4481e7dbd75ed0dadc'   OR M.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464' " +
-//            		" OR M.PROCESSDEFID = 'obj_e01618d9927f4978a5d03501f43ab0fa'" +
-//            		" OR M.PROCESSDEFID = 'obj_96282a6b77f04fb79ad725dd04f43b3a'" +
-//            		" OR M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')    " +
-//            		" OR m.PROCESSDEFID = 'obj_6078c19f550143a19e936e40ca95f464')" +
-//            		" AND M.JSFS != '冲销' UNION ALL" +
-//            		" SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR," +
-//            		" M.OPERATOR_DEPARTMENT AS JBRBM,M.CONTRACT_NUMBER AS HTDH,M.PAYEE AS SKDW," +
-//            		" NULL AS SKYG,M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS," +
-//            		" M.ABSTRACT AS FKSY,M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK," +
-//            		" M.TOTAL_PAYMENT AS FKJEHJ,M.PAYMENT_TYPE AS FKTYPE,M.PAYMENT_UNIT_PK AS FKDW_PK," +
-//            		" M.PAYMENT_DATE AS ZFRQ,MX.PURPOSE AS FKYT,MX.DETAILED_AMOUNT AS FKMXJE," +
-//            		" MX.BUSINESS_TYPE AS XJLMXXM,MX.BUSINESS_TYPE_PK AS XJLMXXM_PK," +
-//            		" MX.ENTRY_NAME AS XMMC,MX.ENTRY_NAME_PK AS XMMC_PK,M.YWX" +
-//            		" FROM BO_EU_APMGT_DGM M,WFC_PROCESS WP,BO_EU_APMGT_DGPD MX" +
-//            		" WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end'" +
-//            		" AND M.SETTLEMENT_METHOD != '冲销' UNION ALL" +
-//            		" SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR," +
-//            		" M.OPERATOR_DEPARTMENT AS JBRBM,NULL AS HTDH,NULL AS SKDW,M.PAYEE AS SKYG," +
-//            		" M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS,M.ABSTRACT AS FKSY," +
-//            		" M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK,M.TOTAL_PAYMENT AS FKJEHJ," +
-//            		" M.PAYMENT_TYPE AS FKTYPE,M.PAYMENT_UNIT_PK AS FKDW_PK,M.PAYMENT_DATE AS ZFRQ," +
-//            		" MX.PURPOSE AS FKYT,MX.DETAILED_AMOUNT AS FKMXJE,MX.BUSINESS_TYPE AS XJLMXXM," +
-//            		" MX.BUSINESS_TYPE_PK AS XJLMXXM_PK,MX.ENTRY_NAME AS XMMC,MX.ENTRY_NAME_PK AS XMMC_PK,M.YWX" +
-//            		" FROM BO_EU_APMGT_YGM M,WFC_PROCESS WP,BO_EU_APMGT_YGPD MX " +
-//            		" WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end'" +
-//            		" AND M.SETTLEMENT_METHOD != '冲销' )" +
-//            		" WHERE DJBH NOT IN (SELECT DJBH FROM BO_TJ_XJL_ZFTZ)";
-            List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[] {});
+            List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[]{});
             if (lsrmMv.size() > 0) {
                 for (RowMap rmMv : lsrmMv) {
                     String strJsfs = rmMv.getString("JSFS");
@@ -220,7 +170,7 @@ public class fkywController {
                     String strPid = DBSql.getString(strHsSql1);
                     String strHsSql2 = "select DEPARTMENTNAME,PARENT_ID from BO_TJ_TJFRBM_DA where DEPT_ID='" + strPid
                             + "'";
-                    RowMap rmHs2 = DBSql.getMap(strHsSql2, new Object[] {});
+                    RowMap rmHs2 = DBSql.getMap(strHsSql2, new Object[]{});
                     if (rmHs2 != null) {
                         boXjl.set("HSBM_LV2", rmHs2.getString("DEPARTMENTNAME"));
                         // 核算部门一级
@@ -245,14 +195,14 @@ public class fkywController {
                         boXjl.set("FKJEHJ", rmMv.getString("FKJEHJ"));
                     } else {
                         boXjl.set("FKLX", "还款");
-                        BigDecimal mul=new BigDecimal(-1);
+                        BigDecimal mul = new BigDecimal(-1);
 
                         // 明细金额
-                        BigDecimal FKMXJE=new BigDecimal(rmMv.getString("FKMXJE"));
+                        BigDecimal FKMXJE = new BigDecimal(rmMv.getString("FKMXJE"));
                         boXjl.set("MXJE", FKMXJE.multiply(mul));
 
                         // 付款金额合计
-                        BigDecimal FKJEHJ=new BigDecimal(rmMv.getString("FKJEHJ"));
+                        BigDecimal FKJEHJ = new BigDecimal(rmMv.getString("FKJEHJ"));
                         boXjl.set("FKJEHJ", FKJEHJ.multiply(mul));
                     }
                     // 付款日期
@@ -264,17 +214,17 @@ public class fkywController {
                     // 业务类型三级
                     boXjl.set("YWLX_LV3", rmMv.getString("XJLMXXM"));
 
-                    String ZXFL=DBSql.getString("SELECT  ZXFL  from  BO_TJ_XJLLXM_DA  where  XL_LV3_NM='"+rmMv.getString("XJLMXXM")+"'");
+                    String ZXFL = DBSql.getString("SELECT  ZXFL  from  BO_TJ_XJLLXM_DA  where  XL_LV3_NM='" + rmMv.getString("XJLMXXM") + "'");
                     //ZXFL="4" 其他专项
-                    if(ZXFL==null||ZXFL.isEmpty()){
-                        ZXFL="4";
+                    if (ZXFL == null || ZXFL.isEmpty()) {
+                        ZXFL = "4";
                     }
                     boXjl.set("ZXFL", ZXFL);
 
                     String strYwLv3Pk = rmMv.getString("XJLMXXM_PK");
                     String strYwLvSql = "select XL_LV1_NM,XL_LV2_NM,CBXT from BO_TJ_XJLLXM_DA where XL_LV3_PK='"
                             + strYwLv3Pk + "'";
-                    RowMap rmLvYw = DBSql.getMap(strYwLvSql, new Object[] {});
+                    RowMap rmLvYw = DBSql.getMap(strYwLvSql, new Object[]{});
                     if (rmLvYw != null) {
                         // 业务类型二级
                         boXjl.set("YWLX_LV2", rmLvYw.getString("XL_LV2_NM"));
@@ -290,7 +240,7 @@ public class fkywController {
                     String strXmLv3Pk = rmMv.getString("XMMC_PK");
                     String strXmLvSql = " select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_FYXM_DA where PRJPK='" + strXmLv3Pk
                             + "'";
-                    RowMap rmLvXm = DBSql.getMap(strXmLvSql, new Object[] {});
+                    RowMap rmLvXm = DBSql.getMap(strXmLvSql, new Object[]{});
                     if (rmLvXm != null) {
                         // 项目名称二级
                         boXjl.set("XMMC_LV2", rmLvXm.getString("PRJNM2"));
@@ -300,18 +250,19 @@ public class fkywController {
                     SDK.getBOAPI().create("BO_TJ_XJL_ZFTZ", boXjl, rmMv.getString("BINDID"), "admin");
                 }
             }
-            ReshFYTZH( uc,  djBindId);
+            ReshFYTZH(uc, djBindId);
             ro.setData("同步成功！");
         } catch (Exception ex) {
             ro.err(ex);
         }
         return ro.toString();
     }
+
     /**
      * 获取当前单据是否包含员工往来业务
      *
      * @param uc
-     * @param jkdata
+     * @param djBindId
      * @return
      * @author 张志东
      */
@@ -374,31 +325,30 @@ public class fkywController {
                     String strDeptSql = "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + uc.getUID() + "'";
                     String strDeptId = DBSql.getString(strDeptSql);
                     String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
-                    boFkbxm.set("JBRBM", strPathName); // 经办人部门
-//                    if (boJkData.get("HTBH") == null) {
-//                        boFkbxm.set("HTDH", boJkData.getString("DJBH")); // 合同单号
-//                        boFkbxm.set("HTJE", "0"); // 合同金额
-//                    } else {
-//                        boFkbxm.set("HTDH", boJkData.getString("HTBH")); // 合同单号
-//                        boFkbxm.set("HTJE", boJkData.getString("HTJE")); // 合同金额
-//                    }
-                    boFkbxm.set("FKDW", boJkData.getString("FKDW")); // 付款单位
-                    boFkbxm.set("SKDW", boJkData.getString("SKDW")); // 收款单位
-                    boFkbxm.set("FKDW_PK", boJkData.getString("FKDW_PK")); // 付款单位PK
-                    boFkbxm.set("SKDW_PK", boJkData.getString("SKDW_PK")); // 收款单位PK
-                    boFkbxm.set("YFTYPE", "1"); // 应付业务种类
-
+                    // 经办人部门
+                    boFkbxm.set("JBRBM", strPathName);
+                    // 付款单位
+                    boFkbxm.set("FKDW", boJkData.getString("FKDW"));
+                    // 收款单位
+                    boFkbxm.set("SKDW", boJkData.getString("SKDW"));
+                    // 付款单位PK
+                    boFkbxm.set("FKDW_PK", boJkData.getString("FKDW_PK"));
+                    // 收款单位PK
+                    boFkbxm.set("SKDW_PK", boJkData.getString("SKDW_PK"));
+                    // 应付业务种类
+                    boFkbxm.set("YFTYPE", "1");
                 }
-                // BO_TJ_YC_BX_S
                 BO boBx = new BO();
 //				boBx.set("YWZL", "1"); // 业务种类
-                boBx.set("BXMXJE", boJkData.getString("WCYE")); // 报销明细金额
+                // 报销明细金额
+                boBx.set("BXMXJE", boJkData.getString("WCYE"));
                 BigDecimal bdTmpje = new BigDecimal(boJkData.getString("WCYE"));
                 bdCxTmpje = bdCxTmpje.add(bdTmpje);
                 lsCxData.add(boBx);
                 iLoopCnt++;
             }
-            boFkbxm.set("BXJEHJ", bdCxTmpje); // 报销金额合计
+            // 报销金额合计
+            boFkbxm.set("BXJEHJ", bdCxTmpje);
             SDK.getBOAPI().create("BO_TJ_YC_FKBX_M", boFkbxm, processInstance, uc);
             SDK.getBOAPI().create("BO_TJ_YC_BX_S", lsCxData, processInstance, uc);
             JSONObject joUrl = new JSONObject();
@@ -427,76 +377,54 @@ public class fkywController {
         ResponseObject ro = ResponseObject.newOkResponse();
 //        System.out.println("工资报销批量制单勾选:" + inParams);
         try {
-
-            String dept=uc.getDepartmentModel().getPathNameI18NOfCache();
+            String dept = uc.getDepartmentModel().getPathNameI18NOfCache();
             String strUid = uc.getUID();
-            String sql0="select GZCB_FLD1 from  BO_TJ_GZCB  where GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ";
-            String sql="";
-            String ts="";
-            String fkdw="GZCB_FLD1";
-            String UNIFIED="DEPARTMENTNAME";
-            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_dept:"+dept);
-            if(!dept.isEmpty()){
-                if(dept.indexOf("企服总部")>-1||dept.indexOf("平台集团")>-1||dept.indexOf("网科集团")>-1){
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
-                    ts="为非上市法人单位";
-                }else{
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
-                    ts="为上市法人单位";
+            String sql0 = "select GZCB_FLD1 FROM BO_TJ_GZCB WHERE GZCB_FLD24=0 AND CREATEUSER='" + strUid + "' ";
+            String sql = "";
+            String ts = "";
+            String fkdw = "GZCB_FLD1";
+            String UNIFIED = "DEPARTMENTNAME";
+            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_dept:" + dept);
+            if (!dept.isEmpty()) {
+                if (dept.indexOf("企服总部") > -1 || dept.indexOf("平台集团") > -1 || dept.indexOf("网科集团") > -1) {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+                    ts = "为非上市法人单位";
+                } else {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
+                    ts = "为上市法人单位";
                 }
             }
-            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_frdw:"+sql0+sql);
+            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_frdw:" + sql0 + sql);
             //法人单位
-            String  frdw= SDK.getRuleAPI().executeAtScript("@sqlSet("+sql0+sql+",|)");
-            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_frdw:"+frdw);
-            if(!frdw.isEmpty()){
-
-                // DBSql.update("DELETE  FROM BO_TJ_GZCB WHERE  GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ");
+            String frdw = SDK.getRuleAPI().executeAtScript("@sqlSet(" + sql0 + sql + ",|)");
+            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_frdw:" + frdw);
+            if (!frdw.isEmpty()) {
                 ro.err("不允许发起非本组织制单！！！！");
                 return ro.toString();
             }
-
-
             BigDecimal bdZero = new BigDecimal("0.00");
             BigDecimal bdToFs = new BigDecimal("-1");
             String strYgwlDatas = "";
             List<String> lsZbDatas = new ArrayList<String>();
             String strBm = "";
-//            String[] arrInData = inParams.split(",");
-//            List<String> lsIndata = new ArrayList<String>();
-//            for (String strSlId : arrInData) {
-//                lsIndata.add(strSlId);
-//            }
-//            String strCxtj = fyglUtil.getOracleSQLIn(lsIndata, lsIndata.size(), "BINDID");
             /**员工往来数据是否导入校验**/
-//            String strYgwlCheckSql = "select GZCB_FLD1,GZCB_FLD5 from BO_TJ_GZCB where GZCB_FLD24=0 and GZCB_FLD19>0 and CREATEUSER='"
-//                    + strUid + "'";
             String strYgwlCheckSql = "select GZCB_FLD1,GZCB_FLD5,sum(GZCB_FLD19) as QTKKHJ from BO_TJ_GZCB where GZCB_FLD24=0  and CREATEUSER='"
                     + strUid + "' group by GZCB_FLD1,GZCB_FLD5";
             List<RowMap> lsCheckData = DBSql.getMaps(strYgwlCheckSql, new Object[]{});
             for (RowMap checkData : lsCheckData) {
-                String strCkFld1 = checkData.getString("GZCB_FLD1");//核算单位
-                String strCkFld2 = checkData.getString("GZCB_FLD5");//所属月份
-                BigDecimal  QTKKHJ=checkData.get("QTKKHJ")!=null?new BigDecimal(checkData.getString("QTKKHJ")):new BigDecimal("0.00");//其他扣款合计
-                // 其他扣款大于0的情况下，获取工资员工往来数据
-//                String strYgSql = "SELECT COUNT(YGWL_FLD1) AS YGWL_CNT from BO_TJ_GZCB_YGWL where YGWL_FLD6=0 and CREATEUSER='"
-//                        + strUid + "' and YGWL_FLD1='" + strCkFld1 + "' and YGWL_FLD2='" + strCkFld2 + "'";
-//                int iCzCnt = DBSql.getInt(strYgSql, "YGWL_CNT");
-//                if (iCzCnt == 0) {
-//                    String strMsg = strCkFld1 + "的员工往来数据未导入，导入后再制单";
-//                    ro.err(strMsg);
-//                    return ro.toString();
-//                }
-
+                //核算单位
+                String strCkFld1 = checkData.getString("GZCB_FLD1");
+                //所属月份
+                String strCkFld2 = checkData.getString("GZCB_FLD5");
+                BigDecimal QTKKHJ = checkData.get("QTKKHJ") != null ? new BigDecimal(checkData.getString("QTKKHJ")) : new BigDecimal("0.00");//其他扣款合计
                 String strYgSql = "SELECT nvl(sum(YGWL_FLD5),0) AS YGWLHJJE from BO_TJ_GZCB_YGWL where YGWL_FLD6=0 and CREATEUSER='"
                         + strUid + "' and YGWL_FLD1='" + strCkFld1 + "' and YGWL_FLD2='" + strCkFld2 + "'";
-                BigDecimal YGWLHJJE=!"".equals(DBSql.getString(strYgSql))?new BigDecimal(DBSql.getString(strYgSql)):new BigDecimal("0.00");
-                if(QTKKHJ.compareTo(YGWLHJJE)!=0){
+                BigDecimal YGWLHJJE = !"".equals(DBSql.getString(strYgSql)) ? new BigDecimal(DBSql.getString(strYgSql)) : new BigDecimal("0.00");
+                if (QTKKHJ.compareTo(YGWLHJJE) != 0) {
                     String strMsg = strCkFld1 + "的员工往来金额合计不等于其他扣款合计";
                     ro.err(strMsg);
                     return ro.toString();
                 }
-
             }
             /** 工资成本 **/
             String strSql1 = "select BINDID,CREATEUSER,GZCB_FLD1,GZCB_FLD2,GZCB_FLD3,GZCB_FLD4,GZCB_FLD5,"
@@ -523,9 +451,10 @@ public class fkywController {
                 List<BO> lsFks = new ArrayList<BO>();
                 List<BO> lsBxs = new ArrayList<BO>();
                 List<BO> lsYgwl = new ArrayList<BO>();
-
-                BigDecimal bdGzDb = new BigDecimal("0.00"); // 大病
-                BigDecimal bdGzYl = new BigDecimal("0.00"); // 养老
+                // 大病
+                BigDecimal bdGzDb = new BigDecimal("0.00");
+                // 养老
+                BigDecimal bdGzYl = new BigDecimal("0.00");
                 BigDecimal bdGzSy = new BigDecimal("0.00"); // 失业
                 BigDecimal bdGzQt = new BigDecimal("0.00"); // 其他保险
                 BigDecimal bdGzGjj = new BigDecimal("0.00"); // 公积金
@@ -662,49 +591,43 @@ public class fkywController {
                             String strPathName = SDK.getRuleAPI()
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
-                            if(bdFkjehj.compareTo(BigDecimal.ZERO)==0){
+                            if (bdFkjehj.compareTo(BigDecimal.ZERO) == 0) {
                                 boFkbxM.set("JSFS", "冲销"); // 结算方式
-                            }else{
+                            } else {
                                 boFkbxM.set("JSFS", rmGzcb.getString("GZCB_FLD21")); // 结算方式
                             }
 
                             //获取合同单号
-                            String HTDH=rmGzcb.getString("GZCB_FLD23");
-                            //单号为空：人力成本
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH=	SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                            boFkbxM.set("HTDH", DJBH); // 合同单号
-                            boFkbxM.set("DJBH", DJBH);                            // 合同信息
-//                            }else{
-//                            //单号不为空走原本的逻辑
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGzcb.getString("GZCB_FLD23") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
-                            boFkbxM.set("SKDW", rmGzcb.getString("GZCB_FLD22")); // 收款单位
+                            String HTDH = rmGzcb.getString("GZCB_FLD23");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
+                            // 合同信息
+                            boFkbxM.set("DJBH", DJBH);
+                            // 收款单位
+                            boFkbxM.set("SKDW", rmGzcb.getString("GZCB_FLD22"));
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGzcb.getString("GZCB_FLD22") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
-                            boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
-                            boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
-                                boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
+                            // 收款单位PK
+                            boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD"));
+                            // 银行账号
+                            boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO"));
+                            if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
+                                // 银行账号
+                                boFkbxM.set("SKDWZH", "GZJJDFH");
                             }
                             boFkbxM.set("FKDW", rmGzcb.getString("GZCB_FLD1")); // 付款单位
                             String strFrSql = "select DISTINCT UNIFIED_CD from BO_TJ_TJFRDW_DA where DEPARTMENTNAME='"
                                     + rmGzcb.getString("GZCB_FLD1") + "'";
                             String strFkdwPk = DBSql.getString(strFrSql);
                             boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
-                            if(bdFkjehj.compareTo(BigDecimal.ZERO)==0){
+                            if (bdFkjehj.compareTo(BigDecimal.ZERO) == 0) {
                                 boFkbxM.set("FKTYPE", null); // 付款类型
-                            }else{
+                            } else {
                                 boFkbxM.set("FKTYPE", "1"); // 付款类型
                             }
-                            if(bdBxjehj.compareTo(BigDecimal.ZERO)==0){
+                            if (bdBxjehj.compareTo(BigDecimal.ZERO) == 0) {
                                 boFkbxM.set("YFTYPE", null); // 报销类型
-                            }else{
+                            } else {
                                 boFkbxM.set("YFTYPE", "1"); // 报销类型
                             }
 
@@ -803,7 +726,7 @@ public class fkywController {
                         }
 
                         // 其他扣款
-                        if (bdGzYgwl.compareTo(bdZero) !=0) {
+                        if (bdGzYgwl.compareTo(bdZero) != 0) {
                             boBxs = new BO();
                             boBxs.set("FZLRMXXM", "员工往来-备用金"); // 业务类型
                             boBxs.set("FZLRMXXM_PK", "SZ0401"); // 业务类型PK
@@ -986,8 +909,6 @@ public class fkywController {
                             if (!UtilString.isEmpty(rmGzcb.get("GZCB_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzcb.getString("GZCB_FLD9"));
                                 boBxs = new BO();
-//                                boBxs.set("FZLRMXXM", "工资"); // 业务类型
-//                                boBxs.set("FZLRMXXM_PK", "LC3201"); // 业务类型PK
                                 if ("工资".equals(rmGzcb.getString("GZCB_FLD28"))) {
                                     boBxs.set("FZLRMXXM", "工资"); // 业务类型
                                     boBxs.set("FZLRMXXM_PK", "LC3201"); // 业务类型PK
@@ -1091,23 +1012,20 @@ public class fkywController {
                         String strPathName = SDK.getRuleAPI()
                                 .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                         boFkbxM.set("JBRBM", strPathName);
-                        if(bdFkjehj.compareTo(BigDecimal.ZERO)==0){
+                        if (bdFkjehj.compareTo(BigDecimal.ZERO) == 0) {
                             boFkbxM.set("JSFS", "冲销"); // 结算方式
-                        }else{
+                        } else {
                             boFkbxM.set("JSFS", rmGzcb.getString("GZCB_FLD21")); // 结算方式
                         }
-                        String HTDH=rmGzcb.getString("GZCB_FLD23");
-                        if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH=	SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                            boFkbxM.set("HTDH", DJBH); // 合同单号
+                        String HTDH = rmGzcb.getString("GZCB_FLD23");
+                        if (HTDH == null || HTDH.isEmpty()) {
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-                        }else{
-//                             boFkbxM.set("HTDH", rmGzcb.getString("GZCB_FLD23")); // 合同单号
+                        } else {
                             // 合同信息
                             String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
                                     + rmGzcb.getString("GZCB_FLD23") + "'";
                             RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                             boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
                             boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                         }
                         boFkbxM.set("SKDW", rmGzcb.getString("GZCB_FLD22")); // 收款单位
@@ -1116,7 +1034,7 @@ public class fkywController {
                         RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                         boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                         boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                        if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                        if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                             boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
                         }
                         boFkbxM.set("FKDW", rmGzcb.getString("GZCB_FLD1")); // 付款单位
@@ -1124,23 +1042,17 @@ public class fkywController {
                                 + rmGzcb.getString("GZCB_FLD1") + "'";
                         String strFkdwPk = DBSql.getString(strFrSql);
                         boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
-                        if(bdFkjehj.compareTo(BigDecimal.ZERO)==0){
+                        if (bdFkjehj.compareTo(BigDecimal.ZERO) == 0) {
                             boFkbxM.set("FKTYPE", null); // 付款类型
-                        }else{
+                        } else {
                             boFkbxM.set("FKTYPE", "1"); // 付款类型
                         }
 
-                        if(bdBxjehj.compareTo(BigDecimal.ZERO)==0){
+                        if (bdBxjehj.compareTo(BigDecimal.ZERO) == 0) {
                             boFkbxM.set("YFTYPE", null); // 报销类型
-                        }else{
+                        } else {
                             boFkbxM.set("YFTYPE", "1"); // 报销类型
                         }
-//                        String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                + strFkdwPk + "' and ROWNUM=1";
-//                        RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                        boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                        boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
-                        boFkbxM.set("FKSY", "工资"); // 银行摘要
                         strTmpUser = rmGzcb.getString("CREATEUSER");
                     }
                     lsZbDatas.add(rmGzcb.getString("BINDID"));
@@ -1238,7 +1150,7 @@ public class fkywController {
                 }
 
                 // 其他扣款
-                if (bdGzYgwl.compareTo(bdZero) !=0) {
+                if (bdGzYgwl.compareTo(bdZero) != 0) {
                     boBxs = new BO();
                     boBxs.set("FZLRMXXM", "员工往来"); // 业务类型
                     boBxs.set("FZLRMXXM_PK", "LC040514"); // 业务类型PK
@@ -1338,8 +1250,10 @@ public class fkywController {
                     TaskInstance taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
                     SDK.getProcessAPI().setTrash(processInstance.getId(), false);
                     SDK.getTaskAPI().setTrash(taskInst.getId(), false);
-                    boFkbxM.set("FKJEHJ", bdFkjehj); // 付款金额合计
-                    boFkbxM.set("BXJEHJ", bdBxjehj); // 报销金额合计
+                    // 付款金额合计
+                    boFkbxM.set("FKJEHJ", bdFkjehj);
+                    // 报销金额合计
+                    boFkbxM.set("BXJEHJ", bdBxjehj);
                     SDK.getBOAPI().create("BO_TJ_YC_FKBX_M", boFkbxM, processInstance, uc);
 
                     if (lsFks.size() > 0) {
@@ -1407,41 +1321,30 @@ public class fkywController {
         ResponseObject ro = ResponseObject.newOkResponse();
         System.out.println("社保报销批量制单勾选:" + inParams);
         try {
-
-
-
-            String dept=uc.getDepartmentModel().getPathNameI18NOfCache();
+            String dept = uc.getDepartmentModel().getPathNameI18NOfCache();
             String strUid = uc.getUID();
-            String fkdw="SBCB_FLD1";
-            String sql0="select "+fkdw+" from  BO_TJ_SBCB  where SBCB_FLD25=0 and CREATEUSER='" + strUid + "' ";
-            String sql="";
-            String ts="";
-
-            String UNIFIED="DEPARTMENTNAME";
-            System.out.println("com.tojoy.apps.fygl.fkyw.sbcbPlzd:"+dept);
-            if(!dept.isEmpty()){
-                if(dept.indexOf("企服总部")>-1||dept.indexOf("平台集团")>-1||dept.indexOf("网科集团")>-1){
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
-                    ts="为非上市法人单位";
-                }else{
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
-                    ts="为上市法人单位";
+            String fkdw = "SBCB_FLD1";
+            String sql0 = "select " + fkdw + " from  BO_TJ_SBCB  where SBCB_FLD25=0 and CREATEUSER='" + strUid + "' ";
+            String sql = "";
+            String ts = "";
+            String UNIFIED = "DEPARTMENTNAME";
+            System.out.println("com.tojoy.apps.fygl.fkyw.sbcbPlzd:" + dept);
+            if (!dept.isEmpty()) {
+                if (dept.indexOf("企服总部") > -1 || dept.indexOf("平台集团") > -1 || dept.indexOf("网科集团") > -1) {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+                    ts = "为非上市法人单位";
+                } else {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
+                    ts = "为上市法人单位";
                 }
             }
-            System.out.println("com.tojoy.apps.fygl.fkyw.sbcbPlzd_frdw:"+sql0+sql);
             //法人单位
-            String  frdw= SDK.getRuleAPI().executeAtScript("@sqlSet("+sql0+sql+",|)");
-            System.out.println("com.tojoy.apps.fygl.fkyw.sbcbPlzd_frdw:"+frdw);
-            if(!frdw.isEmpty()){
-
-                // DBSql.update("DELETE  FROM BO_TJ_GZCB WHERE  GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ");
+            String frdw = SDK.getRuleAPI().executeAtScript("@sqlSet(" + sql0 + sql + ",|)");
+            if (!frdw.isEmpty()) {
                 ro.err("不允许发起非本组织制单！！！！");
                 return ro.toString();
             }
-
-
             BigDecimal bdZero = new BigDecimal("0.00");
-            BigDecimal bdToFs = new BigDecimal("-1");
             String strYgwlDatas = "";
             String strBm = "";
             List<String> lsZbDatas = new ArrayList<String>();
@@ -1479,7 +1382,7 @@ public class fkywController {
             String strHsbm = "";
             String strHsbmPk = "";
             String strBxHsbmSql = "";
-            if (lsSbcb.size() > 0) {
+            if (!lsSbcb.isEmpty()) {
                 BigDecimal bdFkjehj = new BigDecimal("0.00");
                 BigDecimal bdBxjehj = new BigDecimal("0.00");
                 String oldFrdw = "";
@@ -1506,11 +1409,6 @@ public class fkywController {
 
                 for (RowMap rmSbcb : lsSbcb) {
                     if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmSbcb.get("SBCB_FLD1"))) {
-                        // 报销冲账明细
-//                        String strXmmSql = "select XM_LV3_NM,XM_LV3_PK from BO_TJ_JTXM_DA where XM_LV1_NM='"
-//                                + rmSbcb.getString("SBCB_FLD4") + "' and XM_LV2_NM='" + rmSbcb.getString("SBCB_FLD2")
-//                                + "' and XM_LV3_NM='" + rmSbcb.getString("SBCB_FLD3") + "'";
-//                        RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                         strHsbm = rmSbcb.getString("SBCB_FLD3");
                         strBxHsbmSql = "select BM.UNIFIED_CD from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
                                 + " where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME='"
@@ -1685,29 +1583,16 @@ public class fkywController {
                             boFkbxM.set("JBRBM", strPathName);
                             boFkbxM.set("JSFS", rmSbcb.getString("SBCB_FLD22")); // 结算方式
                             boFkbxM.set("HTDH", rmSbcb.getString("SBCB_FLD24")); // 合同单号
-
-
-                            String HTDH=rmSbcb.getString("SBCB_FLD24");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            String HTDH = rmSbcb.getString("SBCB_FLD24");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                                }else{
-////                                 boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                 // 合同信息
-//                                 String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                         + rmSbcb.getString("SBCB_FLD24") + "'";
-//                                 RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                 boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                 boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                }
                             boFkbxM.set("SKDW", rmSbcb.getString("SBCB_FLD23")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmSbcb.getString("SBCB_FLD23") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmSbcb.getString("SBCB_FLD1")); // 付款单位
@@ -1717,11 +1602,6 @@ public class fkywController {
                             boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
                             boFkbxM.set("FKTYPE", "1"); // 付款类型
                             boFkbxM.set("YFTYPE", "1");// 报销类型
-//                            String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                    + strFkdwPk + "' and ROWNUM=1";
-//                            RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                            boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                            boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
                             boFkbxM.set("FKSY", "保险费"); // 银行摘要
                             strTmpUser = rmSbcb.getString("CREATEUSER");
                         }
@@ -1981,12 +1861,6 @@ public class fkywController {
                                 throw new BPMNError("sbcbPlzd", strMsg);
                             }
                         }
-
-                        // 报销冲账明细
-//                        String strXmmSql = "select XM_LV3_NM,XM_LV3_PK from BO_TJ_JTXM_DA where XM_LV1_NM='"
-//                                + rmSbcb.getString("SBCB_FLD4") + "' and XM_LV2_NM='" + rmSbcb.getString("SBCB_FLD2")
-//                                + "' and XM_LV3_NM='" + rmSbcb.getString("SBCB_FLD3") + "'";
-//                        RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                         strHsbm = rmSbcb.getString("SBCB_FLD3");
                         strBxHsbmSql = "select BM.UNIFIED_CD from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
                                 + " where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME='"
@@ -2156,31 +2030,16 @@ public class fkywController {
                                 .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                         boFkbxM.set("JBRBM", strPathName);
                         boFkbxM.set("JSFS", rmSbcb.getString("SBCB_FLD22")); // 结算方式
-//                        boFkbxM.set("HTDH", rmSbcb.getString("SBCB_FLD24")); // 合同单号
-
-
-                        String HTDH=rmSbcb.getString("SBCB_FLD24");
-//                        if(HTDH==null||HTDH.isEmpty()){
-                        String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                            boFkbxM.set("HTDH", DJBH); // 合同单号
+                        String HTDH = rmSbcb.getString("SBCB_FLD24");
+                        String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                         boFkbxM.set("DJBH", DJBH);
-//                            }else{
-////                             boFkbxM.set("HTDH", HTDH); // 合同单号
-//                             // 合同信息
-//                             String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                     + rmSbcb.getString("SBCB_FLD24") + "'";
-//                             RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                             boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                             boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
-
                         boFkbxM.set("SKDW", rmSbcb.getString("SBCB_FLD23")); // 收款单位
                         String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                 + rmSbcb.getString("SBCB_FLD23") + "'";
                         RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                         boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                         boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                        if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                        if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                             boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
                         }
                         boFkbxM.set("FKDW", rmSbcb.getString("SBCB_FLD1")); // 付款单位
@@ -2190,11 +2049,6 @@ public class fkywController {
                         boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
                         boFkbxM.set("FKTYPE", "1"); // 付款类型
                         boFkbxM.set("YFTYPE", "1"); // 报销类型
-//                        String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                + strFkdwPk + "' and ROWNUM=1";
-//                        RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                        boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                        boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
                         boFkbxM.set("FKSY", "保险费"); // 银行摘要
                         strTmpUser = rmSbcb.getString("CREATEUSER");
                     }
@@ -2459,38 +2313,34 @@ public class fkywController {
         ResponseObject ro = ResponseObject.newOkResponse();
         System.out.println("公积金报销批量制单勾选:" + inParams);
         try {
-
-
-
-            String dept=uc.getDepartmentModel().getPathNameI18NOfCache();
+            String dept = uc.getDepartmentModel().getPathNameI18NOfCache();
             String strUid = uc.getUID();
-            String fkdw="GJCB_FLD1";
-            String sql0="select "+fkdw+" from  BO_TJ_GJCB where GJCB_FLD16=0 and CREATEUSER='" + strUid + "' ";
-            String sql="";
-            String ts="";
+            String fkdw = "GJCB_FLD1";
+            String sql0 = "select " + fkdw + " from  BO_TJ_GJCB where GJCB_FLD16=0 and CREATEUSER='" + strUid + "' ";
+            String sql = "";
+            String ts = "";
 
-            String UNIFIED="DEPARTMENTNAME";
-            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd:"+dept);
-            if(!dept.isEmpty()){
-                if(dept.indexOf("企服总部")>-1||dept.indexOf("平台集团")>-1||dept.indexOf("网科集团")>-1){
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
-                    ts="为非上市法人单位";
-                }else{
-                    sql="and "+fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
-                    ts="为上市法人单位";
+            String UNIFIED = "DEPARTMENTNAME";
+            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd:" + dept);
+            if (!dept.isEmpty()) {
+                if (dept.indexOf("企服总部") > -1 || dept.indexOf("平台集团") > -1 || dept.indexOf("网科集团") > -1) {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+                    ts = "为非上市法人单位";
+                } else {
+                    sql = "and " + fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
+                    ts = "为上市法人单位";
                 }
             }
-            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd_frdw:"+sql0+sql);
+            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd_frdw:" + sql0 + sql);
             //法人单位
-            String  frdw= SDK.getRuleAPI().executeAtScript("@sqlSet("+sql0+sql+",|)");
-            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd_frdw:"+frdw);
-            if(!frdw.isEmpty()){
+            String frdw = SDK.getRuleAPI().executeAtScript("@sqlSet(" + sql0 + sql + ",|)");
+            System.out.println("com.tojoy.apps.fygl.fkyw.gjcbPlzd_frdw:" + frdw);
+            if (!frdw.isEmpty()) {
 
                 // DBSql.update("DELETE  FROM BO_TJ_GZCB WHERE  GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ");
                 ro.err("不允许发起非本组织制单！！！！");
                 return ro.toString();
             }
-
 
 
             BigDecimal bdZero = new BigDecimal("0.00");
@@ -2602,28 +2452,18 @@ public class fkywController {
                             String strPathName = SDK.getRuleAPI()
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
-                            boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13")); // 结算方式
-                            String  HTDH=rmGjcb.getString("GJCB_FLD15");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            // 结算方式
+                            boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13"));
+                            String HTDH = rmGjcb.getString("GJCB_FLD15");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                            }else{
-////                            boFkbxM.set("HTDH", rmGjcb.getString("GJCB_FLD15")); // 合同单号
-//                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGjcb.getString("GJCB_FLD15") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
                             boFkbxM.set("SKDW", rmGjcb.getString("GJCB_FLD14")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGjcb.getString("GJCB_FLD14") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmGjcb.getString("GJCB_FLD1")); // 付款单位
@@ -2771,13 +2611,6 @@ public class fkywController {
                                 throw new BPMNError("gjcbPlzd", strMsg);
                             }
                         }
-
-                        /* 报销冲账明细 */
-//                        String strXmmSql = "select XM_LV3_NM,XM_LV3_PK from BO_TJ_JTXM_DA where XM_LV1_NM='"
-//                                + rmGjcb.getString("GJCB_FLD4") + "' and XM_LV2_NM='" + rmGjcb.getString("GJCB_FLD2")
-//                                + "' and XM_LV3_NM='" + rmGjcb.getString("GJCB_FLD3") + "'";
-//                        RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
-
                         // 公积金企业
                         BigDecimal bdTmpbx = new BigDecimal("0.00");
                         if (!UtilString.isEmpty(rmGjcb.get("GJCB_FLD8"))) {
@@ -2833,30 +2666,17 @@ public class fkywController {
                                 .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                         boFkbxM.set("JBRBM", strPathName);
                         boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13")); // 结算方式
-//                        boFkbxM.set("HTDH", rmGjcb.getString("GJCB_FLD15")); // 合同单号
-
-                        String HTDH=rmGjcb.getString("GJCB_FLD15");
-//                        if(HTDH==null||HTDH.isEmpty()){
-                        String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                            boFkbxM.set("HTDH", DJBH); // 合同单号
+                        String HTDH = rmGjcb.getString("GJCB_FLD15");
+                        String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                         boFkbxM.set("DJBH", DJBH);
-//                            }else{
-////                             boFkbxM.set("HTDH", HTDH); // 合同单号
-//                             // 合同信息
-//                             String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                     + rmGjcb.getString("GJCB_FLD15") + "'";
-//                             RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                             boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                             boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
-
-                        boFkbxM.set("SKDW", rmGjcb.getString("GJCB_FLD14")); // 收款单位
+                        // 收款单位
+                        boFkbxM.set("SKDW", rmGjcb.getString("GJCB_FLD14"));
                         String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                 + rmGjcb.getString("GJCB_FLD14") + "'";
                         RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                         boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                         boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                        if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                        if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                             boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                         }
                         boFkbxM.set("FKDW", rmGjcb.getString("GJCB_FLD1")); // 付款单位
@@ -2866,11 +2686,6 @@ public class fkywController {
                         boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
                         boFkbxM.set("FKTYPE", "1"); // 付款类型
                         boFkbxM.set("YFTYPE", "1"); // 报销类型
-//                        String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                + strFkdwPk + "' and ROWNUM=1";
-//                        RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                        boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                        boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
                         boFkbxM.set("FKSY", "住房公积金"); // 银行摘要
                         strTmpUser = rmGjcb.getString("CREATEUSER");
                     }
@@ -2983,7 +2798,7 @@ public class fkywController {
                     SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                 }
             }
-            if (lsZbDatas.size() > 0) {
+            if (!lsZbDatas.isEmpty()) {
                 for (String strTmpBindid : lsZbDatas) {
                     // 将导入的数据迁移到台账表
                     SDK.getBOAPI().query("BO_TJ_GJCB").addQuery("BINDID=", strTmpBindid)
@@ -2992,7 +2807,7 @@ public class fkywController {
                     SDK.getBOAPI().removeByBindId("BO_TJ_GJCB", strTmpBindid);
                 }
             }
-            if (strYgwlDatas.length() > 0) {
+            if (!strYgwlDatas.isEmpty()) {
                 strYgwlDatas = strYgwlDatas.substring(0, strYgwlDatas.length() - 1);
                 String[] arrYgwlBindid = strYgwlDatas.split(",");
                 for (String strYgwlTmdid : arrYgwlBindid) {
@@ -3027,12 +2842,6 @@ public class fkywController {
             String strUid = uc.getUID();
             String strBm = "";
             List<String> lsZbDatas = new ArrayList<String>();
-//            String[] arrInData = inParams.split(",");
-//            List<String> lsIndata = new ArrayList<String>();
-//            for (String strSlId : arrInData) {
-//                lsIndata.add(strSlId);
-//            }
-//            String strCxtj = fyglUtil.getOracleSQLIn(lsIndata, lsIndata.size(), "BINDID");
             /** 工资计提 **/
             String strSql4 = "select BINDID,CREATEUSER,GZJT_FLD1,GZJT_FLD2,GZJT_FLD3,GZJT_FLD4,GZJT_FLD5,GZJT_FLD6,"
                     + "GZJT_FLD7,GZJT_FLD8,GZJT_FLD9,GZJT_FLD10,GZJT_FLD11,GZJT_FLD12,GZJT_FLD13,"
@@ -3043,7 +2852,7 @@ public class fkywController {
             String strHsbm = "";
             String strHsbmPk = "";
             String strBxHsbmSql = "";
-            if (lsGzjt.size() > 0) {
+            if (!lsGzjt.isEmpty()) {
                 BigDecimal bdBxjehj = new BigDecimal("0.00");
                 String oldFrdw = "";
                 String strTmpUser = "";
@@ -3052,11 +2861,6 @@ public class fkywController {
                 List<BO> lsBxs = new ArrayList<BO>();
                 for (RowMap rmGzjt : lsGzjt) {
                     if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmGzjt.get("GZJT_FLD1"))) {
-                        /* 报销冲账明细 */
-//                        String strXmmSql = "select XM_LV3_NM,XM_LV3_PK from BO_TJ_JTXM_DA where XM_LV1_NM='"
-//                                + rmGzjt.getString("GZJT_FLD4") + "' and XM_LV2_NM='" + rmGzjt.getString("GZJT_FLD2")
-//                                + "' and XM_LV3_NM='" + rmGzjt.getString("GZJT_FLD3") + "'";
-//                        RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                         strHsbm = rmGzjt.getString("GZJT_FLD3");
                         strBxHsbmSql = "select BM.UNIFIED_CD from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
                                 + " where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME='"
@@ -3182,20 +2986,9 @@ public class fkywController {
                             boFkbxM.set("JBRBM", strPathName);
                             boFkbxM.set("JSFS", rmGzjt.getString("GZJT_FLD16")); // 结算方式
 
-                            String  HTDH=rmGzjt.getString("GZJT_FLD18");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            String HTDH = rmGzjt.getString("GZJT_FLD18");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                            }else{
-////                            boFkbxM.set("HTDH", rmGzjt.getString("GZJT_FLD18")); // 合同单号
-//                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGzjt.getString("GZJT_FLD18") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
                             boFkbxM.set("SKDW", rmGzjt.getString("GZJT_FLD17")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGzjt.getString("GZJT_FLD17") + "'";
@@ -3208,11 +3001,6 @@ public class fkywController {
                             String strFkdwPk = DBSql.getString(strFrSql);
                             boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
                             boFkbxM.set("YFTYPE", "1"); // 报销类型
-//                            String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                    + strFkdwPk + "' and ROWNUM=1";
-//                            RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                            boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                            boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
                             boFkbxM.set("FKSY", "工资"); // 银行摘要
                             strTmpUser = rmGzjt.getString("CREATEUSER");
                         }
@@ -3243,11 +3031,6 @@ public class fkywController {
                         boFkbxM = new BO();
                         lsBxs = new ArrayList<BO>();
 
-                        /* 报销冲账明细 */
-//                        String strXmmSql = "select XM_LV3_NM,XM_LV3_PK from BO_TJ_JTXM_DA where XM_LV1_NM='"
-//                                + rmGzjt.getString("GZJT_FLD4") + "' and XM_LV2_NM='" + rmGzjt.getString("GZJT_FLD2")
-//                                + "' and XM_LV3_NM='" + rmGzjt.getString("GZJT_FLD3") + "'";
-//                        RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                         strHsbm = rmGzjt.getString("GZJT_FLD3");
                         strBxHsbmSql = "select BM.UNIFIED_CD from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
                                 + " where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME='"
@@ -3369,29 +3152,9 @@ public class fkywController {
                                 .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                         boFkbxM.set("JBRBM", strPathName);
                         boFkbxM.set("JSFS", rmGzjt.getString("GZJT_FLD16")); // 结算方式
-//                        boFkbxM.set("HTDH", rmGzjt.getString("GZJT_FLD18")); // 合同单号
-
-                        String HTDH=rmGzjt.getString("GZJT_FLD18");
-//                        if(HTDH==null||HTDH.isEmpty()){
-                        String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                            boFkbxM.set("HTDH", DJBH); // 合同单号
+                        String HTDH = rmGzjt.getString("GZJT_FLD18");
+                        String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                         boFkbxM.set("DJBH", DJBH);
-//                            }else{
-////                             boFkbxM.set("HTDH", HTDH); // 合同单号
-//                             // 合同信息
-//                             String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                     + rmGzjt.getString("GZJT_FLD18") + "'";
-//                             RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                             boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                             boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                            }
-
-//                        // 合同信息
-//                        String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                + rmGzjt.getString("GZJT_FLD18") + "'";
-//                        RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                        boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                        boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                         boFkbxM.set("SKDW", rmGzjt.getString("GZJT_FLD17")); // 收款单位
                         String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                 + rmGzjt.getString("GZJT_FLD17") + "'";
@@ -3404,17 +3167,13 @@ public class fkywController {
                         String strFkdwPk = DBSql.getString(strFrSql);
                         boFkbxM.set("FKDW_PK", strFkdwPk); // 付款单位PK
                         boFkbxM.set("YFTYPE", "1"); // 报销类型
-//                        String strHsbmSql = "select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG='"
-//                                + strFkdwPk + "' and ROWNUM=1";
-//                        RowMap rmHsbm = DBSql.getMap(strHsbmSql, new Object[]{});
-//                        boFkbxM.set("HSBM", rmHsbm.getString("DEPARTMENTNAME")); // 核算部门
-//                        boFkbxM.set("HSBM_PK", rmHsbm.getString("UNIFIED_CD")); // 核算部门PK
                         boFkbxM.set("FKSY", "工资"); // 银行摘要
                         strTmpUser = rmGzjt.getString("CREATEUSER");
                     }
                     lsZbDatas.add(rmGzjt.getString("BINDID"));
                 }
-                boFkbxM.set("BXJEHJ", bdBxjehj); // 报销金额合计
+                // 报销金额合计
+                boFkbxM.set("BXJEHJ", bdBxjehj);
                 if (boFkbxM != null) {
                     String title = "工资计提批量制单" + oldFrdw;
                     ProcessInstance processInstance = null;
@@ -3440,7 +3199,7 @@ public class fkywController {
                     SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                 }
             }
-            if (lsZbDatas.size() > 0) {
+            if (!lsZbDatas.isEmpty()) {
                 for (String strTmpBindid : lsZbDatas) {
                     // 将导入的数据迁移到台账表
                     SDK.getBOAPI().query("BO_TJ_GZJT").addQuery("BINDID=", strTmpBindid)
@@ -3472,31 +3231,28 @@ public class fkywController {
         try {
 
             String strUid = uc.getUID();
-            String sql0="select GZCB_FLD1 from  BO_TJ_GZCB  where GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ";
-            String sql="";
-            String ts="";
-            String fkdw="GZCB_FLD1";
-            String UNIFIED="DEPARTMENTNAME";
-            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_dept:"+dept);
-            if(!dept.isEmpty()){
-                if(dept.indexOf("企服总部")>-1||dept.indexOf("平台集团")>-1||dept.indexOf("网科集团")>-1){
-                    sql=fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
-                    ts="为非上市法人单位";
-                }else{
-                    sql=fkdw+" in (select "+UNIFIED+"  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
-                    ts="为上市法人单位";
+            String sql0 = "select GZCB_FLD1 from  BO_TJ_GZCB  where GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ";
+            String sql = "";
+            String ts = "";
+            String fkdw = "GZCB_FLD1";
+            String UNIFIED = "DEPARTMENTNAME";
+            System.out.println("com.tojoy.apps.fygl.fkyw.rlcbHsPlzd_dept:" + dept);
+            if (!dept.isEmpty()) {
+                if (dept.indexOf("企服总部") > -1 || dept.indexOf("平台集团") > -1 || dept.indexOf("网科集团") > -1) {
+                    sql = fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+                    ts = "为非上市法人单位";
+                } else {
+                    sql = fkdw + " in (select " + UNIFIED + "  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
+                    ts = "为上市法人单位";
                 }
             }
             //法人单位
-            String  frdw= SDK.getRuleAPI().executeAtScript("@sqlSet("+sql0+sql+",|)");
-            if(!frdw.isEmpty()){
-
+            String frdw = SDK.getRuleAPI().executeAtScript("@sqlSet(" + sql0 + sql + ",|)");
+            if (!frdw.isEmpty()) {
                 DBSql.update("DELETE  FROM BO_TJ_GZCB WHERE  GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ");
-                ro.put("res","法人单位为："+frdw+" "+ts+"请删除后再次制单！！！！");
+                ro.put("res", "法人单位为：" + frdw + " " + ts + "请删除后再次制单！！！！");
                 return ro.toString();
             }
-
-
 
             BigDecimal bdZero = new BigDecimal("0.00");
             BigDecimal bdToFs = new BigDecimal("-1");
@@ -3508,7 +3264,7 @@ public class fkywController {
                         + "GZCB_FLD18,GZCB_FLD19,GZCB_FLD20,GZCB_FLD21,GZCB_FLD22,GZCB_FLD23,GZCB_FLD24 "
                         + " from BO_TJ_GZCB where GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ORDER BY GZCB_FLD1";
                 List<RowMap> lsGzcb = DBSql.getMaps(strSql1, new Object[]{});
-                if (lsGzcb.size() > 0) {
+                if (!lsGzcb.isEmpty()) {
                     BigDecimal bdFkjehj = new BigDecimal("0.00");
                     BigDecimal bdBxjehj = new BigDecimal("0.00");
                     String oldFrdw = "";
@@ -3631,32 +3387,20 @@ public class fkywController {
                                         .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                                 boFkbxM.set("JBRBM", strPathName);
                                 boFkbxM.set("JSFS", rmGzcb.getString("GZCB_FLD21")); // 结算方式
-                                String  HTDH=rmGzcb.getString("GZCB_FLD23");
-//                                if(HTDH==null||HTDH.isEmpty()){
-                                String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                    boFkbxM.set("HTDH", DJBH); // 合同单号
+                                String HTDH = rmGzcb.getString("GZCB_FLD23");
+                                String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                                 boFkbxM.set("DJBH", DJBH);
-//                                }else{
-//
-////                                boFkbxM.set("HTDH", rmGzcb.getString("GZCB_FLD23")); // 合同单号
-//                                // 合同信息
-//                                String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                        + rmGzcb.getString("GZCB_FLD23") + "'";
-//                                RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                    }
                                 boFkbxM.set("SKDW", rmGzcb.getString("GZCB_FLD22")); // 收款单位
                                 String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                         + rmGzcb.getString("GZCB_FLD22") + "'";
                                 RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                                 boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                                 boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                                if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                                if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                                }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                                }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                                 }
                                 boFkbxM.set("FKDW", rmGzcb.getString("GZCB_FLD1")); // 付款单位
@@ -3765,7 +3509,7 @@ public class fkywController {
                                         + strUid + "' and YGWL_FLD1='" + oldFrdw
                                         + "' and YGWL_FLD2='" + oldSsyf + "'";
                                 List<RowMap> lsYgwlData = DBSql.getMaps(strYgwlSql, new Object[]{});
-                                if (lsYgwlData.size() > 0) {
+                                if (!lsYgwlData.isEmpty()) {
                                     for (RowMap rmYgwl : lsYgwlData) {
                                         BO boYgwl = new BO();
                                         String strYgwlFld5 = "0.00";
@@ -3818,10 +3562,10 @@ public class fkywController {
                                 if (boFks != null) {
                                     SDK.getBOAPI().create("BO_TJ_YC_FK_S", boFks, processInstance, uc);
                                 }
-                                if (lsBxs.size() > 0) {
+                                if (!lsBxs.isEmpty()) {
                                     SDK.getBOAPI().create("BO_TJ_YC_BX_S", lsBxs, processInstance, uc);
                                 }
-                                if (lsYgwl.size() > 0) {
+                                if (!lsYgwl.isEmpty()) {
                                     // 社保员工往来
                                     SDK.getBOAPI().create("BO_TJ_YGWLMX", lsYgwl, processInstance, uc);
                                     // 工资员工往来表是否制单状态更新
@@ -3829,8 +3573,6 @@ public class fkywController {
                                             + oldFrdw + "'";
                                     DBSql.update(strUpdDSql);
                                 }
-                                // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                                SDK.getTaskAPI().completeTask(taskInst.getId(), rmGzcb.getString("CREATEUSER"));
                             }
                             bdFkjehj = new BigDecimal("0.00");
                             bdBxjehj = new BigDecimal("0.00");
@@ -3946,31 +3688,20 @@ public class fkywController {
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
                             boFkbxM.set("JSFS", rmGzcb.getString("GZCB_FLD21")); // 结算方式
-                            String  HTDH=rmGzcb.getString("GZCB_FLD23");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH=SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            String HTDH = rmGzcb.getString("GZCB_FLD23");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                                }else{
-////                                boFkbxM.set("HTDH", rmGzcb.getString("GZCB_FLD23")); // 合同单号
-//                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGzcb.getString("GZCB_FLD23") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                }
                             boFkbxM.set("SKDW", rmGzcb.getString("GZCB_FLD22")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGzcb.getString("GZCB_FLD22") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                            if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                            }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                            }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmGzcb.getString("GZCB_FLD1")); // 付款单位
@@ -4145,8 +3876,6 @@ public class fkywController {
                                     + oldFrdw + "'";
                             DBSql.update(strUpdDSql);
                         }
-                        // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                        SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                     }
                 }
             } else if ("2".equals(zdType)) {
@@ -4164,8 +3893,8 @@ public class fkywController {
                     String oldSsyf = "";
                     String strTmpUser = "";
                     BO boFkbxM = new BO();
-                    BO boFks = new BO();
-                    BO boBxs = new BO();
+                    BO boFks;
+                    BO boBxs;
                     List<BO> lsBxs = new ArrayList<BO>();
                     List<BO> lsFks = new ArrayList<BO>();
                     List<BO> lsYgwl = new ArrayList<BO>();
@@ -4350,7 +4079,8 @@ public class fkywController {
                                 oldSsyf = rmSbcb.getString("SBCB_FLD5");
                                 /* 付款业务主表 */
                                 boFkbxM = new BO();
-                                boFkbxM.set("JBR", rmSbcb.getString("CREATEUSER")); // 经办人
+                                // 经办人
+                                boFkbxM.set("JBR", rmSbcb.getString("CREATEUSER"));
                                 // 经办人部门
                                 String strDeptSql = "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='"
                                         + rmSbcb.getString("CREATEUSER") + "'";
@@ -4358,40 +4088,21 @@ public class fkywController {
                                 String strPathName = SDK.getRuleAPI()
                                         .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                                 boFkbxM.set("JBRBM", strPathName);
-                                boFkbxM.set("JSFS", rmSbcb.getString("SBCB_FLD22")); // 结算方式
-//                                boFkbxM.set("HTDH", rmSbcb.getString("SBCB_FLD24")); // 合同单号
-
-                                String HTDH=rmSbcb.getString("SBCB_FLD24");
-//                                if(HTDH==null||HTDH.isEmpty()){
-                                String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                    boFkbxM.set("HTDH", DJBH); // 合同单号
+                                // 结算方式
+                                boFkbxM.set("JSFS", rmSbcb.getString("SBCB_FLD22"));
+                                String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                                 boFkbxM.set("DJBH", DJBH);
-//                                    }else{
-////                                     boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                     // 合同信息
-//                                     String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                             + rmSbcb.getString("SBCB_FLD24") + "'";
-//                                     RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                     boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                     boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                    }
-//                                // 合同信息
-//                                String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                        + rmSbcb.getString("SBCB_FLD24") + "'";
-//                                RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                                boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                                 boFkbxM.set("SKDW", rmSbcb.getString("SBCB_FLD23")); // 收款单位
                                 String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                         + rmSbcb.getString("SBCB_FLD23") + "'";
                                 RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                                 boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                                 boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                                if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                                if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                                }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                                }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                                 }
                                 boFkbxM.set("FKDW", rmSbcb.getString("SBCB_FLD1")); // 付款单位
@@ -4605,9 +4316,6 @@ public class fkywController {
                                             + oldFrdw + "'";
                                     DBSql.update(strUpdDSql);
                                 }
-
-                                // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                                SDK.getTaskAPI().completeTask(taskInst.getId(), rmSbcb.getString("CREATEUSER"));
                             }
                             bdFkjehj = new BigDecimal("0.00");
                             bdBxjehj = new BigDecimal("0.00");
@@ -4801,40 +4509,21 @@ public class fkywController {
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
                             boFkbxM.set("JSFS", rmSbcb.getString("SBCB_FLD22")); // 结算方式
-//                            boFkbxM.set("HTDH", rmSbcb.getString("SBCB_FLD24")); // 合同单号
 
-
-                            String HTDH=rmSbcb.getString("SBCB_FLD24");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            String HTDH = rmSbcb.getString("SBCB_FLD24");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                                }else{
-////                                 boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                 // 合同信息
-//                                 String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                         + rmSbcb.getString("SBCB_FLD24") + "'";
-//                                 RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                 boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                 boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                }
-                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmSbcb.getString("SBCB_FLD24") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                             boFkbxM.set("SKDW", rmSbcb.getString("SBCB_FLD23")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmSbcb.getString("SBCB_FLD23") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                            if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                            }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                            }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmSbcb.getString("SBCB_FLD1")); // 付款单位
@@ -5047,8 +4736,6 @@ public class fkywController {
                                     + oldFrdw + "'";
                             DBSql.update(strUpdDSql);
                         }
-                        // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                        SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                     }
                 }
             } else if ("3".equals(zdType)) {
@@ -5143,38 +4830,20 @@ public class fkywController {
                                         .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                                 boFkbxM.set("JBRBM", strPathName);
                                 boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13")); // 结算方式
-//                                boFkbxM.set("HTDH", rmGjcb.getString("GJCB_FLD15")); // 合同单号
-                                String HTDH=rmGjcb.getString("GJCB_FLD15");
-//                                if(HTDH==null||HTDH.isEmpty()){
-                                String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                    boFkbxM.set("HTDH", DJBH); // 合同单号
+                                String HTDH = rmGjcb.getString("GJCB_FLD15");
+                                String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                                 boFkbxM.set("DJBH", DJBH);
-//                                    }else{
-////                                     boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                     // 合同信息
-//                                     String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                             + rmGjcb.getString("GJCB_FLD15") + "'";
-//                                     RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                     boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                     boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                    }
-                                // 合同信息
-//                                String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                        + rmGjcb.getString("GJCB_FLD15") + "'";
-//                                RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                                boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                                 boFkbxM.set("SKDW", rmGjcb.getString("GJCB_FLD14")); // 收款单位
                                 String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                         + rmGjcb.getString("GJCB_FLD14") + "'";
                                 RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                                 boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                                 boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                                if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                                if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                                }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                                }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                                 }
                                 boFkbxM.set("FKDW", rmGjcb.getString("GJCB_FLD1")); // 付款单位
@@ -5282,8 +4951,6 @@ public class fkywController {
                                             + oldFrdw + "'";
                                     DBSql.update(strUpdDSql);
                                 }
-                                // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                                SDK.getTaskAPI().completeTask(taskInst.getId(), rmGjcb.getString("CREATEUSER"));
                             }
                             bdFkjehj = new BigDecimal("0.00");
                             bdBxjehj = new BigDecimal("0.00");
@@ -5361,41 +5028,22 @@ public class fkywController {
                             String strPathName = SDK.getRuleAPI()
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
-                            boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13")); // 结算方式
-//                            boFkbxM.set("HTDH", rmGjcb.getString("GJCB_FLD15")); // 合同单号
-
-
-                            String HTDH=rmGjcb.getString("GJCB_FLD15");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            // 结算方式
+                            boFkbxM.set("JSFS", rmGjcb.getString("GJCB_FLD13"));
+                            String HTDH = rmGjcb.getString("GJCB_FLD15");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                                }else{
-////                                 boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                 // 合同信息
-//                                 String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                         + rmGjcb.getString("GJCB_FLD15") + "'";
-//                                 RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                 boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                 boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                }
-                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGjcb.getString("GJCB_FLD15") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                             boFkbxM.set("SKDW", rmGjcb.getString("GJCB_FLD14")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGjcb.getString("GJCB_FLD14") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                            if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                            }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                            }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmGjcb.getString("GJCB_FLD1")); // 付款单位
@@ -5501,8 +5149,6 @@ public class fkywController {
                                     + oldFrdw + "'";
                             DBSql.update(strUpdDSql);
                         }
-                        // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                        SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                     }
                 }
             } else {
@@ -5629,40 +5275,20 @@ public class fkywController {
                                         .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                                 boFkbxM.set("JBRBM", strPathName);
                                 boFkbxM.set("JSFS", rmGzjt.getString("GZJT_FLD16")); // 结算方式
-//                                boFkbxM.set("HTDH", rmGzjt.getString("GZJT_FLD18")); // 合同单号
-
-                                String HTDH=rmGzjt.getString("GZJT_FLD18");
-//                                if(HTDH==null||HTDH.isEmpty()){
-                                String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                    boFkbxM.set("HTDH", DJBH); // 合同单号
+                                String HTDH = rmGzjt.getString("GZJT_FLD18");
+                                String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                                 boFkbxM.set("DJBH", DJBH);
-//                                    }else{
-////                                     boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                     // 合同信息
-//                                     String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                             + rmGzjt.getString("GZJT_FLD18") + "'";
-//                                     RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                     boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                     boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                    }
-
-                                // 合同信息
-//                                String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                        + rmGzjt.getString("GZJT_FLD18") + "'";
-//                                RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                                boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                                 boFkbxM.set("SKDW", rmGzjt.getString("GZJT_FLD17")); // 收款单位
                                 String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                         + rmGzjt.getString("GZJT_FLD17") + "'";
                                 RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                                 boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                                 boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                                if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                                if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                                }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                                }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                                } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                     boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                                 }
                                 boFkbxM.set("FKDW", rmGzjt.getString("GZJT_FLD1")); // 付款单位
@@ -5698,12 +5324,9 @@ public class fkywController {
                                 if (lsBxs.size() > 0) {
                                     SDK.getBOAPI().create("BO_TJ_YC_BX_S", lsBxs, processInstance, uc);
                                 }
-                                // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                                SDK.getTaskAPI().completeTask(taskInst.getId(), rmGzjt.getString("CREATEUSER"));
                             }
                             bdBxjehj = new BigDecimal("0.00");
                             oldFrdw = rmGzjt.getString("GZJT_FLD1");
-
                             boFkbxM = new BO();
                             lsBxs = new ArrayList<BO>();
 
@@ -5813,39 +5436,21 @@ public class fkywController {
                                     .executeAtScript("@departmentPathName(org," + strDeptId + ")");
                             boFkbxM.set("JBRBM", strPathName);
                             boFkbxM.set("JSFS", rmGzjt.getString("GZJT_FLD16")); // 结算方式
-//                            boFkbxM.set("HTDH", rmGzjt.getString("GZJT_FLD18")); // 合同单号
 
-                            String HTDH=rmGzjt.getString("GZJT_FLD18");
-//                            if(HTDH==null||HTDH.isEmpty()){
-                            String  DJBH= SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
-//                                boFkbxM.set("HTDH", DJBH); // 合同单号
+                            String HTDH = rmGzjt.getString("GZJT_FLD18");
+                            String DJBH = SDK.getRuleAPI().executeAtScript("@strAdd(ZF,@year(),@month(),@dayOfMonth(),@sequence(@date,4,0))");
                             boFkbxM.set("DJBH", DJBH);
-//                                }else{
-////                                 boFkbxM.set("HTDH", HTDH); // 合同单号
-//                                 // 合同信息
-//                                 String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                         + rmGzjt.getString("GZJT_FLD18") + "'";
-//                                 RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-////                                 boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                                 boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
-//                                }
-                            // 合同信息
-//                            String strHtSql = "select ID,ZFKZJE,KPKZJE,CON_AMT from BO_TJ_HTSQJL where CON_NO='"
-//                                    + rmGzjt.getString("GZJT_FLD18") + "'";
-//                            RowMap rmHt = DBSql.getMap(strHtSql, new Object[]{});
-//                            boFkbxM.set("HTJE", rmHt.getString("CON_AMT")); // 合同金额
-//                            boFkbxM.set("HTSQID", rmHt.getString("ID")); // 合同申请单ID
                             boFkbxM.set("SKDW", rmGzjt.getString("GZJT_FLD17")); // 收款单位
                             String strGysSql = "select UNIFIED_CD,GYSACCTNO from BO_TJ_GYS_DA where GYSNM='"
                                     + rmGzjt.getString("GZJT_FLD17") + "'";
                             RowMap rmGys = DBSql.getMap(strGysSql, new Object[]{});
                             boFkbxM.set("SKDW_PK", rmGys.getString("UNIFIED_CD")); // 收款单位PK
                             boFkbxM.set("SKYGZH", rmGys.getString("GYSACCTNO")); // 银行账号
-                            if("工资奖金代发户".equals(boFkbxM.getString("SKDW"))){
+                            if ("工资奖金代发户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GZJJDFH"); // 银行账号
-                            }else if("社保扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("社保扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "SBKKZH"); // 银行账号
-                            }else  if("公积金扣款专户".equals(boFkbxM.getString("SKDW"))){
+                            } else if ("公积金扣款专户".equals(boFkbxM.getString("SKDW"))) {
                                 boFkbxM.set("SKDWZH", "GJJKKZH"); // 银行账号
                             }
                             boFkbxM.set("FKDW", rmGzjt.getString("GZJT_FLD1")); // 付款单位
@@ -5863,7 +5468,8 @@ public class fkywController {
                             strTmpUser = rmGzjt.getString("CREATEUSER");
                         }
                     }
-                    boFkbxM.set("BXJEHJ", bdBxjehj); // 报销金额合计
+                    // 报销金额合计
+                    boFkbxM.set("BXJEHJ", bdBxjehj);
                     if (boFkbxM != null) {
                         String title = "工资计提批量制单" + oldFrdw;
                         ProcessInstance processInstance = SDK.getProcessAPI()
@@ -5877,11 +5483,9 @@ public class fkywController {
                                 + strUid + "' and GZJT_FLD1='"
                                 + oldFrdw + "'";
                         DBSql.update(strUpdMSql);
-                        if (lsBxs.size() > 0) {
+                        if (!lsBxs.isEmpty()) {
                             SDK.getBOAPI().create("BO_TJ_YC_BX_S", lsBxs, processInstance, uc);
                         }
-                        // 通过Id完成任务，任务类型可以是普通人工任务、服务任务、子流程任务及 加签这类的特殊任务。如果评估可以达成向后推进的条件，自动向下推进。
-//                        SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                     }
                 }
             }

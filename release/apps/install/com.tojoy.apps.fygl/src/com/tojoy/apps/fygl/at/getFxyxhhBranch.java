@@ -7,6 +7,7 @@ import com.actionsoft.exception.AWSExpressionException;
 import com.tojoy.apps.fygl.Const.fyglConst;
 
 public class getFxyxhhBranch extends AbstExpression {
+
 	public String getDescription() {
 		return "判断是否满足走特殊流程分支";
 	}
@@ -21,20 +22,22 @@ public class getFxyxhhBranch extends AbstExpression {
 
 	public getFxyxhhBranch(ExpressionContext atContext, String expressionValue) {
 		super(atContext, expressionValue);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
 	public String execute(String arg0) throws AWSExpressionException {
-		String strBindid = getParameter(arg0, 1); // 流程实例ID
-		String strBusiType = getParameter(arg0, 2); // 合同或报销冲账分类（1:合同、非合同支出计划；2:报销、冲帐报）
-		String strProcessType = getParameter(arg0, 3); // 特殊流程分类(1:海南天九号;2:通航城市公司;3:共聚共赢;4:国际)
+		// 流程实例ID
+		String strBindid = getParameter(arg0, 1);
+		// 合同或报销冲账分类（1:合同、非合同支出计划；2:报销、冲帐报）
+		String strBusiType = getParameter(arg0, 2);
+		// 特殊流程分类(1:海南天九号;2:通航城市公司;3:共聚共赢;4:国际)
+		String strProcessType = getParameter(arg0, 3);
 		String strRtnFlg = "";
 		// 海南天九号
 		if ("1".equals(strProcessType)) {
 			if ("1".equals(strBusiType)) {
 				// 合同、非合同支出计划
-				String strHtSql = "select COUNT(BINDID) AS BIND_CNT from BO_TJ_HTQYF where HTSHDW='1' and CUST_NM in ("
+				String strHtSql = "SELECT COUNT(BINDID) AS BIND_CNT from BO_TJ_HTQYF WHERE HTSHDW='1' and CUST_NM in ("
 						+ fyglConst.TJH_YXHH_GLF + ") and BINDID='" + strBindid + "'";
 				int iHtCnt = DBSql.getInt(strHtSql, "BIND_CNT");
 				if (iHtCnt > 0) {

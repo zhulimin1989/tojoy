@@ -3,12 +3,14 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>f3a7afad-5c7f-44f3-a632-c1ff3fc383fd</id>
+  <!--dataSourceConfig-->
+  <!--targetSourceConfig-->
   <!--App分类-->
   <categoryName>财务支付</categoryName>
   <!--字典显示的标题-->
   <title>付款业务合同编号字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[SELECT NVL(MA_CON_NO, CON_NO) AS MA_CON_NO,CON_NO,CON_AMT,ZFKZJE,KPKZJE,ID,CON_NM FROM VIEW_TJ_HTBGJL WHERE (CON_CATEGORY='0' OR CON_CATEGORY='4' OR (IS_PAY='1' AND (CON_CATEGORY='1' OR CON_CATEGORY='2'))) AND (@getFyczUser(@uid,1))]]></data>
+  <data><![CDATA[SELECT NVL(MA_CON_NO, CON_NO) AS MA_CON_NO,CON_NO,CON_AMT,ZFKZJE,KPKZJE,ID,CON_NM, CON_TYPE_NM， PRJ_NM_LVL1， PRJ_NM_LVL2， PRJ_NM_LVL3 FROM VIEW_TJ_HTBGJL WHERE (CON_CATEGORY='0' OR CON_CATEGORY='4' OR (IS_PAY='1' AND (CON_CATEGORY='1' OR CON_CATEGORY='2'))) AND (@getFyczUser(@uid,1))]]></data>
   <!--每页显示行数-->
   <page>10</page>
   <!--是否换行显示-->
@@ -142,6 +144,74 @@
     <filter>false</filter>
     <exact>false</exact>
     <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>CON_TYPE_NM</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>CON_TYPE_NM</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>CON_TYPE_NM</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>true</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJ_NM_LVL1</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL1</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>PRJ_NM_LVL1</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>true</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJ_NM_LVL2</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL2</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>PRJ_NM_LVL2</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>true</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJ_NM_LVL3</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL3</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>PRJ_NM_LVL3</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>true</hidden>
     <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
   </field>
   <!--连接数据源-->

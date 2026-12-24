@@ -7,6 +7,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSExpressionException;
 
 public class getDjcxQx extends AbstExpression{
+
 	public String getDescription() {
 		return "获取当前登录录用户的单据查询权限";
 	}
@@ -21,7 +22,6 @@ public class getDjcxQx extends AbstExpression{
 
 	public getDjcxQx(ExpressionContext atContext, String expressionValue) {
 		super(atContext, expressionValue);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override

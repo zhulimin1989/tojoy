@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2022-08-26 10:24:40</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2022-12-02 11:35:08</updateTime>
+    <updateTime>2024-04-28 17:19:14</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tYE8BnogdZ6YkpOff6gsHZmw39CHw8lOKEkwxtomkVwM2/Y5pB0qu3msjXfRUfZxAr</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>替换合同记录</title>
     <name>BO_TJ_HTTHREC</name>
     <collection>false</collection>
@@ -20,6 +21,8 @@
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
             <id>fde58058-8654-4d68-a3c3-e45e3d4d9113</id>
@@ -27,11 +30,11 @@
             <title>合同编号</title>
             <columnType>TEXT</columnType>
             <length>36</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
+            <columnWidth>300</columnWidth>
             <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"placeholder":"","mode":"dialog","separator":",","dictionryName":"dic_0dccaffd51334e449f614a11dc387837.xml","sourceAppId":"com.tojoy.apps.fygl","multiple":false,"xmlShowRule":false,"validate":false,"clearData":false,"boUrlFormData":{"hrefSelVal":"nothing"}}</componentSetting>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"hrefSelect":false,"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_0dccaffd51334e449f614a11dc387837.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -43,9 +46,37 @@
             <validateErr>0</validateErr>
             <tooltip></tooltip>
             <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>25aec8fb-ab57-4387-9687-72e502313e1e</id>
+            <name>SPDH</name>
+            <title>审批单号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>2b786038-88ce-4159-a4b4-ca324a8d6212</id>
@@ -57,7 +88,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Address</componentId>
-            <componentSetting>{"placeholder":"","addressType":"user","isLiveSearch":true,"isAdvMode":true,"companyList":"11656ab2-5901-4772-b198-216c3cd59d98","addressSetting":{"rootDetpId":"","teamId":"","isDisplayMap":true,"isMapFormat":false,"hideSubDeptAsCompany":false,"layerFrom":"","layerTo":"","range":"department|team","delimiter":" ","choiceType":"single","itemDisplayType":"all","leafType":"user","filterClass":"","sourceDataClass":""},"sourceField":"UID","targetField":"OPERATOR_OLD"}</componentSetting>
+            <componentSetting>{"sourceField":"UID","targetField":"OPERATOR_OLD","companyList":"11656ab2-5901-4772-b198-216c3cd59d98","addressType":"user","addressSetting":{"itemDisplayType":"all","filterClass":"","leafType":"user","range":"department|team","isDisplayMap":true,"sourceDataClass":"","choiceType":"single","layerTo":"","hideSubDeptAsCompany":false,"delimiter":" ","teamId":"","isMapFormat":false,"rootDetpId":"","layerFrom":""},"isLiveSearch":true,"isAdvMode":true,"placeholder":""}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -72,6 +103,7 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
             <id>e7c3f720-e162-481c-acae-abd61446ad47</id>
@@ -83,7 +115,7 @@
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Address</componentId>
-            <componentSetting>{"placeholder":"","addressType":"user","isLiveSearch":true,"isAdvMode":true,"companyList":"11656ab2-5901-4772-b198-216c3cd59d98","addressSetting":{"rootDetpId":"","teamId":"","isDisplayMap":false,"isMapFormat":false,"hideSubDeptAsCompany":false,"layerFrom":"","layerTo":"","range":"department","delimiter":" ","choiceType":"single","itemDisplayType":"all","leafType":"dept","filterClass":"","sourceDataClass":""},"sourceField":"DEPTFULLPATHID","targetField":"RESP_DEPT"}</componentSetting>
+            <componentSetting>{"sourceField":"DEPTFULLPATHID","targetField":"RESP_DEPT","companyList":"11656ab2-5901-4772-b198-216c3cd59d98","addressType":"user","addressSetting":{"itemDisplayType":"all","filterClass":"","leafType":"dept","range":"department","isDisplayMap":false,"sourceDataClass":"","choiceType":"single","layerTo":"","hideSubDeptAsCompany":false,"delimiter":" ","teamId":"","isMapFormat":false,"rootDetpId":"","layerFrom":""},"isLiveSearch":true,"isAdvMode":true,"placeholder":""}</componentSetting>
             <display>false</display>
             <deleted>false</deleted>
             <modify>false</modify>
@@ -98,6 +130,61 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0b786358-60a5-422d-b7a1-2ff41b674b8b</id>
+            <name>CON_NM</name>
+            <title>合同名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d737e9d2-e78c-42d4-9128-ac19ee905f17</id>
+            <name>CON_PTY</name>
+            <title>签署方</title>
+            <columnType>TEXT</columnType>
+            <length>1000</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"search":"0","hrefSelect":"false"}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -106,6 +193,7 @@
             <name>AWS_IN_17A34D783538</name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

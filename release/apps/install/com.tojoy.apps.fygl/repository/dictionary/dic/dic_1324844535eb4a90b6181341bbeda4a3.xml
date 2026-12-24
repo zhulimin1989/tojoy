@@ -3,12 +3,16 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>ce583ed6-da57-471c-8062-79c080e68b7a</id>
+  <!--dataSourceConfig-->
+  <dataSourceConfig>{"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_HTPROJECT"},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+  <!--targetSourceConfig-->
+  <targetSourceConfig>{"formSourceSetting":{"formID":"6e830856-3478-42de-a88c-fc0c1b4e4fd1","appId":"com.tojoy.apps.fygl","name":"合同申请表","id":"51473b6c-0edf-4e3c-8c1b-332f7d571e15","categoryName":"财务中台"},"targetSourceType":"formTargetSource","dwSourceSetting":{},"dsSourceSetting":{}}</targetSourceConfig>
   <!--App分类-->
   <categoryName>费用控制</categoryName>
   <!--字典显示的标题-->
   <title>项目数据选择字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[select PRJ_CODE,PRJ_NM_LVL1,PRJ_NM_LVL2,PRJ_NM_LVL3 from BO_TJ_XMZD where IS_ACTIVE='0']]></data>
+  <data><![CDATA[select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_HTPROJECT]]></data>
   <!--每页显示行数-->
   <page>10</page>
   <!--是否换行显示-->
@@ -31,13 +35,72 @@
   <!--参与显示的字段定义-->
   <field>
     <!--字段名称-->
-    <name>PRJ_CODE</name>
+    <name>PRJNM1</name>
+    <info>{}</info>
+    <targetTitle>一级项目名称</targetTitle>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL1</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <!--列表显示的标题-->
+    <title>归属集团</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJNM2</name>
+    <info>{}</info>
+    <targetTitle>二级项目名称</targetTitle>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL2</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <!--列表显示的标题-->
+    <title>项目名称</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJNM3</name>
+    <info>{}</info>
+    <targetTitle>三级项目名称</targetTitle>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>PRJ_NM_LVL3</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <!--列表显示的标题-->
+    <title>子项目名称</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>true</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>PRJPK</name>
+    <info>{}</info>
+    <targetTitle>项目编号</targetTitle>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <targetName>PRJ_CODE</targetName>
     <nameType>文本</nameType>
-    <uicomponent>文本</uicomponent>
+    <uiref>{}</uiref>
     <!--列表显示的标题-->
-    <title>项目编号</title>
+    <title>子项目编号</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
     <width>100</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
@@ -48,51 +111,18 @@
   </field>
   <field>
     <!--字段名称-->
-    <name>PRJ_NM_LVL1</name>
+    <name>PRJTYPE</name>
+    <info>{}</info>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
-    <targetName>PRJ_NM_LVL1</targetName>
+    <targetName>未指定</targetName>
     <nameType>文本</nameType>
-    <uicomponent>文本</uicomponent>
+    <uiref>{}</uiref>
     <!--列表显示的标题-->
-    <title>一级项目名称</title>
+    <title>子项目模式</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>150</width>
+    <width>100</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
-    <filter>true</filter>
-    <exact>false</exact>
-    <hidden>false</hidden>
-    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
-  </field>
-  <field>
-    <!--字段名称-->
-    <name>PRJ_NM_LVL2</name>
-    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
-    <targetName>PRJ_NM_LVL2</targetName>
-    <nameType>文本</nameType>
-    <uicomponent>文本</uicomponent>
-    <!--列表显示的标题-->
-    <title>二级项目名称</title>
-    <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>200</width>
-    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
-    <filter>true</filter>
-    <exact>false</exact>
-    <hidden>false</hidden>
-    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
-  </field>
-  <field>
-    <!--字段名称-->
-    <name>PRJ_NM_LVL3</name>
-    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
-    <targetName>PRJ_NM_LVL3</targetName>
-    <nameType>文本</nameType>
-    <uicomponent>文本</uicomponent>
-    <!--列表显示的标题-->
-    <title>三级项目名称</title>
-    <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>150</width>
-    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
-    <filter>true</filter>
+    <filter>false</filter>
     <exact>false</exact>
     <hidden>false</hidden>
     <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->

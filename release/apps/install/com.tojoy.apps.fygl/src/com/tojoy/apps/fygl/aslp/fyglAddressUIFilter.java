@@ -9,26 +9,21 @@ import com.actionsoft.bpms.ui.dict.address.model.AdvancedAddressModel;
 
 public class fyglAddressUIFilter implements AddressUIFilterInterface {
 
-	@Override
-	public boolean addressUIFlexCompanyFilter(UserContext arg0, CompanyModel arg1, AdvancedAddressModel arg2) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+    @Override
+    public boolean addressUIFlexCompanyFilter(UserContext arg0, CompanyModel arg1, AdvancedAddressModel arg2) {
+        return false;
+    }
 
-	@Override
-	public boolean addressUIFlexDepartmentFilter(UserContext arg0, DepartmentModel arg1, AdvancedAddressModel arg2) {
-		String strType = arg0.getDepartmentModel().getExt5(); // 部门属性
-		if ("上市".equals(strType)) {
-			return true;
-		} else {
-			return false;
-		}
-	}
+    @Override
+    public boolean addressUIFlexDepartmentFilter(UserContext arg0, DepartmentModel arg1, AdvancedAddressModel arg2) {
+        // 部门属性
+        String strType = arg0.getDepartmentModel().getExt5();
+        return "上市".equals(strType);
+    }
 
-	@Override
-	public boolean addressUIFlexUserFilter(UserContext arg0, UserModel arg1, AdvancedAddressModel arg2) {
-		// TODO Auto-generated method stub
-		return false;
-	}
+    @Override
+    public boolean addressUIFlexUserFilter(UserContext arg0, UserModel arg1, AdvancedAddressModel arg2) {
+        return false;
+    }
 
 }

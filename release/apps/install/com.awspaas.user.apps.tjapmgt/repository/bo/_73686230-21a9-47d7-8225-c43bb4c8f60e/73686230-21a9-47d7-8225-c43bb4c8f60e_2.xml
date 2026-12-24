@@ -3,8 +3,8 @@
     <id>73686230-21a9-47d7-8225-c43bb4c8f60e</id>
     <createUser>admin</createUser>
     <createTime>2023-09-04 20:18:28</createTime>
-    <updateUser></updateUser>
-    <updateTime>2023-09-04 20:31:40</updateTime>
+    <updateUser>admin</updateUser>
+    <updateTime>2024-06-27 10:14:31</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGraFIaIIfS/9KB851YShSraOn2j1izl1MnpaDj9FZ48t00FRr/jNLDeN44LfQQzJ1y</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -17,7 +17,35 @@
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
     <viewType>COMMON</viewType>
-    <viewSql>SELECT ID,ORGID,BINDID,CREATEDATE,CREATEUSER,UPDATEDATE,UPDATEUSER,ISEND,NVL(MA_CON_NO,CON_NO) AS MA_CON_NO,OPERATOR,CON_AMT,CON_NM FROM VIEW_TJ_HTBGJL WHERE CON_CATEGORY='0' OR CON_CATEGORY='4' OR (IS_PAY='1' AND (CON_CATEGORY='1' OR CON_CATEGORY='2'))</viewSql>
+    <viewSql>SELECT
+	NVL( SPDH,NVL( MA_CON_NO,CON_NO ) )  AS SPDH,
+    NVL( MA_CON_NO,CON_NO ) AS MA_CON_NO,
+	ID,
+	ORGID,
+	BINDID,
+	CREATEDATE,
+	CREATEUSER,
+	UPDATEDATE,
+	UPDATEUSER,
+	ISEND,
+	OPERATOR,
+	CON_AMT,
+	CON_NM,
+	CON_PTY,
+	ZFKZJE,
+      KPKZJE,
+	ZFPHJ_AMT，
+    CON_TYPE_NM，
+     PRJ_NM_LVL1，
+     PRJ_NM_LVL2，
+     PRJ_NM_LVL3   
+FROM
+	VIEW_TJ_HTBGJL 
+WHERE
+	(CON_CATEGORY  like '%0%' 
+	OR CON_CATEGORY = '4' 
+	OR ( IS_PAY = '1' AND ( CON_CATEGORY = '1' OR CON_CATEGORY = '2' ) )  )
+    AND  MA_CON_NO not in (select MA_CON_NO  from  BO_EU_TJHTGLP_SPD  where  MA_CON_NO is NOT NULL and BINDID in (select ID from WFC_PROCESS where  CONTROLSTATE = 'active' or  CONTROLSTATE = 'end' ) )</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -25,7 +53,61 @@
     <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>7566f1e3-ce6b-4a99-8336-2a9038442c7e</id>
+            <id>aef478d6-fbed-4c87-8e9c-b8725bf235ea</id>
+            <name>SPDH</name>
+            <title>SPDH</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>00439b3e-4ea6-4078-bd8e-acee152cb2a0</id>
+            <name>MA_CON_NO</name>
+            <title>合同单号</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>2fbda9c7-ed64-4b7e-a601-898d50608a6c</id>
             <name>ID</name>
             <title>ID</title>
             <columnType>TEXT</columnType>
@@ -34,7 +116,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -52,7 +134,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>52912fb4-3738-4f05-8a35-deeec54f8de3</id>
+            <id>4e9c1eeb-0c80-4326-8dc1-3be8b1403d2a</id>
             <name>ORGID</name>
             <title>ORGID</title>
             <columnType>TEXT</columnType>
@@ -61,7 +143,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -79,7 +161,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6f8c886f-4ab3-448e-a167-8786823e99d8</id>
+            <id>8a9f8abe-2758-4c08-b750-72f96f1e7db1</id>
             <name>BINDID</name>
             <title>BINDID</title>
             <columnType>TEXT</columnType>
@@ -88,7 +170,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -106,7 +188,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>0ddfaa33-b3ef-4626-b4ce-847511d5b8ab</id>
+            <id>61d93821-ffa3-4d79-b270-eb10bde5d3f7</id>
             <name>CREATEDATE</name>
             <title>CREATEDATE</title>
             <columnType>DATE</columnType>
@@ -115,7 +197,7 @@
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Date</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -133,7 +215,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>1fb0e5d9-770f-44bb-a299-1758e94d87cf</id>
+            <id>71c87d13-98d9-4ed0-83cf-3f530806a1f1</id>
             <name>CREATEUSER</name>
             <title>CREATEUSER</title>
             <columnType>TEXT</columnType>
@@ -142,7 +224,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -160,7 +242,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>f7ad7c23-755b-4135-9da6-a6fc6fff6ab6</id>
+            <id>20710459-e4c1-426e-be08-a138db906da9</id>
             <name>UPDATEDATE</name>
             <title>UPDATEDATE</title>
             <columnType>DATE</columnType>
@@ -169,7 +251,7 @@
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
             <componentId>AWSUI.Date</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -187,7 +269,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>05d7302c-c917-466d-9709-cab5f25a2634</id>
+            <id>84da937b-8716-4097-876f-8780d1d01dc7</id>
             <name>UPDATEUSER</name>
             <title>UPDATEUSER</title>
             <columnType>TEXT</columnType>
@@ -196,7 +278,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -214,7 +296,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>accfdeb2-ac52-41c6-8ed1-a764a08a4ff3</id>
+            <id>de5885bf-a1ab-4e44-b5fb-4a791a995966</id>
             <name>ISEND</name>
             <title>ISEND</title>
             <columnType>NUMBER</columnType>
@@ -223,7 +305,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Number</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -241,34 +323,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>42bebd6a-0b6d-4a29-86d5-c8d565d28923</id>
-            <name>MA_CON_NO</name>
-            <title>MA_CON_NO</title>
-            <columnType>TEXT</columnType>
-            <length>36</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-            <defaultValueConfig></defaultValueConfig>
-        </boItem>
-        <boItem>
-            <id>6ceb25ef-2378-406b-a68d-69e254233c06</id>
+            <id>6bb6adaa-3670-4c7b-a239-5f4462243306</id>
             <name>OPERATOR</name>
             <title>OPERATOR</title>
             <columnType>TEXT</columnType>
@@ -277,7 +332,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -295,9 +350,90 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6510524c-f3f4-4833-9c7a-212945eca627</id>
+            <id>9a0e79d5-44ca-4be2-9829-7d625ff6e806</id>
             <name>CON_AMT</name>
-            <title>CON_AMT</title>
+            <title>合同金额</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>d70e83bb-78bc-4c40-a596-c8a47522a0a6</id>
+            <name>CON_NM</name>
+            <title>合同名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>fcba0c0e-367a-4710-aba8-bf19ae98ae3d</id>
+            <name>CON_PTY</name>
+            <title>签约方</title>
+            <columnType>TEXT</columnType>
+            <length>1000</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>0c5769c2-d4a9-428a-aa6e-30d4b3b32c8e</id>
+            <name>ZFKZJE</name>
+            <title>ZFKZJE</title>
             <columnType>NUMBER</columnType>
             <length>16,2</length>
             <nullable>true</nullable>
@@ -322,9 +458,90 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>ad8237d4-6f0d-475a-89c9-c5dfa2790bdb</id>
-            <name>CON_NM</name>
-            <title>CON_NM</title>
+            <id>2bfb6076-ed44-4021-92cf-b016e045550a</id>
+            <name>KPKZJE</name>
+            <title>KPKZJE</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>6650785e-b2ee-4cd9-8a76-1df91f3c1a25</id>
+            <name>ZFPHJ_AMT</name>
+            <title>ZFPHJ_AMT</title>
+            <columnType>NUMBER</columnType>
+            <length>16,2</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>e0d929b2-2191-4421-b2a0-15ebd3fd9892</id>
+            <name>CON_TYPE_NM</name>
+            <title>CON_TYPE_NM</title>
+            <columnType>TEXT</columnType>
+            <length>500</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>fc4a4327-1aa9-42c9-be54-0c61463547e0</id>
+            <name>PRJ_NM_LVL1</name>
+            <title>PRJ_NM_LVL1</title>
             <columnType>TEXT</columnType>
             <length>100</length>
             <nullable>true</nullable>
@@ -349,7 +566,61 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>9ca71449-6f9f-4974-aad9-7ddb4ee7de37</id>
+            <id>4b93a440-fde4-4159-a2f6-cd89827844a5</id>
+            <name>PRJ_NM_LVL2</name>
+            <title>PRJ_NM_LVL2</title>
+            <columnType>TEXT</columnType>
+            <length>100</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ffaab74e-f802-434a-8236-56c666d8de59</id>
+            <name>PRJ_NM_LVL3</name>
+            <title>PRJ_NM_LVL3</title>
+            <columnType>TEXT</columnType>
+            <length>100</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>b7a4d6db-c4ff-4d66-858e-e0b71e1b6cbf</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>
@@ -358,7 +629,7 @@
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Number</componentId>
-            <componentSetting>{}</componentSetting>
+            <componentSetting>{"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>

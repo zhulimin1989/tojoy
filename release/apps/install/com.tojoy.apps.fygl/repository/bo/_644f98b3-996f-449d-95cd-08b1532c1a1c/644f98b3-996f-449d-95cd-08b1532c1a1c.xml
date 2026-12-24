@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2023-04-07 13:51:56</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-04-07 13:53:29</updateTime>
+    <updateTime>2026-06-09 13:37:58</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGr1j1cpTsT/oiyB7GxmwVDcMTPzKyDVBWabEjf7GDKwRhJkNPCFTdJzpp7+Iot2XNS</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>费用项目档案</title>
     <name>VIEW_TJ_FYXM_DA</name>
     <collection>false</collection>
@@ -16,39 +17,132 @@
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
     <viewType>COMMON</viewType>
-    <viewSql>SELECT
-	PRJNM1,
-	PRJNM2,
-	PRJNM3,
-	PRJPK 
+    <viewSql>select 
+ ID,
+  PRJNM1,
+  PRJNM2,
+  PRJNM3,
+  PRJPK ,
+	PRJPK2,
+	PRJPK1，
+  PRJTYPE,
+  createdate,
+  updatedate,
+ CLOSED
 FROM
-	(
-	SELECT
-		XM_LV1_NM AS PRJNM1,
-		XM_LV2_NM AS PRJNM2,
-		XM_LV3_NM AS PRJNM3,
-		XM_LV3_PK AS PRJPK 
-	FROM
-		BO_TJ_JTXM_DA 
-	WHERE
-		CLOSED = 0 
-		AND XM_LV1_NM != '开发项目' UNION ALL
-	SELECT
-		PRJ_NM_LVL1 AS PRJNM1,
-		PRJ_NM_LVL2 AS PRJNM2,
-		PRJ_NM_LVL3 AS PRJNM3,
-		PRJ_CODE AS PRJPK 
-	FROM
-		BO_TJ_XMZD 
-	WHERE
-	PRJ_NM_LVL1 = '开发项目' 
-	)</viewSql>
+  (
+  SELECT
+   ID,
+    XM_LV1_NM AS PRJNM1,
+    XM_LV2_NM AS PRJNM2,
+    XM_LV3_NM AS PRJNM3,
+    XM_LV3_PK AS PRJPK,
+		XM_LV2_PK AS PRJPK2,
+	  XM_LV1_PK as PRJPK1,
+   null as PRJTYPE,
+  createdate,
+  updatedate,
+  CLOSED
+  FROM
+    BO_TJ_JTXM_DA 
+  WHERE
+    CLOSED = 0   and XM_LV3_PK not in (select subprojectid from BO_EU_SUBPROJECT)
+  --  AND XM_LV1_NM != '开发项目' 
+    
+    UNION ALL
+    
+    SELECT
+     b.ID,
+    h.projectownershipgroup AS PRJNM1,
+    h.projectname AS PRJNM2,
+    b.subprojectidname AS PRJNM3,
+    b.subprojectid AS PRJPK,
+		h.PROJECTID AS PRJPK2,
+	  h.projectOwnershipGroupId as PRJPK1,
+    b.subprojecttypename AS PRJTYPE,
+  b.createdate,
+  b.updatedate ,
+  TO_NUMBER(nvl(b.CLOSED,0)) as  CLOSED
+ from BO_EU_PROJECT h
+ left join BO_EU_SUBPROJECT b on h.projectid=b.projectid 
+  WHERE h.projectdevelopingstatus&lt;&gt;'XMZT-5' and h.projectdevelopingstatus&lt;&gt;'XMZT-6' and b.subprojectid is not null
+  and b.subprojectid not like '%-000'
+  and h.projectid in(
+  SELECT
+   h.projectid
+ from BO_EU_PROJECT h
+ left join BO_EU_SUBPROJECT b on h.projectid=b.projectid 
+  WHERE h.projectdevelopingstatus&lt;&gt;'XMZT-5' and h.projectdevelopingstatus&lt;&gt;'XMZT-6' and b.subprojectid is not null
+  and b.subprojectid not like '%-000'
+  group by h.projectid
+  having count(b.subprojectid)&gt;0
+  )
+  
+  union all
+  
+    SELECT
+    b. ID,
+    h.projectownershipgroup AS PRJNM1,
+    h.projectname AS PRJNM2,
+    b.subprojectidname AS PRJNM3,
+    b.subprojectid AS PRJPK,
+			h.PROJECTID AS PRJPK2,
+	  h.projectOwnershipGroupId as PRJPK1,
+    b.subprojecttypename AS PRJTYPE ,
+  b.createdate,
+  b.updatedate,
+ TO_NUMBER(nvl(b.CLOSED,0)) as  CLOSED
+ from BO_EU_PROJECT h
+ left join BO_EU_SUBPROJECT b on h.projectid=b.projectid 
+  WHERE h.projectdevelopingstatus&lt;&gt;'XMZT-5' and h.projectdevelopingstatus&lt;&gt;'XMZT-6' and b.subprojectid is not null
+  and b.subprojectid  like '%-000'
+  and h.projectid not in(
+  SELECT
+   h.projectid
+ from BO_EU_PROJECT h
+ left join BO_EU_SUBPROJECT b on h.projectid=b.projectid 
+  WHERE h.projectdevelopingstatus&lt;&gt;'XMZT-5' and h.projectdevelopingstatus&lt;&gt;'XMZT-6' and b.subprojectid is not null
+  and b.subprojectid not like '%-000'
+  group by h.projectid
+  having count(b.subprojectid)&gt;0
+  )
+  
+  )order by PRJPK</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>2d02e7ab-4604-45c0-b149-e089ae6ac3d8</id>
+            <id>578f30e2-e95a-4cdd-bffb-05031751b5dd</id>
+            <name>ID</name>
+            <title>ID</title>
+            <columnType>TEXT</columnType>
+            <length>36</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>6f326e4b-34b5-444b-9f1f-112b6ed46898</id>
             <name>PRJNM1</name>
             <title>一级项目名称</title>
             <columnType>TEXT</columnType>
@@ -72,9 +166,10 @@ FROM
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>95f505f6-28b2-4bee-9fbc-5cfbcae99321</id>
+            <id>5b8407c5-c9b8-4c8d-a49d-d1ee8a970362</id>
             <name>PRJNM2</name>
             <title>二级项目名称</title>
             <columnType>TEXT</columnType>
@@ -98,9 +193,10 @@ FROM
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>db91d53b-39e6-4f80-9061-a31e8e77560f</id>
+            <id>2ba610fd-8af8-4dbf-a6c9-a816cae9b60f</id>
             <name>PRJNM3</name>
             <title>三级项目名称</title>
             <columnType>TEXT</columnType>
@@ -124,13 +220,14 @@ FROM
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>fc27d832-acba-4682-b2f5-b7cb0bda1ac7</id>
+            <id>e6e72b04-e720-48c1-b39e-46c148b205cb</id>
             <name>PRJPK</name>
             <title>项目主键</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -150,9 +247,172 @@ FROM
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>79872e10-28ec-4a15-8a0a-aa5d005e82f2</id>
+            <id>5335d544-f63e-4106-8808-6428b57512d0</id>
+            <name>PRJPK2</name>
+            <title>PRJPK2</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>4633bf9b-bbf0-41bc-8443-9c8249237293</id>
+            <name>PRJPK1</name>
+            <title>PRJPK1</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>ddee8bcc-dd02-4977-8fcd-e201c7f725a0</id>
+            <name>PRJTYPE</name>
+            <title>PRJTYPE</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>1dc825df-335f-4a3e-a75e-94a8e71cdd56</id>
+            <name>CREATEDATE</name>
+            <title>CREATEDATE</title>
+            <columnType>DATE</columnType>
+            <length>7</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>dd5f20c6-a7a6-4036-8bc8-3d16b9262a08</id>
+            <name>UPDATEDATE</name>
+            <title>UPDATEDATE</title>
+            <columnType>DATE</columnType>
+            <length>7</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>39be30fe-89c9-42f4-b45e-fcb725c09645</id>
+            <name>CLOSED</name>
+            <title>CLOSED</title>
+            <columnType>NUMBER</columnType>
+            <length>39</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Number</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>a0e5eaf0-dc45-43f2-b4de-edf13b387a70</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>
@@ -176,6 +436,7 @@ FROM
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -184,6 +445,7 @@ FROM
             <name></name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

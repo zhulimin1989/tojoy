@@ -6,11 +6,11 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilString;
 
 import java.math.BigDecimal;
 
 public class fkywYgJbrTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
+
     @Override
     public String getDescription() {
         return "员工付款业务的经办人节点任务办理完成后，补偿触发";

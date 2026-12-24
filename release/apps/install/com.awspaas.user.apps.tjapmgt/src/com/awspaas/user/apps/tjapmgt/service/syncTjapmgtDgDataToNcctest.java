@@ -10,7 +10,6 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.servicetask.ServiceDelegate;
@@ -25,6 +24,7 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 
 public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
+
     @Override
     public String getDescription() {
         return "同步对公付款单数据到NCC系统";
@@ -65,17 +65,15 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         joFkbxMData.put("fktype", boFkbxM.get("PAYMENT_TYPE")); // 付款业务类型
         joFkbxMData.put("yftype", boFkbxM.get("REIMBURSEMENT_TYPE")); // 应付业务类型
         //@getSpuserByZtfrgz(@form(BO_EU_APMGT_YGM,PAYMENT_UNIT),ZTGN002,FR02)
-        joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getSpuserByZtfrgz("+boFkbxM.get("PAYMENT_UNIT")+",ZTGN002,FR02)")); // 出纳审批人
+        joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getSpuserByZtfrgz(" + boFkbxM.get("PAYMENT_UNIT") + ",ZTGN002,FR02)")); // 出纳审批人
         joFkbxMData.put("cnspsj", boFkbxM.get("UPDATEDATE")); // 出纳审批时间
         joFkbxMData.put("wbflag", boFkbxM.get("WBFLAG")); // 是否外币
         joFkbxMData.put("remarks", boFkbxM.get("REMARKS")); // 备注
-        
-        
 
         // 付款信息
         JSONArray jaFks = new JSONArray();
         List<BO> lsBoFksData = ctx.getBOQuery("BO_EU_APMGT_DGPD").list();
-        if (lsBoFksData.size() > 0) {
+        if (!lsBoFksData.isEmpty()) {
             for (BO boFks : lsBoFksData) {
                 JSONObject joFksData = new JSONObject();
                 joFksData.put("xjllxm", boFks.get("BUSINESS_TYPE_PK")); // 业务类型
@@ -90,7 +88,7 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         // 报销冲账
         JSONArray jaBxs = new JSONArray();
         List<BO> lsBoBxsData = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
-        if (lsBoBxsData.size() > 0) {
+        if (!lsBoBxsData.isEmpty()) {
             for (BO boBxs : lsBoBxsData) {
                 JSONObject joBxsData = new JSONObject();
                 joBxsData.put("zclrmx", boBxs.get("BUSINESS_TYPE_PK")); // 业务类型
@@ -118,7 +116,7 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         // 合同附件
         String strLsHtfjSql = "select ID,CONTRACTNO,HTSMJ,FILES_2 from BO_EU_HT_MAIN where CONTRACTNO='" + boFkbxM.get("CONTRACT_NUMBER")
                 + "' and (HTSMJ is not null or FILES_2 is not null)";
-        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[] {});
+        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[]{});
         if (lsLsHtfj.size() > 0) {
             for (RowMap rmLsHtfj : lsLsHtfj) {
                 JSONObject joLsHtfj = new JSONObject();
@@ -146,8 +144,8 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
 
         String strHtfjSql = "select ID,CON_NO,ARCHIVES_FILE,OTH_FILE from BO_TJ_HTSQJL where (MA_CON_NO='" + boFkbxM.get("CONTRACT_NUMBER")
                 + "' or CON_NO='" + boFkbxM.get("CONTRACT_NUMBER") + "'" + ") and (ARCHIVES_FILE is not null or OTH_FILE is not null)";
-        List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql, new Object[] {});
-        if (lsHtfj.size() > 0) {
+        List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql, new Object[]{});
+        if (!lsHtfj.isEmpty()) {
             for (RowMap rmHtfj : lsHtfj) {
                 JSONObject joHtfj = new JSONObject();
                 if (!UtilString.isEmpty(rmHtfj.get("ARCHIVES_FILE"))) {
@@ -171,10 +169,12 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
                 }
             }
         }
-
-        joFkbxMData.put("fkbodys", jaFks); // 付款明细信息
-        joFkbxMData.put("yfbodys", jaBxs); // 应付明细信息
-        joFkbxMData.put("annexs", jaFjs); // 附件信息
+        // 付款明细信息
+        joFkbxMData.put("fkbodys", jaFks);
+        // 应付明细信息
+        joFkbxMData.put("yfbodys", jaBxs);
+        // 附件信息
+        joFkbxMData.put("annexs", jaFjs);
 
         JSONObject joParaData = new JSONObject();
         joParaData.put("data", joFkbxMData);
@@ -188,29 +188,27 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         }
     }
 
-
     /**
      * NCC单据同步接口
      *
-     * @author 张志东
      * @param strRequestData
      * @return
      * @throws IOException
+     * @author 张志东
      */
     private String syncSqdData(String strRequestData) throws IOException {
-//        System.out.println("SyncAbstractServlet入参" + strRequestData);
         OkHttpClient client = new OkHttpClient().newBuilder()
                 .connectTimeout(600, TimeUnit.SECONDS)
                 .writeTimeout(600, TimeUnit.SECONDS)
                 .readTimeout(600, TimeUnit.SECONDS).build();
         MediaType mediaType = MediaType.parse("aplication/x-www-form-urlencoded");
         RequestBody body = RequestBody.create(mediaType, strRequestData);
-        System.out.println("syncTjapmgtDgDataToNcctest_strRequestData:"+strRequestData);
+        System.out.println("syncTjapmgtDgDataToNcctest_strRequestData:" + strRequestData);
         Request request = new Request.Builder().url("http://10.123.1.11:8080/service/SyncAbstractServlet").method("POST", body)
                 .addHeader("Content-Type", "application/x-www-form-urlencoded").build();
         Response response = client.newCall(request).execute();
         String jsonData = response.body().string();
-        System.out.println("syncTjapmgtDgDataToNcctest_jsonData:"+jsonData);
+        System.out.println("syncTjapmgtDgDataToNcctest_jsonData:" + jsonData);
         JSONObject jsoUserData = JSON.parseObject(jsonData);
         System.out.println("SyncAbstractServlet返回" + jsoUserData);
         String code = jsoUserData.getString("success"); // 返回状态码

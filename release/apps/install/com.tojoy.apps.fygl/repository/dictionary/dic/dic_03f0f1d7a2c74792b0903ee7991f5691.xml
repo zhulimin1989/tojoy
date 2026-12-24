@@ -3,12 +3,16 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>4d7c6c66-de21-4354-a3df-c497851c5971</id>
+  <!--dataSourceConfig-->
+  <dataSourceConfig>{"formDataSetting":{},"boDataSetting":{},"sqlDataSetting":{"type":"local","label":"本地数据源","value":"AWSDBData","sql":"select YHSSM,YHSSL,MEMO from BO_TJ_YHSSMSL"},"ccDataSetting":{},"dataFlowDataSetting":{},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+  <!--targetSourceConfig-->
+  <targetSourceConfig>{}</targetSourceConfig>
   <!--App分类-->
   <categoryName>费用控制</categoryName>
   <!--字典显示的标题-->
   <title>印花税税目字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[select YHSSM,YHSSL from BO_TJ_YHSSMSL]]></data>
+  <data><![CDATA[select YHSSM,YHSSL,MEMO from BO_TJ_YHSSMSL]]></data>
   <!--每页显示行数-->
   <page>10</page>
   <!--是否换行显示-->
@@ -55,6 +59,24 @@
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
     <title>税率</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>MEMO</name>
+    <info>{}</info>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>未指定</targetName>
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <!--列表显示的标题-->
+    <title>备注</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
     <width>100</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->

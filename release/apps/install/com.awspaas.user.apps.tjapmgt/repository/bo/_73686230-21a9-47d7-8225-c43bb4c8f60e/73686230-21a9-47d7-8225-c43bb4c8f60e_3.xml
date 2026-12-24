@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-09-04 20:18:28</createTime>
     <updateUser></updateUser>
-    <updateTime>2023-09-04 20:18:52</updateTime>
+    <updateTime>2023-09-04 20:31:40</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGraFIaIIfS/9KB851YShSraOn2j1izl1MnpaDj9FZ48t00FRr/jNLDeN44LfQQzJ1y</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -17,7 +17,7 @@
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
     <viewType>COMMON</viewType>
-    <viewSql>SELECT ID,ORGID,BINDID,CREATEDATE,CREATEUSER,UPDATEDATE,UPDATEUSER,ISEND,NVL(MA_CON_NO,CON_NO) AS MA_CON_NO,CON_NO,CON_AMT,CON_NM FROM VIEW_TJ_HTBGJL WHERE CON_CATEGORY='0' OR CON_CATEGORY='4' OR (IS_PAY='1' AND (CON_CATEGORY='1' OR CON_CATEGORY='2'))</viewSql>
+    <viewSql>SELECT ID,ORGID,BINDID,CREATEDATE,CREATEUSER,UPDATEDATE,UPDATEUSER,ISEND,NVL(MA_CON_NO,CON_NO) AS MA_CON_NO,OPERATOR,CON_AMT,CON_NM FROM VIEW_TJ_HTBGJL WHERE CON_CATEGORY='0' OR CON_CATEGORY='4' OR (IS_PAY='1' AND (CON_CATEGORY='1' OR CON_CATEGORY='2'))</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -25,7 +25,7 @@
     <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>064a640c-78be-4c3e-9a14-2c2a5306b46c</id>
+            <id>7566f1e3-ce6b-4a99-8336-2a9038442c7e</id>
             <name>ID</name>
             <title>ID</title>
             <columnType>TEXT</columnType>
@@ -52,7 +52,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>4c6fb4b0-4ab7-49e7-b5f7-d49eb7b97960</id>
+            <id>52912fb4-3738-4f05-8a35-deeec54f8de3</id>
             <name>ORGID</name>
             <title>ORGID</title>
             <columnType>TEXT</columnType>
@@ -79,7 +79,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>581450fb-aa7b-4bf7-b325-2ed78a5c1b33</id>
+            <id>6f8c886f-4ab3-448e-a167-8786823e99d8</id>
             <name>BINDID</name>
             <title>BINDID</title>
             <columnType>TEXT</columnType>
@@ -106,7 +106,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>d4ad28a5-c4c3-4987-b64a-dcbf809f139a</id>
+            <id>0ddfaa33-b3ef-4626-b4ce-847511d5b8ab</id>
             <name>CREATEDATE</name>
             <title>CREATEDATE</title>
             <columnType>DATE</columnType>
@@ -133,7 +133,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>dc32c935-7b70-41c3-b684-17b8583a56b4</id>
+            <id>1fb0e5d9-770f-44bb-a299-1758e94d87cf</id>
             <name>CREATEUSER</name>
             <title>CREATEUSER</title>
             <columnType>TEXT</columnType>
@@ -160,7 +160,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>e7f61a04-6d18-40e3-9d2c-dc91190e48e3</id>
+            <id>f7ad7c23-755b-4135-9da6-a6fc6fff6ab6</id>
             <name>UPDATEDATE</name>
             <title>UPDATEDATE</title>
             <columnType>DATE</columnType>
@@ -187,7 +187,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>09f8b0f2-e01e-4176-8b0c-dbd4b6231e41</id>
+            <id>05d7302c-c917-466d-9709-cab5f25a2634</id>
             <name>UPDATEUSER</name>
             <title>UPDATEUSER</title>
             <columnType>TEXT</columnType>
@@ -214,7 +214,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>1492b098-4533-4806-8836-c7f1326f0ba2</id>
+            <id>accfdeb2-ac52-41c6-8ed1-a764a08a4ff3</id>
             <name>ISEND</name>
             <title>ISEND</title>
             <columnType>NUMBER</columnType>
@@ -241,7 +241,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>d6775ecb-42b4-41c8-abc0-3bd092baabfd</id>
+            <id>42bebd6a-0b6d-4a29-86d5-c8d565d28923</id>
             <name>MA_CON_NO</name>
             <title>MA_CON_NO</title>
             <columnType>TEXT</columnType>
@@ -268,9 +268,9 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>92e636a4-0062-4657-9a42-a4a8158b91ea</id>
-            <name>CON_NO</name>
-            <title>CON_NO</title>
+            <id>6ceb25ef-2378-406b-a68d-69e254233c06</id>
+            <name>OPERATOR</name>
+            <title>OPERATOR</title>
             <columnType>TEXT</columnType>
             <length>36</length>
             <nullable>true</nullable>
@@ -295,7 +295,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>45472af0-6b9b-4656-8d2f-6159581d55fd</id>
+            <id>6510524c-f3f4-4833-9c7a-212945eca627</id>
             <name>CON_AMT</name>
             <title>CON_AMT</title>
             <columnType>NUMBER</columnType>
@@ -322,7 +322,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>7507a688-be4d-48f6-b66f-ae5d27447a9f</id>
+            <id>ad8237d4-6f0d-475a-89c9-c5dfa2790bdb</id>
             <name>CON_NM</name>
             <title>CON_NM</title>
             <columnType>TEXT</columnType>
@@ -349,7 +349,7 @@
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>e23ce39b-e9ca-47ca-aa93-efcb8d4649cb</id>
+            <id>9ca71449-6f9f-4974-aad9-7ddb4ee7de37</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>

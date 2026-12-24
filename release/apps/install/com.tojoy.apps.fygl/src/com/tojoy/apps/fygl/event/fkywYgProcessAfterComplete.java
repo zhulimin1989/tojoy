@@ -9,6 +9,7 @@ import com.actionsoft.bpms.util.DBSql;
 import java.math.BigDecimal;
 
 public class fkywYgProcessAfterComplete extends ExecuteListener {
+
     @Override
     public String getDescription() {
         return "员工付款业务的流程完成（结束）后，补偿触发";

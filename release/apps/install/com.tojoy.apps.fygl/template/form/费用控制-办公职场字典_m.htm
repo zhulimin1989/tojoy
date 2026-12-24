@@ -11,10 +11,22 @@
 var userZoneOffset = 8.0;
 var isSaaSModel = false;
 var isYijingCloud = false;
+var isYijingWechat = false;
+var isYijingYunYiDa = false;
+var isYijingLanxin = false;
+var isYijingWPS2B = false;
+var isYijingWPS2T = false;
+var isYijingDingTalk = false;
+var isYijingFeishu = false;
+var isYijingOfficial = false;
 var isDingDingDaRuntime = false;
 var isAppStoreService = true;
 var isHighSecurity = false;
+var isOpenAI = false;
+var isYijingPortal4 = false;
 var isDingDingAdmin = false;
+var _envContext = 'eyJpc1N1cHBvcnRBSSI6ZmFsc2UsIm5wc1ZhbHVlIjoiZXlKaWFYb2lPaUpVSWl3aWIzSm5Jam9pNWFTcDVMbWQ1WVd4NUxxcjZadUc1WnVpSWl3aWNHeGhkR1p2Y20waU9pSlFZV0ZUSWl3aWRHVnVZVzUwU1dRaU9pSTRPVEV4WlRjek1pMWlOREpoTFRRMU5UWXRPRFV6WmkxaFpETXlOell4WW1OaVpXVWlMQ0owY21GalpVbGtJam9pTlRrMFkySmpabVJpWmpRM05XUTNaalpsTlRVNU9URXdPR05sWTJVNE5XVWlMQ0oxYzJWeVNXUWlPaUpoWkcxcGJpSXNJblZ6WlhKT1lXMWxJam9pNTY2aDU1Q0c1WkdZSWl3aWRtVnlJam9pTmk0MExrZEJMakkySW4wPSIsImlzU2FhU01vZGVsIjpmYWxzZSwiaXNZaWppbmdQb3J0YWw0IjpmYWxzZSwiaXNZaWppbmdXUFMyQiI6ZmFsc2UsImlzWWlqaW5nRGluZ1RhbGsiOmZhbHNlLCJpc0FwcFN0b3JlU2VydmljZSI6dHJ1ZSwiaXNZaWppbmdZdW5ZaURhIjpmYWxzZSwiaXNZaWppbmdXZWNoYXQiOmZhbHNlLCJpc09wZW5BSSI6ZmFsc2UsImlzWWlqaW5nTGFueGluIjpmYWxzZSwiaXNZaWppbmdPZmZpY2lhbCI6ZmFsc2UsImlzSGlnaFNlY3VyaXR5IjpmYWxzZSwiaXNEaW5nRGluZ0FkbWluIjpmYWxzZSwiaXNZaWppbmdDbG91ZCI6ZmFsc2UsImlzRGluZ0RpbmdEYVJ1bnRpbWUiOmZhbHNlLCJpc1lpamluZ1dQUzJUIjpmYWxzZSwiaXNZaWppbmdGZWlzaHUiOmZhbHNlfQ==';
+var npsContentJsonData = {"npsValue":"eyJiaXoiOiJUIiwib3JnIjoi5aSp5Lmd5YWx5Lqr6ZuG5ZuiIiwicGxhdGZvcm0iOiJQYWFTIiwidGVuYW50SWQiOiI4OTExZTczMi1iNDJhLTQ1NTYtODUzZi1hZDMyNzYxYmNiZWUiLCJ0cmFjZUlkIjoiNTk0Y2JjZmRiZjQ3NWQ3ZjZlNTU5OTEwOGNlY2U4NWUiLCJ1c2VySWQiOiJhZG1pbiIsInVzZXJOYW1lIjoi566h55CG5ZGYIiwidmVyIjoiNi40LkdBLjI2In0="};
 </script>
 
 		<!--公共的js和css start-->
@@ -41,7 +53,7 @@ var isDingDingAdmin = false;
 									<col style="width: 31%;">
 									<col style="width: 69%;">
 								</colgroup>
-								<tr><td class='awsui-ux-title'><label id='BGZCNMLabel' for='BGZCNM'>办公职场</label></td><td  class='aws-form-ux-content'>[#BGZCNM]</td></tr><tr><td class='awsui-ux-title'><label id='CLOSEDLabel' for='CLOSED'>是否被注销</label></td><td  class='aws-form-ux-content'>[#CLOSED]</td></tr>
+								<tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='DICTNAMELabel' for='DICTNAME'>字典名称</label></td><td  class='aws-form-ux-content'>[#DICTNAME]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='DICTKEYLabel' for='DICTKEY'>字典标识</label></td><td  class='aws-form-ux-content'>[#DICTKEY]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='DICTCATEGORYLabel' for='DICTCATEGORY'>分类</label></td><td  class='aws-form-ux-content'>[#DICTCATEGORY]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='APPIDLabel' for='APPID'>应用ID</label></td><td  class='aws-form-ux-content'>[#APPID]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='ISCACHELabel' for='ISCACHE'>是否缓存</label></td><td  class='aws-form-ux-content'>[#ISCACHE]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='ISSYSLabel' for='ISSYS'>升级控制</label></td><td  class='aws-form-ux-content'>[#ISSYS]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='ISTREELabel' for='ISTREE'>参数结构</label></td><td  class='aws-form-ux-content'>[#ISTREE]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='MEMOLabel' for='MEMO'>备注说明</label></td><td  class='aws-form-ux-content'>[#MEMO]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='DICTMETALabel' for='DICTMETA'>属性配置</label></td><td  class='aws-form-ux-content'>[#DICTMETA]</td></tr><tr><td class='awsui-ux-title'><label class='aws-form-ux-label' id='COMPONENTSETTINGLabel' for='COMPONENTSETTING'>字段配置</label></td><td  class='aws-form-ux-content'>[#COMPONENTSETTING]</td></tr><tr class = 'tr1'><td colspan='2' class='aws-form-ux-gridbg'>[#Grid1]</td></tr>
 							</table>
 						</td>
 					</tr>

@@ -3,12 +3,16 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>9923fecf-0507-4060-93ee-73375093b81a</id>
+  <!--dataSourceConfig-->
+  <dataSourceConfig>{"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT * FROM BO_TJ_CUST_DA WHERE CLOSED=0 "},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+  <!--targetSourceConfig-->
+  <targetSourceConfig>{}</targetSourceConfig>
   <!--App分类-->
   <categoryName>财务收款</categoryName>
   <!--字典显示的标题-->
   <title>收款业务付款单位字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[SELECT * FROM BO_TJ_CUST_DA WHERE CLOSED=0 AND CUSTPROP='0']]></data>
+  <data><![CDATA[SELECT * FROM BO_TJ_CUST_DA WHERE CLOSED=0 ]]></data>
   <!--每页显示行数-->
   <page>20</page>
   <!--是否换行显示-->
@@ -35,11 +39,12 @@
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <targetName>FKDW</targetName>
     <nameType>文本</nameType>
+    <uiref>{}</uiref>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
     <title>付款单位</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>150</width>
+    <width>482</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
     <filter>true</filter>
     <exact>false</exact>
@@ -52,11 +57,12 @@
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <targetName>FKDW_PK</targetName>
     <nameType>文本</nameType>
+    <uiref>{}</uiref>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
     <title>统一编码</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>100</width>
+    <width>318</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
     <filter>false</filter>
     <exact>false</exact>
@@ -69,6 +75,7 @@
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <targetName>FKDWZH</targetName>
     <nameType>文本</nameType>
+    <uiref>{}</uiref>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
     <title>银行账号</title>
@@ -85,6 +92,7 @@
     <name>KHHNM</name>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <nameType>文本</nameType>
+    <uiref>{}</uiref>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
     <title>开户行名称</title>
@@ -98,5 +106,11 @@
   </field>
   <!--连接数据源-->
   <dataAdapter class="com.actionsoft.bpms.commons.dictionary.core.datasource.local.AWSDBData"/>
+  <query id="650721c9-8d20-45d1-a7d4-a4813f681949" name="按银行账号搜索" share="true" user="luoxiaoqin01">
+    <!--属性\nid,唯一表示\n name，查询方案名称\n  user，方案创建者\n  share，方案是否分享，默认分享 \n  type为BO字段的字段类型\n-->[{"op":"=","field":"CUSTACCTNO","type":"text","value":"0"}]
+  </query>
+  <query id="b1bfdb44-df2c-449d-8118-6cda30b6025e" name="按银行账号搜索" share="true" user="luoxiaoqin01">
+    <!--属性\nid,唯一表示\n name，查询方案名称\n  user，方案创建者\n  share，方案是否分享，默认分享 \n  type为BO字段的字段类型\n-->[{"op":"=","field":"CUSTACCTNO","type":"text","value":"755901658210621"}]
+  </query>
 </dictionary>
 <!--AWS 字典描述UUID-->

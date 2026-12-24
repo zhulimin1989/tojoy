@@ -10,6 +10,7 @@ import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.util.DBSql;
 
 public class dkDataImportAfterEvent extends DataWindowAfterImport {
+
 	@Override
 	public String getDescription() {
 		return "到款数据导入后，更新每条数据的责任财务官和核算会计";

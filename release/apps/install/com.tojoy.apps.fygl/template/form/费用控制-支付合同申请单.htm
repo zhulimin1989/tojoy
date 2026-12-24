@@ -365,6 +365,15 @@ function formOnload(){
   uiRequiredClass("QZSP", true);
   uiRequiredClass("CON_AMT", true);
   var vhtflnm = ui("HTFLFK");
+  
+  var  val=ui("CHANGE_TYPE");
+     if (val == '0') {
+      uiEditable("MA_CON_NO", false);
+      uiRequiredClass("MA_CON_NO", false);
+    } else {
+      uiEditable("MA_CON_NO", true);
+      uiRequiredClass("MA_CON_NO", true);
+    }
   if (vhtflnm.includes("租赁") || vhtflnm.includes("装修") || vhtflnm.includes("物业")) {
     uiVisible("WORKPLACE",true);
     uiVisible("LEASE_ADD",true);

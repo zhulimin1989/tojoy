@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-08-16 09:50:32</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2026-05-08 09:55:53</updateTime>
+    <updateTime>2026-12-24 15:03:35</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrRbdoekjgj01/ZXMK4lBeEjZylUSiZP4/4k96uvSicvMyU6ObEU2xleECGBTeomuO</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -106,16 +106,16 @@
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>35b7e284-ea0b-43c3-86ad-6602d54d5f20</id>
-            <name>ACCOUNT_DEPARTMENT</name>
+            <id>4c472c0b-97e9-4df4-84dc-9df019d95e9f</id>
+            <name>ACCOUNT_DEPARTMENT_PK</name>
             <title>核算部门</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>false</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>237</columnWidth>
-            <componentId>AWSUI.GridDictionary</componentId>
-            <componentSetting>{"barWidth":"70%","clearField":"","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","inputReadonly":true,"suffix":{"color":"","icon":""},"barTitle":"","title":"核算部门","mode":"dialog","relateFieldVal":"","readonly":false,"dictionaryNameInfo":{"appId":"com.awspaas.user.apps.tjapmgt"},"sourceFieldVal":"$[ACCOUNT_DEPARTMENT]","disabled":false,"placeholder":"","dicTitle":"员工冲销核算部门字典","clearable":false,"winPosition":"newWin","multiple":false,"length":"128","label":"关联选择","formModelId":"","separator":",","urlVal":"","clearData":false,"hrefSelVal":"mainForm","isNullable":false,"width":"100%","dataSource":{"type":""},"append":"","dictionryName":"1b94639f-010f-4f38-9c1a-25aecad8bb69.xml"}</componentSetting>
+            <nullable>true</nullable>
+            <defaultValue>@departmentId()</defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.AddressDepartment</componentId>
+            <componentSetting>{"hrefSelect":false,"selectUserRange":false,"defaultValue":"","selectCompanyRange":false,"isLiveSearch":true,"range":"department","title":"核算部门","choiceType":"single","sourceField":"DEPTNAME","layerTo":"","readonly":false,"companyList":"","delimiter":",","deptRange":"all","isAdvMode":true,"disabled":false,"placeholder":"","layerFrom":"","clearable":false,"addressType":"dept","leafType":"dept","length":"128","label":"部门","isDisplayMap":false,"separator":",","targetField":"ACCOUNT_DEPARTMENT","advancedConfig":false,"isNullable":true,"width":"100%","customSource":true,"dataSource":{"type":""}}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -126,7 +126,34 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>35b7e284-ea0b-43c3-86ad-6602d54d5f20</id>
+            <name>ACCOUNT_DEPARTMENT</name>
+            <title>核算部门名称</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>237</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"核算部门名称","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"$[ACCOUNT_DEPARTMENT]","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"128","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":false,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -153,7 +180,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -180,7 +207,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -207,7 +234,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -234,7 +261,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -261,7 +288,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -349,17 +376,17 @@
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>4c472c0b-97e9-4df4-84dc-9df019d95e9f</id>
-            <name>ACCOUNT_DEPARTMENT_PK</name>
-            <title>核算部门PK</title>
+            <id>f308cf35-fa28-497b-b25b-d69c60de745e</id>
+            <name>DEPT_EXPENSE_ATTRIBUTE</name>
+            <title>部门费用属性</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>32</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
+            <columnWidth>60</columnWidth>
             <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"核算部门PK","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"36","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
-            <display>false</display>
+            <componentSetting>{"barWidth":"70%","stateVal":"commonState","hrefSelect":false,"fieldName":"","hidden":false,"defaultValue":"","prefix":{"color":"","icon":""},"prepend":"","pageSize":"100","suffix":{"color":"","icon":""},"barTitle":"","title":"部门费用属性","limitNumber":false,"relateFieldVal":"","search":"0","readonly":false,"sourceFieldVal":"","disabled":false,"placeholder":"","scanCodeAutoSubmit":false,"id":"","uiTypeUrlHttp":"none","clearable":false,"winPosition":"newWin","length":"32","label":"单行","formModelId":"","urlVal":"","barCode":false,"uiTypeUrlOpenObj":"newwindow","hrefSelVal":"mainForm","isNullable":true,"width":"100%","extendType":"text","dataSource":{"type":"NORMAL"},"append":""}</componentSetting>
+            <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -369,7 +396,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>

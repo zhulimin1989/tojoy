@@ -6,7 +6,6 @@ import com.actionsoft.bpms.dw.exec.imp.model.ImportModel;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSException;
-import com.actionsoft.sdk.local.SDK;
 
 import java.math.BigDecimal;
 import java.util.List;

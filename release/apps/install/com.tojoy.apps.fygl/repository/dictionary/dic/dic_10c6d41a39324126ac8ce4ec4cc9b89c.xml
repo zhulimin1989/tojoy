@@ -3,12 +3,14 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>66cd4960-78fa-4476-9d5a-b70b14b57720</id>
+  <!--dataSourceConfig-->
+  <!--targetSourceConfig-->
   <!--App分类-->
   <categoryName>基础数据</categoryName>
   <!--字典显示的标题-->
   <title>审批规则参考法人单位字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRDW_DA]]></data>
+  <data><![CDATA[select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRDW_DA where  @getShangshiByUID(@departmentPathName(),UNIFIED_CD,UNIFIED_CD)]]></data>
   <!--每页显示行数-->
   <page>10</page>
   <!--是否换行显示-->

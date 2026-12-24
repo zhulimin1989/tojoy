@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2023-02-08 21:10:32</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-02-20 17:41:51</updateTime>
+    <updateTime>2026-12-09 11:10:18</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrBwlneFwFWxkzm8csZJ0MJfv27P5c8Igpf2BogU811Lqy38590cV+owqgzCpQk03b</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>分摊结算列表</title>
     <name>VIEW_TJ_FTJS_LIST</name>
     <collection>true</collection>
@@ -15,14 +16,16 @@
     <categoryName>经营核算</categoryName>
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
-    <viewType>COMMON</viewType>
-    <viewSql>select DJBH,DJRQ,JBR,JBRBM,JRFDW,JRFBM,JSJEHJ,JCFDW,JCFBM,FTYWLX,FTYWLX2,FTYWLX1,FTXMM,FTXMM2,FTXMM1,JSJE,JSYJ,JSFJ,MX.ID,MX.BINDID,MX.CREATEDATE,MX.CREATEUSER,MX.UPDATEDATE,M.ISEND from BO_TJ_FTJS_M M,BO_TJ_FTJS_MX MX where M.BINDID=MX.BINDID</viewSql>
+    <viewType>BOVIEW</viewType>
+    <viewSql>select DJBH,DJRQ,JBR,JBRBM,JRFDW,JRFBM,JSJEHJ,JCFDW,JCFBM,JRYWLX1,JRYWLX2,JRYWLX,FTYWLX,FTYWLX2,FTYWLX1,FTXMM,FTXMM2,FTXMM1,JSJE,JSYJ,JSFJ,MX.ID,MX.BINDID,MX.CREATEDATE,MX.CREATEUSER,trunc(M.UPDATEDATE) as UPDATEDATE ,M.ISEND,M.JRYWX,MX.JRYWX AS JCYWX,ENDDATE  from BO_TJ_FTJS_M M,BO_TJ_FTJS_MX MX,wfc_process  p where M.BINDID=MX.BINDID and p.id=M.BINDID and  p.id=MX.BINDID and p.CONTROLSTATE  in('end','active') </viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>599aa741-3ab6-48fd-8818-f0f10632547e</id>
+            <id>4b340090-45b2-4ccf-b754-9ab74ddf207b</id>
             <name>DJBH</name>
             <title>单据编号</title>
             <columnType>TEXT</columnType>
@@ -46,9 +49,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>da43f352-ce96-4f64-9f29-70e6b86a12ef</id>
+            <id>bb6ed4d2-df06-41e9-92c8-1ef8fc14b9ed</id>
             <name>DJRQ</name>
             <title>单据日期</title>
             <columnType>DATE</columnType>
@@ -72,9 +76,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>bc9e0b74-16cd-4623-8df7-92cbc046331c</id>
+            <id>b2806aa9-b39a-494b-9172-3fd2b5d2249a</id>
             <name>JBR</name>
             <title>经办人</title>
             <columnType>TEXT</columnType>
@@ -98,9 +103,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>01e3e6c2-5731-4c99-912c-c465c2add2bd</id>
+            <id>c637ef6a-b717-44f8-8212-0549a0d641a0</id>
             <name>JBRBM</name>
             <title>经办人部门</title>
             <columnType>TEXT</columnType>
@@ -124,9 +130,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6764bd28-3160-4a71-9b9a-01dc65c9c84a</id>
+            <id>1a0c3667-3186-4945-a0b6-12823edbb44e</id>
             <name>JRFDW</name>
             <title>结入方</title>
             <columnType>TEXT</columnType>
@@ -150,9 +157,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>05548e9b-592a-4637-bca3-bdec796d5cc8</id>
+            <id>b5c09918-82b3-4b95-a1d0-35fd39634ad9</id>
             <name>JRFBM</name>
             <title>结入部门</title>
             <columnType>TEXT</columnType>
@@ -176,9 +184,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>31563aaa-a279-4143-8175-d5f0c9818cef</id>
+            <id>962ace7f-a5b3-410b-824c-5096b8531611</id>
             <name>JSJEHJ</name>
             <title>结算金额合计</title>
             <columnType>NUMBER</columnType>
@@ -202,9 +211,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>00782e6b-04d1-409a-8731-3feca50c9f33</id>
+            <id>c20e2a42-bd30-4fcc-b7e8-e9540eb57aba</id>
             <name>JCFDW</name>
             <title>结出方</title>
             <columnType>TEXT</columnType>
@@ -228,9 +238,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>2b037f8c-4b4d-4ef7-8d25-d5eb205722cf</id>
+            <id>a42a62cb-b301-4662-b5ae-39f7e0728e4e</id>
             <name>JCFBM</name>
             <title>结出部门</title>
             <columnType>TEXT</columnType>
@@ -254,9 +265,91 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>350e12ad-b099-4fa6-b43e-f1267062291c</id>
+            <id>ca53065e-774c-4451-8996-d1ecfc1eb889</id>
+            <name>JRYWLX1</name>
+            <title>JRYWLX1</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>374d8d7c-157a-4e59-af02-dc12f345c3f7</id>
+            <name>JRYWLX2</name>
+            <title>JRYWLX2</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>15337886-2ef5-4337-9300-e4b0237d6fe1</id>
+            <name>JRYWLX</name>
+            <title>JRYWLX</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>f1764122-1fc4-4bd8-bc7f-954402999220</id>
             <name>FTYWLX</name>
             <title>业务类型三级</title>
             <columnType>TEXT</columnType>
@@ -280,9 +373,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>b4713f4f-cf57-409f-8b41-adc7de9e8590</id>
+            <id>38ce3280-abe2-4113-abf1-e51c9de6e7e6</id>
             <name>FTYWLX2</name>
             <title>业务类型二级</title>
             <columnType>TEXT</columnType>
@@ -306,9 +400,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>96f079a6-fa6b-4e0c-9df0-ccf80abc22a1</id>
+            <id>2fd5275a-9572-4b0c-87ec-46fc3491d9b5</id>
             <name>FTYWLX1</name>
             <title>业务类型一级</title>
             <columnType>TEXT</columnType>
@@ -332,9 +427,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>f5922440-5deb-4881-b5a9-8264d4de62d3</id>
+            <id>19374792-9141-4d2d-a8ad-fd1bb7b6edce</id>
             <name>FTXMM</name>
             <title>项目名称三级</title>
             <columnType>TEXT</columnType>
@@ -358,9 +454,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>37b8dea1-37f9-43aa-96f1-3ffc4a744c8f</id>
+            <id>a0a59f06-cc75-4576-8de8-d9742d29dc5c</id>
             <name>FTXMM2</name>
             <title>项目名称二级</title>
             <columnType>TEXT</columnType>
@@ -384,9 +481,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>5b6b14ff-8294-419b-9338-97d28189426f</id>
+            <id>b626a5fa-4761-48b9-9396-fd61fd9394f0</id>
             <name>FTXMM1</name>
             <title>项目名称一级</title>
             <columnType>TEXT</columnType>
@@ -410,9 +508,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>59d35537-8781-4f82-a2d6-212288b0dfb2</id>
+            <id>1dfd3266-4a86-4f35-a023-63b9e6703c10</id>
             <name>JSJE</name>
             <title>结算金额</title>
             <columnType>NUMBER</columnType>
@@ -436,9 +535,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>2e53830b-706c-4254-b060-67b7ff51edc0</id>
+            <id>8c2f834b-3658-413f-83a0-0538e09c230d</id>
             <name>JSYJ</name>
             <title>结算依据</title>
             <columnType>TEXT</columnType>
@@ -462,9 +562,10 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>bde5ee59-b87f-413d-a69c-56575ffd20e8</id>
+            <id>6d318db7-8db1-4985-b5ea-3961d6680acf</id>
             <name>JSFJ</name>
             <title>上传附件</title>
             <columnType>TEXT</columnType>
@@ -488,13 +589,41 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>7ca6bbaf-c546-4738-b281-149eb40c3c64</id>
-            <name>ID</name>
-            <title>ID</title>
+            <id>08fd9939-8e39-4566-9bee-b4ded2beb548</id>
+            <name>JRYWX</name>
+            <title>结入方业务线</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>128</length>
+            <nullable>false</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.GridDictionary</componentId>
+            <componentSetting>{"mode":"dialog","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"multiple":false,"sourceAppId":"com.tojoy.apps.fygl","placeholder":"","separator":",","dictionryName":"dic_5ec43f7470294eaf9e79a31a8776d2d5.xml","xmlShowRule":false,"validate":false,"clearData":false}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode>readonly</componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>3559b342-5a5b-4c1f-9938-8db20d82f466</id>
+            <name>JCYWX</name>
+            <title>JCYWX</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -514,37 +643,12 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>8c28f2fc-987d-42cc-b5c8-317a275bfd81</id>
-            <name>BINDID</name>
-            <title>BINDID</title>
-            <columnType>TEXT</columnType>
-            <length>36</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>97a5fe95-228b-4a47-a1c7-f2007ce4c976</id>
-            <name>CREATEDATE</name>
-            <title>CREATEDATE</title>
+            <id>21812684-a28e-453d-aeab-28439bbd0a92</id>
+            <name>ENDDATE</name>
+            <title>ENDDATE</title>
             <columnType>DATE</columnType>
             <length>7</length>
             <nullable>true</nullable>
@@ -566,110 +670,7 @@
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>cb2e0baf-abcd-4edf-b719-dd6e066894a9</id>
-            <name>CREATEUSER</name>
-            <title>CREATEUSER</title>
-            <columnType>TEXT</columnType>
-            <length>36</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>50a6ea4e-216f-41a5-a96c-a8e7b20b08b1</id>
-            <name>UPDATEDATE</name>
-            <title>UPDATEDATE</title>
-            <columnType>DATE</columnType>
-            <length>7</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>200</columnWidth>
-            <componentId>AWSUI.Date</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>bff2befc-9033-4a2d-9775-d2cb307cdfac</id>
-            <name>ISEND</name>
-            <title>ISEND</title>
-            <columnType>NUMBER</columnType>
-            <length>1</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Number</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>492edce8-4791-4302-b39a-f8ef63c4aa31</id>
-            <name>ROWNUM_</name>
-            <title>ROWNUM_</title>
-            <columnType>NUMBER</columnType>
-            <length>39</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Number</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -678,6 +679,7 @@
             <name></name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

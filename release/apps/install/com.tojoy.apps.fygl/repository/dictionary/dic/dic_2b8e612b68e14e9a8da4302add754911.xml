@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--AWS 字典描述文件,适用于6.0以上版本 \n-->
+<dictionary>
+  <id>83dfa68a-e47f-4130-91a2-58de58a453f2</id>
+  <!--dataSourceConfig-->
+  <dataSourceConfig>{"sqlDataSetting":{"label":"本地数据源","type":"local","value":"AWSDBData","sql":"SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM VIEW_TJ_SKGYS_DA where GYSACCTNO='@form(BO_TJ_YC_FKBX_M,SKDWZH)'"},"dataSourceType":"sqlDataSource"}</dataSourceConfig>
+  <!--targetSourceConfig-->
+  <targetSourceConfig>{}</targetSourceConfig>
+  <!--App分类-->
+  <categoryName>财务支付</categoryName>
+  <!--字典显示的标题-->
+  <title>对公付款收款账号</title>
+  <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
+  <data><![CDATA[SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM VIEW_TJ_SKGYS_DA where GYSACCTNO='@form(BO_TJ_YC_FKBX_M,SKDWZH)']]></data>
+  <!--每页显示行数-->
+  <page>10</page>
+  <!--是否换行显示-->
+  <wordWrap>false</wordWrap>
+  <!--插入前保存表单-->
+  <saveForm>false</saveForm>
+  <!--插入前非空校验-->
+  <checkNotNull>true</checkNotNull>
+  <!--插入后非空提示-->
+  <aftersaveAlert>false</aftersaveAlert>
+  <!--数据字典多选时是否显示已选中项-->
+  <showChoose>false</showChoose>
+  <!--字典模型是否受管-->
+  <managed>false</managed>
+  <configParam><![CDATA[{}]]></configParam>
+  <!--管理员-->
+  <administrator>admin</administrator>
+  <!--创建人-->
+  <createUser>admin</createUser>
+  <!--参与显示的字段定义-->
+  <field>
+    <!--字段名称-->
+    <name>GYSNM</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>供应商</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>211</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>GYSACCTNO</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>银行账号</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>176.00091552734375</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>KHHNM</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <nameType>文本</nameType>
+    <uiref>{}</uiref>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>开户行</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>281.0128173828125</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <!--连接数据源-->
+  <dataAdapter class="com.actionsoft.bpms.commons.dictionary.core.datasource.local.AWSDBData"/>
+</dictionary>
+<!--AWS 字典描述UUID-->

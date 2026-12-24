@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2022-09-01 14:54:13</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-03-15 15:39:25</updateTime>
+    <updateTime>2026-01-15 11:03:44</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tYgUGMiJRNTDRxGr3s529WR35t8AT7aUrILYv70JjLkaw9yAb0Y4CFt8Yd7U5MqcVx</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>合同印花税记录视图</title>
     <name>VIEW_TJ_HTYHS</name>
     <collection>false</collection>
@@ -15,7 +16,7 @@
     <categoryName>费用控制</categoryName>
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
-    <viewType>COMMON</viewType>
+    <viewType>BOVIEW</viewType>
     <viewSql>SELECT
 	TMPB.CON_NO,
 	TMPB.CON_AMT,
@@ -30,21 +31,55 @@
 	TMPA.IS_YIJIAO,
 	TMPA.ID,
 	TMPA.BINDID,
-	TMPA.CREATEDATE 
+	TMPA.CREATEDATE,
+     TO_CHAR( TMPB.IS_KAIKOU ) AS IS_KAIKOU,
+      TMPB.CON_CATEGORY,
+      TMPB.CON_NM
 FROM
 	BO_TJ_HTQYF TMPA,
 	VIEW_TJ_HTBGJL TMPB 
 WHERE
 	TMPA.BINDID = TMPB.BINDID 
-	AND TMPB.JS_ST = '1' 
-	AND TMPA.CUSTSUPPROP = '1' 
-	AND TMPA.IS_YIJIAO =0</viewSql>
+	AND TMPB.JS_ST = '1'   
+   and TMPA.HTSHDW='1'
+  and TMPB.CONTROLSTATE='end'
+
+     UNION
+     
+     SELECT
+	NVL( TMPB.CON_NO,TMPB.MA_CON_NO ) AS CON_NO,
+	TMPB.CON_AMT,
+	TMPB.ARCHIVES_FILE,
+	TMPB.CON_PTY,
+	TMPB.SIGN_DT,
+	TMPA.CUST_NM,
+	TMPA.CUST_CODE   AS  PK_CUST ,
+	TMPB.JSJE,
+	TMPB.YHSM,
+	TMPB.YHSL,
+	TMPA.IS_YIJIAO,
+	TMPA.ID,
+	TMPA.BINDID,
+	TMPA.CREATEDATE,
+     TO_CHAR( TMPB.IS_KAIKOU ) AS IS_KAIKOU,
+      TMPB.CON_CATEGORY,
+      TMPB.CON_NM     
+FROM
+	BO_EU_TJHTGLS_QSF TMPA,
+	VIEW_TJ_HTBGJL TMPB 
+WHERE
+	TMPA.BINDID = TMPB.BINDID 
+	AND TMPB.JS_ST = '1'
+  and TMPB.CONTROLSTATE='end'
+  and ( TMPA.CUST_CODE=TMPB.REV_COMP  or  TMPA.CUST_NM=TMPB.REV_COMP)</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>896d21da-579c-4453-af14-057a7cc89fb9</id>
+            <id>54ca1976-abed-4448-aef4-cebe6989e372</id>
             <name>CON_NO</name>
             <title>合同编号</title>
             <columnType>TEXT</columnType>
@@ -68,9 +103,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>dfb5aaca-a443-455b-a027-15025e30520d</id>
+            <id>bba3d2d7-18e7-40a5-87af-694420c70698</id>
             <name>CON_AMT</name>
             <title>合同金额</title>
             <columnType>NUMBER</columnType>
@@ -94,13 +130,14 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>012efdff-0c91-424c-8ed5-dac5f898731e</id>
+            <id>84a5ffa3-7353-404b-a2df-5f6fb2f45718</id>
             <name>ARCHIVES_FILE</name>
             <title>存档文件</title>
             <columnType>TEXT</columnType>
-            <length>100</length>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -120,9 +157,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6c2f22d2-77df-4ed2-973d-6df161a0a2d2</id>
+            <id>a9ee1a7c-fb06-467e-9e69-0f08c1747e69</id>
             <name>CON_PTY</name>
             <title>签约方</title>
             <columnType>TEXT</columnType>
@@ -146,13 +184,14 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>acc9d3fa-8f28-4810-b9ba-7a195c6ac35a</id>
+            <id>2c140b5c-4e50-4093-a1c8-819f43012570</id>
             <name>SIGN_DT</name>
             <title>签订日期</title>
             <columnType>DATE</columnType>
-            <length>0</length>
+            <length>7</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>200</columnWidth>
@@ -172,22 +211,23 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>81c1096d-ba90-4d36-91a0-b80da2aada6f</id>
+            <id>1c22ef82-510e-4ef6-9eca-4706958566e2</id>
             <name>CUST_NM</name>
             <title>客户名称</title>
             <columnType>TEXT</columnType>
             <length>256</length>
-            <nullable>true</nullable>
+            <nullable>false</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
+            <columnWidth>430</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
+            <componentExtendCode>readonly</componentExtendCode>
             <persistenceType>ENTITY</persistenceType>
             <validateType></validateType>
             <validateRule></validateRule>
@@ -198,9 +238,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>eee1bd58-6918-4622-be1c-e63396113dcb</id>
+            <id>7991d2c8-261b-4ab1-80fa-62e38c5c47d7</id>
             <name>PK_CUST</name>
             <title>客户主键</title>
             <columnType>TEXT</columnType>
@@ -210,7 +251,7 @@ WHERE
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -224,9 +265,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>15edfe00-4497-4cd9-94be-4798faf1704f</id>
+            <id>9724c8de-f992-4506-b688-8a5ef7524a10</id>
             <name>JSJE</name>
             <title>计税金额(元)</title>
             <columnType>NUMBER</columnType>
@@ -250,9 +292,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>0f3326e4-2e81-4bfa-9a39-f96e7aede21a</id>
+            <id>a56651c0-88a4-49b6-99a5-501ccd72d79b</id>
             <name>YHSM</name>
             <title>适用印花税税目</title>
             <columnType>TEXT</columnType>
@@ -276,9 +319,10 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>9b35bc40-d33d-4876-8d76-5299e4d27895</id>
+            <id>bd2e233d-f667-40d2-ae47-c2ad1ad29b9f</id>
             <name>YHSL</name>
             <title>税率</title>
             <columnType>TEXT</columnType>
@@ -302,19 +346,20 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>7a511bc5-a668-40b5-92b5-3d34a98a6f47</id>
+            <id>0520fad0-b975-43c3-a918-70f0f7e05a51</id>
             <name>IS_YIJIAO</name>
             <title>是否已交印花税</title>
             <columnType>NUMBER</columnType>
-            <length>38</length>
+            <length>1</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
-            <columnWidth>100</columnWidth>
+            <columnWidth>80</columnWidth>
             <componentId>AWSUI.Number</componentId>
             <componentSetting>{}</componentSetting>
-            <display>true</display>
+            <display>false</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -328,13 +373,14 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>
         </boItem>
         <boItem>
-            <id>3ec5669e-89c0-4d44-ad12-91d625f4764c</id>
-            <name>ID</name>
-            <title>ID</title>
+            <id>358fd160-37e0-4f75-a506-c0ff6fd866f8</id>
+            <name>IS_KAIKOU</name>
+            <title>IS_KAIKOU</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>256</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -354,13 +400,14 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>665ca2b7-9d97-4d9a-a239-b6baff893075</id>
-            <name>BINDID</name>
-            <title>BINDID</title>
+            <id>423245e9-94c2-4d17-8aad-406342a34ee8</id>
+            <name>CON_CATEGORY</name>
+            <title>CON_CATEGORY</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>256</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
@@ -380,43 +427,18 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>b8da44ba-1657-4e37-b4ee-022e472d3412</id>
-            <name>CREATEDATE</name>
-            <title>CREATEDATE</title>
-            <columnType>DATE</columnType>
-            <length>0</length>
-            <nullable>true</nullable>
-            <defaultValue></defaultValue>
-            <columnWidth>200</columnWidth>
-            <componentId>AWSUI.Date</componentId>
-            <componentSetting>{}</componentSetting>
-            <display>true</display>
-            <deleted>false</deleted>
-            <modify>true</modify>
-            <componentExtendCode></componentExtendCode>
-            <persistenceType>ENTITY</persistenceType>
-            <validateType></validateType>
-            <validateRule></validateRule>
-            <validateTip></validateTip>
-            <validateErr>0</validateErr>
-            <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
-            <calcFormula></calcFormula>
-            <propsVal>{}</propsVal>
-        </boItem>
-        <boItem>
-            <id>45441624-5806-4d93-95c9-e069f3ba61bc</id>
-            <name>ROWNUM_</name>
-            <title>ROWNUM_</title>
-            <columnType>NUMBER</columnType>
-            <length>39</length>
+            <id>eff7d53e-95fa-4863-a195-06d14de1cdad</id>
+            <name>CON_NM</name>
+            <title>CON_NM</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Number</componentId>
+            <componentId>AWSUI.Text</componentId>
             <componentSetting>{}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
@@ -432,6 +454,7 @@ WHERE
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -440,6 +463,7 @@ WHERE
             <name></name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

@@ -12,6 +12,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.exception.BPMNError;
 
 public class htsqFormCompleteValidate extends InterruptListener implements InterruptListenerInterface {
+
     @Override
     public String getDescription() {
         return "合同申请单为在经办人提交时，进行流程表单办理前校验";
@@ -37,7 +38,7 @@ public class htsqFormCompleteValidate extends InterruptListener implements Inter
         //付款单位pk
         String dictSql = "select PK_CUST from BO_TJ_HTQYF where bindid='"+strBindId+"' and HTSHDW='1' ";
         List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
-        if  (dictRowMaps != null && dictRowMaps.size() > 0) {
+        if  (dictRowMaps != null && !dictRowMaps.isEmpty()) {
         for (RowMap boData : dictRowMaps) {
         String	PAYMENT_UNIT_PK=boData.getString("PK_CUST");
         String sqljy="select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='"+PAYMENT_UNIT_PK+"' "; 
@@ -57,7 +58,7 @@ public class htsqFormCompleteValidate extends InterruptListener implements Inter
           } 
         List<BO> lsbGlf = ctx.getBOQuery("BO_TJ_HTQYF").list();
         int iGlfCnt = 0;
-        if (lsbGlf.size() > 0) {
+        if (!lsbGlf.isEmpty()) {
             int iZsDwCnt = 0;
             int iZsWbCnt = 0;
             for (BO boGlf : lsbGlf) {
@@ -84,7 +85,7 @@ public class htsqFormCompleteValidate extends InterruptListener implements Inter
 
         List<BO> lsbPlan = ctx.getBOQuery("BO_TJ_FK_PLAN").list();
         String strConCategory = boHtsq.getString("CON_CATEGORY");
-        if (lsbPlan.size() > 0) {
+        if (!lsbPlan.isEmpty()) {
             if ("0".equals(strConCategory)) {
                 BigDecimal bdHtAmt = new BigDecimal(boHtsq.getString("CON_AMT"));
                 BigDecimal bdHtYfAmt = new BigDecimal(boHtsq.getString("OCCURRED_AMT"));

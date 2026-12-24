@@ -11,6 +11,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 
 public class gjcbDataValidateEvent extends DataWindowValidateImport {
+
     public String getDescription() {
         return "公积金成本数据导入校验事件";
     }

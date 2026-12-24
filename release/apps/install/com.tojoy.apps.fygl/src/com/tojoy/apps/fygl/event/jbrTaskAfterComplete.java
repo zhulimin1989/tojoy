@@ -10,6 +10,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
 import com.actionsoft.sdk.local.SDK;
 
 public class jbrTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
+
     @Override
     public String getDescription() {
         return "非合同印花税补充单据号";
@@ -41,7 +42,5 @@ public class jbrTaskAfterComplete extends ExecuteListener implements ExecuteList
     	 boUpdateData.set("YJBH", YJBH);
     	 boUpdateData.setBindId(ctx.getProcessInstance().getId());
          SDK.getBOAPI().updateByBindId("BO_TJ_QTYHSSJL", boUpdateData);
-    	 
-    	
     }
 }

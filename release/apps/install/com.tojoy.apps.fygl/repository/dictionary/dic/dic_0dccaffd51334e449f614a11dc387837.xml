@@ -3,12 +3,14 @@
 <!--AWS 字典描述文件,适用于6.0以上版本 \n-->
 <dictionary>
   <id>09d991fd-310e-4aae-98c1-132aced60699</id>
+  <!--dataSourceConfig-->
+  <!--targetSourceConfig-->
   <!--App分类-->
   <categoryName>费用控制</categoryName>
   <!--字典显示的标题-->
   <title>替换经办人记录数据字典</title>
   <!--要显示的SQL记录 \n   1.where条件支持所有@命令  \n    2.这个SQL应该是一个完整的,经过调试的SQL,除@命令外 \n-->
-  <data><![CDATA[select NVL(MA_CON_NO, CON_NO) AS MA_CON_NO,CON_NO,CON_NM,OPERATOR,RESP_DEPT from BO_TJ_HTSQJL]]></data>
+  <data><![CDATA[select NVL(MA_CON_NO, CON_NO) AS MA_CON_NO,CON_NO,CON_NM,OPERATOR,RESP_DEPT,CON_PTY,bindid,SPDH from VIEW_EU_TJHTGLP_SPD where OPERATOR='$getForm(SQRID)']]></data>
   <!--每页显示行数-->
   <page>10</page>
   <!--是否换行显示-->
@@ -31,15 +33,15 @@
   <!--参与显示的字段定义-->
   <field>
     <!--字段名称-->
-    <name>CON_NO</name>
+    <name>MA_CON_NO</name>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <targetName>CON_NO</targetName>
     <nameType>文本</nameType>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
-    <title>合同编号</title>
+    <title>主合同编号</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
-    <width>120</width>
+    <width>100</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
     <filter>false</filter>
     <exact>true</exact>
@@ -86,6 +88,7 @@
     <!--字段名称-->
     <name>CON_NM</name>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>CON_NM</targetName>
     <nameType>文本</nameType>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
@@ -100,17 +103,51 @@
   </field>
   <field>
     <!--字段名称-->
-    <name>MA_CON_NO</name>
+    <name>CON_NO</name>
     <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
     <nameType>文本</nameType>
     <uicomponent>文本</uicomponent>
     <!--列表显示的标题-->
-    <title>主合同编号</title>
+    <title>子合同编号</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>120</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>true</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>CON_PTY</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>CON_PTY</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>签约方</title>
     <!--列表显示宽度,支持象素单位和百分比宽度-->
     <width>100</width>
     <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
     <filter>false</filter>
-    <exact>true</exact>
+    <exact>false</exact>
+    <hidden>false</hidden>
+    <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
+  </field>
+  <field>
+    <!--字段名称-->
+    <name>SPDH</name>
+    <!--该字段是否用来返回给父级窗口的控件,targetName为控件名-->
+    <targetName>SPDH</targetName>
+    <nameType>文本</nameType>
+    <uicomponent>文本</uicomponent>
+    <!--列表显示的标题-->
+    <title>审批单号</title>
+    <!--列表显示宽度,支持象素单位和百分比宽度-->
+    <width>100</width>
+    <!--是否该字段参与模糊检索,目前只允许为字符类型的字段支持模糊检索-->
+    <filter>false</filter>
+    <exact>false</exact>
     <hidden>false</hidden>
     <!--DW查询条件的searchID，数据字典时，回填策略需要targetName+DWID组合来进行回填-->
   </field>

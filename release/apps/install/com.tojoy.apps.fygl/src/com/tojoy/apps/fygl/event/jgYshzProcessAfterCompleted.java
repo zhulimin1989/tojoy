@@ -12,6 +12,7 @@ import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.sdk.local.SDK;
 
 public class jgYshzProcessAfterCompleted extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "经管预算编报流程完成后，将填报数据整理插入到预算汇总表";
@@ -161,9 +162,7 @@ public class jgYshzProcessAfterCompleted extends ExecuteListener {
 			}
 		} else {
 			ProcessInstance processInst = SDK.getProcessAPI().createProcessInstance(sProcDefId, "admin", "预算汇总数据创建");
-//			TaskInstance taskInst = (TaskInstance) SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
 			SDK.getProcessAPI().setTrash(processInst.getId(), false);
-//			SDK.getTaskAPI().setTrash(taskInst.getId(), false);
 			List<BO> lsJgystb = ctx.getBOQuery("BO_TJ_JG_YSBM").orderBy("LVNO").asc().list();
 			List<BO> lsYssData = new ArrayList<>();
 			for (BO boJbystb : lsJgystb) {

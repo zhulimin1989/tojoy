@@ -11,6 +11,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 
 public class fbtkkSqrTaskcomplete extends ExecuteListener implements ExecuteListenerInterface {
+
 	@Override
 	public String getDescription() {
 		return "申请人提交分贝通扣款申请后，补充更新扣款明细的扣款人员部门信息";

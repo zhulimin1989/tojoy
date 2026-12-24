@@ -6,6 +6,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.util.DBSql;
 
 public class htgsjetzProcessCompleted extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "将审批通过后的调整后金额反映到最新的合同申请记录的合同金额中，控制后续的付款履约";

@@ -8,6 +8,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.util.DBSql;
 
 public class htHjbrProcessCompleted extends ExecuteListener {
+
     @Override
     public String getDescription() {
         return "替换经办人流程完成后，将范围内的申请更新成新的经办人";

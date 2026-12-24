@@ -8,6 +8,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSExpressionException;
 
 public class getAmbRlcbcxgz extends AbstExpression {
+
     public String getDescription() {
         return "根据登录用户返回已经配置的人力成本台账查询条件";
     }
@@ -24,11 +25,10 @@ public class getAmbRlcbcxgz extends AbstExpression {
         super(atContext, expressionValue);
     }
 
-    @Override
     public String execute(String s) throws AWSExpressionException {
-        String strSqUserid = getParameter(s, 1); // 授权用户
+        String strSqUserid = this.getParameter(s, 1);
         String strSqSql = "SELECT CXGZ_FLD1,CXGZ_FLD2,CXGZ_FLD3,CXGZ_FLD4 FROM BO_TJ_AMB_RLCB_CXGZ WHERE SQGZYH='" + strSqUserid + "'";
-        RowMap rmSqgz = DBSql.getMap(strSqSql, new Object[]{});
+        RowMap rmSqgz = DBSql.getMap(strSqSql, new Object[0]);
         String strCxtj = "";
         if (rmSqgz == null) {
             strCxtj = "1=0";
@@ -51,4 +51,5 @@ public class getAmbRlcbcxgz extends AbstExpression {
         }
         return strCxtj;
     }
+
 }

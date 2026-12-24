@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2023-09-04 20:18:28</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2024-06-27 10:14:31</updateTime>
+    <updateTime>2026-02-02 16:31:07</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGraFIaIIfS/9KB851YShSraOn2j1izl1MnpaDj9FZ48t00FRr/jNLDeN44LfQQzJ1y</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -38,14 +38,16 @@
     CON_TYPE_NM，
      PRJ_NM_LVL1，
      PRJ_NM_LVL2，
-     PRJ_NM_LVL3   
+     PRJ_NM_LVL3，
+     YWBH,
+      YWSM，
+     ENDTIME
 FROM
 	VIEW_TJ_HTBGJL 
 WHERE
 	(CON_CATEGORY  like '%0%' 
 	OR CON_CATEGORY = '4' 
-	OR ( IS_PAY = '1' AND ( CON_CATEGORY = '1' OR CON_CATEGORY = '2' ) )  )
-    AND  MA_CON_NO not in (select MA_CON_NO  from  BO_EU_TJHTGLP_SPD  where  MA_CON_NO is NOT NULL and BINDID in (select ID from WFC_PROCESS where  CONTROLSTATE = 'active' or  CONTROLSTATE = 'end' ) )</viewSql>
+	OR CON_CATEGORY = '1' OR CON_CATEGORY = '2'  )</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
@@ -53,7 +55,7 @@ WHERE
     <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>aef478d6-fbed-4c87-8e9c-b8725bf235ea</id>
+            <id>924716c7-b74a-4a71-9730-8dcf6548939c</id>
             <name>SPDH</name>
             <title>SPDH</title>
             <columnType>TEXT</columnType>
@@ -80,7 +82,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>00439b3e-4ea6-4078-bd8e-acee152cb2a0</id>
+            <id>eb20f8a0-aa75-488d-9160-2664a56c94ef</id>
             <name>MA_CON_NO</name>
             <title>合同单号</title>
             <columnType>TEXT</columnType>
@@ -107,7 +109,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>2fbda9c7-ed64-4b7e-a601-898d50608a6c</id>
+            <id>8faa2249-dcec-4a65-b3a3-47647ed97599</id>
             <name>ID</name>
             <title>ID</title>
             <columnType>TEXT</columnType>
@@ -134,7 +136,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>4e9c1eeb-0c80-4326-8dc1-3be8b1403d2a</id>
+            <id>38061a84-9e8b-49e6-abc0-84ec8a4874c7</id>
             <name>ORGID</name>
             <title>ORGID</title>
             <columnType>TEXT</columnType>
@@ -161,7 +163,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>8a9f8abe-2758-4c08-b750-72f96f1e7db1</id>
+            <id>eebc31b4-3f65-4395-a77a-72b739d5ae27</id>
             <name>BINDID</name>
             <title>BINDID</title>
             <columnType>TEXT</columnType>
@@ -188,7 +190,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>61d93821-ffa3-4d79-b270-eb10bde5d3f7</id>
+            <id>985e03a3-8bfb-4ff3-97ae-cb1d56c30c74</id>
             <name>CREATEDATE</name>
             <title>CREATEDATE</title>
             <columnType>DATE</columnType>
@@ -215,7 +217,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>71c87d13-98d9-4ed0-83cf-3f530806a1f1</id>
+            <id>54104013-41f0-4376-ab64-1f326005b87e</id>
             <name>CREATEUSER</name>
             <title>CREATEUSER</title>
             <columnType>TEXT</columnType>
@@ -242,7 +244,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>20710459-e4c1-426e-be08-a138db906da9</id>
+            <id>14656e6b-07d2-44cb-bbe3-6fc257125b1d</id>
             <name>UPDATEDATE</name>
             <title>UPDATEDATE</title>
             <columnType>DATE</columnType>
@@ -269,7 +271,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>84da937b-8716-4097-876f-8780d1d01dc7</id>
+            <id>bbd22029-a55c-44d9-8a91-dbc6228c0f92</id>
             <name>UPDATEUSER</name>
             <title>UPDATEUSER</title>
             <columnType>TEXT</columnType>
@@ -296,7 +298,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>de5885bf-a1ab-4e44-b5fb-4a791a995966</id>
+            <id>31788960-8ad8-4b83-a03e-4e2369c9c618</id>
             <name>ISEND</name>
             <title>ISEND</title>
             <columnType>NUMBER</columnType>
@@ -323,7 +325,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6bb6adaa-3670-4c7b-a239-5f4462243306</id>
+            <id>a93d86d6-6fd4-4d70-a795-22a2324ec85d</id>
             <name>OPERATOR</name>
             <title>OPERATOR</title>
             <columnType>TEXT</columnType>
@@ -350,7 +352,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>9a0e79d5-44ca-4be2-9829-7d625ff6e806</id>
+            <id>682ae8e5-b564-412a-937b-d395b29a3cba</id>
             <name>CON_AMT</name>
             <title>合同金额</title>
             <columnType>NUMBER</columnType>
@@ -377,7 +379,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>d70e83bb-78bc-4c40-a596-c8a47522a0a6</id>
+            <id>39eb85c1-6e1b-499d-b932-f69fe7e782d1</id>
             <name>CON_NM</name>
             <title>合同名称</title>
             <columnType>TEXT</columnType>
@@ -404,7 +406,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>fcba0c0e-367a-4710-aba8-bf19ae98ae3d</id>
+            <id>644ce232-b002-46fe-9005-12fa00adcb76</id>
             <name>CON_PTY</name>
             <title>签约方</title>
             <columnType>TEXT</columnType>
@@ -431,7 +433,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>0c5769c2-d4a9-428a-aa6e-30d4b3b32c8e</id>
+            <id>9fe08e65-ac9f-4ce1-a7d6-48820b5bc633</id>
             <name>ZFKZJE</name>
             <title>ZFKZJE</title>
             <columnType>NUMBER</columnType>
@@ -458,7 +460,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>2bfb6076-ed44-4021-92cf-b016e045550a</id>
+            <id>4fcd9403-0854-4946-bff2-7e714285a4df</id>
             <name>KPKZJE</name>
             <title>KPKZJE</title>
             <columnType>NUMBER</columnType>
@@ -485,7 +487,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>6650785e-b2ee-4cd9-8a76-1df91f3c1a25</id>
+            <id>b3a5814a-5098-4c04-b2c5-237c74a50f87</id>
             <name>ZFPHJ_AMT</name>
             <title>ZFPHJ_AMT</title>
             <columnType>NUMBER</columnType>
@@ -512,7 +514,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>e0d929b2-2191-4421-b2a0-15ebd3fd9892</id>
+            <id>c24882e7-29ad-4fc7-b502-cf0a456ffc93</id>
             <name>CON_TYPE_NM</name>
             <title>CON_TYPE_NM</title>
             <columnType>TEXT</columnType>
@@ -539,7 +541,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>fc4a4327-1aa9-42c9-be54-0c61463547e0</id>
+            <id>1c25c01e-b937-4187-a963-103bfd74dd1a</id>
             <name>PRJ_NM_LVL1</name>
             <title>PRJ_NM_LVL1</title>
             <columnType>TEXT</columnType>
@@ -566,7 +568,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>4b93a440-fde4-4159-a2f6-cd89827844a5</id>
+            <id>2df8a8f5-4a7f-4f10-8eb3-7149a4003561</id>
             <name>PRJ_NM_LVL2</name>
             <title>PRJ_NM_LVL2</title>
             <columnType>TEXT</columnType>
@@ -593,7 +595,7 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>ffaab74e-f802-434a-8236-56c666d8de59</id>
+            <id>f508ea10-18d3-48a0-9859-fa97d9a382a1</id>
             <name>PRJ_NM_LVL3</name>
             <title>PRJ_NM_LVL3</title>
             <columnType>TEXT</columnType>
@@ -620,7 +622,88 @@ WHERE
             <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>b7a4d6db-c4ff-4d66-858e-e0b71e1b6cbf</id>
+            <id>9f3172d1-db47-4c6b-9925-2e980d0cc466</id>
+            <name>YWBH</name>
+            <title>YWBH</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>02c1790d-051f-4762-a14f-9c8104f8aa01</id>
+            <name>YWSM</name>
+            <title>YWSM</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>916eeb8b-cde4-4d87-a178-3afff5f31f72</id>
+            <name>ENDTIME</name>
+            <title>ENDTIME</title>
+            <columnType>DATE</columnType>
+            <length>7</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>200</columnWidth>
+            <componentId>AWSUI.Date</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>1d1a968a-2a12-47a2-bdbf-4c533f4a9f20</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>

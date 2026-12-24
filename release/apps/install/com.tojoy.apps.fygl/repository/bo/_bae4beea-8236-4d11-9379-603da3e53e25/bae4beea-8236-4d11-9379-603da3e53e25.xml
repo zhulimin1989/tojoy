@@ -4,9 +4,10 @@
     <createUser>admin</createUser>
     <createTime>2023-01-12 20:53:13</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2023-01-12 20:54:05</updateTime>
+    <updateTime>2025-09-17 10:49:47</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrgjStOUqzV7cGbiCRiYJTap5kBb7xi30s7r5zSoVtfvQcS5n5uibjvPIvGCuFwWQ1</signature>
     <managed>false</managed>
+    <schemaVersion>1</schemaVersion>
     <title>收款供应商档案</title>
     <name>VIEW_TJ_SKGYS_DA</name>
     <collection>true</collection>
@@ -16,15 +17,17 @@
     <administrator>admin</administrator>
     <entityType>VIEW</entityType>
     <viewType>COMMON</viewType>
-    <viewSql>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD FROM BO_TJ_GYS_DA WHERE CLOSED=0
+    <viewSql>SELECT GYSNM,GYSACCTNO,KHHNM,UNIFIED_CD,null as MEMO  FROM BO_TJ_GYS_DA WHERE CLOSED=0
 UNION
-select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_TJFRDW_DA WHERE CLOSED=0</viewSql>
+select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD,MEMO from BO_TJ_TJFRDW_DA WHERE CLOSED=0</viewSql>
     <securityLevel>0</securityLevel>
     <target>_local</target>
     <itemProps></itemProps>
+    <designVersion>1</designVersion>
+    <upgrade>false</upgrade>
     <boItems>
         <boItem>
-            <id>40bb4e45-8810-46fb-a06f-eff14224e820</id>
+            <id>b9221efe-a799-4953-9f70-9550d3f58f82</id>
             <name>GYSNM</name>
             <title>供应商</title>
             <columnType>TEXT</columnType>
@@ -48,9 +51,10 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>33796bcc-02d5-40d3-b5c7-dec8e28e271e</id>
+            <id>260c0d08-a53b-4692-a189-035cb08965ce</id>
             <name>GYSACCTNO</name>
             <title>银行账号</title>
             <columnType>TEXT</columnType>
@@ -74,9 +78,10 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>4b79aac4-7920-4b2a-9083-fbcc60208fe1</id>
+            <id>8502973c-6744-409d-9b19-091f3e8b2758</id>
             <name>KHHNM</name>
             <title>开户行</title>
             <columnType>TEXT</columnType>
@@ -100,9 +105,10 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>f7a64fa7-afbb-4888-936f-f85a021f59bd</id>
+            <id>ea36f436-ff0f-49ca-9fbf-5c103f9237ca</id>
             <name>UNIFIED_CD</name>
             <title>供应商编码</title>
             <columnType>TEXT</columnType>
@@ -126,9 +132,37 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
         <boItem>
-            <id>430c595c-f99d-417b-894a-fc111fcbde73</id>
+            <id>52be7c12-4058-4174-8e2d-6dbf7be0393a</id>
+            <name>MEMO</name>
+            <title>MEMO</title>
+            <columnType>TEXT</columnType>
+            <length>128</length>
+            <nullable>true</nullable>
+            <defaultValue></defaultValue>
+            <columnWidth>100</columnWidth>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{}</componentSetting>
+            <display>true</display>
+            <deleted>false</deleted>
+            <modify>true</modify>
+            <componentExtendCode></componentExtendCode>
+            <persistenceType>ENTITY</persistenceType>
+            <validateType></validateType>
+            <validateRule></validateRule>
+            <validateTip></validateTip>
+            <validateErr>0</validateErr>
+            <tooltip></tooltip>
+            <copy>false</copy>
+            <displayRule></displayRule>
+            <calcFormula></calcFormula>
+            <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
+        </boItem>
+        <boItem>
+            <id>67e5f294-5079-4bbb-95c9-33f0691fdbb2</id>
             <name>ROWNUM_</name>
             <title>ROWNUM_</title>
             <columnType>NUMBER</columnType>
@@ -152,6 +186,7 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
+            <defaultValueConfig></defaultValueConfig>
         </boItem>
     </boItems>
     <boIndexs>
@@ -160,6 +195,7 @@ select DEPARTMENTNAME AS GYSNM,ACCTNO AS GYSACCTNO,KHHNM,UNIFIED_CD from BO_TJ_T
             <name></name>
             <type>INDEX</type>
             <boItems>BINDID</boItems>
+            <comment></comment>
         </boIndex>
     </boIndexs>
     <boRelations/>

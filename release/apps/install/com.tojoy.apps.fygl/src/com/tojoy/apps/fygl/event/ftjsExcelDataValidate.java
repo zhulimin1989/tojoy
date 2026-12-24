@@ -11,7 +11,6 @@ import java.util.Map;
 
 public class ftjsExcelDataValidate extends DataWindowValidateImport {
 
-
     public String getDescription() {
         return "经营分摊结算导入校验事件";
     }
@@ -27,7 +26,7 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
     @Override
     public BO excute(UserContext userContext, BO bo, String boName, Map<String, String> errorMsg, String type, Map<String, Object> extendParams) {
 
-        if("BO_TJ_FTJS_M".equals(boName)){//表头
+        if ("BO_TJ_FTJS_M".equals(boName)) {//表头
             //表头结入方单位
             String JRFDW = bo.getString("JRFDW");
             String jrfSql = "select COUNT(UNIFIED_CD) AS JRFDWCOUNT from BO_TJ_TJFRDW_DA where CLOSED=0 and  DEPARTMENTNAME='" + JRFDW + "'";
@@ -67,19 +66,12 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
                     }
                     iCnt++;
                 }
-//            String strJzSql = "SELECT COUNT(ID) AS JZCNT FROM ORGUSERMAP WHERE DEPARTMENTID='" + strJzbmid + "' AND USERID='" + strUid + "'";
-//            int iJzCnt = DBSql.getInt(strJzSql, "JZCNT");
-//            if (iJzCnt == 0) {
-//                errorMsg.put("JRFBM", "兼任身份部门不存在！");
-//            }
-
             }
-
 
             //表头结入方业务线
             if (!UtilString.isEmpty(bo.get("JRYWX"))) {
                 String JRYWX = bo.getString("JRYWX");
-                String strChkSql ="select count(ywx) as YWXCOUNT from BO_EU_YWXWH where ywx='"+JRYWX+"'";
+                String strChkSql = "select count(ywx) as YWXCOUNT from BO_EU_YWXWH where ywx='" + JRYWX + "'";
                 int YWXCOUNT = DBSql.getInt(strChkSql, "YWXCOUNT");
                 if (YWXCOUNT == 0) {
                     errorMsg.put("JRYWX", "结入方业务线不存在！");
@@ -89,7 +81,7 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
             //表头结入方业务类型
             if (!UtilString.isEmpty(bo.get("JRYWLX"))) {
                 String JRYWLX = bo.getString("JRYWLX");
-                String ywlxSql = "select COUNT(XL_LV3_PK) AS JRYWLXCOUNT  from BO_TJ_XJLLXM_DA where CLOSED=0 and  SFQY='1' and XL_LV3_NM='" + JRYWLX + "'";
+                String ywlxSql = "SELECT COUNT(XL_LV3_PK) AS JRYWLXCOUNT FROM BO_TJ_XJLLXM_DA where CLOSED=0 and  SFQY='1' and XL_LV3_NM='" + JRYWLX + "'";
                 int JRYWLXCOUNT = DBSql.getInt(ywlxSql, "JRYWLXCOUNT");
                 if (JRYWLXCOUNT == 0) {
                     errorMsg.put("JRYWLX", "结入方业务类型不存在！");
@@ -97,10 +89,10 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
             }
 
             return bo;
-        }else if("BO_TJ_FTJS_MX".equals(boName)){//表体
+        } else if ("BO_TJ_FTJS_MX".equals(boName)) {//表体
             //表体结出方单位
             String JCFDW = bo.getString("JCFDW");
-            String jcfSql = "select COUNT(UNIFIED_CD) AS JCFDWCOUNT from BO_TJ_TJFRDW_DA where CLOSED=0 and  DEPARTMENTNAME='" + JCFDW + "'";
+            String jcfSql = "SELECT COUNT(UNIFIED_CD) AS JCFDWCOUNT FROM BO_TJ_TJFRDW_DA where CLOSED=0 and  DEPARTMENTNAME='" + JCFDW + "'";
             int JCFDWCOUNT = DBSql.getInt(jcfSql, "JCFDWCOUNT");
             if (JCFDWCOUNT == 0) {
                 errorMsg.put("JRFDW", "结出方在法人单位中不存在！");
@@ -109,7 +101,7 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
             //表体结出方业务线
             if (!UtilString.isEmpty(bo.get("JRYWX"))) {
                 String JRYWX = bo.getString("JRYWX");
-                String strChkSql ="select count(ywx) as YWXCOUNT from BO_EU_YWXWH where ywx='"+JRYWX+"'";
+                String strChkSql = "select count(ywx) as YWXCOUNT from BO_EU_YWXWH where ywx='" + JRYWX + "'";
                 int YWXCOUNT = DBSql.getInt(strChkSql, "YWXCOUNT");
                 if (YWXCOUNT == 0) {
                     errorMsg.put("JRYWX", "表体结出方业务线不存在！");
@@ -164,12 +156,8 @@ public class ftjsExcelDataValidate extends DataWindowValidateImport {
                     iCnt++;
                 }
             }
-
-
-
             return bo;
         }
-
         return bo;
     }
 }

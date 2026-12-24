@@ -11,6 +11,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ListenerConst;
 import com.actionsoft.bpms.form.design.model.FormItemModel;
 
 public class jgYstbFormGridFilter extends FormGridFilterListener {
+
 	@Override
 	public String getDescription() {
 		return "设置子经管预算编报表行的样式";
@@ -53,13 +54,11 @@ public class jgYstbFormGridFilter extends FormGridFilterListener {
 
 	@Override
 	public String getCustomeTableHeaderHtml(ProcessExecutionContext arg0, FormItemModel arg1, List<String> arg2) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public String orderByStatement(ProcessExecutionContext arg0) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
