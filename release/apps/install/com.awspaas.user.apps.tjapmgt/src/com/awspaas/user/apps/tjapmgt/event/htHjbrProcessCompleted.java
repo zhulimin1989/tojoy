@@ -30,23 +30,23 @@ public class htHjbrProcessCompleted extends ExecuteListener {
         String strXsqrDep = boHtjbrth.getString("SQRDEPTID");
         String strUserNmSql = "select USERNAME from ORGUSER where USERID='" + strXsqr + "'";
         String strUserNm = DBSql.getString(strUserNmSql);
-       
-            List<BO> lsBoHtthrec = ctx.getBOQuery("BO_EU_BO_EU_THDGBXZB").list();
-            for (BO boData : lsBoHtthrec) {
-                String strConno = boData.getString("MA_CON_NO");
-                String strXjbrSql = "update BO_TJ_HTSQJL set OPERATOR='" + strXsqr + "',RESP_DEPT='" + strXsqrDep
-                        + "' where CON_NO='" + strConno + "' OR MA_CON_NO='" + strConno + "'";
-                DBSql.update(strXjbrSql);
-                String updSql1 = "UPDATE BO_EU_HT_MAIN SET JBR='" + strUserNm + "' ,JBRID='" + strXsqr
-                        + "' WHERE CONTRACTNO = '" + strConno + "'";
-                DBSql.update(updSql1);
-                String updSql2 = "UPDATE BO_EU_HTTZ_MAIN SET JBR='" + strUserNm + "' ,JBRID='" + strXsqr
-                        + "' WHERE CONTRACTNO = '" + strConno + "'";
-                DBSql.update(updSql2);
-                String updSql3 = "UPDATE BO_EU_TJHTGLP_SPD SET OPERATOR='" + strXsqr + "',RESP_DEPT='" + strXsqrDep
-                        + "' WHERE MA_CON_NO='" + strConno + "'";
-                DBSql.update(updSql3);
-            
+
+        List<BO> lsBoHtthrec = ctx.getBOQuery("BO_EU_BO_EU_THDGBXZB").list();
+        for (BO boData : lsBoHtthrec) {
+            String strConno = boData.getString("MA_CON_NO");
+            String strXjbrSql = "update BO_TJ_HTSQJL set OPERATOR='" + strXsqr + "',RESP_DEPT='" + strXsqrDep
+                    + "' where CON_NO='" + strConno + "' OR MA_CON_NO='" + strConno + "'";
+            DBSql.update(strXjbrSql);
+            String updSql1 = "UPDATE BO_EU_HT_MAIN SET JBR='" + strUserNm + "' ,JBRID='" + strXsqr
+                    + "' WHERE CONTRACTNO = '" + strConno + "'";
+            DBSql.update(updSql1);
+            String updSql2 = "UPDATE BO_EU_HTTZ_MAIN SET JBR='" + strUserNm + "' ,JBRID='" + strXsqr
+                    + "' WHERE CONTRACTNO = '" + strConno + "'";
+            DBSql.update(updSql2);
+            String updSql3 = "UPDATE BO_EU_TJHTGLP_SPD SET OPERATOR='" + strXsqr + "',RESP_DEPT='" + strXsqrDep
+                    + "' WHERE MA_CON_NO='" + strConno + "'";
+            DBSql.update(updSql3);
+
         }
     }
 

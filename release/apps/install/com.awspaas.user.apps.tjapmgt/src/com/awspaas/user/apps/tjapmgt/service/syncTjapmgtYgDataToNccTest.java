@@ -10,7 +10,6 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
-
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.servicetask.ServiceDelegate;
@@ -65,15 +64,15 @@ public class syncTjapmgtYgDataToNccTest extends ServiceDelegate {
         joFkbxMData.put("yftype", boFkbxM.get("REIMBURSEMENT_TYPE")); // 应付业务类型
         joFkbxMData.put("banktype", boFkbxM.get("PAYEE_BANK")); // 银行类别名称
         joFkbxMData.put("bankdoc", boFkbxM.get("PAYEE_BANK_SUB")); // 开户行名称
-        joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getSpuserByZtfrgz("+boFkbxM.get("PAYMENT_UNIT")+",ZTGN002,FR02)")); // 出纳审批人
+        joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getSpuserByZtfrgz(" + boFkbxM.get("PAYMENT_UNIT") + ",ZTGN002,FR02)")); // 出纳审批人
         joFkbxMData.put("cnspsj", boFkbxM.get("UPDATEDATE")); // 出纳审批时间
         joFkbxMData.put("wbflag", boFkbxM.get("WBFLAG")); // 是否外币
         joFkbxMData.put("remarks", boFkbxM.get("REMARKS")); // 备注
-        
+
         // 付款信息
         JSONArray jaFks = new JSONArray();
         List<BO> lsBoFksData = ctx.getBOQuery("BO_EU_APMGT_YGPD").list();
-        if (lsBoFksData.size() > 0) {
+        if (!lsBoFksData.isEmpty()) {
             for (BO boFks : lsBoFksData) {
                 JSONObject joFksData = new JSONObject();
                 joFksData.put("xjllxm", boFks.get("BUSINESS_TYPE_PK")); // 业务类型
@@ -87,7 +86,7 @@ public class syncTjapmgtYgDataToNccTest extends ServiceDelegate {
         // 报销冲账
         JSONArray jaBxs = new JSONArray();
         List<BO> lsBoBxsData = ctx.getBOQuery("BO_EU_APMGT_YGRD").list();
-        if (lsBoBxsData.size() > 0) {
+        if (!lsBoBxsData.isEmpty()) {
             for (BO boBxs : lsBoBxsData) {
                 JSONObject joBxsData = new JSONObject();
                 joBxsData.put("zclrmx", boBxs.get("BUSINESS_TYPE_PK")); // 业务类型
@@ -102,11 +101,10 @@ public class syncTjapmgtYgDataToNccTest extends ServiceDelegate {
         // 附件
         JSONArray jaFjs = new JSONArray();
         List<FormFile> lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "ATTACHMENT_NAME");
-        if (lsFF.size() > 0) {
-            for (int m = 0; m < lsFF.size(); m++) {
+        if (!lsFF.isEmpty()) {
+            for (FormFile formFile : lsFF) {
                 JSONObject joFjData = new JSONObject();
-                FormFile iform = lsFF.get(m);
-                DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                DCContext dccFile = SDK.getBOAPI().getFileDCContext(formFile);
                 joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
                 joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
                 jaFjs.add(joFjData);
@@ -129,14 +127,9 @@ public class syncTjapmgtYgDataToNccTest extends ServiceDelegate {
         }
     }
 
-
     /**
-     * NCC单据同步接口
-     *
-     * @param strRequestData
-     * @return
-     * @throws IOException
-     * @author 张志东
+     * @param strRequestData 入参
+     * @return NCC单据同步接口
      */
     private String syncSqdData(String strRequestData) throws IOException {
 //        System.out.println("SyncAbstractServlet入参" + strRequestData);

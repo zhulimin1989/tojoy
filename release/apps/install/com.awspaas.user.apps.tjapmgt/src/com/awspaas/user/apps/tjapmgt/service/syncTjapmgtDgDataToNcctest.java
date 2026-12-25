@@ -59,7 +59,7 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         joFkbxMData.put("htmoney", boFkbxM.get("CONTRACT_AMOUNT")); // 合同金额
         String strJbr = boFkbxM.getString("OPERATOR");
         String strUserSql = "select USERNO,USERNAME from ORGUSER where USERID='" + strJbr + "'";
-        RowMap rmUser = DBSql.getMap(strUserSql, new Object[]{});
+        RowMap rmUser = DBSql.getMap(strUserSql);
         joFkbxMData.put("jbrcode", rmUser.getString("USERNO")); // 经办人工号
         joFkbxMData.put("jbrname", rmUser.getString("USERNAME")); // 经办人姓名
         joFkbxMData.put("fktype", boFkbxM.get("PAYMENT_TYPE")); // 付款业务类型
@@ -102,11 +102,10 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         // 附件
         JSONArray jaFjs = new JSONArray();
         List<FormFile> lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "ATTACHMENT_NAME");
-        if (lsFF.size() > 0) {
-            for (int m = 0; m < lsFF.size(); m++) {
+        if (!lsFF.isEmpty()) {
+            for (FormFile formFile : lsFF) {
                 JSONObject joFjData = new JSONObject();
-                FormFile iform = lsFF.get(m);
-                DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                DCContext dccFile = SDK.getBOAPI().getFileDCContext(formFile);
                 joFjData.put("filename", boFkbxM.get("ATTACHMENT_NAME")); // 附件名称
                 joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
                 jaFjs.add(joFjData);
@@ -116,8 +115,8 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
         // 合同附件
         String strLsHtfjSql = "select ID,CONTRACTNO,HTSMJ,FILES_2 from BO_EU_HT_MAIN where CONTRACTNO='" + boFkbxM.get("CONTRACT_NUMBER")
                 + "' and (HTSMJ is not null or FILES_2 is not null)";
-        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[]{});
-        if (lsLsHtfj.size() > 0) {
+        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql);
+        if (!lsLsHtfj.isEmpty()) {
             for (RowMap rmLsHtfj : lsLsHtfj) {
                 JSONObject joLsHtfj = new JSONObject();
                 if (!UtilString.isEmpty(rmLsHtfj.get("HTSMJ"))) {
@@ -144,7 +143,7 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
 
         String strHtfjSql = "select ID,CON_NO,ARCHIVES_FILE,OTH_FILE from BO_TJ_HTSQJL where (MA_CON_NO='" + boFkbxM.get("CONTRACT_NUMBER")
                 + "' or CON_NO='" + boFkbxM.get("CONTRACT_NUMBER") + "'" + ") and (ARCHIVES_FILE is not null or OTH_FILE is not null)";
-        List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql, new Object[]{});
+        List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql);
         if (!lsHtfj.isEmpty()) {
             for (RowMap rmHtfj : lsHtfj) {
                 JSONObject joHtfj = new JSONObject();
@@ -189,12 +188,8 @@ public class syncTjapmgtDgDataToNcctest extends ServiceDelegate {
     }
 
     /**
-     * NCC单据同步接口
-     *
-     * @param strRequestData
-     * @return
-     * @throws IOException
-     * @author 张志东
+     * @param strRequestData 入参
+     * @return NCC单据同步接口
      */
     private String syncSqdData(String strRequestData) throws IOException {
         OkHttpClient client = new OkHttpClient().newBuilder()
