@@ -13,6 +13,7 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.commons.formfile.model.delegate.FormFile;
 import com.actionsoft.bpms.server.fs.DCContext;
 import com.actionsoft.bpms.util.DBSql;
+import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 import com.actionsoft.sdk.local.api.LogAPI;
 import com.alibaba.fastjson.JSON;
@@ -26,6 +27,7 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import okhttp3.ResponseBody;
 
 public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
 
@@ -43,6 +45,12 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
     public String getVersion() {
         return "1.0";
     }
+
+    private static final OkHttpClient CLIENT = new OkHttpClient.Builder()
+            .connectTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
+            .writeTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
+            .readTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
+            .build();
 
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
@@ -298,23 +306,40 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
      * @return NCC单据同步接口
      */
     private String syncSqdData(String strRequestData) throws IOException {
-        OkHttpClient client = new OkHttpClient().newBuilder()
-                .connectTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-                .writeTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-                .readTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS).build();
-        MediaType mediaType = MediaType.parse("aplication/x-www-form-urlencoded");
+        MediaType mediaType = MediaType.parse("application/x-www-form-urlencoded");
         RequestBody body = RequestBody.create(mediaType, strRequestData);
         Request request = new Request.Builder().url(fyglConst.NCC_FYSQ_SJTB_URL).method("POST", body)
                 .addHeader("Content-Type", "application/x-www-form-urlencoded").build();
-        Response response = client.newCall(request).execute();
-        String jsonData = response.body().string();
-        JSONObject jsoUserData = JSON.parseObject(jsonData);
-        // 返回状态码
-        String code = jsoUserData.getString("success");
-        if (!"0".equals(code)) {
-            LogAPI.getLogger(this.getClass()).error("SyncAbstractServlet调用异常" + jsoUserData.getString("message"));
-            code = jsoUserData.getString("message");
+        Response response = CLIENT.newCall(request).execute();
+        try (ResponseBody responseBody = response.body()) {
+            if (responseBody == null) {
+                String errorMessage = "SyncAbstractServlet调用异常：返回内容为空";
+                LogAPI.getLogger(this.getClass()).error(errorMessage);
+                return errorMessage;
+            }
+            String jsonData = responseBody.string();
+            if (UtilString.isEmpty(jsonData)) {
+                String errorMessage = "SyncAbstractServlet调用异常：返回内容为空";
+                LogAPI.getLogger(this.getClass()).error(errorMessage);
+                return errorMessage;
+            }
+            JSONObject jsoUserData = JSON.parseObject(jsonData);
+            if (jsoUserData == null) {
+                String errorMessage = "SyncAbstractServlet调用异常：返回内容无法解析，" + jsonData;
+                LogAPI.getLogger(this.getClass()).error(errorMessage);
+                return errorMessage;
+            }
+            // 返回状态码
+            String code = jsoUserData.getString("success");
+            if (!"0".equals(code)) {
+                String message = jsoUserData.getString("message");
+                if (UtilString.isEmpty(message)) {
+                    message = jsonData;
+                }
+                LogAPI.getLogger(this.getClass()).error("SyncAbstractServlet调用异常" + message);
+                code = message;
+            }
+            return code;
         }
-        return code;
     }
 }

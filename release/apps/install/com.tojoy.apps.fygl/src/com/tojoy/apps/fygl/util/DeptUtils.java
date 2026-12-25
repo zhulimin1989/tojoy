@@ -41,7 +41,7 @@ public final class DeptUtils {
      * <p>平台部门数据通过 ORGAPI 获取，默认走组织缓存，避免逐级查询数据库。</p>
      *
      * @param accountDepartmentPk BPM 部门ID，即 ORGDEPARTMENT.ID
-     * @return 4A 部门层级列表；入参为空或部门不存在时返回空集合
+     * @return 4A 部门层级列表（只读，可跨行共享）；入参为空或部门不存在时返回空集合
      */
     public static List<TJFourADeptPojo> getFourADeptListByBpmDeptId(String accountDepartmentPk) {
         String deptId = trimToNull(accountDepartmentPk);
@@ -50,10 +50,14 @@ public final class DeptUtils {
         }
         ORGAPI orgAPI = SDK.getORGAPI();
         if (orgAPI == null) {
+            LogAPI.getLogger(DeptUtils.class).warn(
+                    "DeptUtils 无法获取 ORGAPI，BPM部门ID=" + deptId + "，返回空部门层级");
             return Collections.emptyList();
         }
         DepartmentModel current = orgAPI.getDepartmentById(deptId);
         if (current == null) {
+            LogAPI.getLogger(DeptUtils.class).warn(
+                    "DeptUtils 未找到 BPM 部门，ACCOUNT_DEPARTMENT_PK=" + deptId + "，返回空部门层级");
             return Collections.emptyList();
         }
 
@@ -65,6 +69,11 @@ public final class DeptUtils {
             if (!isValidDeptId(currentDeptId) || !visitedDeptIds.add(currentDeptId)) {
                 break;
             }
+            if (trimToNull(current.getExt1()) == null) {
+                LogAPI.getLogger(DeptUtils.class).warn(
+                        "DeptUtils BPM 部门未配置 4A 部门编码(ORGDEPARTMENT.EXT1)，部门ID=" + currentDeptId
+                                + "，部门名称=" + trimToEmpty(current.getName()));
+            }
             // 上一轮查到的 parent 直接作为本轮 current，每个部门只查一次 ORGAPI
             String parentDeptId = trimToNull(current.getParentDepartmentId());
             DepartmentModel parent = null;
@@ -72,6 +81,11 @@ public final class DeptUtils {
                     && !parentDeptId.equals(currentDeptId)
                     && !visitedDeptIds.contains(parentDeptId)) {
                 parent = orgAPI.getDepartmentById(parentDeptId);
+                if (parent == null) {
+                    LogAPI.getLogger(DeptUtils.class).warn(
+                            "DeptUtils 未找到 BPM 上级部门，当前部门ID=" + currentDeptId
+                                    + "，上级部门ID=" + parentDeptId + "，部门层级链提前结束");
+                }
             }
 
             path.add(toFourADeptVo(current, parent));
@@ -81,11 +95,12 @@ public final class DeptUtils {
         }
 
         fillDeptExpenseAttributes(path, pathDeptIds, loadDeptExpenseAttributes(pathDeptIds));
-        return path;
+        return Collections.unmodifiableList(path);
     }
 
     /**
      * 获取部门层级，并在调用方提供的单次请求缓存中按部门ID复用。
+     * 返回的列表为只读列表，同一次同步的多行可安全共享，调用方不要修改列表或其中 VO 的属性。
      * cache 必须是方法内局部变量，不能跨请求或跨线程共享；传 null 时不缓存。
      */
     public static List<TJFourADeptPojo> getFourADeptListByBpmDeptId(String accountDepartmentPk,
@@ -110,11 +125,11 @@ public final class DeptUtils {
     }
 
     /**
-     * 获取当前部门的4A部门ID；当前部门不存在或 EXT1 为空时返回 null。
+     * 获取当前部门的4A部门ID；当前部门不存在或 EXT1 为空时返回 ""，保证输出字段始终存在。
      */
     public static String getCurrentFourADeptId(List<TJFourADeptPojo> path) {
         TJFourADeptPojo current = getCurrentDept(path);
-        return current == null ? null : trimToNull(current.getFourADeptId());
+        return current == null ? "" : trimToEmpty(current.getFourADeptId());
     }
 
     /**
