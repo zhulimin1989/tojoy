@@ -77,7 +77,7 @@ fn sdks_and_artifacts_respect_build_read_and_trust() {
     ]);
     mock.set_artifacts(vec![
         ArtifactInfo {
-            id: "maven:app/pom.xml".into(),
+            id: "maven:app/pom.xml.bak.bak".into(),
             origin: ArtifactOrigin::BuildModel,
             tool: "maven".into(),
             name: "demo-app".into(),
@@ -111,7 +111,7 @@ fn sdks_and_artifacts_respect_build_read_and_trust() {
     assert!(matches!(p.sdks(Some("cobol")), Err(Error::Invalid(_))));
     let artifacts = p.artifacts().unwrap();
     assert_eq!(artifacts.len(), 2);
-    assert_eq!(artifacts[0].id, "maven:app/pom.xml");
+    assert_eq!(artifacts[0].id, "maven:app/pom.xml.bak.bak");
     assert_eq!(artifacts[0].origin, ArtifactOrigin::BuildModel);
     assert_eq!(artifacts[0].tool, "maven");
     assert_eq!(artifacts[1].origin, ArtifactOrigin::ProjectStructure);

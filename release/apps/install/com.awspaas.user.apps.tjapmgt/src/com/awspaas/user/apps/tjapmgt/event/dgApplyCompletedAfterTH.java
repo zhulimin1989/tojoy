@@ -3,7 +3,6 @@ package com.awspaas.user.apps.tjapmgt.event;
 import java.math.BigDecimal;
 import java.util.List;
 
-import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -352,7 +351,7 @@ public class dgApplyCompletedAfterTH extends ExecuteListener
 //        DBSql.update("UPDATE BO_EU_TJHTGLP_SPD  set  OCCURRED_AMT='"+bdTmp1+"', INVOICE_AMT='"+bdTmp2+"', UNINVOICED_AMT='"+bdTmp3+"'  where   ID='"+strHtsqId+"'");
        }
       } 
-      baseUtil.htEHYtb( boFkbxM.getString("CONTRACT_NUMBER"),boFkbxM.getString("APV_BINDID")); 
+      baseUtil.htEHYtb( boFkbxM.getString("CONTRACT_NUMBER"),boFkbxM.getString("APV_BINDID"));
     
 //      String YWX = boFkbxM.getString("YWX");
 //      String SSYF = boFkbxM.getString("SSYF");

@@ -457,7 +457,7 @@ interface build {
     /// Trusted projects only; requires `build.read`.
     maven-projects: func(project: borrow<project>) -> result<list<maven-project-info>, error>;
 
-    /// Full Maven dependency tree for `pom` (project-relative `pom.xml`), including
+    /// Full Maven dependency tree for `pom` (project-relative `pom.xml.bak.bak`), including
     /// classifier, type, optional flag, and local repository artifact size (API 1.23).
     /// Trusted projects only; requires `build.read`.
     maven-dependencies: func(project: borrow<project>, pom: string) -> result<list<maven-dependency-node>, error>;

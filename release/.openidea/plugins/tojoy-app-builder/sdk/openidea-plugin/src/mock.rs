@@ -5376,13 +5376,13 @@ mod project_ui_tests {
     fn maven_read_and_run_capabilities_are_enforced() {
         let mock = MockHost::install().with_capabilities(&["build.read"]);
         mock.set_maven_projects(vec![]);
-        mock.set_maven_dependencies("pom.xml", vec![]);
+        mock.set_maven_dependencies("pom.xml.bak.bak", vec![]);
         let proj = mock.invocation().project().unwrap();
         assert!(proj.maven_projects().unwrap().is_empty());
-        assert!(proj.maven_dependencies("pom.xml").unwrap().is_empty());
+        assert!(proj.maven_dependencies("pom.xml.bak.bak").unwrap().is_empty());
         assert!(matches!(host::reload_maven(), Err(Error::Denied(_))));
         let req = crate::MavenRunRequest {
-            pom: "pom.xml".into(),
+            pom: "pom.xml.bak.bak".into(),
             goals: vec!["test".into()],
             debug: false,
             name: None,

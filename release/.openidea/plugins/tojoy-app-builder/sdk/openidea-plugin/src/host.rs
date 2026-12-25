@@ -2081,7 +2081,7 @@ impl Project {
         imp::build_maven_projects(&self.inner)
     }
 
-    /// Full Maven dependency tree for `pom` (project-relative `pom.xml`), including
+    /// Full Maven dependency tree for `pom` (project-relative `pom.xml.bak.bak`), including
     /// classifier, type, optional flag, and local repository artifact size (API 1.23).
     /// Requires `build.read` and a trusted project.
     pub fn maven_dependencies(&self, pom: &str) -> Result<Vec<MavenDependencyNode>, Error> {

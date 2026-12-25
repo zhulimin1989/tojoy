@@ -15,14 +15,13 @@ import com.alibaba.fastjson.JSONObject;
 import com.awspaas.user.apps.tjapmgt.util.DeptUtils;
 import com.awspaas.user.apps.tjapmgt.util.tjapmgtConst;
 import com.awspaas.user.apps.tjapmgt.vo.TJFourADeptVo;
-import net.sf.json.JSONArray;
-import okhttp3.*;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import net.sf.json.JSONArray;
+import okhttp3.*;
 
 public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
 
