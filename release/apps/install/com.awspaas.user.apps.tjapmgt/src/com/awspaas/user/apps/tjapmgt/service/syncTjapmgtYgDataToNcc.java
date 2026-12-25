@@ -122,7 +122,12 @@ public class syncTjapmgtYgDataToNcc extends ServiceDelegate {
                 // 核算部门及上级部门4A层级（同一单据内按部门ID缓存）
                 List<TJFourADeptVo> fourADeptList = DeptUtils.getFourADeptListByBpmDeptId(accountDepartmentPk, fourADeptCache);
                 // 核算部门ID(4A系统，取ORGDEPARTMENT.EXT1)
-                joBxsData.put("dept", DeptUtils.getCurrentFourADeptId(fourADeptList));
+                String dept = DeptUtils.getCurrentFourADeptId(fourADeptList);
+                if (dept.isEmpty() && accountDepartmentPk != null && !accountDepartmentPk.isEmpty()) {
+                    // 兼容老单据：旧部门编码（带下划线）在ORGDEPARTMENT中查不到时，沿用原ACCOUNT_DEPARTMENT_PK
+                    dept = accountDepartmentPk;
+                }
+                joBxsData.put("dept", dept);
                 joBxsData.put("fourADeptList", fourADeptList);
                 // 部门费用属性（当前部门没有值时取最近上级的值，直到根部门）
                 joBxsData.put("dept_expense_attribute", DeptUtils.getCurrentDeptExpenseAttribute(fourADeptList));
