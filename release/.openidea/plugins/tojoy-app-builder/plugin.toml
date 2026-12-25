@@ -1,0 +1,25 @@
+id = "tojoy.app-builder"
+name = "AWS App Builder"
+version = "0.4.0"
+description = "Build each AWS app module into its own jar. Modules are discovered automatically from apps/install and built from Rust with the project's configured module JDK via the platform launcher; no project script is needed."
+authors = ["tojoy"]
+categories = ["tools"]
+engines.openidea = "^1.3"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = [
+    "project.read",
+    "project.write",
+    "process:cmd",
+    "process:sh",
+]
+
+[[contributes.commands]]
+id = "build-artifacts"
+title = "Build Artifacts"
+category = "AWS App Builder"
+
+[[contributes.menus]]
+menu = "tools"
+command = "build-artifacts"

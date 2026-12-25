@@ -1,0 +1,14 @@
+D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\deps\serde-1e46290053e54671.d: C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\build\serde-96e8cd3eba35029e\out/private.rs
+
+D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\deps\libserde-1e46290053e54671.rlib: C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\build\serde-96e8cd3eba35029e\out/private.rs
+
+D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\deps\libserde-1e46290053e54671.rmeta: C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\build\serde-96e8cd3eba35029e\out/private.rs
+
+C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs:
+C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs:
+C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs:
+C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs:
+C:\Users\Joe\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs:
+D:\tojoy\release\.openidea\plugins\tojoy-app-builder\target\wasm32-wasip2\release\build\serde-96e8cd3eba35029e\out/private.rs:
+
+# env-dep:OUT_DIR=D:\\tojoy\\release\\.openidea\\plugins\\tojoy-app-builder\\target\\wasm32-wasip2\\release\\build\\serde-96e8cd3eba35029e\\out
