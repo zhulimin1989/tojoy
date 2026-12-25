@@ -170,10 +170,9 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
         JSONArray jaFjs = new JSONArray();
         List<FormFile> lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "ATTACHMENT_NAME");
         if (!lsFF.isEmpty()) {
-            for (int m = 0; m < lsFF.size(); m++) {
+            for (FormFile formFile : lsFF) {
                 JSONObject joFjData = new JSONObject();
-                FormFile iform = lsFF.get(m);
-                DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                DCContext dccFile = SDK.getBOAPI().getFileDCContext(formFile);
                 // 附件名称
                 joFjData.put("filename", "单据_" + dccFile.getFileName());
                 joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
@@ -191,10 +190,9 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                     // 附件url
                     List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "ORIG_FILE");
                     if (!lsLsHtFiles.isEmpty()) {
-                        for (int m = 0; m < lsLsHtFiles.size(); m++) {
+                        for (FormFile lsLsHtFile : lsLsHtFiles) {
                             JSONObject joFjData = new JSONObject();
-                            FormFile iform = lsLsHtFiles.get(m);
-                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(lsLsHtFile);
                             // 附件名称
                             joFjData.put("filename", dccFile.getFileName());
                             joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
@@ -206,10 +204,9 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                     // 附件url
                     List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "OTH_FILE");
                     if (!lsLsHtFiles.isEmpty()) {
-                        for (int m = 0; m < lsLsHtFiles.size(); m++) {
+                        for (FormFile lsLsHtFile : lsLsHtFiles) {
                             JSONObject joFjData = new JSONObject();
-                            FormFile iform = lsLsHtFiles.get(m);
-                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(lsLsHtFile);
                             // 附件名称
                             joFjData.put("filename", dccFile.getFileName());
                             joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
@@ -217,71 +214,59 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                         }
                     }
                 }
-                lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "QZSPFJ");
-                if (!lsFF.isEmpty()) {
-                    for (int m = 0; m < lsFF.size(); m++) {
-                        JSONObject joFjData = new JSONObject();
-                        FormFile iform = lsFF.get(m);
-                        DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
-                        // 附件名称
-                        joFjData.put("filename", dccFile.getFileName());
-                        joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
-                        jaFjs.add(joFjData);
+                if (!UtilString.isEmpty(rmLsHtfj.get("ARCHIVES_FILE"))) {
+                    // 附件url
+                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "ARCHIVES_FILE");
+                    if (!lsLsHtFiles.isEmpty()) {
+                        for (FormFile lsLsHtFile : lsLsHtFiles) {
+                            JSONObject joFjData = new JSONObject();
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(lsLsHtFile);
+                            // 附件名称
+                            joFjData.put("filename", dccFile.getFileName());
+                            joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                            jaFjs.add(joFjData);
+                        }
                     }
                 }
-                lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "FP");
-                if (!lsFF.isEmpty()) {
-                    for (int m = 0; m < lsFF.size(); m++) {
-                        JSONObject joFjData = new JSONObject();
-                        FormFile iform = lsFF.get(m);
-                        DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
-                        joFjData.put("filename", dccFile.getFileName()); // 附件名称
-                        joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
-                        jaFjs.add(joFjData);
-                    }
-                }
-                lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "ARCHIVES_FILE");
-                if (!lsFF.isEmpty()) {
-                    for (int m = 0; m < lsFF.size(); m++) {
-                        JSONObject joFjData = new JSONObject();
-                        FormFile iform = lsFF.get(m);
-                        DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
-                        // 附件名称
-                        joFjData.put("filename", dccFile.getFileName());
-                        joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
-                        jaFjs.add(joFjData);
+                if (!UtilString.isEmpty(rmLsHtfj.get("QZSPFJ"))) {
+                    // 附件url
+                    List<FormFile> lsLsHtFiles = SDK.getBOAPI().getFiles(rmLsHtfj.getString("ID"), "QZSPFJ");
+                    if (!lsLsHtFiles.isEmpty()) {
+                        for (FormFile lsLsHtFile : lsLsHtFiles) {
+                            JSONObject joFjData = new JSONObject();
+                            DCContext dccFile = SDK.getBOAPI().getFileDCContext(lsLsHtFile);
+                            // 附件名称
+                            joFjData.put("filename", dccFile.getFileName());
+                            joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                            jaFjs.add(joFjData);
+                        }
                     }
                 }
             }
         }
 
-        String strHtfjSql = "select ID,CON_NO,ARCHIVES_FILE,OTH_FILE from BO_TJ_HTSQJL where (MA_CON_NO='" + boFkbxM.get("CONTRACT_NUMBER")
-                + "' or CON_NO='" + boFkbxM.get("CONTRACT_NUMBER") + "'" + ") and (ARCHIVES_FILE is not null or OTH_FILE is not null)";
-        List<RowMap> lsHtfj = DBSql.getMaps(strHtfjSql);
-        if (!lsHtfj.isEmpty()) {
-            for (RowMap rmHtfj : lsHtfj) {
-                JSONObject joHtfj = new JSONObject();
-                if (!UtilString.isEmpty(rmHtfj.get("ARCHIVES_FILE"))) {
-                    // 附件名称
-                    joHtfj.put("filename", rmHtfj.get("ARCHIVES_FILE"));
-                    // 附件url
-                    List<FormFile> lsHtFiles = SDK.getBOAPI().getFiles(rmHtfj.getString("ID"), "ARCHIVES_FILE");
-                    FormFile ffHtFile = lsHtFiles.get(0);
-                    DCContext dccHtFile = SDK.getBOAPI().getFileDCContext(ffHtFile);
-                    joHtfj.put("fileurl", dccHtFile.getDownloadURL().substring(1));
-                    jaFjs.add(joHtfj);
-                }
-                joHtfj = new JSONObject();
-                if (!UtilString.isEmpty(rmHtfj.get("OTH_FILE"))) {
-                    // 附件名称
-                    joHtfj.put("filename", rmHtfj.get("OTH_FILE"));
-                    // 附件url
-                    List<FormFile> lsHtFiles = SDK.getBOAPI().getFiles(rmHtfj.getString("ID"), "OTH_FILE");
-                    FormFile ffHtFile = lsHtFiles.get(0);
-                    DCContext dccHtFile = SDK.getBOAPI().getFileDCContext(ffHtFile);
-                    joHtfj.put("fileurl", dccHtFile.getDownloadURL().substring(1));
-                    jaFjs.add(joHtfj);
-                }
+        // 主表附件只在循环外读取一次，避免按合同记录重复推送
+        lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "QZSPFJ");
+        if (!lsFF.isEmpty()) {
+            for (int m = 0; m < lsFF.size(); m++) {
+                JSONObject joFjData = new JSONObject();
+                FormFile iform = lsFF.get(m);
+                DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                // 附件名称
+                joFjData.put("filename", dccFile.getFileName());
+                joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                jaFjs.add(joFjData);
+            }
+        }
+        lsFF = SDK.getBOAPI().getFiles(boFkbxM.getId(), "FP");
+        if (!lsFF.isEmpty()) {
+            for (int m = 0; m < lsFF.size(); m++) {
+                JSONObject joFjData = new JSONObject();
+                FormFile iform = lsFF.get(m);
+                DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
+                joFjData.put("filename", dccFile.getFileName()); // 附件名称
+                joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+                jaFjs.add(joFjData);
             }
         }
 
@@ -316,19 +301,19 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
         Response response = CLIENT.newCall(request).execute();
         try (ResponseBody responseBody = response.body()) {
             if (responseBody == null) {
-                String errorMessage = "SyncDgDataToNcc调用异常：返回内容为空";
+                String errorMessage = "SyncDgDataToNcc3.0调用异常：返回内容为空";
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
             String jsonData = responseBody.string();
             if (UtilString.isEmpty(jsonData)) {
-                String errorMessage = "SyncDgDataToNcc调用异常：返回内容为空";
+                String errorMessage = "SyncDgDataToNcc3.0调用异常：返回内容为空";
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
             JSONObject jsoUserData = JSON.parseObject(jsonData);
             if (jsoUserData == null) {
-                String errorMessage = "SyncDgDataToNcc调用异常：返回内容无法解析，" + jsonData;
+                String errorMessage = "SyncDgDataToNcc3.0调用异常：返回内容无法解析，" + jsonData;
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
@@ -339,7 +324,7 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                 if (UtilString.isEmpty(message)) {
                     message = jsonData;
                 }
-                LogAPI.getLogger(this.getClass()).error("SyncDgDataToNcc调用异常" + message);
+                LogAPI.getLogger(this.getClass()).error("SyncDgDataToNcc3.0调用异常" + message);
                 code = message;
             }
             return code;

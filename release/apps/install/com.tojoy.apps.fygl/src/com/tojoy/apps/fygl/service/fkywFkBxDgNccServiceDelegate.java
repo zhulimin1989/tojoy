@@ -58,33 +58,54 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
         BO boFkbxM = ctx.getBO("BO_TJ_YC_FKBX_M");
         // 应付组织（组织机构码）
         joFkbxMData.put("zfdw", boFkbxM.get("FKDW_PK"));
-        joFkbxMData.put("sfzh", ""); // 员工身份证号
-        joFkbxMData.put("psncode", ""); // 员工编码
-        joFkbxMData.put("psnname", ""); // 员工姓名
-        joFkbxMData.put("psn_acc", ""); // 员工银行账号
-        joFkbxMData.put("supplier", boFkbxM.get("SKDW_PK")); // 供应商（纳税人识别号）
-        joFkbxMData.put("sup_acc", boFkbxM.get("SKDWZH")); // 供应商银行账号
-        joFkbxMData.put("djrq", boFkbxM.get("CREATEDATE")); // BPM单据日期
-        joFkbxMData.put("djbh", boFkbxM.get("DJBH")); // BPM单据编号
-        joFkbxMData.put("jsfs", boFkbxM.get("JSFS")); // 结算方式 （名称）
-        joFkbxMData.put("dept", boFkbxM.get("HSBM_PK")); // 核算部门 （编码）
-        joFkbxMData.put("sy", boFkbxM.get("FKSY")); // 事由
-        joFkbxMData.put("htcode", boFkbxM.get("HTDH")); // 合同编号
-        joFkbxMData.put("htmoney", boFkbxM.get("HTJE")); // 合同金额
+        // 员工身份证号
+        joFkbxMData.put("sfzh", "");
+        // 员工编码
+        joFkbxMData.put("psncode", "");
+        // 员工姓名
+        joFkbxMData.put("psnname", "");
+        // 员工银行账号
+        joFkbxMData.put("psn_acc", "");
+        // 供应商（纳税人识别号）
+        joFkbxMData.put("supplier", boFkbxM.get("SKDW_PK"));
+        // 供应商银行账号
+        joFkbxMData.put("sup_acc", boFkbxM.get("SKDWZH"));
+        // BPM单据日期
+        joFkbxMData.put("djrq", boFkbxM.get("CREATEDATE"));
+        // BPM单据编号
+        joFkbxMData.put("djbh", boFkbxM.get("DJBH"));
+        // 结算方式 （名称）
+        joFkbxMData.put("jsfs", boFkbxM.get("JSFS"));
+        // 核算部门 （编码）
+        joFkbxMData.put("dept", boFkbxM.get("HSBM_PK"));
+        // 事由
+        joFkbxMData.put("sy", boFkbxM.get("FKSY"));
+        // 合同编号
+        joFkbxMData.put("htcode", boFkbxM.get("HTDH"));
+        // 合同金额
+        joFkbxMData.put("htmoney", boFkbxM.get("HTJE"));
         String strJbr = boFkbxM.getString("JBR");
         String strUserSql = "select USERNO,USERNAME from ORGUSER where USERID='" + strJbr + "'";
         RowMap rmUser = DBSql.getMap(strUserSql);
-        joFkbxMData.put("jbrcode", rmUser.getString("USERNO")); // 经办人工号
-        joFkbxMData.put("jbrname", rmUser.getString("USERNAME")); // 经办人姓名
-        joFkbxMData.put("fktype", boFkbxM.get("FKTYPE")); // 付款业务类型
-        joFkbxMData.put("yftype", boFkbxM.get("YFTYPE")); // 应付业务类型
+        // 经办人工号
+        joFkbxMData.put("jbrcode", rmUser.getString("USERNO"));
+        // 经办人姓名
+        joFkbxMData.put("jbrname", rmUser.getString("USERNAME"));
+        // 付款业务类型
+        joFkbxMData.put("fktype", boFkbxM.get("FKTYPE"));
+        // 应付业务类型
+        joFkbxMData.put("yftype", boFkbxM.get("YFTYPE"));
         joFkbxMData.put("cnspr", SDK.getRuleAPI().executeAtScript("@getReviewerByFrdw(5," + boFkbxM.get("FKDW_PK") + ")")); // 出纳审批人
-        joFkbxMData.put("cnspsj", boFkbxM.get("UPDATEDATE")); // 出纳审批时间
-        joFkbxMData.put("fkyhzh", boFkbxM.get("FKDWZH")); // 付款账户
-        joFkbxMData.put("ywx", boFkbxM.get("YWX")); // 业务线
-        joFkbxMData.put("jbrbm", boFkbxM.get("JBRBM")); // 经办人部门全路径
+        // 出纳审批时间
+        joFkbxMData.put("cnspsj", boFkbxM.get("UPDATEDATE"));
+        // 付款账户
+        joFkbxMData.put("fkyhzh", boFkbxM.get("FKDWZH"));
+        // 业务线
+        joFkbxMData.put("ywx", boFkbxM.get("YWX"));
+        // 经办人部门全路径
+        joFkbxMData.put("jbrbm", boFkbxM.get("JBRBM"));
 
-        String fkjt = DBSql.getString(" SELECT  DEPARTMENTNAME  from   ORGDEPARTMENT  where  ID=( SELECT  SSJT  from   BO_EU_YWXWH  where  YWX='" + boFkbxM.get("YWX") + "')");
+        String fkjt = DBSql.getString(" SELECT DEPARTMENTNAME from ORGDEPARTMENT where ID=( SELECT  SSJT  from   BO_EU_YWXWH  where  YWX='" + boFkbxM.get("YWX") + "')");
         // 付款集团
         joFkbxMData.put("fkjt", fkjt);
         // 核算部门
@@ -194,8 +215,10 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
                         }
                     }
                 } else {
-                    joBxsData.put("money", boBxs.get("BXMXJE")); // 金额
-                    joBxsData.put("billbid", boBxs.getId()); // BPM子表主键
+                    // 金额
+                    joBxsData.put("money", boBxs.get("BXMXJE"));
+                    // 主键
+                    joBxsData.put("billbid", boBxs.getId());
                     jaBxs.add(joBxsData);
                 }
             }
@@ -273,7 +296,8 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
         if (!lsHtfj.isEmpty()) {
             for (RowMap rmHtfj : lsHtfj) {
                 JSONObject joHtfj = new JSONObject();
-                joHtfj.put("filename", rmHtfj.get("ARCHIVES_FILE")); // 附件名称
+                // 附件名称
+                joHtfj.put("filename", rmHtfj.get("ARCHIVES_FILE"));
                 // 附件url
                 List<FormFile> lsHtFiles = SDK.getBOAPI().getFiles(rmHtfj.getString("ID"), "ARCHIVES_FILE");
                 FormFile ffHtFile = lsHtFiles.get(0);
@@ -313,19 +337,19 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
         Response response = CLIENT.newCall(request).execute();
         try (ResponseBody responseBody = response.body()) {
             if (responseBody == null) {
-                String errorMessage = "SyncAbstractServlet调用异常：返回内容为空";
+                String errorMessage = "SyncDgDataToNcc1.0调用异常：返回内容为空";
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
             String jsonData = responseBody.string();
             if (UtilString.isEmpty(jsonData)) {
-                String errorMessage = "SyncAbstractServlet调用异常：返回内容为空";
+                String errorMessage = "SyncDgDataToNcc1.0调用异常：返回内容为空";
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
             JSONObject jsoUserData = JSON.parseObject(jsonData);
             if (jsoUserData == null) {
-                String errorMessage = "SyncAbstractServlet调用异常：返回内容无法解析，" + jsonData;
+                String errorMessage = "SyncDgDataToNcc1.0调用异常：返回内容无法解析，" + jsonData;
                 LogAPI.getLogger(this.getClass()).error(errorMessage);
                 return errorMessage;
             }
@@ -336,7 +360,7 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
                 if (UtilString.isEmpty(message)) {
                     message = jsonData;
                 }
-                LogAPI.getLogger(this.getClass()).error("SyncAbstractServlet调用异常" + message);
+                LogAPI.getLogger(this.getClass()).error("SyncDgDataToNcc1.0调用异常" + message);
                 code = message;
             }
             return code;
