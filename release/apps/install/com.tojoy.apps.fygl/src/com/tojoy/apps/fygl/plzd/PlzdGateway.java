@@ -3,23 +3,13 @@ package com.tojoy.apps.fygl.plzd;
 import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
-import com.actionsoft.bpms.commons.database.RowMap;
+import com.tojoy.apps.fygl.util.SqlQuery;
 
 /**
  * 批量制单与费用台账同步所需的平台能力抽象。
  * 生产实现为 {@link SdkPlzdGateway}，测试时可替换为基于 JDBC/内存的实现。
  */
-public interface PlzdGateway {
-
-	/** 查询多行，支持 ? 占位符 */
-	List<RowMap> queryMaps(String sql, Object... params);
-
-	/** 查询单行（取首行），无数据返回 null */
-	RowMap queryMap(String sql, Object... params);
-
-	/** 查询单值（首行首列），无数据返回 null */
-	String queryString(String sql, Object... params);
-
+public interface PlzdGateway extends SqlQuery {
 	/** 执行增删改，支持 ? 占位符 */
 	int update(String sql, Object... params);
 

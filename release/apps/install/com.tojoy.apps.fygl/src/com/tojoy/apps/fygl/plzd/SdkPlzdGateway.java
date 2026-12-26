@@ -14,17 +14,24 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.ORGAPI;
+import com.tojoy.apps.fygl.util.OrgApiProvider;
 import com.tojoy.apps.fygl.util.fyglUtil;
 
 /**
  * {@link PlzdGateway} 的 AWS PaaS 实现，封装 DBSql / SDK 调用。
  */
-public class SdkPlzdGateway implements PlzdGateway {
+public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 
 	/** 列表创建 BO 时每批行数，避免单批过大 */
 	private static final int BO_CREATE_CHUNK_SIZE = 200;
 	/** 批量归档每批 BINDID 数，避免 Oracle IN 超过 1000 项及单语句过大 */
 	private static final int ARCHIVE_CHUNK_SIZE = 500;
+
+	@Override
+	public ORGAPI getOrgAPI() {
+		return SDK.getORGAPI();
+	}
 
 	/** 流程句柄：流程实例 + 首环节任务 */
 	private static final class ProcessHandle {

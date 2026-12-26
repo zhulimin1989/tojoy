@@ -36,6 +36,14 @@ public class fkywController {
 		return s == null || s.trim().isEmpty();
 	}
 
+	private static String errorMessage(Throwable ex) {
+		if (ex == null) {
+			return "";
+		}
+		String msg = ex.getMessage();
+		return msg == null ? "" : msg.replaceAll("\\s*\\(errorCode='[^']*'\\)\\s*$", "");
+	}
+
 	private static String deptPath(UserContext uc) {
 		try {
 			return uc.getDepartmentModel().getPathNameI18NOfCache();
@@ -53,7 +61,7 @@ public class fkywController {
 		try {
 			new ZftzService(gateway()).reshFytzh();
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -68,7 +76,7 @@ public class fkywController {
 			new ZftzService(gateway()).reshTzh();
 			ro.setData("同步成功！");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -82,7 +90,7 @@ public class fkywController {
 		try {
 			ro.setData(new ZftzService(gateway()).isDgYgwl(djBindId));
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -102,7 +110,7 @@ public class fkywController {
 			ro.ok("历史借款的冲销单据发起成功");
 			ro.setData(jsaUrl);
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -118,7 +126,7 @@ public class fkywController {
 			ro.ok(msg);
 			ro.setData("");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -134,7 +142,7 @@ public class fkywController {
 			ro.ok(msg);
 			ro.setData("");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -150,7 +158,7 @@ public class fkywController {
 			ro.ok(msg);
 			ro.setData("");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -163,10 +171,10 @@ public class fkywController {
 		ResponseObject ro = ResponseObject.newOkResponse();
 		try {
 			String msg = new GzjtFlow(gateway()).run(uc.getUID(), blank(dept) ? deptPath(uc) : dept, uc);
-			ro.put("res", msg);
+			ro.ok(msg);
 			ro.setData("");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}
@@ -184,7 +192,7 @@ public class fkywController {
 			ro.ok(msg);
 			ro.setData("");
 		} catch (Exception ex) {
-			ro.err(ex);
+			ro.err(errorMessage(ex));
 		}
 		return ro.toString();
 	}

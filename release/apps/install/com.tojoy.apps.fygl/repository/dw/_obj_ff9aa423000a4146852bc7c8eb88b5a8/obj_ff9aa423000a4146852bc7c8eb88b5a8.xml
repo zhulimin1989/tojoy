@@ -67,7 +67,7 @@
     <userextendbuttons>
         <userextendbutton id="obj_a9fdcd5516604afbae5ae1be44fb2d82" icon="" label="同步现金流支出台账" tip="">
             <eventcall></eventcall>
-            <eventscript>DWApi.api.awsuiaxios.post%28%7B%0A%09%20%20url%3A%20%22jd%22%2C%0A%09%20%20data%3A%20%7B%0A%09%09cmd%3A%20%27com.tojoy.apps.fygl.fkyw.ReshFYTZH%27%0A%09%20%20%7D%0A%09%7D%29.then%28%28r%29%3D%3E%7B%0A%09%20console.log%28r%29%0A%20%20%20%20%20//this.feedback.msg%28%22%u6570%u636E%u540C%u6B65%u6210%u529F%uFF01%22%2C%22info%22%29%3B%0A%20%20%20%20%20alert%28%22%u6570%u636E%u540C%u6B65%u6210%u529F%22%29%3B%0A%20%20%20%20%20this.data.refreshData%28%29%3B%0A%09%7D%29%3B</eventscript>
+            <eventscript>DWApi%2Eapi%2Eawsuiaxios%2Epost%28%7B%0A%20%20url%3A%20%22jd%22%2C%0A%20%20alert%3A%20false%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20cmd%3A%20%27com%2Etojoy%2Eapps%2Efygl%2Efkyw%2EReshFYTZH%27%0A%20%20%7D%0A%7D%29%2Ethen%28%28r%29%3D%3E%7B%0A%20%20console%2Elog%28r%29%3B%0A%20%20if%20%28r%20%26%26%20r%2Eresult%20%3D%3D%20%27ok%27%29%20%7B%0A%20%20%20%20this%2Edata%2ErefreshData%28%29%3B%0A%20%20%20%20this%2Efeedback%2Emsg%28%22%u540C%u6B65%u6210%u529F%22%2C%22info%22%29%3B%0A%20%20%7D%20else%20%7B%0A%20%20%20%20var%20errMsg%20%3D%20r%20%26%26%20%28r%2Emsg%20%7C%7C%20r%2Eres%29%3B%0A%20%20%20%20this%2Efeedback%2Emsg%28errMsg%20%3F%20errMsg%20%3A%20%22%u6570%u636E%u540C%u6B65%u5931%u8D25%22%2C%20%22error%22%29%3B%0A%20%20%7D%0A%7D%29%3B</eventscript>
             <beforeeventcall></beforeeventcall>
             <beforeeventscript></beforeeventscript>
             <aftereventcall></aftereventcall>

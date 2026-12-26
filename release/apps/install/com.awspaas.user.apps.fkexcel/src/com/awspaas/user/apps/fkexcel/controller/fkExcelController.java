@@ -22,7 +22,7 @@ import java.util.List;
 @Controller
 public class fkExcelController
 {
-  @Mapping("com.awspaas.user.apps.fkexcel.controller.fkExcelController")
+  @Mapping("com.awspaas.user.apps.fkexcel.controller.legacyFkExcelController")
   public String gsdrPlzd(UserContext uc, String zdType, String data)
   {
     ResponseObject ro = ResponseObject.newOkResponse();

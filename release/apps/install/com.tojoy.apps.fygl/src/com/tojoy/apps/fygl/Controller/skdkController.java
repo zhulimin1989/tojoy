@@ -11,9 +11,9 @@ import com.actionsoft.bpms.commons.mvc.view.ResponseObject;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.server.bind.annotation.Controller;
 import com.actionsoft.bpms.server.bind.annotation.Mapping;
-import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fygl.util.OrgUserUtils;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -58,9 +58,7 @@ public class skdkController {
                 if (iLoopCnt == 1) {
                     // 经办人
                     boFkysM.set("JBR", uc.getUID());
-                    String strDeptSql = "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + uc.getUID() + "'";
-                    String strDeptId = DBSql.getString(strDeptSql);
-                    String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
+                    String strPathName = OrgUserUtils.findDeptPath(uc.getUID());
                     // 经办人部门
                     boFkysM.set("JBRBM", strPathName);
                     // 单据编号
@@ -170,9 +168,7 @@ public class skdkController {
 
                 if (iLoopCnt == 1) {
                     boFkysM.set("JBR", uc.getUID()); // 经办人
-                    String strDeptSql = "SELECT DEPARTMENTID FROM ORGUSER WHERE USERID='" + uc.getUID() + "'";
-                    String strDeptId = DBSql.getString(strDeptSql);
-                    String strPathName = SDK.getRuleAPI().executeAtScript("@departmentPathName(org," + strDeptId + ")");
+                    String strPathName = OrgUserUtils.findDeptPath(uc.getUID());
                     boFkysM.set("JBRBM", strPathName); // 经办人部门
                     // 单据编号
                     // 结算方式

@@ -17,9 +17,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 部门工具类。
+ * 4A系统中的部门工具类。
  */
-public final class DeptUtils {
+public final class FourADeptUtils {
 
     /**
      * 平台根部门的父级标识。
@@ -31,7 +31,7 @@ public final class DeptUtils {
      */
     private static final int MAX_DEPT_DEPTH = 30;
 
-    private DeptUtils() {
+    private FourADeptUtils() {
     }
 
     /**
@@ -50,14 +50,14 @@ public final class DeptUtils {
         }
         ORGAPI orgAPI = SDK.getORGAPI();
         if (orgAPI == null) {
-            LogAPI.getLogger(DeptUtils.class).warn(
-                    "DeptUtils 无法获取 ORGAPI，BPM部门ID=" + deptId + "，返回空部门层级");
+            LogAPI.getLogger(FourADeptUtils.class).warn(
+                    "FourADeptUtils 无法获取 ORGAPI，BPM部门ID=" + deptId + "，返回空部门层级");
             return Collections.emptyList();
         }
         DepartmentModel current = orgAPI.getDepartmentById(deptId);
         if (current == null) {
-            LogAPI.getLogger(DeptUtils.class).warn(
-                    "DeptUtils 未找到 BPM 部门，ACCOUNT_DEPARTMENT_PK=" + deptId + "，返回空部门层级");
+            LogAPI.getLogger(FourADeptUtils.class).warn(
+                    "FourADeptUtils 未找到 BPM 部门，ACCOUNT_DEPARTMENT_PK=" + deptId + "，返回空部门层级");
             return Collections.emptyList();
         }
 
@@ -70,8 +70,8 @@ public final class DeptUtils {
                 break;
             }
             if (trimToNull(current.getExt1()) == null) {
-                LogAPI.getLogger(DeptUtils.class).warn(
-                        "DeptUtils BPM 部门未配置 4A 部门编码(ORGDEPARTMENT.EXT1)，部门ID=" + currentDeptId
+                LogAPI.getLogger(FourADeptUtils.class).warn(
+                        "FourADeptUtils BPM 部门未配置 4A 部门编码(ORGDEPARTMENT.EXT1)，部门ID=" + currentDeptId
                                 + "，部门名称=" + trimToEmpty(current.getName()));
             }
             // 上一轮查到的 parent 直接作为本轮 current，每个部门只查一次 ORGAPI
@@ -82,8 +82,8 @@ public final class DeptUtils {
                     && !visitedDeptIds.contains(parentDeptId)) {
                 parent = orgAPI.getDepartmentById(parentDeptId);
                 if (parent == null) {
-                    LogAPI.getLogger(DeptUtils.class).warn(
-                            "DeptUtils 未找到 BPM 上级部门，当前部门ID=" + currentDeptId
+                    LogAPI.getLogger(FourADeptUtils.class).warn(
+                            "FourADeptUtils 未找到 BPM 上级部门，当前部门ID=" + currentDeptId
                                     + "，上级部门ID=" + parentDeptId + "，部门层级链提前结束");
                 }
             }
@@ -180,7 +180,7 @@ public final class DeptUtils {
                 }
             }, deptIds.toArray());
         } catch (Exception e) {
-            LogAPI.getLogger(DeptUtils.class).error("读取 ORGDEPARTMENT.EXT6 部门费用属性失败", e);
+            LogAPI.getLogger(FourADeptUtils.class).error("读取 ORGDEPARTMENT.EXT6 部门费用属性失败", e);
             throw new IllegalStateException("读取 ORGDEPARTMENT.EXT6 部门费用属性失败", e);
         }
         return attributes;

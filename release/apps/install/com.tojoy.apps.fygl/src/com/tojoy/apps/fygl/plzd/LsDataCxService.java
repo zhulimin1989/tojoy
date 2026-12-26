@@ -9,6 +9,9 @@ import net.sf.json.JSONObject;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.exception.BPMNError;
+import com.tojoy.apps.fygl.util.AmountUtils;
+import com.tojoy.apps.fygl.util.OrgUserUtils;
+import com.tojoy.apps.fygl.util.ValueUtils;
 
 /**
  * 发起历史借款的冲销单据（lsdatacx）。
@@ -27,7 +30,7 @@ public class LsDataCxService {
 	 * @return 新流程首环节的表单地址
 	 */
 	public String start(String uid, String userName, String sid, Object uc, String jkdata) {
-		if (jkdata == null || jkdata.trim().isEmpty()) {
+		if (ValueUtils.blank(jkdata)) {
 			throw new BPMNError("fygl", "未选择历史借款单据");
 		}
 		JSONArray jsaData;
@@ -67,7 +70,7 @@ public class LsDataCxService {
 			BO boBx = new BO();
 			BigDecimal wcye;
 			try {
-				wcye = PlzdFlow.dec(boJkData.get("WCYE"));
+				wcye = AmountUtils.dec(boJkData.get("WCYE"));
 			} catch (BPMNError ex) {
 				throw new BPMNError("fygl", "历史借款单据[" + strDjbh + "]未冲余额格式错误:[" + boJkData.get("WCYE") + "]");
 			}
@@ -85,15 +88,15 @@ public class LsDataCxService {
 				boFkbxm.set("YFTYPE", "1");
 			}
 		}
-		total = PlzdFlow.checkAmountRange(total, "历史借款冲销合计");
+		total = AmountUtils.checkAmountRange(total, "历史借款冲销合计");
 
 		Object handle = gw.startProcess(CX_DEF_ID, uid, null, userName + "发起的历史借款冲销审批");
 		for (String strDjbh : djbhs) {
 			gw.setProcessVariable(handle, "lsdjbh", strDjbh);
 		}
 		boFkbxm.set("JBR", uid);
-		String deptId = gw.queryString("SELECT DEPARTMENTID FROM ORGUSER WHERE USERID=?", uid);
-		if (deptId != null && !deptId.trim().isEmpty()) {
+		String deptId = OrgUserUtils.findDeptId(gw, uid);
+		if (!ValueUtils.blank(deptId)) {
 			boFkbxm.set("JBRBM", gw.departmentPathName(deptId));
 		}
 		boFkbxm.set("BXJEHJ", total);

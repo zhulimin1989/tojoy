@@ -120,7 +120,7 @@ public class GjcbFlow extends PlzdFlow {
 		boolean needZhb = gjgr.signum() > 0 || qtys.signum() > 0;
 		RowMap bxHsbm = needZhb ? rmBxHsbm(st.frdw) : null;
 		String hsbmName = bxHsbm == null ? null : bxHsbm.getString("DEPARTMENTNAME");
-		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("UNIFIED_CD");
+		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("ID");
 
 		if (gjgr.signum() > 0) {
 			pg.bxs.add(newBx("职工薪酬代扣代缴-个人公积金", "SZ0414", DEFAULT_XMMC, DEFAULT_XMMC_PK, gjgr, hsbmName, hsbmPk));

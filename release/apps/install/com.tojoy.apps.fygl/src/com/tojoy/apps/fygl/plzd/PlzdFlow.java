@@ -14,6 +14,12 @@ import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.UtilDate;
 import com.actionsoft.exception.BPMNError;
+import com.tojoy.apps.fygl.util.BPMDeptUtils;
+import com.tojoy.apps.fygl.util.AmountUtils;
+import com.tojoy.apps.fygl.util.DeptArchiveUtils;
+import com.tojoy.apps.fygl.util.OrgUserUtils;
+import com.tojoy.apps.fygl.util.PeriodUtils;
+import com.tojoy.apps.fygl.util.ValueUtils;
 
 /**
  * 批量制单统一引擎（模板方法）。
@@ -115,6 +121,12 @@ public abstract class PlzdFlow {
 		List<PreparedGroup> prepared = new ArrayList<PreparedGroup>();
 		for (GroupState st : states) {
 			prepared.add(prepare(uid, st));
+		}
+		// 所有分组在写库前统一校验，避免全0分组在已写入前序分组后才报错造成半成品
+		for (PreparedGroup pg : prepared) {
+			if (pg.bxs.isEmpty() && pg.fks.isEmpty()) {
+				throw new BPMNError("fygl", "制单明细为空（金额合计为0），无法制单");
+			}
 		}
 		for (PreparedGroup pg : prepared) {
 			if (write(uid, uc, pg)) {
@@ -296,15 +308,8 @@ public abstract class PlzdFlow {
 		return v;
 	}
 
-	/** 历史脏数据中月份可能带“月”后缀（如 "9月"），明确为单一数字时归一为数字文本；"7-8" 等区间不猜测 */
 	private static String stripMonthSuffix(String s) {
-		if (s != null && s.length() > 1 && s.endsWith("月")) {
-			String t = s.substring(0, s.length() - 1).trim();
-			if (t.matches("[+-]?\\d+(\\.\\d+)?")) {
-				return t;
-			}
-		}
-		return s;
+		return PeriodUtils.stripMonthSuffix(s);
 	}
 
 	private boolean isNumericKeyFld(int n, int[] numericFlds) {
@@ -351,14 +356,7 @@ public abstract class PlzdFlow {
 	}
 
 	private static String fmtDate(Object v) {
-		if (v == null) {
-			return "";
-		}
-		if (v instanceof java.util.Date) {
-			return new java.text.SimpleDateFormat("yyyy-MM-dd").format((java.util.Date) v);
-		}
-		String s = String.valueOf(v);
-		return s.length() > 10 ? s.substring(0, 10) : s;
+		return ValueUtils.fmtDate(v);
 	}
 
 	/**
@@ -430,7 +428,7 @@ public abstract class PlzdFlow {
 			RowMap hit = tzSigs.get(rowSignature(r, keyFlds, contentFlds));
 			if (hit != null) {
 				throw new BPMNError("fygl", "检测到重复制单数据：" + dupDesc(r, keyFlds) + " 已于[" + fmtDate(hit.get("CREATEDATE")) + "]由[" + hit.getString("CREATEUSER")
-						+ "]制单归档，请勿重复导入或制单");
+						+ "]制单归档，请勿重复导入或制单（该账号为历史归档制单人，非当前待制单数据创建人；当前批次存在与历史归档完全一致的待制单行，请删除该重复行后再制单）");
 			}
 		}
 
@@ -453,20 +451,8 @@ public abstract class PlzdFlow {
 		return gw.queryMaps("select " + cols + " from " + tzTable() + " where " + fld(1) + "=?", frdw);
 	}
 
-	/** 月份规范化："09"/"9"/"9.0"/"9月" 都归一为 "9"；区间/非数值月份（如 "7-8"）保留原文本 */
 	protected static String monthKey(String v) {
-		if (v == null) {
-			return "";
-		}
-		String s = stripMonthSuffix(v.trim());
-		if (s.isEmpty()) {
-			return "";
-		}
-		try {
-			return dec(s).stripTrailingZeros().toPlainString();
-		} catch (RuntimeException ignore) {
-			return s;
-		}
+		return PeriodUtils.monthKey(v);
 	}
 
 	private String ygwlSig(RowMap r) {
@@ -619,112 +605,62 @@ public abstract class PlzdFlow {
 	}
 
 	protected static boolean blank(String s) {
-		return s == null || s.trim().isEmpty();
+		return ValueUtils.blank(s);
 	}
 
 	protected static boolean eq(String a, String b) {
-		return a == null ? b == null : a.equals(b);
+		return ValueUtils.eq(a, b);
 	}
 
 	protected static String esc(String s) {
-		return s == null ? "" : s.replace("'", "''");
+		return ValueUtils.esc(s);
 	}
 
 	/** 与数据库金额列 NUMBER(16,2) 一致的最大/最小值 */
-	protected static final BigDecimal MAX_AMOUNT = new BigDecimal("99999999999999.99");
+	protected static final BigDecimal MAX_AMOUNT = AmountUtils.MAX_AMOUNT;
 
-	/**
-	 * 金额解析：严格校验千分位格式（避免 "1,23" 被静默变成 123），
-	 * 统一按数据库金额列 NUMBER(16,2) 口径四舍五入(HALF_UP)到2位小数，并校验范围，
-	 * 所有后续加减汇总均使用 BigDecimal，避免浮点误差及精度/溢出问题。
-	 */
 	protected static BigDecimal dec(Object v) {
-		if (v == null) {
-			return BigDecimal.ZERO;
-		}
-		if (v instanceof BigDecimal) {
-			BigDecimal bd = (BigDecimal) v;
-			bd = bd.setScale(2, RoundingMode.HALF_UP);
-			checkAmountRange(bd, bd.toPlainString());
-			return bd;
-		}
-		String s = String.valueOf(v).trim();
-		if (s.isEmpty()) {
-			return BigDecimal.ZERO;
-		}
-		String num = s;
-		if (s.indexOf(',') >= 0) {
-			if (!s.matches("[+-]?\\d{1,3}(,\\d{3})+(\\.\\d+)?")) {
-				throw new BPMNError("fygl", "金额格式错误:[" + s + "]");
-			}
-			num = s.replace(",", "");
-		}
-		try {
-			BigDecimal bd = new BigDecimal(num).setScale(2, RoundingMode.HALF_UP);
-			checkAmountRange(bd, s);
-			return bd;
-		} catch (NumberFormatException ex) {
-			throw new BPMNError("fygl", "金额格式错误:[" + s + "]");
-		}
+		return AmountUtils.dec(v);
 	}
 
-	/** 汇总后的金额也必须是 NUMBER(16,2) 可存储范围，且精度不超过2位 */
 	protected static BigDecimal checkAmountRange(BigDecimal v, String label) {
-		if (v == null) {
-			return BigDecimal.ZERO;
-		}
-		v = v.setScale(2, RoundingMode.HALF_UP);
-		if (v.compareTo(MAX_AMOUNT) > 0 || v.compareTo(MAX_AMOUNT.negate()) < 0) {
-			throw new BPMNError("fygl", "金额超出范围[" + label + "]:[" + v.toPlainString() + "]");
-		}
-		return v;
+		return AmountUtils.checkAmountRange(v, label);
 	}
 
 	protected static BigDecimal dec(RowMap row, String col) {
-		return dec(row.get(col));
+		return AmountUtils.dec(row, col);
 	}
 
 	protected static int intOf(RowMap row, String col) {
-		String s = row.getString(col);
-		if (blank(s)) {
-			return 0;
-		}
-		try {
-			return new BigDecimal(s.trim()).intValue();
-		} catch (NumberFormatException ex) {
-			return 0;
-		}
+		return AmountUtils.intOf(row, col);
 	}
 
-	/** 当前社保年度：每年1月仍按上一年度处理（与月结口径一致） */
 	protected static int currentSsnd() {
-		return currentSsnd(new Date());
+		return PeriodUtils.currentSsnd();
 	}
 
-	/** 指定日期对应的社保年度（便于单测 1 月跨年逻辑） */
 	protected static int currentSsnd(Date now) {
-		int year = UtilDate.getYear(now);
-		if ("01".equals(UtilDate.monthFormat(now))) {
-			year = year - 1;
-		}
-		return year;
+		return PeriodUtils.currentSsnd(now);
 	}
 
 	// ------------------------------------------------------------------
 	// BO 构建
 	// ------------------------------------------------------------------
 
-	/** 报销明细行；accDept 为 null 时不写核算部门字段（人力成本核算制单无核算部门） */
-	protected static BO newBx(String fzlrmxxm, String pk, String xmmc, String xmmcPk, BigDecimal amount, String accDept, String accDeptPk) {
+	/**
+	 * 报销明细行；accDept 为 null 时不写核算部门字段（人力成本核算制单无核算部门）。
+	 * 有核算部门时按 BPM 部门ID读取 ORGDEPARTMENT.EXT6 自动带出部门费用属性（当前部门为空则向上级继承）。
+	 */
+	protected BO newBx(String fzlrmxxm, String pk, String xmmc, String xmmcPk, BigDecimal amount, String accDept, String accDeptPk) {
 		BO bo = new BO();
 		bo.set("FZLRMXXM", fzlrmxxm);
 		bo.set("FZLRMXXM_PK", pk);
 		bo.set("XMMC", xmmc);
 		bo.set("XMMC_PK", xmmcPk);
 		bo.set("BXMXJE", checkAmountRange(amount, "BXMXJE"));
-		if (accDept != null) {
-			bo.set("ACCOUNT_DEPARTMENT", accDept);
-			bo.set("ACCOUNT_DEPARTMENT_PK", accDeptPk);
+		BPMDeptUtils.setAccountDepartment(bo, accDept, accDeptPk);
+		if (accDept != null || !blank(accDeptPk)) {
+			bo.set("DEPT_EXPENSE_ATTRIBUTE", deptExpenseAttribute(accDeptPk));
 		}
 		return bo;
 	}
@@ -784,7 +720,7 @@ public abstract class PlzdFlow {
 	protected String jbrbm(String userId) {
 		String key = "jbrbm:" + userId;
 		if (!cache.containsKey(key)) {
-			String deptId = gw.queryString("SELECT DEPARTMENTID FROM ORGUSER WHERE USERID=?", userId);
+			String deptId = OrgUserUtils.findDeptId(gw, userId);
 			if (blank(deptId)) {
 				throw new BPMNError("fygl", "经办人[" + userId + "]在ORGUSER中不存在或未维护部门");
 			}
@@ -821,8 +757,7 @@ public abstract class PlzdFlow {
 	protected RowMap rmBxHsbm(String frdw) {
 		String key = "bxhsbm:" + frdw;
 		if (!cache.containsKey(key)) {
-			RowMap rm = gw.queryMap("select BM.UNIFIED_CD,BM.DEPARTMENTNAME from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
-					+ "where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME=? and BM.UNIFIED_CD like '%_ZHB999' group by BM.UNIFIED_CD,BM.DEPARTMENTNAME", frdw);
+			RowMap rm = BPMDeptUtils.findZhb999ByFrdw(gw, frdw);
 			if (rm == null) {
 				throw new BPMNError("fygl", "法人单位[" + frdw + "]未维护代扣代缴核算部门(ZHB999)");
 			}
@@ -835,7 +770,7 @@ public abstract class PlzdFlow {
 	protected RowMap hsbmZh(String fkdwPk) {
 		String key = "hszh:" + fkdwPk;
 		if (!cache.containsKey(key)) {
-			RowMap rm = gw.queryMap("select UNIFIED_CD,DEPARTMENTNAME from BO_TJ_TJFRBM_DA where INSTR(UNIFIED_CD,'ZHB999')>0 and PK_ORG=? and ROWNUM=1", fkdwPk);
+			RowMap rm = BPMDeptUtils.findZhb999ByFkdwPk(gw, fkdwPk);
 			if (rm == null) {
 				throw new BPMNError("fygl", "法人单位(PK=" + fkdwPk + ")未维护核算部门(ZHB999)");
 			}
@@ -848,12 +783,19 @@ public abstract class PlzdFlow {
 	protected String accDeptPk(String frdw, String deptName) {
 		String key = "accdept:" + frdw + SEP + deptName;
 		if (!cache.containsKey(key)) {
-			String pk = null;
-			if (!blank(deptName)) {
-				pk = gw.queryString("select UNIFIED_CD from (select BM.UNIFIED_CD from BO_TJ_TJFRDW_DA DW,BO_TJ_TJFRBM_DA BM "
-						+ "where DW.UNIFIED_CD=BM.PK_ORG and DW.DEPARTMENTNAME=? and BM.DEPARTMENTNAME=? group by BM.UNIFIED_CD) where rownum=1", frdw, deptName);
-			}
-			cache.put(key, pk);
+			cache.put(key, BPMDeptUtils.findAccDeptPk(gw, frdw, deptName));
+		}
+		return (String) cache.get(key);
+	}
+
+	/** 部门费用属性（ORGDEPARTMENT.EXT6，当前部门为空时向根部门继承），按BPM部门ID缓存 */
+	protected String deptExpenseAttribute(String deptPk) {
+		if (blank(deptPk)) {
+			return "";
+		}
+		String key = "deptexp:" + deptPk;
+		if (!cache.containsKey(key)) {
+			cache.put(key, DeptArchiveUtils.findDeptExpenseAttribute(gw, deptPk));
 		}
 		return (String) cache.get(key);
 	}
@@ -874,7 +816,7 @@ public abstract class PlzdFlow {
 	protected String sfzcd(String userNo) {
 		String key = "sfzcd:" + userNo;
 		if (!cache.containsKey(key)) {
-			String v = blank(userNo) ? null : gw.queryString("select EXT4 from ORGUSER where USERNO=? and rownum=1", userNo);
+			String v = OrgUserUtils.findIdCardByUserNo(gw, userNo);
 			cache.put(key, v == null ? "" : v);
 		}
 		return (String) cache.get(key);
@@ -952,29 +894,27 @@ public abstract class PlzdFlow {
 		}
 	}
 
-	/** 其他扣款/其他应收合计大于0时，要求已导入员工往来数据（社保/公积金口径） */
+	/**
+	 * 存在金额大于0的单行时，要求已导入对应(法人单位,月份)的员工往来数据（社保/公积金口径）。
+	 * 与原逻辑一致按单行正负判断：同一法人单位内正负行互相抵消时，只要存在正值行仍必须导入员工往来，
+	 * 不能被负数行抵消后绕过校验。
+	 */
 	protected void checkYgwlRequired(String uid, List<RowMap> rows, int amtFld) {
-		for (Map.Entry<String, BigDecimal> e : sumByGroupMonth(rows, amtFld).entrySet()) {
-			if (e.getValue().compareTo(BigDecimal.ZERO) <= 0) {
-				continue;
+		Map<String, String> need = new LinkedHashMap<String, String>();
+		for (RowMap r : rows) {
+			if (dec(r, fld(amtFld)).signum() > 0) {
+				String frdw = r.getString(fld(1));
+				String month = r.getString(fld(5));
+				need.put(frdw + SEP + monthKey(month), frdw + SEP + month);
 			}
-			String[] parts = e.getKey().split(SEP, -1);
+		}
+		for (String pair : need.values()) {
+			String[] parts = pair.split(SEP, -1);
 			String frdw = parts[0];
 			String month = parts[1];
 			if (loadPendingYgwl(uid, frdw, month).isEmpty()) {
 				throw new BPMNError("fygl", frdw + "的员工往来数据未导入，导入后再制单");
 			}
-		}
-	}
-
-	private static int intOf(String s) {
-		if (blank(s)) {
-			return 0;
-		}
-		try {
-			return new BigDecimal(s.trim()).intValue();
-		} catch (NumberFormatException ex) {
-			return 0;
 		}
 	}
 }

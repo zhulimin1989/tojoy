@@ -107,11 +107,13 @@ public class GzcbFlow extends PlzdFlow {
 		// 应发工资（仅本年度计入报销明细）
 		if (!blank(row.getString(fld(9))) && isCur) {
 			BigDecimal amount = dec(row, fld(9));
-			String accDept = row.getString(fld(3));
-			BO bo = newBx(isGz ? "工资" : "年终奖", isGz ? "LC3201" : "LC3202", DEFAULT_XMMC, DEFAULT_XMMC_PK, amount,
-					accDept, accDeptPk(st.frdw, accDept));
-			st.rowBxs.add(bo);
-			st.bxjehj = st.bxjehj.add(amount);
+			if (amount.signum() != 0) {
+				String accDept = row.getString(fld(3));
+				BO bo = newBx(isGz ? "工资" : "年终奖", isGz ? "LC3201" : "LC3202", DEFAULT_XMMC, DEFAULT_XMMC_PK, amount,
+						accDept, accDeptPk(st.frdw, accDept));
+				st.rowBxs.add(bo);
+				st.bxjehj = st.bxjehj.add(amount);
+			}
 		}
 
 		// 实发工资
@@ -157,7 +159,7 @@ public class GzcbFlow extends PlzdFlow {
 		boolean needZhb = db.signum() > 0 || yl.signum() > 0 || sy.signum() > 0 || qt.signum() > 0 || gjj.signum() > 0 || sds.signum() > 0 || ygwl.signum() != 0;
 		RowMap bxHsbm = needZhb ? rmBxHsbm(st.frdw) : null;
 		String hsbmName = bxHsbm == null ? null : bxHsbm.getString("DEPARTMENTNAME");
-		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("UNIFIED_CD");
+		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("ID");
 
 		// 代扣代缴（负数冲减报销金额）
 		if (db.signum() > 0) {

@@ -9,6 +9,8 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fygl.util.DeptArchiveUtils;
+import com.tojoy.apps.fygl.util.OrgUserUtils;
 
 public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 	@Override
@@ -39,8 +41,7 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 				// 经办人账号
 				boXjl.set("JBR_ID", boFkbxM.getString("JBR"));
 				// 经办人
-				String strNmSql = "select USERNAME from ORGUSER where USERID='" + boFkbxM.getString("JBR") + "'";
-				String strJbr = DBSql.getString(strNmSql);
+				String strJbr = OrgUserUtils.findUserName(boFkbxM.getString("JBR"));
 				boXjl.set("JBR", strJbr);
 				// 经办人部门
 				boXjl.set("JBRBM", boFkbxM.getString("JBRBM"));
@@ -60,21 +61,8 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 				boXjl.set("FKDW", boFkbxM.getString("FKDW"));
 				// 核算部门三级
 				boXjl.set("HSBM_LV3", boFkbxM.getString("HSBM"));
-				// 核算部门二级
-				String strHsSql1 = "select PARENT_ID from BO_TJ_TJFRBM_DA where UNIFIED_CD='"
-						+ boFkbxM.getString("HSBM_PK") + "'";
-				String strPid = DBSql.getString(strHsSql1);
-				String strHsSql2 = "select DEPARTMENTNAME,PARENT_ID from BO_TJ_TJFRBM_DA where DEPT_ID='" + strPid
-						+ "'";
-				RowMap rmHs2 = DBSql.getMap(strHsSql2, new Object[] {});
-				if (rmHs2 != null) {
-					boXjl.set("HSBM_LV2", rmHs2.getString("DEPARTMENTNAME"));
-					// 核算部门一级
-					String strPid1 = rmHs2.getString("PARENT_ID");
-					String strHsSql3 = "select DEPARTMENTNAME from BO_TJ_TJFRBM_DA where DEPT_ID='" + strPid1 + "'";
-					String strHsbmLv1 = DBSql.getString(strHsSql3);
-					boXjl.set("HSBM_LV1", strHsbmLv1);
-				}
+				// 核算部门二级、一级
+				DeptArchiveUtils.fillHsbmLevels(boXjl, boFkbxM.getString("HSBM_PK"));
 
 				// 付款集团
 				String strJtSql = "select JTNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='" + boFkbxM.getString("FKDW_PK")

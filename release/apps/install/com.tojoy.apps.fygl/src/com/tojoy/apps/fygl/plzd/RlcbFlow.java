@@ -331,7 +331,7 @@ public class RlcbFlow extends PlzdFlow {
 		main.set("YFTYPE", "1");
 		RowMap hz = hsbmZh(fkdwPk);
 		main.set("HSBM", hz.getString("DEPARTMENTNAME"));
-		main.set("HSBM_PK", hz.getString("UNIFIED_CD"));
+		main.set("HSBM_PK", hz.getString("ID"));
 		if (hasFkType) {
 			main.set("FKJEHJ", checkAmountRange(fk, "FKJEHJ"));
 		}

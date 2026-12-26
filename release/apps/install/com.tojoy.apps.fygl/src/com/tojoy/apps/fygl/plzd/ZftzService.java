@@ -10,6 +10,8 @@ import java.util.Map;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.commons.database.RowMap;
+import com.tojoy.apps.fygl.util.AmountUtils;
+import com.tojoy.apps.fygl.util.ValueUtils;
 
 /**
  * 费用查询/现金流支付台账同步（ReshFYTZH / ReshTZH / IsDgYgwl）。
@@ -62,11 +64,11 @@ public class ZftzService {
 	}
 
 	private static boolean blank(String s) {
-		return s == null || s.trim().isEmpty();
+		return ValueUtils.blank(s);
 	}
 
 	private static BigDecimal dec(Object v) {
-		return PlzdFlow.dec(v);
+		return AmountUtils.dec(v);
 	}
 
 	/**
@@ -180,11 +182,9 @@ public class ZftzService {
 		for (RowMap rm : gw.queryMaps("SELECT UNIFIED_CD,JTNM FROM BO_TJ_TJFRDW_DA")) {
 			putIfAbsent(jtByPk, rm.getString("UNIFIED_CD"), rm.getString("JTNM"));
 		}
-		Map<String, String> bmParentByUnified = new HashMap<String, String>();
-		Map<String, RowMap> bmByDeptId = new HashMap<String, RowMap>();
-		for (RowMap rm : gw.queryMaps("SELECT UNIFIED_CD,PARENT_ID,DEPT_ID,DEPARTMENTNAME FROM BO_TJ_TJFRBM_DA")) {
-			putIfAbsent(bmParentByUnified, rm.getString("UNIFIED_CD"), rm.getString("PARENT_ID"));
-			putIfAbsentRow(bmByDeptId, rm.getString("DEPT_ID"), rm);
+		Map<String, RowMap> orgDeptById = new HashMap<String, RowMap>();
+		for (RowMap rm : gw.queryMaps("SELECT ID,PARENTDEPARTMENTID,DEPARTMENTNAME FROM ORGDEPARTMENT")) {
+			putIfAbsentRow(orgDeptById, rm.getString("ID"), rm);
 		}
 		Map<String, RowMap> xmByPk = new HashMap<String, RowMap>();
 
@@ -214,11 +214,11 @@ public class ZftzService {
 			bo.set("FKDW", rm.getString("FKDW"));
 			bo.set("HSBM_LV3", rm.getString("HSBM"));
 
-			String pid = bmParentByUnified.get(rm.getString("HSBM_PK"));
-			RowMap hs2 = pid == null ? null : bmByDeptId.get(pid);
+			RowMap hs3 = orgDeptById.get(rm.getString("HSBM_PK"));
+			RowMap hs2 = hs3 == null ? null : orgDeptById.get(hs3.getString("PARENTDEPARTMENTID"));
 			if (hs2 != null) {
 				bo.set("HSBM_LV2", hs2.getString("DEPARTMENTNAME"));
-				RowMap hs1 = bmByDeptId.get(hs2.getString("PARENT_ID"));
+				RowMap hs1 = orgDeptById.get(hs2.getString("PARENTDEPARTMENTID"));
 				bo.set("HSBM_LV1", hs1 == null ? null : hs1.getString("DEPARTMENTNAME"));
 			}
 			bo.set("FKJT", jtByPk.get(rm.getString("FKDW_PK")));

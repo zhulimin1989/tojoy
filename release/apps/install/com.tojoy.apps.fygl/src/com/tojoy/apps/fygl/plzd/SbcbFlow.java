@@ -145,7 +145,7 @@ public class SbcbFlow extends PlzdFlow {
 		boolean needZhb = ylgr.signum() > 0 || sygr.signum() > 0 || mtgr.signum() > 0 || qtgr.signum() > 0 || qtys.signum() > 0;
 		RowMap bxHsbm = needZhb ? rmBxHsbm(st.frdw) : null;
 		String hsbmName = bxHsbm == null ? null : bxHsbm.getString("DEPARTMENTNAME");
-		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("UNIFIED_CD");
+		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("ID");
 
 		if (ylgr.signum() > 0) {
 			pg.bxs.add(newBx("职工薪酬代扣代缴-个人养老保险", "SZ0410", DEFAULT_XMMC, DEFAULT_XMMC_PK, ylgr, hsbmName, hsbmPk));

@@ -22,22 +22,32 @@ public class getShangshiByUID extends AbstExpression {
     public getShangshiByUID(ExpressionContext atContext, String expressionValue) {
         super(atContext, expressionValue);
     }
-
     @Override
     public String execute(String arg0) throws AWSExpressionException {
-        //部门
         String dept = getParameter(arg0, 1);
-        //付款单位
         String fkdw = getParameter(arg0, 2);
-        String sql = "";
-        if (!dept.isEmpty()) {
-            if (dept.indexOf("企服总部") != 0 || dept.indexOf("平台集团") != 0 || dept.indexOf("网科集团") != 0) {
-                sql = fkdw + " in (SELECT UNIFIED_CD FROM BO_TJ_TJFRDW_DA WHERE JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  )";
-            } else {
-                sql = fkdw + " in (SELECT UNIFIED_CD FROM BO_TJ_TJFRDW_DA WHERE JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团'  )";
-            }
-        }
-        return sql;
-    }
+        String targetField = getParameter(arg0, 3);
 
+        // 第三个参数指定 BO_TJ_TJFRDW_DA 中的匹配列；
+        // 老模型未传或传了非白名单值时，保持原行为按 UNIFIED_CD 匹配
+        if (!"DEPARTMENTNAME".equalsIgnoreCase(targetField)) {
+            targetField = "UNIFIED_CD";
+        }
+
+        if (dept == null || dept.trim().isEmpty()) {
+            return "1=0";
+        }
+
+        boolean listed = dept.indexOf("企服总部") >= 0
+            || dept.indexOf("平台集团") >= 0
+            || dept.indexOf("网科集团") >= 0;
+
+        String jtnmCondition = listed
+            ? "JTNM in ('企服总部','平台集团','网科集团')"
+            : "JTNM not in ('企服总部','平台集团','网科集团')";
+
+        return fkdw + " in (select distinct " + targetField
+            + " from BO_TJ_TJFRDW_DA where " + jtnmCondition + ")";
+    }
+    
 }
