@@ -1,6 +1,7 @@
 package com.awspaas.user.apps.tjhtgl.webservice;
 
 import com.actionsoft.bpms.api.OpenApiClient;
+import com.actionsoft.sdk.local.api.BOCopyAPI;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.parser.Feature;

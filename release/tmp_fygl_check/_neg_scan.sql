@@ -1,0 +1,35 @@
+set pagesize 200 linesize 300 feedback off trimspool on
+select 'BO_TJ_GZCB' tbl, count(*) total,
+ sum(case when GZCB_FLD9 < 0 then 1 else 0 end) f9_neg,
+ sum(case when GZCB_FLD20 < 0 then 1 else 0 end) f20_neg,
+ sum(case when GZCB_FLD10 < 0 then 1 else 0 end) f10_neg,
+ sum(case when GZCB_FLD11 < 0 then 1 else 0 end) f11_neg,
+ sum(case when GZCB_FLD12 < 0 then 1 else 0 end) f12_neg,
+ sum(case when GZCB_FLD13 < 0 then 1 else 0 end) f13_neg,
+ sum(case when GZCB_FLD14 < 0 then 1 else 0 end) f14_neg,
+ sum(case when GZCB_FLD17 < 0 then 1 else 0 end) f17_neg,
+ sum(case when GZCB_FLD19 < 0 then 1 else 0 end) f19_neg from BO_TJ_GZCB;
+select 'BO_TJ_SBCB' tbl, count(*) total,
+ sum(case when SBCB_FLD8 < 0 then 1 else 0 end) f8_neg,
+ sum(case when SBCB_FLD9 < 0 then 1 else 0 end) f9_neg,
+ sum(case when SBCB_FLD10 < 0 then 1 else 0 end) f10_neg,
+ sum(case when SBCB_FLD11 < 0 then 1 else 0 end) f11_neg,
+ sum(case when SBCB_FLD12 < 0 then 1 else 0 end) f12_neg,
+ sum(case when SBCB_FLD13 < 0 then 1 else 0 end) f13_neg,
+ sum(case when SBCB_FLD14 < 0 then 1 else 0 end) f14_neg,
+ sum(case when SBCB_FLD15 < 0 then 1 else 0 end) f15_neg,
+ sum(case when SBCB_FLD16 < 0 then 1 else 0 end) f16_neg,
+ sum(case when SBCB_FLD17 < 0 then 1 else 0 end) f17_neg from BO_TJ_SBCB;
+select 'BO_TJ_GJCB' tbl, count(*) total,
+ sum(case when GJCB_FLD8 < 0 then 1 else 0 end) f8_neg,
+ sum(case when GJCB_FLD9 < 0 then 1 else 0 end) f9_neg,
+ sum(case when GJCB_FLD10 < 0 then 1 else 0 end) f10_neg,
+ sum(case when GJCB_FLD11 < 0 then 1 else 0 end) f11_neg from BO_TJ_GJCB;
+select 'BO_TJ_GZJT' tbl, count(*) total,
+ sum(case when GZJT_FLD9 < 0 then 1 else 0 end) f9_neg,
+ sum(case when GZJT_FLD10 < 0 then 1 else 0 end) f10_neg,
+ sum(case when GZJT_FLD11 < 0 then 1 else 0 end) f11_neg,
+ sum(case when GZJT_FLD12 < 0 then 1 else 0 end) f12_neg,
+ sum(case when GZJT_FLD13 < 0 then 1 else 0 end) f13_neg,
+ sum(case when GZJT_FLD14 < 0 then 1 else 0 end) f14_neg from BO_TJ_GZJT;
+exit;
