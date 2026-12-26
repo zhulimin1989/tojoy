@@ -15,6 +15,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 
 public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
+    
     @Override
     public String getDescription() {
         return "付款与报销单提交数据后，合算付款金额合计";
@@ -32,91 +33,50 @@ public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements Exec
 
     @Override
     public void execute(ProcessExecutionContext ctx) throws Exception {
-        System.out.println("个税付款单日志fkywFkBxDgTaskAfterComplete1111111：");
         String strBindId = ctx.getProcessInstance().getId();
         BO boFkbx = ctx.getBO("BO_TJ_YC_FKBX_M");
         List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
         String strJsfs = boFkbx.getString("JSFS");
-        System.out.println("个税付款单日志fkywFkBxDgTaskAfterComplete222222：");
+        String strScFlg = ctx.getVariable("fkBxDgBranch").toString();
+        BigDecimal bdFkmx = new BigDecimal("0.00");
+        ctx.setVariable("fysqBranch", "1");
+        for (BO boFk : lsboFk) {
+            if (boFk.get("FKMXJE") != null) {
+                bdFkmx = bdFkmx.add(new BigDecimal(boFk.getString("FKMXJE")));
+            }
+        }
+        // 付款金额合计
+        SDK.getBOAPI().updateByBindId("BO_TJ_YC_FKBX_M", strBindId, "FKJEHJ", bdFkmx);
+        if ("0".equals(strScFlg)) {
+            BigDecimal bdBxje = new BigDecimal("0.00");
+            if (boFkbx.get("BXJEHJ") != null) {
+                bdBxje = new BigDecimal(boFkbx.getString("BXJEHJ"));
+            }
+            String strHtsqId = boFkbx.getString("HTSQID");
 
-//        if (!"冲销".equals(strJsfs)) {
-            String strScFlg = ctx.getVariable("fkBxDgBranch").toString();
-            System.out.println("个税付款单日志strScFlg："+strScFlg);
-            BigDecimal bdFkmx = new BigDecimal("0.00");
-            ctx.setVariable("fysqBranch", "1");
-            for (BO boFk : lsboFk) {
-                if (boFk.get("FKMXJE") != null) {
-                    bdFkmx = bdFkmx.add(new BigDecimal(boFk.getString("FKMXJE")));
-                }
-            }
-            // 付款金额合计
-            SDK.getBOAPI().updateByBindId("BO_TJ_YC_FKBX_M", strBindId, "FKJEHJ", bdFkmx);
-            System.out.println("个税付款单日志strScFlg222222："+strScFlg);
-            if ("0".equals(strScFlg)) {
-                System.out.println("个税付款单日志strScFlg3333："+strScFlg);
-                BigDecimal bdBxje = new BigDecimal("0.00");
-                if (boFkbx.get("BXJEHJ") != null) {
-                    bdBxje = new BigDecimal(boFkbx.getString("BXJEHJ"));
-                }
-                System.out.println("个税付款单日志日志日志111："+strScFlg);
-                String strHtsqId = boFkbx.getString("HTSQID");
-                System.out.println("个税付款单日志日志日志strHtsqId："+strHtsqId);
-//                BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
-                System.out.println("个税付款单日志日志日志boHtsq：");
-//                BigDecimal bdHtyf = new BigDecimal(boHtsq.getString("ZFKZJE"));
-//                BigDecimal bdHtKp = new BigDecimal(boHtsq.getString("KPKZJE"));
-                BigDecimal bdTmp1 = new BigDecimal("0.00");
-                BigDecimal bdTmp2 = new BigDecimal("0.00");
-//                System.out.println("个税付款单日志日志日志boHtsq111："+boHtsq.getBindId());
-//                if ("1".equals(boFkbx.get("FKTYPE"))) {
-//                    bdTmp1 = bdHtyf.add(bdFkmx);
-//                }
-//                if ("2".equals(boFkbx.get("FKTYPE"))) {
-//                    bdTmp1 = bdHtyf.subtract(bdFkmx);
-//                }
-//                if ("1".equals(boFkbx.get("YFTYPE"))) {
-//                    bdTmp2 = bdHtKp.add(bdBxje);
-//                }
-//                if ("2".equals(boFkbx.get("YFTYPE"))) {
-//                    bdTmp2 = bdHtKp.subtract(bdBxje);
-//                }
-//                System.out.println("个税付款单日志日志日志boHtsq222："+boHtsq.getBindId());
-                BO boHtsqjl = new BO();
-                boHtsqjl.setId(strHtsqId);
-                boHtsqjl.set("ZFKZJE", bdTmp1);
-                boHtsqjl.set("KPKZJE", bdTmp2);
-                System.out.println("个税付款单日志strScFlg444："+strScFlg);
-//                SDK.getBOAPI().update("BO_TJ_HTSQJL", boHtsqjl);
-                ctx.setVariable("fkBxDgBranch", "1");
-                System.out.println("个税付款单日志strScFlg555："+strScFlg);
-            }
-//        } else {
-//            if (lsboFk.size() > 0) {
-//                SDK.getBOAPI().removeByBindId("BO_TJ_YC_FK_S", strBindId);
-//                BO boUpd = new BO();
-//                boUpd.setBindId(strBindId);
-//                boUpd.set("FKTYPE", "");
-//                boUpd.set("FKJEHJ", "0");
-//                SDK.getBOAPI().updateByBindId("BO_TJ_YC_FKBX_M", boUpd);
-//            }
-//        }
-        System.out.println("个税付款单日志11111111：");
-        String strSkdwNm = boFkbx.getString("SKDW"); // 收款单位
+            BigDecimal bdTmp1 = BigDecimal.ZERO;
+            BigDecimal bdTmp2 = BigDecimal.ZERO;
+            BO boHtsqjl = new BO();
+            boHtsqjl.setId(strHtsqId);
+            boHtsqjl.set("ZFKZJE", bdTmp1);
+            boHtsqjl.set("KPKZJE", bdTmp2);
+            ctx.setVariable("fkBxDgBranch", "1");
+        }
+        // 收款单位
+        String strSkdwNm = boFkbx.getString("SKDW");
         String strFksy = boFkbx.getString("FKSY");
         if ("工资奖金代发户".equals(strSkdwNm) && "工资".equals(strFksy)) {
-            System.out.println("个税付款单日志22222：");
             String strGzgsSql = "SELECT BXMXJE FROM BO_TJ_YC_BX_S WHERE FZLRMXXM_PK='SZ0415' AND BINDID='"
                     + strBindId + "'";
             String strGzgs = DBSql.getString(strGzgsSql);
-            System.out.println("个税付款单日志33333strGzgs："+strGzgs);
             if (UtilString.isNotEmpty(strGzgs)) {
                 BigDecimal bdGzgs = new BigDecimal(strGzgs);
                 BigDecimal bdToFs = new BigDecimal("-1");
                 bdGzgs = bdGzgs.multiply(bdToFs);
-                String strFkdwNm = boFkbx.getString("FKDW"); // 付款单位
+                // 付款单位
+                String strFkdwNm = boFkbx.getString("FKDW");
                 String strJzbmId = ctx.getProcessInstance().getCreateUserDeptId();
                 String strUid = ctx.getProcessInstance().getCreateUser();
-                System.out.println("个税付款单日志444444：strFkdwNm"+strFkdwNm);
                 String title = "代扣代缴工资个税制单-" + strFkdwNm;
                 ProcessInstance processInstance = SDK.getProcessAPI()
                         .createProcessInstance("obj_fd6a8933299e4d4481e7dbd75ed0dadc", strUid, strJzbmId, null, title, null);
@@ -144,11 +104,9 @@ public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements Exec
                 boFks.set("XJLMXXM_PK", "SZ0415"); // 业务类型PK
                 boFks.set("XMMC", "无"); // 项目名称
                 boFks.set("XMMC_PK", "XM180010001"); // 项目名称PK
-                System.out.println("个税付款单日志5555555"+strFkdwNm);
                 UserContext uc = ctx.getUserContext();
                 SDK.getBOAPI().create("BO_TJ_YC_FK_S", boFks, processInstance, uc);
                 SDK.getTaskAPI().completeTask(taskInst.getId(), strUid);
-                System.out.println("个税付款单日志6666666"+strFkdwNm);
             }
         }
     }

@@ -70,7 +70,6 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
         
         String strJslx = boFkbx.getString("JSFS");
         List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list(); // 付款信息的明细数据
-        List<BO> lsboBx = ctx.getBOQuery("BO_TJ_YC_BX_S").list(); // 报销冲账的明细数据
         Double bdFkmx = 0.00;
         // 经办人节点、财务官节点
         if ("obj_ca0dcb6e71a00001da59e8713ec86620".equals(strNodeId)
@@ -179,18 +178,36 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
                 }
             }
             // 报销相关字段校验
-            if (lsboBx.size() > 0) {
+            String strBxBindId = ctx.getProcessInstance().getId();
+            RowMap rmBxStat = DBSql.getMap(
+                    "select COUNT(1) AS BXCNT from BO_TJ_YC_BX_S where BINDID = ?",
+                    new Object[]{strBxBindId});
+            int iBxCnt = rmBxStat == null ? 0 : rmBxStat.getInt("BXCNT");
+            if (iBxCnt > 0) {
                 if (UtilString.isEmpty(boFkbx.get("YFTYPE"))) {
                     throw new BPMNError("fkywFkBxDgFormCompleteValidate10", "报销类型未录入，请完成录入后再提交！");
                 }
-                for (BO boCxmx : lsboBx) {
-                    if (UtilString.isEmpty(boCxmx.get("FZLRMXXM")) || UtilString.isEmpty(boCxmx.get("FZLRMXXM_PK"))) {
+                // 只查询第一条异常明细，避免将整单数万条报销明细加载为 BO 再逐行校验
+                String strBxErrSql = "select ERRCODE from ("
+                        + "select case "
+                        + "when TRIM(FZLRMXXM) is null or TRIM(FZLRMXXM_PK) is null then 12 "
+                        + "when TRIM(XMMC) is null or TRIM(XMMC_PK) is null then 13 "
+                        + "when BXMXJE = 0 then 14 else 0 end as ERRCODE, CREATEDATE "
+                        + "from BO_TJ_YC_BX_S where BINDID = ? and ("
+                        + "TRIM(FZLRMXXM) is null or TRIM(FZLRMXXM_PK) is null "
+                        + "or TRIM(XMMC) is null or TRIM(XMMC_PK) is null "
+                        + "or BXMXJE = 0) "
+                        + "order by CREATEDATE asc, ID asc) where ROWNUM = 1";
+                RowMap rmBxErr = DBSql.getMap(strBxErrSql, new Object[]{strBxBindId});
+                if (rmBxErr != null) {
+                    int iBxErrCode = rmBxErr.getInt("ERRCODE");
+                    if (iBxErrCode == 12) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate12", "报销冲账明细的业务类型未录入，请完成录入后再提交！");
                     }
-                    if (UtilString.isEmpty(boCxmx.get("XMMC")) || UtilString.isEmpty(boCxmx.get("XMMC_PK"))) {
+                    if (iBxErrCode == 13) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate13", "报销冲账明细的项目名称未录入，请完成录入后再提交！");
                     }
-                    if (("0").equals(boCxmx.getString("BXMXJE"))) {
+                    if (iBxErrCode == 14) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate14", "报销冲账明细金额未录入，请完成录入后再提交！");
                     }
                 }

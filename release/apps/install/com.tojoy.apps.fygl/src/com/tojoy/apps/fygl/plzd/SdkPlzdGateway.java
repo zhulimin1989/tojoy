@@ -1,9 +1,18 @@
 package com.tojoy.apps.fygl.plzd;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.Timestamp;
+import java.sql.Types;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
@@ -27,6 +36,18 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 	private static final int BO_CREATE_CHUNK_SIZE = 200;
 	/** 批量归档每批 BINDID 数，避免 Oracle IN 超过 1000 项及单语句过大 */
 	private static final int ARCHIVE_CHUNK_SIZE = 500;
+	/** 报销明细 BO 达到该行数时走 JDBC 批量插入，较平台逐条 BOAPI 创建大幅降低开销 */
+	private static final int BX_BATCH_INSERT_MIN_ROWS = 200;
+	/** JDBC 批量插入的 JDBC batch 分块大小 */
+	private static final int BX_BATCH_INSERT_CHUNK_SIZE = 1000;
+	private static final String BX_TABLE = "BO_TJ_YC_BX_S";
+	/** 报销明细 BO 中由业务代码设置的列（与 BO_TJ_YC_BX_S 业务字段一致） */
+	private static final String[] BX_BUSINESS_COLUMNS = {
+			"YWZL", "FZLRMXXM", "XMMC", "BXMXJE", "YGXM", "YGBH", "FZLRMXXM_PK", "XMMC_PK",
+			"ACCOUNT_DEPARTMENT", "ACCOUNT_DEPARTMENT_PK", "OLDXMMC", "OLDXMMC_PK", "HSBM_PK",
+			"COST_TYPE", "COST_TYPE_PK", "DEPT_EXPENSE_ATTRIBUTE" };
+	private static final Set<String> BX_BUSINESS_COLUMN_SET = new HashSet<String>(Arrays.asList(BX_BUSINESS_COLUMNS));
+	private static final String BX_INSERT_SQL = buildBxInsertSql();
 
 	@Override
 	public ORGAPI getOrgAPI() {
@@ -155,8 +176,140 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 
 	@Override
 	public void createBoListByProcess(String boName, List<BO> list, Object processHandle, Object uc) {
+		if (list == null || list.isEmpty()) {
+			return;
+		}
 		ProcessHandle handle = (ProcessHandle) processHandle;
+		if (BX_TABLE.equals(boName) && list.size() >= BX_BATCH_INSERT_MIN_ROWS) {
+			batchInsertBxRows(list, handle, uc);
+			return;
+		}
 		SDK.getBOAPI().create(boName, list, handle.processInstance, (UserContext) uc);
+	}
+
+	/**
+	 * 报销明细 BO 走 JDBC 批量插入，替代平台逐条 BOAPI 创建的高开销路径。
+	 * 事务保持在同一连接内，失败整体回滚；字段与平台创建结果保持一致。
+	 */
+	private void batchInsertBxRows(List<BO> list, ProcessHandle handle, Object uc) {
+		ProcessInstance pi = handle.processInstance;
+		String processId = pi.getId();
+		String orgId = pi.getCreateUserOrgId();
+		String processDefId = pi.getProcessDefId();
+		UserContext userContext = uc == null ? null : (UserContext) uc;
+		String userId = userContext == null ? pi.getCreateUser() : userContext.getUID();
+		Timestamp now = new Timestamp(System.currentTimeMillis());
+		Connection conn = null;
+		boolean oldAutoCommit = true;
+		try {
+			conn = DBSql.open();
+			oldAutoCommit = conn.getAutoCommit();
+			conn.setAutoCommit(false);
+			executeBxBatchInsert(conn, list, processId, orgId, userId, processDefId, now);
+			conn.commit();
+		} catch (Exception ex) {
+			if (conn != null) {
+				try {
+					conn.rollback();
+				} catch (Exception ignore) {
+				}
+			}
+			if (ex instanceof RuntimeException) {
+				throw (RuntimeException) ex;
+			}
+			throw new RuntimeException("批量创建报销明细BO失败: " + ex.getMessage(), ex);
+		} finally {
+			if (conn != null) {
+				try {
+					conn.setAutoCommit(oldAutoCommit);
+				} catch (Exception ignore) {
+				}
+				try {
+					DBSql.close(conn);
+				} catch (Exception ignore) {
+				}
+			}
+		}
+	}
+
+	/** 在当前连接事务内执行报销明细批量插入，供正式路径与单元测试共用 */
+	static void executeBxBatchInsert(Connection conn, List<BO> list, String processId, String orgId,
+			String userId, String processDefId, Timestamp now) throws Exception {
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement(BX_INSERT_SQL);
+			int pending = 0;
+			for (BO bo : list) {
+				if (bo == null) {
+					throw new RuntimeException("批量创建报销明细BO失败：存在空BO对象");
+				}
+				validateBxBoFields(bo);
+				int idx = 1;
+				ps.setString(idx++, UUID.randomUUID().toString());
+				ps.setString(idx++, orgId);
+				ps.setString(idx++, processId);
+				ps.setTimestamp(idx++, now);
+				ps.setString(idx++, userId);
+				ps.setTimestamp(idx++, now);
+				ps.setString(idx++, userId);
+				ps.setString(idx++, processDefId);
+				ps.setInt(idx++, 0);
+				for (int i = 0; i < BX_BUSINESS_COLUMNS.length; i++) {
+					String col = BX_BUSINESS_COLUMNS[i];
+					Object value = bo.get(col);
+					if (value == null) {
+						ps.setNull(idx++, "BXMXJE".equals(col) ? Types.NUMERIC : Types.VARCHAR);
+					} else if ("BXMXJE".equals(col)) {
+						if (value instanceof BigDecimal) {
+							ps.setBigDecimal(idx++, (BigDecimal) value);
+						} else {
+							ps.setBigDecimal(idx++, new BigDecimal(String.valueOf(value).trim()));
+						}
+					} else {
+						ps.setString(idx++, String.valueOf(value));
+					}
+				}
+				ps.addBatch();
+				pending++;
+				if (pending >= BX_BATCH_INSERT_CHUNK_SIZE) {
+					ps.executeBatch();
+					pending = 0;
+				}
+			}
+			if (pending > 0) {
+				ps.executeBatch();
+			}
+		} finally {
+			if (ps != null) {
+				try {
+					ps.close();
+				} catch (Exception ignore) {
+				}
+			}
+		}
+	}
+
+	/** 防止 BO 后续新增字段时被批量插入静默丢弃，字段未配置时直接报错 */
+	private static void validateBxBoFields(BO bo) {
+		Map<String, Object> values = bo.asMap();
+		if (values == null || values.isEmpty()) {
+			return;
+		}
+		for (String key : values.keySet()) {
+			if (!BX_BUSINESS_COLUMN_SET.contains(key)) {
+				throw new RuntimeException("批量创建报销明细BO遇到未配置字段[" + key + "]，请先更新SdkPlzdGateway字段映射");
+			}
+		}
+	}
+
+	private static String buildBxInsertSql() {
+		StringBuilder cols = new StringBuilder("ID,ORGID,BINDID,CREATEDATE,CREATEUSER,UPDATEDATE,UPDATEUSER,PROCESSDEFID,ISEND");
+		StringBuilder ph = new StringBuilder("?,?,?,?,?,?,?,?,?");
+		for (int i = 0; i < BX_BUSINESS_COLUMNS.length; i++) {
+			cols.append(',').append(BX_BUSINESS_COLUMNS[i]);
+			ph.append(",?");
+		}
+		return "insert into " + BX_TABLE + " (" + cols + ") values (" + ph + ")";
 	}
 
 	@Override
