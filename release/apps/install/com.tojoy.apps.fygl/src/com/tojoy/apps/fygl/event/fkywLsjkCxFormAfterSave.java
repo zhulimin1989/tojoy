@@ -28,7 +28,7 @@ public class fkywLsjkCxFormAfterSave extends ExecuteListener{
 	@Override
 	public void execute(ProcessExecutionContext ctx) throws Exception {
 		List<BO> lsboBx = ctx.getBOQuery("BO_TJ_YC_BX_S").list();
-		BigDecimal bdBxmx = new BigDecimal("0.00");
+		BigDecimal bdBxmx = BigDecimal.ZERO; 
 		for (BO boBx : lsboBx) {
 			BigDecimal bdBxmxje = new BigDecimal(boBx.getString("BXMXJE"));
 			bdBxmx = bdBxmx.add(bdBxmxje);

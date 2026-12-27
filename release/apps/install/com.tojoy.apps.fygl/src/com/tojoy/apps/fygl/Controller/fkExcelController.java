@@ -115,8 +115,8 @@ public class fkExcelController {
             Map<String, GroupData> groups = new LinkedHashMap<String, GroupData>();
             int totalFkCount = 0;
             int totalBxCount = 0;
-            BigDecimal totalFkAmount = new BigDecimal("0.00");
-            BigDecimal totalBxAmount = new BigDecimal("0.00");
+            BigDecimal totalFkAmount = BigDecimal.ZERO; 
+            BigDecimal totalBxAmount = BigDecimal.ZERO; 
             for (ParsedRow pr : parsedRows) {
                 String groupKey = pr.fkdw + "\u0001" + pr.skdwnm + "\u0001" + pr.skdwzh + "\u0001"
                         + pr.htdh + "\u0001" + pr.jsfs + "\u0001" + pr.createUser;
@@ -642,7 +642,7 @@ public class fkExcelController {
         BO mainBo;
         List<BO> fks = new ArrayList<BO>();
         List<BO> bxs = new ArrayList<BO>();
-        BigDecimal fkTotal = new BigDecimal("0.00");
-        BigDecimal bxTotal = new BigDecimal("0.00");
+        BigDecimal fkTotal = BigDecimal.ZERO; 
+        BigDecimal bxTotal = BigDecimal.ZERO; 
     }
 }

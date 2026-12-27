@@ -62,8 +62,8 @@ public class fkExcelController
 
       List<RowMap> dgfkHeads = DBSql.getMaps(dgfkHeadSql, new Object[0]);
       if (dgfkHeads.size() > 0) {
-        BigDecimal bdFkjehj = new BigDecimal("0.00");
-        BigDecimal bdBxjehj = new BigDecimal("0.00");
+        BigDecimal bdFkjehj = BigDecimal.ZERO; 
+        BigDecimal bdBxjehj = BigDecimal.ZERO; 
         BO boFkbxM = new BO();
         BO boFks = new BO();
         BO boBxs = new BO();
@@ -75,8 +75,8 @@ public class fkExcelController
           boFkbxM = new BO();
           lsFks = new ArrayList();
           lsBxs = new ArrayList();
-          bdFkjehj = new BigDecimal("0.00");
-          bdBxjehj = new BigDecimal("0.00");
+          bdFkjehj = BigDecimal.ZERO; 
+          bdBxjehj = BigDecimal.ZERO; 
 
           boFkbxM.set("JBR", dgfkHead.getString("CREATEUSER"));
 

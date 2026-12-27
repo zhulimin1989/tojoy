@@ -31,7 +31,7 @@ public class fkywLsjkCxProcessCompleted extends ExecuteListener {
 		BO boLs = SDK.getBOAPI().query("BO_TJ_DCLSJK").addQuery("DJBH=", strLsdjbh).detail();
 		BigDecimal bdCxje = new BigDecimal(boM.getString("BXJEHJ"));
 		BigDecimal bdWcxje = new BigDecimal(boLs.getString("WCYE"));
-		BigDecimal bdTmp = new BigDecimal("0.00");
+		BigDecimal bdTmp; 
 		bdTmp = bdWcxje.subtract(bdCxje);
 		BO boLsData = new BO();
 		boLsData.setId(boLs.getId());

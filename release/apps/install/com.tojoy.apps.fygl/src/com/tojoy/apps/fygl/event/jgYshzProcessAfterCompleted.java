@@ -47,18 +47,18 @@ public class jgYshzProcessAfterCompleted extends ExecuteListener {
 				BO boYsbm = SDK.getBOAPI().query("BO_TJ_JG_YSBM").addQuery("BINDID=", strBindId)
 						.addQuery("SUBJECTNO=", strSubjectno).detail();
 
-				BigDecimal bdTmp1 = new BigDecimal("0.00");
-				BigDecimal bdTmp2 = new BigDecimal("0.00");
-				BigDecimal bdTmp3 = new BigDecimal("0.00");
-				BigDecimal bdTmp4 = new BigDecimal("0.00");
-				BigDecimal bdTmp5 = new BigDecimal("0.00");
-				BigDecimal bdTmp7 = new BigDecimal("0.00");
-				BigDecimal bdTmp6 = new BigDecimal("0.00");
-				BigDecimal bdTmp8 = new BigDecimal("0.00");
-				BigDecimal bdTmp9 = new BigDecimal("0.00");
-				BigDecimal bdTmp10 = new BigDecimal("0.00");
-				BigDecimal bdTmp11 = new BigDecimal("0.00");
-				BigDecimal bdTmp12 = new BigDecimal("0.00");
+				BigDecimal bdTmp1 = BigDecimal.ZERO; 
+				BigDecimal bdTmp2 = BigDecimal.ZERO; 
+				BigDecimal bdTmp3 = BigDecimal.ZERO; 
+				BigDecimal bdTmp4 = BigDecimal.ZERO; 
+				BigDecimal bdTmp5 = BigDecimal.ZERO; 
+				BigDecimal bdTmp7 = BigDecimal.ZERO; 
+				BigDecimal bdTmp6 = BigDecimal.ZERO; 
+				BigDecimal bdTmp8 = BigDecimal.ZERO; 
+				BigDecimal bdTmp9 = BigDecimal.ZERO; 
+				BigDecimal bdTmp10 = BigDecimal.ZERO; 
+				BigDecimal bdTmp11 = BigDecimal.ZERO; 
+				BigDecimal bdTmp12 = BigDecimal.ZERO; 
 
 				BO boyss = new BO();
 				boyss.setId(strId);

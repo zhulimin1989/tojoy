@@ -40,7 +40,7 @@ public class fkywYgJbrTaskAfterCreated extends ExecuteListener implements Execut
                 BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
                 BigDecimal bdYbxed = new BigDecimal(rmGzjf.getString("EDSY_FLD5")); // 已报销额度
                 BigDecimal bdZyedJsTmp = bdZyed.subtract(bdSqed); // 已经累计的申请额度加本单的申请额度
-                BigDecimal bdYe = new BigDecimal("0.00"); // 余额
+                BigDecimal bdYe; // 余额
                 bdYe = bdFfed.subtract(bdYbxed);
                 bdYe = bdYe.subtract(bdZyedJsTmp);
                 // 更新本单申请额度到额度使用状态表

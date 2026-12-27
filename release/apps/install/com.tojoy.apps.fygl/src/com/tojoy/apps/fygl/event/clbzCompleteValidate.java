@@ -34,7 +34,7 @@ public class clbzCompleteValidate extends InterruptListener implements Interrupt
         String bindId = ctx.getProcessInstance().getId();
         String dictSql = "select * from BO_EU_TRAVEL_SUBSIDY where bindid='" + bindId + "'";
         List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
-        if (dictRowMaps != null && dictRowMaps.size() > 0) {
+        if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
             for (RowMap boData : dictRowMaps) {
                 //扣款理由
                 String FK_WHERE = boData.getString("CCSY");

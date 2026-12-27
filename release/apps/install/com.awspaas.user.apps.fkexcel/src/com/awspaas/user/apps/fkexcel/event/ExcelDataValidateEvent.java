@@ -177,10 +177,6 @@ public class ExcelDataValidateEvent extends DataWindowValidateImport {
         if (ywlxcount == 0) {
             errorMsg.put("YWLX", "业务类型必须是在该行预算科目的下级或者是合同往来/非合同往来的下级！");
         }
-//        BigDecimal MONEY = new BigDecimal(bo.getString("MONEY"));
-//        if ((MONEY.compareTo(BigDecimal.ZERO) == 0) || (MONEY.compareTo(BigDecimal.ZERO) < 0)) {
-//            errorMsg.put("MONEY", "金额不能为负数！");
-//        }
         return bo;
     }
 }

@@ -34,8 +34,8 @@ public class fkywDgJbrTaskAfterUndo extends ExecuteListener implements ExecuteLi
         BigDecimal bdHtyf = new BigDecimal(boHtsq.getString("ZFKZJE"));
         BigDecimal bdHtKp = new BigDecimal(boHtsq.getString("KPKZJE"));
 
-        BigDecimal bdTmp1 = new BigDecimal("0.00");
-        BigDecimal bdTmp2 = new BigDecimal("0.00");
+        BigDecimal bdTmp1 = BigDecimal.ZERO; 
+        BigDecimal bdTmp2 = BigDecimal.ZERO; 
         if ("1".equals(boFkbx.get("FKTYPE"))) {
             bdTmp1 = bdHtyf.subtract(bdFkje);
         }

@@ -37,10 +37,10 @@ public class dgApplyCompletedAfter extends ExecuteListener {
             String strFkdjbh = boFkbxM.getString("DOCUMENT_NUMBER");
             String strFkje = boFkbxM.getString("TOTAL_PAYMENT");
             String strCxje = boFkbxM.getString("TOTAL_REIMBURSEMENT");
-            BigDecimal bdHtyf = new BigDecimal("0.00");
-            BigDecimal bdHtKp = new BigDecimal("0.00");
-            BigDecimal bdTmp1 = new BigDecimal("0.00");
-            BigDecimal bdTmp2 = new BigDecimal("0.00");
+            BigDecimal bdHtyf = BigDecimal.ZERO; 
+            BigDecimal bdHtKp = BigDecimal.ZERO; 
+            BigDecimal bdTmp1 = BigDecimal.ZERO; 
+            BigDecimal bdTmp2 = BigDecimal.ZERO; 
 
             String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE MA_CON_NO='"
                     + strHtdh + "' or CON_NO='" + strHtdh + "'";
@@ -76,10 +76,10 @@ public class dgApplyCompletedAfter extends ExecuteListener {
                 DBSql.update(strUpdSql);
             }
 
-            bdHtyf = new BigDecimal("0.00");
-            bdHtKp = new BigDecimal("0.00");
-            bdTmp1 = new BigDecimal("0.00");
-            bdTmp2 = new BigDecimal("0.00");
+            bdHtyf = BigDecimal.ZERO; 
+            bdHtKp = BigDecimal.ZERO; 
+            bdTmp1 = BigDecimal.ZERO; 
+            bdTmp2 = BigDecimal.ZERO; 
             String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO='"
                     + strHtdh + "'";
             List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{});

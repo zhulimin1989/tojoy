@@ -33,7 +33,7 @@ public class skywSgQrSrFormCompleteValidate extends InterruptListener implements
 			BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE")); // 金额
 			BigDecimal bdDkje = new BigDecimal(boYss.getString("SKJE")); // 收款金额
 			BigDecimal bdLjqrsrje = new BigDecimal(boYss.getString("LJQRSRJE")); // 累计确认收入金额
-			BigDecimal bdLjTmp = new BigDecimal("0.00");
+			BigDecimal bdLjTmp;
 			bdLjTmp = bdLjqrsrje.add(bdYsje);
 			if (bdLjTmp.compareTo(bdDkje) > 0) {
 				throw new BPMNError("skywXtQrSrFormCompleteValidate01", strDkbh + "的确认收入金额超出到款金额，请确认并修改后再提交！");

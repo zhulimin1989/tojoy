@@ -157,7 +157,7 @@ public class skdkController {
             BO boFkysM = new BO();
             // 收款信息
             List<BO> lsSkSData = new ArrayList<>();
-            BigDecimal bdDkHj = new BigDecimal("0.00");
+            BigDecimal bdDkHj = BigDecimal.ZERO; 
             for (Object element : jsaData) {
                 jsoData = null;
                 jsoData = JSONObject.fromObject(element);

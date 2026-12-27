@@ -33,29 +33,29 @@ public class abmRlcbtzImportBeforeEvent extends DataWindowBeforeImport {
             BO boAmb = new BO();
             boAmb = impData.getBo();
             //工资（含预留，实发） 固定工资+福利费+绩效工资+本月发预留1-本月预留1
-            BigDecimal bGzTmp = new BigDecimal("0.00");
+            BigDecimal bGzTmp = BigDecimal.ZERO; 
             // 固定工资
-            BigDecimal bGdgz = new BigDecimal("0.00");
+            BigDecimal bGdgz = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD11"))) {
                 bGdgz = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD11"));
             }
             // 福利费
-            BigDecimal bFlf = new BigDecimal("0.00");
+            BigDecimal bFlf = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD12"))) {
                 bGdgz = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD12"));
             }
             // 绩效工资
-            BigDecimal bJxgz = new BigDecimal("0.00");
+            BigDecimal bJxgz = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD13"))) {
                 bJxgz = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD13"));
             }
             // 本月预留1
-            BigDecimal bByyl1 = new BigDecimal("0.00");
+            BigDecimal bByyl1 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD22"))) {
                 bByyl1 = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD22"));
             }
             // 本月发预留1
-            BigDecimal bByfyl1 = new BigDecimal("0.00");
+            BigDecimal bByfyl1 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD23"))) {
                 bJxgz = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD23"));
             }
@@ -67,19 +67,19 @@ public class abmRlcbtzImportBeforeEvent extends DataWindowBeforeImport {
             boAmb.set("RLCBTZ_FLD35", bGzTmp);
 
             // 业务提成（含预留，实发） 业务提成+本月发预留2-本月预留2
-            BigDecimal bYwtcTmp = new BigDecimal("0.00");
+            BigDecimal bYwtcTmp = BigDecimal.ZERO; 
             // 业务提成
-            BigDecimal bYwtc = new BigDecimal("0.00");
+            BigDecimal bYwtc = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD16"))) {
                 bYwtc = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD16"));
             }
             // 本月发预留2
-            BigDecimal bByfyl2 = new BigDecimal("0.00");
+            BigDecimal bByfyl2 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD27"))) {
                 bByfyl2 = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD27"));
             }
             // 本月预留2
-            BigDecimal bByyl2 = new BigDecimal("0.00");
+            BigDecimal bByyl2 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD26"))) {
                 bByyl2 = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD26"));
             }
@@ -91,31 +91,31 @@ public class abmRlcbtzImportBeforeEvent extends DataWindowBeforeImport {
             // 其他奖金及补贴（含预留，实发）
             boAmb.set("RLCBTZ_FLD37", impData.getBo().get("RLCBTZ_FLD17"));
             // 公积金
-            BigDecimal bGjjTmp = new BigDecimal("0.00");
+            BigDecimal bGjjTmp = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD14"))) {
                 bGjjTmp = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD14"));
             }
             boAmb.set("RLCBTZ_FLD38", bGjjTmp);
             // 社保
-            BigDecimal bSbTmp = new BigDecimal("0.00");
+            BigDecimal bSbTmp = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD15"))) {
                 bSbTmp = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD15"));
             }
             boAmb.set("RLCBTZ_FLD39", bSbTmp);
             // 年终奖16薪 年终奖（年度绩效奖励）+本月发预留3-本月预留3
-            BigDecimal bNzjTmp = new BigDecimal("0.00");
+            BigDecimal bNzjTmp = BigDecimal.ZERO; 
             // 年终奖（年度绩效奖励）
-            BigDecimal bNzj = new BigDecimal("0.00");
+            BigDecimal bNzj = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD18"))) {
                 bNzj = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD18"));
             }
             // 本月发预留3
-            BigDecimal bByfyl3 = new BigDecimal("0.00");
+            BigDecimal bByfyl3 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD31"))) {
                 bByfyl3 = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD31"));
             }
             // 本月预留3
-            BigDecimal bByyl3 = new BigDecimal("0.00");
+            BigDecimal bByyl3 = BigDecimal.ZERO; 
             if (!UtilString.isEmpty(impData.getBo().get("RLCBTZ_FLD30"))) {
                 bByyl3 = new BigDecimal(impData.getBo().getString("RLCBTZ_FLD30"));
             }
@@ -124,7 +124,7 @@ public class abmRlcbtzImportBeforeEvent extends DataWindowBeforeImport {
             bNzjTmp = bNzjTmp.subtract(bByyl3);
             boAmb.set("RLCBTZ_FLD40", bNzjTmp);
             // 人力成本合计 工资（含预留，实发）+业务提成（含预留，实发）+公积金+社保+年终奖16薪
-            BigDecimal bRlcbhjTmp = new BigDecimal("0.00");
+            BigDecimal bRlcbhjTmp = BigDecimal.ZERO; 
             bRlcbhjTmp = bRlcbhjTmp.add(bGzTmp);
             bRlcbhjTmp = bRlcbhjTmp.add(bYwtcTmp);
             bRlcbhjTmp = bRlcbhjTmp.add(bGjjTmp);

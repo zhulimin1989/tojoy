@@ -312,7 +312,7 @@ public class fkywController_bak {
             SDK.getTaskAPI().setTrash(taskInst.getId(), false);
             int iLoopCnt = 1;
             List<BO> lsCxData = new ArrayList<>();
-            BigDecimal bdCxTmpje = new BigDecimal("0.00");
+            BigDecimal bdCxTmpje = BigDecimal.ZERO; 
             BO boFkbxm = new BO();
             for (Object element : jsaData) {
                 jsoData = null;
@@ -403,7 +403,7 @@ public class fkywController_bak {
                 ro.err("不允许发起非本组织制单！！！！");
                 return ro.toString();
             }
-            BigDecimal bdZero = new BigDecimal("0.00");
+            BigDecimal bdZero = BigDecimal.ZERO; 
             BigDecimal bdToFs = new BigDecimal("-1");
             String strYgwlDatas = "";
             List<String> lsZbDatas = new ArrayList<String>();
@@ -417,10 +417,10 @@ public class fkywController_bak {
                 String strCkFld1 = checkData.getString("GZCB_FLD1");
                 //所属月份
                 String strCkFld2 = checkData.getString("GZCB_FLD5");
-                BigDecimal QTKKHJ = checkData.get("QTKKHJ") != null ? new BigDecimal(checkData.getString("QTKKHJ")) : new BigDecimal("0.00");//其他扣款合计
+                BigDecimal QTKKHJ = checkData.get("QTKKHJ") != null ? new BigDecimal(checkData.getString("QTKKHJ")) : BigDecimal.ZERO; //其他扣款合计
                 String strYgSql = "SELECT nvl(sum(YGWL_FLD5),0) AS YGWLHJJE from BO_TJ_GZCB_YGWL where YGWL_FLD6=0 and CREATEUSER='"
                         + strUid + "' and YGWL_FLD1='" + strCkFld1 + "' and YGWL_FLD2='" + strCkFld2 + "'";
-                BigDecimal YGWLHJJE = !"".equals(DBSql.getString(strYgSql)) ? new BigDecimal(DBSql.getString(strYgSql)) : new BigDecimal("0.00");
+                BigDecimal YGWLHJJE = !"".equals(DBSql.getString(strYgSql)) ? new BigDecimal(DBSql.getString(strYgSql)) : BigDecimal.ZERO; 
                 if (QTKKHJ.compareTo(YGWLHJJE) != 0) {
                     String strMsg = strCkFld1 + "的员工往来金额合计不等于其他扣款合计";
                     ro.err(strMsg);
@@ -441,8 +441,8 @@ public class fkywController_bak {
             String strHsbmPk = "";
             String strBxHsbmSql = "";
             if (lsGzcb.size() > 0) {
-                BigDecimal bdFkjehj = new BigDecimal("0.00");
-                BigDecimal bdBxjehj = new BigDecimal("0.00");
+                BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                BigDecimal bdBxjehj = BigDecimal.ZERO; 
                 String oldFrdw = "";
                 String oldSsyf = "";
                 String strTmpUser = "";
@@ -453,19 +453,19 @@ public class fkywController_bak {
                 List<BO> lsBxs = new ArrayList<BO>();
                 List<BO> lsYgwl = new ArrayList<BO>();
                 // 大病
-                BigDecimal bdGzDb = new BigDecimal("0.00");
+                BigDecimal bdGzDb = BigDecimal.ZERO; 
                 // 养老
-                BigDecimal bdGzYl = new BigDecimal("0.00");
-                BigDecimal bdGzSy = new BigDecimal("0.00"); // 失业
-                BigDecimal bdGzQt = new BigDecimal("0.00"); // 其他保险
-                BigDecimal bdGzGjj = new BigDecimal("0.00"); // 公积金
-                BigDecimal bdGzSds = new BigDecimal("0.00"); // 个人所得税
-                BigDecimal bdGzYgwl = new BigDecimal("0.00"); // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
-                BigDecimal bdGzSf = new BigDecimal("0.00"); // 实发工资
-                BigDecimal bdTznYg = new BigDecimal("0.00"); // 本年度实发工资
-                BigDecimal bdYznYg = new BigDecimal("0.00"); // 以前年度实发工资
-                BigDecimal bdTznJj = new BigDecimal("0.00"); // 年终奖
-                BigDecimal bdYznJj = new BigDecimal("0.00"); // 年终奖
+                BigDecimal bdGzYl = BigDecimal.ZERO; 
+                BigDecimal bdGzSy = BigDecimal.ZERO; // 失业
+                BigDecimal bdGzQt = BigDecimal.ZERO; // 其他保险
+                BigDecimal bdGzGjj = BigDecimal.ZERO; // 公积金
+                BigDecimal bdGzSds = BigDecimal.ZERO; // 个人所得税
+                BigDecimal bdGzYgwl = BigDecimal.ZERO; // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
+                BigDecimal bdGzSf = BigDecimal.ZERO; // 实发工资
+                BigDecimal bdTznYg = BigDecimal.ZERO; // 本年度实发工资
+                BigDecimal bdYznYg = BigDecimal.ZERO; // 以前年度实发工资
+                BigDecimal bdTznJj = BigDecimal.ZERO; // 年终奖
+                BigDecimal bdYznJj = BigDecimal.ZERO; // 年终奖
 
                 for (RowMap rmGzcb : lsGzcb) {
                     if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmGzcb.get("GZCB_FLD1"))) {
@@ -481,7 +481,7 @@ public class fkywController_bak {
                             /* 报销冲账明细 */
 
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzcb.get("GZCB_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzcb.getString("GZCB_FLD9"));
                                 boBxs = new BO();
@@ -854,20 +854,20 @@ public class fkywController_bak {
                             }
                             SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                         }
-                        bdFkjehj = new BigDecimal("0.00");
-                        bdBxjehj = new BigDecimal("0.00");
-                        bdGzDb = new BigDecimal("0.00"); // 大病
-                        bdGzYl = new BigDecimal("0.00"); // 养老
-                        bdGzSy = new BigDecimal("0.00"); // 失业
-                        bdGzQt = new BigDecimal("0.00"); // 其他保险
-                        bdGzGjj = new BigDecimal("0.00"); // 公积金
-                        bdGzSds = new BigDecimal("0.00"); // 个人所得税
-                        bdGzYgwl = new BigDecimal("0.00"); // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
-                        bdGzSf = new BigDecimal("0.00"); // 实发工资
-                        bdTznYg = new BigDecimal("0.00"); // 本年度实发工资
-                        bdYznYg = new BigDecimal("0.00"); // 以前年度实发工资
-                        bdTznJj = new BigDecimal("0.00"); // 年终奖
-                        bdYznJj = new BigDecimal("0.00"); // 年终奖
+                        bdFkjehj = BigDecimal.ZERO; 
+                        bdBxjehj = BigDecimal.ZERO; 
+                        bdGzDb = BigDecimal.ZERO; // 大病
+                        bdGzYl = BigDecimal.ZERO; // 养老
+                        bdGzSy = BigDecimal.ZERO; // 失业
+                        bdGzQt = BigDecimal.ZERO; // 其他保险
+                        bdGzGjj = BigDecimal.ZERO; // 公积金
+                        bdGzSds = BigDecimal.ZERO; // 个人所得税
+                        bdGzYgwl = BigDecimal.ZERO; // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
+                        bdGzSf = BigDecimal.ZERO; // 实发工资
+                        bdTznYg = BigDecimal.ZERO; // 本年度实发工资
+                        bdYznYg = BigDecimal.ZERO; // 以前年度实发工资
+                        bdTznJj = BigDecimal.ZERO; // 年终奖
+                        bdYznJj = BigDecimal.ZERO; // 年终奖
                         oldFrdw = rmGzcb.getString("GZCB_FLD1");
                         oldSsyf = rmGzcb.getString("GZCB_FLD5");
 
@@ -906,7 +906,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzcb.get("GZCB_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzcb.getString("GZCB_FLD9"));
                                 boBxs = new BO();
@@ -1345,7 +1345,7 @@ public class fkywController_bak {
                 ro.err("不允许发起非本组织制单！！！！");
                 return ro.toString();
             }
-            BigDecimal bdZero = new BigDecimal("0.00");
+            BigDecimal bdZero = BigDecimal.ZERO; 
             BigDecimal bdToFs = new BigDecimal("-1");
             String strYgwlDatas = "";
             String strBm = "";
@@ -1385,8 +1385,8 @@ public class fkywController_bak {
             String strHsbmPk = "";
             String strBxHsbmSql = "";
             if (lsSbcb.size() > 0) {
-                BigDecimal bdFkjehj = new BigDecimal("0.00");
-                BigDecimal bdBxjehj = new BigDecimal("0.00");
+                BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                BigDecimal bdBxjehj = BigDecimal.ZERO; 
                 String oldFrdw = "";
                 String oldSsyf = "";
                 String strTmpUser = "";
@@ -1397,17 +1397,17 @@ public class fkywController_bak {
                 List<BO> lsFks = new ArrayList<BO>();
                 List<BO> lsYgwl = new ArrayList<BO>();
 
-                BigDecimal bdSbYlgr = new BigDecimal("0.00"); // 养老个人
-                BigDecimal bdSbSygr = new BigDecimal("0.00"); // 失业个人
-                BigDecimal bdSbMtgr = new BigDecimal("0.00"); // 医疗个人
-                BigDecimal bdSbQtgr = new BigDecimal("0.00"); // 其他保险个人
-                BigDecimal bdSbQtys = new BigDecimal("0.00"); // 其他应收
+                BigDecimal bdSbYlgr = BigDecimal.ZERO; // 养老个人
+                BigDecimal bdSbSygr = BigDecimal.ZERO; // 失业个人
+                BigDecimal bdSbMtgr = BigDecimal.ZERO; // 医疗个人
+                BigDecimal bdSbQtgr = BigDecimal.ZERO; // 其他保险个人
+                BigDecimal bdSbQtys = BigDecimal.ZERO; // 其他应收
 
-                BigDecimal bdSbYldw = new BigDecimal("0.00"); // 养老单位
-                BigDecimal bdSbSydw = new BigDecimal("0.00"); // 失业单位
-                BigDecimal bdSbGsdw = new BigDecimal("0.00"); // 工伤保险
-                BigDecimal bdSbMtdw = new BigDecimal("0.00"); // 医疗单位
-                BigDecimal bdSbQtdw = new BigDecimal("0.00"); // 其他保险单位
+                BigDecimal bdSbYldw = BigDecimal.ZERO; // 养老单位
+                BigDecimal bdSbSydw = BigDecimal.ZERO; // 失业单位
+                BigDecimal bdSbGsdw = BigDecimal.ZERO; // 工伤保险
+                BigDecimal bdSbMtdw = BigDecimal.ZERO; // 医疗单位
+                BigDecimal bdSbQtdw = BigDecimal.ZERO; // 其他保险单位
 
                 for (RowMap rmSbcb : lsSbcb) {
                     if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmSbcb.get("SBCB_FLD1"))) {
@@ -1420,7 +1420,7 @@ public class fkywController_bak {
                                 + "' group by BM.UNIFIED_CD";
                         strHsbmPk = DBSql.getString(strBxHsbmSql);
                         // 养老单位
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD8"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD8"));
                         }
@@ -1438,7 +1438,7 @@ public class fkywController_bak {
                         }
 
                         // 失业单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD10"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD10"));
                         }
@@ -1456,7 +1456,7 @@ public class fkywController_bak {
                         }
 
                         // 工伤保险
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD12"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD12"));
                         }
@@ -1474,7 +1474,7 @@ public class fkywController_bak {
                         }
 
                         // 医疗单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD13"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD13"));
                         }
@@ -1492,7 +1492,7 @@ public class fkywController_bak {
                         }
 
                         // 其他保险单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD15"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD15"));
                         }
@@ -1708,7 +1708,7 @@ public class fkywController_bak {
 
                         /* 付款明细 */
                         // 付款单中的养老保险=养老单位+养老个人
-                        BigDecimal bdSbYl = new BigDecimal("0.00");
+                        BigDecimal bdSbYl = BigDecimal.ZERO; 
                         bdSbYl = bdSbYlgr.add(bdSbYldw);
                         if (bdSbYl.compareTo(bdZero) > 0) {
                             boFks = new BO();
@@ -1724,7 +1724,7 @@ public class fkywController_bak {
                         }
 
                         // 付款单中的失业保险=失业单位+失业个人
-                        BigDecimal bdSbSy = new BigDecimal("0.00");
+                        BigDecimal bdSbSy = BigDecimal.ZERO; 
                         bdSbSy = bdSbSydw.add(bdSbSygr);
                         if (bdSbSy.compareTo(bdZero) > 0) {
                             boFks = new BO();
@@ -1754,7 +1754,7 @@ public class fkywController_bak {
                         }
 
                         // 付款单中的医疗保险=医疗单位+医疗个人
-                        BigDecimal bdSbMt = new BigDecimal("0.00");
+                        BigDecimal bdSbMt = BigDecimal.ZERO; 
                         bdSbMt = bdSbMtdw.add(bdSbMtgr);
                         if (bdSbMt.compareTo(bdZero) > 0) {
                             boFks = new BO();
@@ -1770,7 +1770,7 @@ public class fkywController_bak {
                         }
 
                         // 付款单中的其他保险=其他单位+其他个人
-                        BigDecimal bdSbQt = new BigDecimal("0.00");
+                        BigDecimal bdSbQt = BigDecimal.ZERO; 
                         bdSbQt = bdSbQtdw.add(bdSbQtgr);
                         if (bdSbQt.compareTo(bdZero) > 0) {
                             boFks = new BO();
@@ -1828,19 +1828,19 @@ public class fkywController_bak {
                             }
                             SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                         }
-                        bdFkjehj = new BigDecimal("0.00");
-                        bdBxjehj = new BigDecimal("0.00");
-                        bdSbYlgr = new BigDecimal("0.00"); // 养老个人
-                        bdSbSygr = new BigDecimal("0.00"); // 失业个人
-                        bdSbMtgr = new BigDecimal("0.00"); // 医疗个人
-                        bdSbQtgr = new BigDecimal("0.00"); // 其他保险个人
-                        bdSbQtys = new BigDecimal("0.00"); // 其他应收
+                        bdFkjehj = BigDecimal.ZERO; 
+                        bdBxjehj = BigDecimal.ZERO; 
+                        bdSbYlgr = BigDecimal.ZERO; // 养老个人
+                        bdSbSygr = BigDecimal.ZERO; // 失业个人
+                        bdSbMtgr = BigDecimal.ZERO; // 医疗个人
+                        bdSbQtgr = BigDecimal.ZERO; // 其他保险个人
+                        bdSbQtys = BigDecimal.ZERO; // 其他应收
 
-                        bdSbYldw = new BigDecimal("0.00"); // 养老单位
-                        bdSbSydw = new BigDecimal("0.00"); // 失业单位
-                        bdSbGsdw = new BigDecimal("0.00"); // 工伤保险
-                        bdSbMtdw = new BigDecimal("0.00"); // 医疗单位
-                        bdSbQtdw = new BigDecimal("0.00"); // 其他保险单位
+                        bdSbYldw = BigDecimal.ZERO; // 养老单位
+                        bdSbSydw = BigDecimal.ZERO; // 失业单位
+                        bdSbGsdw = BigDecimal.ZERO; // 工伤保险
+                        bdSbMtdw = BigDecimal.ZERO; // 医疗单位
+                        bdSbQtdw = BigDecimal.ZERO; // 其他保险单位
                         oldFrdw = rmSbcb.getString("SBCB_FLD1");
                         oldSsyf = rmSbcb.getString("SBCB_FLD5");
 
@@ -1872,7 +1872,7 @@ public class fkywController_bak {
                                 + "' group by BM.UNIFIED_CD";
                         strHsbmPk = DBSql.getString(strBxHsbmSql);
                         // 养老单位
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD8"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD8"));
                         }
@@ -1890,7 +1890,7 @@ public class fkywController_bak {
                         }
 
                         // 失业单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD10"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD10"));
                         }
@@ -1908,7 +1908,7 @@ public class fkywController_bak {
                         }
 
                         // 工伤保险
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD12"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD12"));
                         }
@@ -1926,7 +1926,7 @@ public class fkywController_bak {
                         }
 
                         // 医疗单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD13"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD13"));
                         }
@@ -1944,7 +1944,7 @@ public class fkywController_bak {
                         }
 
                         // 其他保险单位
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD15"))) {
                             bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD15"));
                         }
@@ -2157,7 +2157,7 @@ public class fkywController_bak {
 
                 /* 付款明细 */
                 // 付款单中的养老保险=养老单位+养老个人
-                BigDecimal bdSbYl = new BigDecimal("0.00");
+                BigDecimal bdSbYl = BigDecimal.ZERO; 
                 bdSbYl = bdSbYlgr.add(bdSbYldw);
                 if (bdSbYl.compareTo(bdZero) > 0) {
                     boFks = new BO();
@@ -2173,7 +2173,7 @@ public class fkywController_bak {
                 }
 
                 // 付款单中的失业保险=失业单位+失业个人
-                BigDecimal bdSbSy = new BigDecimal("0.00");
+                BigDecimal bdSbSy = BigDecimal.ZERO; 
                 bdSbSy = bdSbSydw.add(bdSbSygr);
                 if (bdSbSy.compareTo(bdZero) > 0) {
                     boFks = new BO();
@@ -2203,7 +2203,7 @@ public class fkywController_bak {
                 }
 
                 // 付款单中的医疗保险=医疗单位+医疗个人
-                BigDecimal bdSbMt = new BigDecimal("0.00");
+                BigDecimal bdSbMt = BigDecimal.ZERO; 
                 bdSbMt = bdSbMtdw.add(bdSbMtgr);
                 if (bdSbMt.compareTo(bdZero) > 0) {
                     boFks = new BO();
@@ -2219,7 +2219,7 @@ public class fkywController_bak {
                 }
 
                 // 付款单中的其他保险=其他单位+其他个人
-                BigDecimal bdSbQt = new BigDecimal("0.00");
+                BigDecimal bdSbQt = BigDecimal.ZERO; 
                 bdSbQt = bdSbQtdw.add(bdSbQtgr);
                 if (bdSbQt.compareTo(bdZero) > 0) {
                     boFks = new BO();
@@ -2345,7 +2345,7 @@ public class fkywController_bak {
             }
 
 
-            BigDecimal bdZero = new BigDecimal("0.00");
+            BigDecimal bdZero = BigDecimal.ZERO; 
             BigDecimal bdToFs = new BigDecimal("-1");
             String strYgwlDatas = "";
             String strBm = "";
@@ -2378,8 +2378,8 @@ public class fkywController_bak {
             String strHsbmPk = "";
             String strBxHsbmSql = "";
             if (lsGjcb.size() > 0) {
-                BigDecimal bdFkjehj = new BigDecimal("0.00");
-                BigDecimal bdBxjehj = new BigDecimal("0.00");
+                BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                BigDecimal bdBxjehj = BigDecimal.ZERO; 
                 String oldFrdw = "";
                 String oldSsyf = "";
                 String strTmpUser = "";
@@ -2388,15 +2388,15 @@ public class fkywController_bak {
                 BO boBxs = new BO();
                 List<BO> lsBxs = new ArrayList<BO>();
                 List<BO> lsYgwl = new ArrayList<BO>();
-                BigDecimal bdGjGjgr = new BigDecimal("0.00"); // 公积金个人
-                BigDecimal bdGjQtys = new BigDecimal("0.00"); // 其他应收
-                BigDecimal bdGjHj = new BigDecimal("0.00"); // 公积金合计
+                BigDecimal bdGjGjgr = BigDecimal.ZERO; // 公积金个人
+                BigDecimal bdGjQtys = BigDecimal.ZERO; // 其他应收
+                BigDecimal bdGjHj = BigDecimal.ZERO; // 公积金合计
                 for (RowMap rmGjcb : lsGjcb) {
                     if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmGjcb.get("GJCB_FLD1"))) {
                         /* 报销冲账明细 */
 
                         // 公积金企业
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGjcb.get("GJCB_FLD8"))) {
                             bdTmpbx = new BigDecimal(rmGjcb.getString("GJCB_FLD8"));
                         }
@@ -2587,11 +2587,11 @@ public class fkywController_bak {
                             }
                             SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                         }
-                        bdFkjehj = new BigDecimal("0.00");
-                        bdBxjehj = new BigDecimal("0.00");
-                        bdGjGjgr = new BigDecimal("0.00"); // 公积金个人
-                        bdGjQtys = new BigDecimal("0.00"); // 其他应收
-                        bdGjHj = new BigDecimal("0.00"); // 公积金合计
+                        bdFkjehj = BigDecimal.ZERO; 
+                        bdBxjehj = BigDecimal.ZERO; 
+                        bdGjGjgr = BigDecimal.ZERO; // 公积金个人
+                        bdGjQtys = BigDecimal.ZERO; // 其他应收
+                        bdGjHj = BigDecimal.ZERO; // 公积金合计
                         oldFrdw = rmGjcb.getString("GJCB_FLD1");
                         oldSsyf = rmGjcb.getString("GJCB_FLD5");
 
@@ -2614,7 +2614,7 @@ public class fkywController_bak {
                             }
                         }
                         // 公积金企业
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGjcb.get("GJCB_FLD8"))) {
                             bdTmpbx = new BigDecimal(rmGjcb.getString("GJCB_FLD8"));
                         }
@@ -2839,7 +2839,7 @@ public class fkywController_bak {
         ResponseObject ro = ResponseObject.newOkResponse();
         System.out.println("工资计提批量制单勾选:" + inParams);
         try {
-            BigDecimal bdZero = new BigDecimal("0.00");
+            BigDecimal bdZero = BigDecimal.ZERO; 
             BigDecimal bdToFs = new BigDecimal("-1");
             String strUid = uc.getUID();
             String strBm = "";
@@ -2855,7 +2855,7 @@ public class fkywController_bak {
             String strHsbmPk = "";
             String strBxHsbmSql = "";
             if (lsGzjt.size() > 0) {
-                BigDecimal bdBxjehj = new BigDecimal("0.00");
+                BigDecimal bdBxjehj = BigDecimal.ZERO; 
                 String oldFrdw = "";
                 String strTmpUser = "";
                 BO boFkbxM = new BO();
@@ -2872,7 +2872,7 @@ public class fkywController_bak {
                                 + "' group by BM.UNIFIED_CD";
                         strHsbmPk = DBSql.getString(strBxHsbmSql);
                         // 应发工资
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD9"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD9"));
                         }
@@ -2889,7 +2889,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 养老单位（16%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD10"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD10"));
                         }
@@ -2906,7 +2906,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 失业单位（0.5%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD11"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD11"));
                         }
@@ -2923,7 +2923,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 工伤保险（0.4%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD12"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD12"));
                         }
@@ -2940,7 +2940,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 医疗单位（9.8%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD13"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD13"));
                         }
@@ -2957,7 +2957,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 公积金企业
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD14"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD14"));
                         }
@@ -3027,7 +3027,7 @@ public class fkywController_bak {
                             }
                             SDK.getTaskAPI().completeTask(taskInst.getId(), strTmpUser);
                         }
-                        bdBxjehj = new BigDecimal("0.00");
+                        bdBxjehj = BigDecimal.ZERO; 
                         oldFrdw = rmGzjt.getString("GZJT_FLD1");
 
                         boFkbxM = new BO();
@@ -3042,7 +3042,7 @@ public class fkywController_bak {
                                 + "' group by BM.UNIFIED_CD";
                         strHsbmPk = DBSql.getString(strBxHsbmSql);
                         // 应发工资
-                        BigDecimal bdTmpbx = new BigDecimal("0.00");
+                        BigDecimal bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD9"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD9"));
                         }
@@ -3059,7 +3059,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 养老单位（16%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD10"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD10"));
                         }
@@ -3076,7 +3076,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 失业单位（0.5%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD11"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD11"));
                         }
@@ -3093,7 +3093,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 工伤保险（0.4%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD12"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD12"));
                         }
@@ -3110,7 +3110,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 医疗单位（9.8%）
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD13"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD13"));
                         }
@@ -3127,7 +3127,7 @@ public class fkywController_bak {
                             bdBxjehj = bdBxjehj.add(bdTmpbx);
                         }
                         // 公积金企业
-                        bdTmpbx = new BigDecimal("0.00");
+                        bdTmpbx = BigDecimal.ZERO; 
                         if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD14"))) {
                             bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD14"));
                         }
@@ -3256,7 +3256,7 @@ public class fkywController_bak {
                 return ro.toString();
             }
 
-            BigDecimal bdZero = new BigDecimal("0.00");
+            BigDecimal bdZero = BigDecimal.ZERO; 
             BigDecimal bdToFs = new BigDecimal("-1");
             if ("1".equals(zdType)) {
                 /** 工资成本 **/
@@ -3267,8 +3267,8 @@ public class fkywController_bak {
                         + " from BO_TJ_GZCB where GZCB_FLD24=0 and CREATEUSER='" + strUid + "' ORDER BY GZCB_FLD1";
                 List<RowMap> lsGzcb = DBSql.getMaps(strSql1, new Object[]{});
                 if (lsGzcb.size() > 0) {
-                    BigDecimal bdFkjehj = new BigDecimal("0.00");
-                    BigDecimal bdBxjehj = new BigDecimal("0.00");
+                    BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                    BigDecimal bdBxjehj = BigDecimal.ZERO; 
                     String oldFrdw = "";
                     String oldSsyf = "";
                     String strTmpUser = "";
@@ -3278,14 +3278,14 @@ public class fkywController_bak {
                     List<BO> lsBxs = new ArrayList<BO>();
                     List<BO> lsYgwl = new ArrayList<BO>();
 
-                    BigDecimal bdGzDb = new BigDecimal("0.00"); // 大病
-                    BigDecimal bdGzYl = new BigDecimal("0.00"); // 养老
-                    BigDecimal bdGzSy = new BigDecimal("0.00"); // 失业
-                    BigDecimal bdGzQt = new BigDecimal("0.00"); // 其他保险
-                    BigDecimal bdGzGjj = new BigDecimal("0.00"); // 公积金
-                    BigDecimal bdGzSds = new BigDecimal("0.00"); // 个人所得税
-                    BigDecimal bdGzYgwl = new BigDecimal("0.00"); // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
-                    BigDecimal bdGzSf = new BigDecimal("0.00"); // 实发工资
+                    BigDecimal bdGzDb = BigDecimal.ZERO; // 大病
+                    BigDecimal bdGzYl = BigDecimal.ZERO; // 养老
+                    BigDecimal bdGzSy = BigDecimal.ZERO; // 失业
+                    BigDecimal bdGzQt = BigDecimal.ZERO; // 其他保险
+                    BigDecimal bdGzGjj = BigDecimal.ZERO; // 公积金
+                    BigDecimal bdGzSds = BigDecimal.ZERO; // 个人所得税
+                    BigDecimal bdGzYgwl = BigDecimal.ZERO; // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
+                    BigDecimal bdGzSf = BigDecimal.ZERO; // 实发工资
                     for (RowMap rmGzcb : lsGzcb) {
                         if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmGzcb.get("GZCB_FLD1"))) {
                             /* 报销冲账明细 */
@@ -3295,7 +3295,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzcb.get("GZCB_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzcb.getString("GZCB_FLD9"));
                             }
@@ -3576,16 +3576,16 @@ public class fkywController_bak {
                                     DBSql.update(strUpdDSql);
                                 }
                             }
-                            bdFkjehj = new BigDecimal("0.00");
-                            bdBxjehj = new BigDecimal("0.00");
-                            bdGzDb = new BigDecimal("0.00"); // 大病
-                            bdGzYl = new BigDecimal("0.00"); // 养老
-                            bdGzSy = new BigDecimal("0.00"); // 失业
-                            bdGzQt = new BigDecimal("0.00"); // 其他保险
-                            bdGzGjj = new BigDecimal("0.00"); // 公积金
-                            bdGzSds = new BigDecimal("0.00"); // 个人所得税
-                            bdGzYgwl = new BigDecimal("0.00"); // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
-                            bdGzSf = new BigDecimal("0.00"); // 实发工资
+                            bdFkjehj = BigDecimal.ZERO; 
+                            bdBxjehj = BigDecimal.ZERO; 
+                            bdGzDb = BigDecimal.ZERO; // 大病
+                            bdGzYl = BigDecimal.ZERO; // 养老
+                            bdGzSy = BigDecimal.ZERO; // 失业
+                            bdGzQt = BigDecimal.ZERO; // 其他保险
+                            bdGzGjj = BigDecimal.ZERO; // 公积金
+                            bdGzSds = BigDecimal.ZERO; // 个人所得税
+                            bdGzYgwl = BigDecimal.ZERO; // 其他扣款（包括未领工资、其他应收员工及其他扣款等）
+                            bdGzSf = BigDecimal.ZERO; // 实发工资
                             oldFrdw = rmGzcb.getString("GZCB_FLD1");
                             oldSsyf = rmGzcb.getString("GZCB_FLD5");
 
@@ -3615,7 +3615,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzcb.get("GZCB_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzcb.getString("GZCB_FLD9"));
                             }
@@ -3889,8 +3889,8 @@ public class fkywController_bak {
                         + strUid + "' ORDER BY SBCB_FLD1";
                 List<RowMap> lsSbcb = DBSql.getMaps(strSql2, new Object[]{});
                 if (lsSbcb.size() > 0) {
-                    BigDecimal bdFkjehj = new BigDecimal("0.00");
-                    BigDecimal bdBxjehj = new BigDecimal("0.00");
+                    BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                    BigDecimal bdBxjehj = BigDecimal.ZERO; 
                     String oldFrdw = "";
                     String oldSsyf = "";
                     String strTmpUser = "";
@@ -3901,17 +3901,17 @@ public class fkywController_bak {
                     List<BO> lsFks = new ArrayList<BO>();
                     List<BO> lsYgwl = new ArrayList<BO>();
 
-                    BigDecimal bdSbYlgr = new BigDecimal("0.00"); // 养老个人
-                    BigDecimal bdSbSygr = new BigDecimal("0.00"); // 失业个人
-                    BigDecimal bdSbMtgr = new BigDecimal("0.00"); // 医疗个人
-                    BigDecimal bdSbQtgr = new BigDecimal("0.00"); // 其他保险个人
-                    BigDecimal bdSbQtys = new BigDecimal("0.00"); // 其他应收
+                    BigDecimal bdSbYlgr = BigDecimal.ZERO; // 养老个人
+                    BigDecimal bdSbSygr = BigDecimal.ZERO; // 失业个人
+                    BigDecimal bdSbMtgr = BigDecimal.ZERO; // 医疗个人
+                    BigDecimal bdSbQtgr = BigDecimal.ZERO; // 其他保险个人
+                    BigDecimal bdSbQtys = BigDecimal.ZERO; // 其他应收
 
-                    BigDecimal bdSbYldw = new BigDecimal("0.00"); // 养老单位
-                    BigDecimal bdSbSydw = new BigDecimal("0.00"); // 失业单位
-                    BigDecimal bdSbGsdw = new BigDecimal("0.00"); // 工伤保险
-                    BigDecimal bdSbMtdw = new BigDecimal("0.00"); // 医疗单位
-                    BigDecimal bdSbQtdw = new BigDecimal("0.00"); // 其他保险单位
+                    BigDecimal bdSbYldw = BigDecimal.ZERO; // 养老单位
+                    BigDecimal bdSbSydw = BigDecimal.ZERO; // 失业单位
+                    BigDecimal bdSbGsdw = BigDecimal.ZERO; // 工伤保险
+                    BigDecimal bdSbMtdw = BigDecimal.ZERO; // 医疗单位
+                    BigDecimal bdSbQtdw = BigDecimal.ZERO; // 其他保险单位
 
                     for (RowMap rmSbcb : lsSbcb) {
                         if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmSbcb.get("SBCB_FLD1"))) {
@@ -3922,7 +3922,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 养老单位
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD8"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD8"));
                             }
@@ -3938,7 +3938,7 @@ public class fkywController_bak {
                             }
 
                             // 失业单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD10"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD10"));
                             }
@@ -3954,7 +3954,7 @@ public class fkywController_bak {
                             }
 
                             // 工伤保险
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD12"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD12"));
                             }
@@ -3970,7 +3970,7 @@ public class fkywController_bak {
                             }
 
                             // 医疗单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD13"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD13"));
                             }
@@ -3986,7 +3986,7 @@ public class fkywController_bak {
                             }
 
                             // 其他保险单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD15"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD15"));
                             }
@@ -4207,7 +4207,7 @@ public class fkywController_bak {
 
                             /* 付款明细 */
                             // 付款单中的养老保险=养老单位+养老个人
-                            BigDecimal bdSbYl = new BigDecimal("0.00");
+                            BigDecimal bdSbYl = BigDecimal.ZERO; 
                             bdSbYl = bdSbYlgr.add(bdSbYldw);
                             if (bdSbYl.compareTo(bdZero) > 0) {
                                 boFks = new BO();
@@ -4223,7 +4223,7 @@ public class fkywController_bak {
                             }
 
                             // 付款单中的失业保险=失业单位+失业个人
-                            BigDecimal bdSbSy = new BigDecimal("0.00");
+                            BigDecimal bdSbSy = BigDecimal.ZERO; 
                             bdSbSy = bdSbSydw.add(bdSbSygr);
                             if (bdSbSy.compareTo(bdZero) > 0) {
                                 boFks = new BO();
@@ -4253,7 +4253,7 @@ public class fkywController_bak {
                             }
 
                             // 付款单中的医疗保险=医疗单位+医疗个人
-                            BigDecimal bdSbMt = new BigDecimal("0.00");
+                            BigDecimal bdSbMt = BigDecimal.ZERO; 
                             bdSbMt = bdSbMtdw.add(bdSbMtgr);
                             if (bdSbMt.compareTo(bdZero) > 0) {
                                 boFks = new BO();
@@ -4269,7 +4269,7 @@ public class fkywController_bak {
                             }
 
                             // 付款单中的其他保险=其他单位+其他个人
-                            BigDecimal bdSbQt = new BigDecimal("0.00");
+                            BigDecimal bdSbQt = BigDecimal.ZERO; 
                             bdSbQt = bdSbQtdw.add(bdSbQtgr);
                             if (bdSbQt.compareTo(bdZero) > 0) {
                                 boFks = new BO();
@@ -4320,19 +4320,19 @@ public class fkywController_bak {
                                     DBSql.update(strUpdDSql);
                                 }
                             }
-                            bdFkjehj = new BigDecimal("0.00");
-                            bdBxjehj = new BigDecimal("0.00");
-                            bdSbYlgr = new BigDecimal("0.00"); // 养老个人
-                            bdSbSygr = new BigDecimal("0.00"); // 失业个人
-                            bdSbMtgr = new BigDecimal("0.00"); // 医疗个人
-                            bdSbQtgr = new BigDecimal("0.00"); // 其他保险个人
-                            bdSbQtys = new BigDecimal("0.00"); // 其他应收
+                            bdFkjehj = BigDecimal.ZERO; 
+                            bdBxjehj = BigDecimal.ZERO; 
+                            bdSbYlgr = BigDecimal.ZERO; // 养老个人
+                            bdSbSygr = BigDecimal.ZERO; // 失业个人
+                            bdSbMtgr = BigDecimal.ZERO; // 医疗个人
+                            bdSbQtgr = BigDecimal.ZERO; // 其他保险个人
+                            bdSbQtys = BigDecimal.ZERO; // 其他应收
 
-                            bdSbYldw = new BigDecimal("0.00"); // 养老单位
-                            bdSbSydw = new BigDecimal("0.00"); // 失业单位
-                            bdSbGsdw = new BigDecimal("0.00"); // 工伤保险
-                            bdSbMtdw = new BigDecimal("0.00"); // 医疗单位
-                            bdSbQtdw = new BigDecimal("0.00"); // 其他保险单位
+                            bdSbYldw = BigDecimal.ZERO; // 养老单位
+                            bdSbSydw = BigDecimal.ZERO; // 失业单位
+                            bdSbGsdw = BigDecimal.ZERO; // 工伤保险
+                            bdSbMtdw = BigDecimal.ZERO; // 医疗单位
+                            bdSbQtdw = BigDecimal.ZERO; // 其他保险单位
                             oldFrdw = rmSbcb.getString("SBCB_FLD1");
                             oldSsyf = rmSbcb.getString("SBCB_FLD5");
 
@@ -4363,7 +4363,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 养老单位
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD8"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD8"));
                             }
@@ -4379,7 +4379,7 @@ public class fkywController_bak {
                             }
 
                             // 失业单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD10"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD10"));
                             }
@@ -4395,7 +4395,7 @@ public class fkywController_bak {
                             }
 
                             // 工伤保险
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD12"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD12"));
                             }
@@ -4411,7 +4411,7 @@ public class fkywController_bak {
                             }
 
                             // 医疗单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD13"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD13"));
                             }
@@ -4427,7 +4427,7 @@ public class fkywController_bak {
                             }
 
                             // 其他保险单位
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmSbcb.get("SBCB_FLD15"))) {
                                 bdTmpbx = new BigDecimal(rmSbcb.getString("SBCB_FLD15"));
                             }
@@ -4629,7 +4629,7 @@ public class fkywController_bak {
 
                     /* 付款明细 */
                     // 付款单中的养老保险=养老单位+养老个人
-                    BigDecimal bdSbYl = new BigDecimal("0.00");
+                    BigDecimal bdSbYl = BigDecimal.ZERO; 
                     bdSbYl = bdSbYlgr.add(bdSbYldw);
                     if (bdSbYl.compareTo(bdZero) > 0) {
                         boFks = new BO();
@@ -4645,7 +4645,7 @@ public class fkywController_bak {
                     }
 
                     // 付款单中的失业保险=失业单位+失业个人
-                    BigDecimal bdSbSy = new BigDecimal("0.00");
+                    BigDecimal bdSbSy = BigDecimal.ZERO; 
                     bdSbSy = bdSbSydw.add(bdSbSygr);
                     if (bdSbSy.compareTo(bdZero) > 0) {
                         boFks = new BO();
@@ -4675,7 +4675,7 @@ public class fkywController_bak {
                     }
 
                     // 付款单中的医疗保险=医疗单位+医疗个人
-                    BigDecimal bdSbMt = new BigDecimal("0.00");
+                    BigDecimal bdSbMt = BigDecimal.ZERO; 
                     bdSbMt = bdSbMtdw.add(bdSbMtgr);
                     if (bdSbMt.compareTo(bdZero) > 0) {
                         boFks = new BO();
@@ -4691,7 +4691,7 @@ public class fkywController_bak {
                     }
 
                     // 付款单中的其他保险=其他单位+其他个人
-                    BigDecimal bdSbQt = new BigDecimal("0.00");
+                    BigDecimal bdSbQt = BigDecimal.ZERO; 
                     bdSbQt = bdSbQtdw.add(bdSbQtgr);
                     if (bdSbQt.compareTo(bdZero) > 0) {
                         boFks = new BO();
@@ -4749,8 +4749,8 @@ public class fkywController_bak {
                         + strUid + "' ORDER BY GJCB_FLD1";
                 List<RowMap> lsGjcb = DBSql.getMaps(strSql3, new Object[]{});
                 if (lsGjcb.size() > 0) {
-                    BigDecimal bdFkjehj = new BigDecimal("0.00");
-                    BigDecimal bdBxjehj = new BigDecimal("0.00");
+                    BigDecimal bdFkjehj = BigDecimal.ZERO; 
+                    BigDecimal bdBxjehj = BigDecimal.ZERO; 
                     String oldFrdw = "";
                     String oldSsyf = "";
                     String strTmpUser = "";
@@ -4759,9 +4759,9 @@ public class fkywController_bak {
                     BO boBxs = new BO();
                     List<BO> lsBxs = new ArrayList<BO>();
                     List<BO> lsYgwl = new ArrayList<BO>();
-                    BigDecimal bdGjGjgr = new BigDecimal("0.00"); // 公积金个人
-                    BigDecimal bdGjQtys = new BigDecimal("0.00"); // 其他应收
-                    BigDecimal bdGjHj = new BigDecimal("0.00"); // 公积金合计
+                    BigDecimal bdGjGjgr = BigDecimal.ZERO; // 公积金个人
+                    BigDecimal bdGjQtys = BigDecimal.ZERO; // 其他应收
+                    BigDecimal bdGjHj = BigDecimal.ZERO; // 公积金合计
                     for (RowMap rmGjcb : lsGjcb) {
                         if (UtilString.isEmpty(oldFrdw) || oldFrdw.equals(rmGjcb.get("GJCB_FLD1"))) {
                             /* 报销冲账明细 */
@@ -4771,7 +4771,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 公积金企业
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGjcb.get("GJCB_FLD8"))) {
                                 bdTmpbx = new BigDecimal(rmGjcb.getString("GJCB_FLD8"));
                             }
@@ -4955,11 +4955,11 @@ public class fkywController_bak {
                                     DBSql.update(strUpdDSql);
                                 }
                             }
-                            bdFkjehj = new BigDecimal("0.00");
-                            bdBxjehj = new BigDecimal("0.00");
-                            bdGjGjgr = new BigDecimal("0.00"); // 公积金个人
-                            bdGjQtys = new BigDecimal("0.00"); // 其他应收
-                            bdGjHj = new BigDecimal("0.00"); // 公积金合计
+                            bdFkjehj = BigDecimal.ZERO; 
+                            bdBxjehj = BigDecimal.ZERO; 
+                            bdGjGjgr = BigDecimal.ZERO; // 公积金个人
+                            bdGjQtys = BigDecimal.ZERO; // 其他应收
+                            bdGjHj = BigDecimal.ZERO; // 公积金合计
                             oldFrdw = rmGjcb.getString("GJCB_FLD1");
                             oldSsyf = rmGjcb.getString("GJCB_FLD5");
 
@@ -4989,7 +4989,7 @@ public class fkywController_bak {
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
 
                             // 公积金企业
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGjcb.get("GJCB_FLD8"))) {
                                 bdTmpbx = new BigDecimal(rmGjcb.getString("GJCB_FLD8"));
                             }
@@ -5162,7 +5162,7 @@ public class fkywController_bak {
                         + strUid + "' ORDER BY GZJT_FLD1";
                 List<RowMap> lsGzjt = DBSql.getMaps(strSql4, new Object[]{});
                 if (lsGzjt.size() > 0) {
-                    BigDecimal bdBxjehj = new BigDecimal("0.00");
+                    BigDecimal bdBxjehj = BigDecimal.ZERO; 
                     String oldFrdw = "";
                     String strTmpUser = "";
                     BO boFkbxM = new BO();
@@ -5176,7 +5176,7 @@ public class fkywController_bak {
                                     + "' and XM_LV3_NM='" + rmGzjt.getString("GZJT_FLD3") + "'";
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD9"));
                             }
@@ -5191,7 +5191,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 养老单位（16%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD10"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD10"));
                             }
@@ -5206,7 +5206,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 失业单位（0.5%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD11"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD11"));
                             }
@@ -5221,7 +5221,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 工伤保险（0.4%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD12"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD12"));
                             }
@@ -5236,7 +5236,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 医疗单位（9.8%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD13"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD13"));
                             }
@@ -5251,7 +5251,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 公积金企业
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD14"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD14"));
                             }
@@ -5328,7 +5328,7 @@ public class fkywController_bak {
                                     SDK.getBOAPI().create("BO_TJ_YC_BX_S", lsBxs, processInstance, uc);
                                 }
                             }
-                            bdBxjehj = new BigDecimal("0.00");
+                            bdBxjehj = BigDecimal.ZERO; 
                             oldFrdw = rmGzjt.getString("GZJT_FLD1");
                             boFkbxM = new BO();
                             lsBxs = new ArrayList<BO>();
@@ -5339,7 +5339,7 @@ public class fkywController_bak {
                                     + "' and XM_LV3_NM='" + rmGzjt.getString("GZJT_FLD3") + "'";
                             RowMap rmXmm = DBSql.getMap(strXmmSql, new Object[]{});
                             // 应发工资
-                            BigDecimal bdTmpbx = new BigDecimal("0.00");
+                            BigDecimal bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD9"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD9"));
                             }
@@ -5354,7 +5354,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 养老单位（16%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD10"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD10"));
                             }
@@ -5369,7 +5369,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 失业单位（0.5%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD11"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD11"));
                             }
@@ -5384,7 +5384,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 工伤保险（0.4%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD12"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD12"));
                             }
@@ -5399,7 +5399,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 医疗单位（9.8%）
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD13"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD13"));
                             }
@@ -5414,7 +5414,7 @@ public class fkywController_bak {
                                 bdBxjehj = bdBxjehj.add(bdTmpbx);
                             }
                             // 公积金企业
-                            bdTmpbx = new BigDecimal("0.00");
+                            bdTmpbx = BigDecimal.ZERO; 
                             if (!UtilString.isEmpty(rmGzjt.get("GZJT_FLD14"))) {
                                 bdTmpbx = new BigDecimal(rmGzjt.getString("GZJT_FLD14"));
                             }

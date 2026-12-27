@@ -40,14 +40,14 @@ public class syncXmdkDataToSktz implements IJob {
                 + "LYQUA,SSQY,YGSSJT,YGSSSYB,YGSSGS,YGSSZJLTD,YGSSZJTD,YGSSJLTD,CYZXM,CYZGZDW,LJQJS_DATE,XMJSBL,YJSJE,HTBH,"
                 + "DDBH FROM BO_TJ_XMDKSJ A WHERE NOT EXISTS (SELECT DKBH FROM BO_TJ_XMSKTZ B WHERE B.DKBH=A.DKBH)";
         List<RowMap> lsXmdkData1 = DBSql.getMaps(strSlq1, new Object[]{});
-        BigDecimal bdZero = new BigDecimal("0.00");
+        BigDecimal bdZero = BigDecimal.ZERO; 
         BigDecimal bdToFs = new BigDecimal("-1");
         if (lsXmdkData1.size() > 0) {
             List<BO> lsSktz = new ArrayList<BO>();
             BO boSktz = new BO();
             for (RowMap rmXmdk : lsXmdkData1) {
                 boSktz = new BO();
-                BigDecimal bdTkje = new BigDecimal("0.00");
+                BigDecimal bdTkje = BigDecimal.ZERO; 
                 if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
                     bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
                 }
@@ -90,7 +90,7 @@ public class syncXmdkDataToSktz implements IJob {
                 String strDelSql = "DELETE FROM BO_TJ_XMSKTZ WHERE DKBH='" + strDkbh + "'";
                 DBSql.update(strDelSql);
                 boSktz = new BO();
-                BigDecimal bdTkje = new BigDecimal("0.00");
+                BigDecimal bdTkje = BigDecimal.ZERO; 
                 if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
                     bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
                 }

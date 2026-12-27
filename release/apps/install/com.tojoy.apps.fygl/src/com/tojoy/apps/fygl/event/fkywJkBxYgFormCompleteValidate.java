@@ -37,7 +37,7 @@ public class fkywJkBxYgFormCompleteValidate extends InterruptListener implements
 			BigDecimal bdFkjehj = new BigDecimal(boFkbx.getString("FKJEHJ"));
 			BigDecimal bdBxjehj = new BigDecimal(boFkbx.getString("BXJEHJ"));
 			List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
-			BigDecimal bdFkmx = new BigDecimal("0.00");
+			BigDecimal bdFkmx = BigDecimal.ZERO;
 			for (BO boFk : lsboFk) {
 				if (boFk.get("FKMXJE") != null) {
 					bdFkmx = bdFkmx.add(new BigDecimal(boFk.getString("FKMXJE")));
@@ -54,7 +54,7 @@ public class fkywJkBxYgFormCompleteValidate extends InterruptListener implements
 			}
 
 			List<BO> lsboBx = ctx.getBOQuery("BO_TJ_YC_BX_S").list();
-			BigDecimal bdBxmx = new BigDecimal("0.00");
+			BigDecimal bdBxmx = BigDecimal.ZERO; 
 			for (BO boBx : lsboBx) {
 				if (boBx.get("BXMXJE") != null) {
 					bdBxmx = bdBxmx.add(new BigDecimal(boBx.getString("BXMXJE")));

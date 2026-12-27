@@ -330,8 +330,8 @@ public class BpmSyncApiDeclare {
             JSONArray fkbodys = fkbxm.getJSONArray("fkbodys");
             JSONArray cxbodys = fkbxm.getJSONArray("cxbodys");
 
-            BigDecimal bdFkjehj = new BigDecimal("0.00");
-            BigDecimal bdBxjehj = new BigDecimal("0.00");
+            BigDecimal bdFkjehj = BigDecimal.ZERO; 
+            BigDecimal bdBxjehj = BigDecimal.ZERO; 
             BO boDGM = new BO();
             BO boFks = new BO();
             BO boBxs = new BO();

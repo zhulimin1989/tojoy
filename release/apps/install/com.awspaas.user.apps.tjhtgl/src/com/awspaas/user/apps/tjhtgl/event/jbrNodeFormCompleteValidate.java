@@ -42,7 +42,7 @@ public class jbrNodeFormCompleteValidate extends InterruptListener implements In
             throw new BPMNError("请填写履约方！");
         } else {
             String strHtamt = "";
-            new BigDecimal("0.00");
+            BigDecimal.ZERO; 
             // 合同金额CON_AMT
             if (UtilString.isEmpty(boHtzb.get("CON_AMT"))) {
                 strHtamt = "0";

@@ -67,7 +67,7 @@ public class skywXtQrDkTaskAfterComplete extends ExecuteListener implements Exec
 
                     BigDecimal bdYslj = new BigDecimal(rmHt.getString("YSLJ_AMT"));
                     BigDecimal bdDkje = new BigDecimal(boSks.getString("SKJE"));
-                    BigDecimal bdYsTmp = new BigDecimal("0.00");
+                    BigDecimal bdYsTmp; 
                     bdYsTmp = bdYslj.add(bdDkje);
                     SDK.getBOAPI().updateByBindId("BO_TJ_HTSQJL", strBindId, "YSLJ_AMT", bdYsTmp);
                 }

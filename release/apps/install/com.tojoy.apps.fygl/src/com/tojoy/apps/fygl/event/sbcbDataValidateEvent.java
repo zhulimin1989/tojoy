@@ -41,7 +41,7 @@ public class sbcbDataValidateEvent extends DataWindowValidateImport {
             BigDecimal v = ImportValidateUtils.parseAmount(bo, AMOUNT_FIELDS[i], errorMsg);
             if (v == null) {
                 amountError = true;
-                v = new BigDecimal("0.00");
+                v = BigDecimal.ZERO; 
             }
             vals[i] = v;
         }
@@ -85,7 +85,7 @@ public class sbcbDataValidateEvent extends DataWindowValidateImport {
             }
         }
         //add by ncm end
-
+        
         return bo;
     }
 

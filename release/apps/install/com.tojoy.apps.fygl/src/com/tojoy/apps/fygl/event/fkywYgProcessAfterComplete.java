@@ -38,7 +38,7 @@ public class fkywYgProcessAfterComplete extends ExecuteListener {
             BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
             BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
             BigDecimal bdYbxed = new BigDecimal(rmGzjf.getString("EDSY_FLD5")); // 已报销额度
-            BigDecimal bdYe = new BigDecimal("0.00"); // 余额
+            BigDecimal bdYe = BigDecimal.ZERO; // 余额
             // 占用额度计算
             bdZyed = bdZyed.subtract(bdSqed);
             // 结束(正常)

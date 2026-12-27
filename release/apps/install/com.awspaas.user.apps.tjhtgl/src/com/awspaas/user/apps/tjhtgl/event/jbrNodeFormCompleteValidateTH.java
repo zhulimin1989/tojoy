@@ -46,7 +46,7 @@ public class jbrNodeFormCompleteValidateTH extends InterruptListener implements 
                 throw new BPMNError("请填写履约方！");
             } else {
                 String strHtamt = "";
-                new BigDecimal("0.00");
+                BigDecimal.ZERO; 
                 if (UtilString.isEmpty(boHtzb.get("CON_AMT"))) {
                     strHtamt = "0";
                 } else {

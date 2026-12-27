@@ -38,7 +38,7 @@ public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements Exec
         List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
         String strJsfs = boFkbx.getString("JSFS");
         String strScFlg = ctx.getVariable("fkBxDgBranch").toString();
-        BigDecimal bdFkmx = new BigDecimal("0.00");
+        BigDecimal bdFkmx = BigDecimal.ZERO;
         ctx.setVariable("fysqBranch", "1");
         for (BO boFk : lsboFk) {
             if (boFk.get("FKMXJE") != null) {
@@ -48,7 +48,7 @@ public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements Exec
         // 付款金额合计
         SDK.getBOAPI().updateByBindId("BO_TJ_YC_FKBX_M", strBindId, "FKJEHJ", bdFkmx);
         if ("0".equals(strScFlg)) {
-            BigDecimal bdBxje = new BigDecimal("0.00");
+            BigDecimal bdBxje = BigDecimal.ZERO;
             if (boFkbx.get("BXJEHJ") != null) {
                 bdBxje = new BigDecimal(boFkbx.getString("BXJEHJ"));
             }

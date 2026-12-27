@@ -52,7 +52,7 @@ public class jgfzJyForFysq extends AbstExpression {
 				+ strJtId + "' and INSTR('" + strFqrLoca + "', DEPARTMENTNAME)>0";
 		String strYjdw = DBSql.getString(strFqrDwSql); // 一级单位
 		
-		// BigDecimal bdZero = new BigDecimal("0.00");
+		// BigDecimal bdZero = BigDecimal.ZERO; 
 		BigDecimal bdFkjehj = new BigDecimal(boFkm.getString("FKJEHJ")); // 付款金额合计
 		List<BO> lsFks = SDK.getBOAPI().query("BO_TJ_YC_FK_S").addQuery("BINDID=", strBindId).list();
 		if (lsFks.size() > 0) {
@@ -84,7 +84,7 @@ public class jgfzJyForFysq extends AbstExpression {
 							for (RowMap boGz : lsGz) {
 								String strGzNode = boGz.getString("GZ_NODE");
 								if (strGzNode.indexOf(strNodeId) != -1) {
-									BigDecimal bdJe = new BigDecimal("0.00");
+									BigDecimal bdJe = BigDecimal.ZERO; 
 									// 根据当前节点获取配置的授权金额
 									if ("1".equals(strNodeId)) {
 										bdJe = new BigDecimal(boGz.getString("GZ_JE1")); // 单位负责人授权金额

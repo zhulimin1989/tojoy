@@ -43,10 +43,10 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
             String strFkdjbh = boFkbxM.getString("DJBH");
             String strFkje = boFkbxM.getString("FKJEHJ");
             String strCxje = boFkbxM.getString("BXJEHJ");
-            BigDecimal bdHtyf = new BigDecimal("0.00");
-            BigDecimal bdHtKp = new BigDecimal("0.00");
-            BigDecimal bdTmp1 = new BigDecimal("0.00");
-            BigDecimal bdTmp2 = new BigDecimal("0.00");
+            BigDecimal bdHtyf = BigDecimal.ZERO;
+            BigDecimal bdHtKp = BigDecimal.ZERO;
+            BigDecimal bdTmp1 = BigDecimal.ZERO;
+            BigDecimal bdTmp2 = BigDecimal.ZERO;
 
             String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE MA_CON_NO='"
                     + strHtdh + "' or CON_NO='" + strHtdh + "'";
@@ -82,14 +82,14 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
                 DBSql.update(strUpdSql);
             }
 
-            bdHtyf = new BigDecimal("0.00");
-            bdHtKp = new BigDecimal("0.00");
-            bdTmp1 = new BigDecimal("0.00");
-            bdTmp2 = new BigDecimal("0.00");
+            bdHtyf = BigDecimal.ZERO;
+            bdHtKp = BigDecimal.ZERO;
+            bdTmp1 = BigDecimal.ZERO;
+            bdTmp2 = BigDecimal.ZERO;
             String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO='"
                     + strHtdh + "'";
             List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{});
-            if (lsHtmx.size() > 0) {
+            if (!lsHtmx.isEmpty()) {
                 int iLoop = 0;
                 for (RowMap rmHtmx : lsHtmx) {
                     if (iLoop == 0) {
@@ -148,108 +148,108 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
 
         //准备回写执行数
 
-//			//遍历付款
-//		    BO  boFkbhxM = ctx.getBO("BO_TJ_YC_FKBX_M");
-//		    //业务线
-//		    String YWX=boFkbhxM.getString("YWX");
-//		    String SSJT=boFkbhxM.getString("SSJT");
-//		    String REIMBURSEMENT_TYPE=boFkbhxM.getString("FKTYPE");
-//		    String zf="+";
-//		    if(REIMBURSEMENT_TYPE.equals("1")){
-//		    	zf="+";
-//		    }else{
-//		    	zf="-";
-//		    }
-//		    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM");
-//		    Date date = new Date();
-//		    String  SSYF=sdf.format(date);
-//		    String  BINDID =ctx.getProcessInstance().getId();
-//		    String  bindid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+YWX+"' and SSYF='"+SSYF+"' and isend='1' ");
-//			String sql="SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID ='"+BINDID+"' and XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)";
-//		    List<RowMap> dataList = DBSql.getMaps(sql);
-//		    String  YF=baseUtil.mounthP();
-//		    if  (dataList != null && dataList.size() > 0) {
-//				 for (RowMap rowMap : dataList) {
-//					 String BUSINESS_TYPE_PK=rowMap.getString("XJLMXXM_PK");
-//					 //明细金额
-//					 String DETAILED_AMOUNT=rowMap.getString("FKMXJE");
-//					 //指标名称
-//					 String zbmc=rowMap.getString("XJLMXXM");
-//					 //内部结算款   内部借款
-//					 if(BUSINESS_TYPE_PK.equals("SZ250102")||BUSINESS_TYPE_PK.equals("SZ250101")){
-//						 
-//						 String SKZBMC="";
-//						 if(BUSINESS_TYPE_PK.equals("SZ250102")){
-//							 SKZBMC="内部结算到款";
-//						 }else{
-//							 SKZBMC="内部利息收入";
-//						 }
-//						 String FKZBMC="";
-//						 if(BUSINESS_TYPE_PK.equals("SZ250102")){
-//							 FKZBMC="内部结算支出";
-//						 }else{
-//							 FKZBMC="内部利息支出";
-//						 }
-//						 //收款
-//						 String PAYEE_PK=rowMap.getString("PAYEE_PK");
-//						 //付款
-//						 String PAYMENT_UNIT_PK=rowMap.getString("PAYMENT_UNIT_PK");
-//						 
-//						 String  SK_UNIFIED_CD=DBSql.getString("select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYEE_PK+"'  and JTNM is not null  and  CLOSED='0') and parentdepartmentid <>'0'");
-//						 String  FK_UNIFIED_CD=DBSql.getString("select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYMENT_UNIT_PK+"'  and JTNM is not null  and  CLOSED='0') and parentdepartmentid <>'0'");
-//					     
-//						 String  sk_ywx="";
-//						 String  fk_ywx="";
-//						
-//						 if(!SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")&&!SK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")){
-//							 //天九总部
-//							 if(SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
-//								 sk_ywx="财务管理中心";
-//							 }else if(SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
-//								 sk_ywx="康老板集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
-//								 sk_ywx="康旅集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
-//								 sk_ywx="锦上集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
-//								 sk_ywx="数科集团事务";
-//							 }
-//							 String skbid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+sk_ywx+"' and SSYF='"+SSYF+"' and LCZT='1' ");
-//							 DBSql.update("update  BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"   where bindid='"+skbid+"' and ZBMC='"+SKZBMC+"'");
-//							
-//							 baseUtil.saveAfterZXHX(skbid); 
-//							 baseUtil.sumJt(SK_UNIFIED_CD,SSYF); 
-//						 }
-//						 if(!FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")&&!FK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")){
-//							 
-//							 //天九总部
-//							 if(SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
-//								 fk_ywx="财务管理中心";
-//							 }else if(SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
-//								 fk_ywx="康老板集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
-//								 fk_ywx="康旅集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
-//								 fk_ywx="锦上集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
-//								 fk_ywx="数科集团事务";
-//							 }else if(SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")){
-//								 fk_ywx="通航集团事务";
-//							 }
-//							 String fkbid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+fk_ywx+"' and SSYF='"+SSYF+"' and LCZT='1' ");
-//							 DBSql.update("update  BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"  where bindid='"+fkbid+"' and ZBMC='"+FKZBMC+"'");
-////							 String jtbid=DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='"+SK_UNIFIED_CD+"' and SSYF='"+SSYF+"' and LCZT='1' ");
-////							 DBSql.update("update  BO_EU_JTTB_Z  set  "+YF+"='"+YF+"+"+DETAILED_AMOUNT+"'   where bindid='"+jtbid+"' and ZBMC='"+FKZBMC+"'");
-//							 baseUtil.saveAfterZXHX(fkbid); 
-//							 baseUtil.sumJt(FK_UNIFIED_CD,SSYF); 
-//						 }
-//					 
-//					 }
-//					 DBSql.update("update   BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"  where ZBMC='"+zbmc+"' and bindid='"+bindid+"'");
-//				 }
-//			}
-//		     baseUtil.saveAfterZXHX(bindid); 
-//			 baseUtil.sumJt(SSJT,SSYF);
+        //			//遍历付款
+        //		    BO  boFkbhxM = ctx.getBO("BO_TJ_YC_FKBX_M");
+        //		    //业务线
+        //		    String YWX=boFkbhxM.getString("YWX");
+        //		    String SSJT=boFkbhxM.getString("SSJT");
+        //		    String REIMBURSEMENT_TYPE=boFkbhxM.getString("FKTYPE");
+        //		    String zf="+";
+        //		    if(REIMBURSEMENT_TYPE.equals("1")){
+        //		    	zf="+";
+        //		    }else{
+        //		    	zf="-";
+        //		    }
+        //		    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM");
+        //		    Date date = new Date();
+        //		    String  SSYF=sdf.format(date);
+        //		    String  BINDID =ctx.getProcessInstance().getId();
+        //		    String  bindid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+YWX+"' and SSYF='"+SSYF+"' and isend='1' ");
+        //			String sql="SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID ='"+BINDID+"' and XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)";
+        //		    List<RowMap> dataList = DBSql.getMaps(sql);
+        //		    String  YF=baseUtil.mounthP();
+        //		    if  (dataList != null && dataList.size() > 0) {
+        //				 for (RowMap rowMap : dataList) {
+        //					 String BUSINESS_TYPE_PK=rowMap.getString("XJLMXXM_PK");
+        //					 //明细金额
+        //					 String DETAILED_AMOUNT=rowMap.getString("FKMXJE");
+        //					 //指标名称
+        //					 String zbmc=rowMap.getString("XJLMXXM");
+        //					 //内部结算款   内部借款
+        //					 if(BUSINESS_TYPE_PK.equals("SZ250102")||BUSINESS_TYPE_PK.equals("SZ250101")){
+        //
+        //						 String SKZBMC="";
+        //						 if(BUSINESS_TYPE_PK.equals("SZ250102")){
+        //							 SKZBMC="内部结算到款";
+        //						 }else{
+        //							 SKZBMC="内部利息收入";
+        //						 }
+        //						 String FKZBMC="";
+        //						 if(BUSINESS_TYPE_PK.equals("SZ250102")){
+        //							 FKZBMC="内部结算支出";
+        //						 }else{
+        //							 FKZBMC="内部利息支出";
+        //						 }
+        //						 //收款
+        //						 String PAYEE_PK=rowMap.getString("PAYEE_PK");
+        //						 //付款
+        //						 String PAYMENT_UNIT_PK=rowMap.getString("PAYMENT_UNIT_PK");
+        //
+        //						 String  SK_UNIFIED_CD=DBSql.getString("select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYEE_PK+"'  and JTNM is not null  and  CLOSED='0') and parentdepartmentid <>'0'");
+        //						 String  FK_UNIFIED_CD=DBSql.getString("select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYMENT_UNIT_PK+"'  and JTNM is not null  and  CLOSED='0') and parentdepartmentid <>'0'");
+        //
+        //						 String  sk_ywx="";
+        //						 String  fk_ywx="";
+        //
+        //						 if(!SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")&&!SK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")){
+        //							 //天九总部
+        //							 if(SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
+        //								 sk_ywx="财务管理中心";
+        //							 }else if(SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
+        //								 sk_ywx="康老板集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
+        //								 sk_ywx="康旅集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
+        //								 sk_ywx="锦上集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
+        //								 sk_ywx="数科集团事务";
+        //							 }
+        //							 String skbid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+sk_ywx+"' and SSYF='"+SSYF+"' and LCZT='1' ");
+        //							 DBSql.update("update  BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"   where bindid='"+skbid+"' and ZBMC='"+SKZBMC+"'");
+        //
+        //							 baseUtil.saveAfterZXHX(skbid);
+        //							 baseUtil.sumJt(SK_UNIFIED_CD,SSYF);
+        //						 }
+        //						 if(!FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")&&!FK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")){
+        //
+        //							 //天九总部
+        //							 if(SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
+        //								 fk_ywx="财务管理中心";
+        //							 }else if(SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
+        //								 fk_ywx="康老板集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
+        //								 fk_ywx="康旅集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
+        //								 fk_ywx="锦上集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
+        //								 fk_ywx="数科集团事务";
+        //							 }else if(SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")){
+        //								 fk_ywx="通航集团事务";
+        //							 }
+        //							 String fkbid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+fk_ywx+"' and SSYF='"+SSYF+"' and LCZT='1' ");
+        //							 DBSql.update("update  BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"  where bindid='"+fkbid+"' and ZBMC='"+FKZBMC+"'");
+        ////							 String jtbid=DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='"+SK_UNIFIED_CD+"' and SSYF='"+SSYF+"' and LCZT='1' ");
+        ////							 DBSql.update("update  BO_EU_JTTB_Z  set  "+YF+"='"+YF+"+"+DETAILED_AMOUNT+"'   where bindid='"+jtbid+"' and ZBMC='"+FKZBMC+"'");
+        //							 baseUtil.saveAfterZXHX(fkbid);
+        //							 baseUtil.sumJt(FK_UNIFIED_CD,SSYF);
+        //						 }
+        //
+        //					 }
+        //					 DBSql.update("update   BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"  where ZBMC='"+zbmc+"' and bindid='"+bindid+"'");
+        //				 }
+        //			}
+        //		     baseUtil.saveAfterZXHX(bindid);
+        //			 baseUtil.sumJt(SSJT,SSYF);
     }
 
     public void execute(String bid) throws JobExecutionException {

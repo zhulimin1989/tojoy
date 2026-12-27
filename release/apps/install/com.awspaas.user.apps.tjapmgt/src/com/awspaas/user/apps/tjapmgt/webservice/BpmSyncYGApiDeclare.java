@@ -81,8 +81,8 @@ public class BpmSyncYGApiDeclare {
             JSONArray fkbodys = fkbxm.getJSONArray("fkbodys");
             // 冲销明细
             JSONArray cxbodys = fkbxm.getJSONArray("cxbodys");
-            BigDecimal bdFkjehj = new BigDecimal("0.00");
-            BigDecimal bdBxjehj = new BigDecimal("0.00");
+            BigDecimal bdFkjehj = BigDecimal.ZERO; 
+            BigDecimal bdBxjehj = BigDecimal.ZERO; 
             BO boYGM = new BO();
             List<BO> lsFks = new ArrayList<>();
             List<BO> lsBxs = new ArrayList<>();

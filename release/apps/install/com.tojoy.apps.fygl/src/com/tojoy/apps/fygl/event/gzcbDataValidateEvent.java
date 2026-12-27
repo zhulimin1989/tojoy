@@ -14,7 +14,7 @@ public class gzcbDataValidateEvent extends DataWindowValidateImport {
             "GZCB_FLD7", "GZCB_FLD8", "GZCB_FLD9", "GZCB_FLD10", "GZCB_FLD11", "GZCB_FLD12",
             "GZCB_FLD13", "GZCB_FLD14", "GZCB_FLD15", "GZCB_FLD16", "GZCB_FLD17", "GZCB_FLD18",
             "GZCB_FLD19", "GZCB_FLD20", "GZCB_FLD25" };
-    private static final BigDecimal ZERO = new BigDecimal("0.00");
+    private static final BigDecimal ZERO = BigDecimal.ZERO;
 
     public String getDescription() {
         return "工资成本数据导入校验事件";

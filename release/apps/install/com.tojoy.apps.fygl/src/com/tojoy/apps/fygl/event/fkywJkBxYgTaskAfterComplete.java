@@ -36,7 +36,7 @@ public class fkywJkBxYgTaskAfterComplete extends ExecuteListener implements Exec
 			String strJsfs = boFkbx.getString("JSFS");
 			List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
 			if (!"冲销".equals(strJsfs)) {
-				BigDecimal bdFkmx = new BigDecimal("0.00");
+				BigDecimal bdFkmx = BigDecimal.ZERO; 
 				for (BO boFk : lsboFk) {
 					if (boFk.get("FKMXJE") != null) {
 						bdFkmx = bdFkmx.add(new BigDecimal(boFk.getString("FKMXJE")));

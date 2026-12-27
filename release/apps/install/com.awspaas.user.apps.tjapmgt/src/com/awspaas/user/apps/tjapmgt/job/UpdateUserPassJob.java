@@ -54,9 +54,9 @@ public class UpdateUserPassJob implements IJob {
 	        //报销合计
 	        BigDecimal bdKplj = new BigDecimal(boFkbxM.getString("TOTAL_REIMBURSEMENT"));
 
-	        BigDecimal bdTmp1 = new BigDecimal("0.00");
-	        BigDecimal bdTmp2 = new BigDecimal("0.00");
-	        BigDecimal bdTmp3 = new BigDecimal("0.00");
+	        BigDecimal bdTmp1 = BigDecimal.ZERO; 
+	        BigDecimal bdTmp2 = BigDecimal.ZERO; 
+	        BigDecimal bdTmp3 = BigDecimal.ZERO; 
 	        //付款类型1:付款 2还款
 	        
 	        //付款类型=付款   已付累计金额+付款合计
@@ -170,9 +170,9 @@ public class UpdateUserPassJob implements IJob {
 	        //报销合计
 	        BigDecimal bdKplj = new BigDecimal(boFkbxM.getString("TOTAL_REIMBURSEMENT"));
 
-	        BigDecimal bdTmp1 = new BigDecimal("0.00");
-	        BigDecimal bdTmp2 = new BigDecimal("0.00");
-	        BigDecimal bdTmp3 = new BigDecimal("0.00");
+	        BigDecimal bdTmp1 = BigDecimal.ZERO; 
+	        BigDecimal bdTmp2 = BigDecimal.ZERO; 
+	        BigDecimal bdTmp3 = BigDecimal.ZERO; 
 	        //付款类型1:付款 2还款
 	        
 	        //付款类型=付款   已付累计金额+付款合计

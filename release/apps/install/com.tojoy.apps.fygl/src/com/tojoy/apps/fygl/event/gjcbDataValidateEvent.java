@@ -10,7 +10,7 @@ import com.tojoy.apps.fygl.util.ImportValidateUtils;
 
 public class gjcbDataValidateEvent extends DataWindowValidateImport {
     private static final String AMOUNT_FIELDS[] = { "GJCB_FLD8", "GJCB_FLD9", "GJCB_FLD10", "GJCB_FLD11" };
-    private static final BigDecimal ZERO = new BigDecimal("0.00");
+    private static final BigDecimal ZERO = BigDecimal.ZERO; 
 
     public String getDescription() {
         return "公积金成本数据导入校验事件";

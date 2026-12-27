@@ -31,7 +31,7 @@ public class skywSgQrSrTaskAfterComplete extends ExecuteListener implements Exec
 		String strDjbh = boSkysm.getString("DJBH");
 		String strYwlx = boSkysm.getString("SKTYPE");
 		List<BO> lsboYss = ctx.getBOQuery("BO_TJ_YC_YS_S").list();
-		BigDecimal bdSumJe = new BigDecimal("0.00");
+		BigDecimal bdSumJe = BigDecimal.ZERO; 
 		for (BO boYss : lsboYss) {
 			BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE")); // 金额
 			// 1:收款|2:退款

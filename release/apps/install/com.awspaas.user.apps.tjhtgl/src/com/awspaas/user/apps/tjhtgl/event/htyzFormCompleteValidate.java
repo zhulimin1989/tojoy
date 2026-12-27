@@ -31,7 +31,7 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
         String bindId = ctx.getProcessInstance().getId();
         String strHtamt = "";
-        BigDecimal bdZero = new BigDecimal("0.00");
+        BigDecimal bdZero = BigDecimal.ZERO; 
         if (UtilString.isEmpty(boHtzb.get("CON_AMT"))) {
             strHtamt = "0";
         } else {
