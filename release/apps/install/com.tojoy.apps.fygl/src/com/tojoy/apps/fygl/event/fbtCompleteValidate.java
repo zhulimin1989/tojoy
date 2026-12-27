@@ -33,7 +33,7 @@ public class fbtCompleteValidate extends InterruptListener implements InterruptL
         String bindId = ctx.getProcessInstance().getId();
         String dictSql = "select * from BO_TJ_FBT_MX where bindid='" + bindId + "'";
         List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
-        if (dictRowMaps != null && dictRowMaps.size() > 0) {
+        if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
             for (RowMap boData : dictRowMaps) {
                 //扣款理由
                 String FK_WHERE = boData.getString("KOUKUAN_SY");
@@ -50,7 +50,7 @@ public class fbtCompleteValidate extends InterruptListener implements InterruptL
                             strMgzfMsg = strMgzfMsg + "、";
                         }
                     }
-                    if (strMgzfMsg.length() > 0) {
+                    if (!strMgzfMsg.isEmpty()) {
                         strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
                         strMgzfMsg = "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
                         throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg);
