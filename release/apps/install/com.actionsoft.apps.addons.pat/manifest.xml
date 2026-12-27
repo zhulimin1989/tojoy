@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<app xmlns="http://www.actionsoft.com.cn/app">  
+  <name>流程自动化测试</name>  
+  <version>1.2</version>  
+  <buildNo>10</buildNo>  
+  <developer id="776cca9a287c8b4d63b9cad216aa3859" tablePrefix="ACT" url="http://www.actionsoft.com.cn">北京炎黄盈动科技发展有限责任公司</developer>  
+  <categoryVisible>false</categoryVisible>  
+  <description><![CDATA[提高对审批类流程的测试效率和测试质量]]></description>  
+  <details><![CDATA[这是一个实用的ADDONS扩展应用，可以免除测试人员频繁切换测试账号模拟申请以及审批的过程，缩短审批类流程的上线时间，提高用户满意度。该应用为流程配置人员测试审批路由提供完整工具和方法支持，包括测试用例编写（或自动生成）、分配测试用例、执行测试计划、自动生成测试报告等。
+
+基于测试结果，系统会根据未通过项自动生成问题列表，提高配置人员和测试人员的协作效率，并方便进行回归测试。为保持开发与测试进度同步进行，允许测试人员提前编写测试用例，即每个测试用例可以被一个独立的Excel文件定义、分发（用例编写人员将测试文件发送给实际测试人员）
+
+<b>测试用例</b>
+
+- 基于Excel模板编写测试用例
+- 根据填写的流程表单数据自动生成测试用例
+- 用例支持对BO数据、流程变量的初始化
+- 用例查询、上传、分配、下载、禁用、激活
+- 支持测试用例分配给多个流程（测试对象）
+- 支持测试用例分配给多个人员（测试人）
+
+<b>测试计划</b>
+
+- 允许批量设置多个流程发起人
+- 基于发起人数量自动生成测试计划
+
+<b>执行测试</b>
+
+- 一键完成测试计划的自动化执行
+- 对执行过程、测试进度时时更新
+
+<b>测试报告</b>
+
+- 根据测试过程生成网页版测试报告
+- 预览、下载、打印测试报告
+
+<b>测试问题</b>
+
+- 测试过程中出现无权限启动流程、参与者错误、事件抛出异常等影响流程向下执行的错误时，会自动生成测试问题
+- 对测试过程有疑义，可以人工添加测试问题
+- 对问题的修复、关闭
+- 方便测试人员进行自动化的回归测试
+
+ADDONS
+
+- 设计器环境中展示权限内的当前流程的测试资源
+- ADDONS中展示权限内的所有流程的测试资源
+
+**特别说明
+
+- 不允许在PRD生产环境执行自动化测试
+- 不支持附件
+- 不支持字段子表
+- 不支持对子流程数据的直接初始化（除非映射的数据已在父流程测试用例中设置）
+- 不支持的开始事件类型：消息开始事件、信号开始事件、时间开始事件
+- 不支持的结束事件类型：消息结束事件、信号结束事件、错误结束事件、结束补偿事件
+- 不支持所有捕获类事件、抛出类事件和边界类事件]]></details>  
+  <installListener/>  
+  <pluginListener>com.actionsoft.apps.addons.pat.Plugins</pluginListener>  
+  <startListener/>  
+  <stopListener/>  
+  <upgradeListener/>  
+  <uninstallListener/>  
+  <reloadable>true</reloadable>  
+  <requires/>  
+  <properties> 
+    <property action="edit" group="名称" name="testCaseName" title="测试用例名称" type="input" isSystem="false" desc="下载测试用例模板时，文件中的测试用例名字&lt;br&gt;支持以下自定义@公式以及平台通用@公式：&lt;br&gt;@processDefName：流程名称&lt;br&gt;@processDefVersionName：流程名称（带版本信息）&lt;br&gt;&lt;br&gt;提醒：建议保留流程名称信息，在流程自动化测试中，该信息很重要。" ref="">@processDefVersionName-@username-@datetime</property>  
+    <property action="edit" group="名称" name="batchPlanName" title="批计划名称" type="input" isSystem="false" desc="支持以下自定义@公式以及平台通用@公式：&lt;br&gt;@testCaseName(testCaseId)：测试用例名称，参数testCaseId会自动替换" ref="">@testCaseName(testCaseId) [ @userName-@datetime ]</property>  
+    <property action="edit" group="名称" name="planName" title="计划名称" type="input" isSystem="false" desc="支持以下自定义@公式以及平台通用@公式：&lt;br&gt;@testCaseName(testCaseId)：测试用例名称，参数testCaseId会自动替换&lt;br&gt;@batchPlanName：批计划名称，无需参数，取上下文的值&lt;br&gt;@planUser：计划执行人uid，无需参数，取上下文的值&lt;br&gt;@planUserName：计划执行人姓名，无需参数，取上下文的值" ref="">@batchPlanName-@planUser</property>  
+    <property action="edit" group="名称" name="toDoName" title="测试问题名称（系统生成）" type="input" isSystem="false" desc="支持以下自定义@公式以及平台通用@公式：&lt;br&gt;@exception：异常的message" ref="">系统出现错误：@exception</property>  
+    <property action="edit" group="名称" name="reportName" title="测试报告名称" type="input" isSystem="false" desc="支持以下自定义@公式以及平台通用@公式：&lt;br&gt;@testCaseName(testCaseId)：测试用例名称，参数testCaseId会自动替换&lt;br&gt;@batchPlanName(batchPlanId)：批计划名称，参数batchPlanId会自动替换" ref="">@batchPlanName(batchPlanId)</property>  
+    <property action="edit" group="其他" name="isShowFormToolbarButton" title="是否显示表单工具栏按钮" type="combox" isSystem="false" desc="" ref="显示:true|不显示:false">true</property> 
+  </properties>  
+  <allowStartup>true</allowStartup>  
+  <allowUpgradeByStore>true</allowUpgradeByStore>  
+  <depend versions="6.1">_bpm.portal</depend>  
+  <installDate>2026-12-27 13:36:07</installDate>  
+  <productId>46565423f914bf464f90588b0db3ef94</productId>  
+  <modelAdministrator/>  
+  <releaseDate>2017-09-15</releaseDate> 
+</app>

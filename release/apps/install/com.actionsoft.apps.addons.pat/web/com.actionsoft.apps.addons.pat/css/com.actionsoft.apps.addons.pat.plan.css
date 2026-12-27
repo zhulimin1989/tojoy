@@ -1,0 +1,1202 @@
+.content[index=batchPlan] > .head {
+    padding: 11px 20px;
+    height: 28px;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.content[index=batchPlan] .list {
+    padding: 0 0 6px 0;
+    height: calc(100% - 50px - 30px);
+    width: 100%;
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.content[index=batchPlan] .list .head {
+    height: 30px;
+    padding: 10px 20px;
+    background-color: #f1f5f8;
+}
+
+.content[index=batchPlan] .list .body {
+    width: calc(100%);
+    height: calc(100% - 50px);
+    overflow: auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.content[index=batchPlan] > .list > .body > .table {
+    width: 100%;
+    display: table;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr {
+    border-bottom: 1px solid #f0f0f0;
+    height: 78px;
+    width: 100%;
+    vertical-align: middle;
+    display: table-row;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr:hover {
+    background-color: #fafafa;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > *:not(.batchPlanDetailWrap) {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 15px 5px 15px 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdIndx {
+    width: 20px;
+    padding-left: 0;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdCB {
+    width: 25px;
+    padding-left: 0;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdName {
+
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdName > .batchPlanName {
+    min-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdName > .batchPlanName > .batchPlanNameText {
+    font-size: 14px;
+    font-weight: bold;
+    color: #323232;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdName > .batchPlanName > .batchPlanInfo {
+    width: 18px;
+    height: 18px;
+    visibility: hidden;
+    display: inline-block;
+    cursor: pointer;
+    background: url(../img/info.png) no-repeat center;
+    background-size: 18px;
+    vertical-align: middle;
+    margin-left: 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr:hover > .tdName > .batchPlanName > .batchPlanInfo {
+    visibility: visible;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdName > .testCaseName {
+    font-size: 13px;
+    color: #848484;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus {
+    min-width: 90px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .status {
+    padding-left: 22px;
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .status.success {
+    background: url(../img/status-success.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .status.failure {
+    background: url(../img/status-failure.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .status.un-execute {
+    background: url(../img/status-unexecute.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .endStyle {
+    padding-left: 22px;
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .endStyle.unfinished {
+    background: url(../img/endStyle-unend.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .endStyle.nature {
+    background: url(../img/endStyle-natrue.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .endStyle.manual {
+    background: url(../img/endStyle-manual.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdStatus > .endStyle.exception {
+    background: url(../img/endStyle-exception.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdTime {
+    min-width: 135px;
+    white-space: nowrap;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdTime > .startTime {
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdTime > .createUser {
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate {
+    text-align: right;
+    padding-right: 10px;
+    min-width: 170px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > div {
+    padding: 10px 10px 10px 0;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .run {
+    background: url("../img/run2.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .run:hover {
+    background: url("../img/run2-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .report {
+    background: url("../img/report1.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .report:hover {
+    background: url("../img/report1-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .toDo {
+    background: url("../img/todo1.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .toDo:hover {
+    background: url("../img/todo1-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .remarks {
+    background: url("../img/remarks.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .remarks:hover {
+    background: url("../img/remarks-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .moreOpt {
+    background: url("../img/moreOpt.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr > .tdOperate > .moreOpt:hover {
+    background: url("../img/moreOpt-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] .batchPlanDetailWrap {
+    display: none;
+    background-color: #ffffff;
+    overflow-y: auto;
+    position: fixed;
+    left: 600px;
+    top: 300px;
+    -webkit-border-radius: 5px;
+    border-radius: 5px;
+    border: 1px solid #d0d0d0;
+    box-shadow: 0 0 15px #f0f0f0;
+    padding: 0 10px 10px 10px;
+}
+
+.content[index=batchPlan] .batchPlanDetailWrap > .detailHeader {
+    font-size: 14px;
+    line-height: 40px;
+    height: 40px;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.content[index=batchPlan] .batchPlanDetailWrap > .detailHeader > .closeBatchPlanDetail {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: url("../img/closeSummary.png") no-repeat center;
+    background-size: 30px;
+    float: right;
+    position: relative;
+    top: 5px;
+    cursor: pointer;
+}
+
+.content[index=batchPlan] .batchPlanDetail {
+    display: table;
+}
+
+.content[index=batchPlan] .batchPlanDetail > .detailTR {
+    display: table-row;
+}
+
+.content[index=batchPlan] .batchPlanDetail > .detailTR > .detailColumn1 {
+    display: table-cell;
+    width: 50px;
+}
+
+.content[index=batchPlan] .batchPlanDetail > .detailTR > .detailColumn2 {
+    display: table-cell;
+    color: rgb(110, 110, 110);
+}
+
+.content[index=batchPlan] .optList {
+    border: 1px solid #dddddd;
+    box-shadow: 0 1px 6px #cccccc;
+    border-radius: 3px;
+    width: 140px !important;
+    height: 117px !important;
+    position: fixed;
+    background-color: #ffffff;
+}
+
+.content[index=batchPlan] .optList:before {
+    border-top: 0;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #c4c4c4;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+}
+
+.content[index=batchPlan] .optList:after {
+    border-top: 0;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #ffffff;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: -7px;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+    z-index: 1;
+}
+
+.content[index=batchPlan] .optList.gray:after {
+    border-bottom: 8px solid #e7e7e7;
+}
+
+.content[index=batchPlan] .optList.down:before {
+    border-top: 8px solid #c4c4c4;
+    border-right: 8px solid transparent;
+    border-bottom: 0;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+}
+
+.content[index=batchPlan] .optList.down:after {
+    border-top: 8px solid #ffffff;
+    border-right: 8px solid transparent;
+    border-bottom: 0;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: calc(50% + 50px);
+    margin-left: -8px;
+    z-index: 1;
+}
+
+.content[index=batchPlan] .optList.down.gray:after {
+    border-top: 8px solid #e7e7e7;
+}
+
+.content[index=batchPlan] .optList ul {
+    text-align: left;
+    z-index: 2;
+    position: relative;
+}
+
+.content[index=batchPlan] .optList ul li {
+    height: 38px;
+    line-height: 38px;
+    cursor: pointer;
+    background: no-repeat 10px;
+    background-size: 20px;
+    padding-left: 40px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.content[index=batchPlan] .optList ul li:hover {
+    background-color: #e7e7e7;
+}
+
+.content[index=batchPlan] .optList ul li.genReport {
+    background-image: url("../img/addReport.png");
+    background-size: 19px;
+}
+
+.content[index=batchPlan] .optList ul li.updateStatus {
+    background-image: url("../img/update-status.png");
+}
+
+.content[index=batchPlan] .optList ul li.updateName {
+    background-image: url("../img/update-title.png");
+}
+
+.content[index=batchPlan] .optList ul li.log {
+    background-image: url("../img/log.png");
+}
+
+.content[index=batchPlan] .optList ul li.result {
+    background-image: url("../img/update-result.png");
+}
+
+.content[index=batchPlan] .optList ul li.summary {
+    background-image: url("../img/add-summary.png");
+}
+
+.content[index=batchPlan] .optList ul li.remark {
+    background-image: url("../img/add-remark.png");
+    border-bottom: 0;
+}
+
+.content[index=batchPlan] > .emptyList {
+    position: absolute;
+    top: 53px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    background: #ffffff;
+}
+
+.content[index=batchPlan] > .emptyList > .emptyListText {
+    width: 380px;
+    height: 220px;
+    font-size: 15px;
+    color: #949494;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    -moz-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background: url(../img/listEmpty.png) no-repeat calc(50% - 1px) 50%;
+    background-size: 150px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList { /*planList使用了jquery的动态效果，变化时planList会被包裹一层样式，所以tr和planList之间不使用>*/
+    background-color: #ffffff;
+    position: absolute;
+    top: -50px;
+    bottom: -30px;
+    left: 0px;
+    right: 0px;
+    font-size: 0;
+    z-index: 2;
+    padding: 0;
+    display: none;
+    outline: none;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent {
+    display: inline-block;
+    width: calc(100% - 31px);
+    height: 100%;
+    font-size: 13px;
+    overflow: auto;
+    float: left;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .emptyList {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 31px;
+    z-index: 1000;
+    background: #ffffff;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .emptyList > .emptyListText {
+    width: 380px;
+    height: 220px;
+    font-size: 15px;
+    color: #949494;
+    text-align: center;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    -moz-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background: url(../img/listEmpty.png) no-repeat calc(50% - 1px) 50%;
+    background-size: 150px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table {
+    width: 100%;
+    /*display: table;*/
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr {
+    border-bottom: 1px solid #f0f0f0;
+    min-height: 68px;
+    width: 100%;
+    vertical-align: middle;
+}
+
+.plan-status-failure {
+    background-color: #fff5ca !important;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr:hover {
+    background-color: #fafafa;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > *:not(.planDetailWrap) {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 10px 5px 10px 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdIndx {
+    width: 20px;
+    padding-left: 10px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdName {
+    padding-left: 0;
+    width: calc(100% - 524px); /*如果名称之外的列宽变化，此处需调整以充满空白部分，从而使其他列靠右*/
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdName > .planName {
+    font-size: 14px;
+    font-weight: bold;
+    color: #323232;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: middle;
+    min-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdName > .startUser {
+
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus {
+    min-width: 90px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .status {
+    padding-left: 22px;
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .status.success {
+    background: url(../img/status-success.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .status.failure {
+    background: url(../img/status-failure.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .status.un-execute {
+    background: url(../img/status-unexecute.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .endStyle {
+    padding-left: 22px;
+    height: 24px;
+    line-height: 24px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .endStyle.unfinished {
+    background: url(../img/endStyle-unend.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .endStyle.nature {
+    background: url(../img/endStyle-natrue.png) no-repeat 1px;
+    background-size: 16px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .endStyle.manual {
+    background: url(../img/endStyle-manual.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdStatus > .endStyle.exception {
+    background: url(../img/endStyle-exception.png) no-repeat 0px;
+    background-size: 18px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .tdTime {
+    min-width: 205px;
+    white-space: nowrap;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate {
+    text-align: right;
+    padding-right: 10px;
+    min-width: 110px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > div {
+    padding: 10px 10px 10px 0;
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .process-track {
+    background: url("../img/process-track.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .process-track:hover {
+    background: url("../img/process-track-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .remarks {
+    background: url("../img/remarks.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .remarks:hover {
+    background: url("../img/remarks-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .moreOpt {
+    background: url("../img/moreOpt.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .moreOpt:hover {
+    background: url("../img/moreOpt-x.png") no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .expandPlanRow {
+    background: url(../img/expandPlan.png) no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .expandPlanRow.collapse {
+    background: url(../img/collapse.png) no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .expandPlanRow:hover {
+    background: url(../img/expandPlan-x.png) no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .operate > .expandPlanRow.collapse:hover {
+    background: url(../img/collapse-x.png) no-repeat center;
+    background-size: 26px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .planContent > .table > .tr > .planPath {
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 0;
+    display: none;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar {
+    display: inline-block;
+    width: 30px;
+    height: 100%;
+    border-left: 1px solid #82d284;
+    font-size: 16px;
+    position: absolute;
+    float: right;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.condition {
+    background: url(../img/condition.png) no-repeat 1px;
+    background-size: 25px;
+    padding: 11px 4px 0 4px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.condition:hover {
+    background: url(../img/condition-x.png) no-repeat 1px;
+    background-size: 25px;
+    padding: 11px 4px 0 4px;
+}
+
+.conditionWrap {
+    display: none;
+    background-color: #ffffff;
+    width: 400px;
+    height: 217px;
+    position: fixed;
+    top: 0;
+    right: 30px;
+    border-radius: 0px 0px 0px 5px;
+    -webkit-border-radius: 0px 0px 0px 5px;
+    -webkit-box-shadow: -4px 4px 11px 1px #9c9c9c;
+    -moz-box-shadow: -4px 4px 11px 1px #9c9c9c;
+    box-shadow: -4px 4px 11px 1px #9c9c9c;
+    font-size: 13px;
+    z-index: 1001;
+    border-right: 1px solid #c7c7ce;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.pack-up {
+    background: url(../img/pack-up.png) no-repeat 0;
+    background-size: 20px;
+    margin: 4px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.start {
+    background: url(../img/run1.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.start.gray {
+    background: url(../img/run1-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.rerun {
+    background: url(../img/rerun.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.rerun.gray {
+    background: url(../img/rerun-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.terminate {
+    background: url(../img/terminate.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.terminate.gray {
+    background: url(../img/terminate-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.collapse-all {
+    background: url(../img/collapseAll.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.collapse-all.gray {
+    background: url(../img/collapseAll-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.expand-all {
+    background: url(../img/expandPlanAll.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.expand-all.gray {
+    background: url(../img/expandPlanAll-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.add-plan {
+    background: url(../img/addPlan.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList > .toolbar > .tool-button.add-plan.gray {
+    background: url(../img/addPlan-gray.png) no-repeat;
+    background-size: 20px;
+    margin: 10px auto 5px;
+    cursor: default;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent {
+    width: 100%;
+    display: block;
+    background-color: #000000;
+    color: #00dd00;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPath {
+    padding: 0 20px 0 25px;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPath > div {
+    vertical-align: middle;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc {
+    display: inline-block;
+    width: calc(100% - 90px);
+    line-height: 32px;
+    padding-left: 10px;
+    margin-right: 10px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc.hasEnableToDo {
+    background-color: #fff000;
+    color: #007500;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc.hasUnableToDo {
+    background-color: #00ff2f;
+    color: #007500;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc > div {
+    vertical-align: middle;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc .taskDefName {
+    display: inline-block;
+    width: 120px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc .planPathTypeDesc {
+    display: inline-block;
+    width: 120px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .planPathDesc .other {
+    display: inline-block;
+    width: calc(100% - 250px);
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .addToDo {
+    display: inline-block;
+    width: 30px;
+    height: 32px;
+    background: url(../img/showToDoList.png) no-repeat 0;
+    background-size: 27px;
+    cursor: pointer;
+    vertical-align: top;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planPath .planPathContent .showToDoList {
+    display: inline-block;
+    width: 30px;
+    height: 32px;
+    background: url(../img/todo.png) no-repeat 0;
+    background-size: 27px;
+    cursor: pointer;
+    vertical-align: top;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetailWrap {
+    display: none;
+    background-color: #ffffff;
+    overflow-y: auto;
+    position: fixed;
+    left: 600px;
+    top: 300px;
+    -webkit-border-radius: 5px;
+    border-radius: 5px;
+    border: 1px solid #d0d0d0;
+    box-shadow: 0 0 15px #f0f0f0;
+    padding: 0 10px 10px 10px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetailWrap > .detailHeader {
+    font-size: 14px;
+    line-height: 40px;
+    height: 40px;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetailWrap > .detailHeader > .closePlanDetail {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    background: url("../img/closeSummary.png") no-repeat center;
+    background-size: 30px;
+    float: right;
+    position: relative;
+    top: 5px;
+    cursor: pointer;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetail {
+    display: table;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetail > .detailTR {
+    display: table-row;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetail > .detailTR > .detailColumn1 {
+    display: table-cell;
+    width: 50px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .planDetail > .detailTR > .detailColumn2 {
+    display: table-cell;
+    color: rgb(110, 110, 110);
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList {
+    border: 1px solid #dddddd;
+    box-shadow: 0 1px 6px #cccccc;
+    border-radius: 3px;
+    width: 140px !important;
+    height: 117px !important;
+    position: fixed;
+    background-color: #ffffff;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList:before {
+    border-top: 0;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #c4c4c4;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList:after {
+    border-top: 0;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid #ffffff;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: -7px;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+    z-index: 1;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList.gray:after {
+    border-bottom: 8px solid #e7e7e7;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList.down:before {
+    border-top: 8px solid #c4c4c4;
+    border-right: 8px solid transparent;
+    border-bottom: 0;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: calc(50% + 50px);
+    margin-left: -8px;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList.down:after {
+    border-top: 8px solid #ffffff;
+    border-right: 8px solid transparent;
+    border-bottom: 0;
+    border-left: 8px solid transparent;
+    width: 0;
+    height: 0;
+    content: '';
+    display: block;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: calc(50% + 50px);
+    margin-left: -8px;
+    z-index: 1;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList.down.gray:after {
+    border-top: 8px solid #e7e7e7;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul {
+    text-align: left;
+    z-index: 2;
+    position: relative;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul li {
+    height: 38px;
+    line-height: 38px;
+    cursor: pointer;
+    background: no-repeat 10px;
+    background-size: 20px;
+    padding-left: 40px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul li:hover {
+    background-color: #e7e7e7;
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul li.updateStatus {
+    background-image: url("../img/update-status.png");
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul li.updateName {
+    background-image: url("../img/update-title.png");
+}
+
+.content[index=batchPlan] > .list > .body > .table > .tr .planList .optList ul li.delete {
+    background-image: url("../img/delete.png");
+    background-size: 18px;
+}
+
+#batchPlanRemarksDialog .remarks-row {
+    display: table-row;
+    line-height: 20px;
+}
+
+#batchPlanRemarksDialog .remarks-row .remarks-text {
+    display: table-cell;
+    width: 500px;
+    border-bottom: 1px solid #d9d9d9;
+    padding-right: 20px;
+    padding-top: 10px;
+}
+
+#batchPlanRemarksDialog .remarks-row .remarks-text .text {
+
+}
+
+#batchPlanRemarksDialog .remarks-row .remarks-text .author {
+    font-size: 12px;
+    color: #919191;
+}
+
+#batchPlanRemarksDialog .remarks-row .remarks-style {
+    display: table-cell;
+    width: 82px;
+    vertical-align: middle;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+#planRemarksDialog .remarks-row {
+    display: table-row;
+    line-height: 20px;
+}
+
+#planRemarksDialog .remarks-row .remarks-text {
+    display: table-cell;
+    width: 500px;
+    border-bottom: 1px solid #d9d9d9;
+    padding-right: 20px;
+    padding-top: 10px;
+}
+
+#planRemarksDialog .remarks-row .remarks-text .text {
+
+}
+
+#planRemarksDialog .remarks-row .remarks-text .author {
+    font-size: 12px;
+    color: #919191;
+}
+
+#planRemarksDialog .remarks-row .remarks-style {
+    display: table-cell;
+    width: 82px;
+    vertical-align: middle;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+.hide-test-process {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: 30px;
+    height: 16px;
+    cursor: pointer;
+    background: url("../img/hide-test-process.png") no-repeat;
+    background-size: 28px;
+}
+
+.hide-test-process:hover {
+    background: url("../img/hide-test-process-x.png") no-repeat;
+    background-size: 28px;
+}
+
+.test-process {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    border: 1px solid #d3d3d3;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    width: 30%;
+    height: 40px;
+    z-index: 2;
+    -moz-transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    transform: translateX(-50%);
+    background-color: #ffffff;
+}
+
+.test-process .icon {
+    border-radius: 5px 0 0 5px;
+    -webkit-border-radius: 5px 0 0 5px;
+    width: 40px;
+    height: 40px;
+    float: left;
+}
+
+.test-process .close {
+    border-radius: 5px 0 0 5px;
+    -webkit-border-radius: 5px 0 0 5px;
+    width: 40px;
+    height: 40px;
+    float: right;
+    background: url("../img/closeProcess.png") no-repeat center;
+    background-size: 26px;
+    cursor: pointer;
+}
+
+.test-process .icon.testing {
+    background: url("../img/loading.gif");
+    background-size: 40px;
+}
+
+.test-process .icon.success {
+    background-size: 40px;
+    background: url("../img/status-success.png") no-repeat center;
+}
+
+.test-process .icon.failure {
+    background-size: 40px;
+    background: url("../img/status-failure.png") no-repeat center;
+}
+
+.test-process .icon.unexecute {
+    background-size: 40px;
+    background: url("../img/status-unexecute.png") no-repeat center;
+}
+
+.test-process .process {
+    width: calc(100% - 80px);
+    height: 100%;
+    float: right;
+}
+
+.test-process .process > div {
+    height: 100%;
+    display: inline-block;
+    text-align: center;
+    line-height: 40px;
+    font-size: 18px;
+}
+
+.test-process .process .unexecute {
+    background-color: #a2a2a2;
+}
+
+.test-process .process .success {
+    background-color: #59c85b;
+}
+
+.test-process .process .failure {
+    background-color: #ff0500;
+}

@@ -1,0 +1,340 @@
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    user-select: text;
+    -moz-user-select: text;
+    -webkit-user-select: text;
+    -ms-user-select: text; /*IE10、IE11会继承iframe外的设计器的user-select，需要初始化一下*/
+    overflow-y: hidden;
+}
+
+/**
+导航
+ */
+.wizard {
+    width: 63px;
+    height: 100%;
+    font-size: 0;
+    background-color: #383838;
+}
+
+.wizard .item {
+    box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+    height: 25%;
+    font-size: 15px;
+}
+
+.wizard .item .inner {
+    position: relative;
+    height: 85px;
+    border: 0;
+    top: calc(50% - 42px);
+    cursor: pointer;
+}
+
+.wizard .item .inner .text {
+    font-size: 13px;
+    color: #ffffff;
+    padding-top: 28px;
+    text-align: center;
+}
+
+.wizard .item .icon {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    margin: 0 auto;
+    position: relative;
+    top: 20px;
+    cursor: pointer;
+}
+
+.wizard .item[for=testCase] .icon {
+    background: url(../img/testCase.png);
+    background-size: 28px;
+}
+
+.wizard .item[for=batchPlan] .icon {
+    background: url(../img/batchPlan.png);
+    background-size: 28px;
+}
+
+.wizard .item[for=report] .icon {
+    background: url(../img/report.png);
+    background-size: 28px;
+}
+
+.wizard .item[for=toDo] .icon {
+    background: url(../img/todo.png);
+    background-size: 28px;
+}
+
+.wizard .item[for=toDo].current .icon {
+    background: url(../img/todoCurrent.png);
+    background-size: 28px;
+}
+
+.wizard .item[for=toDo] .toDoCount {
+    font-size: 12px;
+    position: relative;
+    top: -10px;
+    left: 21px;
+    padding-left: 1px;
+    background-color: #e23228;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    display: none;
+}
+
+.wizard .item.current .inner {
+    background: url("../img/wizard-bj.png");
+}
+
+.content {
+    position: absolute;
+    left: 63px;
+    bottom: 0;
+    top: 0;
+    right: 0;
+    min-width: 1030px; /*建议的最小宽度，恰好适配1366分辨率*/
+}
+
+/**
+排序
+ */
+.content[index] .list .head .order {
+    float: right;
+    display: inline-block;
+    font-size: 0;
+    height: 28px;
+    line-height: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    vertical-align: bottom;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.content[index] .list .head .order:hover {
+    background-color: #e5e5e5;
+}
+
+.content[index] .list .head .order .order-text {
+    font-size: 12px;
+    display: inline-block;
+    vertical-align: middle;
+    padding-left: 10px;
+    width: 90px;
+    text-align: right;
+}
+
+.content[index] .list .head .order .order-img {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 0 20px 0 10px;
+    cursor: pointer;
+}
+
+.content[index] .order-img > div {
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    background-size: 22px !important;
+}
+
+.content[index] .order-img .order-img-up-gray {
+    background: url("../img/order-up-gray.png") no-repeat center;
+}
+
+.content[index] .order-img .order-img-up-green {
+    background: url("../img/order-up-green.png") no-repeat center;
+}
+
+.content[index] .order-img .order-img-down-green {
+    background: url("../img/order-down-green.png") no-repeat center;
+}
+
+.content[index] .order-img .order-img-down-gray {
+    background: url("../img/order-down-gray.png") no-repeat center;
+}
+
+.content[index] .order-list-ul {
+    font-size: 12px;
+    display: none;
+    background-color: #ffffff;
+    line-height: 30px;
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    -webkit-box-shadow: rgba(0, 0, 0, 0.117647) 0 6px 6px, rgba(0, 0, 0, 0.117647) 0 1px 4px;
+    box-shadow: rgba(0, 0, 0, 0.117647) 0 6px 6px, rgba(0, 0, 0, 0.117647) 0 1px 4px;
+    border-left: 1px solid #e6e6e6;
+    border-right: 1px solid #e6e6e6;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.content[index] .order-list-ul li {
+    padding: 0 40px 0 10px;
+}
+
+.content[index] .order-list-ul li.current {
+    background: url(../img/currentOrder.png) no-repeat 118px;
+    background-size: 17px;
+}
+
+.content[index] .order-list-ul li:HOVER {
+    background-color: #f0f0f0;
+}
+
+/**
+分页组件
+ */
+.content[index] > .page {
+    position: absolute;
+    bottom: 0;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+/**
+显示隐藏
+ */
+.content[index] .block {
+    display: block !important;
+}
+
+.content[index] .none {
+    display: none !important;
+}
+
+/*刷新按钮*/
+.refreshImg {
+    width: 30px;
+    height: 28px;
+    display: inline-block;
+    position: relative;
+    top: -1px;
+    background: url(../img/refresh.png);
+    margin-left: 10px;
+    vertical-align: middle;
+    background-size: 30px;
+    cursor: pointer;
+}
+
+.refreshImg:hover {
+    background: url("../img/refresh-x.png");
+    background-size: 30px;
+}
+
+/*select2的x号*/
+span.select2-selection__clear {
+    color: #59c85b !important;
+}
+
+/*select2 testCase*/
+.select2-testCase {
+    text-align: right;
+    color: #bbbbbb;
+    margin-top: 5px;
+}
+
+/*select2 batchPlan*/
+.select2-batchPlan-wrapper {
+    text-align: right;
+    margin-top: 5px;
+    color: #bbbbbb;
+}
+
+.select2-batchPlan-inner1 {
+    display: inline-block;
+}
+
+.select2-batchPlan-inner2 {
+    display: inline-block;
+    min-width: 40px;
+}
+
+/*容器工具*/
+#container-tools {
+    position: absolute;
+    right: 10px;
+    top: 14px;
+    z-index: 1;
+    width: 48px;
+    height: 22px;
+}
+
+#container-tools .maximize {
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    background: url("../img/pat-maxmize.png") no-repeat;
+    background-size: 22px;
+    display: inline-block;
+}
+
+#container-tools .maximize:hover {
+    background: url("../img/pat-maxmize-x.png") no-repeat;
+    background-size: 22px;
+}
+
+#container-tools .maximize.revert {
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    background: url(../img/pat-revert.png) no-repeat;
+    background-size: 24px;
+    display: inline-block;
+}
+
+#container-tools .maximize.revert:hover {
+    background: url("../img/pat-revert-x.png") no-repeat;
+    background-size: 24px;
+}
+
+#container-tools .close {
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    background: url(../img/pat-close.png) no-repeat -3px -3px;
+    background-size: 28px;
+    display: inline-block;
+}
+
+#container-tools .close:hover {
+    background: url("../img/pat-close-x.png") no-repeat -3px -3px;
+    background-size: 28px;
+}
+
+.noscript {
+    z-index: 1;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 30px;
+    padding-top: 50px;
+}

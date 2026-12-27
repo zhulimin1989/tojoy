@@ -75,20 +75,21 @@ function exportNextEvent(){
 }
 /**导出excel文件*/
 function exportExcFile(exportType){
+	console.log("导出前BPMInstanceName--->"+BPMInstanceName);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
 	    data : {
 		    	sid : sid,
 		    	type : exportType ,
-		    	BPMInstanceName: expInstName,
+		    	BPMInstanceName: BPMInstanceName,
 		    	cmd : "com.actionsoft.apps.addons.orgimp_exportfile"
 	    },
 	    ok : function(r) {
 	    	logId =  r.data.logId;
-	    	expInstName = r.data.expInstName ;
-//	    	console.log("导出--->"+expInstName);
-	    	progressBarEvent(expInstName);
+			BPMInstanceName = r.data.BPMInstanceName ;
+	    	console.log("导出后--->"+BPMInstanceName);
+	    	progressBarEvent(BPMInstanceName);
 	    },
 	    err:function(r){
 	    	 $.simpleAlert("server exception");
@@ -97,42 +98,45 @@ function exportExcFile(exportType){
 }
 //渲染进度条
 function progressBarEvent(){
-//	console.log("进度条方法开始时--->"+expInstName);
-	awsui.ajax.request({
-	    url : "./jd",
-	    method : "POST",
-	    data : {
-		    	sid : sid,
-		    	logId : logId,
-		    	BPMInstanceName:expInstName,
-		    	cmd : "com.actionsoft.apps.addons.orgimp_getprogressdata"
-	    },
-	    ok : function(r) {
-	      	   var data = r.data.progress;
-	      	   var result = r.data.resultExport ;
-	      	   var downloadUrl = r.data.downloadUrl ;
-	      	   expInstName = r.data.expInstName ;
-	      		console.log("进度条方法ok--->"+expInstName);
-	      	   exportEditor.setValue(result);
-		       if(data!=0){
-		    	   var tmp = (data/100).toFixed(2);
-		    	   var overplus = tmp*100+"%";
-		    	   $("#progressviewRatio").css("width",overplus);
-		       }
-		       $("#export_progress").text(data+"%");
-		       var timeout_ExportProgressBar = setTimeout(progressBarEvent, 1000);	// 隔1m加载一次
-		       if(data==100){
-		    	   clearTimeout(timeout_ExportProgressBar);
-		    	   $("#export_download").show();
-				   $("#export_download").find("span").removeClass("grayBtn").addClass("green");
-				   $("#export_download").attr("href",downloadUrl);
-				   getLogList();
-		       }
-	    },
-	    err:function(r){
-	    	 $.simpleAlert("server exception");
-	    }
-	});
+	console.log("进度条方法开始时,BPMInstanceName--->"+BPMInstanceName,";logId-->"+logId);
+	setTimeout(
+		awsui.ajax.request({
+			url : "./jd",
+			method : "POST",
+			data : {
+				sid : sid,
+				logId : logId,
+				BPMInstanceName:BPMInstanceName,
+				cmd : "com.actionsoft.apps.addons.orgimp_getprogressdata"
+			},
+			ok : function(r) {
+				var data = r.data.progress;
+				var result = r.data.resultExport ;
+				var downloadUrl = r.data.downloadUrl ;
+				BPMInstanceName = r.data.BPMInstanceName ;
+				console.log("进度条方法ok--->"+BPMInstanceName);
+				exportEditor.setValue(result);
+				if(data!=0){
+					var tmp = (data/100).toFixed(2);
+					var overplus = tmp*100+"%";
+					$("#progressviewRatio").css("width",overplus);
+				}
+				$("#export_progress").text(data+"%");
+				var timeout_ExportProgressBar = setTimeout(progressBarEvent, 1000);	// 隔1m加载一次
+				if(data==100){
+					clearTimeout(timeout_ExportProgressBar);
+					$("#export_download").show();
+					$("#export_download").find("span").removeClass("grayBtn").addClass("green");
+					$("#export_download").attr("href",downloadUrl);
+					getLogList();
+				}
+			},
+			err:function(r){
+				$.simpleAlert("server exception");
+			}
+		}),1000
+	);
+
 }
 /*************************导入功能*****************************/
 /**导入按钮点击事件*/
@@ -174,16 +178,20 @@ function importDownloadEvent(importType){
 }
 /**获取模板链接*/
 function getExcelFileUrl(importType){
+	console.log("获取模板链接开始时,BPMInstanceName--->"+BPMInstanceName);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
 	    data : {
 		    	sid : sid,
 		    	type : importType ,
+				BPMInstanceName:BPMInstanceName,
 		    	cmd : "com.actionsoft.apps.addons.orgimp_exceltmpurl"
 	    },
 	    ok : function(r) {
 	       var url = r.data.url;
+			BPMInstanceName = r.data.BPMInstanceName ;
+			console.log("获取模板链接OK,BPMInstanceName--->"+BPMInstanceName);
 	       $("#import_download_excel").attr("href",url);
 	    },
 	    err:function(r){
@@ -296,6 +304,8 @@ function importUploadEvent(importType){
 /**继续导入按钮*/
 function importContinueEvent(fileValue,filename){
 	$("#import_continue").unbind('click').bind('click',function(e){
+		$("#import_continue").attr("disabled", "true");
+		$("#import_continue").addClass("disable");
 		$("#importdlg_title_tit").text("导入");
 		$("#importdlg_title_info").text("选择本地的Excel文件导入到组织结构");
 		$("#importstep_1").hide();
@@ -360,6 +370,7 @@ function importStopEvent(){
 }
 /**校验excel文件*/
 function checkExcelEvent(fileValue,filename){
+	console.log("校验excel文件开始时,BPMInstanceName--->"+BPMInstanceName);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
@@ -374,6 +385,7 @@ function checkExcelEvent(fileValue,filename){
 	    	var result = r.data.result ;
 	    	logId = r.data.logId ;
 	    	BPMInstanceName = r.data.BPMInstanceName ;
+			console.log("校验excel文件OK,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 	    	getCheckPorgress();
 	    },
 	    err:function(r){
@@ -382,6 +394,7 @@ function checkExcelEvent(fileValue,filename){
 	});
 }
 function getCheckPorgress(){
+	console.log("getCheckPorgress开始时,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
@@ -398,6 +411,7 @@ function getCheckPorgress(){
 	    	var validDataSize = obj.validDataSize ;
 	    	BPMInstanceName=r.data.BPMInstanceName ;
 	    	var progress = r.data.progress ;
+			console.log("getCheckPorgress 返回OK,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 //	    	console.log("validDataSize----->>>"+validDataSize);
 //	    	console.log("progress----->>>"+progress);
 	    	checkEditor.setValue(validMsg);
@@ -431,6 +445,7 @@ function getCheckPorgress(){
 }
 /**执行导入*/
 function executeImportEvent(fileValue){
+	console.log("执行导入开始时,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
@@ -444,6 +459,7 @@ function executeImportEvent(fileValue){
 	    ok : function(r) {
 	    	var result = r.data.result ;
 	    	BPMInstanceName = r.data.BPMInstanceName ;
+			console.log("执行导入OK,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 	    	if(result=="ok"){
 	    		//获取进度条数据和导入信息
 	    		getImportInfoEvent(fileValue);
@@ -456,6 +472,7 @@ function executeImportEvent(fileValue){
 }
 /**获取数据*/
 function getImportInfoEvent(fileValue){
+	console.log("获取数据开始时,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 	awsui.ajax.request({
 	    url : "./jd",
 	    method : "POST",
@@ -471,34 +488,38 @@ function getImportInfoEvent(fileValue){
 	    	importEditor.setValue(result);
 	    	var progress = r.data.progress ;
 	    	BPMInstanceName = r.data.BPMInstanceName ;
+			console.log("获取数据OK,BPMInstanceName--->"+BPMInstanceName,",logId->"+logId);
 //	    	console.log("执行导入--->"+progress);
 	    	if(progress!=0){
-		    	   var tmp = (progress/100).toFixed(2);
-		    	   var overplus = tmp*100+"%";
-		    	   $("#improgressviewRatio").css("width",overplus);
-		       }
-		       $("#import_progress").text(progress+"%");
-		       var timeout_ImportProgressBar = setTimeout(getImportInfoEvent, 1000);	// 隔1m加载一次
-		       if(progress==100){
-		    	   //导入完毕之后，显示关闭按钮
-		    	   $.simpleAlert("close");
-		    	   $("#importdlgbutton_continue").hide();
-		   		   $("#importdlgbutton_closed").show();
-		    	   clearTimeout(timeout_ImportProgressBar);
-		    	   getLogList();
-		       }else{
-		    	   if(progress>1){
-		    		   //导入过程中，上一步和继续导入按钮不可点击，终止导入可点击
-		    		   $("#importdlgbutton_continue").show();
-		    		   $("#importdlgbutton_closed").hide();
-		    		   $("#import_stop").removeAttr("disabled");
-		    		   $("#import_stop").removeClass("disable");
-		    		   $("#import_back2,#import_continue").attr("disabled", "true");
-		    		   $("#import_back2,#import_continue").addClass("disable");
-			    	   //终止导入
-			   		   importStopEvent();
-		    	   }
-		       }
+	    		if(progress<0){
+	    			progress =10;
+				}
+			   var tmp = (progress/100).toFixed(2);
+			   var overplus = tmp*100+"%";
+			   $("#improgressviewRatio").css("width",overplus);
+		   }
+		   $("#import_progress").text(progress+"%");
+		   var timeout_ImportProgressBar = setTimeout(getImportInfoEvent, 1000);	// 隔1m加载一次
+		   if(progress==100){
+			   //导入完毕之后，显示关闭按钮
+			   $.simpleAlert("close");
+			   $("#importdlgbutton_continue").hide();
+			   $("#importdlgbutton_closed").show();
+			   clearTimeout(timeout_ImportProgressBar);
+			   getLogList();
+		   }else{
+			   if(progress>1){
+				   //导入过程中，上一步和继续导入按钮不可点击，终止导入可点击
+				   $("#importdlgbutton_continue").show();
+				   $("#importdlgbutton_closed").hide();
+				   $("#import_stop").removeAttr("disabled");
+				   $("#import_stop").removeClass("disable");
+				   $("#import_back2,#import_continue").attr("disabled", "true");
+				   $("#import_back2,#import_continue").addClass("disable");
+				   //终止导入
+				   importStopEvent();
+			   }
+		   }
 	    },
 	    err:function(r){
 	    	 $.simpleAlert("获取导入数据日志信息失败","error",1000);
@@ -661,12 +682,14 @@ function readLog(id){
 	    url : "./jd",
 	    method : "POST",
 	    data : {
-		    	sid : sid,
-		    	type : filepath ,
-		    	cmd : "com.actionsoft.apps.addons.orgimp_readlog"
+			sid : sid,
+			type : filepath ,
+			BPMInstanceName: BPMInstanceName,
+		    cmd : "com.actionsoft.apps.addons.orgimp_readlog"
 	    },
 	    ok : function(r) {
 	       var logmsg = r.data.msg;
+			BPMInstanceName = r.data.BPMInstanceName;
 	       editor.setValue(logmsg);
 	    },
 	    err:function(r){
