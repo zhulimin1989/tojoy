@@ -34,15 +34,15 @@ public class dgApplyCompletedAfter extends ExecuteListener {
             String strFkdjbh = boFkbxM.getString("DOCUMENT_NUMBER");
             String strFkje = boFkbxM.getString("TOTAL_PAYMENT");
             String strCxje = boFkbxM.getString("TOTAL_REIMBURSEMENT");
-            BigDecimal bdHtyf = BigDecimal.ZERO; 
-            BigDecimal bdHtKp = BigDecimal.ZERO; 
-            BigDecimal bdTmp1 = BigDecimal.ZERO; 
-            BigDecimal bdTmp2 = BigDecimal.ZERO; 
+            BigDecimal bdHtyf = BigDecimal.ZERO;
+            BigDecimal bdHtKp = BigDecimal.ZERO;
+            BigDecimal bdTmp1 = BigDecimal.ZERO;
+            BigDecimal bdTmp2 = BigDecimal.ZERO;
 
             String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE MA_CON_NO='"
                     + strHtdh + "' or CON_NO='" + strHtdh + "'";
             List<RowMap> lsHistHtmx = DBSql.getMaps(strHistHtjlSql, new Object[]{});
-            if (lsHistHtmx.size() > 0) {
+            if (!lsHistHtmx.isEmpty()) {
                 int iLoop = 0;
                 for (RowMap rmHistHtmx : lsHistHtmx) {
                     if (iLoop == 0) {
@@ -73,14 +73,14 @@ public class dgApplyCompletedAfter extends ExecuteListener {
                 DBSql.update(strUpdSql);
             }
 
-            bdHtyf = BigDecimal.ZERO; 
-            bdHtKp = BigDecimal.ZERO; 
-            bdTmp1 = BigDecimal.ZERO; 
-            bdTmp2 = BigDecimal.ZERO; 
+            bdHtyf = BigDecimal.ZERO;
+            bdHtKp = BigDecimal.ZERO;
+            bdTmp1 = BigDecimal.ZERO;
+            bdTmp2 = BigDecimal.ZERO;
             String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO='"
                     + strHtdh + "'";
             List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{});
-            if (lsHtmx.size() > 0) {
+            if (!lsHtmx.isEmpty()) {
                 int iLoop = 0;
                 for (RowMap rmHtmx : lsHtmx) {
                     if (iLoop == 0) {

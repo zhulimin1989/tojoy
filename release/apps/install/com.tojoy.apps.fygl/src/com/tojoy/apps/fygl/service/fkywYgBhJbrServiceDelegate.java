@@ -5,7 +5,6 @@ import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.servicetask.ServiceDelegate;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilString;
 
 import java.math.BigDecimal;
 

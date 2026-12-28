@@ -35,9 +35,10 @@ public class skywXtQrSrTaskAfterComplete extends ExecuteListener implements Exec
         BigDecimal bdSumJe = BigDecimal.ZERO;
         for (BO boYss : lsboYss) {
             BigDecimal bdLjTmp;
-            String strDkbh = boYss.getString("DKBH"); // 对款编号
-            BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE")); // 金额
-
+            // 对款编号
+            String strDkbh = boYss.getString("DKBH");
+            // 金额
+            BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE"));
             BO boYwdk = SDK.getBOAPI().query("BO_TJ_XMDKSJ").addQuery("DKBH=", strDkbh).detail();
             String strLjqrsrje = boYwdk.getString("LJQRSRJE");
             BigDecimal bdLjqrsrje = new BigDecimal(strLjqrsrje);

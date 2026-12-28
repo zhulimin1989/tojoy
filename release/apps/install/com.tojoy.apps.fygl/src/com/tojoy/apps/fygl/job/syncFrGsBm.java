@@ -94,9 +94,8 @@ public class syncFrGsBm implements IJob {
                 + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
-        List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[]{});
-
-        if (lsData.size() > 0) {
+        List<RowMap> lsData = rdsapi.getMaps(strSql);
+        if (!lsData.isEmpty()) {
             System.out.println("法人单位部门同步开始时间lsData：" + lsData.get(0));
             String strUnfiedCd = "";
             for (RowMap rmData : lsData) {
@@ -161,7 +160,7 @@ public class syncFrGsBm implements IJob {
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
         List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[]{});
-        if (lsData.size() > 0) {
+        if (!lsData.isEmpty()) {
             String strUnfiedCd = "";
             for (RowMap rmData : lsData) {
                 if (null != rmData.get("UNIFIED_CD")) {

@@ -27,20 +27,16 @@ public class jbrTaskAfterComplete extends ExecuteListener implements ExecuteList
     }
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
-        
-
-    	
-    	
-    	BO boHtzb = ctx.getBO("BO_TJ_QTYHSSJL");
-    	//单位简码
-    	String HSDW_SHORT_CD = boHtzb.getString("HSDW_SHORT_CD");
-    	Date date=new Date();
-    	SimpleDateFormat  sdf = new SimpleDateFormat("yyyyMMdd");
-    	//审批单号
-    	String YJBH=HSDW_SHORT_CD+sdf.format(date)+SDK.getRuleAPI().executeAtScript("@sequence(@date(),3,0,1)");
-    	 BO boUpdateData = new BO();
-    	 boUpdateData.set("YJBH", YJBH);
-    	 boUpdateData.setBindId(ctx.getProcessInstance().getId());
-         SDK.getBOAPI().updateByBindId("BO_TJ_QTYHSSJL", boUpdateData);
+        BO boHtzb = ctx.getBO("BO_TJ_QTYHSSJL");
+        //单位简码
+        String HSDW_SHORT_CD = boHtzb.getString("HSDW_SHORT_CD");
+        Date date = new Date();
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMdd");
+        //审批单号
+        String YJBH = HSDW_SHORT_CD + sdf.format(date) + SDK.getRuleAPI().executeAtScript("@sequence(@date(),3,0,1)");
+        BO boUpdateData = new BO();
+        boUpdateData.set("YJBH", YJBH);
+        boUpdateData.setBindId(ctx.getProcessInstance().getId());
+        SDK.getBOAPI().updateByBindId("BO_TJ_QTYHSSJL", boUpdateData);
     }
 }

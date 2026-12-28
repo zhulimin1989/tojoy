@@ -245,5 +245,394 @@ function formOnload(){
   });
 }
 // ]]></script>
+<script>
+// 对公付款与报销流程v1.0（旧版表单）：
+// 在报销冲账明细子表(BO_TJ_YC_BX_S)选择核算部门(ACCOUNT_DEPARTMENT_PK)后，校验所选部门是否为末级部门；
+// 非末级部门给出提示并清空当前行的核算部门及显示值。
+(function (window, $) {
+  if (!$) {
+    return;
+  }
+  var BO_NAME = "BO_TJ_YC_BX_S";
+  var FIELD = "ACCOUNT_DEPARTMENT_PK";
+  var ACCOUNT_DEPARTMENT_FIELD = "ACCOUNT_DEPARTMENT";
+  var CMD = "com.tojoy.apps.fygl.check.dg.account_department_pk.is.leaf";
+  var FAIL_MSG = "校验核算部门是否为末级部门失败，请稍后重试！";
+  var DEFAULT_MSG = "所选核算部门不是末级部门，请选择末级部门！";
+  var ADDRESS_ID = "Address_" + FIELD;
+  var ADDRESS_WRAPPER_ID = "awsui-address-" + ADDRESS_ID;
+  var lastRowIndx = -1;
+  var seqMap = {};
+
+  function trim(v) {
+    return String(v == null ? "" : v).replace(/^\s+|\s+$/g, "");
+  }
+
+  function getGrid() {
+    try {
+      if (window.AWSGrid && typeof window.AWSGrid.getGrid === "function") {
+        var grid = window.AWSGrid.getGrid(BO_NAME);
+        if (grid && grid.length) {
+          return grid;
+        }
+      }
+    } catch (e) {
+    }
+    var dom = $("#" + BO_NAME);
+    return dom && dom.length ? dom : null;
+  }
+
+  function getGridData(grid) {
+    try {
+      return grid.awsGrid("getData") || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function getRowRecord(grid, rowIndx) {
+    var data = getGridData(grid);
+    if (rowIndx >= 0 && rowIndx < data.length && data[rowIndx]) {
+      return data[rowIndx];
+    }
+    try {
+      return grid.awsGrid("getRowData", rowIndx);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function resolveRowIndx(pk) {
+    var grid = getGrid();
+    if (!grid) {
+      return lastRowIndx;
+    }
+    var data = getGridData(grid);
+    var captured = lastRowIndx;
+    lastRowIndx = -1;
+    if (captured >= 0 && captured < data.length && data[captured] && trim(data[captured][FIELD]) === pk) {
+      return captured;
+    }
+    try {
+      var editData = grid.awsGrid("getEditData") || [];
+      for (var i = editData.length - 1; i >= 0; i--) {
+        var rec = editData[i];
+        if (!rec) {
+          continue;
+        }
+        var idx = rec.rowIndx;
+        if (idx === undefined || idx === null) {
+          idx = -1;
+          for (var d = 0; d < data.length; d++) {
+            if (data[d] === rec) {
+              idx = d;
+              break;
+            }
+          }
+        }
+        if (idx >= 0 && idx < data.length && data[idx] && trim(data[idx][FIELD]) === pk) {
+          return idx;
+        }
+      }
+    } catch (e2) {
+    }
+    for (var j = data.length - 1; j >= 0; j--) {
+      if (data[j] && trim(data[j][FIELD]) === pk) {
+        return j;
+      }
+    }
+    return captured;
+  }
+
+  function showWarning(msg) {
+    if (!msg) {
+      return;
+    }
+    try {
+      if (typeof $.simpleAlert === "function") {
+        $.simpleAlert(msg, "warning", 4000, {
+          forceClose: true
+        });
+        return;
+      }
+    } catch (e) {
+    }
+    try {
+      window.alert(msg);
+    } catch (e2) {
+    }
+  }
+
+  function clearRow(rowIndx) {
+    if (rowIndx === null || rowIndx === undefined || rowIndx < 0) {
+      return;
+    }
+    var grid = getGrid();
+    if (!grid) {
+      return;
+    }
+    try {
+      var record = getRowRecord(grid, rowIndx);
+      if (record) {
+        record[FIELD] = "";
+        if (Object.prototype.hasOwnProperty.call(record, FIELD + "_DISPLAYVALUE")) {
+          record[FIELD + "_DISPLAYVALUE"] = "";
+        }
+        record[ACCOUNT_DEPARTMENT_FIELD] = "";
+        if (Object.prototype.hasOwnProperty.call(record, ACCOUNT_DEPARTMENT_FIELD + "_DISPLAYVALUE")) {
+          record[ACCOUNT_DEPARTMENT_FIELD + "_DISPLAYVALUE"] = "";
+        }
+        grid.awsGrid("setEditData", record);
+      }
+    } catch (e) {
+    }
+    try {
+      $("#" + ADDRESS_ID).val("");
+      $("#" + ADDRESS_WRAPPER_ID + " .awsui-item").remove();
+    } catch (e2) {
+    }
+    try {
+      grid.awsGrid("refreshRow", {
+        rowIndx: rowIndx
+      });
+    } catch (e3) {
+      try {
+        grid.awsGrid("refreshCell", {
+          rowIndx: rowIndx,
+          dataIndx: FIELD
+        });
+      } catch (e4) {
+      }
+    }
+  }
+
+  function clearFormField(name) {
+    try {
+      if (typeof window.ui === "function" && $("#" + name).length > 0) {
+        window.ui(name, "");
+        return;
+      }
+    } catch (e) {
+    }
+    try {
+      var el = $("#" + name);
+      if (el && el.length) {
+        el.val("");
+        if (typeof el.trigger === "function") {
+          el.trigger("change");
+        }
+      }
+    } catch (e2) {
+    }
+  }
+
+  function clearFormFields() {
+    clearFormField(FIELD);
+    clearFormField(ACCOUNT_DEPARTMENT_FIELD);
+    try {
+      $("#awsui-address-" + FIELD + " .awsui-item").remove();
+      $("#" + FIELD).val("");
+    } catch (e) {
+    }
+  }
+
+  function extractPayload(resp) {
+    var p = resp;
+    try {
+      if (typeof p === "string") {
+        p = $.parseJSON ? $.parseJSON(p) : JSON.parse(p);
+      }
+      var guard = 0;
+      while (p && typeof p === "object" && p.data !== undefined && p.res === undefined && guard++ < 3) {
+        p = p.data;
+        if (typeof p === "string") {
+          p = $.parseJSON ? $.parseJSON(p) : JSON.parse(p);
+        }
+      }
+    } catch (e) {
+      return null;
+    }
+    return p;
+  }
+
+  function normalizeFieldName(addressDomId) {
+    var name = trim(addressDomId);
+    if (name.charAt(0) === "#") {
+      name = name.substring(1);
+    }
+    if (name.indexOf("awsui-address-") === 0) {
+      name = name.substring("awsui-address-".length);
+    }
+    if (name.indexOf("Address_") === 0) {
+      name = name.substring("Address_".length);
+    }
+    return name;
+  }
+
+  function extractPk(addressDomId, value, backValue) {
+    var names = [FIELD, "Address_" + FIELD, ADDRESS_WRAPPER_ID];
+    if (backValue && typeof backValue === "object") {
+      for (var i = 0; i < names.length; i++) {
+        if (backValue[names[i]] !== undefined && backValue[names[i]] !== null) {
+          var v = trim(backValue[names[i]]);
+          if (v) {
+            return v;
+          }
+        }
+      }
+      var rawName = trim(addressDomId);
+      if (rawName && backValue[rawName] !== undefined && backValue[rawName] !== null) {
+        var rv = trim(backValue[rawName]);
+        if (rv) {
+          return rv;
+        }
+      }
+    }
+    if (typeof value === "string") {
+      return trim(value);
+    }
+    return "";
+  }
+
+  function validateTarget(rowIndx, isGrid, pk) {
+    var seqKey = isGrid ? "grid:" + rowIndx : "form";
+    var seq = (seqMap[seqKey] || 0) + 1;
+    seqMap[seqKey] = seq;
+    function isStale() {
+      return seqMap[seqKey] !== seq;
+    }
+    function handleResponse(resp) {
+      var payload = extractPayload(resp);
+      if (!payload || typeof payload !== "object") {
+        showWarning(FAIL_MSG);
+        return;
+      }
+      var res = payload.res;
+      if (res === "T" || res === "t" || res === true || res === "true") {
+        return;
+      }
+      if (isStale()) {
+        return;
+      }
+      showWarning(payload.message || payload.msg || DEFAULT_MSG);
+      if (isGrid) {
+        clearRow(rowIndx);
+      } else {
+        clearFormFields();
+      }
+    }
+    var completed = false;
+    function doneResponse(resp) {
+      if (completed) {
+        return;
+      }
+      completed = true;
+      handleResponse(resp);
+    }
+    try {
+      var bindId = "@processId";
+      if (!bindId || bindId.charAt(0) === "@") {
+        var pid = $("#processInstId");
+        bindId = pid && pid.length ? pid.val() : "";
+      }
+      var sid = "@sid";
+      if (!sid || sid.charAt(0) === "@") {
+        var sidEl = $("#sid");
+        sid = sidEl && sidEl.length ? sidEl.val() : "";
+      }
+      var url = "./jd?sid=" + encodeURIComponent(sid) + "&cmd=" + encodeURIComponent(CMD);
+      window.awsui.ajax.request({
+        type: "POST",
+        url: url,
+        dataType: "json",
+        async: false,
+        alert: false,
+        data: {
+          bindId: bindId,
+          accountDepartmentPks: pk
+        },
+        ok: function (resp) {
+          doneResponse(resp);
+        },
+        success: function (resp) {
+          doneResponse(resp);
+        },
+        err: function () {
+          if (completed) {
+            return;
+          }
+          completed = true;
+          if (!isStale()) {
+            showWarning(FAIL_MSG);
+          }
+        },
+        error: function () {
+          if (completed) {
+            return;
+          }
+          completed = true;
+          if (!isStale()) {
+            showWarning(FAIL_MSG);
+          }
+        }
+      });
+      if (!completed) {
+        showWarning(FAIL_MSG);
+      }
+    } catch (e) {
+      if (!completed && !isStale()) {
+        showWarning(FAIL_MSG);
+      }
+    }
+  }
+
+  function onSelected(addressDomId, value, backValue) {
+    if (normalizeFieldName(addressDomId) !== FIELD) {
+      return;
+    }
+    var pk = extractPk(addressDomId, value, backValue);
+    if (!pk) {
+      return;
+    }
+    var grid = getGrid();
+    if (grid) {
+      var rowIndx = resolveRowIndx(pk);
+      if (rowIndx === null || rowIndx === undefined || rowIndx < 0) {
+        return;
+      }
+      validateTarget(rowIndx, true, pk);
+    } else {
+      validateTarget(-1, false, pk);
+    }
+  }
+
+  var previousHandler = window.onAddressSelectedEvent;
+  window.onAddressSelectedEvent = function (addressDomId, value, backValue, uids) {
+    try {
+      if (typeof previousHandler === "function") {
+        previousHandler.call(window, addressDomId, value, backValue, uids);
+      }
+    } catch (e) {
+    }
+    onSelected(addressDomId, value, backValue);
+  };
+
+  var rowSelector = "tr[pq-row-indx]";
+  var addressSelector = "#" + ADDRESS_WRAPPER_ID + ", #" + ADDRESS_ID;
+  function rememberRow() {
+    try {
+      var $row = $(this).closest(rowSelector);
+      if ($row && $row.length) {
+        var indx = parseInt($row.attr("pq-row-indx"), 10);
+        if (!isNaN(indx)) {
+          lastRowIndx = indx;
+        }
+      }
+    } catch (e) {
+    }
+  }
+  $(document).on("click.dgV1DeptLeaf focusin.dgV1DeptLeaf mousedown.dgV1DeptLeaf touchstart.dgV1DeptLeaf", addressSelector, rememberRow);
+})(window, window.jQuery || window.$);
+</script>
 </body>
 </html>

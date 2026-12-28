@@ -16,7 +16,6 @@ public class njCwgInformRule extends ValueListener {
 		// 结入方
 		String strFrdw = boNj.getString("JRFDW_PK");
 		String strNjCwgSql = "select CWBP from BO_TJ_REVIEWER_FR where FRDW_PK='" + strFrdw + "'";
-		String strCwg = DBSql.getString(strNjCwgSql);
-		return strCwg;
+        return DBSql.getString(strNjCwgSql);
 	}
 }

@@ -18,7 +18,6 @@ import com.actionsoft.sdk.local.api.LogAPI;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.tojoy.apps.fygl.Const.fyglConst;
-
 import com.tojoy.apps.fygl.util.fyglUtil;
 import net.sf.json.JSONArray;
 import okhttp3.MediaType;
@@ -26,8 +25,11 @@ import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class skywSkYsNccServiceDelegate extends ServiceDelegate {
+
     @Override
     public String getDescription() {
         return "收款应收单保存后，将单据数据同步到NCC";
@@ -42,6 +44,9 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
     public String getVersion() {
         return "1.0";
     }
+
+    private static final Logger log = LoggerFactory.getLogger(skywSkYsNccServiceDelegate.class);
+
 
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
@@ -66,14 +71,16 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
         int iYsLoop = 1;
         JSONArray jaSks = new JSONArray();
         List<BO> lsBoSksData = ctx.getBOQuery("BO_TJ_YC_SK_S").list();
-        if (lsBoSksData.size() > 0) {
+        if (!lsBoSksData.isEmpty()) {
             for (BO boSks : lsBoSksData) {
                 JSONObject joSksData = new JSONObject();
-                joSksData.put("dkbh", boSks.getString("DKBH")); // 对款编号
+                // 对款编号
+                joSksData.put("dkbh", boSks.getString("DKBH"));
                 lsGxDkbh.add(boSks.getString("DKBH"));
 //				joSksData.put("type", boSks.getString("YWZL")); // 业务类型
                 if (iSkLoop == 1) {
-                    joSkYsMData.put("sktype", boFkbxM.getString("SKTYPE")); // 收款业务类型
+                    // 收款业务类型
+                    joSkYsMData.put("sktype", boFkbxM.getString("SKTYPE"));
                     iSkLoop++;
                 }
                 String strXjlmxxm = "";
@@ -83,7 +90,8 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
                         strXjlmxxm = strTmp1;
                     }
                 }
-                joSksData.put("xjllxm", strXjlmxxm); // 现金流量项目（def1）
+                // 现金流量项目（def1）
+                joSksData.put("xjllxm", strXjlmxxm);
 
                 String strXmmc = "";
                 if (boSks.get("XMMC_PK") != null) {
@@ -92,7 +100,8 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
                         strXmmc = strTmp2;
                     }
                 }
-                joSksData.put("xmmc", strXmmc); // 项目名称（def1）
+                // 项目名称（def1）
+                joSksData.put("xmmc", strXmmc);
                 if (boSks.get("SKJE") != null) {
                     joSksData.put("money", boSks.getString("SKJE")); // 金额
                 }
@@ -112,13 +121,14 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
 
         JSONArray jaYss = new JSONArray();
         List<BO> lsBoYssData = ctx.getBOQuery("BO_TJ_YC_YS_S").list();
-        if (lsBoYssData.size() > 0) {
+        if (!lsBoYssData.isEmpty()) {
             for (BO boYss : lsBoYssData) {
                 JSONObject joYssData = new JSONObject();
                 joYssData.put("dkbh", boYss.getString("DKBH")); // 对款编号
 //				joYssData.put("type", boYss.getString("YWZL")); // 业务类型
                 if (iYsLoop == 1) {
-                    joSkYsMData.put("ystype", boFkbxM.getString("SKTYPE")); // 业务类型
+                    // 业务类型
+                    joSkYsMData.put("ystype", boFkbxM.getString("SKTYPE"));
                     iYsLoop++;
                 }
                 String strZclrmx = "";
@@ -128,7 +138,8 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
                         strZclrmx = strTmp1;
                     }
                 }
-                joYssData.put("xjllxm", strZclrmx); // 现金流量项目（def1）
+                // 现金流量项目（def1）
+                joYssData.put("xjllxm", strZclrmx);
 
                 String strXmmc = "";
                 if (boYss.get("XMMC_PK") != null) {
@@ -149,7 +160,7 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
         // 附件
         JSONArray jaFjs = new JSONArray();
         List<BO> lsBoFjData = ctx.getBOQuery("BO_TJ_YC_SKYS_F").list();
-        if (lsBoFjData.size() > 0) {
+        if (!lsBoFjData.isEmpty()) {
             for (BO boFj : lsBoFjData) {
                 JSONObject joFjData = new JSONObject();
                 joFjData.put("filename", boFj.get("FJM")); // 附件名称
@@ -171,12 +182,12 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
         // 调用NCC单据同步接口
         String strCode = syncSqdData(joParaData.toString());
         if (!"0".equals(strCode)) {
-            System.out.println("SyncAbstractServlet返回555555" );
+            log.info("SyncAbstractServlet返回555555");
             throw new Exception(strCode);
         }
-        System.out.println("SyncAbstractServlet返回333333" );
+        log.info("SyncAbstractServlet返回333333");
         // 未认款状态到认款状态，已经确认到款的数据红冲
-        if (lsHcdkh.size() > 0) {
+        if (!lsHcdkh.isEmpty()) {
             String strHctj = fyglUtil.getOracleSQLIn(lsHcdkh, lsHcdkh.size(), "S.DKBH");
 
             String strHcsql = "SELECT S.ID,M.SKDW_PK,M.FKDW_PK,M.FKDWZH,M.DJBH,M.JSFS,M.FKSY,M.HTDH,M.SKDWZH," +
@@ -184,7 +195,7 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
                     "WHERE M.BINDID=S.BINDID AND M.FKDW_PK='DKWRKKH' AND (" + strHctj
                     + ") AND M.BINDID!='" + ctx.getProcessInstance().getId() + "'";
             List<RowMap> lsHcData = DBSql.getMaps(strHcsql, new Object[]{});
-            if (lsHcData.size() > 0) {
+            if (!lsHcData.isEmpty()) {
                 int iHcLoop = 1;
                 BigDecimal bdToFs = new BigDecimal("-1");
                 JSONObject joHcM = new JSONObject();
@@ -240,13 +251,13 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
                 // 调用NCC单据同步接口
                 String strHcCode = syncSqdData(joHcPara.toString());
                 if (!"0".equals(strHcCode)) {
-                    System.out.println("SyncAbstractServlet返回666666666" );
+                    log.info("SyncAbstractServlet返回666666666");
                     throw new Exception(strHcCode);
                 }
 //                String strHcUtj = fyglUtil.getOracleSQLIn(lsHcdkh, lsHcdkh.size(), "DKBH");
 //                String strUpdSql = "UPDATE BO_TJ_XMDKSJ SET BGRLZT='否' where " + strHcUtj;
 //                DBSql.update(strUpdSql);
-                System.out.println("SyncAbstractServlet返回4444" );
+                log.info("SyncAbstractServlet返回4444");
             }
         }
         for (String strDkbhTmp : lsGxDkbh) {
@@ -266,15 +277,11 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
     /**
      * NCC单据同步接口
      *
-     * @param strRequestData
-     * @return
-     * @throws IOException
-     * @author 张志东
+     * @param strRequestData 入参
      */
     private String syncSqdData(String strRequestData) throws IOException {
-        System.out.println("结算收款单SyncAbstractServlet入参" + strRequestData);
-        System.out.println("结算收款单SyncAbstractServlet的timestamp" + System.currentTimeMillis());
-
+        log.info("结算收款单SyncAbstractServlet入参" + strRequestData);
+        log.info("结算收款单SyncAbstractServlet的timestamp" + System.currentTimeMillis());
         OkHttpClient client = new OkHttpClient().newBuilder()
                 .connectTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
                 .writeTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
@@ -287,8 +294,8 @@ public class skywSkYsNccServiceDelegate extends ServiceDelegate {
         Response response = client.newCall(request).execute();
         String jsonData = response.body().string();
         JSONObject jsoUserData = JSON.parseObject(jsonData);
-        System.out.println("SyncAbstractServlet返回222222" + jsoUserData);
-        System.out.println("结算收款单SyncAbstractServlet的timestamp2222222" + System.currentTimeMillis());
+        log.info("SyncAbstractServlet返回222222：{}", jsoUserData);
+        log.info("结算收款单SyncAbstractServlet的timestamp2222222：{}", System.currentTimeMillis());
         String code = jsoUserData.getString("success"); // 返回状态码
         if (!"0".equals(code)) {
             LogAPI.getLogger(this.getClass()).error("SyncAbstractServlet调用异常" + jsoUserData.getString("message"));

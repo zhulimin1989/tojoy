@@ -31,7 +31,7 @@ public class sumFYCXData implements IJob {
 		DBSql.update(" DELETE  from  BO_TJ_FYCX");
 		String strMvSql = "SELECT YWLX_LV1,YWLX_LV2,YWLX_LV3,FKJT,SUM(MXJE) AS JSJE  from  BO_TJ_XJL_ZFTZ  WHERE TO_CHAR(FKRQ, 'YYYY-MM') = TO_CHAR(SYSDATE, 'YYYY-MM')  GROUP BY YWLX_LV1,YWLX_LV2,YWLX_LV3,FKJT  ";
 		List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[] {});
-		if (lsrmMv.size() > 0) {
+		if (!lsrmMv.isEmpty()) {
 			for (RowMap rmMv : lsrmMv) {
 				//业务类型一级
 				String FTYWLX = rmMv.getString("YWLX_LV1");

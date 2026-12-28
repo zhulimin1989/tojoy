@@ -13,7 +13,7 @@ import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 /**
- * 针对改造核算部门为BPM系统的部门ID后,同步NCC后通过BPM系统的部门ID映射为4A系统的部门ID的业务需求：
+ * 针对改造核算部门为BPM系统的部门ID后,同步NCC后通过BPM系统的部门ID映射为4A系统的部门ID的业务需求:
  * 对公付款与报销流程v3.0-对应的表单(对公付款与报销 3.0)
  * -在对公报销冲账明细子表(BO_EU_APMGT_DGRD)-每次值变化都要前端校验，选择的这个部门是否是末级部门
  * 如果选中的不是末级部门，要给出友好提示，不能选择非末级部门

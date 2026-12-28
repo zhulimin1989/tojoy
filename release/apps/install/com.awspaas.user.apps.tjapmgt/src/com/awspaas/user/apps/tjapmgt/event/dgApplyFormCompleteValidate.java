@@ -30,7 +30,6 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
 
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
-        String strNodeId = ctx.getTaskInstance().getActivityDefId();
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
         BigDecimal bdHtamt = new BigDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
@@ -38,16 +37,16 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
             String strSy = boFkbx.getString("REMARKS");
             String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
-            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[]{});
+            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql);
             String strMgzfMsg = "";
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.indexOf(strMgzf) != -1) {
+                if (strSy.contains(strMgzf)) {
                     strMgzfMsg = strMgzfMsg + strMgzf;
                     strMgzfMsg = strMgzfMsg + "、";
                 }
             }
-            if (strMgzfMsg.length() > 0) {
+            if (!strMgzfMsg.isEmpty()) {
                 strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
                 strMgzfMsg = "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
                 throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg);
@@ -88,20 +87,20 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                         " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                         " GROUP BY M.CONTRACT_NUMBER )";
                 String strJehj = DBSql.getString(strJehjSql);
-                
-                System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:"+strJehj);
-                
-                if(strJehj!=null&&!strJehj.isEmpty()){
-                BigDecimal bdFkmx = new BigDecimal(strJehj);
-                if (bdHtamt.compareTo(bdFkmx) < 0) {
-                    throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过合同总金额，请确认并修改后再提交！");
-                 }
-                } 
+
+                System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:" + strJehj);
+
+                if (strJehj != null && !strJehj.isEmpty()) {
+                    BigDecimal bdFkmx = new BigDecimal(strJehj);
+                    if (bdHtamt.compareTo(bdFkmx) < 0) {
+                        throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过合同总金额，请确认并修改后再提交！");
+                    }
+                }
             }
         }
 
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
-        if (lsYgBx.size() > 0) {
+        if (!lsYgBx.isEmpty()) {
             String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
             for (BO boYgBx : lsYgBx) {
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
@@ -120,7 +119,7 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                 throw new BPMNError("dgApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
             } else {
                 List<BO> lsDgFkmx = ctx.getBOQuery("BO_EU_APMGT_DGPD").list();
-                if (lsDgFkmx.size() > 0) {
+                if (!lsDgFkmx.isEmpty()) {
                     throw new BPMNError("dgApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
                 }
             }

@@ -115,7 +115,7 @@ public class mvLsjkData implements IJob {
 					lsBoLsjk.add(boLsjk);
 				}
 			}
-			if (lsBoLsjk.size() > 0) {
+			if (!lsBoLsjk.isEmpty()) {
 				UserContext uc = UserContext.fromUID("admin");
 				SDK.getBOAPI().createDataBO("BO_TJ_DCLSJK", lsBoLsjk, uc);
 			}

@@ -50,29 +50,8 @@ public class publicBaseUtil {
 		System.out.println("jsoUserData:"+jsoUserData.toString());
 		String access_token = jsoUserData.getString("access_token"); // 返回状态码
 	    System.out.println("access_token:"+access_token);
-	    
-	    
+
 	    String adressurl="https://sandbox.ele-cloud.com/api/ocr-service/rest/RecoImg/v1/ocr?access_token="+access_token;
-	    
-	    
-// String filePath = "http://bpm.tjos.com:8088/r/df?groupValue=0a0c27a8-3ee0-4a9b-9deb-cbdc8ff8eb76&fileValue=FP&sid=722d6e0b-57f0-4723-acc9-ebff71d4d82b&repositoryName=%21form-ui-file-&appId=com.awspaas.user.apps.tjapmgt&attachment=true&fileName=25770.pdf&lastModified=1788329427663";
-// String picture="";      
-// URL url = new URL(filePath);
-//try (InputStream inputStream = url.openStream()) {
-//    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-//    byte[] data = new byte[4096];
-//    int nRead;
-//    while ((nRead = inputStream.read(data, 0, data.length)) != -1) {
-//        buffer.write(data, 0, nRead);
-//    }
-//    buffer.flush();
-//    byte[] imageBytes = buffer.toByteArray();
-//    picture=Base64.getEncoder().encodeToString(imageBytes);
-//    // 后续操作
-//} catch (Exception e) {
-//    System.out.println("访问远程资源失败：" + e.getMessage());
-//    e.printStackTrace();
-//}
 
 		String picture="";   
 		String  filePath="D:\\公司-嘿大福打车-发票-10.7元.pdf";

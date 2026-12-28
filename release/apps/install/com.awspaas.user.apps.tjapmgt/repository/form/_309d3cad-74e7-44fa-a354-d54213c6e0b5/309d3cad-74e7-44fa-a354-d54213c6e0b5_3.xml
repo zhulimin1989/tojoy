@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2025-12-21 13:00:38</createTime>
     <updateUser></updateUser>
-    <updateTime>2026-12-28 11:24:06</updateTime>
+    <updateTime>2026-12-28 16:29:22</updateTime>
     <signature>tGOmxiTgjT/77UoYpSlq8Vc+hHPRoJWHdZexXc7zEpYuMNdhvSICeJnlc/RzRHGrsQ9/LpsVV4dUaQ/OH9WzaAfEiOxOP0nBQl94F/qWSy4a8GS8Q/w6xcwOpc/tkb0u</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -17,7 +17,7 @@
     <url></url>
     <urlHeight></urlHeight>
     <qrCodeLink>{}</qrCodeLink>
-    <jsEvent>{"data":[{"code":"//合同单ID\nvar APV_BINDID= this.ui(\"APV_BINDID\").getVal();\nvar CONTRACT_NUMBER= this.ui(\"CONTRACT_NUMBER\").getVal();\n//console.log(\"APV_BINDID:\"+APV_BINDID);\n\n//console.log(\"APV_BINDID222222222222:\"+\"@sqlSet(SELECT   BINDID  from  VIEW_EU_TJHTGLP_SPD WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)'  AND @getAuthorizedPerson(@processCreateUser()),|)\");\nif(APV_BINDID==\"\"&amp;&amp;CONTRACT_NUMBER==\"\"){\n  formApi.feedback.msg(\"请先选择合同！\",\"info\");\n}else{\n   \n     var _vportalUrl='@portalUrl';\nvar vYm = _vportalUrl + \"/r/w?sid=\";\n   if(APV_BINDID==\"\"){\n      APV_BINDID=\"@sqlValue(SELECT   BINDID  from  VIEW_EU_TJHTGLP_SPD WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' )\"; \n   }\n   if(APV_BINDID==\"\"){\n     APV_BINDID=\"@sqlValue(SELECT   BINDID  from  VIEW_EU_FKHTCD_INFO WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' or SPDH='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' ORDER BY CREATEDATE DESC)\"; \n   }\n  var vUrl = vYm + '@sid'+ \"&amp;cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&amp;processInstId=\" + APV_BINDID;\n // console.log('vUrl',vUrl)\n  window.open(vUrl);\n}","name":"点击","id":"click_1711087418082"},{"code":"// var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n //if(taskTitle.indexOf(\".打印)\")!=-1){\n    //formApi.feedback.msg(\"请打印单据后，按照财务要求将发票等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_DGM,PAYMENT_UNIT),ZTGN002,FR02)')\",\"success\");\n     //alert(\"请将打印完成的单据和粘贴好的票据信息等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_DGM,PAYMENT_UNIT),ZTGN002,FR02)')\");\n //}\n","name":"打印节点提示","id":"formOnload_2"},{"code":"\n//console.log('加载前事件_2',eventContext)\n\n\n var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n if(taskTitle.indexOf(\".打印)\")!=-1){\n  //  formApi.feedback.msg(\" 请将打印完成的单据和粘贴好的票据信息等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_YGM,PAYMENT_UNIT),ZTGN002,FR02)')\",\"success\");\n    \n  \n    \n    var timer = setTimeout(function () {\n             alert(\" 请打印完成单据后，点击右上角的【提交】按钮！\");\n                           }, 1000);\n\n }\n\n    \n","name":"打印节点提醒交票","id":"beforeFormOnload_3"},{"code":"\n\n var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n if(taskTitle.indexOf(\"填写)\")!=-1){\nconsole.log('值改变_2',eventContext)\n\n\n\n \n \n //报销类型\nvar REIMBURSEMENT_TYPE= this.ui(\"REIMBURSEMENT_TYPE\").getVal();\n//报销合计\nvar TOTAL_REIMBURSEMENT= this.ui(\"TOTAL_REIMBURSEMENT\").getVal();\n//合同单ID\nvar CONTRACT_APPLY_ID= this.ui(\"CONTRACT_APPLY_ID\").getVal();\n\n   if(REIMBURSEMENT_TYPE=='1'){   \n    \n formApi.api.awsuiaxios.post({\n  url: \"jd\",\n  async : false,  \n  data: {\n\t\tcmd: 'com.awspaas.user.apps.tjapmgt.CheckBX',\n\t\tTOTAL_REIMBURSEMENT: TOTAL_REIMBURSEMENT,\n\t\tCONTRACT_APPLY_ID: CONTRACT_APPLY_ID,\n        BINDID: '@processId()',\n        sid: '@sid',\n\t\t\n  }\n}).then((r)=&gt;{\n\nconsole.log(\"RRRRRRRRRRRRRRRRRRRRRRRRR:\"+r.data);\nvar res = r.data.res;\n          console.log(\"res:\"+res);\n          \nif(res==\"F\"){          \nformApi.feedback.msgBox({\n\ttitle:\"冲销警告\",\n\tmessage:\"冲销总金额将大于付款总额，是否继续冲销？\",\n\tok:()=&gt;{\n      \n\n    \t//formApi.feedback.warning(\"请再次点击提交！\");\n\t},\n\tcancel:()=&gt;{\n    \t//formApi.feedback.warning(\"已终止本次提交！\");\n   \n\t}\n})\n}\n\n});\n   }\n   }","name":"冲销警告","id":"beforeFormSave_4"},{"code":"formApi.api.saveData({\nshowMsg:false,\nisValidate:false,\ncallBack:()=&gt;console.log(\"无论失败与否执行完毕\"),\nsaveCallBack:()=&gt;console.log(\"执行成功后do something\")\n})console.log('文件保存后_5',eventContext)","name":"文件保存后_5","id":"afterSave_5"},{"code":"// 校验对公报销子表核算部门必须选择末级部门\nreturn (function () {\n    var FIELD = 'ACCOUNT_DEPARTMENT_PK';\n    var CMD = 'com.awspaas.user.apps.tjapmgt.check.dg.account_department_pk.is.leaf';\n    var FAIL_MSG = '校验核算部门是否为末级部门失败，请稍后重试！';\n    var ctx = eventContext || {};\n    var row = ctx.rowData || ctx.formData || {};\n    var value = ctx.modelValue;\n    if (value === undefined &amp;&amp; row[FIELD] !== undefined) {\n        value = row[FIELD];\n    }\n    var ids = [];\n    var rawItems = Object.prototype.toString.call(value) === '[object Array]' ? value : [value];\n    for (var i = 0; i &lt; rawItems.length; i++) {\n        var item = rawItems[i];\n        if (item === undefined || item === null) continue;\n        if (typeof item === 'object') {\n            item = item.id || item.ID || item.pk || item.value || '';\n        }\n        var parts = String(item).split(/[,，;；]/);\n        for (var j = 0; j &lt; parts.length; j++) {\n            var id = parts[j].replace(/^\\s+|\\s+$/g, '');\n            if (id &amp;&amp; ids.indexOf(id) &lt; 0) ids.push(id);\n        }\n    }\n    if (ids.length === 0) return true;\n    var api = formApi &amp;&amp; formApi.api;\n    if (!api || !api.awsuiaxios || !api.awsuiaxios.post) {\n        console.log('无法调用核算部门末级校验接口');\n        return FAIL_MSG;\n    }\n    function parsePayload(resp) {\n        var body = resp;\n        if (typeof body === 'string') {\n            try { body = JSON.parse(body); } catch (e) { return {}; }\n        }\n        if (body &amp;&amp; body.data !== undefined &amp;&amp; body.res === undefined) {\n            body = body.data;\n            if (typeof body === 'string') {\n                try { body = JSON.parse(body); } catch (e) { return {}; }\n            }\n            if (body &amp;&amp; body.data !== undefined &amp;&amp; body.res === undefined) {\n                body = body.data;\n            }\n        }\n        return body || {};\n    }\n    var req;\n    try {\n        req = api.awsuiaxios.post({\n            url: 'jd',\n            data: {\n                cmd: CMD,\n                bindId: '@processId()',\n                accountDepartmentPks: ids.join(','),\n                sid: '@sid'\n            }\n        });\n    } catch (e) {\n        console.log('核算部门末级校验请求异常', e);\n        return FAIL_MSG;\n    }\n    return req.then(function (resp) {\n        try {\n            var payload = parsePayload(resp);\n            var res = payload.res;\n            if (res === 'T' || res === 't' || res === true || res === 'true') {\n                return true;\n            }\n            return payload.message || payload.msg || '所选核算部门不是末级部门，请选择末级部门！';\n        } catch (e) {\n            console.log('核算部门末级校验结果解析失败', e);\n            return FAIL_MSG;\n        }\n    }, function (err) {\n        console.log('核算部门末级校验请求失败', err);\n        return FAIL_MSG;\n    });\n})();","name":"校验对公报销子表核算部门必须选择末级部门","id":"validate_dg_is_leaf"}],"relation":{"278c1174-6409-470a-a216-e55ed9d31dfa":{"f937ab8b-01ba-4758-a70e-7bc1bdd238de":{"a4871466-530f-47ea-ae39-7c370b9b1b0d":[{"eventId":"click_1711087418082","actionId":"click"}]},"actions":[{"eventId":"beforeFormOnload_3","actionId":"beforeFormSave"}],"eec24db0-e899-4476-8ae5-0b884c411f85":[{"eventId":"afterSave_5","actionId":"afterSave"}]},"3813aa77-6b60-44c3-9dc8-e10d6cb35dbb":{"f6bafc49-2b47-40bc-8a6f-a268026ea85f":[{"eventId":"validate_dg_is_leaf","actionId":"selecting"}]}}}</jsEvent>
+    <jsEvent>{"data":[{"code":"//合同单ID\nvar APV_BINDID= this.ui(\"APV_BINDID\").getVal();\nvar CONTRACT_NUMBER= this.ui(\"CONTRACT_NUMBER\").getVal();\n//console.log(\"APV_BINDID:\"+APV_BINDID);\n\n//console.log(\"APV_BINDID222222222222:\"+\"@sqlSet(SELECT   BINDID  from  VIEW_EU_TJHTGLP_SPD WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)'  AND @getAuthorizedPerson(@processCreateUser()),|)\");\nif(APV_BINDID==\"\"&amp;&amp;CONTRACT_NUMBER==\"\"){\n  formApi.feedback.msg(\"请先选择合同！\",\"info\");\n}else{\n   \n     var _vportalUrl='@portalUrl';\nvar vYm = _vportalUrl + \"/r/w?sid=\";\n   if(APV_BINDID==\"\"){\n      APV_BINDID=\"@sqlValue(SELECT   BINDID  from  VIEW_EU_TJHTGLP_SPD WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' )\"; \n   }\n   if(APV_BINDID==\"\"){\n     APV_BINDID=\"@sqlValue(SELECT   BINDID  from  VIEW_EU_FKHTCD_INFO WHERE MA_CON_NO='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' or SPDH='@form(BO_EU_APMGT_DGM,CONTRACT_NUMBER)' ORDER BY CREATEDATE DESC)\"; \n   }\n  var vUrl = vYm + '@sid'+ \"&amp;cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&amp;processInstId=\" + APV_BINDID;\n // console.log('vUrl',vUrl)\n  window.open(vUrl);\n}","name":"点击","id":"click_1711087418082"},{"code":"// var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n //if(taskTitle.indexOf(\".打印)\")!=-1){\n    //formApi.feedback.msg(\"请打印单据后，按照财务要求将发票等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_DGM,PAYMENT_UNIT),ZTGN002,FR02)')\",\"success\");\n     //alert(\"请将打印完成的单据和粘贴好的票据信息等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_DGM,PAYMENT_UNIT),ZTGN002,FR02)')\");\n //}\n","name":"打印节点提示","id":"formOnload_2"},{"code":"\n//console.log('加载前事件_2',eventContext)\n\n\n var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n if(taskTitle.indexOf(\".打印)\")!=-1){\n  //  formApi.feedback.msg(\" 请将打印完成的单据和粘贴好的票据信息等附件交给出纳@sqlValue(select username  from orguser where userid='@getSpuserByZtfrgz(@form(BO_EU_APMGT_YGM,PAYMENT_UNIT),ZTGN002,FR02)')\",\"success\");\n    \n  \n    \n    var timer = setTimeout(function () {\n             alert(\" 请打印完成单据后，点击右上角的【提交】按钮！\");\n                           }, 1000);\n\n }\n\n    \n","name":"打印节点提醒交票","id":"beforeFormOnload_3"},{"code":"\n\n var taskTitle = \"@taskTitle()\";\n//console.log(\"节点信息:\"+\"@taskTitle()\");\n\n\n if(taskTitle.indexOf(\"填写)\")!=-1){\nconsole.log('值改变_2',eventContext)\n\n\n\n \n \n //报销类型\nvar REIMBURSEMENT_TYPE= this.ui(\"REIMBURSEMENT_TYPE\").getVal();\n//报销合计\nvar TOTAL_REIMBURSEMENT= this.ui(\"TOTAL_REIMBURSEMENT\").getVal();\n//合同单ID\nvar CONTRACT_APPLY_ID= this.ui(\"CONTRACT_APPLY_ID\").getVal();\n\n   if(REIMBURSEMENT_TYPE=='1'){   \n    \n formApi.api.awsuiaxios.post({\n  url: \"jd\",\n  async : false,  \n  data: {\n\t\tcmd: 'com.awspaas.user.apps.tjapmgt.CheckBX',\n\t\tTOTAL_REIMBURSEMENT: TOTAL_REIMBURSEMENT,\n\t\tCONTRACT_APPLY_ID: CONTRACT_APPLY_ID,\n        BINDID: '@processId()',\n        sid: '@sid',\n\t\t\n  }\n}).then((r)=&gt;{\n\nconsole.log(\"RRRRRRRRRRRRRRRRRRRRRRRRR:\"+r.data);\nvar res = r.data.res;\n          console.log(\"res:\"+res);\n          \nif(res==\"F\"){          \nformApi.feedback.msgBox({\n\ttitle:\"冲销警告\",\n\tmessage:\"冲销总金额将大于付款总额，是否继续冲销？\",\n\tok:()=&gt;{\n      \n\n    \t//formApi.feedback.warning(\"请再次点击提交！\");\n\t},\n\tcancel:()=&gt;{\n    \t//formApi.feedback.warning(\"已终止本次提交！\");\n   \n\t}\n})\n}\n\n});\n   }\n   }","name":"冲销警告","id":"beforeFormSave_4"},{"code":"formApi.api.saveData({\nshowMsg:false,\nisValidate:false,\ncallBack:()=&gt;console.log(\"无论失败与否执行完毕\"),\nsaveCallBack:()=&gt;console.log(\"执行成功后do something\")\n})console.log('文件保存后_5',eventContext)","name":"文件保存后_5","id":"afterSave_5"},{"code":"// 校验对公报销子表核算部门必须选择末级部门\nreturn (function () {\n    var FIELD = 'ACCOUNT_DEPARTMENT_PK';\n    var CMD = 'com.awspaas.user.apps.tjapmgt.check.dg.account_department_pk.is.leaf';\n    var FAIL_MSG = '校验核算部门是否为末级部门失败，请稍后重试！';\n    var ctx = eventContext || {};\n    var props = ctx.props || {};\n    var isValidateEvent = ctx.validates !== undefined || props.validates !== undefined;\n    var row = ctx.rowData || ctx.formData || props.rowData || props.formData || {};\n    var value = ctx.modelValue;\n    if (value === undefined || value === null) value = props.modelValue;\n    if ((value === undefined || value === null || value === '') &amp;&amp; ctx.value !== undefined) value = ctx.value;\n    if ((value === undefined || value === null || value === '') &amp;&amp; props.value !== undefined) value = props.value;\n    if ((value === undefined || value === null || value === '') &amp;&amp; row[FIELD] !== undefined) value = row[FIELD];\n\n    function trimStr(v) {\n        return String(v == null ? '' : v).replace(/^\\s+|\\s+$/g, '');\n    }\n\n    function appendIds(ids, item) {\n        if (item === undefined || item === null) return;\n        if (Object.prototype.toString.call(item) === '[object Array]') {\n            for (var a = 0; a &lt; item.length; a++) appendIds(ids, item[a]);\n            return;\n        }\n        if (typeof item === 'object') {\n            var keys = ['sourceId', 'DEPTID', 'deptId', 'deptid', 'ID', 'id', 'UID', 'pk', 'value'];\n            for (var k = 0; k &lt; keys.length; k++) {\n                var keyVal = trimStr(item[keys[k]]);\n                if (keyVal) {\n                    appendIds(ids, keyVal);\n                    return;\n                }\n            }\n            return;\n        }\n        var parts = String(item).split(/[,，;；]/);\n        for (var j = 0; j &lt; parts.length; j++) {\n            var id = trimStr(parts[j]);\n            if (id &amp;&amp; ids.indexOf(id) &lt; 0) ids.push(id);\n        }\n    }\n\n    var ids = [];\n    appendIds(ids, value);\n    if (ids.length === 0) {\n        appendIds(ids, ctx.params);\n        appendIds(ids, props.params);\n    }\n    if (ids.length === 0) return true;\n\n    var fapi = ctx.formApi || props.formApi || (typeof window !== 'undefined' ? window.formApi : null);\n    var api = fapi &amp;&amp; fapi.api;\n\n    function showWarning(msg) {\n        if (!msg) return;\n        try {\n            if (fapi &amp;&amp; fapi.feedback &amp;&amp; typeof fapi.feedback.warning === 'function') {\n                fapi.feedback.warning(msg);\n            } else if (api &amp;&amp; api.feedback &amp;&amp; typeof api.feedback.warning === 'function') {\n                api.feedback.warning(msg);\n            } else if (typeof window !== 'undefined' &amp;&amp; window.formApi &amp;&amp; window.formApi.feedback &amp;&amp; typeof window.formApi.feedback.warning === 'function') {\n                window.formApi.feedback.warning(msg);\n            }\n        } catch (e) {\n            console.log('核算部门末级校验提示失败', e);\n        }\n    }\n\n    function clearSelection() {\n        var boModel = ctx.boModel || props.boModel || {};\n        var extend = ctx.formDataExtend || props.formDataExtend || (props.dataExtends &amp;&amp; row &amp;&amp; props.dataExtends[row.ID || row.id]) || null;\n        try {\n            var rowId = row &amp;&amp; (row.ID || row.id);\n            var boDefName = boModel.boDefName;\n            if (fapi &amp;&amp; typeof fapi.grid === 'function' &amp;&amp; boDefName &amp;&amp; rowId) {\n                var rowApi = fapi.grid(boDefName).row(rowId);\n                if (rowApi &amp;&amp; typeof rowApi.setValue === 'function') {\n                    rowApi.setValue('', FIELD);\n                }\n            }\n        } catch (e) {\n            console.log('清空非末级核算部门失败', e);\n        }\n        try {\n            if (row) row[FIELD] = '';\n            if (extend &amp;&amp; extend[FIELD]) extend[FIELD].displayValue = '';\n        } catch (e2) {\n            console.log('清空非末级核算部门显示值失败', e2);\n        }\n    }\n\n    if (!api || !api.awsuiaxios || !api.awsuiaxios.post) {\n        console.log('无法调用核算部门末级校验接口');\n        if (isValidateEvent) return FAIL_MSG;\n        showWarning(FAIL_MSG);\n        return false;\n    }\n\n    function parsePayload(resp) {\n        var body = resp;\n        if (typeof body === 'string') {\n            try { body = JSON.parse(body); } catch (e) { return {}; }\n        }\n        if (body &amp;&amp; body.data !== undefined &amp;&amp; body.res === undefined) {\n            body = body.data;\n            if (typeof body === 'string') {\n                try { body = JSON.parse(body); } catch (e) { return {}; }\n            }\n            if (body &amp;&amp; body.data !== undefined &amp;&amp; body.res === undefined) {\n                body = body.data;\n            }\n        }\n        return body || {};\n    }\n\n    var seq = 0;\n    var seqKey = (row &amp;&amp; row.ID ? row.ID : '') + '|' + FIELD;\n    if (!isValidateEvent) {\n        try {\n            var win = typeof window !== 'undefined' ? window : null;\n            if (win) {\n                if (!win.__accountDeptLeafSeq) win.__accountDeptLeafSeq = {};\n                seq = (win.__accountDeptLeafSeq[seqKey] || 0) + 1;\n                win.__accountDeptLeafSeq[seqKey] = seq;\n            }\n        } catch (e) {\n            seq = 0;\n        }\n    }\n    function isStale() {\n        if (isValidateEvent || !seq) return false;\n        try {\n            var win = typeof window !== 'undefined' ? window : null;\n            return !!(win &amp;&amp; win.__accountDeptLeafSeq &amp;&amp; win.__accountDeptLeafSeq[seqKey] !== seq);\n        } catch (e) {\n            return false;\n        }\n    }\n\n    var req;\n    try {\n        req = api.awsuiaxios.post({\n            url: 'jd',\n            data: {\n                cmd: CMD,\n                bindId: '@processId()',\n                accountDepartmentPks: ids.join(','),\n                sid: '@sid'\n            }\n        });\n    } catch (e) {\n        console.log('核算部门末级校验请求异常', e);\n        if (isValidateEvent) return FAIL_MSG;\n        showWarning(FAIL_MSG);\n        return false;\n    }\n    return req.then(function (resp) {\n        try {\n            var payload = parsePayload(resp);\n            var res = payload.res;\n            if (res === 'T' || res === 't' || res === true || res === 'true') {\n                return true;\n            }\n            var message = payload.message || payload.msg || '所选核算部门不是末级部门，请选择末级部门！';\n            if (isValidateEvent) return message;\n            if (isStale()) return true;\n            showWarning(message);\n            clearSelection();\n            return false;\n        } catch (e) {\n            console.log('核算部门末级校验结果解析失败', e);\n            if (isValidateEvent) return FAIL_MSG;\n            showWarning(FAIL_MSG);\n            return false;\n        }\n    }, function (err) {\n        console.log('核算部门末级校验请求失败', err);\n        if (isValidateEvent) return FAIL_MSG;\n        showWarning(FAIL_MSG);\n        return false;\n    });\n})();","name":"v3校验对公报销子表核算部门必须选择末级部门","id":"validate_dg_v3_is_leaf"}],"relation":{"278c1174-6409-470a-a216-e55ed9d31dfa":{"f937ab8b-01ba-4758-a70e-7bc1bdd238de":{"a4871466-530f-47ea-ae39-7c370b9b1b0d":[{"eventId":"click_1711087418082","actionId":"click"}]},"actions":[{"eventId":"beforeFormOnload_3","actionId":"beforeFormSave"}],"eec24db0-e899-4476-8ae5-0b884c411f85":[{"eventId":"afterSave_5","actionId":"afterSave"}]},"3813aa77-6b60-44c3-9dc8-e10d6cb35dbb":{"f6bafc49-2b47-40bc-8a6f-a268026ea85f":[{"eventId":"validate_dg_v3_is_leaf","actionId":"change"},{"eventId":"validate_dg_v3_is_leaf","actionId":"validate"}]}}}</jsEvent>
     <designVersion>2</designVersion>
     <upgrade>false</upgrade>
     <formItems>
@@ -68,51 +68,61 @@
             <theme></theme>
             <itemDisplays>
                 <itemDisplay>
+                    <id></id>
                     <itemName>BUSINESS_TYPE</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ENTRY_NAME</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>DETAILED_AMOUNT</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>PURPOSE</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>XL_LV2_NM</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>OLDENTRY_NAME</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>OLDENTRY_NAME_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>BUSINESS_TYPE_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>PURPOSE_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ENTRY_NAME_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
@@ -149,66 +159,79 @@
             <theme></theme>
             <itemDisplays>
                 <itemDisplay>
+                    <id></id>
                     <itemName>BUSINESS_TYPE</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ENTRY_NAME</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>DETAILED_AMOUNT</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ACCOUNT_DEPARTMENT_PK</itemName>
                     <display>true</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ACCOUNT_DEPARTMENT</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>DEPT_EXPENSE_ATTRIBUTE</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>BUSINESS_TYPE_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>COST_TYPE</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>COST_TYPE_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>OLDENTRY_NAME</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>OLDENTRY_NAME_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>EXT1</itemName>
                     <display>false</display>
                     <useValue>true</useValue>
                 </itemDisplay>
                 <itemDisplay>
+                    <id></id>
                     <itemName>ENTRY_NAME_PK</itemName>
                     <display>false</display>
                     <useValue>true</useValue>

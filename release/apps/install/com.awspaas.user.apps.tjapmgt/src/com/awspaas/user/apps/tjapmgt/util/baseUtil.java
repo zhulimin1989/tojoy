@@ -15,9 +15,12 @@ import com.actionsoft.bpms.commons.mvc.view.ResponseObject;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
 import com.alipay.sofa.common.profile.StringUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class baseUtil {
 
+    private static final Logger log = LoggerFactory.getLogger(baseUtil.class);
 
     public static String htEHYtb(String SPDH, String BINDID) {
         ResponseObject ro = ResponseObject.newOkResponse();
@@ -40,9 +43,8 @@ public class baseUtil {
     //回写人力成本及成本费用支出通用执行数
     public static void hxzxsSumNDDCL(String bindId, String table, String yf) {
 
-        System.out.println("apps.fundingplan.util.baseUtil.hxzxsSumNDDCL:" + "开始！！！！！！！！！！！！！ ");
-        System.out.println("capps.fundingplan.util.baseUtil.hxzxsSumNDDCL_CWGTX——bindId:" + bindId);
-
+        log.info("apps.fundingplan.util.baseUtil.hxzxsSumNDDCL:" + "开始！！！！！！！！！！！！！ ");
+        log.info("capps.fundingplan.util.baseUtil.hxzxsSumNDDCL_CWGTX——bindId:" + bindId);
         DBSql.update("update  " + table + "  set  JEW=(select sum(JEW) from " + table + " where BINDID='" + bindId + "' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='" + bindId + "' ");
         DBSql.update("update  " + table + "  set  NDYSHJ=(select sum(NDYSHJ) from " + table + " where BINDID='" + bindId + "' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='" + bindId + "' ");
         DBSql.update("update  " + table + "  set  ONEM=(select sum(ONEM) from " + table + " where BINDID='" + bindId + "' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='" + bindId + "' ");
@@ -100,7 +102,7 @@ public class baseUtil {
 
         String ETSql = "select * from  " + table + "  where bindid='" + bindId + "' ";
         List<RowMap> dataLists = DBSql.getMaps(ETSql);
-        if (dataLists != null && dataLists.size() > 0) {
+        if (dataLists != null && !dataLists.isEmpty()) {
             for (RowMap rowMaps : dataLists) {
                 try {
                     //累月实际执行
@@ -116,14 +118,14 @@ public class baseUtil {
                     int result = NDYSHJ.compareTo(BigDecimal.ZERO);
 
                     if (result > 0) {
-                        System.out.println(NDYSHJ + " 大于 0");
+                        log.info(NDYSHJ + " 大于 0");
                         NDYSDC = LYSJZX.divide(NDYSHJ, 6, RoundingMode.HALF_UP);
                         NDYSDC = NDYSDC.multiply(new BigDecimal("100")).setScale(6, RoundingMode.HALF_UP);
 
                     } else if (result == 0) {
                         NDYSDC = new BigDecimal("0");
                     } else {
-                        System.out.println(NDYSHJ + " 小于 0");
+                        log.info(NDYSHJ + " 小于 0");
                         NDYSDC = LYSJZX.divide(NDYSHJ, 6, RoundingMode.HALF_UP);
                         NDYSDC = new BigDecimal("2").subtract(NDYSDC);
                         NDYSDC = NDYSDC.multiply(new BigDecimal("100")).setScale(6, RoundingMode.HALF_UP);
@@ -132,7 +134,7 @@ public class baseUtil {
                     DBSql.update(" update   " + table + "  set  NDYSDC='" + NDYSDC + "'  where  ID='" + ID + "' ");
                 } catch (NumberFormatException e) {
                     // 处理字符串格式不正确的情况
-                    System.err.println("字符串格式错误，无法转换为BigDecimal: " + e.getMessage());
+                    log.error("字符串格式错误，无法转换为BigDecimal: " + e.getMessage());
                 }
 
 
@@ -145,18 +147,10 @@ public class baseUtil {
 
     //回写人力成本及成本费用支出通用执行数
     public static void hxzxsSum(String bindid, String table, String zname) {
-
-//			System.out.println("baseUtil.hxzxsSum:bindid_"+bindid+"_table_"+table+"_zname_"+zname);
-//			System.out.println("baseUtil.hxzxsSum_2.8"+"update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
-//			System.out.println("baseUtil.hxzxsSum_2.12"+"update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
-
         DBSql.update("update  " + table + "  set  " + zname + "=(select " + zname + "*0.3 from " + table + "  where BINDID='" + bindid + "' and BM ='3.1' )   where BM='2.2' and BINDID='" + bindid + "' ");
         DBSql.update("update  " + table + "  set  " + zname + "=(select sum(" + zname + ") from " + table + "  where BINDID='" + bindid + "' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum(" + zname + ") from " + table + "  where BINDID='" + bindid + "' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='" + bindid + "' ");
         DBSql.update("update  " + table + "  set  " + zname + "=(select sum(" + zname + ") from " + table + "  where BINDID='" + bindid + "' and BM  in ('2.12','4.3'))-(select sum(" + zname + ") from " + table + "  where BINDID='" + bindid + "' and BM  in ('4.2'))   where BM='4.4' and BINDID='" + bindid + "' ");
-
-
     }
-
 
     //回写对公执行数
     public static void hxzxsDG(String BINDID, BO boFkbxM) {
@@ -221,14 +215,13 @@ public class baseUtil {
         String THREEBINDID = DBSql.getString("select  bindid  from  BO_EU_NDJYHZM_TJJT  where  SSYF='" + result + "'");
         String yf = mounthP();
 
-        if (ONEBINDID.equals("") || TWOBINDID.equals("") || THREEBINDID.equals("")) {
-
-            System.out.println("回写对公执行数_FALSE_BINDID:" + BINDID);
+        if (ONEBINDID.isEmpty() || TWOBINDID.isEmpty() || THREEBINDID.isEmpty()) {
+            log.info("回写对公执行数_FALSE_BINDID:{}", BINDID);
             return;
         }
 
         List<RowMap> dataLists = DBSql.getMaps(ETSql);
-        if (dataLists != null && dataLists.size() > 0) {
+        if (dataLists != null && !dataLists.isEmpty()) {
             for (RowMap rowMaps : dataLists) {
                 //业务类型二级
                 String YSZJKM = rowMaps.getString("XL_LV2_NM");
@@ -287,10 +280,9 @@ public class baseUtil {
                     boFkbxm.set("JE", "-" + StringDivideBy10000(DETAILED_AMOUNT)); //金额
                 }
 
-
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_LYSJZXSql:" + LYSJZXSql);
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_DYZXSql:" + DYZXSql);
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_yfSql:" + yfSql);
+                log.info("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_LYSJZXSql:{}", LYSJZXSql);
+                log.info("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_DYZXSql:{}", DYZXSql);
+                log.info("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsDG_yfSql:{}", yfSql);
                 DBSql.update(LYSJZXSql);
                 // DBSql.update(DYZXSql);
                 DBSql.update(yfSql);
@@ -320,13 +312,6 @@ public class baseUtil {
         DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt." + yf + " =(select NVL(sum(" + yf + " ), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
 
         hxzxsSumNDDCL(TWOBINDID, "BO_EU_NDJYHZ_JT", yf);
-
-//	   bind=DBSql.getString("select  BID   from  BO_EU_NDJYHZM_TJJT  where bindid ='"+THREEBINDID+"' ");
-//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//	   hxzxsSumNDDCL(THREEBINDID,"BO_EU_NDJYHZS_TJJT", yf);
-
     }
 
     //回写员工执行数
@@ -381,7 +366,7 @@ public class baseUtil {
         String LV2_NM = "UPDATE BO_EU_APMGT_YGPD t2  set   t2.XL_LV2_NM = ( SELECT t1.XL_LV2_NM FROM BO_TJ_XJLLXM_DA t1 WHERE t1.XL_LV3_NM = t2.BUSINESS_TYPE) WHERE t2.BINDID = '" + BINDID + "' ";
         DBSql.update(LV2_NM);
 
-        System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG:" + LV2_NM);
+        log.info("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG:{}", LV2_NM);
         String ETSql = "select BUSINESS_TYPE,DETAILED_AMOUNT,XL_LV2_NM from  BO_EU_APMGT_YGPD  where bindid='" + BINDID + "'  and  BUSINESS_TYPE not in (select YWLX  from  BO_EU_ZXSBQ)  and PURPOSE <> '计入阿米巴人力成本'";
         //资金计划BINDID
         String ONEBINDID = DBSql.getString("select  bindid  from  BO_EU_NDJY_M  where  SSYF='" + result + "'  and  TBZX='" + YWX + "'");
@@ -391,16 +376,14 @@ public class baseUtil {
         //天九集团计划BINDID
         String THREEBINDID = DBSql.getString("select  bindid  from  BO_EU_NDJYHZM_TJJT  where  SSYF='" + result + "'");
 
-        if (ONEBINDID.equals("") || TWOBINDID.equals("") || THREEBINDID.equals("")) {
-
-            System.out.println("回写员工执行数_FALSE_BINDID:" + BINDID);
+        if (ONEBINDID.isEmpty() || TWOBINDID.isEmpty() || THREEBINDID.isEmpty()) {
+            log.info("回写员工执行数_FALSE_BINDID:{}", BINDID);
             return;
         }
 
-
         String yf = mounthP();
         List<RowMap> dataLists = DBSql.getMaps(ETSql);
-        if (dataLists != null && dataLists.size() > 0) {
+        if (dataLists != null && !dataLists.isEmpty()) {
             for (RowMap rowMaps : dataLists) {
                 //业务类型二级
                 String YSZJKM = rowMaps.getString("XL_LV2_NM");
@@ -457,11 +440,6 @@ public class baseUtil {
                     boFkbxm.set("JE", "-" + StringDivideBy10000(DETAILED_AMOUNT)); //金额
                 }
 
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_LYSJZXSql:" + LYSJZXSql);
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_DYZXSql:" + DYZXSql);
-                System.out.println("com.awspaas.user.apps.tjapmgt.util.baseUtil.hxzxsYG_yfSql:" + yfSql);
-
-
                 String SPDH = DBSql.getString("select DOCUMENT_NUMBER from  BO_EU_APMGT_YGM  where  bindid='" + BINDID + "'");
 
                 boFkbxm.set("YWX", YWX); // 业务线
@@ -482,43 +460,30 @@ public class baseUtil {
                 // DBSql.update(DYZXSql);
                 DBSql.update(yfSql);
 
-
                 hxzxsSumNDDCL(THREEBINDID, "BO_EU_NDJY_S", yf);
             }
         }
 
-        String bind = DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='" + TWOBINDID + "' ");
+        String bind = DBSql.getString("select BIND from BO_EU_1769762790931  where bindid ='" + TWOBINDID + "' ");
         //更新集团数据
-        DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
-        DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
-        DBSql.update("update BO_EU_NDJYHZ_JT tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
-
+        DBSql.update("update BO_EU_NDJYHZ_JT tgt set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
+        DBSql.update("update BO_EU_NDJYHZ_JT tgt set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
+        DBSql.update("update BO_EU_NDJYHZ_JT tgt set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJY_S ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in " + bind + " )  where tgt.bindid='" + TWOBINDID + "' ");
         hxzxsSumNDDCL(TWOBINDID, "BO_EU_NDJYHZ_JT", yf);
-//	   bind=DBSql.getString("select  BIND   from  BO_EU_1769762790931  where bindid ='"+THREEBINDID+"' ");
-//	//更新天九数据
-//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.DYZX=(select NVL(sum(DYZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//	DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
-//
-//	   hxzxsSumNDDCL(THREEBINDID,"BO_EU_NDJYHZS_TJJT", yf);
     }
 
     //金额转万元
     public static String StringDivideBy10000(String value) {
-
         // 将字符串转换为BigDecimal
         BigDecimal bigDecimal = new BigDecimal(value);
 
         // 转换为万元（除以10000）
         BigDecimal decimal = bigDecimal.divide(new BigDecimal("10000"));
-
         // 保留两位小数并四舍五入
         DecimalFormat formatter = new DecimalFormat("0.000000");
         formatter.setRoundingMode(RoundingMode.HALF_UP);
-
         // 格式化输出结果
-        String formatNum = formatter.format(decimal);
-        return formatNum;
+        return formatter.format(decimal);
     }
 
     public static void lshttb(String sqls, String sqls1, String BINDID) {
@@ -529,9 +494,9 @@ public class baseUtil {
 
         //获取需要补偿的合同
         sql = "SELECT NVL( CON_NO ,MA_CON_NO ) AS HTDH,ID,BINDID  from BO_TJ_HTSQJL  where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls;
-        System.out.println("获取需要补偿的合同:" + sql);
+        log.info("获取需要补偿的合同:{}", sql);
         dataList = DBSql.getMaps(sql);
-        if (dataList != null && dataList.size() > 0) {
+        if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String strHtbh = rowMap.getString("HTDH"); //审批单号
                 //已付累计金额
@@ -566,11 +531,10 @@ public class baseUtil {
                         " GROUP BY M.CONTRACT_NUMBER )");
 
 
-                System.out.println("UpdateExecutionTrackingPassJob: 历史补偿开始        审批单号（strHtbh）：" + strHtbh + "   BINDID：" + BINDID);
+                log.info("UpdateExecutionTrackingPassJob: 历史补偿开始        审批单号（strHtbh）：{}   BINDID：{}", strHtbh, BINDID);
 
                 if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
-
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:{}", strJehjSql);
                     DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
                     //冲销总额
                     DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
@@ -579,7 +543,7 @@ public class baseUtil {
                     //冲销总额
                     Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
                     //应冲金额
-                    Double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
+                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
                     DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
 
                     //资金计划金额
@@ -587,11 +551,11 @@ public class baseUtil {
                     String CON_AMTSql = DBSql.getString("SELECT NVL(SUM(FK_AMT), 0)  from  BO_TJ_FK_PLAN  where BINDID='" + BINDID + "'");
                     Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
                     //可用金额
-                    Double KYYE = CON_AMT - OCCURRED_AMT;
+                    double KYYE = CON_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_TJ_HTSQJL  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
                 } else {
                     strJehjSql = "0";
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql: {}", strJehjSql);
                     DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
                     //冲销总额
                     DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
@@ -600,7 +564,7 @@ public class baseUtil {
                     //冲销总额
                     Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
                     //应冲金额
-                    Double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
+                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
                     DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
 
                     //资金计划金额
@@ -608,7 +572,7 @@ public class baseUtil {
                     String CON_AMTSql = DBSql.getString("SELECT NVL(SUM(FK_AMT), 0)  from  BO_TJ_FK_PLAN  where BINDID='" + BINDID + "'");
                     Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
                     //可用金额
-                    Double KYYE = CON_AMT - OCCURRED_AMT;
+                    double KYYE = CON_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_TJ_HTSQJL  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
 
                 }
@@ -631,11 +595,10 @@ public class baseUtil {
 
 
                 List<RowMap> dataLists = DBSql.getMaps(ETSql);
-                System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:" + dataLists);
-                if (dataLists != null && dataLists.size() > 0) {
+                log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists: {}", dataLists);
+                if (dataLists != null && !dataLists.isEmpty()) {
                     for (RowMap rowMaps : dataLists) {
-
-                        System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:" + rowMaps.getString("DJBH"));
+                        log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH: {}", rowMaps.getString("DJBH"));
                         BO boSjfkjl = new BO();
                         String DJBH = rowMaps.getString("DJBH");
                         String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_TJ_SJFKJL where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
@@ -653,14 +616,14 @@ public class baseUtil {
                 }
             }
         }
-        System.out.println("UpdateExecutionTrackingPassJob: 四月份以前旧的流程补偿结束  ");
+        log.info("UpdateExecutionTrackingPassJob: 四月份以前旧的流程补偿结束!");
 
 
         //获取需要补偿的合同
         sql = "SELECT  SPDH,ID,BINDID  from BO_EU_TJHTGLP_SPD  where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls1;
-        System.out.println("获取需要补偿的合同:" + sql);
+        log.info("获取需要补偿的合同: {}", sql);
         dataList = DBSql.getMaps(sql);
-        if (dataList != null && dataList.size() > 0) {
+        if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String strHtbh = rowMap.getString("SPDH"); //审批单号
                 //已付累计金额
@@ -695,11 +658,10 @@ public class baseUtil {
                         " GROUP BY M.CONTRACT_NUMBER )");
 
 
-                System.out.println("UpdateExecutionTrackingPassJob: 补偿开始        审批单号（strHtbh）：" + strHtbh + "   BINDID：" + BINDID);
+                log.info("UpdateExecutionTrackingPassJob: 补偿开始        审批单号（strHtbh）：{}   BINDID：{}", strHtbh, BINDID);
 
                 if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
-
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql: {}", strJehjSql);
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
                     //冲销总额
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
@@ -707,14 +669,14 @@ public class baseUtil {
                     Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
 
                     //应冲金额
-                    Double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
+                    double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
                     //资金计划金额
 
                     String CON_AMTSql = DBSql.getString("SELECT ZFPHJ_AMT  from  BO_EU_TJHTGLP_SPD  where BINDID='" + BINDID + "'");
                     Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
                     //可用金额
-                    Double KYYE = CON_AMT - OCCURRED_AMT;
+                    double KYYE = CON_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
 
 
@@ -733,13 +695,11 @@ public class baseUtil {
                             " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                             ")";
 
-
                     List<RowMap> dataLists = DBSql.getMaps(ETSql);
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:" + dataLists);
-                    if (dataLists != null && dataLists.size() > 0) {
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists: {}", dataLists);
+                    if (dataLists != null && !dataLists.isEmpty()) {
                         for (RowMap rowMaps : dataLists) {
-
-                            System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:" + rowMaps.getString("DJBH"));
+                            log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH: {}", rowMaps.getString("DJBH"));
                             BO boZfr = new BO();
                             String DJBH = rowMaps.getString("DJBH");
                             String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
@@ -755,9 +715,8 @@ public class baseUtil {
                     }
 
                 } else {
-
                     strJehjSql = "0";
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql: {}", strJehjSql);
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
                     //冲销总额
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
@@ -765,16 +724,15 @@ public class baseUtil {
                     Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
 
                     //应冲金额
-                    Double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
+                    double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
                     //资金计划金额
 
                     String CON_AMTSql = DBSql.getString("SELECT ZFPHJ_AMT  from  BO_EU_TJHTGLP_SPD  where BINDID='" + BINDID + "'");
                     Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
                     //可用金额
-                    Double KYYE = CON_AMT - OCCURRED_AMT;
+                    double KYYE = CON_AMT - OCCURRED_AMT;
                     DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
-
 
                     String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM (" +
                             " SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH" +
@@ -793,11 +751,10 @@ public class baseUtil {
 
 
                     List<RowMap> dataLists = DBSql.getMaps(ETSql);
-                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:" + dataLists);
-                    if (dataLists != null && dataLists.size() > 0) {
+                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists: {}", dataLists);
+                    if (dataLists != null && !dataLists.isEmpty()) {
                         for (RowMap rowMaps : dataLists) {
-
-                            System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:" + rowMaps.getString("DJBH"));
+                            log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH: {}", rowMaps.getString("DJBH"));
                             BO boZfr = new BO();
                             String DJBH = rowMaps.getString("DJBH");
                             String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
@@ -816,21 +773,17 @@ public class baseUtil {
                 }
             }
         }
-        System.out.println("UpdateExecutionTrackingPassJob: 四月份开始新的流程补偿结束  ");
+        log.info("UpdateExecutionTrackingPassJob: 四月份开始新的流程补偿结束  ");
     }
 
     //需要回写的月份
     public static String mounthP() {
-
         Calendar cal = Calendar.getInstance();
-        int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
-        System.out.println(month);
-
-
+        // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
+        int month = cal.get(Calendar.MONTH) + 1;
         if (month == 0) {
             month = 12;
         }
-
         String Lname = "";
         if (month == 1) {
             Lname = "ONEM";
@@ -883,11 +836,7 @@ public class baseUtil {
 
     //需要回写的月份
     public static String mounthP(int month) {
-
         Calendar cal = Calendar.getInstance();
-        System.out.println(month);
-
-
         if (month == 0) {
             month = 12;
         }
@@ -2580,15 +2529,12 @@ public class baseUtil {
     public static String sumJt() {
         String sql = " SELECT * from  BO_EU_JTTB_M  WHERE ISEND='1' ";
         List<RowMap> dataList1 = DBSql.getMaps(sql);
-
-        if (dataList1 != null && dataList1.size() > 0) {
+        if (dataList1 != null && !dataList1.isEmpty()) {
             for (RowMap rowMap1 : dataList1) {
-
                 String jhid = rowMap1.getString("SSJT");
                 //明细金额
                 String SSYF = rowMap1.getString("SSYF");
                 String bindId = DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ");
-
                 DBSql.update("update BO_EU_JTTB_Z tgt   set ONEM=(select NVL(sum(ONEM), 0) from BO_EU_YWXTB_Z  where  tgt.BM=BO_EU_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
                 DBSql.update("update BO_EU_JTTB_Z tgt   set TWOM=(select NVL(sum(TWOM), 0) from BO_EU_YWXTB_Z  where  tgt.BM=BO_EU_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
                 DBSql.update("update BO_EU_JTTB_Z tgt   set THREEM=(select NVL(sum(THREEM), 0) from BO_EU_YWXTB_Z  where  tgt.BM=BO_EU_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
@@ -2614,15 +2560,12 @@ public class baseUtil {
     public static String sumJtYS() {
         String sql = " SELECT * from  BO_EU_YS_JTTB_M  WHERE ISEND='1' ";
         List<RowMap> dataList1 = DBSql.getMaps(sql);
-
-        if (dataList1 != null && dataList1.size() > 0) {
+        if (dataList1 != null && !dataList1.isEmpty()) {
             for (RowMap rowMap1 : dataList1) {
-
                 String jhid = rowMap1.getString("SSJT");
                 //明细金额
                 String SSYF = rowMap1.getString("SSYF");
                 String bindId = DBSql.getString("select bindid from  BO_EU_YS_JTTB_M where SSJT='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ");
-
                 DBSql.update("update BO_EU_YS_JTTB_Z tgt   set ONEM=(select NVL(sum(ONEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
                 DBSql.update("update BO_EU_YS_JTTB_Z tgt   set TWOM=(select NVL(sum(TWOM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
                 DBSql.update("update BO_EU_YS_JTTB_Z tgt   set THREEM=(select NVL(sum(THREEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
@@ -2648,7 +2591,6 @@ public class baseUtil {
     //获取需要回写的月份
     public static String GetMounthP(String date) {
         int month = Integer.parseInt(date.substring(5, 7)); // 从索引 5 开始，取 2 个字符
-        System.out.println(month); // 输出：03
         String Lname = "";
         if (month == 1) {
             Lname = "ONEM";
@@ -2705,14 +2647,14 @@ public class baseUtil {
 
         List<RowMap> dataList = null;
 
-        System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "预算对公业务线回写补偿开始");
+        log.info("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "预算对公业务线回写补偿开始");
 
         //对公业务线回写补偿
         String dDg = "select  * from  BO_EU_APMGT_DGM  where  YWX is not null and bindid = '" + bid + "'";
         dataList = DBSql.getMaps(dDg);
 
         //准备回写执行数
-        if (dataList != null && dataList.size() > 0) {
+        if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String processInstId = rowMap.getString("BINDID");
                 //遍历付款
@@ -2741,14 +2683,12 @@ public class baseUtil {
                 //付款
                 String PAYMENT_UNIT_PK = boFkbhxM.getString("PAYMENT_UNIT_PK");
                 String YF = baseUtil.GetMounthP(PAYMENT_DATE);
-                if (dataList1 != null && dataList1.size() > 0) {
+                if (dataList1 != null && !dataList1.isEmpty()) {
                     for (RowMap rowMap1 : dataList1) {
-
                         //明细金额
                         String DETAILED_AMOUNT = rowMap1.getString("DETAILED_AMOUNT");
                         String SK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYEE_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
                         String FK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYMENT_UNIT_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
-
 
                         //指标名称
                         String zbmc = rowMap1.getString("BUSINESS_TYPE");
@@ -2772,22 +2712,27 @@ public class baseUtil {
                                 FKZBMC = "2.2.4.1";
                             }
 
-
                             String sk_ywx = "";
                             String fk_ywx = "";
 
                             if (!SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb") && !SK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")) {
                                 //天九总部
-                                if (SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")) {
-                                    sk_ywx = "财务管理中心";
-                                } else if (SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")) {
-                                    sk_ywx = "康老板集团事务";
-                                } else if (SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")) {
-                                    sk_ywx = "康旅集团事务";
-                                } else if (SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")) {
-                                    sk_ywx = "锦上集团事务";
-                                } else if (SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")) {
-                                    sk_ywx = "数科集团事务";
+                                switch (SK_UNIFIED_CD) {
+                                    case "d07454c6-2f05-4e53-ba3b-9f7f88e25d2e":
+                                        sk_ywx = "财务管理中心";
+                                        break;
+                                    case "716ce3c2-a37c-432d-8de6-872220aed5da":
+                                        sk_ywx = "康老板集团事务";
+                                        break;
+                                    case "3c53bcc2-4821-44bb-8573-8e637dbad404":
+                                        sk_ywx = "康旅集团事务";
+                                        break;
+                                    case "e8a64bb4-4922-4016-92cc-87aa51f4e554":
+                                        sk_ywx = "锦上集团事务";
+                                        break;
+                                    case "0f4276d2-c490-4fd0-9146-f3b0311fc98e":
+                                        sk_ywx = "数科集团事务";
+                                        break;
                                 }
                                 String skbid = DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='" + sk_ywx + "' and bindid='" + bindid + "' and LCZT='1' ");
                                 if (zbmc.equals("内部借款")) {
@@ -2795,24 +2740,28 @@ public class baseUtil {
                                 } else {
                                     DBSql.update("update  BO_EU_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + skbid + "' and ZBMC='" + SKZBMC + "'");
                                 }
-
-
                             }
                             if (!FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb") && !FK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")) {
-
                                 //天九总部
-                                if (SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")) {
-                                    fk_ywx = "财务管理中心";
-                                } else if (SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")) {
-                                    fk_ywx = "康老板集团事务";
-                                } else if (SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")) {
-                                    fk_ywx = "康旅集团事务";
-                                } else if (SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")) {
-                                    fk_ywx = "锦上集团事务";
-                                } else if (SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")) {
-                                    fk_ywx = "数科集团事务";
-                                } else if (SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")) {
-                                    fk_ywx = "通航集团事务";
+                                switch (SK_UNIFIED_CD) {
+                                    case "d07454c6-2f05-4e53-ba3b-9f7f88e25d2e":
+                                        fk_ywx = "财务管理中心";
+                                        break;
+                                    case "716ce3c2-a37c-432d-8de6-872220aed5da":
+                                        fk_ywx = "康老板集团事务";
+                                        break;
+                                    case "3c53bcc2-4821-44bb-8573-8e637dbad404":
+                                        fk_ywx = "康旅集团事务";
+                                        break;
+                                    case "e8a64bb4-4922-4016-92cc-87aa51f4e554":
+                                        fk_ywx = "锦上集团事务";
+                                        break;
+                                    case "0f4276d2-c490-4fd0-9146-f3b0311fc98e":
+                                        fk_ywx = "数科集团事务";
+                                        break;
+                                    case "bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb":
+                                        fk_ywx = "通航集团事务";
+                                        break;
                                 }
                                 String fkbid = DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='" + fk_ywx + "' and bindid='" + bindid + "' and LCZT='1' ");
                                 if (zbmc.equals("内部借款")) {
@@ -2820,23 +2769,17 @@ public class baseUtil {
                                 } else {
                                     DBSql.update("update  BO_EU_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and ZBMC='" + FKZBMC + "'");
                                 }
-//											 String jtbid=DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='"+SK_UNIFIED_CD+"' and bindid='"+bindid+"' and LCZT='1' ");
-//											 DBSql.update("update  BO_EU_JTTB_Z  set  "+YF+"='"+YF+"+"+DETAILED_AMOUNT+"'   where bindid='"+jtbid+"' and ZBMC='"+FKZBMC+"'");
-
                             }
 
                         } else {
-
-
                             String zb = DBSql.getString("select count(*) from  BO_EU_TBMBMX  where  ZBMC='" + zbmc + "' and BM like '2.%'");
                             String updateSql = "";
                             if (!zb.equals("0")) {
-
                                 updateSql = "update   BO_EU_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "' and  BM like '" + bm + "'";
                             } else {
                                 updateSql = "update   BO_EU_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "'";
                             }
-                            System.out.println(updateSql);
+                            log.info(updateSql);
                             DBSql.update(updateSql);
 
 
@@ -2849,36 +2792,32 @@ public class baseUtil {
 
         }
 
-        System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "对公业务线汇总计算回写补偿开始");
+        log.info("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob: {}", "对公业务线汇总计算回写补偿开始");
         String sql = "select  bindid from  BO_EU_TJJTYS_HZ_M where  isend='1'  ";
         List<RowMap> dataList1 = DBSql.getMaps(sql);
 
-        if (dataList1 != null && dataList1.size() > 0) {
+        if (dataList1 != null && !dataList1.isEmpty()) {
             for (RowMap rowMap1 : dataList1) {
                 String fkbid = rowMap1.getString("bindid");
                 try {
                     baseUtil.saveAfterZXHX(fkbid, "");
                 } catch (Exception e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             }
         }
-        System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "对公业务线汇总计算回写补偿结束");
+        log.info("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob: {}", "对公业务线汇总计算回写补偿结束");
     }
 
 
     public static void YSyg(String bid) throws JobExecutionException {
-
         List<RowMap> dataList = null;
-        System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "员工业务线回写补偿开始");
-
+        log.info("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob: {}", "员工业务线回写补偿开始");
         //员工业务线回写补偿
         String Yg = "select  * from  BO_EU_APMGT_YGM  where  YWX is not null and bindid  = '" + bid + "' ORDER BY UPDATEDATE DESC ";
         dataList = DBSql.getMaps(Yg);
-
         //准备回写执行数
-        if (dataList != null && dataList.size() > 0) {
+        if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String processInstId = rowMap.getString("BINDID");
                 //遍历付款
@@ -2900,31 +2839,26 @@ public class baseUtil {
                     zf = "-";
                 }
                 String BINDID = processInstId;
-
-                System.out.println("BO_EU_APMGT_YGPD_BINDID:" + BINDID);
+                log.info("BO_EU_APMGT_YGPD_BINDID: {}", BINDID);
                 String bindid = DBSql.getString("select  bindid from  BO_EU_YS_YWXTB_M where TBZX='" + YWX + "'  and isend='1'   ORDER BY UPDATEDATE DESC ");
                 String sql = "SELECT * from  BO_EU_APMGT_YGPD   WHERE BINDID ='" + BINDID + "' ";
                 List<RowMap> dataList1 = DBSql.getMaps(sql);
                 String YF = baseUtil.mounthP();
-                if (dataList1 != null && dataList1.size() > 0) {
+                if (dataList1 != null && !dataList1.isEmpty()) {
                     for (RowMap rowMap1 : dataList1) {
                         //明细金额
                         String DETAILED_AMOUNT = rowMap1.getString("DETAILED_AMOUNT");
                         //指标名称
                         String zbmc = rowMap1.getString("BUSINESS_TYPE");
-                        System.out.println("BUSINESS_TYPE:" + zbmc);
-
+                        log.info("BUSINESS_TYPE: {}", zbmc);
                         if (zbmc.equals("商品销售收入") || zbmc.equals("提供服务收入") || zbmc.equals("提供租赁服务收入") || zbmc.equals("出行服务预存收") || zbmc.equals("代订机票收入") || zbmc.equals("代订火车票收入") || zbmc.equals("代订住宿收入") || zbmc.equals("代订用车收入") || zbmc.equals("代订服务收入")) {
                             zbmc = "经营性净到款V5";
-
                         }
                         if (zbmc.equals("资本金") || zbmc.equals("资本溢价")) {
                             zbmc = "战略项目净到款V5";
                         }
-
                         //内部结算款   内部借款
                         if (zbmc.equals("内部结算款") || zbmc.equals("内部借款")) {
-
                             String SKZBMC = "";
                             if (PAYEE_PK.equals("91460000MA5TX4AK06") || PAYEE_PK.equals("91110105335497258Y") || PAYMENT_UNIT_PK.equals("91460000MA5TX4AK06")) {
                                 if (zbmc.equals("内部结算款")) {
@@ -2943,8 +2877,6 @@ public class baseUtil {
 //													 SKZBMC="2.1.5.1";
 //													 FKZBMC="2.2.4.1";
                             }
-
-
                             String SK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYEE_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM))");
                             String FK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYMENT_UNIT_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
 
@@ -2952,20 +2884,26 @@ public class baseUtil {
                             String fk_ywx = "";
 
                             //天九总部
-                            if (SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")) {
-                                sk_ywx = "财务管理中心";
-                            } else if (SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")) {
-                                sk_ywx = "康老板集团事务";
-                            } else if (SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")) {
-                                sk_ywx = "康旅集团事务";
-                            } else if (SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")) {
-                                sk_ywx = "锦上集团事务";
-                            } else if (SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")) {
-                                sk_ywx = "数科集团事务";
+                            switch (SK_UNIFIED_CD) {
+                                case "d07454c6-2f05-4e53-ba3b-9f7f88e25d2e":
+                                    sk_ywx = "财务管理中心";
+                                    break;
+                                case "716ce3c2-a37c-432d-8de6-872220aed5da":
+                                    sk_ywx = "康老板集团事务";
+                                    break;
+                                case "3c53bcc2-4821-44bb-8573-8e637dbad404":
+                                    sk_ywx = "康旅集团事务";
+                                    break;
+                                case "e8a64bb4-4922-4016-92cc-87aa51f4e554":
+                                    sk_ywx = "锦上集团事务";
+                                    break;
+                                case "0f4276d2-c490-4fd0-9146-f3b0311fc98e":
+                                    sk_ywx = "数科集团事务";
+                                    break;
                             }
                             String skbid = DBSql.getString("select bindid from  (select  bindid from  BO_EU_YS_YWXTB_M where TBZX='" + sk_ywx + "'      ORDER BY UPDATEDATE DESC) WHERE  ROWNUM = 1");
                             if (zbmc.equals("内部借款")) {
-                                System.out.println("Open Declaration com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob_内部借款:" + "update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + skbid + "' and BM='" + SKZBMC + "'");
+                                log.info("Open Declaration com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob_内部借款:update  BO_EU_YS_YWXTB_Z  set  {}={}{}{}  where bindid='{}' and BM='{}'", YF, YF, zf, DETAILED_AMOUNT, skbid, SKZBMC);
                                 DBSql.update("update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + skbid + "' and BM='" + SKZBMC + "'");
                             } else {
                                 DBSql.update("update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + skbid + "' and ZBMC='" + SKZBMC + "'");
@@ -2973,91 +2911,66 @@ public class baseUtil {
                             try {
                                 baseUtil.saveAfterZXHX(skbid, "BO_EU_YS_YWXTB_Z");
                             } catch (Exception e) {
-                                // TODO Auto-generated catch block
-                                System.out.println("SumYwxProcessPassJob_Exception:" + e.getMessage());
+                                log.info("SumYwxProcessPassJob_Exception: {}", e.getMessage());
                             }
 
-
                             //天九总部
-                            if (FK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")) {
-                                fk_ywx = "财务管理中心";
-                            } else if (FK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")) {
-                                fk_ywx = "康老板集团事务";
-                            } else if (FK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")) {
-                                fk_ywx = "康旅集团事务";
-                            } else if (FK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")) {
-                                fk_ywx = "锦上集团事务";
-                            } else if (FK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")) {
-                                fk_ywx = "数科集团事务";
-                            } else if (FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")) {
-                                fk_ywx = "通航集团事务";
+                            switch (FK_UNIFIED_CD) {
+                                case "d07454c6-2f05-4e53-ba3b-9f7f88e25d2e":
+                                    fk_ywx = "财务管理中心";
+                                    break;
+                                case "716ce3c2-a37c-432d-8de6-872220aed5da":
+                                    fk_ywx = "康老板集团事务";
+                                    break;
+                                case "3c53bcc2-4821-44bb-8573-8e637dbad404":
+                                    fk_ywx = "康旅集团事务";
+                                    break;
+                                case "e8a64bb4-4922-4016-92cc-87aa51f4e554":
+                                    fk_ywx = "锦上集团事务";
+                                    break;
+                                case "0f4276d2-c490-4fd0-9146-f3b0311fc98e":
+                                    fk_ywx = "数科集团事务";
+                                    break;
+                                case "bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb":
+                                    fk_ywx = "通航集团事务";
+                                    break;
                             }
                             String fkbid = DBSql.getString("select bindid from  (select  bindid from  BO_EU_YS_YWXTB_M where TBZX='" + fk_ywx + "'   ORDER BY UPDATEDATE DESC) WHERE  ROWNUM = 1 ");
                             if (zbmc.equals("内部借款")) {
                                 DBSql.update("update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and BM='" + FKZBMC + "'");
 
-                                System.out.println("内部借款:" + "update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and BM='" + FKZBMC + "'");
+                                log.info("内部借款:update  BO_EU_YS_YWXTB_Z  set  {}={}{}{}  where bindid='{}' and BM='{}'", YF, YF, zf, DETAILED_AMOUNT, fkbid, FKZBMC);
                             } else {
                                 DBSql.update("update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and ZBMC='" + FKZBMC + "'");
-                                System.out.println("非内部借款:" + "update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and ZBMC='" + FKZBMC + "'");
+                                log.info("非内部借款:update  BO_EU_YS_YWXTB_Z  set  {}={}{}{}  where bindid='{}' and ZBMC='{}'", YF, YF, zf, DETAILED_AMOUNT, fkbid, FKZBMC);
                             }
                             try {
                                 baseUtil.saveAfterZXHX(fkbid, "BO_EU_YS_YWXTB_Z");
                             } catch (Exception e) {
-                                // TODO Auto-generated catch block
-                                System.out.println("SumYwxProcessPassJob_Exception:" + e.getMessage());
+                                log.info("SumYwxProcessPassJob_Exception: {}", e.getMessage());
                             }
-
-
                         } else {
-
                             String zb = DBSql.getString("select count(*) from  BO_EU_TBMBMX  where  ZBMC='" + zbmc + "' and BM like '2.%'");
-                            System.out.println("zb:" + "select count(*) from  BO_EU_TBMBMX  where  ZBMC='" + zbmc + "' and BM like '2.%'");
-
-
+                            log.info("zb:select count(*) from  BO_EU_TBMBMX  where  ZBMC='{}' and BM like '2.%'", zbmc);
                             String updateSql = "";
                             if (!zb.equals("0")) {
-
-                                updateSql = "update   BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "' and  BM like '" + bm + "'";
+                                updateSql = "update BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "' and  BM like '" + bm + "'";
                             } else {
-                                updateSql = "update   BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "'";
+                                updateSql = "update BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "'";
                             }
-                            System.out.println("updateSql:" + updateSql);
+                            log.info("updateSql: {}", updateSql);
                             DBSql.update(updateSql);
                             try {
                                 baseUtil.saveAfterZXHX(bindid, "BO_EU_YS_YWXTB_Z");
                             } catch (Exception e) {
-                                // TODO Auto-generated catch block
-                                System.out.println("SumYwxProcessPassJob_Exception:" + e.getMessage());
+                                log.info("SumYwxProcessPassJob_Exception: {}", e.getMessage());
                             }
                         }
                     }
-
                 }
             }
-
-
         }
-
-        System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:" + "员工业务线回写补偿结束");
-
-
+        log.info("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob: {}", "员工业务线回写补偿结束");
     }
-
-//				//回写人力成本及成本费用支出通用执行数	
-//				public static  void  hxzxsSum(String bindid,String table,String zname){
-//					
-//					DBSql.update("update  "+table+"  set  "+zname+"=(select "+zname+"*0.3 from "+table+"  where BINDID='"+bindid+"' and BM ='3.1' )   where BM='2.2' and BINDID='"+bindid+"' ");
-//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
-//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
-//					DBSql.update("update  "+table+"  set  "+zname+"=(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('2.12','4.3'))-(select sum("+zname+") from "+table+"  where BINDID='"+bindid+"' and BM  in ('4.2'))   where BM='4.4' and BINDID='"+bindid+"' ");
-//					
-//					
-//				     DBSql.update("update   "+table+"   set  LYSJZX=ONEM+TWOM+THREEM+FOURM+FIVEM+SIXM+SEVENM+EIGHTM+NINEM+TENM+ELEVENM+TWELVEM where  BINDID='"+bindid+"' ");
-//				     DBSql.update("update   "+table+"   set  LYSJZX=(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  like '%2.8.%' )   where BM='2.8' and BINDID='"+bindid+"' ");
-//				     DBSql.update("update   "+table+"   set  LYSJZX=(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  in ('2.1','2.2','2.3','2.4','2.9','2.10'))-(select sum(LYSJZX) from BO_EU_NDJY_S where BINDID='"+bindid+"' and BM  in ('2.5','2.6','2.7','2.8','2.11'))   where BM='2.12' and BINDID='"+bindid+"' ");
-//				    
-//					
-//				}	
 
 }

@@ -20,7 +20,7 @@ public class Plugins implements PluginListener {
     @Override
     public List<AWSPluginProfile> register(AppContext appContext) {
         // 存放本应用的全部插件扩展点描述
-        List<AWSPluginProfile> list = new ArrayList<AWSPluginProfile>();
+        List<AWSPluginProfile> list = new ArrayList<AWSPluginProfile>(8);
         list.add(new AtFormulaPluginProfile("应付管理", "@getAuthorizedPerson(*str)", getAuthorizedPerson.class.getName(),
                 "付款范围合同号", "获取当前登录录用户可发起申请的付款合同编号"));
         list.add(new AtFormulaPluginProfile("应付管理", "@getTjapmgtDgWhere(*str)", getTjapmgtDgWhere.class.getName(),

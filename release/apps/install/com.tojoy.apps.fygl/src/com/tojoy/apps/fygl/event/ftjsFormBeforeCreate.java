@@ -6,10 +6,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.InterruptListener;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListenerInterface;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilString;
 import org.apache.commons.lang.StringUtils;
-
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -50,26 +47,26 @@ public class ftjsFormBeforeCreate extends InterruptListener implements Interrupt
         jrfBm = jrfBm.replace("\\s*", "");
         String[] arrBms = jrfBm.split("/");
         int iCnt = 0;
-        String strJrfBmid = "";
+        StringBuilder strJrfBmid = new StringBuilder();
         String strPid = "";
         for (String strTmpBm : arrBms) {
             if (iCnt == 0) {
                 String strChkSql = "SELECT ID FROM ORGDEPARTMENT WHERE DEPARTMENTNAME='" + strTmpBm + "'";
                 strPid = DBSql.getString(strChkSql);
-                strJrfBmid = strJrfBmid + strPid + "/";
+                strJrfBmid.append(strPid).append("/");
             }
             if (iCnt > 0) {
                 String strChkSql = "SELECT ID,PARENTDEPARTMENTID FROM ORGDEPARTMENT WHERE DEPARTMENTNAME='"
                         + strTmpBm + "' AND PARENTDEPARTMENTID='" + strPid + "'";
                 RowMap rmBmData = DBSql.getMap(strChkSql, new Object[]{});
                 strPid = rmBmData.getString("ID");
-                strJrfBmid = strJrfBmid + strPid + "/";
+                strJrfBmid.append(strPid).append("/");
             }
             iCnt++;
         }
 
         String JESQL = "select sum(JSJE) as  JSJEHJ from BO_TJ_FTJS_MX where bindid='" + bindId + "'";
-        Double JSJEHJ = DBSql.getDouble(JESQL, "JSJEHJ");
+        double JSJEHJ = DBSql.getDouble(JESQL, "JSJEHJ");
 
         //业务类型
         String JRYWLX = boM.getString("JRYWLX");
@@ -93,7 +90,7 @@ public class ftjsFormBeforeCreate extends InterruptListener implements Interrupt
         //表体
         String strMxSql = "SELECT * FROM BO_TJ_FTJS_MX WHERE BINDID='" + bindId + "'";
         List<RowMap> lsBoMxsData = DBSql.getMaps(strMxSql, new Object[]{});
-        if (lsBoMxsData.size() > 0) {
+        if (!lsBoMxsData.isEmpty()) {
             for (RowMap boMxs : lsBoMxsData) {
                 //表体结出方PK
                 String JCFDW = boMxs.getString("JCFDW");
@@ -115,13 +112,13 @@ public class ftjsFormBeforeCreate extends InterruptListener implements Interrupt
                 jcfBm = jcfBm.replace("\\s*", "");
                 String[] arrJCBms = jcfBm.split("/");
                 int iCntJC = 0;
-                String strJcfBmid = "";
+                StringBuilder strJcfBmid = new StringBuilder();
 
                 for (String strTmpBm : arrJCBms) {
                     if (iCntJC == 0) {
                         String strChkSql = "SELECT ID FROM ORGDEPARTMENT WHERE DEPARTMENTNAME='" + strTmpBm + "'";
                         strPid = DBSql.getString(strChkSql);
-                        strJcfBmid = strJcfBmid + strPid + "/";
+                        strJcfBmid.append(strPid).append("/");
                     }
                     if (iCntJC > 0) {
                         String strChkSql = "SELECT ID,PARENTDEPARTMENTID FROM ORGDEPARTMENT WHERE DEPARTMENTNAME='"
@@ -129,7 +126,7 @@ public class ftjsFormBeforeCreate extends InterruptListener implements Interrupt
                         RowMap rmBmData = DBSql.getMap(strChkSql, new Object[]{});
                         if ((rmBmData != null) && (rmBmData.get("ID") != null) && (!"".equals(rmBmData.getString("ID")))) {
                             strPid = rmBmData.getString("ID");
-                            strJcfBmid = strJcfBmid + strPid + "/";
+                            strJcfBmid.append(strPid).append("/");
                         }
                     }
                     iCntJC++;

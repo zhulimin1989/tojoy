@@ -42,8 +42,8 @@ public class clbzCompleteValidate extends InterruptListener implements Interrupt
 		          
 		          if (!UtilString.isEmpty(FK_WHERE)) {
 		          	String strSy = FK_WHERE;
-		          	String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
-		          	List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[]{});
+		          	String strMgSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
+		          	List<RowMap> lsMgzf = DBSql.getMaps(strMgSql, new Object[]{});
 		          	String strMgzfMsg = "";
 		          	for (RowMap rmMgzf : lsMgzf) {
 		          		String strMgzf = rmMgzf.getString("MINGANWZ");

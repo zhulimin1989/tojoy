@@ -5,7 +5,6 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilDate;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 import org.quartz.JobExecutionContext;
@@ -19,6 +18,7 @@ import java.util.Date;
 import java.util.List;
 
 public class syncXmdkDataToSktz implements IJob {
+
     public String getDescription() {
         return "每天的23点30分定时将项目到款表和收款单数据同步更新到收款台账表";
     }
@@ -40,14 +40,14 @@ public class syncXmdkDataToSktz implements IJob {
                 + "LYQUA,SSQY,YGSSJT,YGSSSYB,YGSSGS,YGSSZJLTD,YGSSZJTD,YGSSJLTD,CYZXM,CYZGZDW,LJQJS_DATE,XMJSBL,YJSJE,HTBH,"
                 + "DDBH FROM BO_TJ_XMDKSJ A WHERE NOT EXISTS (SELECT DKBH FROM BO_TJ_XMSKTZ B WHERE B.DKBH=A.DKBH)";
         List<RowMap> lsXmdkData1 = DBSql.getMaps(strSlq1, new Object[]{});
-        BigDecimal bdZero = BigDecimal.ZERO; 
+        BigDecimal bdZero = BigDecimal.ZERO;
         BigDecimal bdToFs = new BigDecimal("-1");
-        if (lsXmdkData1.size() > 0) {
-            List<BO> lsSktz = new ArrayList<BO>();
+        if (!lsXmdkData1.isEmpty()) {
+            List<BO> lsSktz = new ArrayList<>();
             BO boSktz = new BO();
             for (RowMap rmXmdk : lsXmdkData1) {
                 boSktz = new BO();
-                BigDecimal bdTkje = BigDecimal.ZERO; 
+                BigDecimal bdTkje = BigDecimal.ZERO;
                 if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
                     bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
                 }
@@ -82,7 +82,7 @@ public class syncXmdkDataToSktz implements IJob {
                 + strJsrq
                 + "','yyyy-mm-dd hh24:mi:ss')";
         List<RowMap> lsXmdkData2 = DBSql.getMaps(strSlq2, new Object[]{});
-        if (lsXmdkData2.size() > 0) {
+        if (!lsXmdkData2.isEmpty()) {
             List<BO> lsSktz = new ArrayList<BO>();
             BO boSktz = new BO();
             for (RowMap rmXmdk : lsXmdkData2) {
@@ -90,7 +90,7 @@ public class syncXmdkDataToSktz implements IJob {
                 String strDelSql = "DELETE FROM BO_TJ_XMSKTZ WHERE DKBH='" + strDkbh + "'";
                 DBSql.update(strDelSql);
                 boSktz = new BO();
-                BigDecimal bdTkje = BigDecimal.ZERO; 
+                BigDecimal bdTkje = BigDecimal.ZERO;
                 if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
                     bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
                 }
@@ -110,6 +110,7 @@ public class syncXmdkDataToSktz implements IJob {
 
     /**
      * 收款台账BO对象编辑
+     *
      * @param rmXmdk
      * @return
      */

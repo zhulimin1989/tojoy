@@ -33,9 +33,6 @@ public class dgAPPSaveAfterComplete extends ExecuteListener implements ExecuteLi
         DBSql.update("update  BO_EU_APMGT_DGM  SET TID='" + TaskId + "'  WHERE BINDID='" + bindId + "' ");
         //自动完成当前任务
         SDK.getTaskAPI().completeTask(TaskId, uid);
-
-
     }
-
 
 }

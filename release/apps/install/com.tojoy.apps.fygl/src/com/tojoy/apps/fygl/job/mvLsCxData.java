@@ -29,13 +29,13 @@ public class mvLsCxData implements IJob {
 
 	@Override
 	public void execute(JobExecutionContext arg0) throws JobExecutionException {
-		// TODO Auto-generated method stub
 		String strSql = "select * from BO_TJ_YC_FKBX_M where DJBH in" + fyglConst.LS_CX_DJ_MX;
-		List<RowMap> lsBo = DBSql.getMaps(strSql, new Object[] {});
+		List<RowMap> lsBo = DBSql.getMaps(strSql);
 		for (RowMap boFkbxM : lsBo) {
 			JSONObject joFkbxMData = new JSONObject();
 			String strDjrq = boFkbxM.getString("CREATEDATE");
-			joFkbxMData.put("zfdw", boFkbxM.get("FKDW_PK")); // 应付组织（组织机构码）
+			// 应付组织（组织机构码）
+			joFkbxMData.put("zfdw", boFkbxM.get("FKDW_PK"));
 			joFkbxMData.put("sfzh", ""); // 员工身份证号
 			joFkbxMData.put("psncode", ""); // 员工编码
 			joFkbxMData.put("psnname", ""); // 员工姓名
@@ -60,7 +60,7 @@ public class mvLsCxData implements IJob {
 			JSONArray jaFks = new JSONArray();
 			String strFkSql = "select * from BO_TJ_YC_FK_S where BINDID='" + boFkbxM.get("BINDID") + "'";
 			List<RowMap> lsBoFksData = DBSql.getMaps(strFkSql, new Object[] {});
-			if (lsBoFksData.size() > 0) {
+			if (!lsBoFksData.isEmpty()) {
 				for (RowMap boFks : lsBoFksData) {
 					JSONObject joFksData = new JSONObject();
 //					joFksData.put("type", boFks.get("YWZL")); // 业务类型
@@ -94,7 +94,7 @@ public class mvLsCxData implements IJob {
 			JSONArray jaBxs = new JSONArray();
 			String strBxSql = "select * from BO_TJ_YC_BX_S where BINDID='" + boFkbxM.get("BINDID") + "'";
 			List<RowMap> lsBoBxsData = DBSql.getMaps(strBxSql, new Object[] {});
-			if (lsBoBxsData.size() > 0) {
+			if (!lsBoBxsData.isEmpty()) {
 				for (RowMap boBxs : lsBoBxsData) {
 					JSONObject joBxsData = new JSONObject();
 //					joBxsData.put("type", boBxs.get("YWZL")); // 业务类型
@@ -127,7 +127,7 @@ public class mvLsCxData implements IJob {
 			JSONArray jaFjs = new JSONArray();
 			String strFSql = "select * from BO_TJ_YC_FKBX_F where BINDID='" + boFkbxM.get("BINDID") + "'";
 			List<RowMap> lsBoFjData = DBSql.getMaps(strFSql, new Object[] {});
-			if (lsBoFjData.size() > 0) {
+			if (!lsBoFjData.isEmpty()) {
 				for (RowMap boFj : lsBoFjData) {
 					JSONObject joFjData = new JSONObject();
 					joFjData.put("filename", boFj.get("FJM")); // 附件名称
@@ -151,7 +151,6 @@ public class mvLsCxData implements IJob {
 			try {
 				syncSqdData(joParaData.toString());
 			} catch (IOException e) {
-				// TODO Auto-generated catch block
 				System.out.println(e);
 			}
 		}

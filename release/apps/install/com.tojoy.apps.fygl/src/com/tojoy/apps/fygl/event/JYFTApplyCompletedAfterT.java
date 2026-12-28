@@ -30,6 +30,5 @@ public class JYFTApplyCompletedAfterT extends ExecuteListener {
             baseUtil.hxzxsDG(BINDID, boFkbhxM);
             DBSql.update("update  BO_TJ_FTJS_M SET ENDDATE=SYSDATE  where bindid='" + BINDID + "'");
         }
-
     }
 }

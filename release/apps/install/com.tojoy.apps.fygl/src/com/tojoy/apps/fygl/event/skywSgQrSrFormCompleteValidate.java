@@ -29,10 +29,14 @@ public class skywSgQrSrFormCompleteValidate extends InterruptListener implements
 	public boolean execute(ProcessExecutionContext ctx) throws Exception {
 		List<BO> lsboYss = ctx.getBOQuery("BO_TJ_YC_YS_S").list();
 		for (BO boYss : lsboYss) {
-			String strDkbh = boYss.getString("DKBH"); // 对款编号
-			BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE")); // 金额
-			BigDecimal bdDkje = new BigDecimal(boYss.getString("SKJE")); // 收款金额
-			BigDecimal bdLjqrsrje = new BigDecimal(boYss.getString("LJQRSRJE")); // 累计确认收入金额
+			// 对款编号
+			String strDkbh = boYss.getString("DKBH");
+			// 金额
+			BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE"));
+			// 收款金额
+			BigDecimal bdDkje = new BigDecimal(boYss.getString("SKJE"));
+			// 累计确认收入金额
+			BigDecimal bdLjqrsrje = new BigDecimal(boYss.getString("LJQRSRJE"));
 			BigDecimal bdLjTmp;
 			bdLjTmp = bdLjqrsrje.add(bdYsje);
 			if (bdLjTmp.compareTo(bdDkje) > 0) {

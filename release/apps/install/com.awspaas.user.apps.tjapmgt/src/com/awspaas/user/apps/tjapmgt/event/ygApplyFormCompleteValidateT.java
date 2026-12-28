@@ -37,39 +37,39 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
             String strSy = boFkbx.getString("REMARKS");
             String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
-            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[]{});
-            String strMgzfMsg = "";
+            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql);
+            StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.indexOf(strMgzf) != -1) {
-                    strMgzfMsg = strMgzfMsg + strMgzf;
-                    strMgzfMsg = strMgzfMsg + "、";
+                if (strSy.contains(strMgzf)) {
+                    strMgzfMsg.append(strMgzf);
+                    strMgzfMsg.append("、");
                 }
             }
             if (strMgzfMsg.length() > 0) {
-                strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                strMgzfMsg = "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                throw new BPMNError("ygApplyFormCompleteValidate01", strMgzfMsg);
+                strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                strMgzfMsg = new StringBuilder("备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                throw new BPMNError("ygApplyFormCompleteValidate01", strMgzfMsg.toString());
             }
         }
 
         if ("1".equals(boFkbx.get("YGGZJF"))) {
             String strYgbh = boFkbx.getString("PAYEE_NO");
             String strGzjfSql = "select * from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
-            RowMap rmGzjf = DBSql.getMap(strGzjfSql, new Object[]{});
+            RowMap rmGzjf = DBSql.getMap(strGzjfSql);
             if (rmGzjf != null) {
                 BigDecimal bdSqed = new BigDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
                 BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
                 BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
                 BigDecimal bdKyed = bdFfed.subtract(bdZyed); // 可用额度
-                
-                         
-                double  TOTAL_PAYMENT=Double.parseDouble(boFkbx.getString("TOTAL_PAYMENT"));// 付款金额合计
-                double  EDSY_FLD3=Double.parseDouble(rmGzjf.getString("EDSY_FLD3"));// 发放额度
-                double  EDSY_FLD4=Double.parseDouble(rmGzjf.getString("EDSY_FLD4"));// 占用额度
-                double  EDSY_FLD6=Double.parseDouble(rmGzjf.getString("EDSY_FLD6"));// 余额
-                double  EDSY_FLD8=EDSY_FLD3-TOTAL_PAYMENT-EDSY_FLD4;//本次申请额度
-                if (EDSY_FLD8<0) {
+
+
+                double TOTAL_PAYMENT = Double.parseDouble(boFkbx.getString("TOTAL_PAYMENT"));// 付款金额合计
+                double EDSY_FLD3 = Double.parseDouble(rmGzjf.getString("EDSY_FLD3"));// 发放额度
+                double EDSY_FLD4 = Double.parseDouble(rmGzjf.getString("EDSY_FLD4"));// 占用额度
+                double EDSY_FLD6 = Double.parseDouble(rmGzjf.getString("EDSY_FLD6"));// 余额
+                double EDSY_FLD8 = EDSY_FLD3 - TOTAL_PAYMENT - EDSY_FLD4;//本次申请额度
+                if (EDSY_FLD8 < 0) {
                     String strMsg = "工作经费申请额度为" + bdSqed + ",超出剩余可用额度" + EDSY_FLD6 + ",请修改付款金额或工作经费字段后再提交！";
                     throw new BPMNError("ygApplyFormCompleteValidate02", strMsg);
                 }
@@ -79,7 +79,7 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
         }
 
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_YGRD").list();
-        if (lsYgBx.size() > 0) {
+        if (!lsYgBx.isEmpty()) {
             String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
             for (BO boYgBx : lsYgBx) {
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
@@ -98,34 +98,33 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
                 throw new BPMNError("ygApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
             } else {
                 List<BO> lsYgFkmx = ctx.getBOQuery("BO_EU_APMGT_YGPD").list();
-                if (lsYgFkmx.size() > 0) {
+                if (!lsYgFkmx.isEmpty()) {
                     throw new BPMNError("ygApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
                 }
             }
         }
-        
-        String TOTAL_PAYMENT=  boFkbx.getString("TOTAL_PAYMENT"); 
-        String strJslx=  boFkbx.getString("SETTLEMENT_METHOD"); 
-        if(!strJslx.equals("冲销")&&(TOTAL_PAYMENT.isEmpty()||TOTAL_PAYMENT.equals("0"))){
-       	 throw new BPMNError("无付款金额！");
+
+        String TOTAL_PAYMENT = boFkbx.getString("TOTAL_PAYMENT");
+        String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
+        if (!strJslx.equals("冲销") && (TOTAL_PAYMENT.isEmpty() || TOTAL_PAYMENT.equals("0"))) {
+            throw new BPMNError("无付款金额！");
         }
         //流程实例id
         String bindId = ctx.getProcessInstance().getId();
-       // DBSql.update("update BO_EU_APMGT_YGM set PAYMENT_ACCOUNT=''  where  bindid='"+bindId+"'");
-        String PAYMENT_UNIT_PK=boFkbx.getString("PAYMENT_UNIT_PK");
+        // DBSql.update("update BO_EU_APMGT_YGM set PAYMENT_ACCOUNT=''  where  bindid='"+bindId+"'");
+        String PAYMENT_UNIT_PK = boFkbx.getString("PAYMENT_UNIT_PK");
         //工作经费
-        String YGGZJF=boFkbx.getString("YGGZJF");
+        String YGGZJF = boFkbx.getString("YGGZJF");
         //用途
-        String PURPOSE_PK=DBSql.getString("select   count(1)  from BO_EU_APMGT_YGPD    where  PURPOSE_PK= 'YT-LC040408-01'  and  bindid='"+bindId+"'");
-        if(!PURPOSE_PK.equals("0")&&YGGZJF.equals("1")){
-         	 throw new BPMNError("选择工作经费时不能选择此类用途！");
+        String PURPOSE_PK = DBSql.getString("select   count(1)  from BO_EU_APMGT_YGPD    where  PURPOSE_PK= 'YT-LC040408-01'  and  bindid='" + bindId + "'");
+        if (!PURPOSE_PK.equals("0") && YGGZJF.equals("1")) {
+            throw new BPMNError("选择工作经费时不能选择此类用途！");
         }
-        
-        String PAYMENT_ACCOUNT=SDK.getRuleAPI().executeAtScript("@sqlValue(select ACCTNO from  BO_TJ_TJFRDW_DA  where  DEF='Y'  and UNIFIED_CD='"+PAYMENT_UNIT_PK+"')");
-        DBSql.update("update BO_EU_APMGT_YGM  set PAYMENT_ACCOUNT='"+PAYMENT_ACCOUNT+"' where  bindid='"+bindId+"'");
-        
-        
-        
+
+        String PAYMENT_ACCOUNT = SDK.getRuleAPI().executeAtScript("@sqlValue(select ACCTNO from  BO_TJ_TJFRDW_DA  where  DEF='Y'  and UNIFIED_CD='" + PAYMENT_UNIT_PK + "')");
+        DBSql.update("update BO_EU_APMGT_YGM  set PAYMENT_ACCOUNT='" + PAYMENT_ACCOUNT + "' where  bindid='" + bindId + "'");
+
+
         return true;
     }
 }

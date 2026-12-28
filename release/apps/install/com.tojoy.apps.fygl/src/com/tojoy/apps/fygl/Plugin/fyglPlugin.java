@@ -13,8 +13,7 @@ public class fyglPlugin implements PluginListener {
 
     @Override
     public List<AWSPluginProfile> register(AppContext arg0) {
-        List<AWSPluginProfile> lsFy = new ArrayList<>();
-
+        List<AWSPluginProfile> lsFy = new ArrayList<>(21);
         lsFy.add(new AtFormulaPluginProfile("财务中台规则公式", "@getHtcxsq(*str)", getHtcxsq.class.getName(), "获取合同查询授权结果",
                 "根据登录用户返回已经配置的查询授权结果"));
         lsFy.add(new AtFormulaPluginProfile("财务中台规则公式", "@getReviewerByFrdw(*str)", getReviewerByFrdw.class.getName(),

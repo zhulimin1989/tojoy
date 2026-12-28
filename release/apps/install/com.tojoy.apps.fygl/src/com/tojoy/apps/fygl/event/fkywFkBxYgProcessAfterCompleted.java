@@ -13,6 +13,7 @@ import com.tojoy.apps.fygl.util.DeptArchiveUtils;
 import com.tojoy.apps.fygl.util.OrgUserUtils;
 
 public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
+
 	@Override
 	public String getDescription() {
 		return "员工借款与报销审批流完成后，生成现金流支付台账数据";
@@ -81,7 +82,7 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 				boXjl.set("FKRQ", boFkbxM.getString("ZFRQ"));
 
 				List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
-				if (lsboFk.size() > 0) {
+				if (!lsboFk.isEmpty()) {
 					for (BO boFk : lsboFk) {
 						// 用途
 						boXjl.set("FKYT", boFk.getString("FKYT"));

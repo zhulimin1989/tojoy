@@ -44,7 +44,7 @@ public class fkywJkBxYgFormAfterSave extends ExecuteListener {
 				// 付款金额合计
 				SDK.getBOAPI().updateByBindId("BO_TJ_YC_FKBX_M", strBindId, "FKJEHJ", bdFkmx);
 			} else {
-				if (lsboFk.size() > 0) {
+				if (!lsboFk.isEmpty()) {
 					SDK.getBOAPI().removeByBindId("BO_TJ_YC_FK_S", strBindId);
 					BO boUpd = new BO();
 					boUpd.setBindId(strBindId);

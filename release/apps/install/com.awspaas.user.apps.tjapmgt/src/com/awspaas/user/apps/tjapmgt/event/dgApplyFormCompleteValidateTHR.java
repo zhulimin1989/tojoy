@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import org.apache.commons.lang3.math.NumberUtils;
-
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListener;
@@ -16,11 +15,11 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
-import com.actionsoft.sdk.local.api.BOQueryAPI;
 import com.alibaba.fastjson.JSONObject;
 import com.awspaas.user.apps.tjapmgt.util.publicBaseUtil;
 
 public class dgApplyFormCompleteValidateTHR extends InterruptListener implements InterruptListenerInterface {
+
     @Override
     public String getDescription() {
         return "对公付款申请经办人提交时，进行流程表单办理前校验";
@@ -38,7 +37,6 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
 
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
-        System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH:对公付款申请经办人提交时，进行流程表单办理前校验！");
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
         //1:收票   2:退票
         String REIMBURSEMENT_TYPE = boFkbx.getString("REIMBURSEMENT_TYPE");
@@ -67,7 +65,6 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                 String FPID = dataObj.getString("fphm");
 
                 String cyjg = dataObj.getString("cyjg");
-                System.out.println("cyjg11111111111111111111111111111111111111111111111:" + cyjg);
                 String fpje1 = dataObj.getString("fpje");
                 //付款方
                 String gmfmc = dataObj.getString("gmfmc");
@@ -116,14 +113,12 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                     String ts = DBSql.getString("select  SM  from  BO_EU_FPTS  where FHM='" + cyjg + "'");
                     throw new BPMNError(ts);
                 }
-
             }
         }
 
         if (TOTAL > fpTOTAL) {
             throw new BPMNError("冲销金额合计>发票金额合计，请检查冲销明细以及是否少传了发票。");
         }
-
 
         //结算方式
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
@@ -147,11 +142,8 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
             }
         }
 
-        System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH:准备校验核算部门！");
-
         String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
         String sql = "SELECT * from  BO_EU_APMGT_DGRD  WHERE bindid='" + bindId + "'";
-        System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——sql:" + sql);
         List<RowMap> dataList = DBSql.getMaps(sql);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
@@ -160,7 +152,6 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                 String strHsbmPk = rowMap.getString("ACCOUNT_DEPARTMENT_PK");
                 String strHsbmCkSql = "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='"
                         + strHsbmPk + "' and PK_ORG='" + strFkdwPk + "'";
-                System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——strHsbmCkSql:" + strHsbmCkSql);
                 int iCkCnt = DBSql.getInt(strHsbmCkSql, "BM_CNT");
                 if (iCkCnt == 0) {
                     throw new BPMNError("dgApplyFormCompleteValidate03", "核算部门" + strHsbmNm + "与付款单位不匹配，请修改后再提交！");
@@ -168,14 +159,12 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                 String BUSINESS_TYPE = rowMap.getString("BUSINESS_TYPE");
                 String BUSINESS_TYPE_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_NM='" + BUSINESS_TYPE + "'";
 
-                System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——BUSINESS_TYPE_Sql:" + BUSINESS_TYPE_Sql);
                 int BUSINESS_TYPE_iCkCnt = DBSql.getInt(BUSINESS_TYPE_Sql, "BM_CNT");
                 if (BUSINESS_TYPE_iCkCnt == 0) {
                     throw new BPMNError("dgApplyFormCompleteValidate03", "业务类型" + BUSINESS_TYPE + "不匹配，请修改后再提交！");
                 }
                 String BUSINESS_TYPE_PK = rowMap.getString("BUSINESS_TYPE_PK");
                 String BUSINESS_TYPE_PK_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_PK='" + BUSINESS_TYPE_PK + "'";
-                System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——BUSINESS_TYPE_PK_Sql:" + BUSINESS_TYPE_PK_Sql);
                 int BUSINESS_TYPE_PK_iCkCnt = DBSql.getInt(BUSINESS_TYPE_PK_Sql, "BM_CNT");
                 if (BUSINESS_TYPE_PK_iCkCnt == 0) {
                     throw new BPMNError("dgApplyFormCompleteValidate03", "业务类型" + BUSINESS_TYPE + "不匹配，请修改后再提交！");
@@ -185,17 +174,13 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
             }
         }
 
-
         sql = "SELECT * from  BO_EU_APMGT_DGPD  WHERE bindid='" + bindId + "'";
-        System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——sql付款:" + sql);
-
         dataList = DBSql.getMaps(sql);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
 
                 String BUSINESS_TYPE = rowMap.getString("BUSINESS_TYPE");
                 String BUSINESS_TYPE_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_NM='" + BUSINESS_TYPE + "'";
-                System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——BUSINESS_TYPE_Sql付款:" + BUSINESS_TYPE_Sql);
 
                 int BUSINESS_TYPE_iCkCnt = DBSql.getInt(BUSINESS_TYPE_Sql, "BM_CNT");
                 if (BUSINESS_TYPE_iCkCnt == 0) {
@@ -203,8 +188,6 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                 }
                 String BUSINESS_TYPE_PK = rowMap.getString("BUSINESS_TYPE_PK");
                 String BUSINESS_TYPE_PK_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_PK='" + BUSINESS_TYPE_PK + "'";
-
-                System.out.println("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——BUSINESS_TYPE_PK_Sql付款:" + BUSINESS_TYPE_PK_Sql);
 
                 int BUSINESS_TYPE_PK_iCkCnt = DBSql.getInt(BUSINESS_TYPE_PK_Sql, "BM_CNT");
                 if (BUSINESS_TYPE_PK_iCkCnt == 0) {
@@ -240,7 +223,7 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
 
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
 
-        if (OPERATOR_DEPARTMENT.indexOf("企服总部") > -1 || OPERATOR_DEPARTMENT.indexOf("平台集团") > -1 || OPERATOR_DEPARTMENT.indexOf("网科集团") > -1) {
+        if (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团")) {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
         } else {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
@@ -407,47 +390,29 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                             " GROUP BY M.CONTRACT_NUMBER )";
                     String strJehjSqlYG =
                             " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
-                            " FROM BO_EU_APMGT_YGM M,WFC_PROCESS P" +
-                            " WHERE M.BINDID = P.ID" +
-                            " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) " +
-                            " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
-                            " GROUP BY M.CONTRACT_NUMBER ";
-                    //                     String strJehjSql = "SELECT SUM(FKJEHJ) AS FKJEHJ FROM (" +
-                    //                    		 " SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ" +
-                    //                    		 " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
-                    //                    		 " WHERE M.BINDID = P.ID" +
-                    //                    		 " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID='obj_fd6a8933299e4d4481e7dbd75ed0dadc' " +
-                    //                    		 " AND M.HTDH = '" + strHtbh + "'" +
-                    //                    		 " GROUP BY M.HTDH" +
-                    //                    		 " UNION ALL" +
-                    //                    		 " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
-                    //                    		 " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
-                    //                    		 " WHERE M.BINDID = P.ID" +
-                    //                    		 " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9') " +
-                    //                    		 " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
-                    //                    		 " GROUP BY M.CONTRACT_NUMBER )";
+                                    " FROM BO_EU_APMGT_YGM M,WFC_PROCESS P" +
+                                    " WHERE M.BINDID = P.ID" +
+                                    " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) " +
+                                    " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
+                                    " GROUP BY M.CONTRACT_NUMBER ";
+
                     String strJehj = DBSql.getString(strJehjSql);
                     String strJehjYG = DBSql.getString(strJehjSqlYG);
 
-                    BigDecimal bdFkmx = new BigDecimal("0");
-                    //                     System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:"+strJehj);
+                    BigDecimal bdFkmx = BigDecimal.ZERO;
                     if (strJehj == null || strJehj.isEmpty()) {
                         bdFkmx = new BigDecimal("0");
                     } else {
-
                         bdFkmx = new BigDecimal(strJehj);
                     }
-
 
                     if (strJehjYG == null || strJehjYG.isEmpty()) {
                         //   bdFkmx=new BigDecimal("0");
                     } else {
-
                         bdFkmx = bdFkmx.add(new BigDecimal(strJehjYG));
                     }
 
                     bdFkmx = bdFkmx.add(new BigDecimal(boFkbx.getString("TOTAL_PAYMENT")));
-
 
                     if ("0".equals(IS_KAIKOU)) {
                         //如果不是是开口合同并且是历史单据校验金额
@@ -458,7 +423,7 @@ public class dgApplyFormCompleteValidateTHR extends InterruptListener implements
                 }
             }
         }
-        
+
         String TOTAL_PAYMENT = boFkbx.getString("TOTAL_PAYMENT");
         if (!strJslx.equals("冲销") && (TOTAL_PAYMENT.isEmpty() || TOTAL_PAYMENT.equals("0"))) {
             throw new BPMNError("无付款金额！");

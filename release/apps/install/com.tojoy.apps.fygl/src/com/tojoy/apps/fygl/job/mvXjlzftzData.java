@@ -113,7 +113,7 @@ public class mvXjlzftzData implements IJob {
 //				" AND M.SETTLEMENT_METHOD != '冲销' )" +
 //				" WHERE DJBH NOT IN (SELECT DJBH FROM BO_TJ_XJL_ZFTZ)";
 		List<RowMap> lsrmMv = DBSql.getMaps(strMvSql, new Object[] {});
-		if (lsrmMv.size() > 0) {
+		if (!lsrmMv.isEmpty()) {
 			for (RowMap rmMv : lsrmMv) {
 				String strJsfs = rmMv.getString("JSFS");
 				String strDefId = rmMv.getString("PROCESSDEFID");

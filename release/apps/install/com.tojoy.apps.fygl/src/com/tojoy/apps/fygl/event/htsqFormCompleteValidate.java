@@ -32,30 +32,32 @@ public class htsqFormCompleteValidate extends InterruptListener implements Inter
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtsq = ctx.getBO("BO_TJ_HTQYF");
         String strBindId = ctx.getProcessInstance().getId();
-        
+
         //经办人部门全路径 
-        String OPERATOR_DEPARTMENT = DBSql.getString("select  RESP_DEPT  from  BO_TJ_HTSQJL where  bindid='"+strBindId+"'");
+        String OPERATOR_DEPARTMENT = DBSql.getString("select  RESP_DEPT  from  BO_TJ_HTSQJL where  bindid='" + strBindId + "'");
         //付款单位pk
-        String dictSql = "select PK_CUST from BO_TJ_HTQYF where bindid='"+strBindId+"' and HTSHDW='1' ";
+        String dictSql = "select PK_CUST from BO_TJ_HTQYF where bindid='" + strBindId + "' and HTSHDW='1' ";
         List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
-        if  (dictRowMaps != null && !dictRowMaps.isEmpty()) {
-        for (RowMap boData : dictRowMaps) {
-        String	PAYMENT_UNIT_PK=boData.getString("PK_CUST");
-        String sqljy="select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='"+PAYMENT_UNIT_PK+"' "; 
-       // 6136e7c5-d76e-474f-8d50-d67e482b2a7d 7e004371-dbf1-4129-a685-140d50924720   17de9839-fb56-4b8a-adab-4620b0ceef44
-        
-        if(OPERATOR_DEPARTMENT.indexOf("6136e7c5-d76e-474f-8d50-d67e482b2a7d")>-1||OPERATOR_DEPARTMENT.indexOf("7e004371-dbf1-4129-a685-140d50924720")>-1||OPERATOR_DEPARTMENT.indexOf("17de9839-fb56-4b8a-adab-4620b0ceef44")>-1){
-        	sqljy=sqljy+" and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
-    	}else{
-    		sqljy=sqljy+" and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
-    	}
-        
-        String  sate=DBSql.getString(sqljy);
-        if(sate.equals("0")){
-        	throw new BPMNError("当前经办人无该法人单位使用权限！");	
+        if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
+            for (RowMap boData : dictRowMaps) {
+                String PAYMENT_UNIT_PK = boData.getString("PK_CUST");
+                String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
+                // 6136e7c5-d76e-474f-8d50-d67e482b2a7d 7e004371-dbf1-4129-a685-140d50924720   17de9839-fb56-4b8a-adab-4620b0ceef44
+
+                if (OPERATOR_DEPARTMENT.contains("6136e7c5-d76e-474f-8d50-d67e482b2a7d")
+                        || OPERATOR_DEPARTMENT.contains("7e004371-dbf1-4129-a685-140d50924720")
+                        || OPERATOR_DEPARTMENT.contains("17de9839-fb56-4b8a-adab-4620b0ceef44")) {
+                    sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
+                } else {
+                    sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+                }
+
+                String sate = DBSql.getString(sqljy);
+                if (sate.equals("0")) {
+                    throw new BPMNError("当前经办人无该法人单位使用权限！");
+                }
+            }
         }
-         }
-          } 
         List<BO> lsbGlf = ctx.getBOQuery("BO_TJ_HTQYF").list();
         int iGlfCnt = 0;
         if (!lsbGlf.isEmpty()) {

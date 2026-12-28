@@ -12,7 +12,7 @@ public class sbcbDataValidateEvent extends DataWindowValidateImport {
     private static final String AMOUNT_FIELDS[] = {
             "SBCB_FLD8", "SBCB_FLD9", "SBCB_FLD10", "SBCB_FLD11", "SBCB_FLD12", "SBCB_FLD13",
             "SBCB_FLD14", "SBCB_FLD15", "SBCB_FLD16", "SBCB_FLD17", "SBCB_FLD18", "SBCB_FLD19",
-            "SBCB_FLD20" };
+            "SBCB_FLD20"};
 
     public String getDescription() {
         return "社保成本数据导入校验事件";
@@ -41,7 +41,7 @@ public class sbcbDataValidateEvent extends DataWindowValidateImport {
             BigDecimal v = ImportValidateUtils.parseAmount(bo, AMOUNT_FIELDS[i], errorMsg);
             if (v == null) {
                 amountError = true;
-                v = BigDecimal.ZERO; 
+                v = BigDecimal.ZERO;
             }
             vals[i] = v;
         }
@@ -85,7 +85,7 @@ public class sbcbDataValidateEvent extends DataWindowValidateImport {
             }
         }
         //add by ncm end
-        
+
         return bo;
     }
 

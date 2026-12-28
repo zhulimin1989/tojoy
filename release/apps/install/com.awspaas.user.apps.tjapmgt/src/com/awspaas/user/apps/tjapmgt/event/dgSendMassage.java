@@ -28,10 +28,8 @@ public class dgSendMassage extends ExecuteListener implements ExecuteListenerInt
         String TaskId = ctx.getTaskInstance().getId();
         //获取办理人
         String uid=ctx.getTaskInstance().getTarget();
-        
-        
+
         SDK.getTaskAPI().completeTask(TaskId, uid);
     }
-    
-    
+
 }
