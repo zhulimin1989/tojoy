@@ -1,41 +1,28 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
-
-import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
-import com.actionsoft.bpms.commons.database.RowMap;
-import com.actionsoft.bpms.util.DBSql;
-import com.awspaas.user.apps.tjapmgt.util.YsBaseUtil;
-import com.awspaas.user.apps.tjapmgt.util.baseUtil;
-import com.awspaas.user.apps.tjapmgt.util.publicBaseUtil;
 
-public class ygApplyCompletedAfterT extends ExecuteListener
-{
-  public String getDescription()
-  {
-    return "回写执行数";
-  }
+public class ygApplyCompletedAfterT extends ExecuteListener {
 
-  public String getProvider()
-  {
-    return "梁雪冬";
-  }
+    public String getDescription() {
+        return "回写执行数";
+    }
 
-  public String getVersion()
-  {
-    return "1.0";
-  }
+    public String getProvider() {
+        return "梁雪冬";
+    }
 
-  public void execute(ProcessExecutionContext ctx) throws Exception{
-    
-    
-    //准备回写执行数
-    
-	//遍历付款
+    public String getVersion() {
+        return "1.0";
+    }
+
+    public void execute(ProcessExecutionContext ctx) throws Exception {
+
+
+        //准备回写执行数
+
+        //遍历付款
 //    BO  boFkbhxM = ctx.getBO("BO_EU_APMGT_YGM");
 //    String  BINDID =ctx.getProcessInstance().getId();
 //    //业务线
@@ -103,6 +90,6 @@ public class ygApplyCompletedAfterT extends ExecuteListener
 //				    }
 //				 }
 //    
-    
-  }
+
+    }
 }

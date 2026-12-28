@@ -1,6 +1,5 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
-import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
@@ -24,19 +23,19 @@ public class dgAPPSaveAfterComplete extends ExecuteListener implements ExecuteLi
     }
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
-    	//获取bindId 
+        //获取bindId
         String bindId = ctx.getProcessInstance().getId();
-       //获取任务ID
+        //获取任务ID
         String TaskId = ctx.getTaskInstance().getId();
         //获取办理人
-        String uid=ctx.getTaskInstance().getTarget();
+        String uid = ctx.getTaskInstance().getTarget();
         //保存任务ID
-        DBSql.update("update  BO_EU_APMGT_DGM  SET TID='"+TaskId+"'  WHERE BINDID='"+bindId+"' ");
+        DBSql.update("update  BO_EU_APMGT_DGM  SET TID='" + TaskId + "'  WHERE BINDID='" + bindId + "' ");
         //自动完成当前任务
-        SDK.getTaskAPI().completeTask(TaskId, uid);      
-        
-    
+        SDK.getTaskAPI().completeTask(TaskId, uid);
+
+
     }
-    
-    
+
+
 }

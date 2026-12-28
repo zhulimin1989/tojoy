@@ -1,10 +1,8 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
-import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
-import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
 
 public class dgSendMassage extends ExecuteListener implements ExecuteListenerInterface {

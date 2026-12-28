@@ -18,11 +18,9 @@ public class DGFORM_AFTER_SAVE extends ExecuteListener {
         //BO表名
         String boName = pec.getParameterOfString(ListenerConst.FORM_EVENT_PARAM_BONAME);
         
-        
         String APPKEY=DBSql.getString(" select  APPKEY  from  BO_EU_FP_MS   ");
         String APPSECRET=DBSql.getString(" select  APPSECRET  from  BO_EU_FP_MS   ");
         String body="{\"appKey\":\""+APPKEY+"\", \"appSecret\":\""+APPSECRET+"\"}";
-        
 
         throw new BPMNError("warning", "测试冲销提示！");
     }

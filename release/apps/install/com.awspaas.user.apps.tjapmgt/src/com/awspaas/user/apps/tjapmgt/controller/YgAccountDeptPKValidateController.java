@@ -6,6 +6,7 @@ import com.actionsoft.bpms.server.bind.annotation.Controller;
 import com.actionsoft.bpms.server.bind.annotation.Mapping;
 import com.actionsoft.sdk.local.SDK;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
@@ -18,6 +19,9 @@ import org.apache.commons.lang3.StringUtils;
 @Controller
 public class YgAccountDeptPKValidateController {
 
+    private static final String BO_NAME = "BO_EU_APMGT_YGRD";
+    private static final String FIELD_NAME = "ACCOUNT_DEPARTMENT_PK";
+
     /**
      * @param bindId               流程实例ID
      * @param accountDepartmentPks 核算部门ID集合
@@ -26,16 +30,41 @@ public class YgAccountDeptPKValidateController {
     @Mapping("com.awspaas.user.apps.tjapmgt.check.yg.account_department_pk.is.leaf")
     public String checkYgAccountDepartmentPkIsLeaf(String bindId, List<String> accountDepartmentPks) {
         ResponseObject ro = ResponseObject.newOkResponse();
-        if (StringUtils.isNotEmpty(bindId)) {
-            // 员工报销冲账明细子表
-            List<BO> list = SDK.getBOAPI().query("BO_EU_APMGT_YGRD").addQuery("BINDID=", bindId).list();
-            if (list.isEmpty()) {
-                ro.put("res", "F");
-            } else {
-                ro.put("res", "T");
+        try {
+            List<String> pks = AccountDeptPKValidateSupport.normalize(accountDepartmentPks);
+            // 兼容未显式传部门ID时，从流程已保存子表数据中读取核算部门
+            if (pks.isEmpty() && StringUtils.isNotBlank(bindId)) {
+                pks = collectFromSubTable(bindId);
             }
+            AccountDeptPKValidateSupport.Result result =
+                    AccountDeptPKValidateSupport.validateLeaf(SDK.getORGAPI(), pks);
+            ro.put("res", result.valid ? "T" : "F");
+            ro.put("message", result.message);
+            ro.put("notLeafDepartmentPks", result.notLeafPks);
+            ro.put("notLeafDepartmentNames", result.notLeafNames);
+            ro.put("invalidDepartmentPks", result.invalidPks);
+        } catch (Exception e) {
+            ro.put("res", "F");
+            ro.put("message", "校验核算部门是否为末级部门失败，请稍后重试！");
         }
         return ro.toString();
     }
 
+    private List<String> collectFromSubTable(String bindId) {
+        List<String> pks = new ArrayList<String>();
+        List<BO> list = SDK.getBOAPI().query(BO_NAME).addQuery("BINDID=", bindId).list();
+        if (list == null || list.isEmpty()) {
+            return pks;
+        }
+        for (BO bo : list) {
+            if (bo == null) {
+                continue;
+            }
+            String pk = bo.getString(FIELD_NAME);
+            if (StringUtils.isNotBlank(pk)) {
+                pks.add(pk);
+            }
+        }
+        return AccountDeptPKValidateSupport.normalize(pks);
+    }
 }

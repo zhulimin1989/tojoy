@@ -33,9 +33,7 @@ public class ygApplyCompletedAfterTH_bak extends ExecuteListener {
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
         String strState = ctx.getProcessInstance().getControlState();
-        System.out.println("void com.awspaas.user.apps.tjapmgt.event.dgApplyCompletedAfterT.execute:" + strState);
         String BINDID = ctx.getProcessInstance().getId();
-
         //获取员工付款主表信息
         BO boFkbxM = ctx.getBO("BO_EU_APMGT_YGM");
         //合同支付 1:是 0：否
