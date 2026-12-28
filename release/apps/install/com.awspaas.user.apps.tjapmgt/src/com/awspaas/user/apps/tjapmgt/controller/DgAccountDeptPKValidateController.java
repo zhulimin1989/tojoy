@@ -1,5 +1,6 @@
 package com.awspaas.user.apps.tjapmgt.controller;
 
+import com.awspaas.user.apps.tjapmgt.validate.AccountDeptPKValidateSupport;
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.commons.mvc.view.ResponseObject;
 import com.actionsoft.bpms.server.bind.annotation.Controller;
@@ -53,9 +54,7 @@ public class DgAccountDeptPKValidateController {
     private List<String> collectFromSubTable(String bindId) {
         List<String> pks = new ArrayList<String>();
         List<BO> list = SDK.getBOAPI().query(BO_NAME).addQuery("BINDID=", bindId).list();
-        if (list == null || list.isEmpty()) {
-            return pks;
-        }
+        if (list == null || list.isEmpty()) return pks;
         for (BO bo : list) {
             if (bo == null) {
                 continue;

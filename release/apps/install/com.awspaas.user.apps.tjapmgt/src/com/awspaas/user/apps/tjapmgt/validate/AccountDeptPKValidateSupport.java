@@ -1,4 +1,4 @@
-package com.awspaas.user.apps.tjapmgt.controller;
+package com.awspaas.user.apps.tjapmgt.validate;
 
 import com.actionsoft.bpms.org.model.DepartmentModel;
 import com.actionsoft.sdk.local.api.ORGAPI;
@@ -12,7 +12,7 @@ import java.util.Set;
 /**
  * 核算部门末级校验公共逻辑。
  */
-final class AccountDeptPKValidateSupport {
+public final class AccountDeptPKValidateSupport {
 
     private AccountDeptPKValidateSupport() {
     }
@@ -24,7 +24,7 @@ final class AccountDeptPKValidateSupport {
      * @param accountDepartmentPks 核算部门ID集合
      * @return 校验结果
      */
-    static Result validateLeaf(ORGAPI orgAPI, List<String> accountDepartmentPks) {
+    public static Result validateLeaf(ORGAPI orgAPI, List<String> accountDepartmentPks) {
         Result result = new Result();
         List<String> pkList = normalize(accountDepartmentPks);
         if (pkList.isEmpty()) {
@@ -64,15 +64,13 @@ final class AccountDeptPKValidateSupport {
     /**
      * 规整前端传入的部门ID（支持集合、逗号/中文逗号/分号分隔的字符串）。
      */
-    static List<String> normalize(List<String> accountDepartmentPks) {
+    public static List<String> normalize(List<String> accountDepartmentPks) {
         if (accountDepartmentPks == null || accountDepartmentPks.isEmpty()) {
             return Collections.emptyList();
         }
         Set<String> ids = new LinkedHashSet<String>();
         for (String item : accountDepartmentPks) {
-            if (item == null) {
-                continue;
-            }
+            if (item == null) continue;
             String[] parts = item.split("[,，;；]");
             for (String part : parts) {
                 if (part == null) {
@@ -87,10 +85,10 @@ final class AccountDeptPKValidateSupport {
         if (ids.isEmpty()) {
             return Collections.emptyList();
         }
-        return new ArrayList<String>(ids);
+        return new ArrayList<>(ids);
     }
 
-    private static boolean hasOpenSubDepartment(ORGAPI orgAPI, DepartmentModel dept) {
+    public static boolean hasOpenSubDepartment(ORGAPI orgAPI, DepartmentModel dept) {
         String deptId = dept.getId();
         String companyId = dept.getCompanyId();
         List<DepartmentModel> children;
@@ -99,9 +97,7 @@ final class AccountDeptPKValidateSupport {
         } catch (Exception e) {
             return true;
         }
-        if (children == null) {
-            return false;
-        }
+        if (children == null) return false;
         for (DepartmentModel child : children) {
             if (child == null || child.getId() == null || child.getId().equals(deptId)) {
                 continue;
@@ -128,7 +124,7 @@ final class AccountDeptPKValidateSupport {
         return name;
     }
 
-    private static String buildMessage(Result result) {
+    public static String buildMessage(Result result) {
         StringBuilder message = new StringBuilder();
         if (!result.notLeafPks.isEmpty()) {
             message.append("核算部门【").append(join(result.notLeafNames, "、"))
@@ -159,11 +155,12 @@ final class AccountDeptPKValidateSupport {
         return sb.toString();
     }
 
-    static final class Result {
-        boolean valid;
-        String message = "";
-        final List<String> notLeafPks = new ArrayList<String>();
-        final List<String> notLeafNames = new ArrayList<String>();
-        final List<String> invalidPks = new ArrayList<String>();
+    public static final class Result {
+        public boolean valid;
+        public String message = "";
+        public final List<String> notLeafPks = new ArrayList<String>();
+        public final List<String> notLeafNames = new ArrayList<String>();
+        public final List<String> invalidPks = new ArrayList<String>();
     }
+
 }
