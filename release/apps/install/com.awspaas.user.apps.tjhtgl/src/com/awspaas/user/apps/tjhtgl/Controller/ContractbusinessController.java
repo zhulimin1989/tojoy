@@ -257,10 +257,9 @@ public class ContractbusinessController {
 
                     // 执行跟踪(付款记录)
                     List<BO> lsZfr = SDK.getBOAPI().query("BO_TJ_SJFKJL").bindId(strChangePk).list();
-                    if (lsZfr.size() > 0) {
-                        List<BO> lsZfrData = new ArrayList();
-
-                        for(BO boZfrData : lsZfrData) {
+                    if (!lsZfr.isEmpty()) {
+                        List<BO> lsZfrData = new ArrayList<>();
+                        for(BO boZfrData : lsZfr) {
                             BO boZfr = new BO();
                             boZfr.set("DJBH", boZfrData.getString("DJBH"));
                             boZfr.set("FKJEHJ", boZfrData.getString("FKJEHJ"));
@@ -270,7 +269,6 @@ public class ContractbusinessController {
                             boZfr.set("FK_DATE", strFkrq);
                             lsZfrData.add(boZfr);
                         }
-
                         SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", lsZfrData, processInst, me);
                     }
 
