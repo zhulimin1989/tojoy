@@ -130,7 +130,7 @@ public class syncTjapmgtYgDataToNcc extends ServiceDelegate {
                 joBxsData.put("dept", dept);
                 joBxsData.put("fourADeptList", fourADeptList);
                 // 部门费用属性（当前部门没有值时取最近上级的值，直到根部门）
-                joBxsData.put("dept_expense_attribute", DeptUtils.getCurrentDeptExpenseAttribute(fourADeptList));
+                joBxsData.put("deptExpenseAttribute", DeptUtils.getCurrentDeptExpenseAttribute(fourADeptList));
                 jaBxs.add(joBxsData);
             }
         }

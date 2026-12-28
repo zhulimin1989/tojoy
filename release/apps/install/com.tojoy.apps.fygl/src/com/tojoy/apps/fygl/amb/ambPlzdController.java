@@ -26,7 +26,7 @@ public class ambPlzdController {
             SDK.getBOAPI().query("BO_TJ_AMB_TOTAL").bindId(BINDID).copyTo("BO_TJ_AMB_TOTAL", processInst).addNewData("AMBSTATE", "1").exec();
             String sql1 = "update BO_TJ_AMB m set DEPTUSER=(select d.DEPTUSER from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2),DEPTNUM=(select d.NUM from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2) where m.BINDID='" + processInst.getId() + "'";
             DBSql.update(sql1);
-            String sql2 = "update BO_TJ_AMB_TOTAL m set DEPTUSER=(select d.DEPTUSER from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2),DEPTNUM=(select d.NUM from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2) where m.BINDID='" + processInst.getId() + "'";
+            String sql2 = "update BO_x`TJ_AMB_TOTAL m set DEPTUSER=(select d.DEPTUSER from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2),DEPTNUM=(select d.NUM from BO_ACT_DEPTUSER d where d.DEPT=m.AMB_FLD2) where m.BINDID='" + processInst.getId() + "'";
             DBSql.update(sql2);
             ro.ok("阿米巴流程发起成功");
         } catch (Exception e) {

@@ -183,7 +183,7 @@ public class fkywFkBxDgNccServiceDelegate extends ServiceDelegate {
                 joBxsData.put("dept", dept);
                 joBxsData.put("fourADeptList", fourADeptList);
                 // 部门费用属性（当前部门没有值时取最近上级的值，直到根部门）
-                joBxsData.put("dept_expense_attribute", FourADeptUtils.getCurrentDeptExpenseAttribute(fourADeptList));
+                joBxsData.put("deptExpenseAttribute", FourADeptUtils.getCurrentDeptExpenseAttribute(fourADeptList));
 
                 // 员工往来
                 if ("员工往来".equals(boBxs.getString("FZLRMXXM"))) {

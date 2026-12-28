@@ -1,0 +1,769 @@
+package com.awspaas.user.apps.tjapmgt.event;
+
+import com.actionsoft.bpms.org.model.CompanyModel;
+import com.actionsoft.bpms.org.model.DepartmentModel;
+import com.actionsoft.bpms.org.model.UserMapModel;
+import com.actionsoft.bpms.org.model.UserModel;
+import com.actionsoft.bpms.server.UserContext;
+import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.LogAPI;
+import com.actionsoft.sdk.local.api.ORGAPI;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * 核算部门地址簿数据过滤公共实现。
+ *
+ * <p>可见范围：当前用户主职部门所属的一级集团（单位），加上 ORGUSERMAP 中
+ * 可见（isShow=true）兼职部门所属的一级集团（单位）。允许范围内集团的全部未注销
+ * 部门均允许查询，其他集团及单位的数据不会返回。</p>
+ */
+final class AddressUIDataFilterSupport {
+
+    private static final String TYPE_COMPANY = "company";
+    private static final String TYPE_DEPT = "dept";
+    private static final String ROOT_PARENT_ID = "0";
+    private static final int DEFAULT_SEARCH_LIMIT = 12;
+    private static final int MAX_TREE_DEPTH = 64;
+
+    private AddressUIDataFilterSupport() {
+    }
+
+    static JSONArray getOrgTreeData(String appId, JSONObject config, UserContext userContext) {
+        JSONArray result = new JSONArray();
+        try {
+            ORGAPI orgAPI = SDK.getORGAPI();
+            if (orgAPI == null || userContext == null) {
+                return result;
+            }
+            String uid = trimToNull(userContext.getUID());
+            UserModel user = getActiveUser(orgAPI, uid);
+            if (user == null) {
+                return result;
+            }
+            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            if (allowedCompanyIds.isEmpty()) {
+                return result;
+            }
+            String currentCompanyId = resolveCurrentCompanyId(orgAPI, userContext, uid);
+            for (CompanyModel company : orderedAllowedCompanies(orgAPI, allowedCompanyIds)) {
+                result.add(toCompanyNode(company, currentCompanyId));
+            }
+        } catch (Exception e) {
+            warn("组织树查询", e);
+        }
+        return result;
+    }
+
+    static JSONArray getSubJsonData(String appId, JSONObject config, UserContext userContext,
+                                    String pid, String pType) {
+        JSONArray result = new JSONArray();
+        try {
+            ORGAPI orgAPI = SDK.getORGAPI();
+            if (orgAPI == null || userContext == null) {
+                return result;
+            }
+            String parentId = trimToNull(pid);
+            if (parentId == null) {
+                return result;
+            }
+            String uid = trimToNull(userContext.getUID());
+            UserModel user = getActiveUser(orgAPI, uid);
+            if (user == null) {
+                return result;
+            }
+            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            if (allowedCompanyIds.isEmpty()) {
+                return result;
+            }
+            String type = trimToNull(pType);
+            if (TYPE_COMPANY.equals(type)) {
+                if (!allowedCompanyIds.contains(parentId)) {
+                    return result;
+                }
+                CompanyModel company = orgAPI.getCompanyById(parentId);
+                if (company == null || company.isClosed()) {
+                    return result;
+                }
+                List<DepartmentModel> firstLayerDepts = orgAPI.getDepartmentsByCompanyId(1, parentId);
+                appendOpenChildDepts(result, orgAPI, firstLayerDepts, parentId, company, allowedGroupIds);
+            } else if (TYPE_DEPT.equals(type)) {
+                DepartmentModel parentDept = orgAPI.getDepartmentById(parentId);
+                if (parentDept == null || parentDept.isClosed()) {
+                    return result;
+                }
+                String companyId = trimToNull(parentDept.getCompanyId());
+                if (companyId == null || !allowedCompanyIds.contains(companyId)) {
+                    return result;
+                }
+                CompanyModel company = orgAPI.getCompanyById(companyId);
+                if (company == null || company.isClosed()) {
+                    return result;
+                }
+                Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
+                if (!allowedDeptIds.contains(parentId)) {
+                    return result;
+                }
+                appendOpenChildDepts(result, orgAPI, orgAPI.getSubDepartments(parentId),
+                        parentId, company, allowedDeptIds);
+            }
+        } catch (Exception e) {
+            warn("子部门查询", e);
+        }
+        return result;
+    }
+
+    static JSONObject search(String appId, JSONObject config, UserContext userContext,
+                             String sourceField, String type, String keyWord, int limit, int offset) {
+        JSONObject result = new JSONObject(true);
+        JSONArray pageList = new JSONArray();
+        result.put("list", pageList);
+        result.put("totalPageNum", 0);
+        try {
+            ORGAPI orgAPI = SDK.getORGAPI();
+            if (orgAPI == null || userContext == null) {
+                return result;
+            }
+            String uid = trimToNull(userContext.getUID());
+            UserModel user = getActiveUser(orgAPI, uid);
+            if (user == null) {
+                return result;
+            }
+            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            if (allowedCompanyIds.isEmpty()) {
+                return result;
+            }
+            Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
+
+            int safeLimit = limit <= 0 ? DEFAULT_SEARCH_LIMIT : limit;
+            int safeOffset = Math.max(offset, 0);
+            String searchType = trimToNull(type);
+            if (searchType == null && config != null) {
+                searchType = trimToNull(config.getString("leafType"));
+            }
+            if (searchType == null) {
+                searchType = TYPE_DEPT;
+            }
+            String keyword = normalizeKeyword(keyWord);
+
+            List<CompanyModel> companies = orderedAllowedCompanies(orgAPI, allowedCompanyIds);
+            List<JSONObject> matches = new ArrayList<JSONObject>();
+            if (TYPE_COMPANY.equals(searchType)) {
+                String currentCompanyId = resolveCurrentCompanyId(orgAPI, userContext, uid);
+                for (CompanyModel company : companies) {
+                    if (matchesCompany(company, keyword)) {
+                        matches.add(toCompanySearchItem(company, currentCompanyId));
+                    }
+                }
+            } else if (TYPE_DEPT.equals(searchType)) {
+                List<DeptWithCompany> depts = new ArrayList<DeptWithCompany>();
+                Set<String> visitedDeptIds = new HashSet<String>();
+                for (CompanyModel company : companies) {
+                    collectOpenDeptsForSearch(orgAPI, company, allowedDeptIds, visitedDeptIds, depts);
+                }
+                for (DeptWithCompany item : depts) {
+                    if (matchesDept(item.dept, keyword)) {
+                        matches.add(toDeptSearchItem(item.dept, item.company));
+                    }
+                }
+            } else {
+                return result;
+            }
+
+            int total = matches.size();
+            result.put("totalPageNum", total);
+            int from = Math.min(safeOffset, total);
+            int to = Math.min(total, from + safeLimit);
+            for (int i = from; i < to; i++) {
+                pageList.add(matches.get(i));
+            }
+        } catch (Exception e) {
+            warn("搜索查询", e);
+        }
+        return result;
+    }
+
+    static JSONObject addressDisplayValue(String appId, JSONObject config, UserContext userContext, String value) {
+        String rawValue = trimToEmpty(value);
+        try {
+            ORGAPI orgAPI = SDK.getORGAPI();
+            if (orgAPI != null && !rawValue.isEmpty()) {
+                String lookupId = rawValue;
+                DepartmentModel dept = orgAPI.getDepartmentById(lookupId);
+                if (dept == null && rawValue.indexOf('/') >= 0) {
+                    lookupId = rawValue.substring(rawValue.lastIndexOf('/') + 1);
+                    dept = orgAPI.getDepartmentById(lookupId);
+                }
+                if (dept != null) {
+                    CompanyModel company = orgAPI.getCompanyById(dept.getCompanyId());
+                    JSONObject node = toDeptBase(dept, company);
+                    node.put("text", node.getString("name"));
+                    node.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(),
+                            dept.getPathNameI18NOfCache(), dept.getName()));
+                    return node;
+                }
+
+                CompanyModel company = orgAPI.getCompanyById(rawValue);
+                if (company == null && rawValue.indexOf('/') >= 0) {
+                    company = orgAPI.getCompanyById(rawValue.substring(rawValue.lastIndexOf('/') + 1));
+                }
+                if (company != null) {
+                    JSONObject node = toCompanyNode(company, "");
+                    node.put("text", node.getString("name"));
+                    node.put("showtextsuffix", nullToEmpty(company.getNo()));
+                    return node;
+                }
+            }
+        } catch (Exception e) {
+            warn("显示值查询", e);
+        }
+        return fallbackDisplay(rawValue);
+    }
+
+    static JSONObject getParentTreeNode(String appId, JSONObject config, UserContext userContext,
+                                        String id, String type) {
+        try {
+            ORGAPI orgAPI = SDK.getORGAPI();
+            if (orgAPI == null || userContext == null) {
+                return null;
+            }
+            String nodeId = trimToNull(id);
+            if (nodeId == null) {
+                return null;
+            }
+            String nodeType = trimToNull(type);
+            if (TYPE_COMPANY.equals(nodeType)) {
+                return null;
+            }
+            if (nodeType != null && !TYPE_DEPT.equals(nodeType)) {
+                return null;
+            }
+            String uid = trimToNull(userContext.getUID());
+            UserModel user = getActiveUser(orgAPI, uid);
+            if (user == null) {
+                return null;
+            }
+            DepartmentModel dept = orgAPI.getDepartmentById(nodeId);
+            if (dept == null) {
+                return null;
+            }
+            String companyId = trimToNull(dept.getCompanyId());
+            if (companyId == null) {
+                return null;
+            }
+            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
+            if (!allowedDeptIds.contains(nodeId)) {
+                return null;
+            }
+            CompanyModel company = orgAPI.getCompanyById(companyId);
+            if (company == null || company.isClosed()) {
+                return null;
+            }
+
+            String parentDeptId = trimToNull(dept.getParentDepartmentId());
+            DepartmentModel parentDept = null;
+            if (parentDeptId != null
+                    && !ROOT_PARENT_ID.equals(parentDeptId)
+                    && !parentDeptId.equals(companyId)
+                    && !parentDeptId.equals(dept.getId())) {
+                parentDept = orgAPI.getDepartmentById(parentDeptId);
+                if (parentDept != null
+                        && (!companyId.equals(parentDept.getCompanyId())
+                        || parentDept.isClosed()
+                        || !allowedDeptIds.contains(parentDeptId))) {
+                    parentDept = null;
+                }
+            }
+            if (parentDept != null) {
+                String grandParentId = trimToNull(parentDept.getParentDepartmentId());
+                String parentNodePid = companyId;
+                if (grandParentId != null
+                        && !ROOT_PARENT_ID.equals(grandParentId)
+                        && !grandParentId.equals(companyId)
+                        && !grandParentId.equals(parentDept.getId())) {
+                    parentNodePid = grandParentId;
+                }
+                boolean leaf = !hasOpenSubDepartment(orgAPI, parentDept.getId());
+                return toTreeDeptNode(orgAPI, parentDept, company, parentNodePid, leaf);
+            }
+
+            String currentCompanyId = resolveCurrentCompanyId(orgAPI, userContext, uid);
+            return toCompanyNode(company, currentCompanyId);
+        } catch (Exception e) {
+            warn("父节点查询", e);
+            return null;
+        }
+    }
+
+    private static void appendOpenChildDepts(JSONArray result, ORGAPI orgAPI, List<DepartmentModel> children,
+                                             String parentId, CompanyModel company, Set<String> allowedChildIds) {
+        if (children == null || children.isEmpty()) {
+            return;
+        }
+        String companyId = trimToEmpty(company.getId());
+        Set<String> seenIds = new HashSet<String>();
+        for (DepartmentModel child : children) {
+            if (child == null || child.isClosed()) {
+                continue;
+            }
+            String childId = trimToNull(child.getId());
+            if (childId == null || !seenIds.add(childId)) {
+                continue;
+            }
+            if (allowedChildIds != null && !allowedChildIds.contains(childId)) {
+                continue;
+            }
+            String childCompanyId = trimToNull(child.getCompanyId());
+            if (childCompanyId != null && !childCompanyId.equals(companyId)) {
+                continue;
+            }
+            boolean leaf = !hasOpenSubDepartment(orgAPI, childId);
+            result.add(toTreeDeptNode(orgAPI, child, company, parentId, leaf));
+        }
+    }
+
+    private static boolean hasOpenSubDepartment(ORGAPI orgAPI, String deptId) {
+        if (deptId == null) {
+            return false;
+        }
+        List<DepartmentModel> subDepts = orgAPI.getSubDepartments(deptId);
+        if (subDepts == null) {
+            return false;
+        }
+        for (DepartmentModel sub : subDepts) {
+            if (sub != null && !sub.isClosed()) {
+                String subId = trimToNull(sub.getId());
+                if (subId != null && !subId.equals(deptId)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void collectOpenDeptsForSearch(ORGAPI orgAPI, CompanyModel company,
+                                                   Set<String> allowedDeptIds,
+                                                   Set<String> visitedDeptIds, List<DeptWithCompany> result) {
+        String companyId = trimToEmpty(company.getId());
+        // 按层级遍历单位内全部未注销部门，避免父部门已注销或历史脏数据导致活跃部门无法被搜索到
+        for (int layer = 1; layer <= MAX_TREE_DEPTH; layer++) {
+            List<DepartmentModel> layerDepts = orgAPI.getDepartmentsByCompanyId(layer, companyId);
+            if (layerDepts == null || layerDepts.isEmpty()) {
+                continue;
+            }
+            for (DepartmentModel dept : layerDepts) {
+                if (dept == null || dept.isClosed() || dept.isDirectDepartment()) {
+                    continue;
+                }
+                String deptId = trimToNull(dept.getId());
+                if (deptId == null || !allowedDeptIds.contains(deptId) || !visitedDeptIds.add(deptId)) {
+                    continue;
+                }
+                String deptCompanyId = trimToNull(dept.getCompanyId());
+                if (deptCompanyId != null && !deptCompanyId.equals(companyId)) {
+                    continue;
+                }
+                result.add(new DeptWithCompany(dept, company));
+            }
+        }
+    }
+
+    private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, UserModel user, String uid) {
+        Set<String> allowedGroupIds = new LinkedHashSet<String>();
+        if (user != null) {
+            addAllowedGroupByDept(orgAPI, allowedGroupIds, user.getDepartmentId(), false);
+        }
+        List<UserMapModel> userMaps = orgAPI.getUserMaps(uid);
+        if (userMaps != null) {
+            for (UserMapModel userMap : userMaps) {
+                if (userMap == null || !userMap.isShow()) {
+                    continue;
+                }
+                addAllowedGroupByDept(orgAPI, allowedGroupIds, userMap.getDepartmentId(), true);
+            }
+        }
+        return allowedGroupIds;
+    }
+
+    private static void addAllowedGroupByDept(ORGAPI orgAPI, Set<String> allowedGroupIds,
+                                              String deptId, boolean requireDeptOpen) {
+        String id = trimToNull(deptId);
+        if (id == null) {
+            return;
+        }
+        DepartmentModel dept = orgAPI.getDepartmentById(id);
+        if (dept == null || (requireDeptOpen && dept.isClosed())) {
+            return;
+        }
+        String topGroupId = resolveTopGroupId(orgAPI, dept);
+        if (topGroupId == null) {
+            return;
+        }
+        DepartmentModel topGroup = orgAPI.getDepartmentById(topGroupId);
+        if (topGroup == null || topGroup.isClosed()) {
+            return;
+        }
+        String companyId = trimToNull(topGroup.getCompanyId());
+        if (companyId == null) {
+            return;
+        }
+        CompanyModel company = orgAPI.getCompanyById(companyId);
+        if (company != null && !company.isClosed()) {
+            allowedGroupIds.add(topGroupId);
+        }
+    }
+
+    private static String resolveTopGroupId(ORGAPI orgAPI, DepartmentModel dept) {
+        DepartmentModel current = dept;
+        Set<String> visited = new HashSet<String>();
+        for (int depth = 0; current != null && depth < MAX_TREE_DEPTH; depth++) {
+            String id = trimToNull(current.getId());
+            if (id == null || !visited.add(id)) {
+                return id;
+            }
+            String companyId = trimToNull(current.getCompanyId());
+            String parentId = trimToNull(current.getParentDepartmentId());
+            if (parentId == null
+                    || ROOT_PARENT_ID.equals(parentId)
+                    || parentId.equals(companyId)
+                    || parentId.equals(id)) {
+                return id;
+            }
+            DepartmentModel parent = orgAPI.getDepartmentById(parentId);
+            if (parent == null) {
+                return id;
+            }
+            String parentCompanyId = trimToNull(parent.getCompanyId());
+            if (companyId != null && parentCompanyId != null && !companyId.equals(parentCompanyId)) {
+                return id;
+            }
+            current = parent;
+        }
+        return current == null ? null : trimToNull(current.getId());
+    }
+
+    private static Set<String> resolveAllowedCompanyIds(ORGAPI orgAPI, Set<String> allowedGroupIds) {
+        Set<String> allowedCompanyIds = new LinkedHashSet<String>();
+        for (String groupId : allowedGroupIds) {
+            DepartmentModel group = orgAPI.getDepartmentById(groupId);
+            if (group == null || group.isClosed()) {
+                continue;
+            }
+            String companyId = trimToNull(group.getCompanyId());
+            if (companyId == null) {
+                continue;
+            }
+            CompanyModel company = orgAPI.getCompanyById(companyId);
+            if (company != null && !company.isClosed()) {
+                allowedCompanyIds.add(companyId);
+            }
+        }
+        return allowedCompanyIds;
+    }
+
+    private static Set<String> collectAllowedDeptIds(ORGAPI orgAPI, Set<String> allowedGroupIds) {
+        Set<String> allowedDeptIds = new HashSet<String>();
+        for (String groupId : allowedGroupIds) {
+            DepartmentModel group = orgAPI.getDepartmentById(groupId);
+            if (group == null) {
+                continue;
+            }
+            String id = trimToNull(group.getId());
+            if (id == null || !allowedDeptIds.add(id)) {
+                continue;
+            }
+            collectDescendantDeptIds(orgAPI, id, trimToNull(group.getCompanyId()),
+                    allowedDeptIds, 0);
+        }
+        return allowedDeptIds;
+    }
+
+    private static void collectDescendantDeptIds(ORGAPI orgAPI, String parentId, String companyId,
+                                                 Set<String> allowedDeptIds, int depth) {
+        if (parentId == null || depth >= MAX_TREE_DEPTH) {
+            return;
+        }
+        List<DepartmentModel> subDepts = orgAPI.getSubDepartments(parentId);
+        if (subDepts == null || subDepts.isEmpty()) {
+            return;
+        }
+        for (DepartmentModel sub : subDepts) {
+            if (sub == null) {
+                continue;
+            }
+            String subId = trimToNull(sub.getId());
+            if (subId == null || subId.equals(parentId)) {
+                continue;
+            }
+            String subCompanyId = trimToNull(sub.getCompanyId());
+            if (companyId != null && subCompanyId != null && !companyId.equals(subCompanyId)) {
+                continue;
+            }
+            if (!allowedDeptIds.add(subId)) {
+                continue;
+            }
+            collectDescendantDeptIds(orgAPI, subId, companyId, allowedDeptIds, depth + 1);
+        }
+    }
+
+    private static List<CompanyModel> orderedAllowedCompanies(ORGAPI orgAPI, Set<String> allowedCompanyIds) {
+        List<CompanyModel> companies = new ArrayList<CompanyModel>();
+        Set<String> seenIds = new HashSet<String>();
+        List<CompanyModel> allCompanies = orgAPI.getCompanys();
+        if (allCompanies != null) {
+            for (CompanyModel company : allCompanies) {
+                if (company == null || company.isClosed()) {
+                    continue;
+                }
+                String id = trimToNull(company.getId());
+                if (id != null && allowedCompanyIds.contains(id) && seenIds.add(id)) {
+                    companies.add(company);
+                }
+            }
+        }
+        for (String companyId : allowedCompanyIds) {
+            if (!seenIds.contains(companyId)) {
+                CompanyModel company = orgAPI.getCompanyById(companyId);
+                if (company != null && !company.isClosed() && seenIds.add(companyId)) {
+                    companies.add(company);
+                }
+            }
+        }
+        return companies;
+    }
+
+    private static String resolveCurrentCompanyId(ORGAPI orgAPI, UserContext userContext, String uid) {
+        try {
+            CompanyModel contextCompany = userContext == null ? null : userContext.getCompanyModel();
+            if (contextCompany != null) {
+                String id = trimToNull(contextCompany.getId());
+                if (id != null) {
+                    CompanyModel checked = orgAPI.getCompanyById(id);
+                    if (checked != null && !checked.isClosed()) {
+                        return id;
+                    }
+                }
+            }
+        } catch (Exception ignore) {
+            // 回退到主职单位
+        }
+        CompanyModel primaryCompany = orgAPI.getCompanyByUser(uid);
+        if (primaryCompany != null && !primaryCompany.isClosed()) {
+            return trimToEmpty(primaryCompany.getId());
+        }
+        return "";
+    }
+
+    private static UserModel getActiveUser(ORGAPI orgAPI, String uid) {
+        if (uid == null) {
+            return null;
+        }
+        UserModel user = orgAPI.getUser(uid);
+        if (user == null || user.isClosed()) {
+            return null;
+        }
+        return user;
+    }
+
+    private static JSONObject toCompanyNode(CompanyModel company, String currentCompanyId) {
+        JSONObject node = new JSONObject(true);
+        String companyId = trimToEmpty(company.getId());
+        String displayName = firstNonEmpty(company.getNameI18N(), company.getName(), companyId);
+        node.put("id", companyId);
+        node.put("sourceId", companyId);
+        node.put("value", companyId);
+        node.put("name", displayName);
+        node.put("fullPathName", displayName);
+        node.put("iconCls", TYPE_COMPANY);
+        node.put("iconFont", "&#xe6ff;");
+        node.put("open", companyId.equals(currentCompanyId));
+        node.put("nocheck", Boolean.FALSE);
+        node.put("type", TYPE_COMPANY);
+        node.put("COMPANYNAME", firstNonEmpty(company.getName(), displayName));
+        node.put("COMPANYID", companyId);
+        node.put("COMPANYNO", nullToEmpty(company.getNo()));
+        return node;
+    }
+
+    private static JSONObject toCompanySearchItem(CompanyModel company, String currentCompanyId) {
+        JSONObject item = toCompanyNode(company, currentCompanyId);
+        item.put("text", item.getString("name"));
+        item.put("showtextsuffix", nullToEmpty(company.getNo()));
+        return item;
+    }
+
+    private static JSONObject toDeptBase(DepartmentModel dept, CompanyModel company) {
+        JSONObject node = new JSONObject(true);
+        String deptId = trimToEmpty(dept.getId());
+        String deptName = firstNonEmpty(dept.getNameI18N(), dept.getName(), deptId);
+        String fullPathName = firstNonEmpty(dept.getPathNameI18NOfCache(),
+                dept.getPathNameOfCache(), deptName);
+        String fullPathId = firstNonEmpty(dept.getPathIdOfCache(), deptId);
+        String companyId = trimToEmpty(dept.getCompanyId());
+        String companyName = company == null
+                ? companyId : firstNonEmpty(company.getName(), company.getNameI18N(), companyId);
+        String companyNo = company == null ? "" : nullToEmpty(company.getNo());
+
+        node.put("sourceId", deptId);
+        node.put("value", deptId);
+        node.put("sourceName", deptName);
+        node.put("id", deptId);
+        node.put("name", deptName);
+        node.put("type", TYPE_DEPT);
+        node.put("iconCls", TYPE_DEPT);
+        node.put("iconFont", "&#59318;");
+        node.put("fullPathName", fullPathName);
+
+        node.put("COMPANYNAME", companyName);
+        node.put("COMPANYID", companyId);
+        node.put("COMPANYNO", companyNo);
+        node.put("FULLDEPTNAME", fullPathName);
+        node.put("FULLDEPTID", fullPathId);
+        node.put("DEPTNAME", deptName);
+        node.put("DEPTID", deptId);
+        node.put("DEPTFULLPATHID", fullPathId);
+        node.put("DEPTFULLPATHNAME", fullPathName);
+        node.put("DEPTNO", nullToEmpty(dept.getNo()));
+        node.put("DEPTZONE", nullToEmpty(dept.getZone()));
+        node.put("DEPTTYPE", nullToEmpty(dept.getType()));
+        node.put("EXT1", nullToEmpty(dept.getExt1()));
+        node.put("EXT2", nullToEmpty(dept.getExt2()));
+        node.put("EXT3", nullToEmpty(dept.getExt3()));
+        node.put("EXT4", nullToEmpty(dept.getExt4()));
+        node.put("EXT5", nullToEmpty(dept.getExt5()));
+        return node;
+    }
+
+    private static JSONObject toTreeDeptNode(ORGAPI orgAPI, DepartmentModel dept, CompanyModel company,
+                                             String parentId, boolean leaf) {
+        JSONObject node = new JSONObject(true);
+        String deptId = trimToEmpty(dept.getId());
+        node.put("pid", trimToEmpty(parentId));
+        node.put("type", TYPE_DEPT);
+        node.put("leaf", leaf);
+        node.put("open", Boolean.FALSE);
+        node.put("layer", dept.getLayer());
+        node.put("size", safeUserCount(orgAPI, deptId));
+        node.putAll(toDeptBase(dept, company));
+        return node;
+    }
+
+    private static JSONObject toDeptSearchItem(DepartmentModel dept, CompanyModel company) {
+        JSONObject item = new JSONObject(true);
+        String deptId = trimToEmpty(dept.getId());
+        item.put("id", deptId);
+        item.put("text", firstNonEmpty(dept.getNameI18N(), dept.getName(), deptId));
+        item.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(),
+                dept.getPathNameI18NOfCache(), dept.getName()));
+        item.putAll(toDeptBase(dept, company));
+        return item;
+    }
+
+    private static int safeUserCount(ORGAPI orgAPI, String deptId) {
+        try {
+            return orgAPI.getUserCountsByDepartment(deptId, false);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private static boolean matchesCompany(CompanyModel company, String keyword) {
+        if (keyword.isEmpty()) {
+            return true;
+        }
+        return containsIgnoreCase(company.getNameI18N(), keyword)
+                || containsIgnoreCase(company.getName(), keyword)
+                || containsIgnoreCase(company.getNo(), keyword)
+                || containsIgnoreCase(company.getId(), keyword);
+    }
+
+    private static boolean matchesDept(DepartmentModel dept, String keyword) {
+        if (keyword.isEmpty()) {
+            return true;
+        }
+        return containsIgnoreCase(dept.getNameI18N(), keyword)
+                || containsIgnoreCase(dept.getName(), keyword)
+                || containsIgnoreCase(dept.getNo(), keyword)
+                || containsIgnoreCase(dept.getId(), keyword);
+    }
+
+    private static boolean containsIgnoreCase(String source, String lowerKeyword) {
+        return source != null && source.toLowerCase(Locale.ROOT).contains(lowerKeyword);
+    }
+
+    private static String normalizeKeyword(String keyWord) {
+        String keyword = trimToNull(keyWord);
+        return keyword == null ? "" : keyword.toLowerCase(Locale.ROOT);
+    }
+
+    private static JSONObject fallbackDisplay(String value) {
+        JSONObject node = new JSONObject(true);
+        String raw = trimToEmpty(value);
+        node.put("id", raw);
+        node.put("sourceId", raw);
+        node.put("value", raw);
+        node.put("name", raw);
+        node.put("text", raw);
+        node.put("showtextsuffix", "");
+        node.put("type", "");
+        return node;
+    }
+
+    private static void warn(String action, Exception e) {
+        try {
+            String message = e == null ? "" : e.getMessage();
+            LogAPI.getLogger(AddressUIDataFilterSupport.class).warn(
+                    "部门地址簿数据过滤[" + action + "]异常: " + message);
+        } catch (Exception ignore) {
+            // 日志异常不影响地址簿主流程
+        }
+    }
+
+    private static String firstNonEmpty(String... values) {
+        if (values != null) {
+            for (String value : values) {
+                if (value != null && !value.trim().isEmpty()) {
+                    return value;
+                }
+            }
+        }
+        return "";
+    }
+
+    private static String trimToNull(String value) {
+        if (value == null) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    private static String trimToEmpty(String value) {
+        return value == null ? "" : value.trim();
+    }
+
+    private static String nullToEmpty(String value) {
+        return value == null ? "" : value;
+    }
+
+    private static final class DeptWithCompany {
+        private final DepartmentModel dept;
+        private final CompanyModel company;
+
+        private DeptWithCompany(DepartmentModel dept, CompanyModel company) {
+            this.dept = dept;
+            this.company = company;
+        }
+    }
+}
