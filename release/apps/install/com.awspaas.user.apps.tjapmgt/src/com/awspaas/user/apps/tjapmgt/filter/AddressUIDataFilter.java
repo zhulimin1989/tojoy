@@ -1,4 +1,4 @@
-package com.awspaas.user.apps.tjapmgt.event;
+package com.awspaas.user.apps.tjapmgt.filter;
 
 import com.actionsoft.bpms.org.model.CompanyModel;
 import com.actionsoft.bpms.org.model.DepartmentModel;
@@ -25,7 +25,7 @@ import java.util.Set;
  * 可见（isShow=true）兼职部门所属的一级集团（单位）。允许范围内集团的全部未注销
  * 部门均允许查询，其他集团及单位的数据不会返回。</p>
  */
-final class AddressUIDataFilterSupport {
+public final class AddressUIDataFilter {
 
     private static final String TYPE_COMPANY = "company";
     private static final String TYPE_DEPT = "dept";
@@ -33,10 +33,10 @@ final class AddressUIDataFilterSupport {
     private static final int DEFAULT_SEARCH_LIMIT = 12;
     private static final int MAX_TREE_DEPTH = 64;
 
-    private AddressUIDataFilterSupport() {
+    private AddressUIDataFilter() {
     }
 
-    static JSONArray getOrgTreeData(String appId, JSONObject config, UserContext userContext) {
+    public static JSONArray getOrgTreeData(String appId, JSONObject config, UserContext userContext) {
         JSONArray result = new JSONArray();
         try {
             ORGAPI orgAPI = SDK.getORGAPI();
@@ -63,8 +63,8 @@ final class AddressUIDataFilterSupport {
         return result;
     }
 
-    static JSONArray getSubJsonData(String appId, JSONObject config, UserContext userContext,
-                                    String pid, String pType) {
+    public static JSONArray getSubJsonData(String appId, JSONObject config, UserContext userContext,
+                                           String pid, String pType) {
         JSONArray result = new JSONArray();
         try {
             ORGAPI orgAPI = SDK.getORGAPI();
@@ -122,8 +122,8 @@ final class AddressUIDataFilterSupport {
         return result;
     }
 
-    static JSONObject search(String appId, JSONObject config, UserContext userContext,
-                             String sourceField, String type, String keyWord, int limit, int offset) {
+    public static JSONObject search(String appId, JSONObject config, UserContext userContext,
+                                    String sourceField, String type, String keyWord, int limit, int offset) {
         JSONObject result = new JSONObject(true);
         JSONArray pageList = new JSONArray();
         result.put("list", pageList);
@@ -193,7 +193,7 @@ final class AddressUIDataFilterSupport {
         return result;
     }
 
-    static JSONObject addressDisplayValue(String appId, JSONObject config, UserContext userContext, String value) {
+    public static JSONObject addressDisplayValue(String appId, JSONObject config, UserContext userContext, String value) {
         String rawValue = trimToEmpty(value);
         try {
             ORGAPI orgAPI = SDK.getORGAPI();
@@ -208,8 +208,7 @@ final class AddressUIDataFilterSupport {
                     CompanyModel company = orgAPI.getCompanyById(dept.getCompanyId());
                     JSONObject node = toDeptBase(dept, company);
                     node.put("text", node.getString("name"));
-                    node.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(),
-                            dept.getPathNameI18NOfCache(), dept.getName()));
+                    node.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(), dept.getPathNameI18NOfCache(), dept.getName()));
                     return node;
                 }
 
@@ -230,8 +229,7 @@ final class AddressUIDataFilterSupport {
         return fallbackDisplay(rawValue);
     }
 
-    static JSONObject getParentTreeNode(String appId, JSONObject config, UserContext userContext,
-                                        String id, String type) {
+    public static JSONObject getParentTreeNode(String appId, JSONObject config, UserContext userContext, String id, String type) {
         try {
             ORGAPI orgAPI = SDK.getORGAPI();
             if (orgAPI == null || userContext == null) {
@@ -294,7 +292,7 @@ final class AddressUIDataFilterSupport {
                         && !grandParentId.equals(parentDept.getId())) {
                     parentNodePid = grandParentId;
                 }
-                boolean leaf = !hasOpenSubDepartment(orgAPI, parentDept.getId());
+                boolean leaf = isLeafDepartment(orgAPI, parentDept.getId());
                 return toTreeDeptNode(orgAPI, parentDept, company, parentNodePid, leaf);
             }
 
@@ -306,11 +304,8 @@ final class AddressUIDataFilterSupport {
         }
     }
 
-    private static void appendOpenChildDepts(JSONArray result, ORGAPI orgAPI, List<DepartmentModel> children,
-                                             String parentId, CompanyModel company, Set<String> allowedChildIds) {
-        if (children == null || children.isEmpty()) {
-            return;
-        }
+    private static void appendOpenChildDepts(JSONArray result, ORGAPI orgAPI, List<DepartmentModel> children, String parentId, CompanyModel company, Set<String> allowedChildIds) {
+        if (children == null || children.isEmpty()) return;
         String companyId = trimToEmpty(company.getId());
         Set<String> seenIds = new HashSet<String>();
         for (DepartmentModel child : children) {
@@ -328,33 +323,29 @@ final class AddressUIDataFilterSupport {
             if (childCompanyId != null && !childCompanyId.equals(companyId)) {
                 continue;
             }
-            boolean leaf = !hasOpenSubDepartment(orgAPI, childId);
+            boolean leaf = isLeafDepartment(orgAPI, childId);
             result.add(toTreeDeptNode(orgAPI, child, company, parentId, leaf));
         }
     }
 
-    private static boolean hasOpenSubDepartment(ORGAPI orgAPI, String deptId) {
-        if (deptId == null) {
-            return false;
-        }
+    private static boolean isLeafDepartment(ORGAPI orgAPI, String deptId) {
+        if (deptId == null) return true;
         List<DepartmentModel> subDepts = orgAPI.getSubDepartments(deptId);
-        if (subDepts == null) {
-            return false;
-        }
+        if (subDepts == null) return true;
         for (DepartmentModel sub : subDepts) {
             if (sub != null && !sub.isClosed()) {
                 String subId = trimToNull(sub.getId());
                 if (subId != null && !subId.equals(deptId)) {
-                    return true;
+                    return false;
                 }
             }
         }
-        return false;
+        return true;
     }
 
     private static void collectOpenDeptsForSearch(ORGAPI orgAPI, CompanyModel company,
-                                                   Set<String> allowedDeptIds,
-                                                   Set<String> visitedDeptIds, List<DeptWithCompany> result) {
+                                                  Set<String> allowedDeptIds,
+                                                  Set<String> visitedDeptIds, List<DeptWithCompany> result) {
         String companyId = trimToEmpty(company.getId());
         // 按层级遍历单位内全部未注销部门，避免父部门已注销或历史脏数据导致活跃部门无法被搜索到
         for (int layer = 1; layer <= MAX_TREE_DEPTH; layer++) {
@@ -399,9 +390,7 @@ final class AddressUIDataFilterSupport {
     private static void addAllowedGroupByDept(ORGAPI orgAPI, Set<String> allowedGroupIds,
                                               String deptId, boolean requireDeptOpen) {
         String id = trimToNull(deptId);
-        if (id == null) {
-            return;
-        }
+        if (id == null) return;
         DepartmentModel dept = orgAPI.getDepartmentById(id);
         if (dept == null || (requireDeptOpen && dept.isClosed())) {
             return;
@@ -429,9 +418,7 @@ final class AddressUIDataFilterSupport {
         Set<String> visited = new HashSet<String>();
         for (int depth = 0; current != null && depth < MAX_TREE_DEPTH; depth++) {
             String id = trimToNull(current.getId());
-            if (id == null || !visited.add(id)) {
-                return id;
-            }
+            if (id == null || !visited.add(id)) return id;
             String companyId = trimToNull(current.getCompanyId());
             String parentId = trimToNull(current.getParentDepartmentId());
             if (parentId == null
@@ -454,16 +441,12 @@ final class AddressUIDataFilterSupport {
     }
 
     private static Set<String> resolveAllowedCompanyIds(ORGAPI orgAPI, Set<String> allowedGroupIds) {
-        Set<String> allowedCompanyIds = new LinkedHashSet<String>();
+        Set<String> allowedCompanyIds = new LinkedHashSet<>();
         for (String groupId : allowedGroupIds) {
             DepartmentModel group = orgAPI.getDepartmentById(groupId);
-            if (group == null || group.isClosed()) {
-                continue;
-            }
+            if (group == null || group.isClosed()) continue;
             String companyId = trimToNull(group.getCompanyId());
-            if (companyId == null) {
-                continue;
-            }
+            if (companyId == null) continue;
             CompanyModel company = orgAPI.getCompanyById(companyId);
             if (company != null && !company.isClosed()) {
                 allowedCompanyIds.add(companyId);
@@ -476,9 +459,7 @@ final class AddressUIDataFilterSupport {
         Set<String> allowedDeptIds = new HashSet<String>();
         for (String groupId : allowedGroupIds) {
             DepartmentModel group = orgAPI.getDepartmentById(groupId);
-            if (group == null) {
-                continue;
-            }
+            if (group == null) continue;
             String id = trimToNull(group.getId());
             if (id == null || !allowedDeptIds.add(id)) {
                 continue;
@@ -489,8 +470,7 @@ final class AddressUIDataFilterSupport {
         return allowedDeptIds;
     }
 
-    private static void collectDescendantDeptIds(ORGAPI orgAPI, String parentId, String companyId,
-                                                 Set<String> allowedDeptIds, int depth) {
+    private static void collectDescendantDeptIds(ORGAPI orgAPI, String parentId, String companyId, Set<String> allowedDeptIds, int depth) {
         if (parentId == null || depth >= MAX_TREE_DEPTH) {
             return;
         }
@@ -499,9 +479,7 @@ final class AddressUIDataFilterSupport {
             return;
         }
         for (DepartmentModel sub : subDepts) {
-            if (sub == null) {
-                continue;
-            }
+            if (sub == null) continue;
             String subId = trimToNull(sub.getId());
             if (subId == null || subId.equals(parentId)) {
                 continue;
@@ -566,13 +544,9 @@ final class AddressUIDataFilterSupport {
     }
 
     private static UserModel getActiveUser(ORGAPI orgAPI, String uid) {
-        if (uid == null) {
-            return null;
-        }
+        if (uid == null) return null;
         UserModel user = orgAPI.getUser(uid);
-        if (user == null || user.isClosed()) {
-            return null;
-        }
+        if (user == null || user.isClosed()) return null;
         return user;
     }
 
@@ -614,7 +588,6 @@ final class AddressUIDataFilterSupport {
         String companyName = company == null
                 ? companyId : firstNonEmpty(company.getName(), company.getNameI18N(), companyId);
         String companyNo = company == null ? "" : nullToEmpty(company.getNo());
-
         node.put("sourceId", deptId);
         node.put("value", deptId);
         node.put("sourceName", deptName);
@@ -624,7 +597,6 @@ final class AddressUIDataFilterSupport {
         node.put("iconCls", TYPE_DEPT);
         node.put("iconFont", "&#59318;");
         node.put("fullPathName", fullPathName);
-
         node.put("COMPANYNAME", companyName);
         node.put("COMPANYID", companyId);
         node.put("COMPANYNO", companyNo);
@@ -645,8 +617,7 @@ final class AddressUIDataFilterSupport {
         return node;
     }
 
-    private static JSONObject toTreeDeptNode(ORGAPI orgAPI, DepartmentModel dept, CompanyModel company,
-                                             String parentId, boolean leaf) {
+    private static JSONObject toTreeDeptNode(ORGAPI orgAPI, DepartmentModel dept, CompanyModel company, String parentId, boolean leaf) {
         JSONObject node = new JSONObject(true);
         String deptId = trimToEmpty(dept.getId());
         node.put("pid", trimToEmpty(parentId));
@@ -679,9 +650,7 @@ final class AddressUIDataFilterSupport {
     }
 
     private static boolean matchesCompany(CompanyModel company, String keyword) {
-        if (keyword.isEmpty()) {
-            return true;
-        }
+        if (keyword.isEmpty()) return true;
         return containsIgnoreCase(company.getNameI18N(), keyword)
                 || containsIgnoreCase(company.getName(), keyword)
                 || containsIgnoreCase(company.getNo(), keyword)
@@ -723,7 +692,7 @@ final class AddressUIDataFilterSupport {
     private static void warn(String action, Exception e) {
         try {
             String message = e == null ? "" : e.getMessage();
-            LogAPI.getLogger(AddressUIDataFilterSupport.class).warn(
+            LogAPI.getLogger(AddressUIDataFilter.class).warn(
                     "部门地址簿数据过滤[" + action + "]异常: " + message);
         } catch (Exception ignore) {
             // 日志异常不影响地址簿主流程
@@ -766,4 +735,5 @@ final class AddressUIDataFilterSupport {
             this.company = company;
         }
     }
+
 }

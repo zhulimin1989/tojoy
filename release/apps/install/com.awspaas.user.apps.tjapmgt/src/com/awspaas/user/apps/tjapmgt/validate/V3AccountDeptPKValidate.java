@@ -11,16 +11,17 @@ import java.util.Set;
 
 /**
  * 核算部门末级校验公共逻辑。
+ * 功能作用于对公付款与报销流程V3.0 和 员工借款与报销流程V3.0
  */
-public final class AccountDeptPKValidateSupport {
+public final class V3AccountDeptPKValidate {
 
-    private AccountDeptPKValidateSupport() {
+    private V3AccountDeptPKValidate() {
     }
 
     /**
      * 校验所选核算部门是否均为末级部门（没有未停用的下级部门）。
      *
-     * @param orgAPI              组织接口
+     * @param orgAPI               组织接口
      * @param accountDepartmentPks 核算部门ID集合
      * @return 校验结果
      */
@@ -38,7 +39,7 @@ public final class AccountDeptPKValidateSupport {
             return result;
         }
         for (String pk : pkList) {
-            DepartmentModel dept = null;
+            DepartmentModel dept;
             try {
                 dept = orgAPI.getDepartmentById(pk);
             } catch (Exception e) {
@@ -68,7 +69,7 @@ public final class AccountDeptPKValidateSupport {
         if (accountDepartmentPks == null || accountDepartmentPks.isEmpty()) {
             return Collections.emptyList();
         }
-        Set<String> ids = new LinkedHashSet<String>();
+        Set<String> ids = new LinkedHashSet<>();
         for (String item : accountDepartmentPks) {
             if (item == null) continue;
             String[] parts = item.split("[,，;；]");
@@ -127,27 +128,25 @@ public final class AccountDeptPKValidateSupport {
     public static String buildMessage(Result result) {
         StringBuilder message = new StringBuilder();
         if (!result.notLeafPks.isEmpty()) {
-            message.append("核算部门【").append(join(result.notLeafNames, "、"))
-                    .append("】不是末级部门，请选择末级部门！");
+            message.append("核算部门【").append(join(result.notLeafNames)).append("】不是末级部门，请选择末级部门！");
         }
         if (!result.invalidPks.isEmpty()) {
             if (message.length() > 0) {
                 message.append(" ");
             }
-            message.append("核算部门【").append(join(result.invalidPks, "、"))
-                    .append("】不存在或已停用，请选择有效的末级部门！");
+            message.append("核算部门【").append(join(result.invalidPks)).append("】不存在或已停用，请选择有效的末级部门！");
         }
         return message.toString();
     }
 
-    private static String join(List<String> values, String separator) {
+    private static String join(List<String> values) {
         if (values == null || values.isEmpty()) {
             return "";
         }
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < values.size(); i++) {
             if (i > 0) {
-                sb.append(separator);
+                sb.append("、");
             }
             String value = values.get(i);
             sb.append(value == null ? "" : value);
@@ -158,9 +157,9 @@ public final class AccountDeptPKValidateSupport {
     public static final class Result {
         public boolean valid;
         public String message = "";
-        public final List<String> notLeafPks = new ArrayList<String>();
-        public final List<String> notLeafNames = new ArrayList<String>();
-        public final List<String> invalidPks = new ArrayList<String>();
+        public final List<String> notLeafPks = new ArrayList<>();
+        public final List<String> notLeafNames = new ArrayList<>();
+        public final List<String> invalidPks = new ArrayList<>();
     }
 
 }
