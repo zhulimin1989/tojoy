@@ -64,12 +64,41 @@ public final class ImportValidateUtils {
 		return checkAccountingDept(DBSqlQuery.INSTANCE, bo, field, unifiedCd, errorMsg);
 	}
 
-	/** 先校验法人单位，再在法人单位有效时校验核算部门 */
+	/**
+	 * 先校验法人单位，再校验所属集团(JTNM)与集团根节点，最后在集团根节点下校验核算部门。
+	 * JTNM 为空、集团根节点找不到或找到多个时错误写入法人单位字段；核算部门找不到或找到多个时写入核算部门字段。
+	 */
 	public static void checkFrdwAndDept(SqlQuery query, BO bo, String frdwField, String deptField,
 			Map<String, String> errorMsg) {
 		String unifiedCd = checkLegalEntity(query, bo, frdwField, errorMsg);
-		if (!UtilString.isEmpty(unifiedCd)) {
-			checkAccountingDept(query, bo, deptField, unifiedCd, errorMsg);
+		if (UtilString.isEmpty(unifiedCd)) {
+			return;
+		}
+		String frdw = bo.getString(frdwField);
+		if (BPMDeptUtils.hasMultipleJtnmsByFrdw(query, frdw)) {
+			// 同一法人维护多个不同 JTNM：按（JTNM 集团 + 核算部门名称）联合唯一匹配，错误提示挂核算部门字段
+			if (UtilString.isEmpty(bo.get(deptField))) {
+				errorMsg.put(deptField, "核算部门在部门档案中不存在！");
+				return;
+			}
+			BPMDeptUtils.DeptLookupResult deptResult = BPMDeptUtils.findDeptResultByFrdw(query, frdw, bo.getString(deptField));
+			if (!deptResult.isFound()) {
+				errorMsg.put(deptField, deptResult.getErrorMessage());
+			}
+			return;
+		}
+		BPMDeptUtils.DeptLookupResult rootResult = BPMDeptUtils.findGroupRootResultByFrdw(query, frdw);
+		if (!rootResult.isFound()) {
+			errorMsg.put(frdwField, rootResult.getErrorMessage());
+			return;
+		}
+		if (UtilString.isEmpty(bo.get(deptField))) {
+			errorMsg.put(deptField, "核算部门在部门档案中不存在！");
+			return;
+		}
+		BPMDeptUtils.DeptLookupResult deptResult = BPMDeptUtils.findDeptResultByFrdw(query, frdw, bo.getString(deptField));
+		if (!deptResult.isFound()) {
+			errorMsg.put(deptField, deptResult.getErrorMessage());
 		}
 	}
 

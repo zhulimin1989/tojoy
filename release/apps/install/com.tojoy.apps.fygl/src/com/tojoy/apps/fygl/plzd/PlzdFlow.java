@@ -778,28 +778,13 @@ public abstract class PlzdFlow {
 		return (String) cache.get(key);
 	}
 
-	/** 代扣代缴核算部门（ZHB999） */
-	protected RowMap rmBxHsbm(String frdw) {
-		String key = "bxhsbm:" + frdw;
+	/** 所属集团根节点（代扣代缴、员工往来等归属集团统一核算的科目使用） */
+	protected RowMap groupRootByFrdw(String frdw) {
+		String key = "grouproot:" + frdw;
 		if (!cache.containsKey(key)) {
-			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findZhb999ResultByFrdw(gw, frdw);
+			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findGroupRootResultByFrdw(gw, frdw);
 			if (!result.isFound()) {
-				throw new BPMNError("fygl", "法人单位[" + frdw + "]未维护代扣代缴核算部门(ZHB999)："
-						+ result.getErrorMessage());
-			}
-			cache.put(key, result.getRow());
-		}
-		return (RowMap) cache.get(key);
-	}
-
-	/** 核算部门（按法人单位PK取ZHB999），人力成本核算制单使用 */
-	protected RowMap hsbmZh(String fkdwPk) {
-		String key = "hszh:" + fkdwPk;
-		if (!cache.containsKey(key)) {
-			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findZhb999ResultByFkdwPk(gw, fkdwPk);
-			if (!result.isFound()) {
-				throw new BPMNError("fygl", "法人单位(PK=" + fkdwPk + ")未维护核算部门(ZHB999)："
-						+ result.getErrorMessage());
+				throw new BPMNError("fygl", result.getErrorMessage());
 			}
 			cache.put(key, result.getRow());
 		}

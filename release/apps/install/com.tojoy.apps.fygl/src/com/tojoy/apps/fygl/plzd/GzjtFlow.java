@@ -112,6 +112,9 @@ public class GzjtFlow extends PlzdFlow {
 		main.set("SKYGZH", gys.getString("GYSACCTNO"));
 		main.set("FKDW", st.frdw);
 		main.set("FKDW_PK", fkdwPk(st.frdw));
+		RowMap groupRoot = groupRootByFrdw(st.frdw);
+		main.set("HSBM", groupRoot.getString("DEPARTMENTNAME"));
+		main.set("HSBM_PK", groupRoot.getString("ID"));
 		main.set("YFTYPE", "1");
 		main.set("FKSY", "工资");
 		main.set("BXJEHJ", checkAmountRange(st.bxjehj, "BXJEHJ"));

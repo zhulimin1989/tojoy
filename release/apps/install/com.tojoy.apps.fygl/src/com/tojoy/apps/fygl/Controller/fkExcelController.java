@@ -388,10 +388,11 @@ public class fkExcelController {
                 throw new BizException("付款单位存在多个默认银行账户，请先清理：" + fkdw);
             }
 
-            RowMap hsbm = BPMDeptUtils.findZhb999ByFkdwPk(fkdwPk);
-            if (hsbm == null || isBlank(hsbm.getString("ID")) || isBlank(hsbm.getString("DEPARTMENTNAME"))) {
-                throw new BizException("付款单位对应核算部门（综合部）在组织架构中不存在：" + fkdw);
+            BPMDeptUtils.DeptLookupResult groupRoot = BPMDeptUtils.findGroupRootResultByFrdw(fkdw);
+            if (!groupRoot.isFound()) {
+                throw new BizException(groupRoot.getErrorMessage());
             }
+            RowMap hsbm = groupRoot.getRow();
             HeadArchive ha = new HeadArchive();
             ha.fkdwPk = fkdwPk;
             ha.fkdwAcct = acctNos.iterator().next();
@@ -527,12 +528,11 @@ public class fkExcelController {
             if (map.containsKey(key)) {
                 continue;
             }
-            RowMap dept = BPMDeptUtils.findByNameLike(pr.hsbm, fkdwPk);
-            if (dept == null || isBlank(dept.getString("ID")) || isBlank(dept.getString("DEPARTMENTNAME"))) {
-                throw new BizException("第" + pr.rowNo + "条报销明细核算部门不存在或不属于付款单位："
-                        + pr.hsbm + "（付款单位：" + pr.fkdw + "）");
+            BPMDeptUtils.DeptLookupResult deptResult = BPMDeptUtils.findDeptResultByFrdw(pr.fkdw, pr.hsbm);
+            if (!deptResult.isFound()) {
+                throw new BizException("第" + pr.rowNo + "条报销明细核算部门校验失败：" + deptResult.getErrorMessage());
             }
-            map.put(key, dept);
+            map.put(key, deptResult.getRow());
         }
         return map;
     }

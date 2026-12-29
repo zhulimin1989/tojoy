@@ -408,8 +408,7 @@ public final class AddressUIDataFilter {
         }
     }
 
-    private static boolean isDeptUnderAllowedGroup(ORGAPI orgAPI, DepartmentModel dept,
-                                                   Set<String> allowedGroupIds) {
+    private static boolean isDeptUnderAllowedGroup(ORGAPI orgAPI, DepartmentModel dept, Set<String> allowedGroupIds) {
         if (dept == null || allowedGroupIds == null || allowedGroupIds.isEmpty()) {
             return false;
         }
@@ -461,8 +460,7 @@ public final class AddressUIDataFilter {
         return allowedGroupIds;
     }
 
-    private static void addAllowedGroupByDept(ORGAPI orgAPI, Set<String> allowedGroupIds,
-                                              String deptId, boolean requireDeptOpen) {
+    private static void addAllowedGroupByDept(ORGAPI orgAPI, Set<String> allowedGroupIds, String deptId, boolean requireDeptOpen) {
         String id = trimToNull(deptId);
         if (id == null) return;
         DepartmentModel dept = orgAPI.getDepartmentById(id);

@@ -142,10 +142,10 @@ public class SbcbFlow extends PlzdFlow {
 		BigDecimal qtgr = st.num("qtgr");
 		BigDecimal qtys = st.num("qtys");
 
-		boolean needZhb = ylgr.signum() > 0 || sygr.signum() > 0 || mtgr.signum() > 0 || qtgr.signum() > 0 || qtys.signum() > 0;
-		RowMap bxHsbm = needZhb ? rmBxHsbm(st.frdw) : null;
-		String hsbmName = bxHsbm == null ? null : bxHsbm.getString("DEPARTMENTNAME");
-		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("ID");
+		boolean needGroupRoot = ylgr.signum() > 0 || sygr.signum() > 0 || mtgr.signum() > 0 || qtgr.signum() > 0 || qtys.signum() > 0;
+		RowMap groupRoot = needGroupRoot ? groupRootByFrdw(st.frdw) : null;
+		String hsbmName = groupRoot == null ? null : groupRoot.getString("DEPARTMENTNAME");
+		String hsbmPk = groupRoot == null ? null : groupRoot.getString("ID");
 
 		if (ylgr.signum() > 0) {
 			pg.bxs.add(newBx("职工薪酬代扣代缴-个人养老保险", "SZ0410", DEFAULT_XMMC, DEFAULT_XMMC_PK, ylgr, hsbmName, hsbmPk));

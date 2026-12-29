@@ -156,10 +156,10 @@ public class GzcbFlow extends PlzdFlow {
 		BigDecimal sds = st.num("sds");
 		BigDecimal ygwl = st.num("ygwl");
 
-		boolean needZhb = db.signum() > 0 || yl.signum() > 0 || sy.signum() > 0 || qt.signum() > 0 || gjj.signum() > 0 || sds.signum() > 0 || ygwl.signum() != 0;
-		RowMap bxHsbm = needZhb ? rmBxHsbm(st.frdw) : null;
-		String hsbmName = bxHsbm == null ? null : bxHsbm.getString("DEPARTMENTNAME");
-		String hsbmPk = bxHsbm == null ? null : bxHsbm.getString("ID");
+		boolean needGroupRoot = db.signum() > 0 || yl.signum() > 0 || sy.signum() > 0 || qt.signum() > 0 || gjj.signum() > 0 || sds.signum() > 0 || ygwl.signum() != 0;
+		RowMap groupRoot = needGroupRoot ? groupRootByFrdw(st.frdw) : null;
+		String hsbmName = groupRoot == null ? null : groupRoot.getString("DEPARTMENTNAME");
+		String hsbmPk = groupRoot == null ? null : groupRoot.getString("ID");
 
 		// 代扣代缴（负数冲减报销金额）
 		if (db.signum() > 0) {
