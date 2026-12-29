@@ -483,8 +483,7 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 if("2363782556123595362".equals(pk_dept)){//如果是外部合作机构/知服科技就放在国际集团-知服科技下
                     pk_dept="ZFKJ";
                 }
-
-
+                
                 String Sql_2 = "SELECT USERID,CLOSED FROM ORGUSER WHERE USERID='" + orgUser.getAccountNo() + "'";
                 RowMap rmUserData = DBSql.getMap(Sql_2, new Object[]{});
                 if (rmUserData != null) {
@@ -600,8 +599,6 @@ public class MaintainAdministrativeStructureJob implements IJob {
                                                     false,true,1);
                                         }
                                     }
-
-
                                 }
                             }
                         }
