@@ -1,6 +1,7 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
 import com.actionsoft.bpms.bo.engine.BO;
+import com.awspaas.user.apps.tjapmgt.util.baseUtil;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListener;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListenerInterface;
@@ -31,7 +32,10 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
-        BigDecimal bdHtamt = new BigDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
+        if (boFkbx == null) {
+            return true;
+        }
+        BigDecimal bdHtamt = baseUtil.safeDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
         String strHtbh = boFkbx.getString("CONTRACT_NUMBER");
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
@@ -41,7 +45,7 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
             String strMgzfMsg = "";
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.contains(strMgzf)) {
+                if (strMgzf != null && strSy.contains(strMgzf)) {
                     strMgzfMsg = strMgzfMsg + strMgzf;
                     strMgzfMsg = strMgzfMsg + "、";
                 }
@@ -58,11 +62,11 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
             String strGzjfSql = "select EDSY_FLD3,EDSY_FLD4 from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
             RowMap rmGzjf = DBSql.getMap(strGzjfSql, new Object[]{});
             if (rmGzjf != null) {
-                BigDecimal bdSqed = new BigDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
-                BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
-                BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
+                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
+                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
+                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
                 BigDecimal bdKyed = bdFfed.subtract(bdZyed); // 可用额度
-                if (bdFfed.compareTo(bdKyed) > 0) {
+                if (bdSqed.compareTo(bdKyed) > 0) {
                     String strMsg = "工作经费申请额度为" + bdSqed + ",超出剩余可用额度" + bdKyed + ",请修改付款金额或工作经费字段后再提交！";
                     throw new BPMNError("dgApplyFormCompleteValidate02", strMsg);
                 }
@@ -91,7 +95,7 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                 System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:" + strJehj);
 
                 if (strJehj != null && !strJehj.isEmpty()) {
-                    BigDecimal bdFkmx = new BigDecimal(strJehj);
+                    BigDecimal bdFkmx = baseUtil.safeDecimal(strJehj);
                     if (bdHtamt.compareTo(bdFkmx) < 0) {
                         throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过合同总金额，请确认并修改后再提交！");
                     }

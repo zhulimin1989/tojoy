@@ -51,6 +51,8 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
     	      for (RowMap boData : dictRowMaps) {
     	    	  //预算和资金科目
     	          String YSZJKM = boData.getString("YSZJKM");
+
+    	          if (YSZJKM == null) { YSZJKM = ""; }
     	 
     	          //预算金额
     	          String YSJE = boData.getString("YSJE");
@@ -78,7 +80,7 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
 //    		        SDK.getBOAPI().update("BO_EU_ZJYWTB_SYT", boFkbxm);
 //    	 
     		        System.out.println("zxtbYSSaveAfterComplete3:"+"update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='到款'  where ID='"+ID+"'");
-    		        DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='到款'  where ID='"+ID+"'");
+    		        if (ID != null && !ID.isEmpty()) { DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='到款'  where ID='"+ID+"'"); }
     	      }
     	     }
             
@@ -90,6 +92,8 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
     	    	  for (RowMap boData : dictRowMaps) {
     	    		  //预算和资金科目
     	    		  String YSZJKM = boData.getString("YSZJKM");
+
+    	          if (YSZJKM == null) { YSZJKM = ""; }
     	    		  
     	    		  
     	    		     if(YSZJKM.endsWith("经营到款")){
@@ -116,7 +120,7 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
 //    	    		  boFkbxm.set("SM", SM); // 说明
 //    	    		  boFkbxm.set("SZLX", "付款"); // 说明
 //    	    		  SDK.getBOAPI().update("BO_EU_ZJYWTB_SYT", boFkbxm);
-    	  	  		  DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='付款'  where ID='"+ID+"'");
+    	  	  		  if (ID != null && !ID.isEmpty()) { DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='付款'  where ID='"+ID+"'"); }
     	  	  		  System.out.println("zxtbYSSaveAfterComplete4:"+"update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='到款'  where ID='"+ID+"'");
     	    	  }
     	      }
@@ -129,6 +133,8 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
     	    	  for (RowMap boData : dictRowMaps) {
     	    		  //预算和资金科目
     	    		  String YSZJKM = boData.getString("YSZJKM");
+
+    	          if (YSZJKM == null) { YSZJKM = ""; }
     	    		  
     	    		     if(YSZJKM.endsWith("经营到款")){
     	    	        	  YSZJKM="经营收入"; 
@@ -154,7 +160,7 @@ public class zxtbYSSaveAfterComplete extends ExecuteListener implements ExecuteL
 //    	    		  boFkbxm.set("SM", SM); // 说明
 //    	    		  boFkbxm.set("SZLX", "付款"); // 说明
 //    	    		  SDK.getBOAPI().update("BO_EU_ZJYWTB_SYT", boFkbxm);
-    	    		  DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='付款'  where ID='"+ID+"'");
+    	    		  if (ID != null && !ID.isEmpty()) { DBSql.update("update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='付款'  where ID='"+ID+"'"); }
     	    		  System.out.println("zxtbYSSaveAfterComplete4:"+"update BO_EU_ZJYWTB_SYT  set  OZBMC='"+YSZJKM+"', JEW='"+YSJE+"',SM='"+SM+"',SZLX='到款'  where ID='"+ID+"'");
     	    	  }
     	      }

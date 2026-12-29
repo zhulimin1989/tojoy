@@ -50,11 +50,7 @@ public class UpDYZXDataJob implements IJob {
 	public static String mounthP(){
 		  
 		Calendar cal = Calendar.getInstance();
-		int month = cal.get(Calendar.MONTH) ; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
-		//System.out.println(month);
-		if(month==0){
-			month=12;
-		}
+		int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH从0开始，需要加1
 		String  Lname="";
 		if(month==1){
 			Lname="ONEM";

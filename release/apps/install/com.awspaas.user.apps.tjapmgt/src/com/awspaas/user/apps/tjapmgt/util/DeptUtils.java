@@ -69,9 +69,9 @@ public final class DeptUtils {
             if (!isValidDeptId(currentDeptId) || !visitedDeptIds.add(currentDeptId)) {
                 break;
             }
-            if (trimToNull(current.getExt1()) == null) {
+            if (trimToNull(current.getNo()) == null) {
                 LogAPI.getLogger(DeptUtils.class).warn(
-                        "DeptUtils BPM 部门未配置 4A 部门编码(ORGDEPARTMENT.EXT1)，部门ID=" + currentDeptId
+                        "DeptUtils BPM 部门未配置 4A 部门编码(ORGDEPARTMENT.DEPARTMENTNO)，部门ID=" + currentDeptId
                                 + "，部门名称=" + trimToEmpty(current.getName()));
             }
             // 上一轮查到的 parent 直接作为本轮 current，每个部门只查一次 ORGAPI
@@ -125,7 +125,7 @@ public final class DeptUtils {
     }
 
     /**
-     * 获取当前部门的4A部门ID；当前部门不存在或 EXT1 为空时返回 ""，保证输出字段始终存在。
+     * 获取当前部门的4A部门ID；当前部门不存在或 4A 部门编码为空时返回 ""，保证输出字段始终存在。
      */
     public static String getCurrentFourADeptId(List<TJFourADeptVo> path) {
         TJFourADeptVo current = getCurrentDept(path);
@@ -191,9 +191,9 @@ public final class DeptUtils {
      */
     private static TJFourADeptVo toFourADeptVo(DepartmentModel current, DepartmentModel parent) {
         TJFourADeptVo vo = new TJFourADeptVo();
-        vo.setFourADeptId(trimToEmpty(current.getExt1()));
+        vo.setFourADeptId(trimToEmpty(current.getNo()));
         vo.setFourADeptName(trimToEmpty(current.getName()));
-        vo.setFourADeptPid(parent == null ? "" : trimToEmpty(parent.getExt1()));
+        vo.setFourADeptPid(parent == null ? "" : trimToEmpty(parent.getNo()));
         vo.setFourADeptPName(parent == null ? "" : trimToEmpty(parent.getName()));
         vo.setDeptExpenseAttribute("");
         return vo;

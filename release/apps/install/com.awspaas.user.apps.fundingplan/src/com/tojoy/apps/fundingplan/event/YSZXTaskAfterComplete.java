@@ -38,7 +38,7 @@ public class YSZXTaskAfterComplete extends ExecuteListener implements ExecuteLis
         String    SSJTT =DBSql.getString("select  SSJTT  from  BO_EU_YS_YWXTB_M  where  bindid ='"+bid+"'");
         String    SSYF =DBSql.getString("select  SSYF  from  BO_EU_YS_YWXTB_M  where  bindid ='"+bid+"'");
         bindId=DBSql.getString("select  bindid   from  BO_EU_YS_JTTB_M  where  SSYF ='"+SSYF+"'   and SSJT='"+SSJTT+"'");
-        String  bind="(select  bindid  from   BO_EU_YS_YWXTB_M  where  SSYF ='"+SSYF+"'   and SSJTT='"+SSJTT+"' ORDER BY CREATEDATE DESC)";
+        String  bind="(select  bindid  from   BO_EU_YS_YWXTB_M  where  SSYF ='"+SSYF+"'   and SSJTT='"+SSJTT+"')";
         
         
  	   DBSql.update("update BO_EU_YS_JTTB_Z tgt   set ONE=(select NVL(sum(ONE), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in "+bind+" and BM<>'0')  where bindid='"+bindId+"' and BM<>'0' ");
@@ -56,7 +56,7 @@ public class YSZXTaskAfterComplete extends ExecuteListener implements ExecuteLis
 	   DBSql.update("update BO_EU_YS_JTTB_Z tgt   set TWELVE=(select NVL(sum(TWELVE), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in "+bind+" and BM<>'0')  where bindid='"+bindId+"'  and BM<>'0'");
 	   
 	   
-	   DBSql.update("update BO_EU_YS_JTTB_Z set  HJ=ONE+TWO+THREE+FOUR+FIVE+SIX+SEVEN+EIGHT+NINE+TEN+ELEVEN+TWELVE  where  BINDID='"+bindId+"'");
+	   DBSql.update("update BO_EU_YS_JTTB_Z set  HJ=NVL(ONE,0)+NVL(TWO,0)+NVL(THREE,0)+NVL(FOUR,0)+NVL(FIVE,0)+NVL(SIX,0)+NVL(SEVEN,0)+NVL(EIGHT,0)+NVL(NINE,0)+NVL(TEN,0)+NVL(ELEVEN,0)+NVL(TWELVE,0)  where  BINDID='"+bindId+"'");
         
     }
     

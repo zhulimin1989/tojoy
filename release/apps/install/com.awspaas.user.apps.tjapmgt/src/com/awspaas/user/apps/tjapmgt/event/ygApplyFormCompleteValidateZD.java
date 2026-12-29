@@ -1,6 +1,7 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
 import java.math.BigDecimal;
+import com.awspaas.user.apps.tjapmgt.util.baseUtil;
 import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -29,6 +30,9 @@ public class ygApplyFormCompleteValidateZD extends InterruptListener implements 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         String strNodeId = ctx.getTaskInstance().getActivityDefId();
         BO boFkbx = ctx.getBO("BO_EU_APMGT_YGM");
+        if (boFkbx == null) {
+            return true;
+        }
 
         //经办人部门全路径
         String OPERATOR_DEPARTMENT = boFkbx.getString("OPERATOR_DEPARTMENT");
@@ -37,14 +41,14 @@ public class ygApplyFormCompleteValidateZD extends InterruptListener implements 
 
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
 
-        if (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团")) {
+        if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团"))) {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
         } else {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
         }
 
         String sate = DBSql.getString(sqljy);
-        if (sate.equals("0")) {
+        if ("0".equals(sate)) {
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
 
@@ -55,7 +59,7 @@ public class ygApplyFormCompleteValidateZD extends InterruptListener implements 
             StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.contains(strMgzf)) {
+                if (strMgzf != null && strSy.contains(strMgzf)) {
                     strMgzfMsg.append(strMgzf);
                     strMgzfMsg.append("、");
                 }
@@ -72,11 +76,11 @@ public class ygApplyFormCompleteValidateZD extends InterruptListener implements 
             String strGzjfSql = "select EDSY_FLD3,EDSY_FLD4 from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
             rmGzjf = DBSql.getMap(strGzjfSql);
             if (rmGzjf != null) {
-                BigDecimal bdSqed = new BigDecimal(boFkbx.getString("TOTAL_PAYMENT"));
-                BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3"));
-                BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4"));
+                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT"));
+                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3"));
+                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4"));
                 BigDecimal bdKyed = bdFfed.subtract(bdZyed);
-                if (bdFfed.compareTo(bdKyed) > 0) {
+                if (bdSqed.compareTo(bdKyed) > 0) {
                     String strMsg = "工作经费申请额度为" + bdSqed + ",超出剩余可用额度" + bdKyed + ",请修改付款金额或工作经费字段后再提交！";
                     throw new BPMNError("ygApplyFormCompleteValidate02", strMsg);
                 }

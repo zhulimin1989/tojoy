@@ -3,21 +3,27 @@ package com.awspaas.user.apps.idmsso.plugin;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ProcessPubicListener;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.TaskInstance;
-import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilDate;
-import com.actionsoft.exception.BPMNError;
-import com.actionsoft.sdk.local.SDK;
-import com.alibaba.fastjson.JSONObject;
+import com.actionsoft.sdk.local.api.LogAPI;
+import com.actionsoft.sdk.local.api.Logger;
 import com.awspaas.user.apps.idmsso.util.idmssoConst;
 import com.awspaas.user.apps.idmsso.util.idmssoUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.apache.commons.lang.StringUtils;
 
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
 public class cwztProcessJk extends ProcessPubicListener {
+
+    private static final Logger LOGGER = LogAPI.getLogger(cwztProcessJk.class);
+    private static final int WORKER_COUNT = 4;
+    private static final int QUEUE_CAPACITY_PER_WORKER = 500;
+    private static final int MAX_ATTEMPTS = 3;
+    private static final long RETRY_BASE_DELAY_MS = 1000L;
+    private static final ExecutorService[] WORKERS = createWorkers();
+
     public String getDescription() {
         return "监控财务中台系统的流程完成与OA系统的待办已办数据集成";
     }
@@ -32,296 +38,204 @@ public class cwztProcessJk extends ProcessPubicListener {
 
     @Override
     public void call(String eventName, TaskInstance taskInstance, ProcessExecutionContext processExecutionContext) {
-        System.out.println("待办集成eventName------>" + eventName);
         // PROCESS_CREATE / PROCESS_UPDATE / PROCESS_DELETE 等事件没有任务实例
         if (taskInstance == null) {
             return;
         }
-        System.out.println("待办集成标题taskInstance.getTitle()------>" + taskInstance.getTitle());
-        if ("TASK_DELEGATE".equals(eventName)) {//转办 eventName - 事件名称，见PublicEventConst常量
+        try {
             String strScopeId = taskInstance.getScopeId();
-            if (!idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
-
-                //第一部分：将原办理人的待办置为已办
-                String strBindid = taskInstance.getProcessInstId();
-                String strTaskid = taskInstance.getId();
-                String strTarget = taskInstance.getTarget();
-                String strOwner = taskInstance.getOwner();
-
-//                String strChkSql = " SELECT COUNT(ID) AS CHKCNT FROM WFC_TASK WHERE ID='" + strTaskid + "'";
-//                int iChkCnt = DBSql.getInt(strChkSql, "CHKCNT");
-//                System.out.println("待办集成iChkCnt------>" + iChkCnt);
-                if (!"admin".equals(strTarget)) {
-                    JSONObject joTaskData = new JSONObject();
-                    String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                    String strMkNm = DBSql.getString(strMkSql);
-                    if (StringUtils.isEmpty(strMkNm)) {
-                        strMkNm = "其他业务";
-                    }
-                    joTaskData.put("appName", "财务中台"); // 待办来源
-                    joTaskData.put("modelName", strMkNm); // 模块名
-                    joTaskData.put("modelId", strTaskid); // 待办唯一标识
-                    joTaskData.put("optType", "1"); // 操作类型(1:表示设待办为已办操作、2:表示设置目标待办所属人为已办操作)
-                    try {
-                        String strRtnData = idmssoUtil.setTodoDoneForOA(joTaskData.toString());
-                        if (!"2".equals(strRtnData)) {
-                            throw new BPMNError("cwztProcessJk04", "OA设为已办接口调用失败！");
-
-                        }
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-
-                //第二部分：给新办理人创建一份新的待办
-
-                if (!"admin".equals(strTarget)) {
-//                    String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&oauthName=idm";
-                    String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                    // 移动端用链接拼接开始
-//                    String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&userno=" + strTarget + "&oauthName=loa";
-                    String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                    // 移动端用链接拼接结束
-                    Map<String, String> mpTaskData = new HashMap<>();
-                    String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                    String strMkNm = DBSql.getString(strMkSql);
-                    if (StringUtils.isEmpty(strMkNm)) {
-                        strMkNm = "其他业务";
-                    }
-                    mpTaskData.put("appName", "财务中台"); // 待办来源
-                    mpTaskData.put("modelName", strMkNm); // 模块名
-                    mpTaskData.put("modelId", strTaskid); // 待办唯一标识
-                    mpTaskData.put("subject", taskInstance.getTitle()); // 标题
-                    mpTaskData.put("link", strPcToDoUrl); // link
-                    mpTaskData.put("mobileLink", strYdToDoUrl); // 移动端链接
-                    mpTaskData.put("padLink", strPcToDoUrl); // pad 端链接
-                    System.out.println("待办类型taskInstance.getState()------>" + taskInstance.getState());
-                    if(taskInstance.getState()==9 || taskInstance.getState()==2){
-                        mpTaskData.put("type", "2"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                    }else {
-                        mpTaskData.put("type", "1"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                    }
-                    // 待办所属对象
-                    JSONObject joTarget = new JSONObject();
-                    joTarget.put("LoginName", strTarget);
-                    mpTaskData.put("targets", joTarget.toString());
-                    // 待办的创建者
-                    JSONObject joCreator = new JSONObject();
-                    joCreator.put("LoginName", processExecutionContext.getProcessInstance().getCreateUser());
-                    mpTaskData.put("docCreator", joCreator.toString());
-                    // 扩展参数
-                    JSONObject joOthers = new JSONObject();
-                    joOthers.put("approver", strOwner);
-                    mpTaskData.put("others", joOthers.toString());
-                    mpTaskData.put("createTime", UtilDate.datetimeFormat24(taskInstance.getBeginTime())); // 创建时间
-                    try {
-                        JSONObject joTaskData = JSONObject.parseObject(new ObjectMapper().writeValueAsString(mpTaskData));
-                        String strRtnData = idmssoUtil.sendTodoForOA(joTaskData.toJSONString());
-                        if (!"2".equals(strRtnData)) {
-                            throw new BPMNError("cwztProcessJk02", "OA发送待办接口调用失败！");
-                        }
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
+            if (idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
+                return;
             }
-            System.out.println("OA发送待办接口成功------>" + taskInstance.getTitle());
-        } else if ("TASK_CREATE".equals(eventName)) {
-            String strScopeId = taskInstance.getScopeId();
-            if (!idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
-                String strBindid = taskInstance.getProcessInstId();
-                String strTaskid = taskInstance.getId();
-                String strTarget = taskInstance.getTarget();
-                String strOwner = taskInstance.getOwner();
-                System.out.println("111111OA发送待办接口成功------>" + taskInstance.getTitle());
-                if (!"admin".equals(strTarget)) {
-//                    String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&oauthName=idm";
-                    String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                    // 移动端用链接拼接开始
-//                    String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&userno=" + strTarget + "&oauthName=loa";
-                    String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                    // 移动端用链接拼接结束
-                    Map<String, String> mpTaskData = new HashMap<>();
-                    String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                    String strMkNm = DBSql.getString(strMkSql);
-                    if (StringUtils.isEmpty(strMkNm)) {
-                        strMkNm = "其他业务";
-                    }
-                    System.out.println("22222OA发送待办接口成功------>" + taskInstance.getTitle());
-                    mpTaskData.put("appName", "财务中台"); // 待办来源
-                    mpTaskData.put("modelName", strMkNm); // 模块名
-                    mpTaskData.put("modelId", strTaskid); // 待办唯一标识
-                    mpTaskData.put("subject", taskInstance.getTitle()); // 标题
-                    mpTaskData.put("link", strPcToDoUrl); // link
-                    mpTaskData.put("mobileLink", strYdToDoUrl); // 移动端链接
-                    mpTaskData.put("padLink", strPcToDoUrl); // pad 端链接
-                    System.out.println("待办类型taskInstance.getState()------>" + taskInstance.getState());
-                    if(taskInstance.getState()==9 || taskInstance.getState()==2){
-                        mpTaskData.put("type", "2"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                    }else{
-                        mpTaskData.put("type", "1"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                    }
-                    System.out.println("3333OA发送待办接口成功------>" + taskInstance.getTitle());
-                    // 待办所属对象
-                    JSONObject joTarget = new JSONObject();
-                    joTarget.put("LoginName", strTarget);
-                    mpTaskData.put("targets", joTarget.toString());
-                    System.out.println("444OA发送待办接口成功------>" + taskInstance.getTitle());
-                    // 待办的创建者
-                    JSONObject joCreator = new JSONObject();
-                    joCreator.put("LoginName", processExecutionContext.getProcessInstance().getCreateUser());
-                    mpTaskData.put("docCreator", joCreator.toString());
-                    System.out.println("555OA发送待办接口成功------>" + taskInstance.getTitle());
-                    // 扩展参数
-                    JSONObject joOthers = new JSONObject();
-                    joOthers.put("approver", strOwner);
-                    mpTaskData.put("others", joOthers.toString());
-                    mpTaskData.put("createTime", UtilDate.datetimeFormat24(taskInstance.getBeginTime())); // 创建时间
-                    System.out.println("666OA发送待办接口成功------>" + taskInstance.getTitle());
-                    try {
-                        JSONObject joTaskData = JSONObject.parseObject(new ObjectMapper().writeValueAsString(mpTaskData));
-                        System.out.println("777OA发送待办接口成功------>" + taskInstance.getTitle());
-                        String strRtnData = idmssoUtil.sendTodoForOA(joTaskData.toJSONString());
-                        if (!"2".equals(strRtnData)) {
-                            throw new BPMNError("cwztProcessJk02", "OA发送待办接口调用失败！");
-                        }
-                        System.out.println("888OA发送待办接口成功------>" + JSONObject.toJSONString(mpTaskData));
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
+            if ("TASK_DELEGATE".equals(eventName)) {
+                handleDelegate(taskInstance, processExecutionContext);
+            } else if ("TASK_CREATE".equals(eventName)) {
+                handleCreate(taskInstance, processExecutionContext);
+            } else if ("TASK_DELETE".equals(eventName)) {
+                handleTodoDone(taskInstance);
+            } else if ("TASK_COMPLETE".equals(eventName)) {
+                handleTodoDone(taskInstance);
             }
-        } else if ("TASK_DELETE".equals(eventName) ) {
-            String strScopeId = taskInstance.getScopeId();
-            if (!idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
-                String strTaskid = taskInstance.getId();
-                String strTarget = taskInstance.getTarget();
-                if (!"admin".equals(strTarget)) {
-                    JSONObject joTaskData = new JSONObject();
-                    String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                    String strMkNm = DBSql.getString(strMkSql);
-                    if (StringUtils.isEmpty(strMkNm)) {
-                        strMkNm = "其他业务";
-                    }
-                    joTaskData.put("appName", "财务中台"); // 待办来源
-                    joTaskData.put("modelName", strMkNm); // 模块名
-                    joTaskData.put("modelId", strTaskid); // 待办唯一标识
-                    joTaskData.put("optType", "1"); // 操作类型(1:表示设待办为已办操作、2:表示设置目标待办所属人为已办操作)
-                    System.out.println("TASK_DELETE11111------>" + joTaskData.toJSONString());
-                    try {
-                        String strRtnData = idmssoUtil.setTodoDoneForOA(joTaskData.toString());
-                        System.out.println("TASK_DELETE22222------>" + strRtnData);
-                        if (!"2".equals(strRtnData)) {
-                            throw new BPMNError("cwztProcessJk03", "OA设为已办接口调用失败！");
-                        }
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
+            // 原 TASK_READ 分支仅针对硬编码流程实例ID做重发，属于临时补丁；已移除，避免硬编码特定流程实例。
+        } catch (Exception e) {
+            String taskId = "";
+            try {
+                taskId = taskInstance.getId();
+            } catch (Exception ignore) {
             }
-        } else if ("TASK_COMPLETE".equals(eventName)) {
-            String strScopeId = taskInstance.getScopeId();
-            if (!idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
-                String strTaskid = taskInstance.getId();
-                String strTarget = taskInstance.getTarget();
-//                String strChkSql = " SELECT COUNT(ID) AS CHKCNT FROM WFC_TASK WHERE ID='" + strTaskid + "'";
-//                int iChkCnt = DBSql.getInt(strChkSql, "CHKCNT");
-//                System.out.println("待办集成iChkCnt------>" + iChkCnt);
-                if (!"admin".equals(strTarget)) {
-                    JSONObject joTaskData = new JSONObject();
-                    String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                    String strMkNm = DBSql.getString(strMkSql);
-                    if (StringUtils.isEmpty(strMkNm)) {
-                        strMkNm = "其他业务";
-                    }
-                    joTaskData.put("appName", "财务中台"); // 待办来源
-                    joTaskData.put("modelName", strMkNm); // 模块名
-                    joTaskData.put("modelId", strTaskid); // 待办唯一标识
-                    joTaskData.put("optType", "1"); // 操作类型(1:表示设待办为已办操作、2:表示设置目标待办所属人为已办操作)
-                    System.out.println("TASK_COMPLETE11111------>" + joTaskData.toJSONString());
-                    try {
-                        String strRtnData = idmssoUtil.setTodoDoneForOA(joTaskData.toString());
-                        System.out.println("TASK_COMPLETE11111------>" + strRtnData);
-                        if (!"2".equals(strRtnData)) {
-                            throw new BPMNError("cwztProcessJk04", "OA设为已办接口调用失败！");
+            // 事件监听器不能因外部OA系统异常而阻断/回滚工作流事件
+            LOGGER.error("OA待办集成事件处理异常 eventName=" + eventName + ", taskId=" + taskId, e);
+        }
+    }
 
-                        }
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
+    private void handleCreate(TaskInstance taskInstance, ProcessExecutionContext processExecutionContext) {
+        final String taskId = taskInstance.getId();
+        String strTarget = taskInstance.getTarget();
+        if ("admin".equals(strTarget)) {
+            return;
+        }
+        if (idmssoUtil.isBlank(strTarget)) {
+            LOGGER.warn("TASK_CREATE 待办目标人为空，跳过OA待办同步 taskId=" + taskId);
+            return;
+        }
+        String modelName = idmssoUtil.resolveModelName(taskInstance.getProcessDefId());
+        final String payload = idmssoUtil.buildSendTodoPayload(
+                taskId,
+                taskInstance.getProcessInstId(),
+                strTarget,
+                taskInstance.getTitle(),
+                modelName,
+                taskInstance.getOwner(),
+                resolveCreateUser(processExecutionContext),
+                idmssoUtil.formatCreateTime(taskInstance.getBeginTime()),
+                idmssoUtil.isNoticeTaskState(taskInstance.getState()));
+        submitForTask(taskId, new Runnable() {
+            @Override
+            public void run() {
+                sendTodoWithRetry(payload, taskId);
             }
-        }else if ("TASK_READ".equals(eventName)) {
-            String strScopeId = taskInstance.getScopeId();
-            if (!idmssoConst.BPM_TASK_SCOPEID.equals(strScopeId)) {
-                String strBindid = taskInstance.getProcessInstId();
-                if("4963e8ef-4c34-4747-97f7-f3b6d4cf0d92".equals(strBindid) || "08204450-4309-4aec-995e-a7f34cf12b49".equals(strBindid) || "b4c9c67a-027d-46be-9e18-c0f31045f443".equals(strBindid) || "f16123b1-c82d-42ab-806f-31bbf733c2cc".equals(strBindid)){
-                    String strTaskid = taskInstance.getId();
-                    String strTarget = taskInstance.getTarget();
-                    String strOwner = taskInstance.getOwner();
-                    if (!"admin".equals(strTarget)) {
-//                    String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&oauthName=idm";
-                        String strPcToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                                + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                        // 移动端用链接拼接开始
-//                    String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-//                            + strBindid + "&taskInstId=" + strTaskid + "&openState=1&userno=" + strTarget + "&oauthName=loa";
-                        String strYdToDoUrl = idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN&processInstId="
-                                + strBindid + "&taskInstId=" + strTaskid + "&openState=1";
-                        // 移动端用链接拼接结束
-                        Map<String, String> mpTaskData = new HashMap<>();
-                        String strMkSql = "SELECT MODELNAME FROM BO_EU_CWZT_MODELDIC WHERE CWZT_LCID='" + taskInstance.getProcessDefId() + "'";
-                        String strMkNm = DBSql.getString(strMkSql);
-                        if (StringUtils.isEmpty(strMkNm)) {
-                            strMkNm = "其他业务";
-                        }
-                        mpTaskData.put("appName", "财务中台"); // 待办来源
-                        mpTaskData.put("modelName", strMkNm); // 模块名
-                        mpTaskData.put("modelId", strTaskid); // 待办唯一标识
-                        mpTaskData.put("subject", taskInstance.getTitle()); // 标题
-                        mpTaskData.put("link", strPcToDoUrl); // link
-                        mpTaskData.put("mobileLink", strYdToDoUrl); // 移动端链接
-                        mpTaskData.put("padLink", strPcToDoUrl); // pad 端链接
-                        if(taskInstance.getState()==9 || taskInstance.getState()==2) {
-                            mpTaskData.put("type", "2"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                        }else{
-                            mpTaskData.put("type", "1"); // 待办类型(1:表示审批类待办、2:表示为通知类待办)
-                        }
-                        // 待办所属对象
-                        JSONObject joTarget = new JSONObject();
-                        joTarget.put("LoginName", strTarget);
-                        mpTaskData.put("targets", joTarget.toString());
-                        // 待办的创建者
-                        JSONObject joCreator = new JSONObject();
-                        joCreator.put("LoginName", processExecutionContext.getProcessInstance().getCreateUser());
-                        mpTaskData.put("docCreator", joCreator.toString());
-                        // 扩展参数
-                        JSONObject joOthers = new JSONObject();
-                        joOthers.put("approver", strOwner);
-                        mpTaskData.put("others", joOthers.toString());
-                        mpTaskData.put("createTime", UtilDate.datetimeFormat24(taskInstance.getBeginTime())); // 创建时间
-                        try {
-                            JSONObject joTaskData = JSONObject.parseObject(new ObjectMapper().writeValueAsString(mpTaskData));
-                            String strRtnData = idmssoUtil.sendTodoForOA(joTaskData.toJSONString());
-                            if (!"2".equals(strRtnData)) {
-                                throw new BPMNError("cwztProcessJk02", "OA发送待办接口调用失败！");
-                            }
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
-                        }
-                    }
-                }
+        });
+    }
 
+    private void handleDelegate(TaskInstance taskInstance, ProcessExecutionContext processExecutionContext) {
+        final String taskId = taskInstance.getId();
+        String strTarget = taskInstance.getTarget();
+        if ("admin".equals(strTarget)) {
+            return;
+        }
+        if (idmssoUtil.isBlank(strTarget)) {
+            LOGGER.warn("TASK_DELEGATE 待办目标人为空，跳过OA待办同步 taskId=" + taskId);
+            return;
+        }
+        String modelName = idmssoUtil.resolveModelName(taskInstance.getProcessDefId());
+        final String donePayload = idmssoUtil.buildSetTodoDonePayload(taskId, modelName);
+        final String todoPayload = idmssoUtil.buildSendTodoPayload(
+                taskId,
+                taskInstance.getProcessInstId(),
+                strTarget,
+                taskInstance.getTitle(),
+                modelName,
+                taskInstance.getOwner(),
+                resolveCreateUser(processExecutionContext),
+                idmssoUtil.formatCreateTime(taskInstance.getBeginTime()),
+                idmssoUtil.isNoticeTaskState(taskInstance.getState()));
+        // 同一 taskId 的两次调用固定路由到同一单线程 worker，保证“先置已办、后建待办”的顺序
+        submitForTask(taskId, new Runnable() {
+            @Override
+            public void run() {
+                if (!setTodoDoneWithRetry(donePayload, taskId)) {
+                    // 第一步失败时不创建新待办，失败安全，避免新旧待办并存产生重复待办
+                    LOGGER.error("TASK_DELEGATE 原办理人待办置为已办失败，跳过为新办理人创建待办 taskId=" + taskId);
+                    return;
+                }
+                sendTodoWithRetry(todoPayload, taskId);
+            }
+        });
+    }
+
+    private void handleTodoDone(TaskInstance taskInstance) {
+        final String taskId = taskInstance.getId();
+        String strTarget = taskInstance.getTarget();
+        if ("admin".equals(strTarget)) {
+            return;
+        }
+        if (idmssoUtil.isBlank(strTarget)) {
+            LOGGER.warn("待办置为已办目标人为空，跳过OA同步 taskId=" + taskId);
+            return;
+        }
+        String modelName = idmssoUtil.resolveModelName(taskInstance.getProcessDefId());
+        final String payload = idmssoUtil.buildSetTodoDonePayload(taskId, modelName);
+        submitForTask(taskId, new Runnable() {
+            @Override
+            public void run() {
+                setTodoDoneWithRetry(payload, taskId);
+            }
+        });
+    }
+
+    private static String resolveCreateUser(ProcessExecutionContext processExecutionContext) {
+        if (processExecutionContext == null || processExecutionContext.getProcessInstance() == null) {
+            return "";
+        }
+        return processExecutionContext.getProcessInstance().getCreateUser();
+    }
+
+    private static void submitForTask(String taskId, Runnable action) {
+        int index = taskId == null ? 0 : (taskId.hashCode() & 0x7fffffff) % WORKER_COUNT;
+        try {
+            WORKERS[index].execute(action);
+        } catch (RejectedExecutionException e) {
+            LOGGER.error("OA待办同步队列已满，丢弃本次同步 taskId=" + taskId, e);
+        }
+    }
+
+    private static boolean sendTodoWithRetry(String payload, String taskId) {
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+            try {
+                String result = idmssoUtil.sendTodoForOA(payload);
+                if ("2".equals(result)) {
+                    return true;
+                }
+                LOGGER.warn("OA发送待办返回失败 taskId=" + taskId + ", returnState=" + result + ", attempt=" + attempt);
+            } catch (Exception e) {
+                LOGGER.warn("OA发送待办调用异常 taskId=" + taskId + ", attempt=" + attempt + ": " + e.getMessage(), e);
+            }
+            if (attempt < MAX_ATTEMPTS) {
+                sleepQuietly(RETRY_BASE_DELAY_MS * attempt);
             }
         }
+        LOGGER.error("OA发送待办最终失败，已重试" + MAX_ATTEMPTS + "次 taskId=" + taskId);
+        return false;
+    }
+
+    private static boolean setTodoDoneWithRetry(String payload, String taskId) {
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+            try {
+                String result = idmssoUtil.setTodoDoneForOA(payload);
+                // 2=成功；0=未操作（待办已不存在/已处理，重复调用幂等视为成功）；1=失败需重试
+                if ("2".equals(result) || "0".equals(result)) {
+                    return true;
+                }
+                LOGGER.warn("OA设为已办返回失败 taskId=" + taskId + ", returnState=" + result + ", attempt=" + attempt);
+            } catch (Exception e) {
+                LOGGER.warn("OA设为已办调用异常 taskId=" + taskId + ", attempt=" + attempt + ": " + e.getMessage(), e);
+            }
+            if (attempt < MAX_ATTEMPTS) {
+                sleepQuietly(RETRY_BASE_DELAY_MS * attempt);
+            }
+        }
+        LOGGER.error("OA设为已办最终失败，已重试" + MAX_ATTEMPTS + "次 taskId=" + taskId);
+        return false;
+    }
+
+    private static void sleepQuietly(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static ExecutorService[] createWorkers() {
+        ExecutorService[] workers = new ExecutorService[WORKER_COUNT];
+        for (int i = 0; i < WORKER_COUNT; i++) {
+            final int workerIndex = i;
+            workers[i] = new ThreadPoolExecutor(
+                    1,
+                    1,
+                    0L,
+                    TimeUnit.MILLISECONDS,
+                    new ArrayBlockingQueue<Runnable>(QUEUE_CAPACITY_PER_WORKER),
+                    new ThreadFactory() {
+                        @Override
+                        public Thread newThread(Runnable r) {
+                            Thread thread = new Thread(r, "cwztProcessJk-oa-sync-" + workerIndex);
+                            thread.setDaemon(true);
+                            return thread;
+                        }
+                    },
+                    new ThreadPoolExecutor.AbortPolicy());
+        }
+        return workers;
     }
 }

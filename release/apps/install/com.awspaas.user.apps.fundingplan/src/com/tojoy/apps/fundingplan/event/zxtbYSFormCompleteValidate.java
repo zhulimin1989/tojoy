@@ -42,7 +42,7 @@ public class zxtbYSFormCompleteValidate extends InterruptListener implements Int
 			String  state=DBSql.getString(sql);
 			
 			System.out.println("com.awspaas.user.apps.fundingplan.zxtbhz_sql:"+sql);
-			if(!state.equals("0")){
+			if(!"0".equals(state)){
 				throw new BPMNError("该业务线的年度预算已经提报，请不要重复提报！");
 			}
 //			   String  oldSum=DBSql.getString("select COUNT(*) from BO_EU_TBMBMX  where bindid = (select bindid  from  BO_EU_TBFJMB where JTTBMB='0' ) ");
@@ -50,7 +50,7 @@ public class zxtbYSFormCompleteValidate extends InterruptListener implements Int
 //               if(!oldSum.equals(newSum)){
 //            	   throw new BPMNError("模版指标被修改，请检查模版是否新增误删，还原模版再提报！"); 
 //               } 
-               DBSql.update("update  BO_EU_YWXTB_MYT   set SSJT='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e'     where   TBZX='战略合作中心'  and   SSJT='3fae933b-adcf-4c07-b810-666e79bc937b' ");
+               DBSql.update("update  BO_EU_YWXTB_MYT   set SSJT='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e'     where   TBZX='战略合作中心'  and   SSJT='3fae933b-adcf-4c07-b810-666e79bc937b'  and  bindid='"+bindId+"' ");
         return true;
     }
     

@@ -10,6 +10,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
+import com.tojoy.apps.fundingplan.util.baseUtil;
 
 public class TJNDYSSaveAfter extends ExecuteListener implements ExecuteListenerInterface {
     @Override
@@ -114,9 +115,9 @@ public class TJNDYSSaveAfter extends ExecuteListener implements ExecuteListenerI
     	 		for (RowMap rowMaps : dataLists) {
     	 			 try {
     	 				 //累月实际执行
-    	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+    	 			BigDecimal LYSJZX=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("LYSJZX")));
     	 			     //年度预算
-    	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+    	 			BigDecimal NDYSHJ=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("NDYSHJ")));
     	 			    //年度预算达成率
     	 			BigDecimal NDYSDC=new BigDecimal("0");
     	 			String ID=rowMaps.getString("ID");  

@@ -47,6 +47,8 @@ public class LsDataCxService {
 		List<String> djbhs = new ArrayList<String>();
 		List<BO> jkDatas = new ArrayList<BO>();
 		List<BO> lsCxData = new ArrayList<BO>();
+		JSONArray jsaJkbh = new JSONArray();
+		JSONArray jsaCxmx = new JSONArray();
 		BO boFkbxm = new BO();
 		BigDecimal total = BigDecimal.ZERO;
 		for (int i = 0; i < jsaData.size(); i++) {
@@ -79,6 +81,11 @@ public class LsDataCxService {
 			jkDatas.add(boJkData);
 			boBx.set("BXMXJE", wcye);
 			lsCxData.add(boBx);
+			jsaJkbh.add(strDjbh);
+			JSONObject joCxmx = new JSONObject();
+			joCxmx.put("jkbh", strDjbh);
+			joCxmx.put("cxje", wcye);
+			jsaCxmx.add(joCxmx);
 			total = total.add(wcye);
 			if (i == 0) {
 				boFkbxm.set("FKDW", boJkData.getString("FKDW"));
@@ -91,9 +98,9 @@ public class LsDataCxService {
 		total = AmountUtils.checkAmountRange(total, "历史借款冲销合计");
 
 		Object handle = gw.startProcess(CX_DEF_ID, uid, null, userName + "发起的历史借款冲销审批");
-		for (String strDjbh : djbhs) {
-			gw.setProcessVariable(handle, "lsdjbh", strDjbh);
-		}
+		// 保存全部历史借款编号及逐笔冲销金额，避免循环覆盖变量只剩最后一笔
+		gw.setProcessVariable(handle, "lsdjbh", jsaJkbh.toString());
+		gw.setProcessVariable(handle, "lscxmx", jsaCxmx.toString());
 		boFkbxm.set("JBR", uid);
 		String deptId = OrgUserUtils.findDeptId(gw, uid);
 		if (!ValueUtils.blank(deptId)) {

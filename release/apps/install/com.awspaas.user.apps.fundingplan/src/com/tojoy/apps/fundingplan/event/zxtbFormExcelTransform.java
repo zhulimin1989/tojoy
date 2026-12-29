@@ -45,7 +45,7 @@ public class zxtbFormExcelTransform  extends ExcelTransformListener {
 	        if (ListenerConst.FORM_EXCEL_TIMESTATE_IMPORT_AFTER.equals(timeState)) {
 	            // ...
 	        	
-	        	System.out.println("导入前事件。。。。。。。。。。。。。。。。。。。。。。。。。。"+ DBSql.update("update BO_EU_YWXTB_Z set  ONEM='0',TWOM='0',THREEM='0',FOURM='0',FIVEM='0',SIXM='0',SEVENM='0',EIGHTM='0',NINEM='0',TENM='0',ELEVENM='0',TWELVEM='0' where  BINDID='"+bindId+"'  "));
+	        	System.out.println("导入后事件：清零月份字段");
 	        	 DBSql.update("update BO_EU_YWXTB_Z set  ONEM='0',TWOM='0',THREEM='0',FOURM='0',FIVEM='0',SIXM='0',SEVENM='0',EIGHTM='0',NINEM='0',TENM='0',ELEVENM='0',TWELVEM='0' where  BINDID='"+bindId+"'  ");
 	        }
 	     

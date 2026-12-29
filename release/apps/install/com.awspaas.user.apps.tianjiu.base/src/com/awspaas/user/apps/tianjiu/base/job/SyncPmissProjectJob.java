@@ -22,17 +22,29 @@ import org.quartz.JobExecutionException;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 public class SyncPmissProjectJob implements IJob {
 	static SimpleDateFormat df3 = new SimpleDateFormat("yyyy-MM-dd 02:20:00");
+	private static final int MAX_PAGES = 500;
+	private static final int MAX_RECORDS = 100000;
+	private static final OkHttpClient HTTP_CLIENT = new OkHttpClient.Builder()
+			.connectTimeout(30, TimeUnit.SECONDS)
+			.writeTimeout(60, TimeUnit.SECONDS)
+			.readTimeout(120, TimeUnit.SECONDS)
+			.build();
 
 	public static List<pmissProjPojo> getProjectInfoData(String beginDate, String endDate)
 			throws IOException, DocumentException {
 		List<pmissProjPojo> jsonAllList = new ArrayList<pmissProjPojo>();
 		int i = 1;
+		int totalCount = -1;
 		boolean bLoop = true;
 		while (bLoop) {
-			OkHttpClient client = new OkHttpClient().newBuilder().build();
+			if (i > MAX_PAGES) {
+				LogAPI.getLogger(SyncPmissProjectJob.class).warn("PMISS项目信息同步超过最大页数限制,停止继续分页,page=" + i);
+				break;
+			}
 			MediaType mediaType = MediaType.parse("text/xml;charset=utf-8");
 			RequestBody body = RequestBody.create(mediaType,
 					"<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\r\n  "
@@ -42,29 +54,71 @@ public class SyncPmissProjectJob implements IJob {
 			Request request = new Request.Builder()
 					.url("https://pmis.tojoy.com/WebServices/Outward/ProjectRecordService.asmx?wsdl")
 					.method("POST", body).addHeader("Content-Type", "text/xml;charset=utf-8").build();
-			Response response = client.newCall(request).execute();
-			String xmlData = response.body().string();
+			String xmlData = null;
+			Response response = null;
+			try {
+				response = HTTP_CLIENT.newCall(request).execute();
+				if (!response.isSuccessful() || response.body() == null) {
+					LogAPI.getLogger(SyncPmissProjectJob.class).warn("PMISS项目信息同步HTTP请求失败,page=" + i
+							+ ",httpCode=" + response.code());
+					break;
+				}
+				xmlData = response.body().string();
+			} catch (Exception httpEx) {
+				LogAPI.getLogger(SyncPmissProjectJob.class).error("PMISS项目信息同步HTTP请求异常,page=" + i, httpEx);
+				break;
+			} finally {
+				if (response != null) {
+					try {
+						if (response.body() != null) {
+							response.body().close();
+						}
+					} catch (Exception ignore) {
+						// 忽略关闭异常
+					}
+				}
+			}
 			Document xmlDocument = DocumentHelper.parseText(xmlData);
 			String jsonData = "";
 			if (xmlDocument != null) {
 				// 获取根节点
 				Element rootElement = xmlDocument.getRootElement();
-				// 显示根节点的名字
-				// 获取根节点下的直接子节点的个数和名字
-				Element e2 = rootElement.element("Body");
-				Element e3 = e2.element("GetProjectsResponse");
-				Element e4 = e3.element("GetProjectsResult");
-				jsonData = e4.getText();
+				if (rootElement != null) {
+					Element e2 = rootElement.element("Body");
+					Element e3 = e2 == null ? null : e2.element("GetProjectsResponse");
+					Element e4 = e3 == null ? null : e3.element("GetProjectsResult");
+					if (e4 != null) {
+						jsonData = e4.getText();
+					}
+				}
+			}
+			if (UtilString.isEmpty(jsonData)) {
+				LogAPI.getLogger(SyncPmissProjectJob.class).warn("PMISS项目信息同步返回内容为空,page=" + i);
+				break;
 			}
 			JSONObject jsoUserData = JSONObject.parseObject(jsonData);
+			if (jsoUserData == null) {
+				LogAPI.getLogger(SyncPmissProjectJob.class).warn("PMISS项目信息同步返回JSON解析为空,page=" + i);
+				break;
+			}
 			String strTotal = jsoUserData.getString("Total");
 			if ("0".equals(strTotal)) {
 				bLoop = false;
 			} else {
+				if (strTotal != null) {
+					try {
+						totalCount = Integer.parseInt(strTotal.trim());
+					} catch (NumberFormatException ignore) {
+						// 总数格式异常时依赖数据页是否为空结束循环
+					}
+				}
 				JSONArray jaUserData = JSON.parseArray(JSON.toJSONString(jsoUserData.get("data")));
-				if (jaUserData.size() > 0) {
+				if (jaUserData != null && jaUserData.size() > 0) {
 					for (int j = 0; j < jaUserData.size(); j++) {
 						JSONObject jsData = jaUserData.getJSONObject(j);
+						if (jsData == null) {
+							continue;
+						}
 						pmissProjPojo objProj = new pmissProjPojo();
 						objProj.setChangeTime(jsData.getString("ChangeTime"));
 						objProj.setCode(jsData.getString("Code"));
@@ -72,6 +126,14 @@ public class SyncPmissProjectJob implements IJob {
 						objProj.setProjectName(jsData.getString("ProjectName"));
 						objProj.setStateName(jsData.getString("StateName"));
 						jsonAllList.add(objProj);
+						if (jsonAllList.size() >= MAX_RECORDS) {
+							LogAPI.getLogger(SyncPmissProjectJob.class).warn("PMISS项目信息同步记录数达到上限,停止继续分页," + MAX_RECORDS);
+							bLoop = false;
+							break;
+						}
+					}
+					if (bLoop && totalCount > 0 && jsonAllList.size() >= totalCount) {
+						bLoop = false;
 					}
 				} else {
 					bLoop = false;
@@ -136,8 +198,8 @@ public class SyncPmissProjectJob implements IJob {
 			if ("已终止".equals(strState) || "已退出".equals(strState)) {
 				strClosed = 1;
 			}
-			String strDepSql = "select DEPARTMENTNAME from ORGDEPARTMENT where DEPARTMENTNO='" + strKfjt + "'";
-			String strDepNm = DBSql.getString(strDepSql);
+			String strDepSql = "select DEPARTMENTNAME from ORGDEPARTMENT where DEPARTMENTNO=?";
+			String strDepNm = DBSql.getString(strDepSql, new Object[]{strKfjt});
 			BO boXmzd = SDK.getBOAPI().query("BO_TJ_XMZD").addQuery("PRJ_CODE=", strProjPk).detail();
 			BO boTmp = new BO();
 			if (boXmzd == null) {

@@ -39,7 +39,6 @@ public class YSZXTAfterComplete extends ExecuteListener implements ExecuteListen
         // 格式化日期获取上一个月时间
         String formattedDate = mounthP(sdf.format(currentDate));
         String M=YsBaseUtil.mounthPS(formattedDate);
-        DBSql.update("update");
    	 //获取bindId 
         String bindId = ctx.getProcessInstance().getId();                         
     
@@ -48,13 +47,13 @@ public class YSZXTAfterComplete extends ExecuteListener implements ExecuteListen
         DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  bindid='"+bindId+"' ");
         
         SDK.getBOAPI().query("BO_EU_YS_JTTB_Z").bindId(bindId).copyTo("BO_EU_YS_JTTB_S", bindId).exec();
-		DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and bindid='"+bindId+"'   ");
         
 		
 		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  bindid='"+bindId+"' ");
 		
 		SDK.getBOAPI().query("BO_EU_TJJTYS_HZ").bindId(bindId).copyTo("BO_EU_TJJTYS_HZ_S", bindId).exec();
-		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and bindid='"+bindId+"'   ");
 		
 		
 		
@@ -73,8 +72,7 @@ public class YSZXTAfterComplete extends ExecuteListener implements ExecuteListen
 						 if(TJHJ==null||TJHJ.isEmpty()){
 							 TJHJ="0.00";
 						 }
-						 double yuan=Double.parseDouble(TJHJ);
-						 int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+						 int wanYuan = com.tojoy.apps.fundingplan.util.baseUtil.toWanYuan(TJHJ);
 						 System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 						 DBSql.update("update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 					 }

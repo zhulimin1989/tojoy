@@ -11,6 +11,7 @@ import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
 import java.math.BigDecimal;
+import java.sql.Connection;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -42,26 +43,26 @@ public class syncXmdkDataToSktz implements IJob {
         List<RowMap> lsXmdkData1 = DBSql.getMaps(strSlq1, new Object[]{});
         BigDecimal bdZero = BigDecimal.ZERO;
         BigDecimal bdToFs = new BigDecimal("-1");
-        if (!lsXmdkData1.isEmpty()) {
+        if (lsXmdkData1 != null && !lsXmdkData1.isEmpty()) {
             List<BO> lsSktz = new ArrayList<>();
-            BO boSktz = new BO();
             for (RowMap rmXmdk : lsXmdkData1) {
-                boSktz = new BO();
-                BigDecimal bdTkje = BigDecimal.ZERO;
-                if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
-                    bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
+                if (rmXmdk == null) {
+                    continue;
                 }
-                boSktz = sktzDataEdit(rmXmdk);
+                BigDecimal bdTkje = dec(rmXmdk.get("TKJE"));
+                BO boSktz = sktzDataEdit(rmXmdk);
                 lsSktz.add(boSktz);
                 if (bdTkje.compareTo(bdZero) > 0) {
-                    // 退款数据
-                    boSktz.set("DATA_SRC", "6");
-                    bdTkje = bdTkje.multiply(bdToFs);
-                    boSktz.set("KD_TK_JE", bdTkje);
-                    lsSktz.add(boSktz);
+                    // 退款数据使用独立BO，避免覆盖正常到款记录
+                    BO boRefund = sktzDataEdit(rmXmdk);
+                    boRefund.set("DATA_SRC", "6");
+                    boRefund.set("KD_TK_JE", bdTkje.multiply(bdToFs));
+                    lsSktz.add(boRefund);
                 }
             }
-            SDK.getBOAPI().createDataBO("BO_TJ_XMSKTZ", lsSktz, uc);
+            if (!lsSktz.isEmpty()) {
+                SDK.getBOAPI().createDataBO("BO_TJ_XMSKTZ", lsSktz, uc);
+            }
         }
         // 获取查询用的开始结束日期
         SimpleDateFormat dfRqgsh = new SimpleDateFormat("yyyy-MM-dd 00:00:00");
@@ -76,35 +77,57 @@ public class syncXmdkDataToSktz implements IJob {
                 + "SJTK_DATE,TKJE,ZZDKJE,DK_DATE,KHID,KHNM,XMNM_LV1,XMNM_LV2,XMNM_LV3,KXXZ,DKLB,WKBH,QKJN_DATE,LYQYP,LYQUC,"
                 + "LYQUA,SSQY,YGSSJT,YGSSSYB,YGSSGS,YGSSZJLTD,YGSSZJTD,YGSSJLTD,CYZXM,CYZGZDW,LJQJS_DATE,XMJSBL,YJSJE,HTBH,"
                 + "DDBH FROM BO_TJ_XMDKSJ A WHERE EXISTS (SELECT DKBH FROM BO_TJ_XMSKTZ B WHERE B.DKBH=A.DKBH) "
-                + " AND UPDATEDATE>TO_DATE('"
-                + strKsrq
-                + "','yyyy-mm-dd hh24:mi:ss') AND UPDATEDATE<TO_DATE('"
-                + strJsrq
-                + "','yyyy-mm-dd hh24:mi:ss')";
-        List<RowMap> lsXmdkData2 = DBSql.getMaps(strSlq2, new Object[]{});
-        if (!lsXmdkData2.isEmpty()) {
-            List<BO> lsSktz = new ArrayList<BO>();
-            BO boSktz = new BO();
-            for (RowMap rmXmdk : lsXmdkData2) {
-                String strDkbh = rmXmdk.getString("DKBH");
-                String strDelSql = "DELETE FROM BO_TJ_XMSKTZ WHERE DKBH='" + strDkbh + "'";
-                DBSql.update(strDelSql);
-                boSktz = new BO();
-                BigDecimal bdTkje = BigDecimal.ZERO;
-                if (UtilString.isEmpty(rmXmdk.get("TKJE"))) {
-                    bdTkje = new BigDecimal(rmXmdk.getString("TKJE"));
-                }
-                boSktz = sktzDataEdit(rmXmdk);
-                lsSktz.add(boSktz);
-                if (bdTkje.compareTo(bdZero) > 0) {
-                    // 退款数据
-                    boSktz.set("DATA_SRC", "6");
-                    bdTkje = bdTkje.multiply(bdToFs);
-                    boSktz.set("KD_TK_JE", bdTkje);
+                + " AND UPDATEDATE>=TO_DATE(?,'yyyy-mm-dd hh24:mi:ss') AND UPDATEDATE<TO_DATE(?,'yyyy-mm-dd hh24:mi:ss')";
+        List<RowMap> lsXmdkData2 = DBSql.getMaps(strSlq2, new Object[]{strKsrq, strJsrq});
+        if (lsXmdkData2 != null && !lsXmdkData2.isEmpty()) {
+            Connection conn = null;
+            boolean oldAutoCommit = true;
+            try {
+                conn = DBSql.open();
+                oldAutoCommit = conn.getAutoCommit();
+                conn.setAutoCommit(false);
+                List<BO> lsSktz = new ArrayList<BO>();
+                for (RowMap rmXmdk : lsXmdkData2) {
+                    if (rmXmdk == null) {
+                        continue;
+                    }
+                    String strDkbh = rmXmdk.getString("DKBH");
+                    DBSql.update(conn, "DELETE FROM BO_TJ_XMSKTZ WHERE DKBH=?", new Object[]{strDkbh});
+                    BigDecimal bdTkje = dec(rmXmdk.get("TKJE"));
+                    BO boSktz = sktzDataEdit(rmXmdk);
                     lsSktz.add(boSktz);
+                    if (bdTkje.compareTo(bdZero) > 0) {
+                        // 退款数据使用独立BO，避免覆盖正常到款记录
+                        BO boRefund = sktzDataEdit(rmXmdk);
+                        boRefund.set("DATA_SRC", "6");
+                        boRefund.set("KD_TK_JE", bdTkje.multiply(bdToFs));
+                        lsSktz.add(boRefund);
+                    }
+                }
+                if (!lsSktz.isEmpty()) {
+                    SDK.getBOAPI().createDataBO("BO_TJ_XMSKTZ", lsSktz, uc, conn);
+                }
+                conn.commit();
+            } catch (Exception ex) {
+                if (conn != null) {
+                    try {
+                        conn.rollback();
+                    } catch (Exception ignore) {
+                    }
+                }
+                throw new JobExecutionException("同步项目到款数据到收款台账失败: " + ex.getMessage(), ex);
+            } finally {
+                if (conn != null) {
+                    try {
+                        conn.setAutoCommit(oldAutoCommit);
+                    } catch (Exception ignore) {
+                    }
+                    try {
+                        DBSql.close(conn);
+                    } catch (Exception ignore) {
+                    }
                 }
             }
-            SDK.getBOAPI().createDataBO("BO_TJ_XMSKTZ", lsSktz, uc);
         }
     }
 
@@ -117,7 +140,6 @@ public class syncXmdkDataToSktz implements IJob {
     private static BO sktzDataEdit(RowMap rmXmdk) {
         BO boSktz = new BO();
         // 到款数据
-        boSktz = new BO();
         // 数据来源
         boSktz.set("DATA_SRC", rmXmdk.get("DATA_SRC"));
         // 创建日期
@@ -147,7 +169,7 @@ public class syncXmdkDataToSktz implements IJob {
         // 预退款时间
         boSktz.set("YTK_DATE", rmXmdk.get("YTK_DATE"));
         // 实际退款时间
-        boSktz.set("YTK_DATE", rmXmdk.get("SJTK_DATE"));
+        boSktz.set("SJTK_DATE", rmXmdk.get("SJTK_DATE"));
         // 最终到款金额
         boSktz.set("ZZDKJE", rmXmdk.get("ZZDKJE"));
         // 认款日期
@@ -205,18 +227,35 @@ public class syncXmdkDataToSktz implements IJob {
         // 订单编号
         boSktz.set("DDBH", rmXmdk.get("DDBH"));
         // 收款回写
-        String strSkhxSql = "select XMMC_PK from BO_TJ_YC_SK_S where DKBH='" + rmXmdk.get("DKBH") + "' and ROWNUM=1";
-        String strXmPk = DBSql.getString(strSkhxSql);
-        if (strXmPk.length() > 0) {
-            String strSkhxXmSql = "select XM_LV1_NM,XM_LV2_NM,XM_LV3_NM from BO_TJ_JTXM_DA where XM_LV3_PK='" + strXmPk + "' and ROWNUM=1";
-            RowMap rmSkhxXm = DBSql.getMap(strSkhxXmSql, new Object[]{});
-            // 项目名称一级（收款单回写）
-            boSktz.set("HX_XMNM_LV1", rmSkhxXm.get("XM_LV1_NM"));
-            // 项目名称二级（收款单回写）
-            boSktz.set("HX_XMNM_LV2", rmSkhxXm.get("XM_LV2_NM"));
-            // 项目名称三级（收款单回写）
-            boSktz.set("HX_XMNM_LV3", rmSkhxXm.get("XM_LV3_NM"));
+        String strSkhxSql = "select XMMC_PK from BO_TJ_YC_SK_S where DKBH=? and ROWNUM=1";
+        String strXmPk = DBSql.getString(strSkhxSql, new Object[]{rmXmdk.get("DKBH")});
+        if (strXmPk != null && strXmPk.trim().length() > 0) {
+            String strSkhxXmSql = "select XM_LV1_NM,XM_LV2_NM,XM_LV3_NM from BO_TJ_JTXM_DA where XM_LV3_PK=? and ROWNUM=1";
+            RowMap rmSkhxXm = DBSql.getMap(strSkhxXmSql, new Object[]{strXmPk});
+            if (rmSkhxXm != null) {
+                // 项目名称一级（收款单回写）
+                boSktz.set("HX_XMNM_LV1", rmSkhxXm.get("XM_LV1_NM"));
+                // 项目名称二级（收款单回写）
+                boSktz.set("HX_XMNM_LV2", rmSkhxXm.get("XM_LV2_NM"));
+                // 项目名称三级（收款单回写）
+                boSktz.set("HX_XMNM_LV3", rmSkhxXm.get("XM_LV3_NM"));
+            }
         }
         return boSktz;
+    }
+
+    private static BigDecimal dec(Object value) {
+        if (value == null) {
+            return BigDecimal.ZERO;
+        }
+        String text = String.valueOf(value).trim();
+        if (text.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+        try {
+            return new BigDecimal(text);
+        } catch (Exception ex) {
+            return BigDecimal.ZERO;
+        }
     }
 }

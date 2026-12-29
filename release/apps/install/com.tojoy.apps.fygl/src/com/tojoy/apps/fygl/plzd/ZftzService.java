@@ -10,6 +10,7 @@ import java.util.Map;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.commons.database.RowMap;
+import com.actionsoft.exception.BPMNError;
 import com.tojoy.apps.fygl.util.AmountUtils;
 import com.tojoy.apps.fygl.util.ValueUtils;
 
@@ -54,8 +55,9 @@ public class ZftzService {
 			+ "WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end' AND (M.SETTLEMENT_METHOD IS NULL OR M.SETTLEMENT_METHOD <> '冲销') "
 			+ "AND M.DOCUMENT_NUMBER IS NOT NULL AND NOT EXISTS (SELECT 1 FROM BO_TJ_XJL_ZFTZ Z WHERE Z.DJBH = M.DOCUMENT_NUMBER)";
 
-	/** 同一 JVM 内串行执行台账重建，避免并发重复插入 BO_TJ_FYCX / BO_TJ_XJL_ZFTZ */
-	private static final Object SYNC = new Object();
+	/** 台账重建互斥锁键（生产实现走数据库锁，跨节点生效） */
+	private static final String REBUILD_LOCK_KEY = "fygl:zftz:rebuild";
+	private static final long REBUILD_LOCK_TIMEOUT_SECONDS = 30L;
 
 	private final PlzdGateway gw;
 
@@ -102,10 +104,24 @@ public class ZftzService {
 	 * 本月累计发生 = 当月支付金额合计；4-X月累计发生 = 当前财年4月1日至本月底的累计金额
 	 * （原先写死 2024-03-31 ~ 2025-05-01）。先算好全部结果再清空重建，避免中途异常导致台账为空。
 	 */
-	public void reshFytzh() {
-		synchronized (SYNC) {
-			doReshFytzh();
+	private void runWithLock(Runnable action) {
+		if (!gw.tryLock(REBUILD_LOCK_KEY, REBUILD_LOCK_TIMEOUT_SECONDS)) {
+			throw new BPMNError("fygl", "费用查询/支付台账正在同步，请稍后重试");
 		}
+		try {
+			action.run();
+		} finally {
+			gw.unlock(REBUILD_LOCK_KEY);
+		}
+	}
+
+	public void reshFytzh() {
+		runWithLock(new Runnable() {
+			@Override
+			public void run() {
+				doReshFytzh();
+			}
+		});
 	}
 
 	private void doReshFytzh() {
@@ -137,17 +153,8 @@ public class ZftzService {
 			bo.set("FKJT", rm.getString("FKJT"));
 			toCreate.add(bo);
 		}
-		gw.update("DELETE from BO_TJ_FYCX");
-		try {
-			gw.createStandaloneBoList("BO_TJ_FYCX", toCreate, "", "admin");
-		} catch (RuntimeException ex) {
-			// 中途失败时清理已插入的半成品台账，避免费用查询出现部分数据
-			try {
-				gw.update("DELETE from BO_TJ_FYCX");
-			} catch (RuntimeException ignore) {
-			}
-			throw ex;
-		}
+		// 清空与重建由网关在同一事务内完成，失败回滚保留原台账数据
+		gw.replaceStandaloneData("BO_TJ_FYCX", "DELETE from BO_TJ_FYCX", new Object[] {}, toCreate, "", "admin");
 	}
 
 	// ------------------------------------------------------------------
@@ -155,15 +162,18 @@ public class ZftzService {
 	// ------------------------------------------------------------------
 
 	public void reshTzh() {
-		synchronized (SYNC) {
-			doReshTzh();
-		}
+		runWithLock(new Runnable() {
+			@Override
+			public void run() {
+				doReshTzh();
+			}
+		});
 	}
 
 	private void doReshTzh() {
 		List<RowMap> rows = gw.queryMaps(ZFTZ_SQL);
 		if (rows == null || rows.isEmpty()) {
-			reshFytzh();
+			doReshFytzh();
 			return;
 		}
 
@@ -268,29 +278,27 @@ public class ZftzService {
 			}
 			grp.add(toCreate.size() - 1);
 		}
-		List<List<Integer>> createdGroups = new ArrayList<List<Integer>>();
-		try {
-			for (List<Integer> grp : groups.values()) {
-				int first = grp.get(0);
-				try {
-					List<BO> groupBos = new ArrayList<BO>(grp.size());
-					for (Integer idx : grp) {
-						groupBos.add(toCreate.get(idx));
-					}
-					gw.createStandaloneBoList("BO_TJ_XJL_ZFTZ", groupBos, bindIds.get(first), "admin");
-				} catch (RuntimeException ex) {
-					// 当前单据部分行已插入时按(DJBH,BINDID)清理，避免同一单据只同步一半明细
-					cleanupTzhGroup(bindIds.get(first), djBhs.get(first));
-					throw ex;
-				}
-				createdGroups.add(grp);
+		List<List<BO>> groupData = new ArrayList<List<BO>>();
+		List<String> groupBindIds = new ArrayList<String>();
+		List<String> groupDjbhs = new ArrayList<String>();
+		for (List<Integer> grp : groups.values()) {
+			int first = grp.get(0);
+			List<BO> groupBos = new ArrayList<BO>(grp.size());
+			for (Integer idx : grp) {
+				groupBos.add(toCreate.get(idx));
 			}
-			reshFytzh();
+			groupData.add(groupBos);
+			groupBindIds.add(bindIds.get(first));
+			groupDjbhs.add(djBhs.get(first));
+		}
+		try {
+			// 全部分组在同一事务内创建，失败整体回滚
+			gw.createStandaloneGroups("BO_TJ_XJL_ZFTZ", groupData, groupBindIds, "admin");
+			doReshFytzh();
 		} catch (RuntimeException ex) {
-			// 整体失败(后续单据或费用查询重建失败)时回滚本次已创建的台账，避免半成品
-			for (List<Integer> grp : createdGroups) {
-				int idx = grp.get(0);
-				cleanupTzhGroup(bindIds.get(idx), djBhs.get(idx));
+			// 兜底清理本次涉及的单据明细（事务已回滚时无数据可删）
+			for (int i = 0; i < groupBindIds.size(); i++) {
+				cleanupTzhGroup(groupBindIds.get(i), groupDjbhs.get(i));
 			}
 			throw ex;
 		}

@@ -7,6 +7,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListenerInterface;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
+import com.tojoy.apps.fundingplan.util.baseUtil;
 import com.actionsoft.sdk.local.SDK;
 
 public class jtYsHzTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
@@ -45,8 +46,7 @@ public class jtYsHzTaskAfterComplete extends ExecuteListener implements ExecuteL
 				 String TJHJ=rowMap.getString("TJHJ");
 				 String BM=rowMap.getString("BM");
 				 
-				 double yuan=Double.parseDouble(TJHJ);
-				 int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+				 int wanYuan = baseUtil.toWanYuan(TJHJ); // 转换为万元并四舍五入
 				 System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 				 DBSql.update("update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 			 }
@@ -65,8 +65,7 @@ public class jtYsHzTaskAfterComplete extends ExecuteListener implements ExecuteL
         		 if(TJHJ==null||TJHJ.isEmpty()){
 					 TJHJ="0.00";
 				 }
-        		double yuan=Double.parseDouble(TJHJ);
-        		int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+        		int wanYuan = baseUtil.toWanYuan(TJHJ); // 转换为万元并四舍五入
         		System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_YS_JTTB_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
         		DBSql.update("update   BO_EU_YS_JTTB_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
         	}

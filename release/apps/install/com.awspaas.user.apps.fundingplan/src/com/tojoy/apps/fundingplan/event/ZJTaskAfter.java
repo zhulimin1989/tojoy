@@ -31,7 +31,7 @@ public class ZJTaskAfter extends ExecuteListener implements ExecuteListenerInter
         String  bindId = ctx.getProcessInstance().getId();                         
         String  BindId=DBSql.getString("select bindid  from  BO_EU_TBFJMB where JTTBMB='1' ORDER BY CREATEDATE DESC ");
         String  s=DBSql.getString("select count(*) from  BO_EU_YWXTB_Z where bindid='"+bindId+"'"); 
-        if(s.equals("0")){
+        if("0".equals(s)){
         SDK.getBOAPI().query("BO_EU_TBMBMX").bindId(BindId).copyTo("BO_EU_YWXTB_Z", bindId).exec();
         
         }
@@ -41,7 +41,7 @@ public class ZJTaskAfter extends ExecuteListener implements ExecuteListenerInter
       	 //收支类型
          String  SZLX=boHtzb.getString("SZLX");
          String BM="";
-         if(SZLX.equals("到款")){
+         if("到款".equals(SZLX)){
         	 BM="2.1";
          }else{
         	 BM="2.2";
@@ -50,7 +50,7 @@ public class ZJTaskAfter extends ExecuteListener implements ExecuteListenerInter
          
          
          
-      DBSql.update("update   BO_EU_YWXTB_Z z  set HJ=(select   SUM(JE)  from  BO_EU_ZJYWTB_S s where  z.ZBMC=s.ZBMC  and s.BM  like '"+BM+"%')  where  z.bindid='"+bindId+"' ");
+      DBSql.update("update   BO_EU_YWXTB_Z z  set HJ=(select   SUM(JE)  from  BO_EU_ZJYWTB_S s where  z.ZBMC=s.ZBMC  and s.bindid=z.bindid and s.BM  like '"+BM+"%')  where  z.bindid='"+bindId+"' ");
      
       
       

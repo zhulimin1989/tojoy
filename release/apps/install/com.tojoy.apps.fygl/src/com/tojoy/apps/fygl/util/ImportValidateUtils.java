@@ -52,8 +52,9 @@ public final class ImportValidateUtils {
 			errorMsg.put(field, "核算部门在部门档案中不存在！");
 			return false;
 		}
-		if (!DeptArchiveUtils.existsActiveDept(query, unifiedCd, bo.getString(field))) {
-			errorMsg.put(field, "核算部门在部门档案中不存在！");
+		BPMDeptUtils.DeptLookupResult result = DeptArchiveUtils.findActiveDept(query, unifiedCd, bo.getString(field));
+		if (!result.isFound()) {
+			errorMsg.put(field, result.getErrorMessage());
 			return false;
 		}
 		return true;

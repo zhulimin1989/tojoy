@@ -1,20 +1,23 @@
 package com.awspaas.user.apps.tjhtgl.job;
 
-import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.schedule.IJob;
-import com.actionsoft.sdk.local.SDK;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/**
+ * 未完成的占位数据迁移任务：原实现调用 bindId("").copyTo("", "") 属于危险的空参数占位调用，且未注册调度器。
+ * 在数据迁移范围、源/目标模型和幂等策略确认前不执行任何操作。
+ */
 public class JBDAtaToNewPassJob implements IJob {
+
+    private static final Logger log = LoggerFactory.getLogger(JBDAtaToNewPassJob.class);
 
     public JBDAtaToNewPassJob() {
     }
 
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
-        // 替换经办人数据迁移
-        BO boTjhtgl = (BO) SDK.getBOAPI().query("VIEW_EU_TJHTGLP_SPD").detail();
-        SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").bindId("").copyTo("", "");
+        log.warn("JBDAtaToNewPassJob 为未实现的占位数据迁移任务，未执行任何操作");
     }
-
 }

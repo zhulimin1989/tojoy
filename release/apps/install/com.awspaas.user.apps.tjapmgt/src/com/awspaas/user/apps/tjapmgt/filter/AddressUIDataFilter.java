@@ -109,12 +109,11 @@ public final class AddressUIDataFilter {
                 if (company == null || company.isClosed()) {
                     return result;
                 }
-                Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
-                if (!allowedDeptIds.contains(parentId)) {
+                if (!isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds)) {
                     return result;
                 }
                 appendOpenChildDepts(result, orgAPI, orgAPI.getSubDepartments(parentId),
-                        parentId, company, allowedDeptIds);
+                        parentId, company, null);
             }
         } catch (Exception e) {
             warn("子部门查询", e);
@@ -143,7 +142,6 @@ public final class AddressUIDataFilter {
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
-            Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
 
             int safeLimit = limit <= 0 ? DEFAULT_SEARCH_LIMIT : limit;
             int safeOffset = Math.max(offset, 0);
@@ -169,7 +167,7 @@ public final class AddressUIDataFilter {
                 List<DeptWithCompany> depts = new ArrayList<DeptWithCompany>();
                 Set<String> visitedDeptIds = new HashSet<String>();
                 for (CompanyModel company : companies) {
-                    collectOpenDeptsForSearch(orgAPI, company, allowedDeptIds, visitedDeptIds, depts);
+                    collectOpenDeptsForSearch(orgAPI, company, allowedGroupIds, visitedDeptIds, depts);
                 }
                 for (DeptWithCompany item : depts) {
                     if (matchesDept(item.dept, keyword)) {
@@ -260,8 +258,7 @@ public final class AddressUIDataFilter {
                 return null;
             }
             Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
-            Set<String> allowedDeptIds = collectAllowedDeptIds(orgAPI, allowedGroupIds);
-            if (!allowedDeptIds.contains(nodeId)) {
+            if (!isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
                 return null;
             }
             CompanyModel company = orgAPI.getCompanyById(companyId);
@@ -279,7 +276,7 @@ public final class AddressUIDataFilter {
                 if (parentDept != null
                         && (!companyId.equals(parentDept.getCompanyId())
                         || parentDept.isClosed()
-                        || !allowedDeptIds.contains(parentDeptId))) {
+                        || !isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds))) {
                     parentDept = null;
                 }
             }
@@ -292,7 +289,7 @@ public final class AddressUIDataFilter {
                         && !grandParentId.equals(parentDept.getId())) {
                     parentNodePid = grandParentId;
                 }
-                boolean leaf = isLeafDepartment(orgAPI, parentDept.getId());
+                boolean leaf = isLeafDepartment(orgAPI, parentDept, parentDept.getId());
                 return toTreeDeptNode(orgAPI, parentDept, company, parentNodePid, leaf);
             }
 
@@ -323,13 +320,17 @@ public final class AddressUIDataFilter {
             if (childCompanyId != null && !childCompanyId.equals(companyId)) {
                 continue;
             }
-            boolean leaf = isLeafDepartment(orgAPI, childId);
+            boolean leaf = isLeafDepartment(orgAPI, child, childId);
             result.add(toTreeDeptNode(orgAPI, child, company, parentId, leaf));
         }
     }
 
-    private static boolean isLeafDepartment(ORGAPI orgAPI, String deptId) {
+    private static boolean isLeafDepartment(ORGAPI orgAPI, DepartmentModel dept, String deptId) {
         if (deptId == null) return true;
+        // 组织缓存已维护“是否存在未注销子部门”标记，避免逐部门调用 getSubDepartments 造成 N+1 查询。
+        if (dept != null) {
+            return !dept.isExistSubModelOfCacheNotClose();
+        }
         List<DepartmentModel> subDepts = orgAPI.getSubDepartments(deptId);
         if (subDepts == null) return true;
         for (DepartmentModel sub : subDepts) {
@@ -344,30 +345,103 @@ public final class AddressUIDataFilter {
     }
 
     private static void collectOpenDeptsForSearch(ORGAPI orgAPI, CompanyModel company,
-                                                  Set<String> allowedDeptIds,
+                                                  Set<String> allowedGroupIds,
                                                   Set<String> visitedDeptIds, List<DeptWithCompany> result) {
         String companyId = trimToEmpty(company.getId());
-        // 按层级遍历单位内全部未注销部门，避免父部门已注销或历史脏数据导致活跃部门无法被搜索到
+        if (companyId.isEmpty()) {
+            return;
+        }
+        // 一次按层加载单位内全部部门；层为空说明树已结束，不再继续查询后续层级。
+        List<DepartmentModel> allDepts = new ArrayList<DepartmentModel>();
         for (int layer = 1; layer <= MAX_TREE_DEPTH; layer++) {
             List<DepartmentModel> layerDepts = orgAPI.getDepartmentsByCompanyId(layer, companyId);
             if (layerDepts == null || layerDepts.isEmpty()) {
-                continue;
+                break;
             }
             for (DepartmentModel dept : layerDepts) {
-                if (dept == null || dept.isClosed() || dept.isDirectDepartment()) {
-                    continue;
+                if (dept != null) {
+                    allDepts.add(dept);
                 }
-                String deptId = trimToNull(dept.getId());
-                if (deptId == null || !allowedDeptIds.contains(deptId) || !visitedDeptIds.add(deptId)) {
-                    continue;
-                }
-                String deptCompanyId = trimToNull(dept.getCompanyId());
-                if (deptCompanyId != null && !deptCompanyId.equals(companyId)) {
-                    continue;
-                }
-                result.add(new DeptWithCompany(dept, company));
             }
         }
+        if (allDepts.isEmpty()) {
+            return;
+        }
+        // 在内存中按父子关系计算允许集团下的全部部门（含已注销中间节点，保持原递归口径），
+        // 避免对每个部门递归调用 getSubDepartments 的 N+1 查询。
+        Set<String> allowedDeptIds = new HashSet<String>();
+        for (DepartmentModel dept : allDepts) {
+            String deptId = trimToNull(dept.getId());
+            if (deptId != null && allowedGroupIds != null && allowedGroupIds.contains(deptId)) {
+                allowedDeptIds.add(deptId);
+            }
+        }
+        boolean changed = true;
+        for (int pass = 0; changed && pass < MAX_TREE_DEPTH; pass++) {
+            changed = false;
+            for (DepartmentModel dept : allDepts) {
+                String deptId = trimToNull(dept.getId());
+                if (deptId == null || allowedDeptIds.contains(deptId)) {
+                    continue;
+                }
+                String parentId = trimToNull(dept.getParentDepartmentId());
+                if (parentId != null && allowedDeptIds.contains(parentId)) {
+                    allowedDeptIds.add(deptId);
+                    changed = true;
+                }
+            }
+        }
+        // 按原层级顺序返回未注销且非直属的允许部门
+        for (DepartmentModel dept : allDepts) {
+            if (dept.isClosed() || dept.isDirectDepartment()) {
+                continue;
+            }
+            String deptId = trimToNull(dept.getId());
+            if (deptId == null || !allowedDeptIds.contains(deptId) || !visitedDeptIds.add(deptId)) {
+                continue;
+            }
+            String deptCompanyId = trimToNull(dept.getCompanyId());
+            if (deptCompanyId != null && !deptCompanyId.equals(companyId)) {
+                continue;
+            }
+            result.add(new DeptWithCompany(dept, company));
+        }
+    }
+
+    private static boolean isDeptUnderAllowedGroup(ORGAPI orgAPI, DepartmentModel dept,
+                                                   Set<String> allowedGroupIds) {
+        if (dept == null || allowedGroupIds == null || allowedGroupIds.isEmpty()) {
+            return false;
+        }
+        DepartmentModel current = dept;
+        String companyId = trimToNull(dept.getCompanyId());
+        Set<String> visited = new HashSet<String>();
+        for (int depth = 0; current != null && depth < MAX_TREE_DEPTH; depth++) {
+            String id = trimToNull(current.getId());
+            if (id == null || !visited.add(id)) {
+                return false;
+            }
+            if (allowedGroupIds.contains(id)) {
+                return true;
+            }
+            String parentId = trimToNull(current.getParentDepartmentId());
+            if (parentId == null
+                    || ROOT_PARENT_ID.equals(parentId)
+                    || parentId.equals(companyId)
+                    || parentId.equals(id)) {
+                return false;
+            }
+            DepartmentModel parent = orgAPI.getDepartmentById(parentId);
+            if (parent == null) {
+                return false;
+            }
+            String parentCompanyId = trimToNull(parent.getCompanyId());
+            if (companyId != null && parentCompanyId != null && !companyId.equals(parentCompanyId)) {
+                return false;
+            }
+            current = parent;
+        }
+        return false;
     }
 
     private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, UserModel user, String uid) {
@@ -453,46 +527,6 @@ public final class AddressUIDataFilter {
             }
         }
         return allowedCompanyIds;
-    }
-
-    private static Set<String> collectAllowedDeptIds(ORGAPI orgAPI, Set<String> allowedGroupIds) {
-        Set<String> allowedDeptIds = new HashSet<String>();
-        for (String groupId : allowedGroupIds) {
-            DepartmentModel group = orgAPI.getDepartmentById(groupId);
-            if (group == null) continue;
-            String id = trimToNull(group.getId());
-            if (id == null || !allowedDeptIds.add(id)) {
-                continue;
-            }
-            collectDescendantDeptIds(orgAPI, id, trimToNull(group.getCompanyId()),
-                    allowedDeptIds, 0);
-        }
-        return allowedDeptIds;
-    }
-
-    private static void collectDescendantDeptIds(ORGAPI orgAPI, String parentId, String companyId, Set<String> allowedDeptIds, int depth) {
-        if (parentId == null || depth >= MAX_TREE_DEPTH) {
-            return;
-        }
-        List<DepartmentModel> subDepts = orgAPI.getSubDepartments(parentId);
-        if (subDepts == null || subDepts.isEmpty()) {
-            return;
-        }
-        for (DepartmentModel sub : subDepts) {
-            if (sub == null) continue;
-            String subId = trimToNull(sub.getId());
-            if (subId == null || subId.equals(parentId)) {
-                continue;
-            }
-            String subCompanyId = trimToNull(sub.getCompanyId());
-            if (companyId != null && subCompanyId != null && !companyId.equals(subCompanyId)) {
-                continue;
-            }
-            if (!allowedDeptIds.add(subId)) {
-                continue;
-            }
-            collectDescendantDeptIds(orgAPI, subId, companyId, allowedDeptIds, depth + 1);
-        }
     }
 
     private static List<CompanyModel> orderedAllowedCompanies(ORGAPI orgAPI, Set<String> allowedCompanyIds) {

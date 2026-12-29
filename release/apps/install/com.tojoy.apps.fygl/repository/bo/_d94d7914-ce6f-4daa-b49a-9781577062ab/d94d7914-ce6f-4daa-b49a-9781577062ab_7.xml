@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2022-11-12 11:36:11</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2026-12-24 16:14:44</updateTime>
+    <updateTime>2026-12-24 16:17:36</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tY9KyQjw2lIPU8zWc8zATLZ4irk5sB0Akv4RDNEjYBdC3vTMt99ztf8Up3Zir4Kx+I</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -246,7 +246,7 @@
             <title>核算部门名称</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
@@ -261,7 +261,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -272,13 +272,13 @@
             <name>ACCOUNT_DEPARTMENT_PK</name>
             <title>核算部门</title>
             <columnType>TEXT</columnType>
-            <length>36</length>
+            <length>128</length>
             <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.Text</componentId>
-            <componentSetting>{"search":"0"}</componentSetting>
-            <display>false</display>
+            <componentId>AWSUI.Address</componentId>
+            <componentSetting>{"isFullDeptPath":false,"hrefSelect":false,"addressType":"dept","addressSetting":{"choiceType":"single","delimiter":",","leafType":"dept"},"deptTargetField":"ACCOUNT_DEPARTMENT_PK,ACCOUNT_DEPARTMENT","isLiveSearch":true,"range":"all","deptSourceField":"DEPTID,DEPTNAME","placeholder":""}</componentSetting>
+            <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -288,8 +288,8 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
-            <displayRule></displayRule>
+            <copy>true</copy>
+            <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
             <defaultValueConfig>{"dataSource":{}}</defaultValueConfig>

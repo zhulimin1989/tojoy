@@ -1,6 +1,7 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
 import com.actionsoft.bpms.bo.engine.BO;
+import com.awspaas.user.apps.tjapmgt.util.baseUtil;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListener;
 import com.actionsoft.bpms.bpmn.engine.listener.InterruptListenerInterface;
@@ -33,6 +34,9 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         String strNodeId = ctx.getTaskInstance().getActivityDefId();
         BO boFkbx = ctx.getBO("BO_EU_APMGT_YGM");
+        if (boFkbx == null) {
+            return true;
+        }
 
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
             String strSy = boFkbx.getString("REMARKS");
@@ -41,7 +45,7 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
             StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.contains(strMgzf)) {
+                if (strMgzf != null && strSy.contains(strMgzf)) {
                     strMgzfMsg.append(strMgzf);
                     strMgzfMsg.append("、");
                 }
@@ -58,16 +62,16 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
             String strGzjfSql = "select * from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
             RowMap rmGzjf = DBSql.getMap(strGzjfSql);
             if (rmGzjf != null) {
-                BigDecimal bdSqed = new BigDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
-                BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
-                BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
+                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
+                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
+                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
                 BigDecimal bdKyed = bdFfed.subtract(bdZyed); // 可用额度
 
 
-                double TOTAL_PAYMENT = Double.parseDouble(boFkbx.getString("TOTAL_PAYMENT"));// 付款金额合计
-                double EDSY_FLD3 = Double.parseDouble(rmGzjf.getString("EDSY_FLD3"));// 发放额度
-                double EDSY_FLD4 = Double.parseDouble(rmGzjf.getString("EDSY_FLD4"));// 占用额度
-                double EDSY_FLD6 = Double.parseDouble(rmGzjf.getString("EDSY_FLD6"));// 余额
+                double TOTAL_PAYMENT = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT")).doubleValue();// 付款金额合计
+                double EDSY_FLD3 = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3")).doubleValue();// 发放额度
+                double EDSY_FLD4 = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4")).doubleValue();// 占用额度
+                double EDSY_FLD6 = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD6")).doubleValue();// 余额
                 double EDSY_FLD8 = EDSY_FLD3 - TOTAL_PAYMENT - EDSY_FLD4;//本次申请额度
                 if (EDSY_FLD8 < 0) {
                     String strMsg = "工作经费申请额度为" + bdSqed + ",超出剩余可用额度" + EDSY_FLD6 + ",请修改付款金额或工作经费字段后再提交！";
@@ -106,7 +110,7 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
 
         String TOTAL_PAYMENT = boFkbx.getString("TOTAL_PAYMENT");
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
-        if (!strJslx.equals("冲销") && (TOTAL_PAYMENT.isEmpty() || TOTAL_PAYMENT.equals("0"))) {
+        if (!"冲销".equals(strJslx) && (TOTAL_PAYMENT.isEmpty() || "0".equals(TOTAL_PAYMENT))) {
             throw new BPMNError("无付款金额！");
         }
         //流程实例id
@@ -117,7 +121,7 @@ public class ygApplyFormCompleteValidateT extends InterruptListener implements I
         String YGGZJF = boFkbx.getString("YGGZJF");
         //用途
         String PURPOSE_PK = DBSql.getString("select   count(1)  from BO_EU_APMGT_YGPD    where  PURPOSE_PK= 'YT-LC040408-01'  and  bindid='" + bindId + "'");
-        if (!PURPOSE_PK.equals("0") && YGGZJF.equals("1")) {
+        if (!"0".equals(PURPOSE_PK) && "1".equals(YGGZJF)) {
             throw new BPMNError("选择工作经费时不能选择此类用途！");
         }
 

@@ -16,6 +16,7 @@ import com.actionsoft.bpms.util.UtilDate;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 import com.actionsoft.sdk.local.api.BOQueryAPI;
+import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
 import dm.jdbc.util.StringUtil;
 
 import java.math.BigDecimal;
@@ -117,7 +118,7 @@ public class DataToQXController {
                         String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id='" + createUserDeptId + "'");
                         String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id='" + createUserRoleId + "'");
                         String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID='" + createUserDeptId + "' ");
-                        if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && close.equals("0")) {
+                        if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && "0".equals(close)) {
                             String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid='" + uid + "' and ROLEID='" + createUserRoleId + "'  AND DEPARTMENTID='" + createUserDeptId + "'");
                             if (state.equals("0")) {
                                 createUserDeptId = DBSql.getString("SELECT BMID from  BO_EU_HTQCPZ WHERE  HTID='" + ID + "'");
@@ -129,7 +130,7 @@ public class DataToQXController {
                                 }
                             }
 
-                            SDK.getProcessAPI().createProcessInstance(strProcessdefid, uid, createUserDeptId, createUserRoleId, strTitle, null);
+                            processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, uid, createUserDeptId, createUserRoleId, strTitle, null);
                         } else {
                             createUserDeptId = DBSql.getString("SELECT BMID from  BO_EU_HTQCPZ WHERE  HTID='" + ID + "'");
                             createUserRoleId = DBSql.getString("SELECT JSID from  BO_EU_HTQCPZ WHERE  HTID='" + ID + "'");
@@ -138,9 +139,9 @@ public class DataToQXController {
                                 ro.err("因组织架构调整,请到【合同业务】-【合同起草身份配置】节点配置新的身份用于流程发起。");
                                 return ro.toString();
                             }
+                            processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, uid, createUserDeptId, createUserRoleId, strTitle, null);
                         }
 
-                        processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, uid, createUserDeptId, createUserRoleId, strTitle, null);
                         TaskInstance taskInst = (TaskInstance) SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
                         SDK.getProcessAPI().setTrash(processInst.getId(), false);
                         SDK.getTaskAPI().setTrash(taskInst.getId(), false);
@@ -164,7 +165,7 @@ public class DataToQXController {
                             boCreateTjht.set("REV_COMP_PK", boTjhtgl.getString("UNIFIED_CD"));
                             boCreateTjht.set("MA_CON_NO", MA_CON_NO);
                             boCreateTjht.set("SPDH", MA_CON_NO);
-                            if (UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
+                            if (!UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
                                 boCreateTjht.set("WORKPLACE", boTjhtgl.getString("WORKPLACE"));
                                 boCreateTjht.set("LEASE_ADD", boTjhtgl.getString("LEASE_ADD"));
                                 boCreateTjht.set("LEASE_AREA", boTjhtgl.getString("LEASE_AREA"));
@@ -178,7 +179,7 @@ public class DataToQXController {
                                 boCreateTjht.set("LEASE_DEPOSIT", boTjhtgl.getString("LEASE_DEPOSIT"));
                             }
 
-                            if (UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
+                            if (!UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
                                 boCreateTjht.set("CON_NM", boTjhtgl.getString("CON_NM"));
                                 boCreateTjht.set("HTQSFH", 0);
                                 boCreateTjht.set("CON_AMT", boTjhtgl.getString("CON_AMT"));
@@ -189,26 +190,25 @@ public class DataToQXController {
                                 boCreateTjht.set("IS_KAIKOU", 0);
                                 boCreateTjht.set("SIG", boTjhtgl.getString("SIG"));
                                 boCreateTjht.set("COPIES", boTjhtgl.getString("COPIES"));
-                                String strJehjSql = DBSql.getString("SELECT SUM(FKJEHJ) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + MA_CON_NO + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + MA_CON_NO + "'" + " GROUP BY M.CONTRACT_NUMBER )");
-                                String cxJehjSql = DBSql.getString("SELECT SUM(BXJEHJ) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + MA_CON_NO + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + MA_CON_NO + "'" + " GROUP BY M.CONTRACT_NUMBER )");
-                                BigDecimal bdInvoAmt = null;
+                                String strJehjSql = DBSql.getString("SELECT SUM(FKJEHJ) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + tjhtglUtil.sqlEscape(MA_CON_NO) + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + tjhtglUtil.sqlEscape(MA_CON_NO) + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                                String cxJehjSql = DBSql.getString("SELECT SUM(BXJEHJ) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + tjhtglUtil.sqlEscape(MA_CON_NO) + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + tjhtglUtil.sqlEscape(MA_CON_NO) + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                                boolean hasOcc = strJehjSql != null && !"null".equals(strJehjSql) && !strJehjSql.isEmpty();
+                                boolean hasInvo = cxJehjSql != null && !"null".equals(cxJehjSql) && !cxJehjSql.isEmpty();
                                 BigDecimal bdOccAmt = null;
-                                BigDecimal bdUninAmt = null;
-                                if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
+                                BigDecimal bdInvoAmt = null;
+                                if (hasOcc) {
                                     boCreateTjht.set("OCCURRED_AMT", strJehjSql);
-                                    bdOccAmt = new BigDecimal(boTjhtgl.getString("OCCURRED_AMT"));
+                                    bdOccAmt = tjhtglUtil.toBigDecimal(strJehjSql);
                                 }
-
-                                if (cxJehjSql != null && !cxJehjSql.equals("null") && !cxJehjSql.isEmpty()) {
+                                if (hasInvo) {
                                     boCreateTjht.set("INVOICE_AMT", cxJehjSql);
-                                    bdInvoAmt = new BigDecimal(boTjhtgl.getString("INVOICE_AMT"));
+                                    bdInvoAmt = tjhtglUtil.toBigDecimal(cxJehjSql);
                                 }
-
-                                if (bdInvoAmt != null && bdOccAmt != null) {
-                                    bdUninAmt = bdOccAmt.subtract(bdInvoAmt);
-                                    boCreateTjht.set("UNINVOICED_AMT", bdUninAmt);
+                                if (bdOccAmt != null && bdInvoAmt != null) {
+                                    boCreateTjht.set("UNINVOICED_AMT", tjhtglUtil.amountToString(bdOccAmt.subtract(bdInvoAmt)));
                                 }
                             }
+                            boCreateTjht.set("APPLY_TYPE", "3");
                             boCreateTjht.set("SQLX", "变更");
                             boCreateTjht.set("APV_ST", "草稿");
                             boCreateTjht.set("KYYE", "0");
@@ -267,7 +267,7 @@ public class DataToQXController {
                             }
 
                             String JBRBMNM = SDK.getRuleAPI().executeAtScript("@departmentPathName(process," + processInst.getId() + ")");
-                            SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").bindId(strChangePk).copyTo("BO_EU_TJHTGLP_SPD", processInst).removeMapping("KYYE").removeMapping("SIGN_DT").removeMapping("EFF_DT").removeMapping("EXP_DT").removeMapping("APPLY_TYPE").removeMapping("CON_NO").removeMapping("MEMO_MSG").removeMapping("OWNERSHIP").removeMapping("CON_PTY").removeMapping("REV_COMP").removeMapping("ARCHIVES_FILE").removeMapping("APPLY_TYPE").removeMapping("").removeMapping("").addNewData("MA_CON_NO", MA_CON_NO).addNewData("SQLX", "变更").addNewData("APV_ST", "草稿").addNewData("JBRBMNM", JBRBMNM).removeMapping("YWX").exec();
+                            SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").bindId(strChangePk).copyTo("BO_EU_TJHTGLP_SPD", processInst).removeMapping("KYYE").removeMapping("SIGN_DT").removeMapping("EFF_DT").removeMapping("EXP_DT").removeMapping("APPLY_TYPE").removeMapping("CON_NO").removeMapping("MEMO_MSG").removeMapping("OWNERSHIP").removeMapping("CON_PTY").removeMapping("REV_COMP").removeMapping("ARCHIVES_FILE").removeMapping("APPLY_TYPE").removeMapping("").removeMapping("").addNewData("APPLY_TYPE", "3").addNewData("MA_CON_NO", MA_CON_NO).addNewData("SQLX", "变更").addNewData("APV_ST", "草稿").addNewData("JBRBMNM", JBRBMNM).removeMapping("YWX").exec();
                             List<BO> lsZjjh = SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(strChangePk).list();
                             if (!lsZjjh.isEmpty()) {
                                 SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(strChangePk).copyTo("BO_EU_TJHTGLS_ZFP", processInst).exec();
@@ -394,7 +394,7 @@ public class DataToQXController {
                                 String CON_CATEGORY = DBSql.getString("SELECT DJ_CATEGORY  from  BO_EU_TJHTGL_DJTYPE  where  DJ_TYPE_NM like '%" + CON_TYPE_NM + "%'");
                                 boCreateTjht.set("CON_TYPE_NM", CON_TYPE_NM1);
                                 boCreateTjht.set("CON_CATEGORY", CON_CATEGORY);
-                                if (UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
+                                if (!UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
                                     boCreateTjht.set("WORKPLACE", boTjhtgl.getString("WORKPLACE"));
                                     boCreateTjht.set("LEASE_ADD", boTjhtgl.getString("LEASE_ADD"));
                                     boCreateTjht.set("LEASE_AREA", boTjhtgl.getString("LEASE_AREA"));
@@ -408,7 +408,7 @@ public class DataToQXController {
                                     boCreateTjht.set("LEASE_DEPOSIT", boTjhtgl.getString("LEASE_DEPOSIT"));
                                 }
 
-                                if (UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
+                                if (!UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
                                     boCreateTjht.set("CON_NM", boTjhtgl.getString("CON_NM"));
                                     boCreateTjht.set("HTQSFH", 0);
                                     boCreateTjht.set("CON_AMT", boTjhtgl.getString("CON_AMT"));
@@ -421,10 +421,10 @@ public class DataToQXController {
                                     boCreateTjht.set("COPIES", boTjhtgl.getString("COPIES"));
                                     boCreateTjht.set("OCCURRED_AMT", boTjhtgl.getString("OCCURRED_AMT"));
                                     boCreateTjht.set("INVOICE_AMT", boTjhtgl.getString("INVOICE_AMT"));
-                                    BigDecimal bdOccAmt = new BigDecimal(boTjhtgl.getString("OCCURRED_AMT"));
-                                    BigDecimal bdInvoAmt = new BigDecimal(boTjhtgl.getString("INVOICE_AMT"));
+                                    BigDecimal bdOccAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("OCCURRED_AMT"));
+                                    BigDecimal bdInvoAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("INVOICE_AMT"));
                                     BigDecimal bdUninAmt = bdOccAmt.subtract(bdInvoAmt);
-                                    boCreateTjht.set("UNINVOICED_AMT", bdUninAmt);
+                                    boCreateTjht.set("UNINVOICED_AMT", tjhtglUtil.amountToString(bdUninAmt));
                                 }
                                 boCreateTjht.set("APPLY_TYPE", "1");
                                 boCreateTjht.set("SQLX", "补充");
@@ -580,13 +580,12 @@ public class DataToQXController {
                 String strTitle = me.getUserName() + "发起的" + "的合同和支付审批流程";
                 String strProcessdefid = "obj_ef8381b637db415cad05b08175cf0b92";
                 ProcessInstance processInst = null;
-                SDK.getProcessAPI().createBOProcessInstance(strProcessdefid, uid, strTitle);
                 String createUserDeptId = DBSql.getString("SELECT createUserDeptId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
                 String createUserRoleId = DBSql.getString("SELECT createUserRoleId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
                 String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id='" + createUserDeptId + "'");
                 String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id='" + createUserRoleId + "'");
                 String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID='" + createUserDeptId + "' ");
-                if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && close.equals("0")) {
+                if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && "0".equals(close)) {
                     String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid='" + uid + "'  and ROLEID='" + createUserRoleId + "'  AND DEPARTMENTID='" + createUserDeptId + "'");
                     if (state.equals("0")) {
                         ro.err("因组织架构调整,请到【合同业务】-【合同起草身份配置】节点配置新的身份用于流程发起。");
@@ -613,7 +612,7 @@ public class DataToQXController {
                     String CON_CATEGORY = DBSql.getString("SELECT DJ_CATEGORY  from  BO_EU_TJHTGL_DJTYPE  where  DJ_TYPE_NM like '%" + CON_TYPE_NM + "%'");
                     boCreateTjht.set("CON_TYPE_NM", CON_TYPE_NM1);
                     boCreateTjht.set("CON_CATEGORY", CON_CATEGORY);
-                    if (UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
+                    if (!UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
                         boCreateTjht.set("WORKPLACE", boTjhtgl.getString("WORKPLACE"));
                         boCreateTjht.set("LEASE_ADD", boTjhtgl.getString("LEASE_ADD"));
                         boCreateTjht.set("LEASE_AREA", boTjhtgl.getString("LEASE_AREA"));
@@ -626,7 +625,7 @@ public class DataToQXController {
                         boCreateTjht.set("LEASE_DEPOSIT", boTjhtgl.getString("LEASE_DEPOSIT"));
                     }
 
-                    if (UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
+                    if (!UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
                         boCreateTjht.set("CON_NM", boTjhtgl.getString("CON_NM"));
                         boCreateTjht.set("CON_AMT", boTjhtgl.getString("CON_AMT"));
                         boCreateTjht.set("PRJ_NM_LVL1", boTjhtgl.getString("PRJ_NM_LVL1"));
@@ -637,10 +636,10 @@ public class DataToQXController {
                         boCreateTjht.set("COPIES", boTjhtgl.getString("COPIES"));
                         boCreateTjht.set("OCCURRED_AMT", boTjhtgl.getString("OCCURRED_AMT"));
                         boCreateTjht.set("INVOICE_AMT", boTjhtgl.getString("INVOICE_AMT"));
-                        BigDecimal bdOccAmt = new BigDecimal(boTjhtgl.getString("OCCURRED_AMT"));
-                        BigDecimal bdInvoAmt = new BigDecimal(boTjhtgl.getString("INVOICE_AMT"));
+                        BigDecimal bdOccAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("OCCURRED_AMT"));
+                        BigDecimal bdInvoAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("INVOICE_AMT"));
                         BigDecimal bdUninAmt = bdOccAmt.subtract(bdInvoAmt);
-                        boCreateTjht.set("UNINVOICED_AMT", bdUninAmt);
+                        boCreateTjht.set("UNINVOICED_AMT", tjhtglUtil.amountToString(bdUninAmt));
                     }
 
                     boCreateTjht.set("APPLY_TYPE", "0");
@@ -703,15 +702,15 @@ public class DataToQXController {
                     String BINDID = rowMap.getString("BINDID");
                     String KSSJ = rowMap.getString("KSSJ");
                     String JSSJ = rowMap.getString("JSSJ");
-                    if (TBLX.equals("0")) {
-                        sqls = " AND s.CREATETIME<= TO_DATE('" + JSSJ + "', 'YYYY-MM-DD')  AND s.CREATETIME => TO_DATE('" + KSSJ + "', 'YYYY-MM-DD') ";
-                        sqls1 = " AND s.CREATETIME<= TO_DATE('" + JSSJ + "', 'YYYY-MM-DD')  AND s.CREATETIME => TO_DATE('" + KSSJ + "', 'YYYY-MM-DD') ";
+                    if ("0".equals(TBLX)) {
+                        sqls = " AND s.CREATETIME<= TO_DATE('" + tjhtglUtil.sqlEscape(JSSJ) + "', 'YYYY-MM-DD')  AND s.CREATETIME >= TO_DATE('" + tjhtglUtil.sqlEscape(KSSJ) + "', 'YYYY-MM-DD') ";
+                        sqls1 = " AND s.CREATETIME<= TO_DATE('" + tjhtglUtil.sqlEscape(JSSJ) + "', 'YYYY-MM-DD')  AND s.CREATETIME >= TO_DATE('" + tjhtglUtil.sqlEscape(KSSJ) + "', 'YYYY-MM-DD') ";
                     } else {
-                        sqls = " AND NVL( CON_NO ,MA_CON_NO )  in (select SPDH from BO_EU_ZXTB_Z   where bindid='" + BINDID + "'  )";
-                        sqls1 = " AND SPDH in (select SPDH from BO_EU_ZXTB_Z   where bindid='" + BINDID + "'  )";
+                        sqls = " AND NVL( CON_NO ,MA_CON_NO )  in (select SPDH from BO_EU_ZXTB_Z   where bindid='" + tjhtglUtil.sqlEscape(BINDID) + "'  )";
+                        sqls1 = " AND SPDH in (select SPDH from BO_EU_ZXTB_Z   where bindid='" + tjhtglUtil.sqlEscape(BINDID) + "'  )";
                     }
                     this.lshttb(sqls, sqls1);
-                    DBSql.update(" update BO_EU_ZXTB_M set STATE='1' where bindid='" + BINDID + "'");
+                    DBSql.update(" update BO_EU_ZXTB_M set STATE='1' where bindid=?", new Object[]{BINDID});
                 }
             }
         } catch (Exception ex) {
@@ -723,57 +722,50 @@ public class DataToQXController {
     public void lshttb(String sqls, String sqls1) {
         String sql = "";
         List<RowMap> dataList = null;
-        sql = "SELECT NVL( CON_NO ,MA_CON_NO ) AS HTDH,ID,BINDID  from BO_TJ_HTSQJL  where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls;
+        sql = "SELECT NVL( CON_NO ,MA_CON_NO ) AS HTDH,ID,BINDID  from BO_TJ_HTSQJL s where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls;
         log.info("获取需要补偿的合同:{}", sql);
         dataList = DBSql.getMaps(sql, new Object[0]);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String strHtbh = rowMap.getString("HTDH");
                 String BINDID = rowMap.getString("BINDID");
-                String strJehjSql = DBSql.getString("SELECT NVL(SUM(FKJEHJ), 0) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + " GROUP BY M.CONTRACT_NUMBER )");
-                String cxJehjSql = DBSql.getString("SELECT NVL(SUM(BXJEHJ), 0) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + " GROUP BY M.CONTRACT_NUMBER )");
-                log.info("UpdateExecutionTrackingPassJob: 历史补偿开始        审批单号（strHtbh）：{}   BINDID：{}", strHtbh, BINDID);
-                if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:{}", strJehjSql);
-                    DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
-                    DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
-                    Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
-                    Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
-                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
-                    DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
-                    String CON_AMTSql = DBSql.getString("SELECT NVL(SUM(FK_AMT), 0)  from  BO_TJ_FK_PLAN  where BINDID='" + BINDID + "'");
-                    Double CON_AMT = Double.parseDouble(com.alipay.sofa.common.profile.StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
-                    double KYYE = CON_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_TJ_HTSQJL  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
-                } else {
-                    strJehjSql = "0";
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:{}", strJehjSql);
-                    DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
-                    DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
-                    Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
-                    Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
-                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
-                    DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
-                    String CON_AMTSql = DBSql.getString("SELECT NVL(SUM(FK_AMT), 0)  from  BO_TJ_FK_PLAN  where BINDID='" + BINDID + "'");
-                    Double CON_AMT = Double.parseDouble(com.alipay.sofa.common.profile.StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
-                    double KYYE = CON_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_TJ_HTSQJL  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
+                if (UtilString.isEmpty(strHtbh) || UtilString.isEmpty(BINDID)) {
+                    continue;
                 }
+                String htbhEsc = tjhtglUtil.sqlEscape(strHtbh);
+                String strJehjSql = DBSql.getString("SELECT NVL(SUM(FKJEHJ), 0) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                String cxJehjSql = DBSql.getString("SELECT NVL(SUM(BXJEHJ), 0) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                log.info("UpdateExecutionTrackingPassJob: 历史补偿开始        审批单号（strHtbh）：{}   BINDID：{}", strHtbh, BINDID);
+                boolean hasOcc = strJehjSql != null && !"null".equals(strJehjSql) && !strJehjSql.isEmpty();
+                BigDecimal occ = hasOcc ? tjhtglUtil.toBigDecimal(strJehjSql) : BigDecimal.ZERO;
+                BigDecimal inv = tjhtglUtil.toBigDecimal(cxJehjSql);
+                BigDecimal unin = occ.subtract(inv);
+                String conAmtStr = DBSql.getString("SELECT NVL(SUM(FK_AMT), 0) AS AMT from  BO_TJ_FK_PLAN  where BINDID=?", new Object[]{BINDID});
+                BigDecimal kyye = tjhtglUtil.toBigDecimal(conAmtStr).subtract(occ);
+                DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT=?, INVOICE_AMT=?, YSLJ_AMT=?, KYYE=? where BINDID=?",
+                        new Object[]{tjhtglUtil.amountToString(occ), tjhtglUtil.amountToString(inv),
+                                tjhtglUtil.amountToString(unin), tjhtglUtil.amountToString(kyye), BINDID});
 
-                String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM ( SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " " + " UNION ALL" + " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + ")";
+                String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM ( SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " " + " UNION ALL" + " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + ")";
                 List<RowMap> dataLists = DBSql.getMaps(ETSql, new Object[0]);
-                log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:{}", dataLists);
                 if (dataLists != null && !dataLists.isEmpty()) {
                     for (RowMap rowMaps : dataLists) {
-                        log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:{}", rowMaps.getString("DJBH"));
-                        BO boSjfkjl = new BO();
                         String DJBH = rowMaps.getString("DJBH");
-                        String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_TJ_SJFKJL where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
-                        if (DJBHSTATE.equals("0")) {
-                            boSjfkjl.set("DJBH", rowMaps.getString("DOCUMENT_NUMBER"));
-                            boSjfkjl.set("FKJEHJ", rowMaps.getString("TOTAL_PAYMENT"));
-                            boSjfkjl.set("BXJEHJ", rowMaps.getString("TOTAL_REIMBURSEMENT"));
-                            SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, BINDID, "admin");
+                        if (UtilString.isEmpty(DJBH)) {
+                            continue;
+                        }
+                        log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:{}", DJBH);
+                        int count = DBSql.getInt("SELECT COUNT(*) FROM BO_TJ_SJFKJL WHERE DJBH=? AND BINDID=?", new Object[]{DJBH, BINDID});
+                        if (count == 0) {
+                            BO boSjfkjl = new BO();
+                            boSjfkjl.set("DJBH", DJBH);
+                            boSjfkjl.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
+                            boSjfkjl.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
+                            try {
+                                SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, BINDID, "admin");
+                            } catch (Exception ex) {
+                                log.error("UpdateExecutionTrackingPassJob: 新增 BO_TJ_SJFKJL 失败 DJBH={} BINDID={}", DJBH, BINDID, ex);
+                            }
                         }
                     }
                 }
@@ -781,75 +773,54 @@ public class DataToQXController {
         }
 
         log.info("UpdateExecutionTrackingPassJob: 四月份以前旧的流程补偿结束  ");
-        sql = "SELECT  SPDH,ID,BINDID  from BO_EU_TJHTGLP_SPD  where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls1;
+        sql = "SELECT  SPDH,ID,BINDID  from BO_EU_TJHTGLP_SPD s where  BINDID in (SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'  ) " + sqls1;
         log.info("获取需要补偿的合同:{}", sql);
         dataList = DBSql.getMaps(sql, new Object[0]);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
                 String strHtbh = rowMap.getString("SPDH");
                 String BINDID = rowMap.getString("BINDID");
-                String strJehjSql = DBSql.getString("SELECT NVL(SUM(FKJEHJ), 0) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + " GROUP BY M.CONTRACT_NUMBER )");
-                String cxJehjSql = DBSql.getString("SELECT NVL(SUM(BXJEHJ), 0) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                if (UtilString.isEmpty(strHtbh) || UtilString.isEmpty(BINDID)) {
+                    continue;
+                }
+                String htbhEsc = tjhtglUtil.sqlEscape(strHtbh);
+                String strJehjSql = DBSql.getString("SELECT NVL(SUM(FKJEHJ), 0) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + " GROUP BY M.CONTRACT_NUMBER )");
+                String cxJehjSql = DBSql.getString("SELECT NVL(SUM(BXJEHJ), 0) AS BXJEHJ FROM ( SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " GROUP BY M.HTDH" + " UNION ALL" + " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + " GROUP BY M.CONTRACT_NUMBER )");
                 log.info("UpdateExecutionTrackingPassJob: 补偿开始        审批单号（strHtbh）：{}   BINDID：{}", strHtbh, BINDID);
-                if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:{}", strJehjSql);
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
-                    Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
-                    double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
-                    String CON_AMTSql = DBSql.getString("SELECT ZFPHJ_AMT  from  BO_EU_TJHTGLP_SPD  where BINDID='" + BINDID + "'");
-                    Double CON_AMT = Double.parseDouble(com.alipay.sofa.common.profile.StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
-                    double KYYE = CON_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
-                    String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM ( SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " " + " UNION ALL" + " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + ")";
-                    List<RowMap> dataLists = DBSql.getMaps(ETSql, new Object[0]);
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:{}", dataLists);
-                    if (dataLists != null && !dataLists.isEmpty()) {
-                        for (RowMap rowMaps : dataLists) {
-                            log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:{}", rowMaps.getString("DJBH"));
-                            BO boZfr = new BO();
-                            String DJBH = rowMaps.getString("DJBH");
-                            String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
-                            if (DJBHSTATE.equals("0")) {
-                                boZfr.set("DJBH", rowMaps.getString("DJBH"));
-                                boZfr.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
-                                boZfr.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
-                                boZfr.set("FK_DATE", rowMaps.getString("CREATEDATE"));
-                                boZfr.set("STATE", "T");
-                                SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", boZfr, BINDID, "admin");
-                            }
+                boolean hasOcc = strJehjSql != null && !"null".equals(strJehjSql) && !strJehjSql.isEmpty();
+                BigDecimal occ = hasOcc ? tjhtglUtil.toBigDecimal(strJehjSql) : BigDecimal.ZERO;
+                BigDecimal inv = tjhtglUtil.toBigDecimal(cxJehjSql);
+                BigDecimal unin = occ.subtract(inv);
+                String conAmtSql = hasOcc
+                        ? "SELECT ZFPHJ_AMT AS AMT  from  BO_EU_TJHTGLP_SPD  where BINDID=?"
+                        : "SELECT CON_AMT AS AMT  from  BO_EU_TJHTGLP_SPD  where BINDID=?";
+                String conAmtStr = DBSql.getString(conAmtSql, new Object[]{BINDID});
+                BigDecimal kyye = tjhtglUtil.toBigDecimal(conAmtStr).subtract(occ);
+                DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT=?, INVOICE_AMT=?, UNINVOICED_AMT=?, KYYE=? where BINDID=?",
+                        new Object[]{tjhtglUtil.amountToString(occ), tjhtglUtil.amountToString(inv),
+                                tjhtglUtil.amountToString(unin), tjhtglUtil.amountToString(kyye), BINDID});
+
+                String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM ( SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + htbhEsc + "'" + " " + " UNION ALL" + " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + htbhEsc + "'" + ")";
+                List<RowMap> dataLists = DBSql.getMaps(ETSql, new Object[0]);
+                if (dataLists != null && !dataLists.isEmpty()) {
+                    for (RowMap rowMaps : dataLists) {
+                        String DJBH = rowMaps.getString("DJBH");
+                        if (UtilString.isEmpty(DJBH)) {
+                            continue;
                         }
-                    }
-                } else {
-                    strJehjSql = "0";
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:{}", strJehjSql);
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
-                    Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
-                    Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
-                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
-                    String CON_AMTSql = DBSql.getString("SELECT CON_AMT  from  BO_EU_TJHTGLP_SPD  where BINDID='" + BINDID + "'");
-                    Double CON_AMT = Double.parseDouble(com.alipay.sofa.common.profile.StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
-                    double KYYE = CON_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
-                    String ETSql = "SELECT CREATEDATE,FKJEHJ,BXJEHJ,DJBH FROM ( SELECT M.CREATEDATE,M.FKJEHJ,M.BXJEHJ,M.DJBH FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')   AND M.HTDH = '" + strHtbh + "'" + " " + " UNION ALL" + " SELECT  M.CREATEDATE,M.TOTAL_PAYMENT AS FKJEHJ,M.TOTAL_REIMBURSEMENT AS BXJEHJ,M.DOCUMENT_NUMBER AS DJBH" + " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" + " WHERE M.BINDID = P.ID" + " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')" + " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" + ")";
-                    List<RowMap> dataLists = DBSql.getMaps(ETSql, new Object[0]);
-                    log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_dataLists:{}", dataLists);
-                    if (dataLists != null && !dataLists.isEmpty()) {
-                        for (RowMap rowMaps : dataLists) {
-                            log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:{}", rowMaps.getString("DJBH"));
+                        log.info("获取需要补偿的合同UpdateExecutionTrackingPassJob_DJBH:{}", DJBH);
+                        int count = DBSql.getInt("SELECT COUNT(*) FROM BO_EU_TJHTGLS_ZFR WHERE DJBH=? AND BINDID=?", new Object[]{DJBH, BINDID});
+                        if (count == 0) {
                             BO boZfr = new BO();
-                            String DJBH = rowMaps.getString("DJBH");
-                            String DJBHSTATE = DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='" + DJBH + "' and BINDID='" + BINDID + "'");
-                            if (DJBHSTATE.equals("0")) {
-                                boZfr.set("DJBH", rowMaps.getString("DJBH"));
-                                boZfr.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
-                                boZfr.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
-                                boZfr.set("FK_DATE", rowMaps.getString("CREATEDATE"));
-                                boZfr.set("STATE", "T");
+                            boZfr.set("DJBH", DJBH);
+                            boZfr.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
+                            boZfr.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
+                            boZfr.set("FK_DATE", rowMaps.getString("CREATEDATE"));
+                            boZfr.set("STATE", "T");
+                            try {
                                 SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", boZfr, BINDID, "admin");
+                            } catch (Exception ex) {
+                                log.error("UpdateExecutionTrackingPassJob: 新增 BO_EU_TJHTGLS_ZFR 失败 DJBH={} BINDID={}", DJBH, BINDID, ex);
                             }
                         }
                     }

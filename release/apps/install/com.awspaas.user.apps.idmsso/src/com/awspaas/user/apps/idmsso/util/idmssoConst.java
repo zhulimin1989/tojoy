@@ -30,5 +30,17 @@ public class idmssoConst {
 //    public static final String OA_DONE_URL = "https://testoa.tjos.com/api/sys-notify/sysNotifyTodoRestService/setTodoDone";
 //
     public static final String BPM_TASK_SCOPEID = "00000000-0000-0000-0000-000000000000";
-    public static final long TIME_OF_DURATION = 600;
+    /**
+     * 连接超时时间（秒）。原值600秒会让流程事件线程/定时任务长时间阻塞，这里统一收敛为合理值，
+     * 失败由调用方异步重试或记录日志，不再拖垮工作流事件线程。
+     */
+    public static final long CONNECT_TIME_OF_DURATION = 3;
+    /**
+     * 读/写超时时间（秒）
+     */
+    public static final long TIME_OF_DURATION = 10;
+    /**
+     * 单次请求整体超时时间（秒）
+     */
+    public static final long CALL_TIME_OF_DURATION = 15;
 }

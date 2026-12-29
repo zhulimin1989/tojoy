@@ -19,6 +19,7 @@ import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fundingplan.util.ZJJHSyncUtil;
 import com.tojoy.apps.fundingplan.util.publicBaseUtil;
 
 public class TpushDataJob implements IJob {
@@ -37,9 +38,7 @@ public class TpushDataJob implements IJob {
 		
         
         
-        DBSql.update("delete  from  BO_EU_ZJJHYWXTB_M");
-        DBSql.update("INSERT INTO BO_EU_ZJJHYWXTB_M  SELECT * FROM BO_EU_YWXTB_M");
-        DBSql.update("update  BO_EU_ZJJHYWXTB_M   set SSJT='d07454c6-2f05-4e53-ba3b-9f7f88e25d2e'     where   TBZX='战略合作中心'  and   SSJT='3fae933b-adcf-4c07-b810-666e79bc937b' ");
+        ZJJHSyncUtil.sync();
         
 		
 		//获取需要推送的 资金计划数据
@@ -238,7 +237,7 @@ public class TpushDataJob implements IJob {
 	public static String mounthP(){
 		  
 		Calendar cal = Calendar.getInstance();
-		int month = cal.get(Calendar.MONTH) + 2; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
+		int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
 		System.out.println(month);
 		String  Lname="";
 		if(month==1){
@@ -286,7 +285,7 @@ public class TpushDataJob implements IJob {
 		if(month==12){
 			Lname="TWELVE";
 		}
-		Lname="SEVEN";
+		
 		return Lname;
 	}
 	

@@ -174,11 +174,11 @@ public class fundingplanDataNewController {
 	       				 String HXYF=rowMap.getString("HXYF");
 	       				 String yf= baseUtil.convertYearMonthToEnglish(HXYF);
 	       				 String ID=rowMap.getString("ID");
-	       				 
-	       				 DBSql.update("update  BO_EU_NDJYHZ_JT  set   LYSJZX=NULL,LYSJZXHJ=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL");
-	       				 DBSql.update("update  BO_EU_NDJYHZS_TJJT  set   LYSJZX=NULL,LYSJZXHJ=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL");
-	       				 DBSql.update("update  BO_EU_NDJY_S  set   LYSJZX=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL   WHERE BM NOT in ('1.1','1.2','2.1','2.4','2.9','2.10','3.1','4.1','4.2','4.3')");
-	       				 DBSql.update("DELETE FROM BO_EU_ZXS_GC  WHERE ZXLX='0'");
+	       				 String fiscalPeriod = baseUtil.getFiscalPeriod(HXYF);
+	       				 DBSql.update("update  BO_EU_NDJYHZ_JT  set   LYSJZX=NULL,LYSJZXHJ=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL where bindid in (select bindid from BO_EU_1769762790931 where SSYF='"+fiscalPeriod+"')");
+	       				 DBSql.update("update  BO_EU_NDJYHZS_TJJT  set   LYSJZX=NULL,LYSJZXHJ=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL where bindid in (select bindid from BO_EU_NDJYHZM_TJJT where SSYF='"+fiscalPeriod+"')");
+	       				 DBSql.update("update  BO_EU_NDJY_S  set   LYSJZX=NULL,DYZX=NULL,NDYSDC=NULL,"+yf+"=NULL   WHERE BM NOT in ('1.1','1.2','2.1','2.4','2.9','2.10','3.1','4.1','4.2','4.3')  and bindid in (select bindid from BO_EU_NDJY_M where SSYF='"+fiscalPeriod+"')");
+	       				 DBSql.update("DELETE FROM BO_EU_ZXS_GC  WHERE ZXLX='0' AND SSYF='"+HXYF+"'");
 	       				 DBSql.update("UPDATE  BO_EU_APMGT_YGM  SET PAYMENT_DATE=UPDATEDATE  where  PAYMENT_DATE is NULL  AND ISEND='1' ");
 	       				 DBSql.update("UPDATE  BO_EU_APMGT_DGM  SET PAYMENT_DATE=UPDATEDATE  where  PAYMENT_DATE is NULL  AND ISEND='1' ");
 	       				 

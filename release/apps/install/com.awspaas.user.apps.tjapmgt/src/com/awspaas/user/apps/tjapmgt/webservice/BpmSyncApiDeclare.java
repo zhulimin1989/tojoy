@@ -223,7 +223,7 @@ public class BpmSyncApiDeclare {
         args.put("code",code);
         args.put("system",system);
         return execute(args, "VIEW_TJ_HT_DANM a",
-                "closed=0 and skzh is not null AND UNIFIED_CD = '"+code+"'",
+                "closed=0 and skzh is not null AND UNIFIED_CD = '"+escapeSqlLiteral(code)+"'",
                 "distinct QSF as name,UNIFIED_CD as code,skzh as accnum,KHHNM,CLOSED"
         );
     }
@@ -264,9 +264,9 @@ public class BpmSyncApiDeclare {
                         " LEFT JOIN BO_EU_TJHTGLS_QSF qsf ON qsf.bindid = a.bindid AND qsf.cust_code <> spd.rev_comp_pk ",
 
                 // =====================  WHERE 条件 =====================
-                " (  a.OPERATOR='"+jbr+"' " +
-                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.MA_CON_NO||'(,|$)'))"+
-                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.spdh||'(,|$)')) )"+
+                " (  a.OPERATOR='"+escapeSqlLiteral(jbr)+"' " +
+                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+escapeSqlLiteral(jbr)+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.MA_CON_NO||'(,|$)'))"+
+                        " or exists (select 1 from BO_TJ_FYCZ_GRSQ t  where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+escapeSqlLiteral(jbr)+"' and SQ_DJLX='1'and REGEXP_LIKE(t.DJBH, '(^|,)'||a.spdh||'(,|$)')) )"+
                         //" or (a.MA_CON_NO in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"' and SQ_DJLX='1') ) " +
                         //" or (a.spdh in (select DJBH from BO_TJ_FYCZ_GRSQ where SQ_KSR<=SYSDATE and SQ_JSR>=SYSDATE and SQ_USER='"+jbr+"'  and SQ_DJLX='1') ))" +
                         " and ENDTIME is NOT NULL " ,
@@ -457,7 +457,7 @@ public class BpmSyncApiDeclare {
                 String strFkdwZHSql = "select DISTINCT UNIFIED_CD,ACCTNO,KHHNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='" + payment_unit + "' and nvl(DEF,'')='Y' and CLOSED=0";
                 RowMap fkdwYHZHMap = DBSql.getMap(strFkdwZHSql, new Object[]{});
                 if(fkdwYHZHMap!=null && fkdwYHZHMap.size()>0){
-                    boDGM.set("PAYMENT_ACCOUNT", skdwMap.getString("ACCTNO"));
+                    boDGM.set("PAYMENT_ACCOUNT", fkdwYHZHMap.getString("ACCTNO"));
                 }
 
             }else{
@@ -631,7 +631,10 @@ public class BpmSyncApiDeclare {
 
                 SDK.getBOAPI().create("BO_EU_APMGT_DGM", boDGM, processInstance, uc);
 
-                bindid=boDGM.getId();
+                bindid=boDGM.getBindId();
+                if(!StringUtils.isNotEmpty(bindid)){
+                    bindid=processInstance.getId();
+                }
                 processInstanceId=processInstance.getId();
                 if (lsFks.size() > 0)
                 {
@@ -784,13 +787,21 @@ public class BpmSyncApiDeclare {
 
         }catch (Exception e) {
             System.out.println("旅途管家接口BpmSyncApi.syncDGM 异常："+e.getMessage());
-            if(!StringUtils.isNotEmpty(bindid)){
-                SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGM",bindid);
-                SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGPD",bindid);
-                SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGRD",bindid);
+            if(StringUtils.isNotEmpty(bindid)){
+                try {
+                    SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGM",bindid);
+                    SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGPD",bindid);
+                    SDK.getBOAPI().removeByBindId("BO_EU_APMGT_DGRD",bindid);
+                } catch (Exception cleanupEx) {
+                    System.out.println("旅途管家接口BpmSyncApi.syncDGM 回滚表单异常："+cleanupEx.getMessage());
+                }
             }
-           if((!StringUtils.isNotEmpty(processInstanceId))&& (!StringUtils.isNotEmpty(jbr) )){
-               SDK.getProcessAPI().deleteById(processInstanceId, jbr);
+           if(StringUtils.isNotEmpty(processInstanceId) && StringUtils.isNotEmpty(jbr)){
+               try {
+                   SDK.getProcessAPI().deleteById(processInstanceId, jbr);
+               } catch (Exception cleanupEx) {
+                   System.out.println("旅途管家接口BpmSyncApi.syncDGM 回滚流程异常："+cleanupEx.getMessage());
+               }
            }
 
             return error("系统异常：" + e.getMessage());
@@ -1237,10 +1248,11 @@ public class BpmSyncApiDeclare {
                 return error("签名校验失败");
             }
 
-            // 2. 分页参数（空的话给默认值）
-            int pageNum = (pageIndex == null || pageIndex.isEmpty()) ? 1 : Integer.parseInt(pageIndex);
-            int pageSizeInt = (pageSize == null || pageSize.isEmpty()) ? 100 : Integer.parseInt(pageSize);
+            // 2. 分页参数（空或非法时给默认值，限制最大每页条数，防止一次性拉取过多数据）
+            int pageNum = parsePositiveInt(pageIndex, 1);
+            int pageSizeInt = parsePositiveInt(pageSize, 100);
             if (pageSizeInt > 100) pageSizeInt = 100;
+            if (pageNum > 100000) pageNum = 100000;
             int startRow = (pageNum - 1) * pageSizeInt;
             int endRow = pageNum * pageSizeInt;
 
@@ -1250,10 +1262,10 @@ public class BpmSyncApiDeclare {
 
             if("BpmSyncApi.queryHTInfo".equals(cmd)){
                 if (fkdw!=null) {
-                    sqlWhere.append("AND  spd.rev_comp_pk = '"+fkdw+"'");
+                    sqlWhere.append("AND  spd.rev_comp_pk = '"+escapeSqlLiteral(fkdw)+"'");
                 }
                 if (skdw!=null) {
-                    sqlWhere.append("AND  qsf.CUST_CODE = '"+skdw+"'");
+                    sqlWhere.append("AND  qsf.CUST_CODE = '"+escapeSqlLiteral(skdw)+"'");
                 }
                 if(fkdw==null && skdw==null){
                     sqlWhere.append(" AND spd.rev_comp_pk IS NOT NULL ");
@@ -1357,6 +1369,22 @@ public class BpmSyncApiDeclare {
         // 生成签名并对比
         String localSig = ApiUtils.makeSig(params, PARTNER_SECRET, null);
         return localSig.equals(sig) ? "true" : error("签名校验失败");
+    }
+
+    private int parsePositiveInt(String value, int defaultValue) {
+        if (value == null || value.trim().isEmpty()) {
+            return defaultValue;
+        }
+        try {
+            int parsed = Integer.parseInt(value.trim());
+            return parsed > 0 ? parsed : defaultValue;
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
+    }
+
+    private String escapeSqlLiteral(String value) {
+        return value == null ? "" : value.replace("'", "''");
     }
 
     // ======== 工具方法：非 null 才放入 map ========

@@ -33,6 +33,7 @@ import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.file.Files;
+import java.text.ParsePosition;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -201,9 +202,10 @@ public class SyncContractToBpmApi {
      */
     private static final int MAX_BATCH_SIZE = 50;
     /**
-     * 单次请求体最大 UTF-8 字节数：200MB。
+     * 单次请求体最大 UTF-8 字节数：128MB（可容纳单个 80MB 附件的 Base64 约 107MB 及少量元数据）。
+     * 请求体已整体作为 String 传入，限制解码前内存占用，避免超大报文导致 OOM。
      */
-    private static final long MAX_REQUEST_BYTES = 200L * 1024 * 1024;
+    private static final long MAX_REQUEST_BYTES = 128L * 1024 * 1024;
 
     private static final Logger log = LoggerFactory.getLogger(SyncContractToBpmApi.class);
 
@@ -233,6 +235,11 @@ public class SyncContractToBpmApi {
                                @Param(value = "format", required = true) String format) {
         try {
             log.info("SyncContractToBpmApi.syncContract 收到请求, dataLen={}", data == null ? 0 : data.length());
+            // UTF-8 编码字节数必然不小于字符数，先用 O(1) 的 length 判断拦截超大报文，避免全量扫描/编码计算
+            if (data != null && data.length() > MAX_REQUEST_BYTES) {
+                log.warn("SyncContractToBpmApi.syncContract 请求体字符数过大 chars={} limit={}", data.length(), MAX_REQUEST_BYTES);
+                return error("请求体超过" + (MAX_REQUEST_BYTES / 1024 / 1024) + "MB限制：" + data.length() + "字符");
+            }
             long requestBytes = data == null ? 0L : utf8Length(data);
             if (requestBytes > MAX_REQUEST_BYTES) {
                 log.warn("SyncContractToBpmApi.syncContract 请求体过大 bytes={} limit={}", requestBytes, MAX_REQUEST_BYTES);
@@ -2734,12 +2741,19 @@ public class SyncContractToBpmApi {
         if (StringUtils.isEmpty(s)) {
             return null;
         }
+        String text = s.trim();
+        if (text.length() == 0) {
+            return null;
+        }
         String[] fmts = {"yyyy-MM-dd", "yyyy/MM/dd", "yyyyMMdd", "yyyy-MM-dd HH:mm:ss"};
         for (String f : fmts) {
-            try {
-                return new SimpleDateFormat(f).parse(s.trim());
-            } catch (Exception ignore) {
-                // next
+            SimpleDateFormat sdf = new SimpleDateFormat(f);
+            // 非宽松模式拒绝 2024-02-30 等非法日期，并要求完整消费输入，避免 "2024-01-01abc" 被误解析
+            sdf.setLenient(false);
+            ParsePosition pos = new ParsePosition(0);
+            Date date = sdf.parse(text, pos);
+            if (date != null && pos.getIndex() == text.length()) {
+                return date;
             }
         }
         return null;

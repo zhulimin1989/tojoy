@@ -147,7 +147,7 @@ public class syncTjapmgtDgDataToNcc extends ServiceDelegate {
                 String accountDepartmentPk = boBxs.get("ACCOUNT_DEPARTMENT_PK") == null ? null : boBxs.get("ACCOUNT_DEPARTMENT_PK").toString().trim();
                 // 核算部门及上级部门4A层级（同一单据内按部门ID缓存）
                 List<TJFourADeptVo> fourADeptList = DeptUtils.getFourADeptListByBpmDeptId(accountDepartmentPk, fourADeptCache);
-                // 核算部门ID(4A系统，取ORGDEPARTMENT.EXT1)
+                // 核算部门ID(4A系统，取ORGDEPARTMENT.DEPARTMENTNO)
                 String dept = DeptUtils.getCurrentFourADeptId(fourADeptList);
                 if (dept.isEmpty() && accountDepartmentPk != null && !accountDepartmentPk.isEmpty()) {
                     // 兼容老单据：旧部门编码（带下划线）在ORGDEPARTMENT中查不到时，沿用原ACCOUNT_DEPARTMENT_PK

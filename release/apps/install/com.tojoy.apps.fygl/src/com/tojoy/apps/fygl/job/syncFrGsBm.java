@@ -34,32 +34,32 @@ public class syncFrGsBm implements IJob {
 
     @Override
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
-        //SimpleDateFormat df1 = new SimpleDateFormat("yyyy-MM-dd 00:00:00");
         SimpleDateFormat df2 = new SimpleDateFormat("yyyy-MM-dd 23:59:59");
-        String beginDate = "";
-        String endDate = "";
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        // 系统定时执行默认区间
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DATE, -15);
+        Date dateTmp = calendar.getTime();
+        String beginDate = df.format(dateTmp);
+        Calendar nowDate = Calendar.getInstance();
+        Date nDate = nowDate.getTime();
+        String endDate = df2.format(nDate);
 
         String sql_date = "select BEGIN_DATE,END_DATE FROM BO_EU_START";
         Map<String, Object> map_date = DBSql.getMap(sql_date, new Object[]{});
         if (map_date != null) {
             // 手工执行
-            beginDate = (String) map_date.get("BEGIN_DATE");
-            endDate = (String) map_date.get("END_DATE");
-
+            String strBegin = map_date.get("BEGIN_DATE") == null ? "" : String.valueOf(map_date.get("BEGIN_DATE")).trim();
+            String strEnd = map_date.get("END_DATE") == null ? "" : String.valueOf(map_date.get("END_DATE")).trim();
+            if (!strBegin.isEmpty()) {
+                beginDate = strBegin;
+            }
+            if (!strEnd.isEmpty()) {
+                endDate = strEnd;
+            }
             System.out.println("法人单位部门同步开始时间BO_EU_START  dBegin:" + beginDate);
             System.out.println("法人单位部门同步结束时间BO_EU_START  dEnd:" + endDate);
         } else {
-            // 系统定时执行
-            Calendar calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, -15); // 得到前一天
-            Date dateTmp = calendar.getTime();
-            SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-            beginDate = df.format(dateTmp);
-
-            Calendar nowDate = Calendar.getInstance();
-            Date nDate = nowDate.getTime(); // 当天日期
-            endDate = df2.format(nDate);
-
             System.out.println("法人单位部门同步开始时间nowDate  dBegin:" + beginDate);
             System.out.println("法人单位部门同步结束时间nowDate  dEnd:" + endDate);
         }
@@ -94,15 +94,21 @@ public class syncFrGsBm implements IJob {
                 + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+        if (rdsapi == null) {
+            LogAPI.getLogger(this.getClass()).error("法人单位同步未取得NCC数据库服务");
+            return;
+        }
         List<RowMap> lsData = rdsapi.getMaps(strSql);
-        if (!lsData.isEmpty()) {
+        if (lsData != null && !lsData.isEmpty()) {
             System.out.println("法人单位部门同步开始时间lsData：" + lsData.get(0));
-            String strUnfiedCd = "";
             for (RowMap rmData : lsData) {
-                if (null != rmData.get("UNIFIED_CD")) {
-                    strUnfiedCd = rmData.get("UNIFIED_CD").toString();
-                } else {
-                    LogAPI.getLogger(rmData.get("DEPARTMENTNAME") + "的统一社会信息代码为空！");
+                if (rmData == null) {
+                    continue;
+                }
+                String strUnfiedCd = rmData.get("UNIFIED_CD") == null ? "" : String.valueOf(rmData.get("UNIFIED_CD")).trim();
+                if (strUnfiedCd.isEmpty()) {
+                    LogAPI.getLogger(this.getClass()).warn(rmData.get("DEPARTMENTNAME") + "的统一社会信息代码为空！");
+                    continue;
                 }
                 BO boDaata = new BO();
                 boDaata.set("DEPT_ID", rmData.get("DEPT_ID")); // 部门ID
@@ -122,7 +128,7 @@ public class syncFrGsBm implements IJob {
                 boDaata.set("ACCTNO", rmData.get("ACCTNO")); // 银行账号
                 boDaata.set("KHHNM", rmData.get("KHHNM")); // 开户行
                 boDaata.set("DEF", rmData.get("def1")); // 是否默认
-                BO boQueryData = new BO();
+                BO boQueryData;
                 if (null == rmData.get("ACCTNO")) {
                     boQueryData = SDK.getBOAPI().query("BO_TJ_TJFRDW_DA").addQuery("UNIFIED_CD=", strUnfiedCd).detail();
                 } else {
@@ -159,14 +165,21 @@ public class syncFrGsBm implements IJob {
                 + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+        if (rdsapi == null) {
+            LogAPI.getLogger(this.getClass()).error("法人部门同步未取得NCC数据库服务");
+            return;
+        }
         List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[]{});
-        if (!lsData.isEmpty()) {
-            String strUnfiedCd = "";
+        if (lsData != null && !lsData.isEmpty()) {
+            UserContext uc = UserContext.fromUID("admin");
             for (RowMap rmData : lsData) {
-                if (null != rmData.get("UNIFIED_CD")) {
-                    strUnfiedCd = rmData.get("UNIFIED_CD").toString();
-                } else {
-                    LogAPI.getLogger(rmData.get("DEPT_ID") + "的统一码为空！");
+                if (rmData == null) {
+                    continue;
+                }
+                String strUnfiedCd = rmData.get("UNIFIED_CD") == null ? "" : String.valueOf(rmData.get("UNIFIED_CD")).trim();
+                if (strUnfiedCd.isEmpty()) {
+                    LogAPI.getLogger(this.getClass()).warn(rmData.get("DEPT_ID") + "的统一码为空！");
+                    continue;
                 }
                 BO boDaata = new BO();
                 boDaata.set("DEPT_ID", rmData.get("DEPT_ID")); // 部门ID
@@ -184,16 +197,15 @@ public class syncFrGsBm implements IJob {
                 BO boQueryData = SDK.getBOAPI().query("BO_TJ_TJFRBM_DA").addQuery("UNIFIED_CD=", strUnfiedCd).detail();
                 if (boQueryData == null) {
                     ProcessInstance processInstance = SDK.getProcessAPI().createShortProcessInstance("obj_83c89a2586f74a1f9be6679391fff1f3");
-                    UserContext uc = UserContext.fromUID("admin");
                     SDK.getBOAPI().create("BO_TJ_TJFRBM_DA", boDaata, processInstance, uc);
                     //SDK.getBOAPI().createDataBO("BO_TJ_TJFRBM_DA", boDaata, null);
                 } else {
                     boDaata.setId(boQueryData.getId());
                     SDK.getBOAPI().update("BO_TJ_TJFRBM_DA", boDaata);
                 }
-                DBSql.update("UPDATE BO_TJ_TJFRBM_DA t1 SET PARENT_DEPT = (select     MAX(DEPARTMENTNAME) from BO_TJ_TJFRBM_DA t2 where t1.PARENT_ID=t2.DEPT_ID) WHERE EXISTS (SELECT 1 FROM BO_TJ_TJFRBM_DA t2 where t1.PARENT_ID=t2.DEPT_ID)");
-                
             }
+            // 全量回填上级部门名称，放在循环外只执行一次
+            DBSql.update("UPDATE BO_TJ_TJFRBM_DA t1 SET PARENT_DEPT = (select     MAX(DEPARTMENTNAME) from BO_TJ_TJFRBM_DA t2 where t1.PARENT_ID=t2.DEPT_ID) WHERE EXISTS (SELECT 1 FROM BO_TJ_TJFRBM_DA t2 where t1.PARENT_ID=t2.DEPT_ID)");
         }
     }
 }

@@ -57,4 +57,51 @@ public interface PlzdGateway extends SqlQuery {
 
 	/** 批量将源表多个 bindId 对应数据复制到台账表并删除源数据（同一事务内完成） */
 	void archiveAndRemoveBatch(String boName, String tzName, List<String> bindIds);
+
+	/** 获取跨节点互斥锁（默认单JVM兜底，生产实现使用数据库锁），超时返回false */
+	default boolean tryLock(String key, long timeoutSeconds) {
+		return PlzdLocalLock.tryLock(key, timeoutSeconds);
+	}
+
+	/** 释放互斥锁 */
+	default void unlock(String key) {
+		PlzdLocalLock.unlock(key);
+	}
+
+	/** 清理流程创建后已落库的流程数据及流程实例，清理成功返回true；默认实现无外部流程资源 */
+	default boolean cleanupProcess(Object processHandle, String userId) {
+		return true;
+	}
+
+	/**
+	 * 在事务内先执行删除再批量创建独立数据（如费用查询台账整体重建）。
+	 * 默认实现按先删后建顺序执行，失败时尽力清空半成品数据。
+	 */
+	default void replaceStandaloneData(String boName, String deleteSql, Object[] deleteParams, List<BO> list,
+			String bindId, String user) {
+		try {
+			update(deleteSql, deleteParams);
+			createStandaloneBoList(boName, list, bindId, user);
+		} catch (RuntimeException ex) {
+			try {
+				update(deleteSql, deleteParams);
+			} catch (RuntimeException ignore) {
+			}
+			throw ex;
+		}
+	}
+
+	/**
+	 * 批量创建多组独立数据（每组使用各自bindId），默认按组依次创建。
+	 * 生产实现应在同一事务内完成，失败整体回滚。
+	 */
+	default void createStandaloneGroups(String boName, List<List<BO>> groups, List<String> bindIds, String user) {
+		if (groups == null) {
+			return;
+		}
+		for (int i = 0; i < groups.size(); i++) {
+			String bindId = bindIds != null && i < bindIds.size() ? bindIds.get(i) : "";
+			createStandaloneBoList(boName, groups.get(i), bindId, user);
+		}
+	}
 }

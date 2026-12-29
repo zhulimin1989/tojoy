@@ -99,9 +99,9 @@ public class YSZXSaveAfter_CWGTX extends ExecuteListener implements ExecuteListe
     	 		for (RowMap rowMaps : dataLists) {
     	 			 try {
     	 				 //累月实际执行
-    	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+    	 			BigDecimal LYSJZX=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("LYSJZX")));
     	 			     //年度预算
-    	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+    	 			BigDecimal NDYSHJ=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("NDYSHJ")));
     	 			    //年度预算达成率
     	 			BigDecimal NDYSDC=new BigDecimal("0");
     	 			String ID=rowMaps.getString("ID");  

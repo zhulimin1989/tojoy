@@ -3,8 +3,10 @@ package com.tojoy.apps.fygl.job;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
@@ -33,26 +35,27 @@ public class syncFrGysCust implements IJob {
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
 
         SimpleDateFormat df2 = new SimpleDateFormat("yyyy-MM-dd 23:59:59");
-        String beginDate = "";
-        String endDate = "";
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.DATE, -1); // 得到前一天
+        Date dateTmp = calendar.getTime();
+        String beginDate = df.format(dateTmp);
+        Calendar nowDate = Calendar.getInstance();
+        Date nDate = nowDate.getTime(); // 当天日期
+        String endDate = df2.format(nDate);
 
         String sql_date = "select BEGIN_DATE,END_DATE FROM BO_EU_START";
         Map<String, Object> map_date = DBSql.getMap(sql_date, new Object[]{});
         if (map_date != null) {
             // 手工执行
-            beginDate = (String) map_date.get("BEGIN_DATE");
-            endDate = (String) map_date.get("END_DATE");
-        } else {
-            // 系统定时执行
-            Calendar calendar = Calendar.getInstance();
-            calendar.add(Calendar.DATE, -1); // 得到前一天
-            Date dateTmp = calendar.getTime();
-            SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-            beginDate = df.format(dateTmp);
-
-            Calendar nowDate = Calendar.getInstance();
-            Date nDate = nowDate.getTime(); // 当天日期
-            endDate = df2.format(nDate);
+            String strBegin = map_date.get("BEGIN_DATE") == null ? "" : String.valueOf(map_date.get("BEGIN_DATE")).trim();
+            String strEnd = map_date.get("END_DATE") == null ? "" : String.valueOf(map_date.get("END_DATE")).trim();
+            if (!strBegin.isEmpty()) {
+                beginDate = strBegin;
+            }
+            if (!strEnd.isEmpty()) {
+                endDate = strEnd;
+            }
         }
         // 同步供应商数据
         getGysData(beginDate, endDate);
@@ -98,31 +101,37 @@ public class syncFrGysCust implements IJob {
                 + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+        if (rdsapi == null) {
+            LogAPI.getLogger(this.getClass()).error("供应商同步未取得NCC数据库服务");
+            return;
+        }
         List<RowMap> lsData = rdsapi.getMaps(strSql, new Object[]{});
         // 内部法人单位
         String strNbfrSql = "select DEPARTMENTNAME from BO_TJ_TJFRDW_DA";
         List<RowMap> lsNbfr = DBSql.getMaps(strNbfrSql, new Object[]{});
-        StringBuilder strNbfrData = new StringBuilder();
-        if (!lsData.isEmpty()) {
+        if (lsData != null && !lsData.isEmpty()) {
             String strVd = SDK.getRuleAPI().executeAtScript("@datetime");
-            for (RowMap rmNbfr : lsNbfr) {
-                strNbfrData.append(rmNbfr.getString("DEPARTMENTNAME"));
-                strNbfrData.append(",");
+            Set<String> nbfrNames = new HashSet<String>();
+            if (lsNbfr != null) {
+                for (RowMap rmNbfr : lsNbfr) {
+                    if (rmNbfr != null && rmNbfr.getString("DEPARTMENTNAME") != null) {
+                        nbfrNames.add(rmNbfr.getString("DEPARTMENTNAME").trim());
+                    }
+                }
             }
-            String strUnfiedCd = "";
             for (RowMap rmData : lsData) {
-                if (null != rmData.get("UNIFIED_CD")) {
-                    strUnfiedCd = rmData.get("UNIFIED_CD").toString();
-                } else {
-                    LogAPI.getLogger(rmData.get("GYSNM") + "的统一码为空！");
+                if (rmData == null) {
+                    continue;
                 }
-                String strGysNm = "";
-                if (null != rmData.get("GYSNM")) {
-                    strGysNm = rmData.getString("GYSNM");
+                String strUnfiedCd = rmData.get("UNIFIED_CD") == null ? "" : String.valueOf(rmData.get("UNIFIED_CD")).trim();
+                if (strUnfiedCd.isEmpty()) {
+                    LogAPI.getLogger(this.getClass()).warn(rmData.get("GYSNM") + "的统一码为空！");
+                    continue;
                 }
+                String strGysNm = rmData.get("GYSNM") == null ? "" : String.valueOf(rmData.get("GYSNM")).trim();
                 BO boDaata = new BO();
-                if (strNbfrData.indexOf(strGysNm) == -1) {
-                    boDaata.set("UNIFIED_CD", rmData.get("UNIFIED_CD")); // 统一编码
+                if (strGysNm.isEmpty() || !nbfrNames.contains(strGysNm)) {
+                    boDaata.set("UNIFIED_CD", strUnfiedCd); // 统一编码
                     boDaata.set("VERSION_DATE", strVd); // 版本日期
                     // 是否注销
                     if ("2".equals(rmData.getString("CLOSED"))) {
@@ -192,33 +201,39 @@ public class syncFrGysCust implements IJob {
 
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
+        if (rdsapi == null) {
+            LogAPI.getLogger(this.getClass()).error("客户同步未取得NCC数据库服务");
+            return;
+        }
         List<RowMap> lsData = rdsapi.getMaps(strSql);
         // 内部法人单位
         String strNbfrSql = "select DISTINCT DEPARTMENTNAME from BO_TJ_TJFRDW_DA";
         List<RowMap> lsNbfr = DBSql.getMaps(strNbfrSql);
-        StringBuilder strNbfrData = new StringBuilder();
-        if (!lsData.isEmpty()) {
+        if (lsData != null && !lsData.isEmpty()) {
             String strVd = SDK.getRuleAPI().executeAtScript("@datetime");
-            for (RowMap rmNbfr : lsNbfr) {
-                strNbfrData.append(rmNbfr.getString("DEPARTMENTNAME"));
-                strNbfrData.append(",");
+            Set<String> nbfrNames = new HashSet<String>();
+            if (lsNbfr != null) {
+                for (RowMap rmNbfr : lsNbfr) {
+                    if (rmNbfr != null && rmNbfr.getString("DEPARTMENTNAME") != null) {
+                        nbfrNames.add(rmNbfr.getString("DEPARTMENTNAME").trim());
+                    }
+                }
             }
-            String strUnfiedCd = "";
             for (RowMap rmData : lsData) {
-                if (null != rmData.get("UNIFIED_CD")) {
-                    strUnfiedCd = rmData.get("UNIFIED_CD").toString();
-                } else {
-                    LogAPI.getLogger(rmData.get("CUSTNM") + "的统一码为空！");
+                if (rmData == null) {
+                    continue;
+                }
+                String strUnfiedCd = rmData.get("UNIFIED_CD") == null ? "" : String.valueOf(rmData.get("UNIFIED_CD")).trim();
+                if (strUnfiedCd.isEmpty()) {
+                    LogAPI.getLogger(this.getClass()).warn(rmData.get("CUSTNM") + "的统一码为空！");
+                    continue;
                 }
 
-                String strCustsNm = "";
-                if (null != rmData.get("CUSTNM")) {
-                    strCustsNm = rmData.getString("CUSTNM");
-                }
+                String strCustsNm = rmData.get("CUSTNM") == null ? "" : String.valueOf(rmData.get("CUSTNM")).trim();
                 BO boDaata = new BO();
-                if (!strNbfrData.toString().contains(strCustsNm)) {
+                if (strCustsNm.isEmpty() || !nbfrNames.contains(strCustsNm)) {
                     // 统一编码
-                    boDaata.set("UNIFIED_CD", rmData.get("UNIFIED_CD"));
+                    boDaata.set("UNIFIED_CD", strUnfiedCd);
                     // 版本日期
                     boDaata.set("VERSION_DATE", strVd);
                     // 是否注销

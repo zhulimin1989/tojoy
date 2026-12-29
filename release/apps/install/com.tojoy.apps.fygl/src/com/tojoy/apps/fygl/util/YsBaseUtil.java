@@ -1818,29 +1818,46 @@ public class YsBaseUtil {
 
     //计算
     public static String sumYSJt() {
-        String sql = " SELECT * from  BO_EU_YS_JTTB_M  WHERE ISEND='1' ";
-        List<RowMap> dataList1 = DBSql.getMaps(sql);
+        //按集团+所属月份逐条更新费用预算表，金额与合计均使用集合子查询一次完成，避免逐月、逐行拼 SQL
+        String[] cols = new String[] { "ONEM", "TWOM", "THREEM", "FOURM", "FIVEM", "SIXM", "SEVENM", "EIGHTM", "NINEM", "TENM", "ELEVENM", "TWELVEM" };
+        List<RowMap> dataList1 = DBSql.getMaps("SELECT DISTINCT BINDID,SSJT,SSYF FROM BO_EU_YS_JTTB_M WHERE ISEND='1'");
         if (dataList1 != null && !dataList1.isEmpty()) {
+            StringBuilder monthSet = new StringBuilder();
+            for (int i = 0; i < cols.length; i++) {
+                if (i > 0) {
+                    monthSet.append(',');
+                }
+                monthSet.append("NVL(SUM(y.").append(cols[i]).append("),0)");
+            }
+            String updateMonths = "update BO_EU_YS_JTTB_Z tgt set (" + String.join(",", cols) + ")=("
+                    + "SELECT " + monthSet + " FROM BO_EU_YS_YWXTB_Z y WHERE y.BM=tgt.BM AND y.BM<>'0' "
+                    + "AND y.BINDID IN (SELECT BINDID FROM BO_EU_YS_YWXTB_M WHERE SSJT=? AND SSYF=? AND ISEND='1')) "
+                    + "where tgt.BINDID=? and tgt.BM<>'0'";
+            String updateHjm = "update BO_EU_YS_JTTB_Z set HJM=ONEM+TWOM+THREEM+FOURM+FIVEM+SIXM+SEVENM+EIGHTM+NINEM+TENM+ELEVENM+TWELVEM where BINDID=?";
             for (RowMap rowMap1 : dataList1) {
+                if (rowMap1 == null) {
+                    continue;
+                }
                 String jhid = rowMap1.getString("SSJT");
-                //明细金额
-                String SSYF = "202503-202602";
-                String bindId = DBSql.getString("select bindid from  BO_EU_YS_JTTB_M where SSJT='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ");
-
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set ONEM=(select NVL(sum(ONEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set TWOM=(select NVL(sum(TWOM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set THREEM=(select NVL(sum(THREEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "' and BM<>'0' ");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set FOURM=(select NVL(sum(FOURM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set FIVEM=(select NVL(sum(FIVEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set SIXM=(select NVL(sum(SIXM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set SEVENM=(select NVL(sum(SEVENM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set EIGHTM=(select NVL(sum(EIGHTM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set NINEM=(select NVL(sum(NINEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set TENM=(select NVL(sum(TENM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set ELEVENM=(select NVL(sum(ELEVENM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z tgt   set TWELVEM=(select NVL(sum(TWELVEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='" + jhid + "' and SSYF='" + SSYF + "' and ISEND='1' ) and BM<>'0')  where bindid='" + bindId + "'  and BM<>'0'");
-                DBSql.update("update BO_EU_YS_JTTB_Z set  HJM=ONEM+TWOM+THREEM+FOURM+FIVEM+SIXM+SEVENM+EIGHTM+NINEM+TENM+ELEVENM+TWELVEM  where  BINDID='" + bindId + "'");
+                if (jhid == null) {
+                    jhid = "";
+                }
+                String ssyf = rowMap1.getString("SSYF");
+                if (ssyf == null || ssyf.trim().length() == 0) {
+                    ssyf = getSSYF();
+                } else {
+                    ssyf = ssyf.trim();
+                }
+                String bindId = rowMap1.getString("BINDID");
+                if (bindId == null || bindId.trim().length() == 0) {
+                    bindId = DBSql.getString("select bindid from BO_EU_YS_JTTB_M where SSJT=? and SSYF=? and ISEND='1'",
+                            new Object[] { jhid, ssyf });
+                }
+                if (bindId == null || bindId.trim().length() == 0) {
+                    continue;
+                }
+                DBSql.update(updateMonths, new Object[] { jhid, ssyf, bindId });
+                DBSql.update(updateHjm, new Object[] { bindId });
             }
         }
         return "";

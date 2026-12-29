@@ -169,7 +169,7 @@ public class ZJfundingplanDataController {
 	      	 //获取bindId 
 	           String  BindId=DBSql.getString("select bindid  from  BO_EU_TBFJMB where JTTBMB='1' ORDER BY CREATEDATE DESC ");
 	           String  s=DBSql.getString("select count(*) from  BO_EU_YWXTB_Z where bindid='"+bindId+"'"); 
-	           if(s.equals("0")){
+	           if("0".equals(s)){
 	           SDK.getBOAPI().query("BO_EU_TBMBMX").bindId(BindId).copyTo("BO_EU_YWXTB_Z", bindId).exec();
 	           
 	           }
@@ -177,7 +177,7 @@ public class ZJfundingplanDataController {
 	         	 //收支类型
 	            String  SZLX=DBSql.getString("select SZLX  from  BO_EU_YWXTB_M  where  bindid='"+bindId+"'");
 	            String BM="";
-	            if(SZLX.equals("到款")){
+	            if("到款".equals(SZLX)){
 	           	 BM="2.1";
 	            }else{
 	           	 BM="2.2";
@@ -186,7 +186,7 @@ public class ZJfundingplanDataController {
 	            
 	            
 	            
-	         DBSql.update("update   BO_EU_YWXTB_Z z  set HJ=(select   SUM(JE)  from  BO_EU_ZJYWTB_S s where  z.ZBMC=s.ZBMC  and s.BM  like '"+BM+"%')  where  z.bindid='"+bindId+"' ");
+	         DBSql.update("update   BO_EU_YWXTB_Z z  set HJ=(select   SUM(JE)  from  BO_EU_ZJYWTB_S s where  z.ZBMC=s.ZBMC  and s.bindid=z.bindid and s.BM  like '"+BM+"%')  where  z.bindid='"+bindId+"' ");
 	        
 	         
 	         
@@ -207,7 +207,7 @@ public class ZJfundingplanDataController {
 	               String SSYF = rowMap.getString("ZXSJ"); // 执行时间
 	               String  bindid= rowMap.getString("BINDID"); // 流程实例ID
 	               DBSql.update("update  BO_EU_ZXSHX_YSZX   set  STATU='3'   where  bindid='"+bindid+"'");
-	               
+	               boolean hxSuccess = true;
 	               try {
 	   	           	String BO_EU_ZXHX_sql=" SELECT * from  BO_EU_ZXHX  WHERE bindid='"+bindid+"' ";
 				    List<RowMap> dataList = DBSql.getMaps(BO_EU_ZXHX_sql);
@@ -234,7 +234,7 @@ public class ZJfundingplanDataController {
 				    
 				    
 				} catch (Exception e) {
-					// TODO Auto-generated catch block
+					hxSuccess = false;
 					e.printStackTrace();
 				}
 	               
@@ -267,21 +267,25 @@ public class ZJfundingplanDataController {
 							baseUtil.saveAfterZXHX(fkbid,"BO_EU_YS_YWXTB_Z");
 							publicBaseUtil.saveAfterZX(fkbid,"BO_EU_YS_YWXTB_Z");
 						} catch (Exception e) {
-							// TODO Auto-generated catch block
+							hxSuccess = false;
 							e.printStackTrace();
 						}
 					}
 				}
-	               DBSql.update(" update BO_EU_YS_YWXTB_Z set  HJM=NVL(ONEM, 0) + NVL(TWOM, 0) + NVL(THREEM, 0) + NVL(FOURM, 0) + NVL(FIVEM, 0) + NVL(SIXM, 0) + NVL(SEVENM, 0) + NVL(EIGHTM, 0) + NVL(NINEM, 0) + NVL(TENM, 0) + NVL(ELEVENM, 0) + NVL(TWELVEM, 0)");
+	               DBSql.update(" update BO_EU_YS_YWXTB_Z set  HJM=NVL(ONEM, 0) + NVL(TWOM, 0) + NVL(THREEM, 0) + NVL(FOURM, 0) + NVL(FIVEM, 0) + NVL(SIXM, 0) + NVL(SEVENM, 0) + NVL(EIGHTM, 0) + NVL(NINEM, 0) + NVL(TENM, 0) + NVL(ELEVENM, 0) + NVL(TWELVEM, 0) where bindid in (select bindid from BO_EU_YS_YWXTB_M where isend='1')");
+	               if (hxSuccess) {
+	                   DBSql.update("update  BO_EU_ZXSHX_YSZX   set  STATU='1'  where  bindid='"+bindid+"'");
+	               } else {
+	                   DBSql.update("update  BO_EU_ZXSHX_YSZX   set  STATU='0'  where  bindid='"+bindid+"'");
+	               }
 	               
 	        	   }
 	        	   
 	           } else {
-	               throw new BPMNError("dgApplyFormCompleteValidate02","执行回写功能已暂停！");
-	               
+	               ro.ok("当前没有待回写的数据！");
+	               return ro.toString();
 	           }
 			   
-	           DBSql.update("update  BO_EU_ZXSHX_YSZX   set  STATU='1'   ");
 	    	   JSONObject joUrl = new JSONObject();
 			   ro.ok("执行回写功能发起成功!");
 			   ro.setData(joUrl);

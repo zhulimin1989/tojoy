@@ -23,6 +23,7 @@ import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
 import com.tojoy.apps.fundingplan.util.YsBaseUtil;
 import com.tojoy.apps.fundingplan.util.publicBaseUtil;
+import com.tojoy.apps.fundingplan.util.baseUtil;
 
 @Controller
 public class fundingplanDataController {
@@ -318,7 +319,7 @@ public class fundingplanDataController {
 //	        // 格式化日期获取上一个月时间
 //	        String formattedDate = mounthP(sdf.format(currentDate));
 //	        String M=YsBaseUtil.mounthPS(formattedDate);
-		   DBSql.update(" update  BO_EU_TJJTYS_HZ_S A set TJHJ=(select  DISTINCT B.TJHJ from  BO_EU_TJJTYS_HZ B WHERE A.bindid = B.bindid  AND A.BM = B.BM    AND  B.bindid ='"+processInst.getId()+"') ");
+		   DBSql.update(" update  BO_EU_TJJTYS_HZ_S A set TJHJ=(select  DISTINCT B.TJHJ from  BO_EU_TJJTYS_HZ B WHERE A.bindid = B.bindid  AND A.BM = B.BM    AND  B.bindid ='"+processInst.getId()+"') where A.bindid ='"+processInst.getId()+"' ");
 		   return ro.toString();
 	   }
 	   //集团月度预算执行提报小表
@@ -347,12 +348,12 @@ public class fundingplanDataController {
 		   SDK.getBOAPI().query("BO_EU_YS_JTTB_Z").bindId(bindid).copyTo("BO_EU_YS_JTTB_Z", processInst).exec();
 		   SDK.getBOAPI().query("BO_EU_YS_JTTB_Z").bindId(bindid).copyTo("BO_EU_YS_JTTB_S", processInst).exec();
 		   
-		   DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		   DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and BINDID='"+processInst.getId()+"'   ");
 	        
 	        
-	        String  SBSQL="  update BO_EU_YS_JTTB_S A set  A.ZXHJ=(select B."+M+"  from   BO_EU_YS_JTTB_Z B  where  A.BINDID=B.BINDID AND  B.BM=A.BM AND B.BINDID='"+processInst.getId()+"' )";
+	        String  SBSQL="  update BO_EU_YS_JTTB_S A set  A.ZXHJ=(select B."+M+"  from   BO_EU_YS_JTTB_Z B  where  A.BINDID=B.BINDID AND  B.BM=A.BM AND B.BINDID='"+processInst.getId()+"' ) where A.BINDID='"+processInst.getId()+"' ";
 	        System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete_sql:"+SBSQL);
-           DBSql.update("  update BO_EU_YS_JTTB_S A set  A.ZXHJ=(select B."+M+"  from   BO_EU_YS_JTTB_Z B  where  A.BINDID=B.BINDID AND  B.BM=A.BM AND B.BINDID='"+processInst.getId()+"' )");
+           DBSql.update(SBSQL);
 		   String  bindId=processInst.getId();
    		//万元补偿事件
    		
@@ -367,8 +368,7 @@ public class fundingplanDataController {
 					 String TJHJ=rowMap.getString("ZXHJ");
 					 String BM=rowMap.getString("BM");
 					 
-					 double yuan=Double.parseDouble(TJHJ);
-					 int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+					 int wanYuan = baseUtil.toWanYuan(TJHJ); // 转换为万元并四舍五入
 					 System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 					 DBSql.update("update   BO_EU_YS_JTTB_S    SET ZXTJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 				 }
@@ -428,10 +428,10 @@ public class fundingplanDataController {
 			SDK.getBOAPI().create("BO_EU_TJJTYS_HZ_M", boJnyhsjl, processInst, me);
 		    String  BindId=DBSql.getString("select bindid  from  BO_EU_TBFJMB where JTTBMB='1' ORDER BY CREATEDATE DESC ");
             SDK.getBOAPI().query("BO_EU_TBMBMX").bindId(BindId).copyTo("BO_EU_TJJTZX_HZ_S", bindId).exec();
-            DBSql.update("update BO_EU_TJJTZX_HZ_S zz set  ZXHJ= (select  sum("+M+")  from  BO_EU_YS_YWXTB_Z jz,BO_EU_YS_YWXTB_M jm where  jz.bindid=jm.bindid  and jm.LCZT='1'  and zz.BM=jz.bm  and  jz.bm<>'0'  )  where zz.bm<>'0'  ");
+            DBSql.update("update BO_EU_TJJTZX_HZ_S zz set  ZXHJ= (select  sum("+M+")  from  BO_EU_YS_YWXTB_Z jz,BO_EU_YS_YWXTB_M jm where  jz.bindid=jm.bindid  and jm.LCZT='1'  and zz.BM=jz.bm  and  jz.bm<>'0'  )  where zz.bm<>'0'  and zz.bindid='"+bindId+"' ");
             DBSql.update("update BO_EU_TJJTYS_HZ_M  set YSZXY='"+YsBaseUtil.mounthPY(sdf.format(currentDate))+"' where BINDID ='"+bindId+"'");
 		   
-		   DBSql.update("delete  from  BO_EU_TJJTZX_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		   DBSql.update("delete  from  BO_EU_TJJTZX_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and BINDID='"+bindId+"'   ");
 	        
 	        
 	    
@@ -448,8 +448,7 @@ public class fundingplanDataController {
 					 String TJHJ=rowMap.getString("ZXHJ");
 					 String BM=rowMap.getString("BM");
 					 
-					 double yuan=Double.parseDouble(TJHJ);
-					 int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+					 int wanYuan = baseUtil.toWanYuan(TJHJ); // 转换为万元并四舍五入
 					 System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_TJJTZX_HZ_S    SET ZXTJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 					 DBSql.update("update   BO_EU_TJJTZX_HZ_S    SET ZXTJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 				 }
@@ -483,6 +482,7 @@ public class fundingplanDataController {
            
                String SSYF = rmGzjf.getString("ZXSJ"); // 执行时间
                String  bindid= rmGzjf.getString("BINDID"); // 执行时间
+               boolean hxSuccess = true;
                try {
                //预算对公开始
                System.out.println("预算回写对公开始！！！！");
@@ -498,7 +498,7 @@ public class fundingplanDataController {
                System.out.println("预算经营分摊开始！！！！");
 				YsBaseUtil.YSyy(SSYF);
 			} catch (Exception e) {
-				// TODO Auto-generated catch block
+				hxSuccess = false;
 				e.printStackTrace();
 			}
                System.out.println("预算经营分摊收款结束！！！！");
@@ -514,18 +514,22 @@ public class fundingplanDataController {
 					 try {
 						publicBaseUtil.saveAfterZX(bid,"BO_EU_YS_YWXTB_Z");
 					} catch (Exception e) {
-						// TODO Auto-generated catch block
+						hxSuccess = false;
 						e.printStackTrace();
 					}
 				    }
 				 }
                
-               DBSql.update(" update BO_EU_ZXSHX_YSZX   set STATU='1'  where bindid='"+bindid+"'");
+               if (hxSuccess) {
+                   DBSql.update(" update BO_EU_ZXSHX_YSZX   set STATU='1'  where bindid='"+bindid+"'");
+               } else {
+                   throw new BPMNError("hxbc","执行回写失败，请检查日志！");
+               }
                
      
            } else {
-               throw new BPMNError("dgApplyFormCompleteValidate02","执行回写功能已暂停！");
-               
+               ro.ok("当前没有待回写的数据！");
+               return ro.toString();
            }
 		   
 		   

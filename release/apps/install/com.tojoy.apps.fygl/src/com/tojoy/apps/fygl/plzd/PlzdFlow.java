@@ -185,7 +185,8 @@ public abstract class PlzdFlow {
 	/**
 	 * 写入一组制单数据，返回是否实际写入。
 	 * 幂等：先用带状态条件的 UPDATE 原子占用（0 待制单 -> 2 制单中），并发/重复提交只有一个请求能占用成功；
-	 * 流程创建前失败回滚占用状态，流程创建后失败保留 2(制单中) 防止重跑重复建流程，由人工核对处理。
+	 * 流程创建前失败回滚占用状态；流程创建后失败先清理流程及业务数据，清理成功则回滚状态，
+	 * 清理失败保留占用状态防止重跑重复建流程，由人工核对处理。
 	 */
 	private boolean write(String uid, Object uc, PreparedGroup pg) {
 		int claimed = gw.update("update " + mainTable() + " set " + fld(statusFld()) + "=2 where " + fld(statusFld()) + "=0 and CREATEUSER=? and " + fld(1) + "=?",
@@ -247,6 +248,17 @@ public abstract class PlzdFlow {
 		} catch (RuntimeException ex) {
 			if (handle == null) {
 				rollbackClaim(uid, pg, ygwlClaimed);
+			} else {
+				// 流程已创建后失败：清理已生成的流程/业务数据，清理成功才回滚状态，避免流程与状态不一致
+				boolean cleaned = false;
+				try {
+					cleaned = gw.cleanupProcess(handle, uid);
+				} catch (RuntimeException ignore) {
+					cleaned = false;
+				}
+				if (cleaned) {
+					rollbackClaim(uid, pg, ygwlClaimed);
+				}
 			}
 			throw ex;
 		}
@@ -267,10 +279,23 @@ public abstract class PlzdFlow {
 	}
 
 	private void rollbackClaim(String uid, PreparedGroup pg, boolean ygwlClaimed) {
-		gw.update("update " + mainTable() + " set " + fld(statusFld()) + "=0 where " + fld(statusFld()) + "=2 and CREATEUSER=? and " + fld(1) + "=?",
-				uid, pg.frdw);
+		// 清理成功/尚未创建流程时，仅将本次占用的行(1已制单未归档/2制单中)回滚为 0(待制单)，不误伤历史上已制单未归档的旧行
+		if (!pg.zbBindIds.isEmpty()) {
+			for (int from = 0; from < pg.zbBindIds.size(); from += IN_UPDATE_CHUNK_SIZE) {
+				int to = Math.min(pg.zbBindIds.size(), from + IN_UPDATE_CHUNK_SIZE);
+				List<String> chunk = new ArrayList<String>(pg.zbBindIds.subList(from, to));
+				List<Object> prefix = new ArrayList<Object>(2);
+				prefix.add(uid);
+				prefix.add(pg.frdw);
+				gw.updateIn("update " + mainTable() + " set " + fld(statusFld()) + "=0 where " + fld(statusFld()) + " in (1,2) and CREATEUSER=? and " + fld(1) + "=?", prefix, "BINDID", chunk);
+			}
+		} else {
+			gw.update("update " + mainTable() + " set " + fld(statusFld()) + "=0 where " + fld(statusFld()) + "=2 and CREATEUSER=? and " + fld(1) + "=?",
+					uid, pg.frdw);
+		}
 		if (ygwlClaimed && ygwlTable() != null) {
 			updateYgwlState(uid, pg.ygwlBindIds, 2, 0);
+			updateYgwlState(uid, pg.ygwlBindIds, 1, 0);
 		}
 	}
 
@@ -757,11 +782,12 @@ public abstract class PlzdFlow {
 	protected RowMap rmBxHsbm(String frdw) {
 		String key = "bxhsbm:" + frdw;
 		if (!cache.containsKey(key)) {
-			RowMap rm = BPMDeptUtils.findZhb999ByFrdw(gw, frdw);
-			if (rm == null) {
-				throw new BPMNError("fygl", "法人单位[" + frdw + "]未维护代扣代缴核算部门(ZHB999)");
+			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findZhb999ResultByFrdw(gw, frdw);
+			if (!result.isFound()) {
+				throw new BPMNError("fygl", "法人单位[" + frdw + "]未维护代扣代缴核算部门(ZHB999)："
+						+ result.getErrorMessage());
 			}
-			cache.put(key, rm);
+			cache.put(key, result.getRow());
 		}
 		return (RowMap) cache.get(key);
 	}
@@ -770,20 +796,25 @@ public abstract class PlzdFlow {
 	protected RowMap hsbmZh(String fkdwPk) {
 		String key = "hszh:" + fkdwPk;
 		if (!cache.containsKey(key)) {
-			RowMap rm = BPMDeptUtils.findZhb999ByFkdwPk(gw, fkdwPk);
-			if (rm == null) {
-				throw new BPMNError("fygl", "法人单位(PK=" + fkdwPk + ")未维护核算部门(ZHB999)");
+			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findZhb999ResultByFkdwPk(gw, fkdwPk);
+			if (!result.isFound()) {
+				throw new BPMNError("fygl", "法人单位(PK=" + fkdwPk + ")未维护核算部门(ZHB999)："
+						+ result.getErrorMessage());
 			}
-			cache.put(key, rm);
+			cache.put(key, result.getRow());
 		}
 		return (RowMap) cache.get(key);
 	}
 
-	/** 费用归集部门PK，未维护时返回 null（与历史行为一致） */
+	/** 费用归集部门PK，集团下匹配不到时抛出明确业务提示 */
 	protected String accDeptPk(String frdw, String deptName) {
 		String key = "accdept:" + frdw + SEP + deptName;
 		if (!cache.containsKey(key)) {
-			cache.put(key, BPMDeptUtils.findAccDeptPk(gw, frdw, deptName));
+			BPMDeptUtils.DeptLookupResult result = BPMDeptUtils.findDeptResultByFrdw(gw, frdw, deptName);
+			if (!result.isFound()) {
+				throw new BPMNError("fygl", result.getErrorMessage());
+			}
+			cache.put(key, result.getRow().getString("ID"));
 		}
 		return (String) cache.get(key);
 	}

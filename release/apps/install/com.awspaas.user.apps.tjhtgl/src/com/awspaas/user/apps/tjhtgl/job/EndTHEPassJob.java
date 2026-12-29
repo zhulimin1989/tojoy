@@ -1,28 +1,23 @@
 package com.awspaas.user.apps.tjhtgl.job;
 
-import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
-import com.actionsoft.bpms.util.DBSql;
-
-import java.util.List;
-
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+/**
+ * 未完成的占位补偿任务：原实现仅查询后丢弃结果，没有可确认的业务处理逻辑，且未注册调度器。
+ * 保留为空实现，避免误注册后产生无效全表扫描或误更新。
+ */
 public class EndTHEPassJob implements IJob {
+
+    private static final Logger log = LoggerFactory.getLogger(EndTHEPassJob.class);
 
     public EndTHEPassJob() {
     }
 
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
-        String sql = "SELECT * FROM BO_EU_APMGT_DGM WHERE PAYMENT_DATE IS NOT NULL AND ISEND='0' AND BINDID NOT in  (SELECT  PROCESSINSTID from WFC_TASK  where  TASKSTATE='1'  )";
-        List<RowMap> dataList = DBSql.getMaps(sql, new Object[0]);
-        if (dataList != null && !dataList.isEmpty()) {
-            for (RowMap rowMap : dataList) {
-                String var6 = rowMap.getString("BINDID");
-            }
-        }
+        log.warn("EndTHEPassJob 为未实现的占位任务，未执行任何操作");
     }
-
-
 }

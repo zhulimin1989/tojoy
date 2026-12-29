@@ -2,8 +2,9 @@ package com.tojoy.apps.fygl.util;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.IdentityHashMap;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,8 +21,8 @@ import com.actionsoft.sdk.local.api.ORGAPI;
  * BPM 部门（ORGAPI）查询公共工具类。
  *
  * <p>核算部门统一按 BPM 组织架构（ORGDEPARTMENT.ID）取值：
- * 先按法人单位所属集团（BO_TJ_TJFRDW_DA.JTNM）对应 BPM 根部门下的部门名称匹配；
- * 集团下匹配不到时，仅当该部门名称在 BPM 有效部门中全局唯一才作为兜底。
+ * 先按法人单位所属集团（BO_TJ_TJFRDW_DA.JTNM）对应 BPM 根部门，并仅在该集团根部门下按部门名称匹配；
+ * 集团下匹配不到或 JTNM 为空时返回 null，不跨集团兜底。
  * 部门层级、名称、上下级关系均通过 {@link ORGAPI} 获取，不再查询旧部门档案，
  * 也不再直接 SQL 查询 ORGDEPARTMENT。</p>
  *
@@ -50,7 +51,8 @@ public final class BPMDeptUtils {
 	/** 组织架构查询结果短时缓存（60秒），避免批量导入每行重复全量遍历组织树 */
 	private static final long DEPT_CACHE_TTL_MS = 60000L;
 	private static final int DEPT_CACHE_MAX_SIZE = 2000;
-	private static final Map<ORGAPI, Map<String, DeptCacheEntry>> DEPT_CACHE = new IdentityHashMap<ORGAPI, Map<String, DeptCacheEntry>>();
+	/** 全局有界缓存（按最近访问排序，超过上限或过期时淘汰），避免每个ORGAPI实例下的子Map无限增长 */
+	private static final Map<DeptCacheKey, DeptCacheEntry> DEPT_CACHE = new LinkedHashMap<DeptCacheKey, DeptCacheEntry>(64, 0.75f, true);
 
 	private BPMDeptUtils() {
 	}
@@ -103,27 +105,39 @@ public final class BPMDeptUtils {
 
 	/** 按法人单位名称 + 费用归集部门名称查询 BPM 部门PK（ORGDEPARTMENT.ID），部门名为空时返回 null */
 	public static String findAccDeptPk(SqlQuery query, String frdw, String deptName) {
-		if (query == null || ValueUtils.blank(frdw) || ValueUtils.blank(deptName)) {
-			return null;
+		DeptLookupResult result = findDeptResultByFrdw(query, frdw, deptName);
+		return result.isFound() ? result.getRow().getString("ID") : null;
+	}
+
+	/** 按法人单位名称 + 核算部门名称查找 BPM 部门，失败时返回具体提示 */
+	public static DeptLookupResult findDeptResultByFrdw(SqlQuery query, String frdw, String deptName) {
+		if (ValueUtils.blank(deptName)) {
+			return DeptLookupResult.fail("核算部门为空，无法匹配！");
 		}
-		RowMap dept = findDeptByFrdw(query, orgAPI(query), frdw, deptName, false);
-		return dept == null ? null : dept.getString("ID");
+		if (query == null || ValueUtils.blank(frdw)) {
+			return DeptLookupResult.fail("法人单位为空，无法匹配核算部门[" + deptName.trim() + "]！");
+		}
+		return findDeptResultByFrdw(query, orgAPI(query), frdw, deptName, false);
 	}
 
 	/** 按法人单位名称查询代扣代缴核算部门(BPM 综合部)，无数据返回 null */
 	public static RowMap findZhb999ByFrdw(SqlQuery query, String frdw) {
-		if (query == null || ValueUtils.blank(frdw)) {
-			return null;
-		}
-		return findDeptByFrdw(query, orgAPI(query), frdw, ZHB_DEPT_NAME, false);
+		return findZhb999ResultByFrdw(query, frdw).getRow();
+	}
+
+	/** 按法人单位名称查询代扣代缴核算部门(BPM 综合部)，失败时返回具体提示 */
+	public static DeptLookupResult findZhb999ResultByFrdw(SqlQuery query, String frdw) {
+		return findDeptResultByFrdw(query, frdw, ZHB_DEPT_NAME);
 	}
 
 	/** 按法人单位PK查询代扣代缴核算部门(BPM 综合部)，无数据返回 null */
 	public static RowMap findZhb999ByFkdwPk(SqlQuery query, String fkdwPk) {
-		if (query == null || ValueUtils.blank(fkdwPk)) {
-			return null;
-		}
-		return findDeptByFkdwPk(query, orgAPI(query), fkdwPk, ZHB_DEPT_NAME, false);
+		return findZhb999ResultByFkdwPk(query, fkdwPk).getRow();
+	}
+
+	/** 按法人单位PK查询代扣代缴核算部门(BPM 综合部)，失败时返回具体提示 */
+	public static DeptLookupResult findZhb999ResultByFkdwPk(SqlQuery query, String fkdwPk) {
+		return findDeptResultByFkdwPk(query, fkdwPk, ZHB_DEPT_NAME);
 	}
 
 	/** 对公付款导入按HSBM匹配 BPM 核算部门，无数据返回 null */
@@ -131,29 +145,47 @@ public final class BPMDeptUtils {
 		if (query == null || ValueUtils.blank(deptNameLike) || ValueUtils.blank(fkdwPk)) {
 			return null;
 		}
-		return findDeptByFkdwPk(query, orgAPI(query), fkdwPk, deptNameLike, true);
+		return findDeptResultByFkdwPk(query, orgAPI(query), fkdwPk, deptNameLike, true).getRow();
 	}
 
 	/** 按法人单位PK + 部门名称查询 BPM 核算部门（供导入校验复用） */
 	public static RowMap findDeptByFkdwPk(SqlQuery query, String fkdwPk, String deptName) {
-		if (query == null || ValueUtils.blank(fkdwPk) || ValueUtils.blank(deptName)) {
-			return null;
-		}
-		return findDeptByFkdwPk(query, orgAPI(query), fkdwPk, deptName, false);
+		return findDeptResultByFkdwPk(query, fkdwPk, deptName).getRow();
 	}
 
-	private static RowMap findDeptByFrdw(SqlQuery query, ORGAPI orgAPI, String frdw, String deptExpression, boolean like) {
+	/** 按法人单位PK + 部门名称查找 BPM 核算部门，失败时返回具体提示 */
+	public static DeptLookupResult findDeptResultByFkdwPk(SqlQuery query, String fkdwPk, String deptName) {
+		if (ValueUtils.blank(deptName)) {
+			return DeptLookupResult.fail("核算部门为空，无法匹配！");
+		}
+		if (query == null || ValueUtils.blank(fkdwPk)) {
+			return DeptLookupResult.fail("法人单位为空，无法匹配核算部门[" + deptName.trim() + "]！");
+		}
+		return findDeptResultByFkdwPk(query, orgAPI(query), fkdwPk, deptName, false);
+	}
+
+	private static DeptLookupResult findDeptResultByFrdw(SqlQuery query, ORGAPI orgAPI, String frdw,
+			String deptExpression, boolean like) {
+		if (orgAPI == null) {
+			return DeptLookupResult.fail("组织架构服务不可用，无法匹配核算部门[" + deptExpression.trim() + "]！");
+		}
 		RowMap legal = query.queryMap(SQL_LEGAL_BY_FRDW, frdw);
 		if (!hasLegalEntity(legal)) {
-			return null;
+			return DeptLookupResult.fail("法人单位[" + frdw + "]在档案中不存在，无法匹配核算部门["
+					+ deptExpression.trim() + "]！");
 		}
 		return resolveBpmDept(orgAPI, legal.getString("JTNM"), deptExpression, like);
 	}
 
-	private static RowMap findDeptByFkdwPk(SqlQuery query, ORGAPI orgAPI, String fkdwPk, String deptExpression, boolean like) {
+	private static DeptLookupResult findDeptResultByFkdwPk(SqlQuery query, ORGAPI orgAPI, String fkdwPk,
+			String deptExpression, boolean like) {
+		if (orgAPI == null) {
+			return DeptLookupResult.fail("组织架构服务不可用，无法匹配核算部门[" + deptExpression.trim() + "]！");
+		}
 		RowMap legal = query.queryMap(SQL_LEGAL_BY_FKDW_PK, fkdwPk);
 		if (!hasLegalEntity(legal)) {
-			return null;
+			return DeptLookupResult.fail("法人单位[" + fkdwPk + "]在档案中不存在，无法匹配核算部门["
+					+ deptExpression.trim() + "]！");
 		}
 		return resolveBpmDept(orgAPI, legal.getString("JTNM"), deptExpression, like);
 	}
@@ -166,98 +198,129 @@ public final class BPMDeptUtils {
 	}
 
 	/**
-	 * 通过 ORGAPI 在指定集团根部门下按名称查找部门；集团下未命中时按历史规则做全局唯一兜底。
+	 * 通过 ORGAPI 在指定集团根部门下按名称查找部门；仅限该集团内查找，不跨集团兜底。
 	 */
-	private static RowMap resolveBpmDept(ORGAPI orgAPI, String jtnm, String deptExpression, boolean like) {
-		if (orgAPI == null || ValueUtils.blank(deptExpression)) {
-			return null;
+	private static DeptLookupResult resolveBpmDept(ORGAPI orgAPI, String jtnm, String deptExpression, boolean like) {
+		if (orgAPI == null) {
+			return DeptLookupResult.fail("组织架构服务不可用，无法匹配核算部门[" + deptExpression.trim() + "]！");
+		}
+		if (ValueUtils.blank(deptExpression)) {
+			return DeptLookupResult.fail("核算部门为空，无法匹配！");
 		}
 		String cacheKey = (jtnm == null ? "" : jtnm.trim()) + "\u0001" + (like ? "1" : "0") + "\u0001" + deptExpression;
 		long now = System.currentTimeMillis();
 		DeptCacheEntry cached = getCachedDept(orgAPI, cacheKey, now);
 		if (cached != null) {
-			return cached.row;
+			return cached.result;
 		}
-		RowMap resolved = resolveBpmDeptUncached(orgAPI, jtnm, deptExpression, like);
+		DeptLookupResult resolved = resolveBpmDeptUncached(orgAPI, jtnm, deptExpression, like);
 		putCachedDept(orgAPI, cacheKey, resolved, now);
 		return resolved;
 	}
 
 	private static DeptCacheEntry getCachedDept(ORGAPI orgAPI, String key, long now) {
 		synchronized (DEPT_CACHE) {
-			Map<String, DeptCacheEntry> sub = DEPT_CACHE.get(orgAPI);
-			if (sub == null) {
-				return null;
-			}
-			DeptCacheEntry entry = sub.get(key);
+			DeptCacheKey cacheKey = new DeptCacheKey(orgAPI, key);
+			DeptCacheEntry entry = DEPT_CACHE.get(cacheKey);
 			if (entry == null) {
 				return null;
 			}
 			if (entry.expireAt < now) {
-				sub.remove(key);
+				DEPT_CACHE.remove(cacheKey);
 				return null;
 			}
 			return entry;
 		}
 	}
 
-	private static void putCachedDept(ORGAPI orgAPI, String key, RowMap row, long now) {
+	private static void putCachedDept(ORGAPI orgAPI, String key, DeptLookupResult result, long now) {
 		synchronized (DEPT_CACHE) {
-			if (DEPT_CACHE.size() >= DEPT_CACHE_MAX_SIZE) {
-				DEPT_CACHE.clear();
+			// 先清理已过期条目
+			Iterator<Map.Entry<DeptCacheKey, DeptCacheEntry>> it = DEPT_CACHE.entrySet().iterator();
+			while (it.hasNext()) {
+				Map.Entry<DeptCacheKey, DeptCacheEntry> e = it.next();
+				if (e.getValue() == null || e.getValue().expireAt < now) {
+					it.remove();
+				}
 			}
-			Map<String, DeptCacheEntry> sub = DEPT_CACHE.get(orgAPI);
-			if (sub == null) {
-				sub = new HashMap<String, DeptCacheEntry>();
-				DEPT_CACHE.put(orgAPI, sub);
+			DeptCacheKey cacheKey = new DeptCacheKey(orgAPI, key);
+			if (!DEPT_CACHE.containsKey(cacheKey)) {
+				while (DEPT_CACHE.size() >= DEPT_CACHE_MAX_SIZE) {
+					Iterator<DeptCacheKey> oldest = DEPT_CACHE.keySet().iterator();
+					if (!oldest.hasNext()) {
+						break;
+					}
+					oldest.next();
+					oldest.remove();
+				}
 			}
 			DeptCacheEntry entry = new DeptCacheEntry();
-			entry.row = row;
+			entry.result = result;
 			entry.expireAt = now + DEPT_CACHE_TTL_MS;
-			sub.put(key, entry);
+			DEPT_CACHE.put(cacheKey, entry);
+		}
+	}
+
+	private static final class DeptCacheKey {
+		final ORGAPI orgAPI;
+		final String key;
+
+		DeptCacheKey(ORGAPI orgAPI, String key) {
+			this.orgAPI = orgAPI;
+			this.key = key;
+		}
+
+		@Override
+		public int hashCode() {
+			return System.identityHashCode(orgAPI) * 31 + (key == null ? 0 : key.hashCode());
+		}
+
+		@Override
+		public boolean equals(Object obj) {
+			if (this == obj) {
+				return true;
+			}
+			if (!(obj instanceof DeptCacheKey)) {
+				return false;
+			}
+			DeptCacheKey other = (DeptCacheKey) obj;
+			return orgAPI == other.orgAPI && (key == null ? other.key == null : key.equals(other.key));
 		}
 	}
 
 	private static final class DeptCacheEntry {
-		RowMap row;
+		DeptLookupResult result;
 		long expireAt;
 	}
 
-	private static RowMap resolveBpmDeptUncached(ORGAPI orgAPI, String jtnm, String deptExpression, boolean like) {
-		List<DepartmentModel> roots = loadRootDepartments(orgAPI);
+	private static DeptLookupResult resolveBpmDeptUncached(ORGAPI orgAPI, String jtnm, String deptExpression,
+			boolean like) {
 		String groupName = jtnm == null ? "" : jtnm.trim();
-		if (!groupName.isEmpty()) {
-			List<DepartmentModel> groupRoots = new ArrayList<DepartmentModel>();
-			for (DepartmentModel root : roots) {
-				if (root != null && !root.isClosed() && groupName.equals(root.getName())) {
-					groupRoots.add(root);
-				}
-			}
-			if (!groupRoots.isEmpty()) {
-				List<DeptMatch> scoped = findMatches(orgAPI, groupRoots, deptExpression, like);
-				DepartmentModel picked = pickNearest(scoped);
-				if (picked != null) {
-					return toDeptRow(picked);
-				}
+		if (groupName.isEmpty()) {
+			return DeptLookupResult.fail("所选核算法人单位未维护所属集团(JTNM)，无法匹配核算部门[" + deptExpression + "]！");
+		}
+		List<DepartmentModel> roots = loadRootDepartments(orgAPI);
+		List<DepartmentModel> groupRoots = new ArrayList<DepartmentModel>();
+		for (DepartmentModel root : roots) {
+			if (root != null && !root.isClosed() && groupName.equals(root.getName())) {
+				groupRoots.add(root);
 			}
 		}
-		List<DeptMatch> globals = findMatches(orgAPI, roots, deptExpression, like);
-		if (like) {
-			DepartmentModel picked = pickByNameThenId(globals);
-			return picked == null ? null : toDeptRow(picked);
+		if (groupRoots.isEmpty()) {
+			return DeptLookupResult.fail("所属集团[" + groupName + "]在组织架构中不存在，无法匹配核算部门["
+					+ deptExpression + "]！");
 		}
-		DepartmentModel only = null;
-		int count = 0;
-		for (DeptMatch match : globals) {
-			if (match != null && match.dept != null && !ValueUtils.blank(match.dept.getId())) {
-				only = match.dept;
-				count++;
-			}
+		List<DeptMatch> scoped = findMatches(orgAPI, groupRoots, deptExpression, like);
+		if (scoped.isEmpty()) {
+			return DeptLookupResult.fail("核算部门[" + deptExpression + "]在集团[" + groupName + "]下不存在！");
 		}
-		if (count != 1) {
-			return null;
+		// 集团内命中时必须在最近层级唯一，存在歧义则返回null，避免误选其他部门
+		DepartmentModel picked = pickNearest(scoped);
+		if (picked == null) {
+			return DeptLookupResult.fail("核算部门[" + deptExpression + "]在集团[" + groupName
+					+ "]下存在多个同名部门，无法唯一匹配！");
 		}
-		return toDeptRow(only);
+		return DeptLookupResult.found(toDeptRow(picked));
 	}
 
 	/**
@@ -343,46 +406,28 @@ public final class BPMDeptUtils {
 		return expression.equals(deptName);
 	}
 
-	/** 集团内查找：按层级最近、部门ID升序取一条（同一集团下同名部门时结果稳定） */
+	/** 集团内查找：取层级最近的唯一部门；同层级存在多个匹配时返回null（歧义） */
 	private static DepartmentModel pickNearest(List<DeptMatch> matches) {
-		DeptMatch best = null;
+		int minDepth = Integer.MAX_VALUE;
+		DepartmentModel best = null;
+		int bestCount = 0;
 		for (DeptMatch match : matches) {
-			if (match == null || match.dept == null) {
+			if (!isValidMatch(match)) {
 				continue;
 			}
-			if (best == null || match.depth < best.depth
-					|| (match.depth == best.depth && compareId(match.dept, best.dept) < 0)) {
-				best = match;
+			if (match.depth < minDepth) {
+				minDepth = match.depth;
+				best = match.dept;
+				bestCount = 1;
+			} else if (match.depth == minDepth) {
+				bestCount++;
 			}
 		}
-		return best == null ? null : best.dept;
+		return bestCount == 1 ? best : null;
 	}
 
-	/** 全局模糊兜底：按部门名称、部门ID升序取一条 */
-	private static DepartmentModel pickByNameThenId(List<DeptMatch> matches) {
-		DeptMatch best = null;
-		for (DeptMatch match : matches) {
-			if (match == null || match.dept == null) {
-				continue;
-			}
-			if (best == null || compareName(match.dept, best.dept) < 0
-					|| (compareName(match.dept, best.dept) == 0 && compareId(match.dept, best.dept) < 0)) {
-				best = match;
-			}
-		}
-		return best == null ? null : best.dept;
-	}
-
-	private static int compareName(DepartmentModel left, DepartmentModel right) {
-		String a = left == null || left.getName() == null ? "" : left.getName();
-		String b = right == null || right.getName() == null ? "" : right.getName();
-		return a.compareTo(b);
-	}
-
-	private static int compareId(DepartmentModel left, DepartmentModel right) {
-		String a = left == null || left.getId() == null ? "" : left.getId();
-		String b = right == null || right.getId() == null ? "" : right.getId();
-		return a.compareTo(b);
+	private static boolean isValidMatch(DeptMatch match) {
+		return match != null && match.dept != null && !ValueUtils.blank(match.dept.getId());
 	}
 
 	private static RowMap toDeptRow(DepartmentModel dept) {
@@ -390,6 +435,37 @@ public final class BPMDeptUtils {
 		data.put("ID", dept.getId());
 		data.put("DEPARTMENTNAME", dept.getName());
 		return new RowMap(data);
+	}
+
+	/** BPM 部门查找结果：成功时包含部门行，失败时包含给用户的错误提示 */
+	public static final class DeptLookupResult {
+		private final RowMap row;
+		private final String errorMessage;
+
+		private DeptLookupResult(RowMap row, String errorMessage) {
+			this.row = row;
+			this.errorMessage = errorMessage;
+		}
+
+		public static DeptLookupResult found(RowMap row) {
+			return new DeptLookupResult(row, null);
+		}
+
+		public static DeptLookupResult fail(String errorMessage) {
+			return new DeptLookupResult(null, errorMessage == null ? "核算部门在部门档案中不存在！" : errorMessage);
+		}
+
+		public boolean isFound() {
+			return row != null;
+		}
+
+		public RowMap getRow() {
+			return row;
+		}
+
+		public String getErrorMessage() {
+			return errorMessage;
+		}
 	}
 
 	/** SQL LIKE 通配符（% 任意字符、_ 单字符）转为正则，用于部门名称模糊匹配 */

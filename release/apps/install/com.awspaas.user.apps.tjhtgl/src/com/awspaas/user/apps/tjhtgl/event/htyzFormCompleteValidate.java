@@ -8,6 +8,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
+import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
 import java.math.BigDecimal;
 
 public class htyzFormCompleteValidate extends InterruptListener implements InterruptListenerInterface {
@@ -29,33 +30,25 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
-        String bindId = ctx.getProcessInstance().getId();
-        String strHtamt = "";
-        BigDecimal bdZero = BigDecimal.ZERO; 
-        if (UtilString.isEmpty(boHtzb.get("CON_AMT"))) {
-            strHtamt = "0";
-        } else {
-            strHtamt = boHtzb.getString("CON_AMT");
+        if (boHtzb == null) {
+            throw new BPMNError("jbrNode01", "合同主表数据不存在！");
         }
-
+        String bindId = ctx.getProcessInstance().getId();
+        BigDecimal bdZero = BigDecimal.ZERO;
+        BigDecimal bdHtamt = tjhtglUtil.toBigDecimal(boHtzb.get("CON_AMT"));
         String CON_TYPE_NM = boHtzb.getString("CON_TYPE_NM");
+        if (CON_TYPE_NM == null) {
+            CON_TYPE_NM = "";
+        }
         String REV_COMP_PK = boHtzb.getString("REV_COMP_PK");
         String SFFHTJH = boHtzb.getString("SFFHTJH");
-        BigDecimal bdHtamt = new BigDecimal(strHtamt);
         if ("0".equals(boHtzb.get("IS_KAIKOU")) && !UtilString.isEmpty(boHtzb.get("CON_NM")) && CON_TYPE_NM.indexOf("保密") == -1) {
             if (bdHtamt.compareTo(bdZero) == 0) {
                 throw new BPMNError("jbrNode01", "合同金额未录入，请确认并补录合同金额！");
             }
 
-            String strZfphjamt = "";
-            if (UtilString.isEmpty(boHtzb.get("ZFPHJ_AMT"))) {
-                strZfphjamt = "0";
-            } else {
-                strZfphjamt = boHtzb.getString("ZFPHJ_AMT");
-            }
-
-            BigDecimal bdZfphjamt = new BigDecimal(strZfphjamt);
-            if (bdZfphjamt.compareTo(bdHtamt) != 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !SFFHTJH.equals("是")) {
+            BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
+            if (bdZfphjamt.compareTo(bdHtamt) != 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !"是".equals(SFFHTJH)) {
                 throw new BPMNError("jbrNode01", "资金计划的支付总额不等于合同金额，请确认并订正资金计划！");
             }
         }
@@ -65,13 +58,19 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
         BO enterpriseBo2 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(bindId).detail();
         BO enterpriseBo3 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_SKP").bindId(bindId).detail();
         String CON_NM = boHtzb.getString("CON_NM");
+        if (CON_NM == null) {
+            CON_NM = "";
+        }
         String ORIG_FILE = boHtzb.getString("ORIG_FILE");
+        if (ORIG_FILE == null) {
+            ORIG_FILE = "";
+        }
         String REV_COMP = boHtzb.getString("REV_COMP");
         System.out.println("CON_NM:" + CON_NM + CON_NM.isEmpty() + "  ORIG_FILE:" + ORIG_FILE + ORIG_FILE.isEmpty() + " enterpriseBo1:" + enterpriseBo1 + " enterpriseBo2:" + enterpriseBo2 + " enterpriseBo3:" + enterpriseBo3);
         if (enterpriseBo3 != null || enterpriseBo2 != null || enterpriseBo1 != null && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
             if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && enterpriseBo1 != null) {
-                String hySql = DBSql.getString("select count(*)  from  BO_EU_TJHTGLS_QSF  where CUST_CODE = '" + REV_COMP_PK + "'");
-                if (hySql.equals("0")) {
+                int hyCount = DBSql.getInt("select count(*) from BO_EU_TJHTGLS_QSF where bindid=? and CUST_CODE=?", new Object[]{bindId, REV_COMP_PK});
+                if (hyCount == 0) {
                     throw new BPMNError("jbrNode05", "履约方缺少业务单位！");
                 }
             }

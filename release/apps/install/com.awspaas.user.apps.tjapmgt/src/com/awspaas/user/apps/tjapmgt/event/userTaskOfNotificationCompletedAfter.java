@@ -23,8 +23,11 @@ public class userTaskOfNotificationCompletedAfter extends InterruptListener impl
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         String title = SDK.getRuleAPI().executeAtScript("您提交的@form(BO_EU_APMGT_DGM,DOCUMENT_NUMBER)单号，金额@form(BO_EU_APMGT_DGM,CONTRACT_AMOUNT)的票据已支付，请在收款帐户查询。");
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
-        String participant = boFkbx.getString("OPERATO");
-        SDK.getTaskAPI().createUserNotifyTaskInstance(ctx.getProcessInstance().getId(), ctx.getTaskInstance().getId(), "admin", participant, title);
+        String participant = boFkbx == null ? null : boFkbx.getString("OPERATOR");
+        if (participant != null && !participant.trim().isEmpty()) {
+            SDK.getTaskAPI().createUserNotifyTaskInstance(ctx.getProcessInstance().getId(),
+                    ctx.getTaskInstance().getId(), "admin", participant.trim(), title);
+        }
         return true;
     }
 }

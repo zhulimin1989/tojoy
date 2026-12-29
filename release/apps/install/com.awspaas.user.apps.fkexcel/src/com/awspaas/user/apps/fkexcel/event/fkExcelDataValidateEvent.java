@@ -5,13 +5,21 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.dw.exec.event.ideimport.DataWindowValidateImport;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.util.DBSql;
+import org.apache.commons.lang.StringUtils;
+
 import java.math.BigDecimal;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class fkExcelDataValidateEvent extends DataWindowValidateImport
 {
+    private static final long CACHE_TTL_MS = 60000L;
+    private static final int CACHE_MAX_SIZE = 2000;
+    private static final Map<String, CacheEntry> CACHE = new ConcurrentHashMap<String, CacheEntry>();
+
     public String getDescription()
     {
         return "付款业务导入校验事件";
@@ -26,44 +34,44 @@ public class fkExcelDataValidateEvent extends DataWindowValidateImport
     }
 
     public BO excute(UserContext me, BO bo, String boName, Map<String, String> errorMsg, String type, Map<String, Object> extendParams) {
+        if (bo == null) {
+            return null;
+        }
         String FKDW = bo.getString("FKDW");
-        String fkdwChkSql = "select distinct UNIFIED_CD from BO_TJ_TJFRDW_DA where  CLOSED=0 and DEPARTMENTNAME='" + FKDW + "'";
-        String UNIFIED_CD = DBSql.getString(fkdwChkSql, "UNIFIED_CD");
-        if ((UNIFIED_CD == null) || ("".equals(UNIFIED_CD))) {
+        String UNIFIED_CD = "";
+        if (StringUtils.isBlank(FKDW)) {
             errorMsg.put("FKDW", "付款单位在财务中台的法人单位中不存在！");
+        } else {
+            UNIFIED_CD = cachedString("fkdw:" + FKDW,
+                    "select distinct UNIFIED_CD from BO_TJ_TJFRDW_DA where  CLOSED=0 and DEPARTMENTNAME=?",
+                    "UNIFIED_CD", new Object[]{FKDW});
+            if (StringUtils.isBlank(UNIFIED_CD)) {
+                errorMsg.put("FKDW", "付款单位在财务中台的法人单位中不存在！");
+            }
         }
 
         String SKDWNM = bo.getString("SKDWNM");
-        String skdwChkSql = "select COUNT(UNIFIED_CD) AS skdwcount from VIEW_TJ_SKGYS_DA where  GYSNM='" + SKDWNM + "'";
-        int skdwcount = DBSql.getInt(skdwChkSql, "skdwcount");
-        if (skdwcount == 0) {
+        SupplierAccounts supplierAccounts = loadSupplierAccounts(SKDWNM);
+        if (supplierAccounts.accounts.isEmpty()) {
             errorMsg.put("SKDWNM", "收款单位在财务中台的客商中不存在！");
         }
 
-        String strGysSql = "select UNIFIED_CD,GYSACCTNO from VIEW_TJ_SKGYS_DA where  GYSNM='" + SKDWNM + "'";
-        List rmGYSs = DBSql.getMaps(strGysSql, new Object[0]);
-
-        if ((bo.get("SKDWZH") != null) && (!"".equals(bo.getString("SKDWZH")))) {
+        if (StringUtils.isNotEmpty(bo.getString("SKDWZH"))) {
             String SKYGZH = bo.getString("SKDWZH");
-            boolean flag = false;
-            Iterator var18 = rmGYSs.iterator();
-
-            while (var18.hasNext()) {
-                RowMap rmGYS = (RowMap)var18.next();
-                if (SKYGZH.equals(rmGYS.getString("GYSACCTNO"))) {
-                    flag = true;
-                }
-            }
-
-            if (!flag) {
+            if (!supplierAccounts.accounts.contains(SKYGZH)) {
                 errorMsg.put("SKDWZH", "收款单位账户在该客商中不存在！");
             }
         }
 
-        String SKYGZH = bo.getString("HTDH");
-        String htdhChkSql = "select COUNT(*) AS htdhcount from VIEW_TJ_HTBGJL  where MA_CON_NO='" + SKYGZH + "' or CON_NO='" + SKYGZH + "'";
-        int htdhcount = DBSql.getInt(htdhChkSql, "htdhcount");
-        if (htdhcount == 0) {
+        String HTDH = bo.getString("HTDH");
+        boolean htdhExists = false;
+        if (StringUtils.isNotBlank(HTDH)) {
+            int htdhcount = cachedInt("htdh:" + HTDH,
+                    "select COUNT(*) AS htdhcount from VIEW_TJ_HTBGJL  where MA_CON_NO=? or CON_NO=?",
+                    "htdhcount", new Object[]{HTDH, HTDH});
+            htdhExists = htdhcount > 0;
+        }
+        if (!htdhExists) {
             errorMsg.put("HTDH", "合同单号在财务中台的合同中不存在！");
         }
 
@@ -73,51 +81,223 @@ public class fkExcelDataValidateEvent extends DataWindowValidateImport
         }
 
         String HSBM = bo.getString("HSBM");
-        String hsbmSql = "select COUNT(ID) as hsbmcount from BO_TJ_TJFRBM_DA where  PK_ORG='" + UNIFIED_CD + "' and departmentname='" + HSBM + "' and closed=0 and parent_id<>'1'";
-        int hsbmcount = DBSql.getInt(hsbmSql, "hsbmcount");
-        if (hsbmcount == 0) {
+        boolean hsbmExists = false;
+        if (!StringUtils.isBlank(UNIFIED_CD) && StringUtils.isNotEmpty(HSBM)) {
+            int hsbmcount = cachedInt("hsbm:" + UNIFIED_CD + "\u0001" + HSBM,
+                    "select COUNT(ID) as hsbmcount from BO_TJ_TJFRBM_DA where  PK_ORG=? and departmentname=? and closed=0 and parent_id<>'1'",
+                    "hsbmcount", new Object[]{UNIFIED_CD, HSBM});
+            hsbmExists = hsbmcount > 0;
+        }
+        if (!hsbmExists) {
             errorMsg.put("HSBM", "核算部门在该法人单位下不存在！");
         }
 
         String YT = bo.getString("YT");
-
-        if ((YT != null) && (!"".equals(YT))) {
-            String YWLX = "select COUNT(ID) AS ytcount from BO_TJ_FKYWYT_DA  where CLOSED=0 and FKYWYT_NM='" + YT + "'";
-            int ytcount = DBSql.getInt(YWLX, "ytcount");
+        if (StringUtils.isNotEmpty(YT)) {
+            int ytcount = cachedInt("yt:" + YT,
+                    "select COUNT(ID) AS ytcount from BO_TJ_FKYWYT_DA  where CLOSED=0 and FKYWYT_NM=?",
+                    "ytcount", new Object[]{YT});
             if (ytcount == 0) {
                 errorMsg.put("YT", "用途在财务中台的用途档案中不存在！");
             }
         }
 
         String YWLX = bo.getString("YWLX");
-        String ywlxChkSql = "select COUNT(ID) AS ywlxcount from BO_TJ_XJLLXM_DA  where CLOSED=0 and xl_lv3_nm='" + YWLX + "'";
-        int ywlxcount = DBSql.getInt(ywlxChkSql, "ywlxcount");
-        if (ywlxcount == 0) {
+        if (StringUtils.isEmpty(YWLX)) {
             errorMsg.put("YWLX", "业务类型在财务中台的业务类型档案中不存在！");
+        } else {
+            int ywlxcount = cachedInt("ywlx:" + YWLX,
+                    "select COUNT(ID) AS ywlxcount from BO_TJ_XJLLXM_DA  where CLOSED=0 and xl_lv3_nm=?",
+                    "ywlxcount", new Object[]{YWLX});
+            if (ywlxcount == 0) {
+                errorMsg.put("YWLX", "业务类型在财务中台的业务类型档案中不存在！");
+            }
         }
 
         String XMMC = bo.getString("XMMC");
-        String xmmcChkSql = "select COUNT(PRJPK) AS xmmccount from VIEW_TJ_FYXM_DA  where  PRJNM3='" + XMMC + "'";
-        int xmmccount = DBSql.getInt(xmmcChkSql, "xmmccount");
-        if (xmmccount == 0) {
+        boolean xmmcExists = false;
+        if (StringUtils.isNotEmpty(XMMC)) {
+            int xmmccount = cachedInt("xmmc:" + XMMC,
+                    "select COUNT(PRJPK) AS xmmccount from VIEW_TJ_FYXM_DA  where  PRJNM3=?",
+                    "xmmccount", new Object[]{XMMC});
+            xmmcExists = xmmccount > 0;
+        }
+        if (!xmmcExists) {
             errorMsg.put("XMMC", "项目名称在财务中台的项目名称档案中不存在！");
         }
 
+        // 付款导入只填 YWZL，还款导入只填 YWZL_HK；两者分别校验，至少填写其一。
         String ywzl = bo.getString("YWZL");
-        if ((!"付款".equals(ywzl)) && (!"收票".equals(ywzl))) {
-            errorMsg.put("YWZL", "付款业务种类填写错误！");
+        String ywzlHk = bo.getString("YWZL_HK");
+        if (StringUtils.isEmpty(ywzl) && StringUtils.isEmpty(ywzlHk)) {
+            errorMsg.put("YWZL", "付款/还款业务种类不能为空！");
+        } else {
+            if (StringUtils.isNotEmpty(ywzl) && (!"付款".equals(ywzl)) && (!"收票".equals(ywzl))) {
+                errorMsg.put("YWZL", "付款业务种类填写错误！");
+            }
+            if (StringUtils.isNotEmpty(ywzlHk) && (!"还款".equals(ywzlHk)) && (!"退票".equals(ywzlHk))) {
+                errorMsg.put("YWZL_HK", "还款业务种类填写错误！");
+            }
         }
 
-        String ywzl_hk = bo.getString("YWZL_HK");
-        if ((!"还款".equals(ywzl_hk)) && (!"退票".equals(ywzl_hk))) {
-            errorMsg.put("YWZL_HK", "还款业务种类填写错误！");
-        }
-
-        BigDecimal MONEY = new BigDecimal(bo.getString("MONEY"));
-        if ((MONEY.compareTo(BigDecimal.ZERO) == 0) || (MONEY.compareTo(BigDecimal.ZERO) < 0)) {
-            errorMsg.put("MONEY", "金额不能为负数！");
+        String moneyStr = bo.getString("MONEY");
+        if (StringUtils.isBlank(moneyStr)) {
+            errorMsg.put("MONEY", "金额不能为空！");
+        } else {
+            try {
+                BigDecimal money = new BigDecimal(moneyStr.trim());
+                if (money.compareTo(BigDecimal.ZERO) <= 0) {
+                    errorMsg.put("MONEY", "金额不能为负数！");
+                }
+            } catch (NumberFormatException e) {
+                errorMsg.put("MONEY", "金额格式不正确！");
+            }
         }
 
         return bo;
+    }
+
+    private static String cachedString(String key, String sql, String column, Object[] params) {
+        Object cached = cacheGet(key);
+        if (cached instanceof String) {
+            return (String) cached;
+        }
+        String value = queryFirstString(sql, column, params);
+        if (value == null) {
+            value = "";
+        }
+        cachePut(key, value);
+        return value;
+    }
+
+    private static int cachedInt(String key, String sql, String column, Object[] params) {
+        Object cached = cacheGet(key);
+        if (cached instanceof Integer) {
+            return ((Integer) cached).intValue();
+        }
+        int value = queryInt(sql, column, params);
+        cachePut(key, Integer.valueOf(value));
+        return value;
+    }
+
+    private static Object rowValue(RowMap row, String column) {
+        if (row == null || column == null) {
+            return null;
+        }
+        Object value = row.get(column);
+        if (value != null) {
+            return value;
+        }
+        value = row.get(column.toUpperCase());
+        if (value != null) {
+            return value;
+        }
+        for (Map.Entry<String, Object> entry : row.entrySet()) {
+            if (entry.getKey() != null && entry.getKey().equalsIgnoreCase(column)) {
+                return entry.getValue();
+            }
+        }
+        return null;
+    }
+
+    private static String rowString(RowMap row, String column) {
+        Object value = rowValue(row, column);
+        return value == null ? null : String.valueOf(value);
+    }
+
+    private static String queryFirstString(String sql, String column, Object[] params) {
+        List<RowMap> rows = DBSql.getMaps(sql, params);
+        if (rows == null || rows.isEmpty() || rows.get(0) == null) {
+            return null;
+        }
+        return rowString(rows.get(0), column);
+    }
+
+    private static int queryInt(String sql, String column, Object[] params) {
+        List<RowMap> rows = DBSql.getMaps(sql, params);
+        if (rows == null || rows.isEmpty() || rows.get(0) == null) {
+            return 0;
+        }
+        String value = rowString(rows.get(0), column);
+        if (value == null) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    private static List<String> queryStringList(String sql, String column, Object[] params) {
+        List<String> list = new ArrayList<String>();
+        List<RowMap> rows = DBSql.getMaps(sql, params);
+        if (rows != null) {
+            for (RowMap row : rows) {
+                if (row == null) {
+                    continue;
+                }
+                String value = rowString(row, column);
+                if (value != null) {
+                    list.add(value);
+                }
+            }
+        }
+        return list;
+    }
+
+    private static SupplierAccounts loadSupplierAccounts(String skdwnm) {
+        List<String> empty = Collections.emptyList();
+        if (StringUtils.isBlank(skdwnm)) {
+            return new SupplierAccounts(empty);
+        }
+        String key = "gys:" + skdwnm;
+        Object cached = cacheGet(key);
+        if (cached instanceof SupplierAccounts) {
+            return (SupplierAccounts) cached;
+        }
+        List<String> accounts = queryStringList(
+                "select UNIFIED_CD,GYSACCTNO from VIEW_TJ_SKGYS_DA where  GYSNM=?",
+                "GYSACCTNO", new Object[]{skdwnm});
+        SupplierAccounts value = new SupplierAccounts(accounts);
+        cachePut(key, value);
+        return value;
+    }
+
+    private static Object cacheGet(String key) {
+        CacheEntry entry = CACHE.get(key);
+        if (entry == null) {
+            return null;
+        }
+        if (entry.expireAt < System.currentTimeMillis()) {
+            CACHE.remove(key);
+            return null;
+        }
+        return entry.value;
+    }
+
+    private static void cachePut(String key, Object value) {
+        if (CACHE.size() >= CACHE_MAX_SIZE) {
+            CACHE.clear();
+        }
+        CACHE.put(key, new CacheEntry(value, System.currentTimeMillis() + CACHE_TTL_MS));
+    }
+
+    private static final class CacheEntry {
+        final Object value;
+        final long expireAt;
+
+        CacheEntry(Object value, long expireAt) {
+            this.value = value;
+            this.expireAt = expireAt;
+        }
+    }
+
+    private static final class SupplierAccounts {
+        final List<String> accounts;
+
+        SupplierAccounts(List<String> accounts) {
+            this.accounts = accounts;
+        }
     }
 }

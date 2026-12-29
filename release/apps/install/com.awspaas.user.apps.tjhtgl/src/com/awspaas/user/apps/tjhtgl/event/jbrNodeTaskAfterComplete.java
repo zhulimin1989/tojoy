@@ -10,6 +10,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -32,6 +33,10 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
+        if (boHtzb == null) {
+            return;
+        }
+        String bindId = ctx.getProcessInstance().getId();
         BO boUpdateData = new BO();
         // 申请类型 0：新建  1：变更合同 2：终止合同 3：变更单据
         String strApplyType = boHtzb.getString("APPLY_TYPE");
@@ -39,12 +44,24 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         String SFFHTJH = boHtzb.getString("SFFHTJH");
         // 合同名称
         String CON_NM = boHtzb.getString("CON_NM");
+        if (CON_NM == null) {
+            CON_NM = "";
+        }
         // 合同文本
         String ORIG_FILE = boHtzb.getString("ORIG_FILE");
+        if (ORIG_FILE == null) {
+            ORIG_FILE = "";
+        }
         // 申请类型
         String SQLX = boHtzb.getString("SQLX");
         String strRcjcid = boHtzb.getString("REV_COMP_JCID");
+        if (strRcjcid == null) {
+            strRcjcid = "";
+        }
         String input = boHtzb.getString("MA_CON_NO");
+        if (input == null) {
+            input = "";
+        }
         String result = input.split("-")[0];
         // 编号生成无误
         String rs = "0";
@@ -54,20 +71,22 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         }
 
         //=======开始处理新建的逻辑=======
-        if ("0".equals(strApplyType) && (UtilString.isEmpty(boHtzb.get("MA_CON_NO")) || rs.equals("1"))) {
+        if ("0".equals(strApplyType) && (UtilString.isEmpty(boHtzb.get("MA_CON_NO")) || "1".equals(rs))) {
             String strFdate = tjhtglUtil.dateToyyyymmdd();
             String strMacono = "";
-            if (SFFHTJH.equals("0") && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
+            if ("0".equals(SFFHTJH) && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
                 String strTmpno = SDK.getRuleAPI().executeAtScript("@sequence(" + strRcjcid + "-" + strFdate + ",5,0,1)");
                 strMacono = strRcjcid + "-" + strFdate + "-" + strTmpno;
                 boUpdateData.set("MA_CON_NO", strMacono);
             }
 
             String strRespDept = boHtzb.getString("RESP_DEPT");
-            String[] arrRespDept = strRespDept.split("/");
-            if (arrRespDept.length > 0) {
-                String strOwnerShip = arrRespDept[0];
-                boUpdateData.set("OWNERSHIP", strOwnerShip);
+            if (strRespDept != null) {
+                String[] arrRespDept = strRespDept.split("/");
+                if (arrRespDept.length > 0) {
+                    String strOwnerShip = arrRespDept[0];
+                    boUpdateData.set("OWNERSHIP", strOwnerShip);
+                }
             }
 
             Date dSysRq = new Date();
@@ -80,15 +99,19 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
             String strMacono = boHtzb.getString("MA_CON_NO");
             if (strMacono == null || strMacono.isEmpty()) {
                 strRcjcid = boHtzb.getString("REV_COMP_JCID");
+                if (strRcjcid == null) {
+                    strRcjcid = "";
+                }
                 String strFdate = tjhtglUtil.dateToyyyymmdd();
-                if (SFFHTJH.equals("0") && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
+                if ("0".equals(SFFHTJH) && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
                     String strTmpno = SDK.getRuleAPI().executeAtScript("@sequence(" + strRcjcid + "-" + strFdate + ",5,0,1)");
                     strMacono = strRcjcid + "-" + strFdate + "-" + strTmpno;
                     boUpdateData.set("MA_CON_NO", strMacono);
                 }
             }
 
-            String strConcntSql = "select COUNT(CON_NO)+1 AS CONCNT from BO_EU_TJHTGLS_BGR where MA_CON_NO='" + strMacono + "'  and  CON_NO  is not null";
+            String strMaconoEsc = tjhtglUtil.sqlEscape(strMacono);
+            String strConcntSql = "select COUNT(CON_NO)+1 AS CONCNT from BO_EU_TJHTGLS_BGR where MA_CON_NO='" + strMaconoEsc + "'  and  CON_NO  is not null";
             int iConcnt = DBSql.getInt(strConcntSql, "CONCNT");
             String strFzbh = String.format("%02d", iConcnt);
             String strCono = strMacono + "-" + strFzbh;
@@ -96,7 +119,7 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         }
 
         List<BO> lsBoQyf = ctx.getBOQuery("BO_EU_TJHTGLS_QSF").list();
-        if (lsBoQyf.size() > 0) {
+        if (lsBoQyf != null && lsBoQyf.size() > 0) {
             String strConPtyTmp = "";
 
             for (BO boData : lsBoQyf) {
@@ -110,8 +133,11 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
             }
         }
 
-        if (SQLX.equals("补充") && SFFHTJH.equals("0") && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
+        if ("补充".equals(SQLX) && "0".equals(SFFHTJH) && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
             strRcjcid = boHtzb.getString("REV_COMP_JCID");
+            if (strRcjcid == null) {
+                strRcjcid = "";
+            }
             String strFdate = tjhtglUtil.dateToyyyymmdd();
             String strMacono = "";
             String strTmpno = SDK.getRuleAPI().executeAtScript("@sequence(" + strRcjcid + "-" + strFdate + ",5,0,1)");
@@ -121,36 +147,20 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         }
 
         List<BO> lsBoFkjh = ctx.getBOQuery("BO_EU_TJHTGLS_ZFP").list();
-        if (lsBoFkjh.size() > 0) {
+        if (lsBoFkjh != null && lsBoFkjh.size() > 0) {
             boUpdateData.set("IS_PAY", 1);
         }
 
         boUpdateData.set("APV_ST", "审批中");
-        boUpdateData.setBindId(ctx.getProcessInstance().getId());
+        boUpdateData.setBindId(bindId);
         SDK.getBOAPI().updateByBindId("BO_EU_TJHTGLP_SPD", boUpdateData);
-        // 获取合同信息子表
-        BO enterpriseBo1 = (BO) SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(ctx.getProcessInstance().getId()).detail();
-        String strZfphjamt = "";
-        // 如果支付总额为空置换为0
-        if (UtilString.isEmpty(enterpriseBo1.get("ZFPHJ_AMT"))) {
-            strZfphjamt = "0";
-        } else {
-            strZfphjamt = enterpriseBo1.getString("ZFPHJ_AMT");
-        }
         // 资金计划总额
-        double bdZfphjamt = Double.parseDouble(strZfphjamt);
-        String OCCURRED_AMTamt = "";
-        // 如果金额总额为空置换为0
-        if (UtilString.isEmpty(enterpriseBo1.get("OCCURRED_AMT"))) {
-            OCCURRED_AMTamt = "0";
-        } else {
-            OCCURRED_AMTamt = enterpriseBo1.getString("OCCURRED_AMT");
-        }
+        BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
         // 已付累计金额
-        double OCCURRED_AMT = Double.parseDouble(OCCURRED_AMTamt);
+        BigDecimal occurredAmt = tjhtglUtil.toBigDecimal(boHtzb.get("OCCURRED_AMT"));
         // 可用余额=资金计划总额-已付累计金额
-        double KYYE = bdZfphjamt - OCCURRED_AMT;
-        DBSql.update("update BO_EU_TJHTGLP_SPD set KYYE='" + KYYE + "' where  bindid='" + ctx.getProcessInstance().getId() + "'   ");
+        BigDecimal kyye = bdZfphjamt.subtract(occurredAmt);
+        DBSql.update("update BO_EU_TJHTGLP_SPD set KYYE=? where  bindid=?", new Object[]{tjhtglUtil.amountToString(kyye), bindId});
     }
 
 

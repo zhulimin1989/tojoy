@@ -123,7 +123,7 @@ public class ZxtbPassJob implements IJob {
 		public static String mounthP(){
 			  
 			Calendar cal = Calendar.getInstance();
-			int month = cal.get(Calendar.MONTH) + 2; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
+			int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
 			System.out.println(month);
 			String  Lname="";
 			if(month==1){

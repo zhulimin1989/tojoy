@@ -4,7 +4,7 @@
     <createUser>admin</createUser>
     <createTime>2022-11-12 11:36:11</createTime>
     <updateUser>admin</updateUser>
-    <updateTime>2026-01-13 16:19:44</updateTime>
+    <updateTime>2026-12-24 16:15:24</updateTime>
     <signature>hx+aXvY9RwecPorBO39i9leJy2mRsiLgeetgaKPorIKefaisitcoZoGQ64dTy6tY9KyQjw2lIPU8zWc8zATLZ4irk5sB0Akv4RDNEjYBdC3vTMt99ztf8Up3Zir4Kx+I</signature>
     <managed>false</managed>
     <schemaVersion>1</schemaVersion>
@@ -243,14 +243,14 @@
         <boItem>
             <id>3a9d2020-0416-47b5-8aec-8053d28e4130</id>
             <name>ACCOUNT_DEPARTMENT</name>
-            <title>核算部门</title>
+            <title>核算部门名称</title>
             <columnType>TEXT</columnType>
             <length>128</length>
-            <nullable>false</nullable>
+            <nullable>true</nullable>
             <defaultValue></defaultValue>
             <columnWidth>100</columnWidth>
-            <componentId>AWSUI.TreeDictionary</componentId>
-            <componentSetting>{"fileName":"$[DEPARTMENTNAME]","data":{"rootSql":"","sql":"select PARENT_ID,DEPT_ID,DEPARTMENTNAME,UNIFIED_CD from BO_TJ_TJFRBM_DA where PARENT_ID='1'"},"allPathSeparator":",","advCls":"","filterS":"","boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"leafS":"notEql","leafValue":"1","placeholder":"","dialogName":"","iconCls":"","dId":"DEPT_ID","mapping":{"source":"DEPARTMENTNAME|UNIFIED_CD","target":"ACCOUNT_DEPARTMENT|ACCOUNT_DEPARTMENT_PK"},"searchShow":"table","dataType":"localJDBC","pId":"PARENT_ID","filterField":"","separator":",","filter":[{"filterValue":"$getform(FKDW_PK)","filterS":"eql","filterField":"PK_ORG"},{"filterValue":"0","filterS":"eql","filterField":"CLOSED"}],"multiselect":false,"getFields":"DEPARTMENTNAME|UNIFIED_CD","filterValue":"","mappingRule":"leaf;","leafField":"PARENT_ID","allPath":false,"displayField":"","checkInherit":true,"fillBackFields":"ACCOUNT_DEPARTMENT|ACCOUNT_DEPARTMENT_PK"}</componentSetting>
+            <componentId>AWSUI.Text</componentId>
+            <componentSetting>{"boUrlFormData":{"hrefSelect":false,"hrefSelVal":"nothing"},"search":"0","hrefSelect":false,"data":{"sql":""},"dataType":"localJDBC","placeholder":"","scanCodeAutoSubmit":false,"extendType":"text","isClearAllText":true,"barCode":false}</componentSetting>
             <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
@@ -261,7 +261,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule>{"type":"org","orgtype":""}</displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>
@@ -270,7 +270,7 @@
         <boItem>
             <id>b0fc103a-b4c6-417b-aa17-cc6659392121</id>
             <name>ACCOUNT_DEPARTMENT_PK</name>
-            <title>核算部门PK</title>
+            <title>核算部门</title>
             <columnType>TEXT</columnType>
             <length>36</length>
             <nullable>true</nullable>
@@ -278,7 +278,7 @@
             <columnWidth>100</columnWidth>
             <componentId>AWSUI.Text</componentId>
             <componentSetting>{"search":"0"}</componentSetting>
-            <display>false</display>
+            <display>true</display>
             <deleted>false</deleted>
             <modify>true</modify>
             <componentExtendCode></componentExtendCode>
@@ -288,7 +288,7 @@
             <validateTip></validateTip>
             <validateErr>0</validateErr>
             <tooltip></tooltip>
-            <copy>false</copy>
+            <copy>true</copy>
             <displayRule></displayRule>
             <calcFormula></calcFormula>
             <propsVal>{}</propsVal>

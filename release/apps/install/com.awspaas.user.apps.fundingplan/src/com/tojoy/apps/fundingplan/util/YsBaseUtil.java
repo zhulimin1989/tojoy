@@ -102,11 +102,15 @@ public class YsBaseUtil {
 			//需要回写的月份
 		public static String mounthPS(String M){
 			  int month=0;
-			if(M.isEmpty()||M==null){
-				return "";
-			}else{
-			  month=Integer.parseInt(M);
-			}
+			  if(M==null||M.trim().isEmpty()){
+			  	return "";
+			  }else{
+			  	try {
+			  		month=Integer.parseInt(M.trim());
+			  	} catch (NumberFormatException e) {
+			  		return "";
+			  	}
+			  }
 			String  Lname="";
 			if(month==1){
 				Lname="ONEM";
@@ -1830,25 +1834,7 @@ public class YsBaseUtil {
 		      }
               
 		    public static String getSSYF() {
-		        // 获取当前年份和月份
-		        Calendar calendar = Calendar.getInstance();
-		        int currentYear = calendar.get(Calendar.YEAR);
-		        int currentMonth = calendar.get(Calendar.MONTH) + 1; // 因为 Calendar.MONTH 返回的是从 0 开始的月份
-
-		        // 计算起始日期和结束日期
-		        int startYear = currentYear;
-		        int startMonth = currentMonth >= 3 ? currentMonth : currentMonth + 12; // 如果当前月份小于3月，则起始月份为上一年的相应月份 +12       
-		 if (startMonth > 12) {
-		            startYear -= 1;
-		            startMonth -= 12;
-		        }
-		        // 起始月份为 3 月，结束月份为次年的 2 月
-		        int endYear = currentMonth <= 2 ? currentYear : currentYear + 1; // 如果当前月份在 2 月之前，则结束年份为当前年，否则为下一年
-
-		        // 建字符串
-		        String result = String.format("%04d%02d-%04d%02d", startYear, startMonth, endYear, 2); // 结束月份固定为 2 月
-		        //System.out.println(result);
-				return result;
+		        return baseUtil.currentFiscalPeriod();
 		    }    
 		
 		//计算
@@ -1861,7 +1847,7 @@ public class YsBaseUtil {
 					 
 					 String jhid=rowMap1.getString("SSJT");
 					 //明细金额
-					 String SSYF="202503-202602";
+					 String SSYF=baseUtil.currentFiscalPeriod();
 			String bindId=DBSql.getString("select bindid from  BO_EU_YS_JTTB_M where SSJT='"+jhid+"' and SSYF='"+SSYF+"' and ISEND='1' ");
 			  
 	        DBSql.update("update BO_EU_YS_JTTB_Z tgt   set ONEM=(select NVL(sum(ONEM), 0) from BO_EU_YS_YWXTB_Z  where  tgt.BM=BO_EU_YS_YWXTB_Z.BM  and  bindid in (SELECT bindid from  BO_EU_YS_YWXTB_M   WHERE SSJT ='"+jhid+"' and SSYF='"+SSYF+"' and ISEND='1' ) and BM<>'0')  where bindid='"+bindId+"' and BM<>'0' ");
@@ -2750,7 +2736,7 @@ public class YsBaseUtil {
 			if  (dataList1 != null && dataList1.size() > 0) {
 				for (RowMap rowMap1 : dataList1) {
 					//明细金额
-					double DETAILED_AMOUNT=Double.parseDouble(rowMap1.getString("JSJE"));
+					double DETAILED_AMOUNT=baseUtil.parseDoubleSafe(rowMap1.getString("JSJE"), 0d);
 					//结出方业务线
 					String JRYWX=rowMap1.getString("JRYWX");
 					PAYMENT_UNIT=rowMap1.getString("JCFBM");

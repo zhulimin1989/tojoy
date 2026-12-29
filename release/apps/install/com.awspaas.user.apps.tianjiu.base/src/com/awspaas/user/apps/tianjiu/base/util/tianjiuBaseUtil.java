@@ -22,6 +22,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
 
 import com.actionsoft.sdk.local.api.LogAPI;
+import com.awspaas.user.apps.tianjiu.base.webservice.AsyncExecutor;
 import net.sf.json.JSONException;
 import net.sf.json.JSONObject;
 import okhttp3.MediaType;
@@ -164,8 +165,11 @@ public class tianjiuBaseUtil {
 
     public static BO sycXmdkData(JSONObject jsoXmdk) throws JSONException, ParseException {
         System.out.println("CRM到款数据同步处理syncYwdkData开始");
+        if (jsoXmdk == null) {
+            return null;
+        }
         BO boXmdk = new BO();
-        String strDkbh = jsoXmdk.getString("dkbh");
+        String strDkbh = jsoXmdk.get("dkbh") == null ? "" : jsoXmdk.getString("dkbh").trim();
 
         // 到款数据
         boXmdk = new BO();
@@ -196,9 +200,9 @@ public class tianjiuBaseUtil {
         // 到帐单位
         if (!UtilString.isEmpty(jsoXmdk.get("dzdw"))) {
             boXmdk.set("DZDW", jsoXmdk.get("dzdw"));
-            String strFrPkSql = "SELECT UNIFIED_CD FROM BO_TJ_TJFRDW_DA WHERE DEPARTMENTNAME='" + jsoXmdk.get("dzdw") + "'";
-            String strDzdw = DBSql.getString(strFrPkSql);
-            if (strDzdw.length() > 0) {
+            String strFrPkSql = "SELECT UNIFIED_CD FROM BO_TJ_TJFRDW_DA WHERE DEPARTMENTNAME=?";
+            String strDzdw = DBSql.getString(strFrPkSql, new Object[]{jsoXmdk.getString("dzdw")});
+            if (UtilString.isNotEmpty(strDzdw)) {
                 boXmdk.set("DZDW_PK", strDzdw);
             }
         }
@@ -227,9 +231,12 @@ public class tianjiuBaseUtil {
             boXmdk.set("KDJE", jsoXmdk.get("kdje"));
         }
         // 预退款时间
+        if (!UtilString.isEmpty(jsoXmdk.get("ytk_date"))) {
+            boXmdk.set("YTK_DATE", jsoXmdk.get("ytk_date"));
+        }
         // 实际退款时间
         if (!UtilString.isEmpty(jsoXmdk.get("sjtk_date"))) {
-            boXmdk.set("YTK_DATE", jsoXmdk.get("sjtk_date"));
+            boXmdk.set("SJTK_DATE", jsoXmdk.get("sjtk_date"));
         }
         // 退款金额
         if (!UtilString.isEmpty(jsoXmdk.get("tkje"))) {
@@ -251,8 +258,8 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("khnm"))) {
             boXmdk.set("KHNM", jsoXmdk.get("khnm"));
             if (!UtilString.isEmpty(jsoXmdk.get("khid"))) {
-                String strKhCkSql = "select CUSTNM from BO_TJ_CUST_DA where UNIFIED_CD='" + jsoXmdk.getString("khid") + "'";
-                String strKhCk = DBSql.getString(strKhCkSql);
+                String strKhCkSql = "select CUSTNM from BO_TJ_CUST_DA where UNIFIED_CD=?";
+                String strKhCk = DBSql.getString(strKhCkSql, new Object[]{jsoXmdk.getString("khid")});
                 if (UtilString.isEmpty(strKhCk)) {
                     syncKhToNcc(jsoXmdk.getString("khid"), jsoXmdk.getString("khnm"));
                 }
@@ -276,14 +283,24 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("subprojectId"))) {
             subprojectId=jsoXmdk.getString(("subprojectId"));
             boXmdk.set("SUBPROJECTID", subprojectId);
-            String sql="select h.PROJECTOWNERSHIPGROUP,h.PROJECTNAME,b.SUBPROJECTID,b.SUBPROJECTIDNAME,b.SUBPROJECTTYPENAME from BO_EU_SUBPROJECT b left join BO_EU_PROJECT h on h.PROJECTID=b.PROJECTID where b.SUBPROJECTID='"+subprojectId+"'";
-            Map<String, Object> prjMap = DBSql.getMap(sql, new Object[]{});
+            String sql="select h.PROJECTOWNERSHIPGROUP,h.PROJECTNAME,b.SUBPROJECTID,b.SUBPROJECTIDNAME,b.SUBPROJECTTYPENAME from BO_EU_SUBPROJECT b left join BO_EU_PROJECT h on h.PROJECTID=b.PROJECTID where b.SUBPROJECTID=?";
+            Map<String, Object> prjMap = DBSql.getMap(sql, new Object[]{subprojectId});
             if(prjMap!=null){
-                boXmdk.set("PROJECTOWNERSHIPGROUP",prjMap.get("PROJECTOWNERSHIPGROUP").toString());//项目归属集团
-                boXmdk.set("PROJECTNAME",prjMap.get("PROJECTNAME").toString());//项目名称
-                boXmdk.set("SUBPROJECTID",prjMap.get("SUBPROJECTID").toString());//子项目编号
-                boXmdk.set("SUBPROJECTIDNAME",prjMap.get("SUBPROJECTIDNAME").toString());//子项目名称
-                boXmdk.set("SUBPROJECTTYPENAME",prjMap.get("SUBPROJECTTYPENAME")!=null?prjMap.get("SUBPROJECTTYPENAME").toString():"");//子项目模式
+                if (prjMap.get("PROJECTOWNERSHIPGROUP") != null) {
+                    boXmdk.set("PROJECTOWNERSHIPGROUP", prjMap.get("PROJECTOWNERSHIPGROUP").toString());//项目归属集团
+                }
+                if (prjMap.get("PROJECTNAME") != null) {
+                    boXmdk.set("PROJECTNAME", prjMap.get("PROJECTNAME").toString());//项目名称
+                }
+                if (prjMap.get("SUBPROJECTID") != null) {
+                    boXmdk.set("SUBPROJECTID", prjMap.get("SUBPROJECTID").toString());//子项目编号
+                }
+                if (prjMap.get("SUBPROJECTIDNAME") != null) {
+                    boXmdk.set("SUBPROJECTIDNAME", prjMap.get("SUBPROJECTIDNAME").toString());//子项目名称
+                }
+                if (prjMap.get("SUBPROJECTTYPENAME") != null) {
+                    boXmdk.set("SUBPROJECTTYPENAME", prjMap.get("SUBPROJECTTYPENAME").toString());//子项目模式
+                }
             }
 
         }
@@ -389,6 +406,12 @@ public class tianjiuBaseUtil {
         }
 
         System.out.println("jsoXmdk22222========"+jsoXmdk);
+        if (UtilString.isEmpty(strDkbh)) {
+            // 缺少到款编号时不查询、不更新，交由调用方识别为非法记录
+            boXmdk.set("SFQRDK", "未确认");
+            boXmdk.set("BGRLZT", "否");
+            return boXmdk;
+        }
         BO boYwdk = SDK.getBOAPI().query("BO_TJ_XMDKSJ").addQuery("DKBH=", strDkbh).detail();
         if (boYwdk != null) {
             boXmdk.setId(boYwdk.getId());
@@ -427,7 +450,32 @@ public class tianjiuBaseUtil {
         return strRtnState;
     }
 
-    private static void syncKhToNcc(String strKhid, String strKhnm) {
+    private static final int NCC_SYNC_TIMEOUT_SECONDS = 30;
+
+    private static final OkHttpClient NCC_HTTP_CLIENT = new OkHttpClient.Builder()
+            .connectTimeout(NCC_SYNC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .writeTimeout(NCC_SYNC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .readTimeout(NCC_SYNC_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            .build();
+
+    private static void syncKhToNcc(final String strKhid, final String strKhnm) {
+        if (UtilString.isEmpty(strKhid)) {
+            return;
+        }
+        // 异步推送NCC，避免第三方接口慢或超时阻塞到款同步请求
+        boolean accepted = AsyncExecutor.submit("tianjiuBaseUtil.syncKhToNcc:" + strKhid, new Runnable() {
+            @Override
+            public void run() {
+                doSyncKhToNcc(strKhid, strKhnm);
+            }
+        });
+        if (!accepted) {
+            LogAPI.getLogger(tianjiuBaseUtil.class).warn("客户同步NCC异步队列繁忙,跳过本次推送,khid=" + strKhid);
+        }
+    }
+
+    private static void doSyncKhToNcc(String strKhid, String strKhnm) {
+        Response response = null;
         try {
             JSONObject joData = new JSONObject();
             joData.put("custid", strKhid);
@@ -435,11 +483,6 @@ public class tianjiuBaseUtil {
             JSONObject joInData = new JSONObject();
             joInData.put("data", joData);
             joInData.put("billtype", "cust");
-            OkHttpClient client = new OkHttpClient().newBuilder()
-                    .connectTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-                    .writeTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-                    .readTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-                    .build();
             MediaType mediaType = MediaType.parse("application/json");
             RequestBody body = RequestBody.create(mediaType, joInData.toString());
             Request request = new Request.Builder()
@@ -447,9 +490,23 @@ public class tianjiuBaseUtil {
                     .method("POST", body)
                     .addHeader("Content-Type", "application/json")
                     .build();
-            Response response = client.newCall(request).execute();
+            response = NCC_HTTP_CLIENT.newCall(request).execute();
+            if (!response.isSuccessful()) {
+                LogAPI.getLogger(tianjiuBaseUtil.class).warn("客户同步NCC返回异常状态,khid=" + strKhid
+                        + ",httpCode=" + response.code());
+            }
         } catch (Exception ex) {
-            LogAPI.getLogger(ex.toString());
+            LogAPI.getLogger(tianjiuBaseUtil.class).error("客户同步NCC异常,khid=" + strKhid, ex);
+        } finally {
+            if (response != null) {
+                try {
+                    if (response.body() != null) {
+                        response.body().close();
+                    }
+                } catch (Exception ignore) {
+                    // 忽略关闭异常
+                }
+            }
         }
     }
 }

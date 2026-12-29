@@ -1,27 +1,22 @@
 package com.awspaas.user.apps.tjhtgl.event;
 
-import java.awt.image.BufferedImage;
-import java.io.ByteArrayOutputStream;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.OutputStream;
-import javax.imageio.ImageIO;
+import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import org.jbarcode.JBarcode;
-import org.jbarcode.encode.Code128Encoder;
-import org.jbarcode.paint.BaseLineTextPainter;
-import org.jbarcode.paint.WideRatioCodedPainter;
-import com.actionsoft.exception.BPMNError;
-import com.lowagie.text.Image;
-import com.lowagie.text.pdf.PdfContentByte;
-import com.lowagie.text.pdf.PdfReader;
-import com.lowagie.text.pdf.PdfStamper;
-
+/**
+ * 单次为电子合同 PDF 添加防伪条码（控制器补偿路径使用）。
+ * 原实现循环重复盖章且未关闭 PDF 流，现复用 tjhtglUtil.addSecurityFlg 的单次安全实现。
+ */
 public class htSecurityLabelThreads implements Runnable {
+
+    private static final Logger log = LoggerFactory.getLogger(htSecurityLabelThreads.class);
+
     private volatile boolean isStop;
-    private String filePathNm = "";
-    private String barCode = "";
+    private volatile boolean success;
+    private volatile Throwable lastError;
+    private final String filePathNm;
+    private final String barCode;
 
     public htSecurityLabelThreads(String fileNm, String barCode) {
         this.filePathNm = fileNm;
@@ -29,17 +24,15 @@ public class htSecurityLabelThreads implements Runnable {
     }
 
     public void run() {
-        while (!isStop) {
-            synchronized (htSecurityLabelThreads.class) {
-                try {
-                    Thread.sleep(1500);
-                    // 右上角添加条码
-                    System.out.println("barCodeSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS:" + this.barCode);
-                    addSecurityFlgs(this.barCode, this.filePathNm);
-                } catch (Exception ex) {
-                    throw new BPMNError("addSecurityFlg001", ex.toString());
-                }
-            }
+        if (isStop) {
+            return;
+        }
+        try {
+            addSecurityFlgs(this.barCode, this.filePathNm);
+            this.success = true;
+        } catch (Throwable ex) {
+            this.lastError = ex;
+            log.error("电子合同添加防伪条码失败 file={} barCode={}", this.filePathNm, this.barCode, ex);
         }
     }
 
@@ -47,38 +40,41 @@ public class htSecurityLabelThreads implements Runnable {
         this.isStop = isStop;
     }
 
-    public static void addSecurityFlgs(String conNo, String filepathnm) {
-        BufferedImage localBufferedImage = null;
-        JBarcode jbcode = null;
-        try {
-            jbcode = new JBarcode(Code128Encoder.getInstance(), WideRatioCodedPainter.getInstance(),
-                    BaseLineTextPainter.getInstance());
-
-            localBufferedImage = jbcode.createBarcode(conNo);
-            ByteArrayOutputStream bao = new ByteArrayOutputStream();
-            ImageIO.write(localBufferedImage, "png", bao);
-            Image img = Image.getInstance(bao.toByteArray());
-
-            img.setAlignment(1);
-            img.scalePercent(60.0F);
-
-            InputStream _isf = new FileInputStream(filepathnm);
-            PdfReader _prf = new PdfReader(_isf);
-            OutputStream _osf = new FileOutputStream(filepathnm);
-            PdfStamper _psf = new PdfStamper(_prf, _osf);
-            PdfContentByte contentByte = null;
-            for (int i = 1; i <= _prf.getNumberOfPages(); i++) {
-                contentByte = _psf.getOverContent(i);
-                float _fw = _psf.getImportedPage(_prf, i).getBoundingBox().getWidth();
-                float _ft = _psf.getImportedPage(_prf, i).getBoundingBox().getTop();
-                img.setAbsolutePosition(_fw - 250, _ft - 40);
-                contentByte.addImage(img);
-            }
-            _psf.close();
-            _prf.close();
-        } catch (Exception ex) {
-            throw new BPMNError("addSecurityFlg001", ex.toString());
-        }
+    public boolean isSuccess() {
+        return success;
     }
 
+    public Throwable getLastError() {
+        return lastError;
+    }
+
+    /**
+     * 委托给统一实现，避免两套重复的 PDF 条码写入代码。
+     */
+    public static void addSecurityFlgs(String conNo, String filepathnm) {
+        tjhtglUtil.addSecurityFlg(conNo, filepathnm);
+    }
+
+    /**
+     * 启动子线程并等待其完成（有超时），最多执行一次条码写入，返回是否成功。
+     */
+    public static boolean applyWithTimeout(String fileNm, String barCode, long timeoutMs) {
+        htSecurityLabelThreads runnable = new htSecurityLabelThreads(fileNm, barCode);
+        Thread thread = new Thread(runnable, "电子合同添加防伪条码子线程");
+        thread.setDaemon(true);
+        thread.start();
+        try {
+            thread.join(timeoutMs);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.warn("等待电子合同添加防伪条码线程被中断 file={}", fileNm);
+        }
+        runnable.stopThread(true);
+        if (thread.isAlive()) {
+            thread.interrupt();
+            log.error("电子合同添加防伪条码超时 file={} timeoutMs={}", fileNm, timeoutMs);
+            return false;
+        }
+        return runnable.isSuccess();
+    }
 }

@@ -37,7 +37,7 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
         BO boFkbxM = ctx.getBO("BO_EU_APMGT_DGM");
         //合同支付 1:是 0：否
         String HTZF = boFkbxM.getString("HTZF");
-        if ("end".equals(strState) && HTZF.equals("是")) {
+        if ("end".equals(strState) && "是".equals(HTZF)) {
             //新旧数据实行分来处理
             //=========旧数据处理
             //获取对公付款主表信息
@@ -137,35 +137,42 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
 
                     System.out.println("UpdateExecutionTrackingPassJob: 历史补偿开始        审批单号（strHtbh）：" + strHtbh + "   BINDID：" + BINDID);
 
-                    if (strJehjSql != null && !strJehjSql.equals("null") && !strJehjSql.isEmpty()) {
-
-                        System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
-                        DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
-                        //冲销总额
-                        DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
-                        //已付累计金额
-                        Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
-                        //冲销总额
-                        Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
-                        //应冲金额
-                        Double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
-                        DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
-
-                        //资金计划金额
-
-                        String CON_AMTSql = DBSql.getString("SELECT sum(FK_AMT)  from  BO_TJ_FK_PLAN  where BINDID='" + BINDID + "'");
-                        Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
-                        //可用金额
-                        Double KYYE = CON_AMT - OCCURRED_AMT;
-                        DBSql.update("update  BO_TJ_HTSQJL  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
+                    if (strJehjSql == null || "null".equals(strJehjSql) || strJehjSql.isEmpty()) {
+                        strJehjSql = "0";
                     }
+                    if (cxJehjSql == null || "null".equals(cxJehjSql) || cxJehjSql.isEmpty()) {
+                        cxJehjSql = "0";
+                    }
+                    System.out.println("获取需要补偿的合同UpdateExecutionTrackingPassJob_strJehjSql:" + strJehjSql);
+                    String strHtBindId = boHtsq.getBindId();
+                    boolean hasHtBindId = StringUtil.isNotEmpty(strHtBindId);
+                    String strHtWhere = hasHtBindId ? "BINDID=?" : "ID=?";
+                    String strHtKey = hasHtBindId ? strHtBindId : boHtsq.getId();
+                    DBSql.update("update  BO_TJ_HTSQJL  set OCCURRED_AMT=? where " + strHtWhere, new Object[]{strJehjSql, strHtKey});
+                    //冲销总额
+                    DBSql.update("update  BO_TJ_HTSQJL  set INVOICE_AMT=? where " + strHtWhere, new Object[]{cxJehjSql, strHtKey});
+                    //已付累计金额
+                    double OCCURRED_AMT = Double.parseDouble(strJehjSql);
+                    //冲销总额
+                    double INVOICE_AMT = Double.parseDouble(cxJehjSql);
+                    //应冲金额
+                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
+                    DBSql.update("update  BO_TJ_HTSQJL  set YSLJ_AMT=? where " + strHtWhere, new Object[]{UNINVOICED_AMT, strHtKey});
+                    //资金计划金额
+                    String CON_AMTSql = hasHtBindId
+                            ? DBSql.getString("SELECT sum(FK_AMT)  from  BO_TJ_FK_PLAN  where BINDID=?", new Object[]{strHtBindId})
+                            : "0";
+                    double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
+                    //可用金额
+                    double KYYE = CON_AMT - OCCURRED_AMT;
+                    DBSql.update("update  BO_TJ_HTSQJL  set KYYE=? where " + strHtWhere, new Object[]{KYYE, strHtKey});
 
                     BO boSjfkjl = new BO();
                     boSjfkjl.set("DJBH", boFkbxM.getString("DOCUMENT_NUMBER"));
                     boSjfkjl.set("FKJEHJ", boFkbxM.getString("TOTAL_PAYMENT"));
                     boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
                     //增加新的付款记录
-                    if (boHtsq.getBindId().length() == 0) {
+                    if (!StringUtil.isNotEmpty(boHtsq.getBindId())) {
                         UserContext uc = UserContext.fromUID(boFkbxM.getString("JBR"));
                         SDK.getBOAPI().createDataBO("BO_TJ_SJFKJL", boSjfkjl, uc);
                     } else {
@@ -239,19 +246,13 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
                                     " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                                     " GROUP BY M.CONTRACT_NUMBER ");
 
-                    String strJehjYG = "";
-                    String cxJehjYG = "";
-                    if (strJehjSql == null || strJehjSql.isEmpty()) {
+                    String strJehjYG = (strJehjSqlYG == null || "null".equals(strJehjSqlYG) || strJehjSqlYG.isEmpty()) ? "0" : strJehjSqlYG;
+                    String cxJehjYG = (cxJehjSqlYG == null || "null".equals(cxJehjSqlYG) || cxJehjSqlYG.isEmpty()) ? "0" : cxJehjSqlYG;
+                    if (strJehjSql == null || "null".equals(strJehjSql) || strJehjSql.isEmpty()) {
                         strJehjSql = "0";
                     }
-                    if (cxJehjSql == null || cxJehjSql.isEmpty()) {
+                    if (cxJehjSql == null || "null".equals(cxJehjSql) || cxJehjSql.isEmpty()) {
                         cxJehjSql = "0";
-                    }
-                    if (strJehjSqlYG == null || strJehjSqlYG.isEmpty()) {
-                        strJehjYG = "0";
-                    }
-                    if (cxJehjSqlYG == null || cxJehjSqlYG.isEmpty()) {
-                        cxJehjYG = "0";
                     }
 
                     BigDecimal bdTmp1 = new BigDecimal(strJehjSql);
@@ -314,25 +315,28 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
 //        
 //        String  MA_CON_NO=boHtsq.getString("MA_CON_NO");
 
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT='" + strJehjSql + "' where BINDID='" + BINDID + "'");
+                    String strHtBindId = boHtsq.getBindId();
+                    boolean hasHtBindId = StringUtil.isNotEmpty(strHtBindId);
+                    String strHtWhere = hasHtBindId ? "BINDID=?" : "ID=?";
+                    String strHtKey = hasHtBindId ? strHtBindId : boHtsq.getId();
+                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set OCCURRED_AMT=? where " + strHtWhere, new Object[]{strJehjSql, strHtKey});
                     //冲销总额
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT='" + cxJehjSql + "' where BINDID='" + BINDID + "'");
+                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set INVOICE_AMT=? where " + strHtWhere, new Object[]{cxJehjSql, strHtKey});
                     //已付累计金额
-                    Double OCCURRED_AMT = Double.parseDouble(strJehjSql);
+                    double OCCURRED_AMT = Double.parseDouble(strJehjSql);
                     //冲销总额
-                    Double INVOICE_AMT = Double.parseDouble(cxJehjSql);
-                    //应冲金额
-                    Double UNINVOICED_AMT = OCCURRED_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='" + UNINVOICED_AMT + "' where BINDID='" + BINDID + "'");
+                    double INVOICE_AMT = Double.parseDouble(cxJehjSql);
+                    //应冲金额 = 已付累计金额 - 冲销总额
+                    double UNINVOICED_AMT = OCCURRED_AMT - INVOICE_AMT;
+                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT=? where " + strHtWhere, new Object[]{UNINVOICED_AMT, strHtKey});
                     //合同金额
-
-                    String CON_AMTSql = DBSql.getString("SELECT CON_AMT  from  BO_EU_TJHTGLP_SPD  where BINDID='" + BINDID + "'");
-                    Double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
+                    String CON_AMTSql = DBSql.getString("SELECT CON_AMT  from  BO_EU_TJHTGLP_SPD  where " + strHtWhere, new Object[]{strHtKey});
+                    double CON_AMT = Double.parseDouble(StringUtil.isNotEmpty(CON_AMTSql) ? CON_AMTSql : "0");
                     //可用金额
-                    Double KYYE = CON_AMT - OCCURRED_AMT;
-                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE='" + KYYE + "' where BINDID='" + BINDID + "'");
+                    double KYYE = CON_AMT - OCCURRED_AMT;
+                    DBSql.update("update  BO_EU_TJHTGLP_SPD  set KYYE=? where " + strHtWhere, new Object[]{KYYE, strHtKey});
                     //增加新的付款记录
-                    if (boHtsq.getBindId().length() == 0) {
+                    if (!StringUtil.isNotEmpty(boHtsq.getBindId())) {
                         UserContext uc = UserContext.fromUID(boFkbxM.getString("JBR"));
                         SDK.getBOAPI().createDataBO("BO_EU_TJHTGLS_ZFR", boSjfkjl, uc);
                     } else {
@@ -517,7 +521,7 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
 
         publicBaseUtil pb = new publicBaseUtil();
         pb.htEHYtb(BINDID);
-        JBDateUP("");
+        JBDateUP(boFkbxM != null ? boFkbxM.getString("DOCUMENT_NUMBER") : "");
 
 //  	 String  YWBH=DBSql.getString("SELECT YWBH  from  BO_EU_TJHTGLP_SPD  where BINDID='"+BINDID+"'");
 //    DBSql.update("update BO_EU_HTFKYBX htfkybx  set  htfkybx.HTJE= (select  sum(htmxz.CON_AMT)  from  BO_EU_HTMX_Z htmxz where   htfkybx.YWBH = htmxz.YWBH   and  htfkybx.YWBH='"+YWBH+"'  and  htmxz.HTBINDID in ( SELECT  ID from  WFC_PROCESS  where  CONTROLSTATE='end'  and  (PROCESSGROUPID='obj_76bce88f5e324a19984c69c0528a8ca5' or PROCESSGROUPID='obj_d3120e0cec7344cdab02159b80490419' )))   ");
@@ -529,18 +533,14 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
 
     public void JBDateUP(String h) throws JobExecutionException {
 
-        //流程补偿事件
-
-        String sql = "SELECT DJBH,FKJEHJ  from  BO_EU_TJHTGLS_ZFR  WHERE DJBH in  (SELECT  DOCUMENT_NUMBER from BO_EU_APMGT_DGM  where  PAYMENT_TYPE='2'  )  and FKJEHJ>0";
-        System.out.println("获取需要补偿的审批单:" + sql);
-        List<RowMap> dataList = DBSql.getMaps(sql);
-        if (dataList != null && dataList.size() > 0) {
-            for (RowMap rowMap : dataList) {
-                String DJBH = rowMap.getString("DJBH");
-                String FKJEHJ = rowMap.getString("FKJEHJ");
-                DBSql.update("update  BO_EU_TJHTGLS_ZFR  set  FKJEHJ='-" + FKJEHJ + "'  where  DJBH='" + DJBH + "'");
-
-            }
+        //流程补偿事件：仅将当前单据（或未指定单据时的全部历史冲销单据）付款台账金额置为负数，ABS保证幂等
+        if (StringUtil.isNotEmpty(h)) {
+            DBSql.update("UPDATE BO_EU_TJHTGLS_ZFR SET FKJEHJ=-ABS(FKJEHJ) WHERE DJBH=? AND FKJEHJ>0 " +
+                            "AND DJBH IN (SELECT DOCUMENT_NUMBER from BO_EU_APMGT_DGM where PAYMENT_TYPE='2' AND DOCUMENT_NUMBER=?)",
+                    new Object[]{h, h});
+        } else {
+            DBSql.update("UPDATE BO_EU_TJHTGLS_ZFR SET FKJEHJ=-ABS(FKJEHJ) WHERE FKJEHJ>0 " +
+                    "AND DJBH IN (SELECT DOCUMENT_NUMBER from BO_EU_APMGT_DGM where PAYMENT_TYPE='2')");
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.tojoy.apps.fygl.plzd;
 
 import java.math.BigDecimal;
+import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
@@ -24,6 +26,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
 import com.actionsoft.sdk.local.api.ORGAPI;
+import com.actionsoft.sdk.local.api.ProcessExecuteQuery;
 import com.tojoy.apps.fygl.util.OrgApiProvider;
 import com.tojoy.apps.fygl.util.fyglUtil;
 
@@ -48,6 +51,22 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 			"COST_TYPE", "COST_TYPE_PK", "DEPT_EXPENSE_ATTRIBUTE" };
 	private static final Set<String> BX_BUSINESS_COLUMN_SET = new HashSet<String>(Arrays.asList(BX_BUSINESS_COLUMNS));
 	private static final String BX_INSERT_SQL = buildBxInsertSql();
+
+	/** 数据库锁会话句柄（key -> 持有锁的连接及lockhandle） */
+	private final Map<String, DbLockHolder> lockHolders = new ConcurrentHashMap<String, DbLockHolder>();
+
+	private static final class DbLockHolder {
+		final Connection connection;
+		final String lockHandle;
+		final Thread owner;
+		int depth = 1;
+
+		DbLockHolder(Connection connection, String lockHandle) {
+			this.connection = connection;
+			this.lockHandle = lockHandle;
+			this.owner = Thread.currentThread();
+		}
+	}
 
 	@Override
 	public ORGAPI getOrgAPI() {
@@ -139,10 +158,26 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 		} else {
 			processInstance = SDK.getProcessAPI().createProcessInstance(defId, uid, jzbmId, null, title, null);
 		}
-		TaskInstance taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
-		SDK.getProcessAPI().setTrash(processInstance.getId(), false);
-		SDK.getTaskAPI().setTrash(taskInst.getId(), false);
-		return new ProcessHandle(processInstance, taskInst);
+		try {
+			ProcessExecuteQuery started = SDK.getProcessAPI().start(processInstance);
+			List<TaskInstance> activeTasks = started == null ? null : started.fetchActiveTasks();
+			if (activeTasks == null || activeTasks.isEmpty()) {
+				throw new BPMNError("fygl", "流程启动后未找到首环节待办任务");
+			}
+			TaskInstance taskInst = activeTasks.get(0);
+			SDK.getProcessAPI().setTrash(processInstance.getId(), false);
+			SDK.getTaskAPI().setTrash(taskInst.getId(), false);
+			return new ProcessHandle(processInstance, taskInst);
+		} catch (RuntimeException ex) {
+			// 启动/取待办失败时清理已创建的流程实例，避免产生孤儿流程
+			if (processInstance != null) {
+				try {
+					SDK.getProcessAPI().deleteById(processInstance.getId(), uid);
+				} catch (Exception ignore) {
+				}
+			}
+			throw ex;
+		}
 	}
 
 	@Override
@@ -415,5 +450,242 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 			sb.append('?');
 		}
 		return sb.toString();
+	}
+
+	@Override
+	public boolean tryLock(String key, long timeoutSeconds) {
+		if (UtilString.isEmpty(key)) {
+			return true;
+		}
+		DbLockHolder existing = lockHolders.get(key);
+		if (existing != null && existing.owner == Thread.currentThread()) {
+			synchronized (existing) {
+				existing.depth++;
+			}
+			return true;
+		}
+		Connection conn = null;
+		try {
+			conn = DBSql.open();
+			CallableStatement alloc = conn.prepareCall("BEGIN DBMS_LOCK.ALLOCATE_UNIQUE(?, ?); END;");
+			String lockHandle;
+			try {
+				alloc.setString(1, key);
+				alloc.registerOutParameter(2, Types.VARCHAR);
+				alloc.execute();
+				lockHandle = alloc.getString(2);
+			} finally {
+				try {
+					alloc.close();
+				} catch (Exception ignore) {
+				}
+			}
+			int timeout = (int) Math.min(Integer.MAX_VALUE, Math.max(0L, timeoutSeconds));
+			CallableStatement req = conn.prepareCall("{? = call DBMS_LOCK.REQUEST(?, ?, ?)}");
+			int rc;
+			try {
+				req.registerOutParameter(1, Types.INTEGER);
+				req.setString(2, lockHandle);
+				req.setInt(3, 6);
+				req.setInt(4, timeout);
+				req.execute();
+				rc = req.getInt(1);
+			} finally {
+				try {
+					req.close();
+				} catch (Exception ignore) {
+				}
+			}
+			if (rc != 0) {
+				try {
+					conn.close();
+				} catch (Exception ignore) {
+				}
+				return false;
+			}
+			DbLockHolder holder = new DbLockHolder(conn, lockHandle);
+			DbLockHolder prev = lockHolders.putIfAbsent(key, holder);
+			if (prev != null) {
+				releaseDbLock(holder);
+				return false;
+			}
+			return true;
+		} catch (Throwable ex) {
+			if (conn != null) {
+				try {
+					conn.close();
+				} catch (Exception ignore) {
+				}
+			}
+			// 数据库锁不可用时退回单JVM锁，保证至少实例内串行
+			return PlzdLocalLock.tryLock(key, timeoutSeconds);
+		}
+	}
+
+	@Override
+	public void unlock(String key) {
+		if (UtilString.isEmpty(key)) {
+			return;
+		}
+		DbLockHolder holder = lockHolders.get(key);
+		if (holder != null && holder.owner == Thread.currentThread()) {
+			boolean release = false;
+			synchronized (holder) {
+				holder.depth--;
+				if (holder.depth <= 0) {
+					release = true;
+				}
+			}
+			if (release) {
+				lockHolders.remove(key, holder);
+				releaseDbLock(holder);
+			}
+			return;
+		}
+		PlzdLocalLock.unlock(key);
+	}
+
+	private void releaseDbLock(DbLockHolder holder) {
+		if (holder == null) {
+			return;
+		}
+		try {
+			CallableStatement rel = holder.connection.prepareCall("{? = call DBMS_LOCK.RELEASE(?)}");
+			try {
+				rel.registerOutParameter(1, Types.INTEGER);
+				rel.setString(2, holder.lockHandle);
+				rel.execute();
+			} finally {
+				try {
+					rel.close();
+				} catch (Exception ignore) {
+				}
+			}
+		} catch (Exception ignore) {
+		} finally {
+			try {
+				holder.connection.close();
+			} catch (Exception ignore) {
+			}
+		}
+	}
+
+	@Override
+	public boolean cleanupProcess(Object processHandle, String userId) {
+		if (!(processHandle instanceof ProcessHandle)) {
+			return true;
+		}
+		ProcessHandle handle = (ProcessHandle) processHandle;
+		String processId = handle.processInstance == null ? null : handle.processInstance.getId();
+		if (UtilString.isEmpty(processId)) {
+			return true;
+		}
+		boolean cleaned = true;
+		String[] boNames = { "BO_TJ_YC_FKBX_M", "BO_TJ_YC_FK_S", "BO_TJ_YC_BX_S", "BO_TJ_YGWLMX" };
+		for (String boName : boNames) {
+			try {
+				SDK.getBOAPI().removeByBindId(boName, processId);
+			} catch (Exception ex) {
+				cleaned = false;
+			}
+		}
+		try {
+			SDK.getProcessAPI().deleteById(processId, userId);
+		} catch (Exception ex) {
+			cleaned = false;
+		}
+		return cleaned;
+	}
+
+	@Override
+	public void replaceStandaloneData(String boName, String deleteSql, Object[] deleteParams, List<BO> list,
+			String bindId, String user) {
+		Connection conn = null;
+		boolean oldAutoCommit = true;
+		try {
+			conn = DBSql.open();
+			oldAutoCommit = conn.getAutoCommit();
+			conn.setAutoCommit(false);
+			DBSql.update(conn, deleteSql, deleteParams == null ? new Object[] {} : deleteParams);
+			if (list != null) {
+				for (BO bo : list) {
+					if (bo != null) {
+						SDK.getBOAPI().create(boName, bo, bindId, user, conn);
+					}
+				}
+			}
+			conn.commit();
+		} catch (Exception ex) {
+			if (conn != null) {
+				try {
+					conn.rollback();
+				} catch (Exception ignore) {
+				}
+			}
+			if (ex instanceof RuntimeException) {
+				throw (RuntimeException) ex;
+			}
+			throw new RuntimeException("重建数据失败[" + boName + "]: " + ex.getMessage(), ex);
+		} finally {
+			if (conn != null) {
+				try {
+					conn.setAutoCommit(oldAutoCommit);
+				} catch (Exception ignore) {
+				}
+				try {
+					DBSql.close(conn);
+				} catch (Exception ignore) {
+				}
+			}
+		}
+	}
+
+	@Override
+	public void createStandaloneGroups(String boName, List<List<BO>> groups, List<String> bindIds, String user) {
+		if (groups == null || groups.isEmpty()) {
+			return;
+		}
+		Connection conn = null;
+		boolean oldAutoCommit = true;
+		try {
+			conn = DBSql.open();
+			oldAutoCommit = conn.getAutoCommit();
+			conn.setAutoCommit(false);
+			for (int i = 0; i < groups.size(); i++) {
+				List<BO> list = groups.get(i);
+				if (list == null || list.isEmpty()) {
+					continue;
+				}
+				String bindId = bindIds != null && i < bindIds.size() ? bindIds.get(i) : "";
+				for (BO bo : list) {
+					if (bo != null) {
+						SDK.getBOAPI().create(boName, bo, bindId, user, conn);
+					}
+				}
+			}
+			conn.commit();
+		} catch (Exception ex) {
+			if (conn != null) {
+				try {
+					conn.rollback();
+				} catch (Exception ignore) {
+				}
+			}
+			if (ex instanceof RuntimeException) {
+				throw (RuntimeException) ex;
+			}
+			throw new RuntimeException("批量创建分组数据失败[" + boName + "]: " + ex.getMessage(), ex);
+		} finally {
+			if (conn != null) {
+				try {
+					conn.setAutoCommit(oldAutoCommit);
+				} catch (Exception ignore) {
+				}
+				try {
+					DBSql.close(conn);
+				} catch (Exception ignore) {
+				}
+			}
+		}
 	}
 }

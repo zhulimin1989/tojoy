@@ -11,7 +11,7 @@ public class TJFourADeptPojo implements Serializable {
     private static final long serialVersionUID = 1L;
 
     /**
-     * 4A 部门ID（按业务口径取 ORGDEPARTMENT.EXT1）。
+     * 4A 部门ID（按业务口径取 ORGDEPARTMENT.DEPARTMENTNO）。
      */
     private String fourADeptId;
 

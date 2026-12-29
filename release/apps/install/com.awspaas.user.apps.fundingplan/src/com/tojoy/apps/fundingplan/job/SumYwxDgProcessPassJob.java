@@ -12,6 +12,7 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fundingplan.util.JobMarkUtil;
 import com.tojoy.apps.fundingplan.util.baseUtil;
 
 public class SumYwxDgProcessPassJob implements IJob {
@@ -22,6 +23,7 @@ public class SumYwxDgProcessPassJob implements IJob {
 	    String  SSYF=sdf.format(date);
 	  
 	    List<RowMap> dataList=null;
+	    boolean processedAny = false;
 			   
 			   System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:"+"对公业务线回写补偿开始");
 			 
@@ -33,6 +35,9 @@ public class SumYwxDgProcessPassJob implements IJob {
 			    if  (dataList != null && dataList.size() > 0) {
 					 for (RowMap rowMap : dataList) {
 						 String processInstId=rowMap.getString("BINDID");
+				if (JobMarkUtil.isProcessed("SumYwxDgProcessPassJob", processInstId, SSYF)) {
+					continue;
+				}
 				//遍历付款
 			    BO  boFkbhxM = SDK.getBOAPI().getByProcess("BO_EU_APMGT_DGM", processInstId);
 			    //业务线
@@ -40,7 +45,7 @@ public class SumYwxDgProcessPassJob implements IJob {
 			    String REIMBURSEMENT_TYPE=boFkbhxM.getString("PAYMENT_TYPE");
 			    String zf="+";
 			    String bm="";
-			    if(REIMBURSEMENT_TYPE.equals("1")){
+			    if("1".equals(REIMBURSEMENT_TYPE)){
 			    	zf="+";
 			    	bm="2.2%";
 			    }else{
@@ -49,7 +54,7 @@ public class SumYwxDgProcessPassJob implements IJob {
 			    }
 			    String  BINDID =processInstId;
 			    String  bindid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+YWX+"' and SSYF='"+SSYF+"' and isend='1' ");
-				String sql="SELECT * from  BO_EU_APMGT_DGPD   WHERE BINDID ='"+BINDID+"' and BUSINESS_TYPE in (select ZBMC  from   BO_EU_TBMBMX)  or   BUSINESS_TYPE = '内部利息收支'   ";
+				String sql="SELECT * from  BO_EU_APMGT_DGPD   WHERE BINDID ='"+BINDID+"' and ( BUSINESS_TYPE in (select ZBMC  from   BO_EU_TBMBMX)  or   BUSINESS_TYPE = '内部利息收支' )   ";
 			    List<RowMap> dataList1 = DBSql.getMaps(sql);
 			    
 			    //收款
@@ -61,7 +66,7 @@ public class SumYwxDgProcessPassJob implements IJob {
 					 for (RowMap rowMap1 : dataList1) {
 						 
 						 //明细金额
-						 String DETAILED_AMOUNT=rowMap1.getString("DETAILED_AMOUNT");
+						 String DETAILED_AMOUNT=baseUtil.normalizeNumber(rowMap1.getString("DETAILED_AMOUNT"));
 						 
 						 
 						 String  SK_UNIFIED_CD=SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYEE_PK+"'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
@@ -70,6 +75,9 @@ public class SumYwxDgProcessPassJob implements IJob {
 						 
 						 //指标名称
 						 String zbmc=rowMap1.getString("BUSINESS_TYPE");
+							 if (zbmc == null) zbmc = "";
+							 if (SK_UNIFIED_CD == null) SK_UNIFIED_CD = "";
+							 if (FK_UNIFIED_CD == null) FK_UNIFIED_CD = "";
 						  
 						 //内部结算款   内部借款
 						 if(zbmc.equals("内部结算款")||zbmc.equals("内部借款")||zbmc.equals("内部利息收支")){
@@ -119,17 +127,17 @@ public class SumYwxDgProcessPassJob implements IJob {
 							 if(!FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")&&!FK_UNIFIED_CD.equals("7e004371-dbf1-4129-a685-140d50924720")){
 								 
 								 //天九总部
-								 if(SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
+								 if(FK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")){
 									 fk_ywx="财务管理中心";
-								 }else if(SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
+								 }else if(FK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")){
 									 fk_ywx="康老板集团事务";
-								 }else if(SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
+								 }else if(FK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")){
 									 fk_ywx="康旅集团事务";
-								 }else if(SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
+								 }else if(FK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")){
 									 fk_ywx="锦上集团事务";
-								 }else if(SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
+								 }else if(FK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")){
 									 fk_ywx="数科集团事务";
-								 }else if(SK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")){
+								 }else if(FK_UNIFIED_CD.equals("bee10ab8-80c2-41d1-b1de-e2f2fdfbfebb")){
 									 fk_ywx="通航集团事务";
 								 }
 								 String fkbid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='"+fk_ywx+"' and SSYF='"+SSYF+"' and LCZT='1' ");
@@ -149,7 +157,7 @@ public class SumYwxDgProcessPassJob implements IJob {
 							 
 						 String  zb=DBSql.getString("select count(*) from  BO_EU_TBMBMX  where  ZBMC='"+zbmc+"' and BM like '2.%'"); 
 						 String  updateSql="";
-						 if(!zb.equals("0")){
+						 if(!"0".equals(zb)){
 							 
 					       updateSql="update   BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+" where ZBMC='"+zbmc+"' and bindid='"+bindid+"' and  BM like '"+bm+"'";
 						 }else{
@@ -162,6 +170,8 @@ public class SumYwxDgProcessPassJob implements IJob {
 						 }
 					 }
 				}
+				JobMarkUtil.markProcessed("SumYwxDgProcessPassJob", processInstId, SSYF);
+				processedAny = true;
 			    
 				
 	
@@ -170,9 +180,9 @@ public class SumYwxDgProcessPassJob implements IJob {
 	    }
 
 				 System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:"+"对公业务线汇总计算回写补偿开始"); 
+				 if (processedAny || !JobMarkUtil.isProcessed("SumYwxDgProcessPassJob_FINAL", SSYF, SSYF)) {
 					String sql="select  bindid from  BO_EU_YWXTB_M where  SSYF='"+SSYF+"' and isend='1'  ";
 				    List<RowMap> dataList1 = DBSql.getMaps(sql);
-				    
 				    if  (dataList1 != null && dataList1.size() > 0) {
 				    	 for (RowMap rowMap1 : dataList1) {
 				    	 String fkbid=rowMap1.getString("bindid");
@@ -184,7 +194,9 @@ public class SumYwxDgProcessPassJob implements IJob {
 						}
 				            }
 				          }
-				    System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:"+"对公业务线汇总计算回写补偿结束"); 
+				    JobMarkUtil.markProcessed("SumYwxDgProcessPassJob_FINAL", SSYF, SSYF);
+				 }
+				 System.out.println("com.tojoy.apps.fundingplan.job.SumYwxProcessPassJob:"+"对公业务线汇总计算回写补偿结束"); 
 	  }	
 	
 	

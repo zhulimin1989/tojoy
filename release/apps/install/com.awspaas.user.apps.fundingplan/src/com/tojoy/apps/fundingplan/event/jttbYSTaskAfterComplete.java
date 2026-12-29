@@ -35,19 +35,28 @@ public class jttbYSTaskAfterComplete extends ExecuteListener implements ExecuteL
         DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  bindid='"+bindId+"' ");
         
         SDK.getBOAPI().query("BO_EU_YS_JTTB_Z").bindId(bindId).copyTo("BO_EU_YS_JTTB_S", bindId).exec();
-		DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		DBSql.update("delete  from  BO_EU_YS_JTTB_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and bindid='"+bindId+"'   ");
         
 		
 		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  bindid='"+bindId+"' ");
 		
-		SDK.getBOAPI().query("BO_EU_TJJTYS_HZ").bindId(bindId).copyTo("BO_EU_YS_JTTB_S", bindId).exec();
-		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')   ");
+		SDK.getBOAPI().query("BO_EU_TJJTYS_HZ").bindId(bindId).copyTo("BO_EU_TJJTYS_HZ_S", bindId).exec();
+		DBSql.update("delete  from  BO_EU_TJJTYS_HZ_S  where  BM not in ('1','1.1','1.2','3','3.1','3.2','3.3','3.4','3.5','3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15','4','4.1','4.2','4.3','4.4')  and bindid='"+bindId+"'   ");
 		
 		
 		
 		//万元补偿事件
-		
-				String sql="SELECT * from  BO_EU_YS_JTTB_S   WHERE BINDID ='"+bindId+"' and  HJ is not null";
+			String sql="SELECT * from  BO_EU_TJJTYS_HZ_S   WHERE BINDID ='"+bindId+"' and  TJHJ is not null";
+			List<RowMap> hzDataList = DBSql.getMaps(sql);
+			if (hzDataList != null && hzDataList.size() > 0) {
+				for (RowMap rowMap : hzDataList) {
+					String TJHJ = rowMap.getString("TJHJ");
+					String BM = rowMap.getString("BM");
+					int wanYuan = com.tojoy.apps.fundingplan.util.baseUtil.toWanYuan(TJHJ);
+					DBSql.update("update   BO_EU_TJJTYS_HZ_S    SET TJHJW='" + wanYuan + "'  where BM='" + BM + "' and BINDID ='" + bindId + "'");
+				}
+			}
+			sql="SELECT * from  BO_EU_YS_JTTB_S   WHERE BINDID ='"+bindId+"' and  HJ is not null";
 				
 				System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete_sql:"+sql);
 				
@@ -62,8 +71,7 @@ public class jttbYSTaskAfterComplete extends ExecuteListener implements ExecuteL
 						 if(TJHJ==null||TJHJ.isEmpty()){
 							 TJHJ="0.00";
 						 }
-						 double yuan=Double.parseDouble(TJHJ);
-						 int wanYuan = (int) Math.round(yuan / 10000.0); // 转换为万元并四舍五入
+						 int wanYuan = com.tojoy.apps.fundingplan.util.baseUtil.toWanYuan(TJHJ);
 						 System.out.println("com.tojoy.apps.fundingplan.event.jtYsHzSTaskAfterComplete:"+"update   BO_EU_TJJTYS_HZ_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 						 DBSql.update("update   BO_EU_YS_JTTB_S    SET TJHJW='"+wanYuan+"'  where BM='"+BM+"' and BINDID ='"+bindId+"'");
 					 }

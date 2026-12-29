@@ -35,14 +35,14 @@ public class UpToYwxDataJob implements IJob {
 		
           //控股总部服务费结算方案
         
-        String sqlZBFW="SELECT  *  FROM BO_EU_NDJY_S ";
+        String sqlZBFW="SELECT  DISTINCT BINDID  FROM BO_EU_NDJY_S ";
         List<RowMap> dataListZBFW = DBSql.getMaps(sqlZBFW);
         if  (dataListZBFW != null && dataListZBFW.size() > 0) {
      	   for (RowMap rowMapZBFW : dataListZBFW) {
      		   String BINDID=rowMapZBFW.getString("BINDID");
      		   
-    		   DBSql.update("UPDATE BO_EU_NDJY_S  SET JEW = (SELECT  SUM(JEW) FROM BO_EU_NDJY_S  WHERE  BINDID='"+BINDID+"' AND  BM like '2.8.%' ) WHERE BM='2.8' and bindid='"+BINDID+"'");
-    		   DBSql.update("UPDATE BO_EU_NDJY_S  SET JEW = (SELECT  SUM(JEW) FROM BO_EU_NDJY_S  WHERE  BINDID='"+BINDID+"' AND  BM in ('2.1','2.2','2.3','2.4','2.9','2.10') ) -  (SELECT  SUM(JEW) FROM BO_EU_NDJYHZS_TJJT  WHERE  BINDID='"+BINDID+"' AND  BM in ('2.5','2.6','2.7','2.8','2.11') )  WHERE BM='2.12' and bindid='"+BINDID+"'");
+    		   DBSql.update("UPDATE BO_EU_NDJY_S  SET JEW = NVL((SELECT  SUM(JEW) FROM BO_EU_NDJY_S  WHERE  BINDID='"+BINDID+"' AND  BM like '2.8.%' ), 0) WHERE BM='2.8' and bindid='"+BINDID+"'");
+    		   DBSql.update("UPDATE BO_EU_NDJY_S  SET JEW = NVL((SELECT  SUM(JEW) FROM BO_EU_NDJY_S  WHERE  BINDID='"+BINDID+"' AND  BM in ('2.1','2.2','2.3','2.4','2.9','2.10') ), 0) -  NVL((SELECT  SUM(JEW) FROM BO_EU_NDJY_S  WHERE  BINDID='"+BINDID+"' AND  BM in ('2.5','2.6','2.7','2.8','2.11') ), 0)  WHERE BM='2.12' and bindid='"+BINDID+"'");
      	   }
         }
 		
@@ -54,12 +54,8 @@ public class UpToYwxDataJob implements IJob {
 	public static String mounthP(){
 		  
 		Calendar cal = Calendar.getInstance();
-		int month = cal.get(Calendar.MONTH) ; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
-		//System.out.println(month);
-		if(month==0){
-			month=12;
-		}
-		String  Lname="";
+		int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH从0开始，需要加1
+			String  Lname="";
 		if(month==1){
 			Lname="ONEM";
 		}

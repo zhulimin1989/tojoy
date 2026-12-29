@@ -3,7 +3,9 @@ package com.tojoy.apps.fygl.event;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.actionsoft.sdk.local.api.LogAPI;
 import org.quartz.JobExecutionException;
@@ -13,6 +15,7 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fygl.util.AmountUtils;
 import com.tojoy.apps.fygl.util.YsBaseUtil;
 import com.tojoy.apps.fygl.util.baseUtil;
 import com.tojoy.apps.fygl.util.publicBaseUtil;
@@ -34,6 +37,24 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
         return "1.0";
     }
 
+    private BigDecimal dec(String value) {
+        try {
+            return AmountUtils.dec(value);
+        } catch (Exception e) {
+            return BigDecimal.ZERO;
+        }
+    }
+
+    private BigDecimal applyType(BigDecimal base, BigDecimal delta, String type) {
+        if ("1".equals(type)) {
+            return base.add(delta);
+        }
+        if ("2".equals(type)) {
+            return base.subtract(delta);
+        }
+        return base;
+    }
+
     @Override
     public void execute(ProcessExecutionContext ctx) throws Exception {
         String strState = ctx.getProcessInstance().getControlState();
@@ -42,85 +63,64 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
             BO boFkbxM = ctx.getBO("BO_TJ_YC_FKBX_M");
             String strHtdh = boFkbxM.getString("HTDH");
             String strFkdjbh = boFkbxM.getString("DJBH");
-            String strFkje = boFkbxM.getString("FKJEHJ");
-            String strCxje = boFkbxM.getString("BXJEHJ");
-            BigDecimal bdHtyf = BigDecimal.ZERO;
-            BigDecimal bdHtKp = BigDecimal.ZERO;
-            BigDecimal bdTmp1 = BigDecimal.ZERO;
-            BigDecimal bdTmp2 = BigDecimal.ZERO;
+            BigDecimal bdFkje = dec(boFkbxM.getString("FKJEHJ"));
+            BigDecimal bdCxje = dec(boFkbxM.getString("BXJEHJ"));
+            String strFktType = boFkbxM.getString("FKTYPE");
+            String strYfType = boFkbxM.getString("YFTYPE");
 
-            String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE MA_CON_NO='"
-                    + strHtdh + "' or CON_NO='" + strHtdh + "'";
-            List<RowMap> lsHistHtmx = DBSql.getMaps(strHistHtjlSql);
-            if (!lsHistHtmx.isEmpty()) {
-                int iLoop = 0;
+            // 历史合同申请记录：逐条按各自当前金额计算并更新对应记录，避免仅用第一行覆盖全部历史合同
+            String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE (MA_CON_NO=? OR CON_NO=?)";
+            List<RowMap> lsHistHtmx = DBSql.getMaps(strHistHtjlSql, new Object[]{strHtdh, strHtdh});
+            if (lsHistHtmx != null && !lsHistHtmx.isEmpty()) {
                 for (RowMap rmHistHtmx : lsHistHtmx) {
-                    if (iLoop == 0) {
-                        bdHtyf = new BigDecimal(rmHistHtmx.getString("OCCURRED_AMT"));
-                        bdHtKp = new BigDecimal(rmHistHtmx.getString("INVOICE_AMT"));
+                    if (rmHistHtmx == null) {
+                        continue;
                     }
+                    String strBindId = rmHistHtmx.getString("BINDID");
                     BO boSjfkjl = new BO();
                     boSjfkjl.set("DJBH", strFkdjbh);
-                    boSjfkjl.set("FKJEHJ", strFkje);
-                    boSjfkjl.set("BXJEHJ", strCxje);
-                    SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, rmHistHtmx.getString("BINDID"), "admin");
-                    iLoop++;
+                    boSjfkjl.set("FKJEHJ", bdFkje);
+                    boSjfkjl.set("BXJEHJ", bdCxje);
+                    SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, strBindId, "admin");
+
+                    BigDecimal bdHtyf = dec(rmHistHtmx.getString("OCCURRED_AMT"));
+                    BigDecimal bdHtKp = dec(rmHistHtmx.getString("INVOICE_AMT"));
+                    BigDecimal bdTmp1 = applyType(bdHtyf, bdFkje, strFktType);
+                    BigDecimal bdTmp2 = applyType(bdHtKp, bdCxje, strYfType);
+                    String strId = rmHistHtmx.getString("ID");
+                    if (strId != null && !strId.trim().isEmpty()) {
+                        DBSql.update("UPDATE BO_TJ_HTSQJL SET OCCURRED_AMT=?,INVOICE_AMT=? WHERE ID=?",
+                                new Object[]{bdTmp1, bdTmp2, strId});
+                    }
                 }
-                if ("1".equals(boFkbxM.get("FKTYPE"))) {
-                    bdTmp1 = bdHtyf.add(new BigDecimal(strFkje));
-                }
-                if ("2".equals(boFkbxM.get("FKTYPE"))) {
-                    bdTmp1 = bdHtyf.subtract(new BigDecimal(strFkje));
-                }
-                if ("1".equals(boFkbxM.get("YFTYPE"))) {
-                    bdTmp2 = bdHtKp.add(new BigDecimal(strCxje));
-                }
-                if ("2".equals(boFkbxM.get("YFTYPE"))) {
-                    bdTmp2 = bdHtKp.subtract(new BigDecimal(strCxje));
-                }
-                String strUpdSql = "UPDATE BO_TJ_HTSQJL set OCCURRED_AMT=" + bdTmp1 + ",INVOICE_AMT=" + bdTmp2 +
-                        " WHERE MA_CON_NO='" + strHtdh + "' or CON_NO='" + strHtdh + "'";
-                DBSql.update(strUpdSql);
             }
 
-            bdHtyf = BigDecimal.ZERO;
-            bdHtKp = BigDecimal.ZERO;
-            bdTmp1 = BigDecimal.ZERO;
-            bdTmp2 = BigDecimal.ZERO;
-            String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO='"
-                    + strHtdh + "'";
-            List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{});
-            if (!lsHtmx.isEmpty()) {
-                int iLoop = 0;
+            String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO=?";
+            List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{strHtdh});
+            if (lsHtmx != null && !lsHtmx.isEmpty()) {
                 for (RowMap rmHtmx : lsHtmx) {
-                    if (iLoop == 0) {
-                        bdHtyf = new BigDecimal(rmHtmx.getString("OCCURRED_AMT"));
-                        bdHtKp = new BigDecimal(rmHtmx.getString("INVOICE_AMT"));
+                    if (rmHtmx == null) {
+                        continue;
                     }
+                    String strBindId = rmHtmx.getString("BINDID");
                     BO boZfr = new BO();
                     boZfr.set("DJBH", strFkdjbh);
-                    boZfr.set("FKJEHJ", strFkje);
-                    boZfr.set("BXJEHJ", strCxje);
+                    boZfr.set("FKJEHJ", bdFkje);
+                    boZfr.set("BXJEHJ", bdCxje);
                     boZfr.set("FK_DATE", boFkbxM.getString("PAYMENT_DATE"));
-                    SDK.getBOAPI().create("BO_EU_APMGT_DGM", boZfr, rmHtmx.getString("BINDID"), "admin");
-                    iLoop++;
+                    SDK.getBOAPI().create("BO_EU_APMGT_DGM", boZfr, strBindId, "admin");
+
+                    BigDecimal bdHtyf = dec(rmHtmx.getString("OCCURRED_AMT"));
+                    BigDecimal bdHtKp = dec(rmHtmx.getString("INVOICE_AMT"));
+                    BigDecimal bdTmp1 = applyType(bdHtyf, bdFkje, strFktType);
+                    BigDecimal bdTmp2 = applyType(bdHtKp, bdCxje, strYfType);
+                    BigDecimal bdYcje = bdTmp1.subtract(bdTmp2);
+                    String strId = rmHtmx.getString("ID");
+                    if (strId != null && !strId.trim().isEmpty()) {
+                        DBSql.update("UPDATE BO_EU_TJHTGLP_SPD SET OCCURRED_AMT=?,INVOICE_AMT=?,UNINVOICED_AMT=? WHERE ID=?",
+                                new Object[]{bdTmp1, bdTmp2, bdYcje, strId});
+                    }
                 }
-                if ("1".equals(boFkbxM.get("FKTYPE"))) {
-                    bdTmp1 = bdHtyf.add(new BigDecimal(strFkje));
-                }
-                if ("2".equals(boFkbxM.get("FKTYPE"))) {
-                    bdTmp1 = bdHtyf.subtract(new BigDecimal(strFkje));
-                }
-                if ("1".equals(boFkbxM.get("YFTYPE"))) {
-                    bdTmp2 = bdHtKp.add(new BigDecimal(strCxje));
-                }
-                if ("2".equals(boFkbxM.get("YFTYPE"))) {
-                    bdTmp2 = bdHtKp.subtract(new BigDecimal(strCxje));
-                }
-                BigDecimal bdYcje = bdTmp1.subtract(bdTmp2);
-                String strUpdSql = "UPDATE BO_EU_TJHTGLP_SPD set OCCURRED_AMT=" + bdTmp1 + ",INVOICE_AMT=" + bdTmp2 +
-                        ",UNINVOICED_AMT=" + bdYcje + " WHERE MA_CON_NO='" + strHtdh + "'";
-                DBSql.update(strUpdSql);
             }
 
             execute(bid);
@@ -132,9 +132,12 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
 
             if (dataList1 != null && !dataList1.isEmpty()) {
                 for (RowMap rowMap1 : dataList1) {
-                    bid = rowMap1.getString("BINDID");
+                    String subBid = rowMap1.getString("BINDID");
+                    if (subBid == null || subBid.trim().isEmpty()) {
+                        continue;
+                    }
                     try {
-                        publicBaseUtil.saveAfterZX(bid, "BO_EU_YS_YWXTB_Z");
+                        publicBaseUtil.saveAfterZX(subBid, "BO_EU_YS_YWXTB_Z");
                     } catch (Exception e) {
                         LogAPI.getLogger(this.getClass()).error("SumYwxProcessPassJob_Exception:" + e.getMessage(), e);
                     }
@@ -148,48 +151,73 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
         Date date = new Date();
         String SSYF = sdf.format(date);
         //旧对公业务线回写补偿
-        String oldDg = "select  * from  BO_TJ_YC_FKBX_M  where   TO_CHAR(UPDATEDATE,'YYYY-MM') = TO_CHAR(SYSDATE,'YYYY-MM')	 AND JBRBM  NOT  LIKE '%通航城市%'  and JBRBM  NOT  LIKE '%企服总部%' and bindid='" + bid + "'";
-        List<RowMap> dataList = DBSql.getMaps(oldDg);
+        String oldDg = "select  * from  BO_TJ_YC_FKBX_M  where   TO_CHAR(UPDATEDATE,'YYYY-MM') = TO_CHAR(SYSDATE,'YYYY-MM')	 AND JBRBM  NOT  LIKE '%通航城市%'  and JBRBM  NOT  LIKE '%企服总部%' and bindid=?";
+        List<RowMap> dataList = DBSql.getMaps(oldDg, new Object[]{bid});
         //准备回写执行数
         if (dataList != null && !dataList.isEmpty()) {
+            String YF = baseUtil.mounthP();
+            if (YF == null || !YF.matches("[A-Z]+")) {
+                return;
+            }
+            Set<String> bindidsForSave = new LinkedHashSet<String>();
             for (RowMap rowMap : dataList) {
+                if (rowMap == null) {
+                    continue;
+                }
                 String processInstId = rowMap.getString("BINDID");
                 //遍历付款
                 BO boFkbhxM = SDK.getBOAPI().getByProcess("BO_TJ_YC_FKBX_M", processInstId);
+                if (boFkbhxM == null) {
+                    continue;
+                }
                 //业务线
                 String REIMBURSEMENT_TYPE = boFkbhxM.getString("FKTYPE");
                 //付款单位
                 String PAYMENT_UNIT = boFkbhxM.getString("FKDW");
                 String zf = "+";
-                if (REIMBURSEMENT_TYPE.equals("1")) {
+                if ("1".equals(REIMBURSEMENT_TYPE)) {
                     zf = "+";
                 } else {
                     zf = "-";
                 }
                 String BINDID = processInstId;
-                String bindid = DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='人力资源中心' and SSYF='" + SSYF + "' and isend='1' ");
-                String sql = "SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID ='" + BINDID + "' and XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)   or   XJLMXXM = '内部结算款' ";
-                List<RowMap> dataList1 = DBSql.getMaps(sql);
-                String YF = baseUtil.mounthP();
+                String bindid = DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='人力资源中心' and SSYF=? and isend='1' ", new Object[]{SSYF});
+                if (bindid != null && !bindid.trim().isEmpty()) {
+                    bindidsForSave.add(bindid);
+                }
+                String sql = "SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID =? and (XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)   or   XJLMXXM = '内部结算款') ";
+                List<RowMap> dataList1 = DBSql.getMaps(sql, new Object[]{BINDID});
                 if (dataList1 != null && !dataList1.isEmpty()) {
                     for (RowMap rowMap1 : dataList1) {
+                        if (rowMap1 == null) {
+                            continue;
+                        }
                         //明细金额
                         String DETAILED_AMOUNT = rowMap1.getString("FKMXJE");
                         //指标名称
                         String zbmc = rowMap1.getString("XJLMXXM");
-                        if (PAYMENT_UNIT.contains("有限合伙") || zbmc.equals("本年工资") || zbmc.equals("以前年度工资") || zbmc.equals("本年年终奖") || zbmc.equals("以前年度年终奖") || zbmc.equals("奖金及补贴") || zbmc.equals("养老保险") || zbmc.equals("医疗保险") || zbmc.equals("失业保险") || zbmc.equals("工伤保险") || zbmc.equals("工伤保险") || zbmc.equals("生育保险") || zbmc.equals("其他社保") || zbmc.equals("住房公积金")) {
-
-                        } else {
-                            DBSql.update("update   BO_EU_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where ZBMC='" + zbmc + "' and bindid='" + bindid + "'  and  BM like '2.2%'");
+                        if (zbmc == null) {
+                            continue;
+                        }
+                        if ((PAYMENT_UNIT != null && PAYMENT_UNIT.contains("有限合伙")) || "本年工资".equals(zbmc) || "以前年度工资".equals(zbmc) || "本年年终奖".equals(zbmc) || "以前年度年终奖".equals(zbmc) || "奖金及补贴".equals(zbmc) || "养老保险".equals(zbmc) || "医疗保险".equals(zbmc) || "失业保险".equals(zbmc) || "工伤保险".equals(zbmc) || "生育保险".equals(zbmc) || "其他社保".equals(zbmc) || "住房公积金".equals(zbmc)) {
+                            // 不纳入人力资源中心现金流指标
+                        } else if (bindid != null && !bindid.trim().isEmpty()) {
+                            BigDecimal amount = dec(DETAILED_AMOUNT);
+                            if ("-".equals(zf)) {
+                                amount = amount.negate();
+                            }
+                            DBSql.update("update BO_EU_YWXTB_Z set " + YF + "=NVL(" + YF + ",0)+? where ZBMC=? and bindid=? and BM like '2.2%'",
+                                    new Object[]{amount, zbmc, bindid});
                         }
                     }
                 }
+            }
+            for (String saveBindid : bindidsForSave) {
                 try {
-                    baseUtil.saveAfterZXHX(bindid);
+                    baseUtil.saveAfterZXHX(saveBindid);
                 } catch (Exception e) {
                     LogAPI.getLogger(this.getClass()).error("SumYwxProcessPassJob_Exception:" + e.getMessage(), e);
                 }
-
             }
         }
     }

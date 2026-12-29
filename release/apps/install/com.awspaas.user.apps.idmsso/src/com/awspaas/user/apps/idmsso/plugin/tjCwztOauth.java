@@ -4,19 +4,19 @@ import com.actionsoft.bpms.commons.oauth.AbstractOauth;
 import com.actionsoft.bpms.org.model.UserModel;
 import com.actionsoft.bpms.server.RequestParams;
 import com.actionsoft.bpms.util.UtilURL;
-import com.actionsoft.sdk.local.SDK;
 import com.actionsoft.sdk.local.api.LogAPI;
+import com.actionsoft.sdk.local.api.Logger;
+import com.alibaba.fastjson.JSONObject;
 import com.awspaas.user.apps.idmsso.util.idmssoConst;
 import com.awspaas.user.apps.idmsso.util.idmssoUtil;
-import net.sf.json.JSONObject;
 
 import java.io.IOException;
-import java.io.UnsupportedEncodingException;
-import java.util.ArrayList;
-import java.util.Map;
 
 public class tjCwztOauth extends AbstractOauth {
-    private String idmCwztTargetUrl;
+
+    private static final Logger LOGGER = LogAPI.getLogger(tjCwztOauth.class);
+
+    private String idmCwztTargetUrl = idmssoConst.IDM_CWZT_TARGET_URL;
 
     @Override
     public boolean hasOauthPage() {
@@ -26,23 +26,7 @@ public class tjCwztOauth extends AbstractOauth {
     @Override
     public String getOauthPage(RequestParams params) {
         String redriectUrl = idmssoUtil.getAwsRedriectUrl(params);
-        String strTargetUrl = "";
-        if (redriectUrl.indexOf("taskInstId") != -1) {
-            strTargetUrl = strTargetUrl + idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN";
-            String[] strlist;
-            strlist = redriectUrl.split("&");
-            for (String strNode : strlist) {
-                if (strNode.indexOf("processInstId") != -1) {
-                    strTargetUrl = strTargetUrl + "&" + strNode;
-                }
-                if (strNode.indexOf("taskInstId") != -1) {
-                    strTargetUrl = strTargetUrl + "&" + strNode;
-                }
-            }
-            strTargetUrl = strTargetUrl + "&openState=1&oauthName=idm";
-        } else {
-            strTargetUrl = idmssoConst.IDM_CWZT_TARGET_URL;
-        }
+        String strTargetUrl = buildTargetUrl(params);
         StringBuilder urlBuidler = new StringBuilder();
         urlBuidler.append(idmssoConst.IDM_CODE_URL)
                 .append(idmssoConst.IDM_CLIENT_ID).append("&redirect_uri=")
@@ -53,48 +37,78 @@ public class tjCwztOauth extends AbstractOauth {
 
     @Override
     public String validate(RequestParams params) throws IOException {
-        String strCode = params.get("code");
-        String redriectUrl = idmssoUtil.getAwsRedriectUrl(params);
-        String strTargetUrl = "";
-        System.err.println("4A单点111111:redriectUrl" + redriectUrl);
-        if (redriectUrl.indexOf("taskInstId") != -1) {
-            strTargetUrl = strTargetUrl + idmssoConst.CWZT_DD_YM + "cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN";
-            String[] strlist;
-            strlist = redriectUrl.split("&");
-            for (String strNode : strlist) {
-                if (strNode.indexOf("processInstId") != -1) {
-                    strTargetUrl = strTargetUrl + "&" + strNode;
-                }
-                if (strNode.indexOf("taskInstId") != -1) {
-                    strTargetUrl = strTargetUrl + "&" + strNode;
-                }
-            }
-            strTargetUrl = strTargetUrl + "&openState=1&oauthName=idm";
-        } else {
-            strTargetUrl = idmCwztTargetUrl;
+        String strCode = params == null ? null : params.get("code");
+        if (idmssoUtil.isBlank(strCode)) {
+            LOGGER.error("IDM单点登录回调缺少code参数");
+            throw new IOException("IDM单点登录回调缺少code参数");
         }
-
-        System.err.println("4A单点222: strTargetUrl" +   strTargetUrl );
+        // 重建回调地址时不包含code，且与授权请求使用同一排序/编码规则
+        String redriectUrl = idmssoUtil.getAwsRedriectUrl(params);
+        String strTargetUrl = buildTargetUrl(params);
         StringBuilder urlBuidler = new StringBuilder();
         urlBuidler.append(idmssoConst.IDM_TOKEN_URL).append(idmssoConst.IDM_CLIENT_ID)
-                .append("&client_secret=").append(idmssoConst.IDM_CLIENT_SECRET)
+                .append("&client_secret=").append(UtilURL.URLEncode(idmssoConst.IDM_CLIENT_SECRET))
                 .append("&redirect_uri=").append(UtilURL.URLEncode(redriectUrl))
                 .append("&target_uri=").append(UtilURL.URLEncode(strTargetUrl))
-                .append("&code=").append(strCode);
-        System.err.println("4A单点3333: urlBuidler" +   urlBuidler.toString() );
-        //根据code值获取accessToken
-        String reqTokenString = UtilURL.get(urlBuidler.toString());
-        System.err.println("4A单点4444: reqTokenString" +   reqTokenString );
-        JSONObject jsonObject = JSONObject.fromObject(reqTokenString);
-        System.err.println("4A单点5555: jsonObject" +   jsonObject.toString() );
-        String access_token = jsonObject.getString("access_token");
-        System.err.println("4A单点6666: access_token" +   access_token );
-        //根据accessToken获取用户信息
-        String requestUserInfoURL = idmssoConst.IDM_UID_URL + access_token;
-        String reqUserString = UtilURL.get(requestUserInfoURL);
-        JSONObject jsonObjectUser = JSONObject.fromObject(reqUserString);
-        String uid = jsonObjectUser.getString("id");
+                .append("&code=").append(UtilURL.URLEncode(strCode));
+        // 根据code值获取accessToken
+        String reqTokenString = idmssoUtil.httpGet(urlBuidler.toString(), "IDM获取access_token");
+        if (idmssoUtil.isBlank(reqTokenString)) {
+            LOGGER.error("IDM获取access_token返回为空");
+            throw new IOException("IDM获取access_token返回为空");
+        }
+        String access_token;
+        try {
+            JSONObject jsonObject = JSONObject.parseObject(reqTokenString);
+            access_token = jsonObject == null ? null : jsonObject.getString("access_token");
+        } catch (Exception e) {
+            LOGGER.error("IDM获取access_token返回内容解析失败", e);
+            throw new IOException("IDM获取access_token返回内容解析失败", e);
+        }
+        if (idmssoUtil.isBlank(access_token)) {
+            LOGGER.error("IDM获取access_token失败，返回=" + reqTokenString);
+            throw new IOException("IDM获取access_token失败");
+        }
+        // 根据accessToken获取用户信息
+        String requestUserInfoURL = idmssoConst.IDM_UID_URL + UtilURL.URLEncode(access_token);
+        String reqUserString = idmssoUtil.httpGet(requestUserInfoURL, "IDM获取用户信息");
+        if (idmssoUtil.isBlank(reqUserString)) {
+            LOGGER.error("IDM获取用户信息返回为空");
+            throw new IOException("IDM获取用户信息返回为空");
+        }
+        String uid;
+        try {
+            JSONObject jsonObjectUser = JSONObject.parseObject(reqUserString);
+            uid = jsonObjectUser == null ? null : jsonObjectUser.getString("id");
+        } catch (Exception e) {
+            LOGGER.error("IDM获取用户信息返回内容解析失败", e);
+            throw new IOException("IDM获取用户信息返回内容解析失败", e);
+        }
+        if (idmssoUtil.isBlank(uid)) {
+            LOGGER.error("IDM获取用户信息缺少id");
+            throw new IOException("IDM用户信息缺少id");
+        }
         return uid;
+    }
+
+    /**
+     * 构造IDM登录成功后的目标地址：带任务参数时跳转BPM表单页，否则跳转默认工作台地址。
+     * 原实现 validate 分支误用了从未赋值的字段，现已初始化为 idmssoConst.IDM_CWZT_TARGET_URL。
+     */
+    private String buildTargetUrl(RequestParams params) {
+        String taskInstId = params == null ? null : params.get("taskInstId");
+        String processInstId = params == null ? null : params.get("processInstId");
+        if (idmssoUtil.isBlank(taskInstId)) {
+            return idmssoUtil.isBlank(idmCwztTargetUrl) ? idmssoConst.IDM_CWZT_TARGET_URL : idmCwztTargetUrl;
+        }
+        StringBuilder targetUrl = new StringBuilder(idmssoConst.CWZT_DD_YM);
+        targetUrl.append("cmd=CLIENT_BPM_FORM_MAIN_PAGE_OPEN");
+        if (!idmssoUtil.isBlank(processInstId)) {
+            targetUrl.append("&processInstId=").append(UtilURL.URLEncode(processInstId));
+        }
+        targetUrl.append("&taskInstId=").append(UtilURL.URLEncode(taskInstId));
+        targetUrl.append("&openState=1&oauthName=idm");
+        return targetUrl.toString();
     }
 
     @Override

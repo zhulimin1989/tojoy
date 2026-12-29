@@ -28,7 +28,7 @@ public class DataToQXController {
     public String FpVai(UserContext me, String BINDID, String ssid) throws Exception {
 
         ResponseObject ro = ResponseObject.newOkResponse();
-        String ID = DBSql.getString("select  ID  from  BO_EU_APMGT_DGM  where bindid='" + BINDID + "'");
+        String ID = DBSql.getString("select  ID  from  BO_EU_APMGT_DGM  where bindid=?", new Object[]{BINDID});
         String fk = "";
         String sk = "";
         // 附件
@@ -37,11 +37,26 @@ public class DataToQXController {
             for (int m = 0; m < lsFF.size(); m++) {
                 FormFile iform = lsFF.get(m);
                 DCContext dccFile = SDK.getBOAPI().getFileDCContext(iform);
-                String getDownloadURL = "http://bpm.tjos.com:8088/r" + dccFile.getDownloadURL().substring(1);
+                String downloadPath = dccFile.getDownloadURL();
+                if (downloadPath == null || downloadPath.isEmpty()) {
+                    ro.err("发票附件下载地址为空！");
+                    break;
+                }
+                String getDownloadURL = "http://bpm.tjos.com:8088/r" + (downloadPath.startsWith("/") ? downloadPath.substring(1) : downloadPath);
                 getDownloadURL = getDownloadURL.replace("sid=null", "sid=" + me.getSessionId());
-                String fpAmount = publicBaseUtil.fpAmount(getDownloadURL);
+                String fpAmount;
+                try {
+                    fpAmount = publicBaseUtil.fpAmount(getDownloadURL);
+                } catch (Exception e) {
+                    ro.err("发票识别失败：" + e.getMessage());
+                    break;
+                }
                 JSONObject rootObj = JSONObject.parseObject(fpAmount);
-                JSONObject dataObj = rootObj.getJSONObject("data");
+                JSONObject dataObj = rootObj == null ? null : rootObj.getJSONObject("data");
+                if (dataObj == null) {
+                    ro.err("发票识别失败：返回数据为空");
+                    break;
+                }
                 String FPID = dataObj.getString("fphm");
                 String cyjg = dataObj.getString("cyjg");
                 String fpje1 = dataObj.getString("fpje");
@@ -53,12 +68,12 @@ public class DataToQXController {
                 String xhfsbh = dataObj.getString("xhfsbh");
                 //备注
                 String bz = dataObj.getString("bz");
-                if (cyjg.equals("0001")) {
-                    DBSql.update("update BO_EU_APMGT_DGM set PAYMENT_UNIT_PK='',PAYMENT_UNIT='',PAYEE='',COLLECTION_ACCOUNT='',PAYMENT_ACCOUNT='',PAYEE_PK=''  where  bindid='" + BINDID + "'  ");
-                    String PAYEE = DBSql.getString("select  DEPARTMENTNAME  from  BO_TJ_TJFRDW_DA  where  UNIFIED_CD ='" + gmfsbh + "' ");
-                    String COLLECTION_ACCOUNT = DBSql.getString("select  GYSACCTNO  from  VIEW_TJ_SKGYS_DA  where  UNIFIED_CD ='" + xhfsbh + "' ");
-                    String state = DBSql.getString("select  COUNT(GYSACCTNO)  from  VIEW_EU_CUST_SUPPLIER  where  UNIFIED_CD ='" + xhfsbh + "' ");
-                    String PAYMENT_ACCOUNT = DBSql.getString("select  ACCTNO  from  BO_TJ_TJFRDW_DA  where  UNIFIED_CD ='" + gmfsbh + "' ");
+                if ("0001".equals(cyjg)) {
+                    DBSql.update("update BO_EU_APMGT_DGM set PAYMENT_UNIT_PK='',PAYMENT_UNIT='',PAYEE='',COLLECTION_ACCOUNT='',PAYMENT_ACCOUNT='',PAYEE_PK=''  where  bindid=?", new Object[]{BINDID});
+                    String PAYEE = DBSql.getString("select  DEPARTMENTNAME  from  BO_TJ_TJFRDW_DA  where  UNIFIED_CD =?", new Object[]{gmfsbh});
+                    String COLLECTION_ACCOUNT = DBSql.getString("select  GYSACCTNO  from  VIEW_TJ_SKGYS_DA  where  UNIFIED_CD =?", new Object[]{xhfsbh});
+                    String state = DBSql.getString("select  COUNT(GYSACCTNO)  from  VIEW_EU_CUST_SUPPLIER  where  UNIFIED_CD =?", new Object[]{xhfsbh});
+                    String PAYMENT_ACCOUNT = DBSql.getString("select  ACCTNO  from  BO_TJ_TJFRDW_DA  where  UNIFIED_CD =?", new Object[]{gmfsbh});
 
 
                     if (PAYEE == null || PAYEE.isEmpty()) {
@@ -68,30 +83,30 @@ public class DataToQXController {
 
 
                     if (fk != null && !fk.isEmpty()) {
-                        if (!gmfmc.equals(fk)) {
+                        if (!fk.equals(gmfmc)) {
                             ro.err("发票ID：" + FPID + " " + "付款方有误！");
                             break;
                         }
                     } else {
 
-                        fk = gmfmc;
+                        fk = gmfmc == null ? "" : gmfmc;
                     }
 
                     if (sk != null && !sk.isEmpty()) {
-                        if (!xhfmc.equals(sk)) {
+                        if (!sk.equals(xhfmc)) {
                             ro.err("发票ID：" + FPID + " " + "收款方有误！");
                             break;
                         }
                     } else {
-                        if (state.equals("0")) {
+                        if ("0".equals(state)) {
                             ro.err("发票ID：" + FPID + " " + "客商信息不存在请NCC维护客商后再上传！");
                             break;
                         } else {
-                            sk = gmfmc;
+                            sk = xhfmc == null ? "" : xhfmc;
                         }
                     }
                 } else {
-                    String ts = DBSql.getString("select  SM  from  BO_EU_FPTS  where FHM='" + cyjg + "'");
+                    String ts = DBSql.getString("select  SM  from  BO_EU_FPTS  where FHM=?", new Object[]{cyjg});
                     ro.err("发票ID：" + FPID + " " + ts);
                     break;
                 }
@@ -156,25 +171,26 @@ public class DataToQXController {
             if (boHtsq == null) {
                 boHtsq = SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", CONTRACT_APPLY_ID).detail();
             }
+            if (boHtsq == null) {
+                ro.err("合同申请单不存在！");
+                return ro.toString();
+            }
 
             //报销合计
-            Double bdKplj = Double.parseDouble(TOTAL_REIMBURSEMENT);
+            double bdKplj = parseDouble(TOTAL_REIMBURSEMENT, 0.0);
 
             //已付累计金额
-            double bdHtyf = Double.parseDouble(boHtsq.getString("ZFPHJ_AMT"));
+            double bdHtyf = parseDouble(boHtsq.getString("ZFPHJ_AMT"), 0.0);
             //已收票金额
-            Double bdHtKp = Double.parseDouble(boHtsq.getString("INVOICE_AMT"));
+            double bdHtKp = parseDouble(boHtsq.getString("INVOICE_AMT"), 0.0);
             //获取流转中的该合同的预冲销金额
-            String SbdTmp1 = DBSql.getString("select sum(TOTAL_REIMBURSEMENT) from  BO_EU_APMGT_DGM  WHERE  ID='" + CONTRACT_APPLY_ID + "'  and  bindid <> '" + BINDID + "'");
-            if (SbdTmp1 == null || SbdTmp1.isEmpty()) {
-                SbdTmp1 = "0.00";
-            }
-            Double bdTmp1 = Double.parseDouble(SbdTmp1);
+            String SbdTmp1 = DBSql.getString("select sum(TOTAL_REIMBURSEMENT) from  BO_EU_APMGT_DGM  WHERE  CONTRACT_APPLY_ID=?  and  bindid <> ? " +
+                    " and bindid in (select id from WFC_PROCESS where CONTROLSTATE='active')", new Object[]{CONTRACT_APPLY_ID, BINDID});
+            double bdTmp1 = parseDouble(SbdTmp1, 0.0);
             //已收票金额
-            Double bdTmp2 = bdHtKp + bdKplj;
+            double bdTmp2 = bdHtKp + bdKplj;
             //剩余冲销金额
-            double bdTmp3 = 0.00;
-            bdTmp3 = bdTmp2 + bdTmp1;
+            double bdTmp3 = bdTmp2 + bdTmp1;
             if (bdTmp3 > bdHtyf) {
                 ro.put("res", "F");
             } else {
@@ -182,6 +198,17 @@ public class DataToQXController {
             }
         }
         return ro.toString();
+    }
+
+    private double parseDouble(String value, double defaultValue) {
+        if (value == null || value.trim().isEmpty() || "null".equalsIgnoreCase(value.trim())) {
+            return defaultValue;
+        }
+        try {
+            return Double.parseDouble(value.trim());
+        } catch (NumberFormatException e) {
+            return defaultValue;
+        }
     }
 
     /*
@@ -193,15 +220,18 @@ public class DataToQXController {
 
         //根据BINDID获取合同申请表
         BO boHtsq = SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").bindId(BINDID).detail();
+        if (boHtsq == null) {
+            return ro.toString();
+        }
         //付款总额
-        double ZFPHJAMT = Double.parseDouble(boHtsq.getString("ZFPHJ_AMT"));
+        double ZFPHJAMT = parseDouble(boHtsq.getString("ZFPHJ_AMT"), 0.0);
         //价格区间
         double YJ = ZFPHJAMT * 0.2;
         double ZFPHJAMT1 = ZFPHJAMT + YJ;
         double ZFPHJAMT2 = ZFPHJAMT - YJ;
         //合同数据库
-        String dictSql = " SELECT DISTINCT BINDID from  BO_EU_TJHTGLP_SPD  where  BINDID<>'" + BINDID + "'  and  bindid in ( SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'    )  ";
-        List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
+        String dictSql = " SELECT DISTINCT BINDID from  BO_EU_TJHTGLP_SPD  where  BINDID<>?  and  bindid in ( SELECT ID FROM  WFC_PROCESS WHERE CONTROLSTATE = 'end' or  CONTROLSTATE = 'active'    )  ";
+        List<RowMap> dictRowMaps = DBSql.getMaps(dictSql, new Object[]{BINDID});
         if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
             for (RowMap boData : dictRowMaps) {
                 String bindid = boData.getString("BINDID");
@@ -224,7 +254,7 @@ public class DataToQXController {
         //经办人
         String ope = params.get("ope");
 
-        if (!ope.equals(uid)) {
+        if (ope == null || !ope.equals(uid)) {
             ro.err("请选择经办人为操作人的合同复制！");
             return ro.toString();
         }
@@ -235,19 +265,17 @@ public class DataToQXController {
             String strProcessdefid = "obj_38af3ac728c4486a984d1f07b21f7be9";
             ProcessInstance processInst = null;
 
-            processInst = SDK.getProcessAPI().createBOProcessInstance(strProcessdefid, uid, strTitle);
-
             //流程创建者部门标识  CREATEUSERDEPTID  CREATEUSERROLEID
-            String createUserDeptId = DBSql.getString("SELECT createUserDeptId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
+            String createUserDeptId = DBSql.getString("SELECT createUserDeptId  from  WFC_PROCESS  WHERE id=?", new Object[]{strChangePk});
             //流程创建者角色标识
-            String createUserRoleId = DBSql.getString("SELECT createUserRoleId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
+            String createUserRoleId = DBSql.getString("SELECT createUserRoleId  from  WFC_PROCESS  WHERE id=?", new Object[]{strChangePk});
 
-            String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id='" + createUserDeptId + "'");
-            String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id='" + createUserRoleId + "'");
-            String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID='" + createUserDeptId + "' ");
-            if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && close.equals("0")) {
-                String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid='" + uid + "'  and ROLEID='" + createUserRoleId + "'  AND DEPARTMENTID='" + createUserDeptId + "'");
-                if (state.equals("0")) {
+            String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id=?", new Object[]{createUserDeptId});
+            String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id=?", new Object[]{createUserRoleId});
+            String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID=? ", new Object[]{createUserDeptId});
+            if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && "0".equals(close)) {
+                String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid=?  and ROLEID=?  AND DEPARTMENTID=?", new Object[]{uid, createUserRoleId, createUserDeptId});
+                if ("0".equals(state)) {
                     ro.err("因组织架构调整,请到【合同业务】-【合同起草身份配置】节点配置新的身份用于流程发起。");
                     return ro.toString();
                 }
@@ -301,7 +329,7 @@ public class DataToQXController {
         ResponseObject ro = ResponseObject.newOkResponse();
         //经办人
         String ope = params.get("ope");
-        if (!ope.equals(uid)) {
+        if (ope == null || !ope.equals(uid)) {
             ro.err("请选择经办人为操作人的合同复制！");
             return ro.toString();
         }
@@ -312,17 +340,16 @@ public class DataToQXController {
             String strTitle = me.getUserName() + "发起的";
             String strProcessdefid = "obj_340259ded6614f5599bdd153b61ec11d";
             ProcessInstance processInst = null;
-            processInst = SDK.getProcessAPI().createBOProcessInstance(strProcessdefid, uid, strTitle);
             //流程创建者部门标识  CREATEUSERDEPTID  CREATEUSERROLEID
-            String createUserDeptId = DBSql.getString("SELECT createUserDeptId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
+            String createUserDeptId = DBSql.getString("SELECT createUserDeptId  from  WFC_PROCESS  WHERE id=?", new Object[]{strChangePk});
             //流程创建者角色标识
-            String createUserRoleId = DBSql.getString("SELECT createUserRoleId  from  WFC_PROCESS  WHERE id='" + strChangePk + "'");
-            String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id='" + createUserDeptId + "'");
-            String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id='" + createUserRoleId + "'");
-            String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID='" + createUserDeptId + "' ");
-            if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && close.equals("0")) {
-                String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid='" + uid + "'  and ROLEID='" + createUserRoleId + "'  AND DEPARTMENTID='" + createUserDeptId + "'");
-                if (state.equals("0")) {
+            String createUserRoleId = DBSql.getString("SELECT createUserRoleId  from  WFC_PROCESS  WHERE id=?", new Object[]{strChangePk});
+            String cDeptId = DBSql.getString("SELECT ID  from  orgdepartment  WHERE id=?", new Object[]{createUserDeptId});
+            String cRoleId = DBSql.getString("SELECT ID  from  orgrole  WHERE id=?", new Object[]{createUserRoleId});
+            String close = DBSql.getString("SELECT CLOSED from  ORGDEPARTMENT  where  ID=? ", new Object[]{createUserDeptId});
+            if (cDeptId != null && cRoleId != null && !cDeptId.isEmpty() && !cRoleId.isEmpty() && "0".equals(close)) {
+                String state = DBSql.getString("SELECT COUNT(*) FROM  VIEW_EU_JZST where userid=?  and ROLEID=?  AND DEPARTMENTID=?", new Object[]{uid, createUserRoleId, createUserDeptId});
+                if ("0".equals(state)) {
                     ro.err("因组织架构调整,请到【合同业务】-【合同起草身份配置】节点配置新的身份用于流程发起。");
                     return ro.toString();
 

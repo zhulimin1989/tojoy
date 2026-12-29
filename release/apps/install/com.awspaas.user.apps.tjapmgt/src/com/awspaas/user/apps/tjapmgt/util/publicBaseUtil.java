@@ -10,6 +10,7 @@ import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -43,548 +44,384 @@ public class publicBaseUtil {
 	
 	 
 	public static void main(String[] args) throws Exception {
-		
-		String body="{\"appKey\":\"MCvYh9Kq3XkhXJ6sqZPcI8Df\", \"appSecret\":\"wm1D1gA3D7cBMy1zbnXBNH2Z\"}";
-		String tokenadressurl="https://sandbox.ele-cloud.com/api/authen/token";
-		JSONObject jsoUserData = JSON.parseObject(syncSqdData(body,tokenadressurl,"POST"));
-		System.out.println("jsoUserData:"+jsoUserData.toString());
-		String access_token = jsoUserData.getString("access_token"); // 返回状态码
-	    System.out.println("access_token:"+access_token);
-
-	    String adressurl="https://sandbox.ele-cloud.com/api/ocr-service/rest/RecoImg/v1/ocr?access_token="+access_token;
-
-		String picture="";   
-		String  filePath="D:\\公司-嘿大福打车-发票-10.7元.pdf";
-		// 正确做法：使用 File 对象
-		File file = new File(filePath);
-		
-		if (file.exists()) {
-			System.out.println("文件存在，大小: " + file.length() + " bytes");
-			// 如果需要输入流
-			try {
-				byte[] imageBytes = Files.readAllBytes(Paths.get(filePath));
-				
-//              System.out.println("imageBytes:"+Base64.getEncoder().encodeToString(imageBytes));
-				picture=Base64.getEncoder().encodeToString(imageBytes);
-				// 处理数据...
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
+		if (args != null && args.length > 0) {
+			System.out.println(fpAmount(args[0]));
 		} else {
-			System.out.println("文件不存在");
+			System.out.println("Usage: publicBaseUtil <invoiceFileUrl>");
+			System.out.println("请通过系统属性或环境变量配置 tjapmgt.ocr.apiBase / TJAPMGT_OCR_APIBASE 及 BO_EU_FPMS 中的 APPKEY/APPSECRET");
 		}
-        String uuid = UUID.randomUUID().toString();
-    	String contentbody="{\"uuid\":\""+uuid+"\", \"picture\":\""+picture+"\"}";
-    	String content=Base64.getEncoder().encodeToString(contentbody.getBytes(StandardCharsets.UTF_8));
-    	
-    	
-    	 // 1. 构建数据对象
-        Map<String, Object> data = new HashMap<>();
-        data.put("zipCode", "0");
-        data.put("encryptCode", "0");
-        data.put("dataExchangeId", generateRandom32Char()); // 生成32位随机数
-        data.put("entCode", "91110105335497258Y"); // 示例企业税号
-        data.put("content", content); // 示例：原本就是base64的内容
-        // 2. 将对象转换为 JSON 字符串
-        ObjectMapper objectMapper = new ObjectMapper();
-        String jsonString = objectMapper.writeValueAsString(data);
-        
-        System.out.println("原始 JSON: " + jsonString);
-    	
-		JSONObject returnStateInfo = JSON.parseObject(syncSqdData(jsonString,adressurl,"POST"));
-		JSONObject adjsoUserData = JSON.parseObject(returnStateInfo.getString("returnStateInfo"));
-		
-		 System.out.println("adjsoUserData000000000000: " + adjsoUserData);
-	     
-	       // 1. 解码为字节数组
-	        byte[] decodedBytes = Base64.getDecoder().decode(adjsoUserData.getString("returnMessage"));
-	        
-	        // 2. 转换为字符串（注意指定 UTF-8 编码，因为原文是中文）
-	        String result = new String(decodedBytes, StandardCharsets.UTF_8);
-	        
-	        System.out.println("解码结果000000000000: " + result);
-	     
-	        
-	        decodedBytes= Base64.getDecoder().decode(returnStateInfo.getString("content"));
-	        result = new String(decodedBytes, StandardCharsets.UTF_8);
-	        System.out.println("result000000000000: " + result);
-	        JSONObject resultUserData = JSON.parseObject(result);
-	     // 解析为 JSONArray
-	        com.alibaba.fastjson.JSONArray jsonArray = JSON.parseArray(resultUserData.getString("invoice"));
-	        System.out.println("jsonArray000000000000: " + jsonArray.toString());
-	        String jym = "";       // 校验码
-            String fpzl = "";     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-            String fpdm = "";     // 发票代码
-            String kprq = "";     // 开票日期
-            String fphm = "";     // 发票号码
-            String fpje = "";     // 发票金 额（含税/不含税）
-
-	        
-	        if (jsonArray != null && !jsonArray.isEmpty()) {
-                // 2. 获取第一个对象
-	        	JSONObject rootObj = jsonArray.getJSONObject(0);
-	        	
-	        	  fpzl = rootObj.getString("FPLXDM");     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-	        	 // 3. 获取 data 节点
-                JSONObject dataObj = rootObj.getJSONObject("data");
-                if (dataObj != null) {
-                    // 4. 获取指定字段的值
-                    // getString 方法在字段不存在时会返回 null，避免报错
-                     jym = dataObj.getString("JYM");       // 校验码
-//                     fpzl = dataObj.getString("FPLXDM");     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-                     fpdm = dataObj.getString("FPDM");     // 发票代码
-                     kprq = dataObj.getString("KPRQ");     // 开票日期
-                     fphm = dataObj.getString("FPHM");     // 发票号码
-                     System.out.println("fpzl000000000000: " + fpzl);
-                    
-                    if (fpzl == null || fpzl.isEmpty()) {
-                        return ;
-                    }
-                    
-                    // 根据发票类型代码确定计算规则
-                    switch (fpzl) {
-                        case "01": // 增值税专用发票/电子发票（纸质专票）
-                        case "02": // 增值税专用发票（可能的历史类型）
-                        case "08": // 增值税电子专用发票
-                        case "16": // 区块链电子发票
-                            // 使用不含税金额（HJJE）
-                            String hjje = dataObj.getString("HJJE");
-                            if (hjje != null && !hjje.isEmpty()) {
-                                // 对于16类型，需要校验码和不含税金额，金额与票面保持一致
-                                if ("16".equals(fpdm)) {
-                                    // 这里可以添加校验码验证逻辑
-                                    System.out.println("发票类型16：校验码=" + jym + ", 不含税金额=" + hjje);
-                                }
-                                fpje= formatAmount(hjje);
-                            }
-                            break;
-                            
-                        case "03": // 机动车销售统一发票/电子发票（纸质机动车销售统一发票）
-                            // 需要区分是纸质版还是电子版
-                            String dzbz = dataObj.getString("DZBZ"); // 电子标志
-                            String fpbt = dataObj.getString("FPBT"); // 发票标题
-                            
-                            if ("1".equals(dzbz) || (fpbt != null && fpbt.contains("电子发票"))) {
-                                // 电子发票（机动车销售统一发票）→ 使用价税合计
-                                String jshj = dataObj.getString("JSHJ");
-                                if (jshj != null && !jshj.isEmpty()) {
-                                	fpje= formatAmount(jshj);
-                                }
-                            } else {
-                                // 纸质机动车销售统一发票 → 使用不含税金额
-                                String hjje03 = dataObj.getString("HJJE");
-                                if (hjje03 != null && !hjje03.isEmpty()) {
-                                	fpje= formatAmount(hjje03);
-                                }
-                            }
-                            break;
-                            
-                        case "15": // 二手车销售统一发票/电子发票（纸质二手车销售统一发票）
-                            // 填写发票车价合计（价税合计）
-                            String jshj15 = dataObj.getString("JSHJ");
-                            if (jshj15 != null && !jshj15.isEmpty()) {
-                            	fpje= formatAmount(jshj15);
-                            }
-                            break;
-                            
-                        case "21": // 全电发票（专用发票）
-                        case "22": // 全电发票（普通发票）
-                        case "72": // 全电发票（普通发票）-通行费
-                            // 填写发票价税合计金额
-                            String jshj212272 = dataObj.getString("JSHJ");
-                            if (jshj212272 != null && !jshj212272.isEmpty()) {
-                            	fpje= formatAmount(jshj212272);
-                            }
-                            break;
-                            
-                        case "61": // 可报销其他发票（根据文档2.2.7节）
-                            // 填写总金额（价税合计金额）
-                            String jshj61 = dataObj.getString("JSHJ");
-                            if (jshj61 != null && !jshj61.isEmpty()) {
-                            	fpje= formatAmount(jshj61);
-                            }
-                            break;
-                            
-                        case "83": // 火车票退票费（根据文档2.2.7节）
-                            // 填写票价金额，需要从明细中获取
-                            com.alibaba.fastjson.JSONArray fpmx = JSON.parseArray(dataObj.getString("FPMX"));
-                            if (fpmx != null && !fpmx.isEmpty()) {
-                                // 通常火车票退票费只有一个明细项
-                                JSONObject firstItem = fpmx.getJSONObject(0);
-                                String je = firstItem.getString("JE"); // 金额
-                                if (je != null && !je.isEmpty()) {
-                                	fpje= formatAmount(je);
-                                }
-                            }
-                            // 如果没有明细，尝试从ZE字段获取（总额）
-                            String ze = dataObj.getString("ZE");
-                            if (ze != null && !ze.isEmpty()) {
-                            	fpje= formatAmount(ze);
-                            }
-                            break;
-                            
-                        default:
-                            // 其他票种，金额为空（除16已在上面处理）
-                        	fpje="";
-                    }
-                    
-                    
-                }
-	        
-	        }
-	        
-	        System.out.println("fpje111111111111111111111:"+fpje);
-	        String  yzdz="https://sandbox.ele-cloud.com/api/open-recipt/V1/CheckInvoiceSingle";
-	      	String yzdzcontentbody="{\"jym\":\""+jym+"\", \"fpje\":\""+fpje+"\", \"fpdm\":\""+fpdm+"\", \"kprq\":\""+kprq+"\", \"fphm\":\""+fphm+"\", \"fpzl\":\""+fpzl+"\"}";
-	        System.out.println("yzdzcontentbody111111111111111111111:"+yzdzcontentbody);
-	        String yzcontent=Base64.getEncoder().encodeToString(yzdzcontentbody.getBytes(StandardCharsets.UTF_8));
-	        
-
-	    	 // 1. 构建数据对象
-	        data = new HashMap<>();
-	        data.put("zipCode", "0");
-	        data.put("encryptCode", "0");
-	        data.put("dataExchangeId", generateRandom32Char()); // 生成32位随机数
-	        data.put("entCode", "91110105335497258Y"); // 示例企业税号
-	        data.put("content", yzcontent); // 示例：原本就是base64的内容
-	        // 2. 将对象转换为 JSON 字符串
-	         objectMapper = new ObjectMapper();
-	         jsonString = objectMapper.writeValueAsString(data);
-			JSONObject yzjsoUserData = JSON.parseObject(syncSqdData(jsonString,yzdz+"?access_token="+access_token,"POST"));
-			System.out.println("yzjsoUserData:"+yzjsoUserData);
-			
-			
-	    	
-//			JSONObject yzadjsoUserData = JSON.parseObject(yzjsoUserData.getString("content"));
-		    System.out.println("yzadjsoUserData111111111111: " + yzjsoUserData.getString("content"));
-		       // 1. 解码为字节数组
-		        byte[] yzdecodedBytes = Base64.getDecoder().decode(yzjsoUserData.getString("content"));
-		        
-		        // 2. 转换为字符串（注意指定 UTF-8 编码，因为原文是中文）
-		        String yzresult = new String(yzdecodedBytes, StandardCharsets.UTF_8);
-		        
-		        System.out.println("解码结果111111111111: " + yzresult);
-		        
-		        
-		        JSONObject rootObj = JSONObject.parseObject(yzresult);
-		        JSONObject dataObj = rootObj.getJSONObject("data");
-		        String cyjg = dataObj.getString("cyjg");
-		        String cyjgxx = dataObj.getString("cyjgxx");
-		        String fpje1 = dataObj.getString("fpje");
-		        System.out.println("cyjg：" + cyjg);
-		        System.out.println("cyjgxx：" + cyjgxx);
-		        System.out.println("fpje：" + fpje1);
-		        
-		       
-	  // 获取 URL 安全解码器
-//	        Base64.Decoder decoder = Base64.getUrlDecoder();
-	        
-//	        byte[] decodedBytes = decoder.decode(returnMessage);
-//	        String decodedString = new String(decodedBytes, StandardCharsets.UTF_8);
-//	        System.out.println("URL安全解码结果: " + decodeSafe(returnMessage));
-//		
-		
-		        
 	}
+
 	
 	public static String fpAmount(String filePath) throws IOException {
-		
-		String  appKey =DBSql.getString("select  APPKEY  from  BO_EU_FPMS  ");
-		String  appSecret =DBSql.getString("select  APPSECRET  from  BO_EU_FPMS  ");
-		
-		String body="{\"appKey\":\""+appKey+"\", \"appSecret\":\""+appSecret+"\"}";
-		String tokenadressurl="https://sandbox.ele-cloud.com/api/authen/token";
-		JSONObject jsoUserData = JSON.parseObject(syncSqdData(body,tokenadressurl,"POST"));
-		System.out.println("jsoUserData:"+jsoUserData.toString());
-		String access_token = jsoUserData.getString("access_token"); // 返回状态码
-		System.out.println("access_token:"+access_token);
-		
-		
-		String adressurl="https://sandbox.ele-cloud.com/api/ocr-service/rest/RecoImg/v1/ocr?access_token="+access_token;
-		
-		
-//		String picture="";      
-//		// 正确做法：使用 File 对象
-//		File file = new File(filePath);
-//		
-//		if (file.exists()) {
-//			System.out.println("文件存在，大小: " + file.length() + " bytes");
-//			// 如果需要输入流
-//			try {
-//				byte[] imageBytes = Files.readAllBytes(Paths.get(filePath));
-//				
-////              System.out.println("imageBytes:"+Base64.getEncoder().encodeToString(imageBytes));
-//				picture=Base64.getEncoder().encodeToString(imageBytes);
-//				// 处理数据...
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//			}
-//		} else {
-//			System.out.println("文件不存在");
-//		}
-		
-		
-		 String picture="";      
-		 URL url = new URL(filePath);
-		try (InputStream inputStream = url.openStream()) {
-		    ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-		    byte[] data = new byte[4096];
-		    int nRead;
-		    while ((nRead = inputStream.read(data, 0, data.length)) != -1) {
-		        buffer.write(data, 0, nRead);
-		    }
-		    buffer.flush();
-		    byte[] imageBytes = buffer.toByteArray();
-		    picture=Base64.getEncoder().encodeToString(imageBytes);
-		    // 后续操作
-		} catch (Exception e) {
-		    System.out.println("访问远程资源失败：" + e.getMessage());
-		    e.printStackTrace();
+		String appKey = DBSql.getString("select APPKEY from BO_EU_FPMS");
+		String appSecret = DBSql.getString("select APPSECRET from BO_EU_FPMS");
+		if (isBlank(appKey)) {
+			appKey = configValue("tjapmgt.ocr.appKey", "TJAPMGT_OCR_APPKEY", "");
 		}
-		
-		String uuid = UUID.randomUUID().toString();
-		String contentbody="{\"uuid\":\""+uuid+"\", \"picture\":\""+picture+"\"}";
-		String content=Base64.getEncoder().encodeToString(contentbody.getBytes(StandardCharsets.UTF_8));
-		
-		
-		// 1. 构建数据对象
+		if (isBlank(appSecret)) {
+			appSecret = configValue("tjapmgt.ocr.appSecret", "TJAPMGT_OCR_APPSECRET", "");
+		}
+		if (isBlank(appKey) || isBlank(appSecret)) {
+			throw new IOException("未配置发票OCR接口凭据(APPKEY/APPSECRET)");
+		}
+
+		String tokenUrl = endpoint("tjapmgt.ocr.tokenUrl", "TJAPMGT_OCR_TOKENURL", "/api/authen/token");
+		String ocrPath = endpoint("tjapmgt.ocr.ocrUrl", "TJAPMGT_OCR_OCRURL", "/api/ocr-service/rest/RecoImg/v1/ocr");
+		String checkUrl = endpoint("tjapmgt.ocr.checkUrl", "TJAPMGT_OCR_CHECKURL", "/api/open-recipt/V1/CheckInvoiceSingle");
+
+		JSONObject tokenReq = new JSONObject();
+		tokenReq.put("appKey", appKey.trim());
+		tokenReq.put("appSecret", appSecret.trim());
+		String tokenResp = syncSqdData(tokenReq.toJSONString(), tokenUrl, "POST");
+		JSONObject tokenJson = JSON.parseObject(tokenResp);
+		String accessToken = tokenJson == null ? null : tokenJson.getString("access_token");
+		if (isBlank(accessToken)) {
+			throw new IOException("获取发票OCR接口token失败: " + abbreviate(tokenResp, 200));
+		}
+		String ocrUrl = ocrPath + (ocrPath.contains("?") ? "&" : "?") + "access_token=" + URLEncoder.encode(accessToken, "UTF-8");
+
+		byte[] pictureBytes = fetchSourceBytes(filePath);
+		String picture = Base64.getEncoder().encodeToString(pictureBytes);
+		String contentbody = "{\"uuid\":\"" + UUID.randomUUID().toString() + "\", \"picture\":\"" + picture + "\"}";
+		String content = Base64.getEncoder().encodeToString(contentbody.getBytes(StandardCharsets.UTF_8));
+
 		Map<String, Object> data = new HashMap<>();
 		data.put("zipCode", "0");
 		data.put("encryptCode", "0");
-		data.put("dataExchangeId", generateRandom32Char()); // 生成32位随机数
-		data.put("entCode", "91110105335497258Y"); // 示例企业税号
-		data.put("content", content); // 示例：原本就是base64的内容
-		// 2. 将对象转换为 JSON 字符串
+		data.put("dataExchangeId", generateRandom32Char());
+		data.put("entCode", entCode());
+		data.put("content", content);
 		ObjectMapper objectMapper = new ObjectMapper();
 		String jsonString = objectMapper.writeValueAsString(data);
-		
-		System.out.println("原始 JSON: " + jsonString);
-		
-		JSONObject returnStateInfo = JSON.parseObject(syncSqdData(jsonString,adressurl,"POST"));
-		JSONObject adjsoUserData = JSON.parseObject(returnStateInfo.getString("returnStateInfo"));
-		
-		// 1. 解码为字节数组
-		byte[] decodedBytes = Base64.getDecoder().decode(adjsoUserData.getString("returnMessage"));
-		
-		// 2. 转换为字符串（注意指定 UTF-8 编码，因为原文是中文）
-		String result = new String(decodedBytes, StandardCharsets.UTF_8);
-		
-		System.out.println("解码结果000000000000: " + result);
-		
-		
-		decodedBytes= Base64.getDecoder().decode(returnStateInfo.getString("content"));
-		result = new String(decodedBytes, StandardCharsets.UTF_8);
-		System.out.println("result000000000000: " + result);
-		JSONObject resultUserData = JSON.parseObject(result);
-		// 解析为 JSONArray
-		com.alibaba.fastjson.JSONArray jsonArray = JSON.parseArray(resultUserData.getString("invoice"));
-		System.out.println("jsonArray000000000000: " + jsonArray.toString());
-		String jym = "";       // 校验码
-		String fpzl = "";     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-		String fpdm = "";     // 发票代码
-		String kprq = "";     // 开票日期
-		String fphm = "";     // 发票号码
-		String fpje = "";     // 发票金 额（含税/不含税）
-		
-		
-		if (jsonArray != null && !jsonArray.isEmpty()) {
-			// 2. 获取第一个对象
-			JSONObject rootObj = jsonArray.getJSONObject(0);
-			
-			fpzl = rootObj.getString("FPLXDM");     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-			// 3. 获取 data 节点
-			JSONObject dataObj = rootObj.getJSONObject("data");
-			if (dataObj != null) {
-				// 4. 获取指定字段的值
-				// getString 方法在字段不存在时会返回 null，避免报错
-				jym = dataObj.getString("JYM");       // 校验码
-//                     fpzl = dataObj.getString("FPLXDM");     // 发票种类 (注意：原数据中可能为空或不存在，需确认字段名是否准确，原数据中未见FPZL，可能在其他位置或为空)
-				fpdm = dataObj.getString("FPDM");     // 发票代码
-				kprq = dataObj.getString("KPRQ");     // 开票日期
-				fphm = dataObj.getString("FPHM");     // 发票号码
-				System.out.println("fpzl000000000000: " + fpzl);
-				
-				if (fpzl == null || fpzl.isEmpty()) {
-					return "fpzl";
+
+		String ocrResp = syncSqdData(jsonString, ocrUrl, "POST");
+		JSONObject returnStateInfo = JSON.parseObject(ocrResp);
+		if (returnStateInfo == null) {
+			throw new IOException("OCR接口返回为空");
+		}
+		String stateInfoJson = returnStateInfo.getString("returnStateInfo");
+		if (!isBlank(stateInfoJson)) {
+			JSONObject adjsoUserData = JSON.parseObject(stateInfoJson);
+			if (adjsoUserData != null) {
+				byte[] msgBytes = decodeQuietly(adjsoUserData.getString("returnMessage"));
+				if (msgBytes != null) {
+					System.out.println("OCR returnMessage: " + new String(msgBytes, StandardCharsets.UTF_8));
 				}
-				
-				// 根据发票类型代码确定计算规则
-				switch (fpzl) {
-				case "01": // 增值税专用发票/电子发票（纸质专票）
-				case "02": // 增值税专用发票（可能的历史类型）
-				case "08": // 增值税电子专用发票
-				case "16": // 区块链电子发票
-					// 使用不含税金额（HJJE）
-					String hjje = dataObj.getString("HJJE");
-					if (hjje != null && !hjje.isEmpty()) {
-						// 对于16类型，需要校验码和不含税金额，金额与票面保持一致
-						if ("16".equals(fpdm)) {
-							// 这里可以添加校验码验证逻辑
-							System.out.println("发票类型16：校验码=" + jym + ", 不含税金额=" + hjje);
-						}
-						fpje= formatAmount(hjje);
-					}
-					break;
-					
-				case "03": // 机动车销售统一发票/电子发票（纸质机动车销售统一发票）
-					// 需要区分是纸质版还是电子版
-					String dzbz = dataObj.getString("DZBZ"); // 电子标志
-					String fpbt = dataObj.getString("FPBT"); // 发票标题
-					
-					if ("1".equals(dzbz) || (fpbt != null && fpbt.contains("电子发票"))) {
-						// 电子发票（机动车销售统一发票）→ 使用价税合计
-						String jshj = dataObj.getString("JSHJ");
-						if (jshj != null && !jshj.isEmpty()) {
-							fpje= formatAmount(jshj);
-						}
-					} else {
-						// 纸质机动车销售统一发票 → 使用不含税金额
-						String hjje03 = dataObj.getString("HJJE");
-						if (hjje03 != null && !hjje03.isEmpty()) {
-							fpje= formatAmount(hjje03);
-						}
-					}
-					break;
-					
-				case "15": // 二手车销售统一发票/电子发票（纸质二手车销售统一发票）
-					// 填写发票车价合计（价税合计）
-					String jshj15 = dataObj.getString("JSHJ");
-					if (jshj15 != null && !jshj15.isEmpty()) {
-						fpje= formatAmount(jshj15);
-					}
-					break;
-					
-				case "21": // 全电发票（专用发票）
-				case "22": // 全电发票（普通发票）
-				case "72": // 全电发票（普通发票）-通行费
-					// 填写发票价税合计金额
-					String jshj212272 = dataObj.getString("JSHJ");
-					if (jshj212272 != null && !jshj212272.isEmpty()) {
-						fpje= formatAmount(jshj212272);
-					}
-					break;
-					
-				case "61": // 可报销其他发票（根据文档2.2.7节）
-					// 填写总金额（价税合计金额）
-					String jshj61 = dataObj.getString("JSHJ");
-					if (jshj61 != null && !jshj61.isEmpty()) {
-						fpje= formatAmount(jshj61);
-					}
-					break;
-					
-				case "83": // 火车票退票费（根据文档2.2.7节）
-					// 填写票价金额，需要从明细中获取
-					com.alibaba.fastjson.JSONArray fpmx = JSON.parseArray(dataObj.getString("FPMX"));
-					if (fpmx != null && !fpmx.isEmpty()) {
-						// 通常火车票退票费只有一个明细项
-						JSONObject firstItem = fpmx.getJSONObject(0);
-						String je = firstItem.getString("JE"); // 金额
-						if (je != null && !je.isEmpty()) {
-							fpje= formatAmount(je);
-						}
-					}
-					// 如果没有明细，尝试从ZE字段获取（总额）
-					String ze = dataObj.getString("ZE");
-					if (ze != null && !ze.isEmpty()) {
-						fpje= formatAmount(ze);
-					}
-					break;
-					
-				default:
-					// 其他票种，金额为空（除16已在上面处理）
-					fpje="";
-				}
-				
-				
 			}
-			
 		}
-		
-		String state =DBSql.getString("select  count(*)  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-		
-		String yzresult="";
-		if(state.equals("0")){
-		
-//		System.out.println("fpje111111111111111111111:"+fpje);
-		String  yzdz="https://sandbox.ele-cloud.com/api/open-recipt/V1/CheckInvoiceSingle";
-		String yzdzcontentbody="{\"jym\":\""+jym+"\", \"fpje\":\""+fpje+"\", \"fpdm\":\""+fpdm+"\", \"kprq\":\""+kprq+"\", \"fphm\":\""+fphm+"\", \"fpzl\":\""+fpzl+"\"}";
-//		System.out.println("yzdzcontentbody111111111111111111111:"+yzdzcontentbody);
-		String yzcontent=Base64.getEncoder().encodeToString(yzdzcontentbody.getBytes(StandardCharsets.UTF_8));
-		
-		
-		// 1. 构建数据对象
-		data = new HashMap<>();
-		data.put("zipCode", "0");
-		data.put("encryptCode", "0");
-		data.put("dataExchangeId", generateRandom32Char()); // 生成32位随机数
-		data.put("entCode", "91110105335497258Y"); // 示例企业税号
-		data.put("content", yzcontent); // 示例：原本就是base64的内容
-		// 2. 将对象转换为 JSON 字符串
-		objectMapper = new ObjectMapper();
-		jsonString = objectMapper.writeValueAsString(data);
-		JSONObject yzjsoUserData = JSON.parseObject(syncSqdData(jsonString,yzdz+"?access_token="+access_token,"POST"));
-		
-		
-		
-//			JSONObject yzadjsoUserData = JSON.parseObject(yzjsoUserData.getString("content"));
-		System.out.println("yzadjsoUserData111111111111: " + yzjsoUserData.getString("content"));
-		// 1. 解码为字节数组
-		byte[] yzdecodedBytes = Base64.getDecoder().decode(yzjsoUserData.getString("content"));
-		
-		// 2. 转换为字符串（注意指定 UTF-8 编码，因为原文是中文）
-		 yzresult = new String(yzdecodedBytes, StandardCharsets.UTF_8);
-		
-		System.out.println("解码结果111111111111: " + yzresult);
-		}else{
-			
-			String fphm1 =DBSql.getString("select  FPID  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String fpje1 =DBSql.getString("select  FPJE  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String gmfmc =DBSql.getString("select  PAYMENT_UNIT  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String gmfsbh =DBSql.getString("select  PAYMENT_UNIT_ID  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String PAYEE =DBSql.getString("select  PAYEE  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String PAYEE_ID =DBSql.getString("select  PAYEE_ID  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			String BZ =DBSql.getString("select  BZ  from  BO_EU_FPTZ  where  FPID='"+jym+"'");
-			// 1. 构建数据
-	        Map<String, Object> datas = new HashMap<>();
-	        datas.put("fphm", fphm1);
-	        datas.put("cyjg", "SSS");
-	        datas.put("fpje", fpje1);
-	        datas.put("gmfmc", gmfmc);
-	        datas.put("gmfsbh", gmfsbh);
-	        datas.put("xhfmc", PAYEE);
-	        datas.put("xhfsbh", PAYEE_ID);
-	        datas.put("bz", BZ);
-	        
-	        Map<String, Object> results = new HashMap<>();
-	        results.put("success", true);
-	        results.put("code", "0000");
-	        results.put("message", "default success");
-	        results.put("data", data);
-			
+		String ocrContent = returnStateInfo.getString("content");
+		if (isBlank(ocrContent)) {
+			throw new IOException("OCR接口返回缺少content: " + abbreviate(ocrResp, 200));
 		}
-		
-//		JSONObject rootObj = JSONObject.parseObject(yzresult);
-//		JSONObject dataObj = rootObj.getJSONObject("data");
-//		String cyjg = dataObj.getString("cyjg");
-//		String cyjgxx = dataObj.getString("cyjgxx");
-//		System.out.println("cyjg：" + cyjg);
-//		System.out.println("cyjgxx：" + cyjgxx);
-		
-		
-		// 获取 URL 安全解码器
-//	        Base64.Decoder decoder = Base64.getUrlDecoder();
-		
-//	        byte[] decodedBytes = decoder.decode(returnMessage);
-//	        String decodedString = new String(decodedBytes, StandardCharsets.UTF_8);
-//	        System.out.println("URL安全解码结果: " + decodeSafe(returnMessage));
-//		
-		
+		String result = decodeBase64ToText(ocrContent, "content");
+		JSONObject resultUserData = JSON.parseObject(result);
+		if (resultUserData == null) {
+			throw new IOException("OCR接口返回content格式错误");
+		}
+		com.alibaba.fastjson.JSONArray jsonArray = JSON.parseArray(resultUserData.getString("invoice"));
+		if (jsonArray == null || jsonArray.isEmpty()) {
+			throw new IOException("OCR识别结果中无发票数据");
+		}
+		JSONObject rootObj = jsonArray.getJSONObject(0);
+		if (rootObj == null) {
+			throw new IOException("OCR识别结果中无发票数据");
+		}
+		String fpzl = safeString(rootObj.getString("FPLXDM"));
+		JSONObject dataObj = rootObj.getJSONObject("data");
+		if (dataObj == null) {
+			throw new IOException("OCR识别结果缺少data节点");
+		}
+		String jym = safeString(dataObj.getString("JYM"));
+		String fpdm = safeString(dataObj.getString("FPDM"));
+		String kprq = safeString(dataObj.getString("KPRQ"));
+		String fphm = safeString(dataObj.getString("FPHM"));
+		String fpje = resolveOcrAmount(dataObj, fpzl, fpdm);
+		if (isBlank(fpzl)) {
+			throw new IOException("未能识别发票种类(FPLXDM为空)");
+		}
+		if (isBlank(fphm)) {
+			throw new IOException("OCR识别结果缺少发票号码(FPHM)");
+		}
+
+		//以发票号码作为幂等键查询已保存的发票台账，避免重复调用外部查验接口
+		RowMap cached = DBSql.getMap("select FPID,FPJE,PAYMENT_UNIT,PAYMENT_UNIT_ID,PAYEE,PAYEE_ID,BZ from BO_EU_FPTZ where FPID=?",
+				new Object[]{fphm.trim()});
+		if (cached != null && cached.getString("FPID") != null) {
+			JSONObject cachedData = new JSONObject();
+			cachedData.put("fphm", safeString(cached.getString("FPID")));
+			cachedData.put("cyjg", "0001");
+			cachedData.put("fpje", safeString(cached.getString("FPJE")));
+			cachedData.put("gmfmc", safeString(cached.getString("PAYMENT_UNIT")));
+			cachedData.put("gmfsbh", safeString(cached.getString("PAYMENT_UNIT_ID")));
+			cachedData.put("xhfmc", safeString(cached.getString("PAYEE")));
+			cachedData.put("xhfsbh", safeString(cached.getString("PAYEE_ID")));
+			cachedData.put("bz", safeString(cached.getString("BZ")));
+			JSONObject results = new JSONObject();
+			results.put("success", true);
+			results.put("code", "0000");
+			results.put("message", "default success");
+			results.put("data", cachedData);
+			return results.toJSONString();
+		}
+
+		JSONObject checkReq = new JSONObject();
+		checkReq.put("jym", jym);
+		checkReq.put("fpje", fpje);
+		checkReq.put("fpdm", fpdm);
+		checkReq.put("kprq", kprq);
+		checkReq.put("fphm", fphm);
+		checkReq.put("fpzl", fpzl);
+		String yzcontent = Base64.getEncoder().encodeToString(checkReq.toJSONString().getBytes(StandardCharsets.UTF_8));
+		Map<String, Object> checkData = new HashMap<>();
+		checkData.put("zipCode", "0");
+		checkData.put("encryptCode", "0");
+		checkData.put("dataExchangeId", generateRandom32Char());
+		checkData.put("entCode", entCode());
+		checkData.put("content", yzcontent);
+		String checkBody = objectMapper.writeValueAsString(checkData);
+		String checkQueryUrl = checkUrl + (checkUrl.contains("?") ? "&" : "?") + "access_token=" + URLEncoder.encode(accessToken, "UTF-8");
+		String checkResp = syncSqdData(checkBody, checkQueryUrl, "POST");
+		JSONObject checkJson = JSON.parseObject(checkResp);
+		String resultContent = checkJson == null ? null : checkJson.getString("content");
+		if (isBlank(resultContent)) {
+			throw new IOException("发票查验接口返回缺少content: " + abbreviate(checkResp, 200));
+		}
+		String yzresult = decodeBase64ToText(resultContent, "content");
+		if (JSON.parseObject(yzresult) == null) {
+			throw new IOException("发票查验接口返回内容格式错误");
+		}
 		return yzresult;
 	}
-	
-	
-	
-	
+
+	private static String resolveOcrAmount(JSONObject dataObj, String fpzl, String fpdm) {
+		String fpje = "";
+		if (isBlank(fpzl)) {
+			return fpje;
+		}
+		switch (fpzl) {
+		case "01":
+		case "02":
+		case "08":
+		case "16":
+			String hjje = dataObj.getString("HJJE");
+			if (!isBlank(hjje)) {
+				if ("16".equals(fpdm)) {
+					System.out.println("发票类型16：不含税金额=" + hjje);
+				}
+				fpje = formatAmount(hjje);
+			}
+			break;
+		case "03":
+			String dzbz = dataObj.getString("DZBZ");
+			String fpbt = dataObj.getString("FPBT");
+			if ("1".equals(dzbz) || (fpbt != null && fpbt.contains("电子发票"))) {
+				String jshj = dataObj.getString("JSHJ");
+				if (!isBlank(jshj)) {
+					fpje = formatAmount(jshj);
+				}
+			} else {
+				String hjje03 = dataObj.getString("HJJE");
+				if (!isBlank(hjje03)) {
+					fpje = formatAmount(hjje03);
+				}
+			}
+			break;
+		case "15":
+			String jshj15 = dataObj.getString("JSHJ");
+			if (!isBlank(jshj15)) {
+				fpje = formatAmount(jshj15);
+			}
+			break;
+		case "21":
+		case "22":
+		case "72":
+			String jshj212272 = dataObj.getString("JSHJ");
+			if (!isBlank(jshj212272)) {
+				fpje = formatAmount(jshj212272);
+			}
+			break;
+		case "61":
+			String jshj61 = dataObj.getString("JSHJ");
+			if (!isBlank(jshj61)) {
+				fpje = formatAmount(jshj61);
+			}
+			break;
+		case "83":
+			com.alibaba.fastjson.JSONArray fpmx = JSON.parseArray(dataObj.getString("FPMX"));
+			if (fpmx != null && !fpmx.isEmpty()) {
+				JSONObject firstItem = fpmx.getJSONObject(0);
+				String je = firstItem == null ? null : firstItem.getString("JE");
+				if (!isBlank(je)) {
+					fpje = formatAmount(je);
+				}
+			}
+			String ze = dataObj.getString("ZE");
+			if (!isBlank(ze)) {
+				fpje = formatAmount(ze);
+			}
+			break;
+		default:
+			fpje = "";
+		}
+		return fpje;
+	}
+
+	private static boolean isBlank(String s) {
+		return s == null || s.trim().isEmpty();
+	}
+
+	private static String safeString(String s) {
+		return s == null ? "" : s.trim();
+	}
+
+	private static String abbreviate(String s, int maxLen) {
+		if (s == null) {
+			return "";
+		}
+		return s.length() <= maxLen ? s : s.substring(0, maxLen) + "...";
+	}
+
+	private static String configValue(String propKey, String envKey, String defaultValue) {
+		String value = System.getProperty(propKey);
+		if (isBlank(value)) {
+			value = System.getenv(envKey);
+		}
+		return isBlank(value) ? defaultValue : value.trim();
+	}
+
+	private static int intConfig(String propKey, String envKey, int defaultValue) {
+		String value = configValue(propKey, envKey, "");
+		if (isBlank(value)) {
+			return defaultValue;
+		}
+		try {
+			int parsed = Integer.parseInt(value);
+			return parsed > 0 ? parsed : defaultValue;
+		} catch (NumberFormatException e) {
+			return defaultValue;
+		}
+	}
+
+	private static long longConfig(String propKey, String envKey, long defaultValue) {
+		String value = configValue(propKey, envKey, "");
+		if (isBlank(value)) {
+			return defaultValue;
+		}
+		try {
+			long parsed = Long.parseLong(value);
+			return parsed > 0 ? parsed : defaultValue;
+		} catch (NumberFormatException e) {
+			return defaultValue;
+		}
+	}
+
+	private static String endpoint(String propKey, String envKey, String path) {
+		String configured = configValue(propKey, envKey, "");
+		if (!isBlank(configured)) {
+			return configured;
+		}
+		String base = configValue("tjapmgt.ocr.apiBase", "TJAPMGT_OCR_APIBASE", "https://sandbox.ele-cloud.com");
+		while (base.endsWith("/")) {
+			base = base.substring(0, base.length() - 1);
+		}
+		return base + path;
+	}
+
+	private static String entCode() {
+		return configValue("tjapmgt.ocr.entCode", "TJAPMGT_OCR_ENTCODE", "91110105335497258Y");
+	}
+
+	private static byte[] decodeQuietly(String base64) {
+		if (isBlank(base64)) {
+			return null;
+		}
+		try {
+			return decodeSafe(base64);
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	private static String decodeBase64ToText(String base64, String fieldName) throws IOException {
+		if (isBlank(base64)) {
+			throw new IOException("接口返回缺少字段: " + fieldName);
+		}
+		try {
+			byte[] bytes = decodeSafe(base64);
+			if (bytes == null) {
+				throw new IOException("接口返回字段为空: " + fieldName);
+			}
+			return new String(bytes, StandardCharsets.UTF_8);
+		} catch (IllegalArgumentException e) {
+			throw new IOException("接口返回Base64解码失败(" + fieldName + "): " + e.getMessage(), e);
+		}
+	}
+
+	private static byte[] fetchSourceBytes(String filePath) throws IOException {
+		if (isBlank(filePath)) {
+			throw new IOException("发票附件地址为空");
+		}
+		if (filePath.startsWith("http://") || filePath.startsWith("https://")) {
+			HttpURLConnection con = null;
+			try {
+				URL url = new URL(filePath);
+				con = (HttpURLConnection) url.openConnection();
+				con.setRequestMethod("GET");
+				con.setConnectTimeout(HTTP_CONNECT_TIMEOUT_MS);
+				con.setReadTimeout(HTTP_READ_TIMEOUT_MS);
+				int status = con.getResponseCode();
+				if (status < 200 || status >= 300) {
+					String errBody = "";
+					try (InputStream es = con.getErrorStream()) {
+						if (es != null) {
+							errBody = new String(readBytes(es, 4096), StandardCharsets.UTF_8);
+						}
+					}
+					throw new IOException("下载发票附件失败 HTTP " + status + ": " + abbreviate(errBody, 200));
+				}
+				try (InputStream inputStream = con.getInputStream()) {
+					return readBytes(inputStream, MAX_PICTURE_BYTES);
+				}
+			} finally {
+				if (con != null) {
+					con.disconnect();
+				}
+			}
+		}
+		if (filePath.startsWith("file:")) {
+			try (InputStream inputStream = new URL(filePath).openStream()) {
+				return readBytes(inputStream, MAX_PICTURE_BYTES);
+			}
+		}
+		File file = new File(filePath);
+		if (!file.exists() || !file.isFile()) {
+			throw new IOException("发票附件不存在: " + filePath);
+		}
+		if (file.length() > MAX_PICTURE_BYTES) {
+			throw new IOException("发票附件大小超过限制: " + file.length());
+		}
+		return Files.readAllBytes(Paths.get(filePath));
+	}
+
+	private static byte[] readBytes(InputStream in, int maxBytes) throws IOException {
+		if (in == null) {
+			return new byte[0];
+		}
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		byte[] buffer = new byte[8192];
+		int total = 0;
+		int nRead;
+		while ((nRead = in.read(buffer)) != -1) {
+			total += nRead;
+			if (total > maxBytes) {
+				throw new IOException("读取内容超过最大限制: " + maxBytes);
+			}
+			out.write(buffer, 0, nRead);
+		}
+		return out.toByteArray();
+	}
+
 	/**
      * 格式化金额，确保格式正确
      * @param amount 原始金额字符串
@@ -732,58 +569,104 @@ public class publicBaseUtil {
 	    }
 	
 	 
-	    private static final int MAX_RETRIES = 3;
-	    private static final long BASE_DELAY_MS = 1000; // 初始等待1秒
-	
+	    private static final int MAX_RETRIES = intConfig("tjapmgt.ocr.maxRetries", "TJAPMGT_OCR_MAXRETRIES", 3);
+	    private static final long BASE_DELAY_MS = longConfig("tjapmgt.ocr.retryDelayMs", "TJAPMGT_OCR_RETRYDELAYMS", 1000L);
+	    private static final int HTTP_CONNECT_TIMEOUT_MS = intConfig("tjapmgt.ocr.connectTimeoutMs", "TJAPMGT_OCR_CONNECTTIMEOUTMS", 5000);
+	    private static final int HTTP_READ_TIMEOUT_MS = intConfig("tjapmgt.ocr.readTimeoutMs", "TJAPMGT_OCR_READTIMEOUTMS", 15000);
+	    private static final int MAX_PICTURE_BYTES = intConfig("tjapmgt.ocr.maxPictureBytes", "TJAPMGT_OCR_MAXPICTUREBYTES", 20 * 1024 * 1024);
+
     /**
-     * 大象云接口调用
-     *
-     * @author 梁雪冬
-     * @param strRequestData
-     * @return
-     * @throws IOException
+     * 大象云接口调用（配置超时、有限重试、正确关闭响应流并向上抛出错误）
      */
-    private static String syncSqdData(String jsonInputString,String urlStr,String setRequestMethod) throws IOException {
-    	String returnMessage="";
-        try {
-
-            URL url = new URL(urlStr);
-            HttpURLConnection con = (HttpURLConnection) url.openConnection();
-            
-            con.setRequestMethod(setRequestMethod);
-            con.setRequestProperty("Content-Type", "application/json; utf-8");
-            con.setRequestProperty("Accept", "application/json");
-            con.setDoOutput(true);
-            
-            
-            
-            System.out.println("con: " + con.toString());
-            try (OutputStream os = con.getOutputStream()) {
-                byte[] input = jsonInputString.getBytes(StandardCharsets.UTF_8);
-                os.write(input, 0, input.length);
-            }
-
-            int status = con.getResponseCode();
-            System.out.println("Status Code: " + status);
-
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(con.getInputStream(), StandardCharsets.UTF_8))) {
-                StringBuilder response = new StringBuilder();
-                String responseLine;
-                while ((responseLine = br.readLine()) != null) {
-                    response.append(responseLine.trim());
-                }
-                returnMessage=response.toString();
-                System.out.println("Response: " + response.toString());
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+    private static String syncSqdData(String jsonInputString, String urlStr, String setRequestMethod) throws IOException {
+        if (isBlank(urlStr)) {
+            throw new IOException("接口地址为空");
         }
-     return returnMessage;
-}
-       
-	
-	
+        String method = isBlank(setRequestMethod) ? "POST" : setRequestMethod.trim();
+        String requestBody = jsonInputString == null ? "" : jsonInputString;
+        IOException lastException = null;
+        for (int attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+            HttpURLConnection con = null;
+            try {
+                URL url = new URL(urlStr);
+                con = (HttpURLConnection) url.openConnection();
+                con.setRequestMethod(method);
+                con.setConnectTimeout(HTTP_CONNECT_TIMEOUT_MS);
+                con.setReadTimeout(HTTP_READ_TIMEOUT_MS);
+                con.setRequestProperty("Content-Type", "application/json; utf-8");
+                con.setRequestProperty("Accept", "application/json");
+                boolean doOutput = !"GET".equalsIgnoreCase(method);
+                con.setDoOutput(doOutput);
+                if (doOutput) {
+                    byte[] input = requestBody.getBytes(StandardCharsets.UTF_8);
+                    try (OutputStream os = con.getOutputStream()) {
+                        os.write(input, 0, input.length);
+                    }
+                }
+
+                int status = con.getResponseCode();
+                boolean success = status >= 200 && status < 300;
+                String responseBody;
+                try (InputStream stream = success ? con.getInputStream() : con.getErrorStream()) {
+                    responseBody = readStreamText(stream);
+                }
+                if (success) {
+                    return responseBody;
+                }
+                IOException httpEx = new IOException("接口HTTP错误 " + status + ": " + abbreviate(responseBody, 200));
+                boolean retryable = status >= 500 || status == 429;
+                if (!retryable || attempt >= MAX_RETRIES) {
+                    throw httpEx;
+                }
+                lastException = httpEx;
+            } catch (IOException e) {
+                String msg = e.getMessage();
+                if (msg != null && msg.startsWith("接口HTTP错误")) {
+                    throw e;
+                }
+                lastException = e;
+                if (attempt >= MAX_RETRIES) {
+                    throw e;
+                }
+            } finally {
+                if (con != null) {
+                    con.disconnect();
+                }
+            }
+            sleepBeforeRetry(attempt);
+        }
+        if (lastException != null) {
+            throw lastException;
+        }
+        throw new IOException("接口调用失败");
+    }
+
+    private static String readStreamText(InputStream in) throws IOException {
+        if (in == null) {
+            return "";
+        }
+        StringBuilder response = new StringBuilder();
+        try (BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            String responseLine;
+            while ((responseLine = br.readLine()) != null) {
+                response.append(responseLine.trim());
+            }
+        }
+        return response.toString();
+    }
+
+    private static void sleepBeforeRetry(int attempt) throws IOException {
+        long multiplier = 1L << Math.min(attempt - 1, 5);
+        long delay = BASE_DELAY_MS * multiplier;
+        try {
+            Thread.sleep(delay);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            throw new IOException("接口重试等待被中断", ie);
+        }
+    }
+
+
     public String htEHYtb(String BINDID) {
         ResponseObject ro = ResponseObject.newOkResponse();
         
@@ -884,8 +767,8 @@ public class publicBaseUtil {
 				    		 " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 				    		 " GROUP BY M.CONTRACT_NUMBER )");
 		        
-		        String strJehjYG="";
-		        String cxJehjYG="";
+		        String strJehjYG = (strJehjSqlYG == null || "null".equals(strJehjSqlYG) || strJehjSqlYG.isEmpty()) ? "0" : strJehjSqlYG;
+		        String cxJehjYG = (cxJehjSqlYG == null || "null".equals(cxJehjSqlYG) || cxJehjSqlYG.isEmpty()) ? "0" : cxJehjSqlYG;
 		        if(strJehjSql==null||strJehjSql.isEmpty()){
 		        	strJehjSql="0";
 		        }
@@ -984,12 +867,12 @@ public class publicBaseUtil {
 			 		    	 BO boSjfkjl = new BO();
 			 				    String DJBH=rowMaps.getString("DJBH");
 			 				    String DJBHSTATE=DBSql.getString("SELECT  COUNT(*)  from  BO_TJ_SJFKJL where DJBH='"+DJBH+"' and BINDID='"+BINDID+"'");
-			 				    if(DJBHSTATE.equals("0")){
+			 				    if("0".equals(DJBHSTATE)){
 			
 			    	//获取对公付款主表信息
-			         boSjfkjl.set("DJBH", rowMaps.getString("DOCUMENT_NUMBER"));
-			         boSjfkjl.set("FKJEHJ", rowMaps.getString("TOTAL_PAYMENT"));
-			         boSjfkjl.set("BXJEHJ", rowMaps.getString("TOTAL_REIMBURSEMENT"));
+			         boSjfkjl.set("DJBH", rowMaps.getString("DJBH"));
+			         boSjfkjl.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
+			         boSjfkjl.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
 			         
 			        
 			           SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, BINDID, "admin");
@@ -1071,8 +954,8 @@ public class publicBaseUtil {
 				    		 " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
 				    		 " GROUP BY M.CONTRACT_NUMBER )");
 		        
-		        String strJehjYG="";
-		        String cxJehjYG="";
+		        String strJehjYG = (strJehjSqlYG == null || "null".equals(strJehjSqlYG) || strJehjSqlYG.isEmpty()) ? "0" : strJehjSqlYG;
+		        String cxJehjYG = (cxJehjSqlYG == null || "null".equals(cxJehjSqlYG) || cxJehjSqlYG.isEmpty()) ? "0" : cxJehjSqlYG;
 		        if(strJehjSql==null||strJehjSql.isEmpty()){
 		        	strJehjSql="0";
 		        }
@@ -1108,7 +991,8 @@ public class publicBaseUtil {
 			    	 Double OCCURRED_AMT=Double.parseDouble(strJehjSql);
 			    	
 			    	 //应冲金额
-			    	 Double UNINVOICED_AMT=OCCURRED_AMT-OCCURRED_AMT;
+			    	 Double INVOICE_AMT=Double.parseDouble(cxJehjSql);
+		    	 Double UNINVOICED_AMT=OCCURRED_AMT-INVOICE_AMT;
 			    	 DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='"+UNINVOICED_AMT+"' where BINDID='"+BINDID+"'");
 			    	//资金计划金额
 			    	 
@@ -1151,7 +1035,7 @@ public class publicBaseUtil {
 			 				 BO boZfr = new BO();
 			 				    String DJBH=rowMaps.getString("DJBH");
 			 				    String DJBHSTATE=DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='"+DJBH+"' and BINDID='"+BINDID+"'");
-			 				    if(DJBHSTATE.equals("0")){
+			 				    if("0".equals(DJBHSTATE)){
 			                    boZfr.set("DJBH", rowMaps.getString("DJBH"));
 			                    boZfr.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
 			                    boZfr.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
@@ -1173,7 +1057,8 @@ public class publicBaseUtil {
 		    	 Double OCCURRED_AMT=Double.parseDouble(strJehjSql);
 		    	
 		    	 //应冲金额
-		    	 Double UNINVOICED_AMT=OCCURRED_AMT-OCCURRED_AMT;
+		    	 Double INVOICE_AMT=Double.parseDouble(cxJehjSql);
+		    	 Double UNINVOICED_AMT=OCCURRED_AMT-INVOICE_AMT;
 		    	 DBSql.update("update  BO_EU_TJHTGLP_SPD  set UNINVOICED_AMT='"+UNINVOICED_AMT+"' where BINDID='"+BINDID+"'");
 		    	//资金计划金额
 		    	 
@@ -1215,7 +1100,7 @@ public class publicBaseUtil {
 		 				 BO boZfr = new BO();
 		 				    String DJBH=rowMaps.getString("DJBH");
 		 				    String DJBHSTATE=DBSql.getString("SELECT  COUNT(*)  from  BO_EU_TJHTGLS_ZFR where DJBH='"+DJBH+"' and BINDID='"+BINDID+"'");
-		 				    if(DJBHSTATE.equals("0")){
+		 				    if("0".equals(DJBHSTATE)){
 		                    boZfr.set("DJBH", rowMaps.getString("DJBH"));
 		                    boZfr.set("FKJEHJ", rowMaps.getString("FKJEHJ"));
 		                    boZfr.set("BXJEHJ", rowMaps.getString("BXJEHJ"));
@@ -1284,1806 +1169,46 @@ public class publicBaseUtil {
 	
 	
 	 public static void saveAfterZX( String bindId,String tableName) throws Exception {
-	        
-	      
-	       
-		 
-		 //未来一个月
-	        String ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来两个月
-	        String TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来三个月
-	        String THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来四个月
-	        String FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来五个月
-	        String FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来六个月
-	        String SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来七个月
-	        String SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来八个月
-	        String EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来九个月
-	        String NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来十个月
-	        String TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来十一个月
-	        String ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        //未来十二个月
-	        String TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.3.1')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.3' ");
-	        
+		baseUtil.BudgetSheet sheet = baseUtil.BudgetSheet.load(tableName, bindId,
+				baseUtil.BudgetSheet.MONTH_COLS_PUB, new String[]{"HJ", "HJM"});
+		if (sheet == null) {
+			return;
+		}
+		// 标准父项=子项汇总块
+		sheet.applyStandardBlocks(baseUtil.BudgetSheet.PUB_STANDARD_BLOCKS);
+		// 3.4 行 = 正项汇总 - 负项汇总
+		sheet.applyFormula("=3.4", baseUtil.BudgetSheet.POS_3_4, baseUtil.BudgetSheet.NEG_3_4,
+				baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		// 所有行 HJ = 12 个月份列之和
+		sheet.applyRowSum("HJ", baseUtil.BudgetSheet.MONTH_COLS_PUB, null);
+		// 2.3 行 = 2.1 行 - 2.2 行（HJ 及 12 个月份列）
+		String[] cols23Hj = {"HJ", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE",
+				"TEN", "ELEVEN", "TWELVE"};
+		sheet.applyFormula("in:2.3", new String[]{"2.1"}, new String[]{"2.2"}, cols23Hj);
+		// 2.3 行 = 2.1 行 - 2.2 行（HJM 及 12 个月份列）
+		String[] cols23Hjm = {"HJM", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE",
+				"TEN", "ELEVEN", "TWELVE"};
+		sheet.applyFormula("in:2.3", new String[]{"2.1"}, new String[]{"2.2"}, cols23Hjm);
+		// 3.10 行 = 正项汇总 - 负项汇总
+		sheet.applyFormula("=3.10", baseUtil.BudgetSheet.POS_3_10, baseUtil.BudgetSheet.NEG_3_10,
+				baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		// 3.11 行 = 2.1.3；3.13 行 = 2.2.2
+		sheet.applyFormula("in:3.11", new String[]{"2.1.3"}, null, baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		sheet.applyFormula("in:3.13", new String[]{"2.2.2"}, null, baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		// 3.15 行 = 正项汇总 - 负项汇总
+		sheet.applyFormula("=3.15", baseUtil.BudgetSheet.POS_3_15, baseUtil.BudgetSheet.NEG_3_15,
+				baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		// 4.4 行 = 正项汇总 - 负项汇总
+		sheet.applyFormula("=4.4", baseUtil.BudgetSheet.POS_4_4, baseUtil.BudgetSheet.NEG_4_4,
+				baseUtil.BudgetSheet.MONTH_COLS_PUB);
+		// 汇总父级 BM 行清零
+		String[] resetCols = {"ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN",
+				"ELEVEN", "TWELVE", "HJ"};
+		sheet.applyZero("in:2,1,3,4", resetCols);
+		sheet.flush();
+	}
 
-	 
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.4.1','2.1.4.2','2.1.4.3','2.1.4.4','2.1.4.5','2.1.4.6')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.4' ");
-	        
-	       
-
-	        //未来一个月
-	    	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来两个月
-	    	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来三个月
-	    	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来四个月
-	    	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来五个月
-	    	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来六个月
-	    	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来七个月
-	    	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来八个月
-	    	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来九个月
-	    	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来十个月
-	    	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来十一个月
-	    	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        //未来十二个月
-	    	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.5.1','2.1.5.2')");
-	    	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.5' "); 
-	                
-	    	        //未来一个月
-	   	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来两个月
-	   	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来三个月
-	   	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来四个月
-	   	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来五个月
-	   	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来六个月
-	   	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来七个月
-	   	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来八个月
-	   	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来九个月
-	   	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来十个月
-	   	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来十一个月
-	   	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        //未来十二个月
-	   	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.6.1','2.1.6.2','2.1.6.3')");
-	   	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.6' ");
-	   	
-	   	     //未来一个月
-		         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来两个月
-		         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来三个月
-		         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来四个月
-		         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来五个月
-		         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来六个月
-		         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来七个月
-		         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来八个月
-		         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来九个月
-		         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来十个月
-		         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来十一个月
-		         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        //未来十二个月
-		         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.7.1','2.1.7.2','2.1.7.3','2.1.7.4','2.1.7.5','2.1.7.6','2.1.7.7','2.1.7.8','2.1.7.9')");
-		        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.7' ");
-		
-		        
-		        
-		        //未来一个月
-		         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来两个月
-		         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来三个月
-		         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来四个月
-		         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来五个月
-		         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来六个月
-		         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来七个月
-		         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来八个月
-		         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来九个月
-		         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来十个月
-		         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来十一个月
-		         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        //未来十二个月
-		         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1.1','2.1.8.1.2')");
-		        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.1' ");
-		        
-      //未来一个月
-      ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来两个月
-      TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来三个月
-      THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来四个月
-      FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来五个月
-      FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来六个月
-      SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来七个月
-      SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来八个月
-      EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来九个月
-      NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来十个月
-      TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来十一个月
-      ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     //未来十二个月
-      TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.2.1','2.1.8.2.2')");
-     DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.2' ");
-     
-		 //未来一个月
-		 ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来两个月
-		 TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来三个月
-		 THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来四个月
-		 FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来五个月
-		 FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来六个月
-		 SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来七个月
-		 SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来八个月
-		 EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来九个月
-		 NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来十个月
-		 TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来十一个月
-		 ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		//未来十二个月
-		 TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.3.1','2.1.8.3.2','2.1.8.3.3','2.1.8.3.4')");
-		DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.3' ");
-		 
-		
-		        //未来一个月
-		 ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来两个月
-		 TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来三个月
-		 THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来四个月
-		 FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来五个月
-		 FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来六个月
-		 SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来七个月
-		 SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来八个月
-		 EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来九个月
-		 NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来十个月
-		 TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来十一个月
-		 ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		//未来十二个月
-		 TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.4.1')");
-		DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.4' ");
-      
-		        //未来一个月
-		 ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来两个月
-		 TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来三个月
-		 THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来四个月
-		 FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来五个月
-		 FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来六个月
-		 SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来七个月
-		 SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来八个月
-		 EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来九个月
-		 NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来十个月
-		 TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来十一个月
-		 ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		//未来十二个月
-		 TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.5.1','2.1.8.5.2','2.1.8.5.3','2.1.8.5.4','2.1.8.5.5','2.1.8.5.6')");
-		DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.5' ");
-
-		
-		        //未来一个月
-		 ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来两个月
-		 TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来三个月
-		 THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来四个月
-		 FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来五个月
-		 FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来六个月
-		 SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来七个月
-		 SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来八个月
-		 EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来九个月
-		 NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来十个月
-		 TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来十一个月
-		 ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		//未来十二个月
-		 TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.6.1','2.1.8.6.2','2.1.8.6.3','2.1.8.6.4','2.1.8.6.5','2.1.8.6.6','2.1.8.6.7','2.1.8.6.8','2.1.8.6.9')");
-		DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8.6' ");
-     
-		
-		        //未来一个月
-		    ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来两个月
-		    TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来三个月
-		    THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来四个月
-		    FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来五个月
-		    FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来六个月
-		    SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来七个月
-		    SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来八个月
-		    EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来九个月
-		    NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来十个月
-		    TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来十一个月
-		    ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   //未来十二个月
-		    TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.8.1','2.1.8.2','2.1.8.3','2.1.8.4','2.1.8.5','2.1.8.6')");
-		   DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1.8' ");
-		   
-		   
-		           //未来一个月
-		    ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9','2.1.7','2.1.8','2.1.9')");
-		   //未来两个月
-		    TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来三个月
-		    THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来四个月
-		    FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来五个月
-		    FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来六个月
-		    SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来七个月
-		    SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来八个月
-		    EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来九个月
-		    NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来十个月
-		    TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来十一个月
-		    ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   //未来十二个月
-		    TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1.1','2.1.2','2.1.3','2.1.4','2.1.5','2.1.6','2.1.7','2.1.8','2.1.9')");
-		   DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.1' ");
-		   
-	         //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1.1','2.2.1.1.2')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.2.1.1' ");
-	       
-	           //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.2.1','2.2.1.2.2','2.2.1.2.3','2.2.1.2.4')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM ='2.2.1.2' ");
-			        
-			        
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1.1')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.1') ");
-			        
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.2.1','2.2.1.3.1.2.2','2.2.1.3.1.2.3','2.2.1.3.1.2.4','2.2.1.3.1.2.5','2.2.1.3.1.2.6','2.2.1.3.1.2.7','2.2.1.3.1.2.8','2.2.1.3.1.2.9','2.2.1.3.1.2.10','2.2.1.3.1.2.11','2.2.1.3.1.2.12','2.2.1.3.1.2.13','2.2.1.3.1.2.14','2.2.1.3.1.2.15')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.2') ");
-			        
-			        
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.3.1','2.2.1.3.1.3.2')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.3') ");
-			        
-			        
-                 //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.4.1','2.2.1.3.1.4.2','2.2.1.3.1.4.3','2.2.1.3.1.4.4','2.2.1.3.1.4.5','2.2.1.3.1.4.6','2.2.1.3.1.4.7','2.2.1.3.1.4.8','2.2.1.3.1.4.9','2.2.1.3.1.4.10','2.2.1.3.1.4.11')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.4') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.5.1','2.2.1.3.1.5.2','2.2.1.3.1.5.3','2.2.1.3.1.5.4')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.5') ");
-
-            
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.6.1','2.2.1.3.1.6.2')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1.6') ");
-	         
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1.1','2.2.1.3.1.2','2.2.1.3.1.3','2.2.1.3.1.4','2.2.1.3.1.5','2.2.1.3.1.6')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.1') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1.1')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.2.1') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.2.1','2.2.1.3.2.2.2','2.2.1.3.2.2.3','2.2.1.3.2.2.4','2.2.1.3.2.2.5','2.2.1.3.2.2.6','2.2.1.3.2.2.7')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.2.2') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.3.1','2.2.1.3.2.3.2','2.2.1.3.2.3.3')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.2.3') ");
-	        
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.4.1','2.2.1.3.2.4.2')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.2.4') ");
-	        
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.2.1','2.2.1.3.2.2','2.2.1.3.2.3','2.2.1.3.2.4')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.2') ");
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1.1','2.2.1.3.3.1.2','2.2.1.3.3.1.3','2.2.1.3.3.1.4','2.2.1.3.3.1.5','2.2.1.3.3.1.6')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.1') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.2.1')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.2') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.3.1','2.2.1.3.3.3.2','2.2.1.3.3.3.3','2.2.1.3.3.3.4','2.2.1.3.3.3.5','2.2.1.3.3.3.6','2.2.1.3.3.3.7','2.2.1.3.3.3.8')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.3') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.4.1')");
-	        
-	         DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.4') ");
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.5.1','2.2.1.3.3.5.2','2.2.1.3.3.5.3','2.2.1.3.3.5.4')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.5') ");
-	      
-	         
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.6.1','2.2.1.3.3.6.2','2.2.1.3.3.6.3','2.2.1.3.3.6.4')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.6') ");
-	        
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.7.1','2.2.1.3.3.7.2','2.2.1.3.3.7.3','2.2.1.3.3.7.4','2.2.1.3.3.7.5','2.2.1.3.3.7.6','2.2.1.3.3.7.7','2.2.1.3.3.7.8')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.7') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.8.1','2.2.1.3.3.8.2','2.2.1.3.3.8.3','2.2.1.3.3.8.4','2.2.1.3.3.8.5','2.2.1.3.3.8.6','2.2.1.3.3.8.7','2.2.1.3.3.8.8','2.2.1.3.3.8.9','2.2.1.3.3.8.10','2.2.1.3.3.8.11')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.8') ");
-	        
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.9.1','2.2.1.3.3.9.2','2.2.1.3.3.9.3','2.2.1.3.3.9.4','2.2.1.3.3.9.5','2.2.1.3.3.9.6','2.2.1.3.3.9.7','2.2.1.3.3.9.8','2.2.1.3.3.9.9','2.2.1.3.3.9.10','2.2.1.3.3.9.11')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.9') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.10.1','2.2.1.3.3.10.2','2.2.1.3.3.10.3')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.10') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.11.1','2.2.1.3.3.11.2','2.2.1.3.3.11.3')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.11') ");
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.12.1','2.2.1.3.3.12.2','2.2.1.3.3.12.3','2.2.1.3.3.12.4')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.12') ");
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.13.1','2.2.1.3.3.13.2','2.2.1.3.3.13.3','2.2.1.3.3.13.4','2.2.1.3.3.13.5','2.2.1.3.3.13.6','2.2.1.3.3.13.7')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.13') ");
-	       
-	        //未来一个月
-	        ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来两个月
-	        TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来三个月
-	        THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来四个月
-	        FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来五个月
-	        FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来六个月
-	        SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来七个月
-	        SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来八个月
-	        EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来九个月
-	        NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来十个月
-	        TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来十一个月
-	        ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        //未来十二个月
-	        TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.14.1')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3.14') ");
-	        
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.3.1','2.2.1.3.3.2','2.2.1.3.3.3','2.2.1.3.3.4','2.2.1.3.3.5','2.2.1.3.3.6','2.2.1.3.3.7','2.2.1.3.3.8','2.2.1.3.3.9','2.2.1.3.3.10','2.2.1.3.3.11','2.2.1.3.3.12','2.2.1.3.3.13','2.2.1.3.3.14')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.3') ");
-	        
-	        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1.1','2.2.1.3.4.1.2')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.4.1') ");
-	        
-	        
-	      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.2.1','2.2.1.3.4.2.2')");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.4.2') ");
-	        
-	        
-					        
-				            //未来一个月
-				     ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来两个月
-				     TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来三个月
-				     THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来四个月
-				     FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来五个月
-				     FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来六个月
-				     SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来七个月
-				     SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来八个月
-				     EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来九个月
-				     NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来十个月
-				     TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来十一个月
-				     ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    //未来十二个月
-				     TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.1','2.2.1.3.4.3.2','2.2.1.3.4.3.3','2.2.1.3.4.3.4','2.2.1.3.4.3.5','2.2.1.3.4.3.6','2.2.1.3.4.3.7','2.2.1.3.4.3.8','2.2.1.3.4.3.9','2.2.1.3.4.3.10','2.2.1.3.4.3.11','2.2.1.3.4.3.12','2.2.1.3.4.3.13')");
-				    DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.4.3') ");
-				    
-				    
-				    
-				  //未来一个月
-				    ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来两个月
-				    TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来三个月
-				    THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来四个月
-				    FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来五个月
-				    FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来六个月
-				    SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来七个月
-				    SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来八个月
-				    EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来九个月
-				    NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来十个月
-				    TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来十一个月
-				    ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   //未来十二个月
-				    TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.1','2.2.1.3.4.2','2.2.1.3.4.3','2.2.1.3.4.4','2.2.1.3.4.5','2.2.1.3.4.6','2.2.1.3.4.7')");
-				   DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3.4') ");
-				   
-				 //未来一个月
-				   ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来两个月
-				   TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来三个月
-				   THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来四个月
-				   FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来五个月
-				   FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来六个月
-				   SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来七个月
-				   SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来八个月
-				   EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来九个月
-				   NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来十个月
-				   TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来十一个月
-				   ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  //未来十二个月
-				   TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3.1','2.2.1.3.2','2.2.1.3.3','2.2.1.3.4','2.2.1.3.5','2.2.1.3.6','2.2.1.3.7')");
-				  DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1.3') ");
-				  
-				  //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.1','2.2.1.2','2.2.1.3','2.2.1.4','2.2.1.5','2.2.1.6','2.2.1.7')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.1') ");
-			        
-			        
-			           //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.2.1','2.2.2.2','2.2.2.3','2.2.2.4','2.2.2.5','2.2.2.6','2.2.2.7')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.2') ");
-			        
-			        
-			      //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.3.1','2.2.3.2','2.2.3.3','2.2.3.4','2.2.3.5','2.2.3.6','2.2.3.7')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.3') ");
-			        
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.4.1','2.2.4.2')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.4') ");
-			        
-			        
-			      //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.5.1','2.2.5.2','2.2.5.3','2.2.5.4','2.2.5.5')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.5') ");
-			        
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1.1','2.2.6.1.2','2.2.6.1.3')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.1') ");
-			   
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.2.1','2.2.6.2.2','2.2.6.2.3')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.2') ");
-			   
-				 
-			      //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.3.1','2.2.6.3.2','2.2.6.3.3','2.2.6.3.4')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.3') ");
-			   
-				
-
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.4.1','2.2.6.4.2','2.2.6.4.3')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.4') ");
-			   
-				
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.5.1','2.2.6.5.2','2.2.6.5.3','2.2.6.5.4','2.2.6.5.5','2.2.6.5.6')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.5') ");
-			   
-				
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.6.1','2.2.6.6.2','2.2.6.6.3','2.2.6.6.4','2.2.6.6.5','2.2.6.6.6','2.2.6.6.7','2.2.6.6.8')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6.6') ");
-			   
-				
-
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.6.1','2.2.6.2','2.2.6.3','2.2.6.4','2.2.6.5','2.2.6.6','2.2.6.7','2.2.6.8')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2.6') ");
-			   
-				
-
-
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1','2.2.2','2.2.3','2.2.4','2.2.5','2.2.6','2.2.7','2.2.8')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2.2') ");
-			   
-			        //未来一个月
-			         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来两个月
-			         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来三个月
-			         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来四个月
-			         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来五个月
-			         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来六个月
-			         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来七个月
-			         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来八个月
-			         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来九个月
-			         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来十个月
-			         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来十一个月
-			         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        //未来十二个月
-			         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3','2.4','2.5','2.6','2.7','2.8')");
-			        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('2') ");
-			        
-			        DBSql.update("UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET TWO= (SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWO)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET THREE= (SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(THREE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");    
-			        DBSql.update("UPDATE   "+tableName+"  SET FOUR= (SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FOUR)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET FIVE= (SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FIVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET SIX= (SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SIX)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET SEVEN= (SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET EIGHT= (SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(EIGHT)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET NINE= (SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(NINE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET TEN= (SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET ELEVEN= (SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-			        DBSql.update("UPDATE   "+tableName+"  SET TWELVE= (SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWELVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-		        
-			        DBSql.update("update "+tableName+" set  HJ=ONE+TWO+THREE+FOUR+FIVE+SIX+SEVEN+EIGHT+NINE+TEN+ELEVEN+TWELVE  where  BINDID='"+bindId+"'");
-		        
-		        
-		        DBSql.update("UPDATE "+tableName+"  SET HJ = (SELECT HJ FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT HJ FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET ONE = (SELECT ONE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT ONE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET TWO = (SELECT TWO FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TWO FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET THREE = (SELECT THREE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT THREE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET FOUR = (SELECT FOUR FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT FOUR FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET FIVE = (SELECT FIVE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT FIVE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET SIX = (SELECT SIX FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT SIX FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET SEVEN = (SELECT SEVEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT SEVEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET EIGHT = (SELECT EIGHT FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT EIGHT FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET NINE = (SELECT NINE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT NINE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET TEN = (SELECT TEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET ELEVEN = (SELECT ELEVEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT ELEVEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-		        DBSql.update("UPDATE "+tableName+"  SET TWELVE = (SELECT TWELVE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TWELVE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-                
-		        System.out.println("com.tojoy.apps.fundingplan.util.publicBaseUtil.saveAfterZX:"+"UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-		        
-//
-//                DBSql.update("UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET TWO= (SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWO)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET THREE= (SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(THREE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");    
-//				DBSql.update("UPDATE   "+tableName+"  SET FOUR= (SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FOUR)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET FIVE= (SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(FIVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET SIX= (SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SIX)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET SEVEN= (SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(SEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET EIGHT= (SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(EIGHT)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET NINE= (SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(NINE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET TEN= (SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET ELEVEN= (SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				DBSql.update("UPDATE   "+tableName+"  SET TWELVE= (SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.2.1.3','2.2.6.6','2.2.5.3','2.2.6.3.3','2.2.6.3.4'))-(SELECT SUM(TWELVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('2.2.1.3.4.3.8','2.1.6','4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='3.4'");
-//				
-	        
-	        DBSql.update("UPDATE "+tableName+"  SET HJM = (SELECT HJM FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT HJM FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET ONE = (SELECT ONE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT ONE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET TWO = (SELECT TWO FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TWO FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET THREE = (SELECT THREE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT THREE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET FOUR = (SELECT FOUR FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT FOUR FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET FIVE = (SELECT FIVE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT FIVE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET SIX = (SELECT SIX FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT SIX FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET SEVEN = (SELECT SEVEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT SEVEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET EIGHT = (SELECT EIGHT FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT EIGHT FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET NINE = (SELECT NINE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT NINE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET TEN = (SELECT TEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET ELEVEN = (SELECT ELEVEN FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT ELEVEN FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-	        DBSql.update("UPDATE "+tableName+"  SET TWELVE = (SELECT TWELVE FROM "+tableName+" WHERE BM = '2.1'  and  BINDID='"+bindId+"') - (SELECT TWELVE FROM "+tableName+" WHERE BM = '2.2'  and  BINDID='"+bindId+"') WHERE   BINDID='"+bindId+"' and BM in ('2.3')");
-
-	        
-	        DBSql.update("UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET TWO= (SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(TWO)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET THREE= (SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(THREE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");    
-			DBSql.update("UPDATE   "+tableName+"  SET FOUR= (SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(FOUR)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET FIVE= (SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(FIVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET SIX= (SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(SIX)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET SEVEN= (SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(SEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET EIGHT= (SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(EIGHT)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET NINE= (SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(NINE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET TEN= (SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(TEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET ELEVEN= (SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			DBSql.update("UPDATE   "+tableName+"  SET TWELVE= (SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.1','3.5','3.7','3.8'))-(SELECT SUM(TWELVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.2','3.3','3.4','3.6','3.9'))   where  BINDID='"+bindId+"' AND BM='3.10'");
-			
-		      //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.1.3'");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('3.11') ");
-        
-	        //未来一个月
-	         ONE=DBSql.getString("SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来两个月
-	         TWO=DBSql.getString("SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来三个月
-	         THREE=DBSql.getString("SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来四个月
-	         FOUR=DBSql.getString("SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来五个月
-	         FIVE=DBSql.getString("SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来六个月
-	         SIX=DBSql.getString("SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来七个月
-	         SEVEN=DBSql.getString("SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来八个月
-	         EIGHT=DBSql.getString("SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来九个月
-	         NINE=DBSql.getString("SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来十个月
-	         TEN=DBSql.getString("SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来十一个月
-	         ELEVEN=DBSql.getString("SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        //未来十二个月
-	         TWELVE=DBSql.getString("SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM ='2.2.2'");
-	        DBSql.update("update "+tableName+" set  ONE='"+ONE+"',TWO='"+TWO+"',THREE='"+THREE+"',FOUR='"+FOUR+"',FIVE='"+FIVE+"',SIX='"+SIX+"',SEVEN='"+SEVEN+"',EIGHT='"+EIGHT+"',NINE='"+NINE+"',TEN='"+TEN+"',ELEVEN='"+ELEVEN+"',TWELVE='"+TWELVE+"' where  BINDID='"+bindId+"' and BM in ('3.13') ");
-        
-	        
-	                    DBSql.update("UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TWO= (SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(TWO)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET THREE= (SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(THREE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");    
-	    				DBSql.update("UPDATE   "+tableName+"  SET FOUR= (SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(FOUR)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET FIVE= (SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(FIVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET SIX= (SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(SIX)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET SEVEN= (SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(SEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET EIGHT= (SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(EIGHT)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET NINE= (SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(NINE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TEN= (SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(TEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET ELEVEN= (SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TWELVE= (SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.10','3.11','3.12'))-(SELECT SUM(TWELVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('3.13','3.14'))   where  BINDID='"+bindId+"' AND BM='3.15'");
-	    				
-	    			    DBSql.update("UPDATE   "+tableName+"  SET ONE= (SELECT SUM(ONE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(ONE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TWO= (SELECT SUM(TWO)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(TWO)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET THREE= (SELECT SUM(THREE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(THREE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");    
-	    				DBSql.update("UPDATE   "+tableName+"  SET FOUR= (SELECT SUM(FOUR)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(FOUR)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET FIVE= (SELECT SUM(FIVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(FIVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET SIX= (SELECT SUM(SIX)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(SIX)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET SEVEN= (SELECT SUM(SEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(SEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET EIGHT= (SELECT SUM(EIGHT)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(EIGHT)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET NINE= (SELECT SUM(NINE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(NINE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TEN= (SELECT SUM(TEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(TEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET ELEVEN= (SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(ELEVEN)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				DBSql.update("UPDATE   "+tableName+"  SET TWELVE= (SELECT SUM(TWELVE)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('3.15','4.1'))-(SELECT SUM(TWELVE)   from   "+tableName+"  WHERE BINDID='"+bindId+"' AND BM in ('4.2','4.3'))   where  BINDID='"+bindId+"' AND BM='4.4'");
-	    				
-		        
-		        
-		        
-		        
-		        DBSql.update("update "+tableName+" set  ONE='0',TWO='0',THREE='0',FOUR='0',FIVE='0',SIX='0',SEVEN='0',EIGHT='0',NINE='0',TEN='0',ELEVEN='0',TWELVE='0',HJ='0' where  BINDID='"+bindId+"' and BM in ('2','1','3','4') ");
-		        
-//			    String HJywjh =DBSql.getString("SELECT sum(HJ)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('1.1','1.2')");
-//			    DBSql.update("update "+tableName+" set  HJ='"+HJywjh+"'  where  BINDID='"+bindId+"' AND BM ='1'");
-//			    String HJzjjh =DBSql.getString("SELECT sum(HJ)   from   "+tableName+"  WHERE  BINDID='"+bindId+"' AND BM in ('2.1','2.2','2.3')");
-//			    DBSql.update("update "+tableName+" set  HJ='"+HJzjjh+"'  where  BINDID='"+bindId+"' AND BM ='2'");
-			    	   	 															        
-			    	   	 															     
-			    	   	 															        
-			    	   	 															        
-	    }
-	 public static void saveAfterJT( String bindId, String tableName, String tableNameM) throws Exception {
+	 	 public static void saveAfterJT( String bindId, String tableName, String tableNameM) throws Exception {
 		 
 
 		//未来一个月

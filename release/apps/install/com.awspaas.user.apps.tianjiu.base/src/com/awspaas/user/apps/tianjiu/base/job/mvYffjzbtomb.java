@@ -6,6 +6,7 @@ import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.LogAPI;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 
@@ -47,16 +48,19 @@ public class mvYffjzbtomb implements IJob {
                 strFileNm = strFileNm.substring(0, strFileNm.length() - 1);
 //                System.out.println("迁移文件名称" + strFileNm);
                 BO boFkmData = SDK.getBOAPI().query("BO_TJ_YC_FKBX_M").addQuery("BINDID =", oldBindId).detail();
-
-                for (String strBoid : lsSourceBoId) {
-//                    System.out.println("源BO表Id" + strBoid);
-//                    System.out.println("目标BO表Id" + boFkmData.getId());
-//                    System.out.println("目标流程实例Id" + oldBindId);
-                    SDK.getBOAPI().copyFileTo(strBoid, "FJM", boFkmData.getId(), "BO_TJ_YC_FKBX_M", "ATTACHMENT_NAME", oldBindId, "");
+                if (boFkmData == null) {
+                    LogAPI.getLogger(mvYffjzbtomb.class).warn("未找到付款业务主表记录,跳过附件迁移,BINDID=" + oldBindId);
+                } else {
+                    for (String strBoid : lsSourceBoId) {
+//                        System.out.println("源BO表Id" + strBoid);
+//                        System.out.println("目标BO表Id" + boFkmData.getId());
+//                        System.out.println("目标流程实例Id" + oldBindId);
+                        SDK.getBOAPI().copyFileTo(strBoid, "FJM", boFkmData.getId(), "BO_TJ_YC_FKBX_M", "ATTACHMENT_NAME", oldBindId, "");
+                    }
+                    String strUpdSql = "UPDATE BO_TJ_YC_FKBX_M SET ATTACHMENT_NAME=? WHERE BINDID=?";
+//                    System.out.println("更新文件名的sql" + strUpdSql);
+                    DBSql.update(strUpdSql, new Object[]{strFileNm, oldBindId});
                 }
-                String strUpdSql = "UPDATE BO_TJ_YC_FKBX_M SET ATTACHMENT_NAME='" + strFileNm + "' WHERE BINDID='" + oldBindId + "'";
-//                System.out.println("更新文件名的sql" + strUpdSql);
-                DBSql.update(strUpdSql);
 
                 oldBindId = "";
                 strFileNm = "";
@@ -71,16 +75,19 @@ public class mvYffjzbtomb implements IJob {
             strFileNm = strFileNm.substring(0, strFileNm.length() - 1);
 //            System.out.println("迁移文件名称" + strFileNm);
             BO boFkmData = SDK.getBOAPI().query("BO_TJ_YC_FKBX_M").addQuery("BINDID =", oldBindId).detail();
-
-            for (String strBoid : lsSourceBoId) {
-//                System.out.println("源BO表Id" + strBoid);
-//                System.out.println("目标BO表Id" + boFkmData.getId());
-//                System.out.println("目标流程实例Id" + oldBindId);
-                SDK.getBOAPI().copyFileTo(strBoid, "FJM", boFkmData.getId(), "BO_TJ_YC_FKBX_M", "BO_TJ_YC_FKBX_M", oldBindId, "");
+            if (boFkmData == null) {
+                LogAPI.getLogger(mvYffjzbtomb.class).warn("未找到付款业务主表记录,跳过附件迁移,BINDID=" + oldBindId);
+            } else {
+                for (String strBoid : lsSourceBoId) {
+//                    System.out.println("源BO表Id" + strBoid);
+//                    System.out.println("目标BO表Id" + boFkmData.getId());
+//                    System.out.println("目标流程实例Id" + oldBindId);
+                    SDK.getBOAPI().copyFileTo(strBoid, "FJM", boFkmData.getId(), "BO_TJ_YC_FKBX_M", "ATTACHMENT_NAME", oldBindId, "");
+                }
+                String strUpdSql = "UPDATE BO_TJ_YC_FKBX_M SET ATTACHMENT_NAME=? WHERE BINDID=?";
+//                System.out.println("更新文件名的sql" + strUpdSql);
+                DBSql.update(strUpdSql, new Object[]{strFileNm, oldBindId});
             }
-            String strUpdSql = "UPDATE BO_TJ_YC_FKBX_M SET ATTACHMENT_NAME='" + strFileNm + "' WHERE BINDID='" + oldBindId + "'";
-//            System.out.println("更新文件名的sql" + strUpdSql);
-            DBSql.update(strUpdSql);
         }
         System.out.println("应付管理附件迁移结束");
     }

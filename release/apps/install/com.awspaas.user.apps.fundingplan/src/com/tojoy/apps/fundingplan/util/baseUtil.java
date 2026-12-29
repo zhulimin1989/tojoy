@@ -76,12 +76,8 @@ public class baseUtil {
 		public static String DYZXmounthP(){
 			  
 			Calendar cal = Calendar.getInstance();
-			int month = cal.get(Calendar.MONTH) ; // Calendar.MONTH返回的值是从0开始计数的，所以需要加1
-			//System.out.println(month);
-			if(month==0){
-				month=12;
-			}
-			String  Lname="";
+			int month = cal.get(Calendar.MONTH) + 1; // Calendar.MONTH从0开始，需要加1
+			String  Lname=monthColumn(month);
 			if(month==1){
 				Lname="ONEM";
 			}
@@ -154,6 +150,10 @@ public class baseUtil {
 		          	String SSJT =  DBSql.getString(" select  SSJT from   BO_EU_YSDXD_M  where bindid='"+bindId+"'  ");
 		          	String YSLX =  DBSql.getString(" select  YSLX from   BO_EU_YSDXD_M  where bindid='"+bindId+"'  ");
 		          	String SPDH =  DBSql.getString(" select  SPDH from   BO_EU_YSDXD_M  where bindid='"+bindId+"'  ");
+		          	SSYF = (SSYF == null) ? "" : SSYF;
+		          	SSJT = (SSJT == null) ? "" : SSJT;
+		          	YSLX = (YSLX == null) ? "" : YSLX;
+		          	SPDH = (SPDH == null) ? "" : SPDH;
 		          	
 		            String dictSql = "select * from BO_EU_YSDXD_S where bindid='"+bindId+"'";
 		            List<RowMap> dictRowMaps = DBSql.getMaps(dictSql);
@@ -165,6 +165,9 @@ public class baseUtil {
 		            		   String YF=boData.getString("YF");
 		            		 //业务类型二级
 		            		   String YSZJKM=boData.getString("BUSINESS_TYPE");
+		            		   BUSINESS_TYPE = (BUSINESS_TYPE == null) ? "" : BUSINESS_TYPE;
+		            		   YSZJKM = (YSZJKM == null) ? "" : YSZJKM;
+		            		   YF = (YF == null) ? "" : YF;
 		            		   
 		            			 //天九集团计划BINDID
 		        		       String  THREEBINDID=DBSql.getString("select  bindid  from  BO_EU_NDJYHZM_TJJT  where  SSYF='"+SSYF+"'  ORDER BY CREATEDATE DESC");
@@ -267,7 +270,7 @@ public class baseUtil {
 		                		    	 baseUtil.hxzxsSum(TWOBINDID,"BO_EU_NDJYHZ_JT","JEW"); 
 		                			  	 baseUtil.hxzxsSum(TWOBINDID,"BO_EU_NDJYHZ_JT","NDHD"); 
 		              			  	     baseUtil.hxzxsSum(TWOBINDID,"BO_EU_NDJYHZ_JT","NDYSHJ"); 
-		              			     	 baseUtil.hxzxsSum(THREEBINDID,"BO_EU_NDJYHZ_JT","YSTZJ"); 
+		              			     	 baseUtil.hxzxsSum(TWOBINDID,"BO_EU_NDJYHZ_JT","YSTZJ"); 
 		              			  	     DBSql.update("update BO_EU_NDJYHZ_JT SET NDYSHJ= NVL(JEW,0) +NVL(YSTZJ,0) where  bindid='"+TWOBINDID+"' ");
 		                			   }
 		                		       if(YSLX.equals("1")){
@@ -368,9 +371,9 @@ public class baseUtil {
 				    	 		for (RowMap rowMaps : dataLists) {
 				    	 			 try {
 				    	 				 //累月实际执行
-				    	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+				    	 			BigDecimal LYSJZX=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("LYSJZX")));
 				    	 			     //年度预算
-				    	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+				    	 			BigDecimal NDYSHJ=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("NDYSHJ")));
 				    	 			    //年度预算达成率
 				    	 			BigDecimal NDYSDC=new BigDecimal("0");
 				    	 			String ID=rowMaps.getString("ID");  
@@ -2093,7 +2096,15 @@ public class baseUtil {
 	  }
 	//获取需要回写的月份
 	   public static String GetMounthP(String date) {
-	        int month = Integer.parseInt(date.substring(5, 7)); // 从索引 5 开始，取 2 个字符
+	        if (date == null || date.length() < 7) {
+	        	return "";
+	        }
+	        int month = 0;
+	        try {
+	        	month = Integer.parseInt(date.substring(5, 7)); // 从索引 5 开始，取 2 个字符
+	        } catch (NumberFormatException e) {
+	        	return "";
+	        }
 	        //System.out.println(month); // 输出：03
 	      
 	        if(month==0){
@@ -2242,9 +2253,9 @@ public class baseUtil {
 	    	 		for (RowMap rowMaps : dataLists) {
 	    	 			 try {
 	    	 				 //累月实际执行
-	    	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+	    	 			BigDecimal LYSJZX=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("LYSJZX")));
 	    	 			     //年度预算
-	    	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+	    	 			BigDecimal NDYSHJ=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("NDYSHJ")));
 	    	 			    //年度预算达成率
 	    	 			BigDecimal NDYSDC=new BigDecimal("0");
 	    	 			String ID=rowMaps.getString("ID");  
@@ -5225,6 +5236,82 @@ public static void YSyy( String  bid) throws Exception   {
      }
      
      /**
+      * 空值/非法数值安全解析，返回默认值
+      */
+     public static double parseDoubleSafe(String value, double defaultValue) {
+         if (value == null || value.trim().isEmpty()) {
+             return defaultValue;
+         }
+         try {
+             return Double.parseDouble(value.trim());
+         } catch (NumberFormatException e) {
+             return defaultValue;
+         }
+     }
+
+     /**
+      * 数值字符串安全规范化，空值/非法值返回 "0"
+      */
+     public static String normalizeNumber(String value) {
+         if (value == null || value.trim().isEmpty()) {
+             return "0";
+         }
+         try {
+             return new BigDecimal(value.trim()).toPlainString();
+         } catch (NumberFormatException e) {
+             return "0";
+         }
+     }
+
+     /**
+      * 金额(元)转万元并四舍五入
+      */
+     public static int toWanYuan(String value) {
+         return (int) Math.round(parseDoubleSafe(value, 0d) / 10000.0);
+     }
+
+     /**
+      * 日历月份(1-12)转英文月份列名，非法月份返回空串
+      */
+     public static String monthColumn(int month) {
+         if (month < 1 || month > 12) {
+             return "";
+         }
+         return MONTH_MAP.get(month < 10 ? "0" + month : String.valueOf(month));
+     }
+
+     /**
+      * 根据 yyyyMM 计算所属预算年度区间，如 202603 -> 202603-202702
+      */
+     public static String getFiscalPeriod(String yearMonthStr) {
+         if (yearMonthStr == null || yearMonthStr.length() < 6) {
+             return currentFiscalPeriod();
+         }
+         try {
+             int year = Integer.parseInt(yearMonthStr.substring(0, 4));
+             int month = Integer.parseInt(yearMonthStr.substring(4, 6));
+             if (month < 3) {
+                 return (year - 1) + "03-" + year + "02";
+             }
+             return year + "03-" + (year + 1) + "02";
+         } catch (NumberFormatException e) {
+             return currentFiscalPeriod();
+         }
+     }
+
+     /**
+      * 当前预算年度区间
+      */
+     public static String currentFiscalPeriod() {
+         LocalDate currentDate = LocalDate.now();
+         int currentYear = currentDate.getYear();
+         if (currentDate.getMonthValue() < 3) {
+             return (currentYear - 1) + "03-" + currentYear + "02";
+         }
+         return currentYear + "03-" + (currentYear + 1) + "02";
+     }
+
+     /**
       * 将 yyyyMM 格式的字符串转换为 "英文月份大写 + M" 的格式
       * @param yearMonthStr 输入字符串，如 "202603"
       * @return 转换后的字符串，如 "THREEM"
@@ -5236,11 +5323,9 @@ public static void YSyy( String  bid) throws Exception   {
             
             String monthPart = yearMonthStr.substring(4, 6);
             String result = MONTH_MAP.get(monthPart);
-            
             if (result == null) {
                 throw new IllegalArgumentException("无效的月份: " + monthPart);
             }
-            
             return result;
      }
      

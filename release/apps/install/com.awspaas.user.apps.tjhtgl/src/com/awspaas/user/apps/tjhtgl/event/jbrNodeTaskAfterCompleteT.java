@@ -9,7 +9,9 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
+import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class jbrNodeTaskAfterCompleteT extends InterruptListener implements InterruptListenerInterface {
@@ -32,33 +34,35 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
+        if (boHtzb == null) {
+            throw new BPMNError("合同主表数据不存在！");
+        }
         // 审核单位PK
         String REV_COMP_PK = boHtzb.getString("REV_COMP_PK");
         // 获取bindId
         String bindId = ctx.getProcessInstance().getId();
         // 审核单位
         String REV_COMP = boHtzb.getString("REV_COMP");
-        String REV_COMP_sql1 = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "' and CUST_NM='" + REV_COMP + "'");
-        if (REV_COMP_sql1.equals("0")) {
+        int revCompCount = DBSql.getInt("select count(*) from BO_EU_TJHTGLS_QSF where bindid=? and CUST_NM=?", new Object[]{bindId, REV_COMP});
+        if (revCompCount == 0) {
             throw new BPMNError("请填写履约方！");
         } else {
-            String strHtamt = "";
             // 合同金额CON_AMT
-            if (UtilString.isEmpty(boHtzb.get("CON_AMT"))) {
-                strHtamt = "0";
-            } else {
-                strHtamt = boHtzb.getString("CON_AMT");
-            }
-
+            BigDecimal bdHtamt = tjhtglUtil.toBigDecimal(boHtzb.get("CON_AMT"));
             // 单据分类
             String CON_TYPE_NM = boHtzb.getString("CON_TYPE_NM");
+            if (CON_TYPE_NM == null) {
+                CON_TYPE_NM = "";
+            }
             // 单据分类
             String JBRBMNM = boHtzb.getString("JBRBMNM");
+            if (JBRBMNM == null) {
+                JBRBMNM = "";
+            }
             // 申请类型
             String APPLY_TYPE = boHtzb.getString("APPLY_TYPE");
             // 资金计划无合同
             String SFFHTJH = boHtzb.getString("SFFHTJH");
-            double bdHtamt = Double.parseDouble(strHtamt);
             String type = "";
             if (CON_TYPE_NM.indexOf(",") != -1) {
                 throw new BPMNError("业务类型只能选择一个，请确认业务类型！");
@@ -76,17 +80,9 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
                 }
                 // 如果不是开口合同并且合同名称不为空
                 if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && CON_TYPE_NM.indexOf("保密") == -1) {
-                    String strZfphjamt = "";
-                    // 如果支付总额为空置换为0
-                    if (UtilString.isEmpty(boHtzb.get("ZFPHJ_AMT"))) {
-                        strZfphjamt = "0";
-                    } else {
-                        strZfphjamt = boHtzb.getString("ZFPHJ_AMT");
-                    }
-
-                    double bdZfphjamt = Double.parseDouble(strZfphjamt);
+                    BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
                     // 当单据分类不等于收入合同资金计划时校验合同金额与支付金额
-                    if (bdZfphjamt > bdHtamt && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !SFFHTJH.equals("1") && !APPLY_TYPE.equals("2")) {
+                    if (bdZfphjamt.compareTo(bdHtamt) > 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !"1".equals(SFFHTJH) && !"2".equals(APPLY_TYPE)) {
                         throw new BPMNError("资金计划的支付总额不能超过合同金额，请确认并订正资金计划！");
                     }
                 }
@@ -96,44 +92,50 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
                 String NumenterpriseBo1 = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "'");
                 // 合同名称
                 String CON_NM = boHtzb.getString("CON_NM");
+                if (CON_NM == null) {
+                    CON_NM = "";
+                }
                 // 合同文本
                 String ORIG_FILE = boHtzb.getString("ORIG_FILE");
+                if (ORIG_FILE == null) {
+                    ORIG_FILE = "";
+                }
                 if (ORIG_FILE.indexOf("&") == -1 && ORIG_FILE.indexOf("?") == -1) {
-                    if (!APPLY_TYPE.equals("2")) {
+                    if (!"2".equals(APPLY_TYPE)) {
                         if (enterpriseBo1 != null && !CON_NM.isEmpty()) {
                             ORIG_FILE.isEmpty();
                         }
 
-                        if ((enterpriseBo1 == null || CON_NM.isEmpty() || ORIG_FILE.isEmpty()) && SFFHTJH.equals("0")) {
+                        if ((enterpriseBo1 == null || CON_NM.isEmpty() || ORIG_FILE.isEmpty()) && "0".equals(SFFHTJH)) {
                             throw new BPMNError("合同信息未填写！");
                         }
                     }
 
-                    if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && enterpriseBo1 != null && !APPLY_TYPE.equals("2")) {
-                        String hySql = DBSql.getString("select count(*)  from  BO_EU_TJHTGLS_QSF  where CUST_CODE = '" + REV_COMP_PK + "'");
-                        if (hySql.equals("0") && !APPLY_TYPE.equals("2")) {
+                    if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && enterpriseBo1 != null && !"2".equals(APPLY_TYPE)) {
+                        int hyCount = DBSql.getInt("select count(*) from BO_EU_TJHTGLS_QSF where bindid=? and CUST_CODE=?", new Object[]{bindId, REV_COMP_PK});
+                        if (hyCount == 0 && !"2".equals(APPLY_TYPE)) {
                             throw new BPMNError("履约方缺少业务单位！");
                         }
 
-                        if (type.equals("付款方") && !APPLY_TYPE.equals("2")) {
+                        if (type.equals("付款方") && !"2".equals(APPLY_TYPE)) {
                             String REV_COMP_sql = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "' and CUST_CODE in (select PAYEE_PK from BO_EU_TJHTGLS_ZFP where  bindid='" + bindId + "')  and   F_QXDCQ97K='收款方' ");
-                            if (!REV_COMP_sql.equals("0") || !"0".equals(boHtzb.getString("IS_KAIKOU")) || bdHtamt != (double) 0.0F) {
+                            if (!REV_COMP_sql.equals("0") || !"0".equals(boHtzb.getString("IS_KAIKOU")) || bdHtamt.compareTo(BigDecimal.ZERO) != 0) {
                                 REV_COMP_sql.equals("0");
                             }
                         }
 
                         if (!type.equals("非资金")) {
-                            APPLY_TYPE.equals("2");
+                            "2".equals(APPLY_TYPE);
                         }
                     }
 
                     if (!CON_NM.isEmpty() || !ORIG_FILE.isEmpty()) {
-                        if ((NumenterpriseBo1.equals("1") || NumenterpriseBo1.equals("0")) && SFFHTJH.equals("0")) {
+                        if ((NumenterpriseBo1.equals("1") || NumenterpriseBo1.equals("0")) && "0".equals(SFFHTJH)) {
                             throw new BPMNError("缺少履约方！");
                         }
 
                         String REV_COMP_sql = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "' and CUST_NM='" + REV_COMP + "'");
-                        if (REV_COMP_sql.equals("0") && !CON_TYPE_NM.equals("联营模板协议") && SFFHTJH.equals("0")) {
+                        if (REV_COMP_sql.equals("0") && !CON_TYPE_NM.equals("联营模板协议") && "0".equals(SFFHTJH)) {
                             throw new BPMNError("签署方漏填业务单元单位！");
                         }
                     }
@@ -209,17 +211,12 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
                         }
                     }
 
-                    String strZfphjamt = "";
-                    strZfphjamt = DBSql.getString("select  NVL(ZFPHJ_AMT , 0) from   BO_EU_TJHTGLP_SPD  where  bindid='" + bindId + "'");
-                    // 资金计划总额
-                    double bdZfphjamt = Double.parseDouble(strZfphjamt);
-                    String OCCURRED_AMTamt = "";
+                    BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(DBSql.getString("select  NVL(ZFPHJ_AMT , 0) from   BO_EU_TJHTGLP_SPD  where  bindid=?", new Object[]{bindId}));
                     // 已付累计金额
-                    OCCURRED_AMTamt = DBSql.getString("select  NVL(OCCURRED_AMT , 0) from   BO_EU_TJHTGLP_SPD  where  bindid='" + bindId + "'");
-                    double OCCURRED_AMT = Double.parseDouble(OCCURRED_AMTamt);
+                    BigDecimal occurredAmt = tjhtglUtil.toBigDecimal(DBSql.getString("select  NVL(OCCURRED_AMT , 0) from   BO_EU_TJHTGLP_SPD  where  bindid=?", new Object[]{bindId}));
                     // 可用余额=资金计划总额-已付累计金额
-                    double KYYE = bdZfphjamt - OCCURRED_AMT;
-                    DBSql.update("update BO_EU_TJHTGLP_SPD set KYYE='" + KYYE + "' where  bindid='" + bindId + "'   ");
+                    BigDecimal kyye = bdZfphjamt.subtract(occurredAmt);
+                    DBSql.update("update BO_EU_TJHTGLP_SPD set KYYE=? where  bindid=?", new Object[]{tjhtglUtil.amountToString(kyye), bindId});
                     if (!UtilString.isEmpty(boHtzb.get("CON_CATEGORY")) && !UtilString.isEmpty(boHtzb.get("REV_COMP_PK")) && !UtilString.isEmpty(boHtzb.get("REV_COMP_JC")) && !UtilString.isEmpty(boHtzb.get("REV_COMP_JCID")) && !UtilString.isEmpty(boHtzb.get("RESP_DEPT"))) {
                         return true;
                     } else {

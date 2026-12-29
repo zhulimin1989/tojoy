@@ -1,6 +1,7 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
 import java.math.BigDecimal;
+import com.awspaas.user.apps.tjapmgt.util.baseUtil;
 import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -28,6 +29,9 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
+        if (boFkbx == null) {
+            return true;
+        }
         //经办人部门全路径
         String OPERATOR_DEPARTMENT = boFkbx.getString("OPERATOR_DEPARTMENT");
         //付款单位pk
@@ -35,19 +39,19 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
 
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA where UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
 
-        if (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团")) {
+        if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团"))) {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
         } else {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
         }
 
         String sate = DBSql.getString(sqljy);
-        if (sate.equals("0")) {
+        if ("0".equals(sate)) {
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
 
 
-        BigDecimal bdHtamt = new BigDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
+        BigDecimal bdHtamt = baseUtil.safeDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
         String strHtbh = boFkbx.getString("CONTRACT_NUMBER");
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
@@ -57,7 +61,7 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
             StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.contains(strMgzf)) {
+                if (strMgzf != null && strSy.contains(strMgzf)) {
                     strMgzfMsg.append(strMgzf);
                     strMgzfMsg.append("、");
                 }
@@ -74,11 +78,11 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
             String strGzjfSql = "select EDSY_FLD3,EDSY_FLD4 from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
             RowMap rmGzjf = DBSql.getMap(strGzjfSql);
             if (rmGzjf != null) {
-                BigDecimal bdSqed = new BigDecimal(boFkbx.getString("TOTAL_PAYMENT"));
-                BigDecimal bdFfed = new BigDecimal(rmGzjf.getString("EDSY_FLD3"));
-                BigDecimal bdZyed = new BigDecimal(rmGzjf.getString("EDSY_FLD4"));
+                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT"));
+                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3"));
+                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4"));
                 BigDecimal bdKyed = bdFfed.subtract(bdZyed);
-                if (bdFfed.compareTo(bdKyed) > 0) {
+                if (bdSqed.compareTo(bdKyed) > 0) {
                     String strMsg = "工作经费申请额度为" + bdSqed + ",超出剩余可用额度" + bdKyed + ",请修改付款金额或工作经费字段后再提交！";
                     throw new BPMNError("dgApplyFormCompleteValidate02", strMsg);
                 }
@@ -93,7 +97,7 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
                 strJehjSql = "SELECT SUM(FKJEHJ) AS FKJEHJ FROM ( SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P WHERE M.BINDID = P.ID AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  AND M.HTDH = '" + strHtbh + "' GROUP BY M.HTDH UNION ALL SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ FROM BO_EU_APMGT_DGM M,WFC_PROCESS P WHERE M.BINDID = P.ID AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) AND M.PROCESSDEFID  in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')     AND M.CONTRACT_NUMBER = '" + strHtbh + "' GROUP BY M.CONTRACT_NUMBER )";
 
                 String strJehj = DBSql.getString(strJehjSql);
-                BigDecimal bdFkmx = new BigDecimal(strJehj);
+                BigDecimal bdFkmx = baseUtil.safeDecimal(strJehj);
                 if (bdHtamt.compareTo(bdFkmx) < 0) {
                     throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过合同总金额，请确认并修改后再提交！");
                 }

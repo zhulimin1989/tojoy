@@ -4,7 +4,10 @@ import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
@@ -243,32 +246,68 @@ public class ygApplyCompletedAfterTH extends ExecuteListener {
     }
 
     /**
-     * 合同支付时回写下月集团经营汇总执行数。付款、还款都按明细金额覆盖 LYSJZX。
+     * 合同支付时回写下月集团经营汇总执行数。
+     * 按二级指标汇总本次付款明细后累加到 LYSJZX；还款（付款类型 2）按负数冲减。
+     * 指标映射一次性加载，避免逐行查询。
      */
     private void writeNextMonthBudget(String processBindId, BO payment) {
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.MONTH, 1);
         String nextMonth = new SimpleDateFormat("yyyyMM").format(calendar.getTime());
-        String ssjt = payment.getString("SSJT");
+        String ssjt = payment.getString("SSJT") == null ? "" : payment.getString("SSJT");
         List<RowMap> dataList = DBSql.getMaps(
-                "SELECT DETAILED_AMOUNT, BUSINESS_TYPE FROM BO_EU_APMGT_YGPD WHERE BINDID='"
-                        + sql(processBindId) + "'");
+                "SELECT DETAILED_AMOUNT, BUSINESS_TYPE FROM BO_EU_APMGT_YGPD WHERE BINDID=?",
+                new Object[]{processBindId});
         if (dataList == null || dataList.isEmpty()) {
             return;
         }
-        for (int i = 0; i < dataList.size(); i++) {
-            RowMap rowMap = dataList.get(i);
-            String amount = rowMap.getString("DETAILED_AMOUNT");
-            String zbmc = rowMap.getString("BUSINESS_TYPE");
-            String yszjkm = DBSql.getString(
-                    "select XL_LV2_NM from BO_TJ_XJLLXM_DA where XL_LV3_NM='" + sql(zbmc) + "'");
-            if (StringUtil.isEmpty(yszjkm)) {
+        Map<String, String> level2ByLevel3 = new HashMap<String, String>();
+        List<RowMap> mappingList = DBSql.getMaps(
+                "SELECT XL_LV3_NM, XL_LV2_NM FROM BO_TJ_XJLLXM_DA");
+        if (mappingList != null) {
+            for (RowMap mapping : mappingList) {
+                if (mapping == null) {
+                    continue;
+                }
+                String level3 = nvl(mapping.getString("XL_LV3_NM"));
+                String level2 = nvl(mapping.getString("XL_LV2_NM"));
+                if (!level3.isEmpty() && !level2.isEmpty() && !level2ByLevel3.containsKey(level3)) {
+                    level2ByLevel3.put(level3, level2);
+                }
+            }
+        }
+        boolean refund = PAY_TYPE_REFUND.equals(payment.getString("PAYMENT_TYPE"));
+        Map<String, BigDecimal> amountBySubject = new LinkedHashMap<String, BigDecimal>();
+        for (RowMap rowMap : dataList) {
+            if (rowMap == null) {
                 continue;
             }
-            DBSql.update("update BO_EU_NDJYHZ_JT set LYSJZX='" + sql(amount)
-                    + "' where YSZJKM='" + sql(yszjkm)
-                    + "' and bindid in (select bindid from BO_EU_1769762790931 where SSYF='"
-                    + sql(nextMonth) + "' and SSJT='" + sql(ssjt) + "' and isend='1')");
+            String zbmc = nvl(rowMap.getString("BUSINESS_TYPE"));
+            if (zbmc.isEmpty()) {
+                continue;
+            }
+            String yszjkm = nvl(level2ByLevel3.get(zbmc));
+            if (yszjkm.isEmpty()) {
+                continue;
+            }
+            BigDecimal amount = toDecimal(rowMap.getString("DETAILED_AMOUNT"));
+            if (amount.compareTo(BigDecimal.ZERO) == 0) {
+                continue;
+            }
+            if (refund) {
+                amount = amount.negate();
+            }
+            BigDecimal total = amountBySubject.get(yszjkm);
+            amountBySubject.put(yszjkm, total == null ? amount : total.add(amount));
+        }
+        for (Map.Entry<String, BigDecimal> entry : amountBySubject.entrySet()) {
+            if (entry.getValue().compareTo(BigDecimal.ZERO) == 0) {
+                continue;
+            }
+            DBSql.update(
+                    "update BO_EU_NDJYHZ_JT set LYSJZX=NVL(LYSJZX,0)+? where YSZJKM=?"
+                            + " and bindid in (select bindid from BO_EU_1769762790931 where SSYF=? and SSJT=? and isend='1')",
+                    new Object[]{entry.getValue().toPlainString(), entry.getKey(), nextMonth, ssjt});
         }
     }
 

@@ -20,9 +20,13 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import net.sf.json.JSONObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Controller
 public class ContractbusinessController {
+
+    private static final Logger log = LoggerFactory.getLogger(ContractbusinessController.class);
 
     public ContractbusinessController() {
     }
@@ -99,46 +103,54 @@ public class ContractbusinessController {
             //条形码补偿事件
             //获取需要补偿的合同
             String sql = "SELECT * from BO_EU_HTEWMBC where STATE='0'";
-            System.out.println("获取需要补偿的合同:" + sql);
+            log.info("获取需要补偿的合同:{}", sql);
             List<RowMap> dataList = DBSql.getMaps(sql, new Object[0]);
             if (dataList != null && dataList.size() > 0) {
                 for(RowMap rowMap : dataList) {
                     String SPDH = rowMap.getString("OLDBINDID");
                     String BINDID = rowMap.getString("BINDID");
-                    BO boHt = (BO)((BOQueryAPI)((BOQueryAPI)((BOQueryAPI)SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
-                    String strApplyType = boHt.getString("APPLY_TYPE");
-                    String strDjbh = "";
-                    if ("0".equals(strApplyType)) {
-                        strDjbh = boHt.getString("MA_CON_NO");
-                    } else {
-                        strDjbh = boHt.getString("CON_NO");
-                    }
-
-                    if (strDjbh.isEmpty()) {
-                        strDjbh = boHt.getString("MA_CON_NO");
-                    }
-
-                    String strFileId = boHt.getString("ORIG_FILE");
-                    String strId = boHt.getString("ID");
-                    String strWfcSql = "select ID from WFC_FORMFILES WHERE BOID='" + strId + "' and BOFIELDNAME='ORIG_FILE'";
-                    String strWfcFileId = DBSql.getString(strWfcSql);
-                    if (strWfcFileId.length() > 3) {
-                        String strFilePath = "D:/software/AWS/doccenter/com.awspaas.user.apps.tjhtgl/!form-ui-file-//" + strWfcFileId.substring(strWfcFileId.length() - 3) + "/" + strWfcFileId + "/ILE/ORIG_FILE/" + strFileId;
-                        String strClPath = strFilePath.replaceAll("/", "\\\\");
-                        System.out.println("strFilePathSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS:" + strFilePath);
-                        // 自定义电子合同添加防伪条码线程
-                        htSecurityLabelThreads runnable = new htSecurityLabelThreads(strClPath, strDjbh);
-                        Thread thread = new Thread(runnable, "电子合同添加防伪条码子线程");
-                        thread.start();
-                        // 睡9秒
-                        try {
-                            Thread.sleep(5000L);
-                        } catch (InterruptedException e) {
-                            e.printStackTrace();
+                    try {
+                        if (UtilString.isEmpty(SPDH)) {
+                            log.warn("htordBuChang: OLDBINDID 为空，跳过 BINDID={}", BINDID);
+                            continue;
                         }
-                        // 停止线程
-                        runnable.stopThread(true);
-                        DBSql.update(" update BO_EU_HTEWMBC set STATE='1' where bindid='" + BINDID + "'");
+                        BO boHt = (BO)((BOQueryAPI)((BOQueryAPI)((BOQueryAPI)SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
+                        if (boHt == null) {
+                            log.warn("htordBuChang: 未找到合同 SPDH={} BINDID={}", SPDH, BINDID);
+                            continue;
+                        }
+                        String strApplyType = boHt.getString("APPLY_TYPE");
+                        String strDjbh = "";
+                        if ("0".equals(strApplyType)) {
+                            strDjbh = boHt.getString("MA_CON_NO");
+                        } else {
+                            strDjbh = boHt.getString("CON_NO");
+                        }
+
+                        if (UtilString.isEmpty(strDjbh)) {
+                            strDjbh = boHt.getString("MA_CON_NO");
+                        }
+
+                        String strId = boHt.getString("ID");
+                        if (UtilString.isEmpty(strId) || UtilString.isEmpty(strDjbh)) {
+                            log.warn("htordBuChang: 合同ID或单号为空 SPDH={} BINDID={}", SPDH, BINDID);
+                            continue;
+                        }
+                        String strWfcSql = "select ID from WFC_FORMFILES WHERE BOID=? and BOFIELDNAME='ORIG_FILE'";
+                        String strWfcFileId = DBSql.getString(strWfcSql, new Object[]{strId});
+                        if (strWfcFileId != null && strWfcFileId.length() > 3) {
+                            String strFilePath = "D:/software/AWS/doccenter/com.awspaas.user.apps.tjhtgl/!form-ui-file-//" + strWfcFileId.substring(strWfcFileId.length() - 3) + "/" + strWfcFileId + "/ILE/ORIG_FILE/" + strId;
+                            String strClPath = strFilePath.replaceAll("/", "\\\\");
+                            // 自定义电子合同添加防伪条码：单次执行并等待完成，仅成功后标记补偿状态
+                            boolean ok = htSecurityLabelThreads.applyWithTimeout(strClPath, strDjbh, 15000L);
+                            if (ok) {
+                                DBSql.update(" update BO_EU_HTEWMBC set STATE='1' where bindid=?", new Object[]{BINDID});
+                            } else {
+                                log.error("htordBuChang: 添加防伪条码失败，保留待补偿状态 BINDID={} SPDH={}", BINDID, SPDH);
+                            }
+                        }
+                    } catch (Exception rowEx) {
+                        log.error("htordBuChang: 处理补偿记录失败 BINDID={} SPDH={}", BINDID, SPDH, rowEx);
                     }
                 }
             }
@@ -202,7 +214,7 @@ public class ContractbusinessController {
                     boCreateTjht.set("REV_COMP_JC", rmHsbm.getString("HSDW_SHORT_NM"));
                     boCreateTjht.set("REV_COMP_JCID", rmHsbm.getString("HSDW_SHORT_CD"));
                     boCreateTjht.set("MA_CON_NO", boTjhtgl.getString("MA_CON_NO"));
-                    if (UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
+                    if (!UtilString.isEmpty(boTjhtgl.get("WORKPLACE"))) {
                         boCreateTjht.set("WORKPLACE", boTjhtgl.getString("WORKPLACE"));
                         boCreateTjht.set("LEASE_ADD", boTjhtgl.getString("LEASE_ADD"));
                         boCreateTjht.set("LEASE_AREA", boTjhtgl.getString("LEASE_AREA"));
@@ -216,7 +228,7 @@ public class ContractbusinessController {
                         boCreateTjht.set("LEASE_DEPOSIT", boTjhtgl.getString("LEASE_DEPOSIT"));
                     }
 
-                    if (UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
+                    if (!UtilString.isEmpty(boTjhtgl.get("CON_NM"))) {
                         boCreateTjht.set("CON_NM", boTjhtgl.getString("CON_NM"));
                         boCreateTjht.set("HTQSFH", 0);
                         boCreateTjht.set("CON_AMT", boTjhtgl.getString("CON_AMT"));
@@ -229,10 +241,10 @@ public class ContractbusinessController {
                         boCreateTjht.set("COPIES", boTjhtgl.getString("COPIES"));
                         boCreateTjht.set("OCCURRED_AMT", boTjhtgl.getString("OCCURRED_AMT"));
                         boCreateTjht.set("INVOICE_AMT", boTjhtgl.getString("INVOICE_AMT"));
-                        BigDecimal bdOccAmt = new BigDecimal(boTjhtgl.getString("OCCURRED_AMT"));
-                        BigDecimal bdInvoAmt = new BigDecimal(boTjhtgl.getString("INVOICE_AMT"));
+                        BigDecimal bdOccAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("OCCURRED_AMT"));
+                        BigDecimal bdInvoAmt = tjhtglUtil.toBigDecimal(boTjhtgl.get("INVOICE_AMT"));
                         BigDecimal bdUninAmt = bdOccAmt.subtract(bdInvoAmt);
-                        boCreateTjht.set("UNINVOICED_AMT", bdUninAmt);
+                        boCreateTjht.set("UNINVOICED_AMT", tjhtglUtil.amountToString(bdUninAmt));
                     }
 
                     boCreateTjht.set("APPLY_TYPE", "3");
@@ -274,10 +286,10 @@ public class ContractbusinessController {
 
                     // 执行跟踪(变更记录)
                     List<BO> lsBgr = SDK.getBOAPI().query("BO_TJ_HTSQPC").bindId(strChangePk).list();
-                    if (lsBgr.size() > 0) {
+                    if (!lsBgr.isEmpty()) {
                         List<BO> lsBgrData = new ArrayList();
 
-                        for(BO boBgrData : lsBgrData) {
+                        for(BO boBgrData : lsBgr) {
                             BO boBgr = new BO();
                             boBgr.set("CHANGE_DATE", boBgrData.getCreateDate());
                             boBgr.set("OPERATOR", boBgrData.getCreateUser());

@@ -96,9 +96,9 @@ public class YSZXTAfterCompleteTH extends ExecuteListener implements ExecuteList
   	 		for (RowMap rowMaps : dataLists) {
   	 			 try {
   	 				 //累月实际执行
-  	 			BigDecimal LYSJZX=new BigDecimal(rowMaps.getString("LYSJZX"));
+  	 			BigDecimal LYSJZX=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("LYSJZX")));
   	 			     //年度预算
-  	 			BigDecimal NDYSHJ=new BigDecimal(rowMaps.getString("NDYSHJ"));
+  	 			BigDecimal NDYSHJ=new BigDecimal(baseUtil.normalizeNumber(rowMaps.getString("NDYSHJ")));
   	 			    //年度预算达成率
   	 			BigDecimal NDYSDC=new BigDecimal("0");
   	 			String ID=rowMaps.getString("ID");  
@@ -136,7 +136,6 @@ public class YSZXTAfterCompleteTH extends ExecuteListener implements ExecuteList
  	   
  	   bind=DBSql.getString("select  bid   from  BO_EU_NDJYHZM_TJJT  where bindid ='"+THREEBINDID+"' ");
  	   //更新天九数据
- 	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
  	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.LYSJZX=(select NVL(sum(LYSJZX), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
 // 	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt."+yf+" =(select NVL(sum("+yf+" ), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");
  	   DBSql.update("update BO_EU_NDJYHZS_TJJT  tgt   set tgt.THREEM=(select NVL(sum(THREEM), 0) from BO_EU_NDJYHZ_JT ys  where  tgt.ZBMC=ys.ZBMC  and  ys.bindid in "+bind+" )  where tgt.bindid='"+THREEBINDID+"' ");

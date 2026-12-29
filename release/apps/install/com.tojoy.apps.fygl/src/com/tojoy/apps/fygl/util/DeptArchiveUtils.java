@@ -23,7 +23,12 @@ public final class DeptArchiveUtils {
 
 	/** 核算部门在指定法人单位所属集团下是否存在有效 BPM 部门 */
 	public static boolean existsActiveDept(SqlQuery query, String pkOrg, String deptName) {
-		return BPMDeptUtils.findDeptByFkdwPk(query, pkOrg, deptName) != null;
+		return findActiveDept(query, pkOrg, deptName).isFound();
+	}
+
+	/** 核算部门在指定法人单位所属集团下查找结果，失败时包含给用户的提示 */
+	public static BPMDeptUtils.DeptLookupResult findActiveDept(SqlQuery query, String pkOrg, String deptName) {
+		return BPMDeptUtils.findDeptResultByFkdwPk(query, pkOrg, deptName);
 	}
 
 	/** 使用平台 DBSql 查询核算部门是否存在 */

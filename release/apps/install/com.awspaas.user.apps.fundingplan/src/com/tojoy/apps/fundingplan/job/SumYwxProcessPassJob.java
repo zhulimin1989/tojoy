@@ -12,6 +12,7 @@ import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
+import com.tojoy.apps.fundingplan.util.JobMarkUtil;
 import com.tojoy.apps.fundingplan.util.baseUtil;
 
 public class SumYwxProcessPassJob implements IJob {
@@ -28,30 +29,37 @@ public class SumYwxProcessPassJob implements IJob {
 	    if  (dataList != null && dataList.size() > 0) {
 			 for (RowMap rowMap : dataList) {
 				 String processInstId=rowMap.getString("BINDID");
+				 if (JobMarkUtil.isProcessed("SumYwxProcessPassJob", processInstId, SSYF)) {
+					 continue;
+				 }
 		//遍历付款
 	    BO  boFkbhxM = SDK.getBOAPI().getByProcess("BO_TJ_YC_FKBX_M", processInstId);
 	    //业务线
 	    String REIMBURSEMENT_TYPE=boFkbhxM.getString("FKTYPE");
 	    String zf="+";
-	    if(REIMBURSEMENT_TYPE.equals("1")){
+	    if("1".equals(REIMBURSEMENT_TYPE)){
 	    	zf="+";
 	    }else{
 	    	zf="-";
 	    }
 	    String  BINDID =processInstId;
 	    String  bindid=DBSql.getString("select  bindid from  BO_EU_YWXTB_M where TBZX='人力资源中心' and SSYF='"+SSYF+"' and isend='1' ");
-		String sql="SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID ='"+BINDID+"' and XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)   or   XJLMXXM = '内部结算款' ";
+	    if (bindid == null || bindid.isEmpty()) {
+	        continue;
+	    }
+		String sql="SELECT * from  BO_TJ_YC_FK_S   WHERE BINDID ='"+BINDID+"' and ( XJLMXXM in (select ZBMC  from   BO_EU_TBMBMX)   or   XJLMXXM = '内部结算款' ) ";
 	    List<RowMap> dataList1 = DBSql.getMaps(sql);
 	    String  YF=baseUtil.mounthP();
 	    if  (dataList1 != null && dataList1.size() > 0) {
 			 for (RowMap rowMap1 : dataList1) {
 				 //明细金额
-				 String DETAILED_AMOUNT=rowMap1.getString("FKMXJE");
+				 String DETAILED_AMOUNT=baseUtil.normalizeNumber(rowMap1.getString("FKMXJE"));
 				 //指标名称
 				 String zbmc=rowMap1.getString("XJLMXXM");
 				 DBSql.update("update   BO_EU_YWXTB_Z  set  "+YF+"="+YF+zf+DETAILED_AMOUNT+"  where ZBMC='"+zbmc+"' and bindid='"+bindid+"'  and  BM like '2.2%'");
 			 }
 		}
+	     JobMarkUtil.markProcessed("SumYwxProcessPassJob", processInstId, SSYF);
 	     try {
 			baseUtil.saveAfterZXHX(bindid,"BO_EU_YWXTB_Z");
 		} catch (Exception e) {
