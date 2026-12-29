@@ -231,11 +231,10 @@ public class MaintainAdministrativeStructureJob implements IJob {
                 String id=post_id;
                 continue;
             }
-
         }
     }
 
-
+    
     /**
      * 通过时间戳方式增量获取兼职接口数据
      *

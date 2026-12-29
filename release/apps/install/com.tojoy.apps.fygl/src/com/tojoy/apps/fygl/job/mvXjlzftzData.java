@@ -14,7 +14,8 @@ import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.sdk.local.api.LogAPI;
+import com.tojoy.apps.fygl.plzd.LedgerIdUtils;
+import com.tojoy.apps.fygl.plzd.RetryUtils;
 import com.tojoy.apps.fygl.plzd.SdkPlzdGateway;
 import com.tojoy.apps.fygl.util.AmountUtils;
 import com.tojoy.apps.fygl.util.DeptArchiveUtils;
@@ -23,11 +24,9 @@ import com.tojoy.apps.fygl.util.ValueUtils;
 
 public class mvXjlzftzData implements IJob {
 
-	private static final String LOCK_KEY = "fygl:mvXjlzftzData";
-	private static final long LOCK_TIMEOUT_SECONDS = 30L;
 	private static final BigDecimal NEG_ONE = new BigDecimal("-1");
 	private static final String MV_SQL = "SELECT * FROM ("
-			+ "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM,"
+			+ "SELECT DISTINCT 'YC' AS SRC_TYPE,MX.ID AS SRC_MX_ID,MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM,"
 			+ "M.HTDH,M.SKDW,M.SKYG,M.DJBH,M.JSFS,M.FKSY,M.FKDW,M.HSBM,M.HSBM_PK,"
 			+ "M.FKJEHJ,M.FKTYPE,M.FKDW_PK,M.ZFRQ,MX.FKYT,MX.FKMXJE,MX.XJLMXXM,"
 			+ "MX.XJLMXXM_PK,MX.XMMC,MX.XMMC_PK,M.YWX "
@@ -39,7 +38,7 @@ public class mvXjlzftzData implements IJob {
 			+ "'obj_38af3ac728c4486a984d1f07b21f7be9','obj_6078c19f550143a19e936e40ca95f464')) "
 			+ "AND (M.JSFS IS NULL OR M.JSFS <> '冲销') AND M.DJBH IS NOT NULL "
 			+ "UNION ALL "
-			+ "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
+			+ "SELECT DISTINCT 'DG' AS SRC_TYPE,MX.ID AS SRC_MX_ID,MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
 			+ "M.OPERATOR_DEPARTMENT AS JBRBM,M.CONTRACT_NUMBER AS HTDH,M.PAYEE AS SKDW,"
 			+ "NULL AS SKYG,M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS,"
 			+ "M.ABSTRACT AS FKSY,M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK,"
@@ -52,7 +51,7 @@ public class mvXjlzftzData implements IJob {
 			+ "AND (M.SETTLEMENT_METHOD IS NULL OR M.SETTLEMENT_METHOD <> '冲销') "
 			+ "AND M.DOCUMENT_NUMBER IS NOT NULL "
 			+ "UNION ALL "
-			+ "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
+			+ "SELECT DISTINCT 'YG' AS SRC_TYPE,MX.ID AS SRC_MX_ID,MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
 			+ "M.OPERATOR_DEPARTMENT AS JBRBM,NULL AS HTDH,NULL AS SKDW,M.PAYEE AS SKYG,"
 			+ "M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS,M.ABSTRACT AS FKSY,"
 			+ "M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK,M.TOTAL_PAYMENT AS FKJEHJ,"
@@ -79,14 +78,9 @@ public class mvXjlzftzData implements IJob {
 
 	@Override
 	public void execute(JobExecutionContext arg0) throws JobExecutionException {
-		SdkPlzdGateway gw = new SdkPlzdGateway();
-		if (!gw.tryLock(LOCK_KEY, LOCK_TIMEOUT_SECONDS)) {
-			LogAPI.getLogger(this.getClass()).warn("现金流支付台账同步任务正在其它节点执行，跳过本次执行");
-			return;
-		}
+		final SdkPlzdGateway gw = new SdkPlzdGateway();
 		Map<String, List<BO>> groups = new LinkedHashMap<String, List<BO>>();
 		Map<String, String> groupBindIds = new HashMap<String, String>();
-		Map<String, String> groupDjbhs = new HashMap<String, String>();
 		try {
 			List<RowMap> lsrmMv = DBSql.getMaps(MV_SQL, new Object[] {});
 			if (lsrmMv == null || lsrmMv.isEmpty()) {
@@ -135,6 +129,8 @@ public class mvXjlzftzData implements IJob {
 					continue;
 				}
 				BO boXjl = new BO();
+				boXjl.set("ID", LedgerIdUtils.rowId(rmMv.getString("SRC_TYPE"), rmMv.getString("SRC_MX_ID")));
+				boXjl.set("PROCESSDEFID", rmMv.getString("PROCESSDEFID"));
 				// 经办人账号
 				String strJbrId = rmMv.getString("JBR");
 				boXjl.set("JBR_ID", strJbrId);
@@ -163,7 +159,7 @@ public class mvXjlzftzData implements IJob {
 					boXjl.set("SKYG", rmMv.getString("SKYG"));
 				}
 				// 单据日期
-				boXjl.set("DJRQ", rmMv.getString("CREATEDATE"));
+				boXjl.set("DJRQ", rmMv.get("CREATEDATE"));
 				// 单据编号
 				boXjl.set("DJBH", strDjbh);
 				// 结算方式
@@ -198,7 +194,7 @@ public class mvXjlzftzData implements IJob {
 				// 付款金额合计
 				boXjl.set("FKJEHJ", bdFkjehj);
 				// 付款日期
-				boXjl.set("FKRQ", rmMv.getString("ZFRQ"));
+				boXjl.set("FKRQ", rmMv.get("ZFRQ"));
 
 				// 用途
 				boXjl.set("FKYT", rmMv.getString("FKYT"));
@@ -246,7 +242,6 @@ public class mvXjlzftzData implements IJob {
 					grp = new ArrayList<BO>();
 					groups.put(strGroupKey, grp);
 					groupBindIds.put(strGroupKey, strBindId);
-					groupDjbhs.put(strGroupKey, strDjbh);
 				}
 				grp.add(boXjl);
 			}
@@ -254,31 +249,21 @@ public class mvXjlzftzData implements IJob {
 			if (groups.isEmpty()) {
 				return;
 			}
-			List<List<BO>> groupData = new ArrayList<List<BO>>(groups.size());
-			List<String> bindIds = new ArrayList<String>(groups.size());
-			List<String> djBhs = new ArrayList<String>(groups.size());
+			final List<List<BO>> groupData = new ArrayList<List<BO>>(groups.size());
+			final List<String> bindIds = new ArrayList<String>(groups.size());
 			for (Map.Entry<String, List<BO>> entry : groups.entrySet()) {
 				groupData.add(entry.getValue());
 				bindIds.add(groupBindIds.get(entry.getKey()));
-				djBhs.add(groupDjbhs.get(entry.getKey()));
 			}
-			try {
-				// 同一事务内写入全部台账明细，失败整体回滚
-				gw.createStandaloneGroups("BO_TJ_XJL_ZFTZ", groupData, bindIds, "admin");
-			} catch (RuntimeException ex) {
-				for (int i = 0; i < bindIds.size(); i++) {
-					try {
-						DBSql.update("DELETE from BO_TJ_XJL_ZFTZ where DJBH=? and BINDID=?",
-								new Object[] { djBhs.get(i), bindIds.get(i) });
-					} catch (Exception ignore) {
-					}
+			// 确定性行ID + 单据级DJBH幂等，JDBC分批写入；临时错误由进程内短重试兜底
+			RetryUtils.run("现金流支付台账同步", new Runnable() {
+				@Override
+				public void run() {
+					gw.insertLedgerGroups(groupData, bindIds, "admin");
 				}
-				throw ex;
-			}
+			});
 		} catch (RuntimeException ex) {
 			throw new JobExecutionException("生成现金流支付台账失败: " + ex.getMessage(), ex);
-		} finally {
-			gw.unlock(LOCK_KEY);
 		}
 	}
 

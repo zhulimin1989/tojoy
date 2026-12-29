@@ -1780,8 +1780,7 @@ public class SyncContractToBpmApi {
         /**
          * 构造单个附件字段上传结果。
          */
-        FieldUploadResult(String names, int declaredCount, int successCount, int failCount,
-                          int uploadedCount) {
+        FieldUploadResult(String names, int declaredCount, int successCount, int failCount, int uploadedCount) {
             this.names = names;
             this.declaredCount = declaredCount;
             this.successCount = successCount;

@@ -1,13 +1,14 @@
 package com.tojoy.apps.fygl.util;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -51,8 +52,15 @@ public final class BPMDeptUtils {
 	/** 组织架构查询结果短时缓存（60秒），避免批量导入每行重复全量遍历组织树 */
 	private static final long DEPT_CACHE_TTL_MS = 60000L;
 	private static final int DEPT_CACHE_MAX_SIZE = 2000;
-	/** 全局有界缓存（按最近访问排序，超过上限或过期时淘汰），避免每个ORGAPI实例下的子Map无限增长 */
-	private static final Map<DeptCacheKey, DeptCacheEntry> DEPT_CACHE = new LinkedHashMap<DeptCacheKey, DeptCacheEntry>(64, 0.75f, true);
+	/** 超过上限清理后回落到该大小，避免持续超限时每次写入都触发清理 */
+	private static final int DEPT_CACHE_TRIM_SIZE = 1800;
+	/**
+	 * 全局缓存：key 只取集团名、匹配方式、部门名称，不包含 ORGAPI 实例
+	 * （SDK.getORGAPI() 每次返回新实例，带实例身份会导致缓存永不命中）。
+	 * 并发安全依赖 ConcurrentHashMap：读与 TTL 懒过期无锁；仅当写入后条目数超过上限时，
+	 * 由写入线程清理过期项并按 expireAt 淘汰最旧条目。
+	 */
+	private static final ConcurrentHashMap<String, DeptCacheEntry> DEPT_CACHE = new ConcurrentHashMap<String, DeptCacheEntry>();
 
 	private BPMDeptUtils() {
 	}
@@ -164,8 +172,7 @@ public final class BPMDeptUtils {
 		return findDeptResultByFkdwPk(query, orgAPI(query), fkdwPk, deptName, false);
 	}
 
-	private static DeptLookupResult findDeptResultByFrdw(SqlQuery query, ORGAPI orgAPI, String frdw,
-			String deptExpression, boolean like) {
+	private static DeptLookupResult findDeptResultByFrdw(SqlQuery query, ORGAPI orgAPI, String frdw, String deptExpression, boolean like) {
 		if (orgAPI == null) {
 			return DeptLookupResult.fail("组织架构服务不可用，无法匹配核算部门[" + deptExpression.trim() + "]！");
 		}
@@ -209,88 +216,80 @@ public final class BPMDeptUtils {
 		}
 		String cacheKey = (jtnm == null ? "" : jtnm.trim()) + "\u0001" + (like ? "1" : "0") + "\u0001" + deptExpression;
 		long now = System.currentTimeMillis();
-		DeptCacheEntry cached = getCachedDept(orgAPI, cacheKey, now);
+		DeptCacheEntry cached = getCachedDept(cacheKey, now);
 		if (cached != null) {
 			return cached.result;
 		}
 		DeptLookupResult resolved = resolveBpmDeptUncached(orgAPI, jtnm, deptExpression, like);
-		putCachedDept(orgAPI, cacheKey, resolved, now);
+		putCachedDept(cacheKey, resolved, now);
 		return resolved;
 	}
 
-	private static DeptCacheEntry getCachedDept(ORGAPI orgAPI, String key, long now) {
-		synchronized (DEPT_CACHE) {
-			DeptCacheKey cacheKey = new DeptCacheKey(orgAPI, key);
-			DeptCacheEntry entry = DEPT_CACHE.get(cacheKey);
-			if (entry == null) {
-				return null;
-			}
-			if (entry.expireAt < now) {
-				DEPT_CACHE.remove(cacheKey);
-				return null;
-			}
-			return entry;
+	private static DeptCacheEntry getCachedDept(String key, long now) {
+		DeptCacheEntry entry = DEPT_CACHE.get(key);
+		if (entry == null) {
+			return null;
+		}
+		if (entry.expireAt < now) {
+			// 两参 remove：只删除读到的那条，避免误删并发写入的新条目
+			DEPT_CACHE.remove(key, entry);
+			return null;
+		}
+		return entry;
+	}
+
+	private static void putCachedDept(String key, DeptLookupResult result, long now) {
+		if (result == null) {
+			return;
+		}
+		DEPT_CACHE.put(key, new DeptCacheEntry(result, now + DEPT_CACHE_TTL_MS));
+		if (DEPT_CACHE.size() > DEPT_CACHE_MAX_SIZE) {
+			cleanupCache(now);
 		}
 	}
 
-	private static void putCachedDept(ORGAPI orgAPI, String key, DeptLookupResult result, long now) {
-		synchronized (DEPT_CACHE) {
-			// 先清理已过期条目
-			Iterator<Map.Entry<DeptCacheKey, DeptCacheEntry>> it = DEPT_CACHE.entrySet().iterator();
-			while (it.hasNext()) {
-				Map.Entry<DeptCacheKey, DeptCacheEntry> e = it.next();
-				if (e.getValue() == null || e.getValue().expireAt < now) {
-					it.remove();
-				}
+	/**
+	 * 清理过期条目；清理后仍超过上限时，按 expireAt 淘汰最旧条目
+	 * （TTL 固定，expireAt 顺序即写入顺序）。多个线程并发清理是安全的：
+	 * ConcurrentHashMap 的迭代器是弱一致性的，删除用两参 remove，只删读到的那个值。
+	 */
+	private static void cleanupCache(long now) {
+		for (Map.Entry<String, DeptCacheEntry> entry : DEPT_CACHE.entrySet()) {
+			DeptCacheEntry value = entry.getValue();
+			if (value != null && value.expireAt < now) {
+				DEPT_CACHE.remove(entry.getKey(), value);
 			}
-			DeptCacheKey cacheKey = new DeptCacheKey(orgAPI, key);
-			if (!DEPT_CACHE.containsKey(cacheKey)) {
-				while (DEPT_CACHE.size() >= DEPT_CACHE_MAX_SIZE) {
-					Iterator<DeptCacheKey> oldest = DEPT_CACHE.keySet().iterator();
-					if (!oldest.hasNext()) {
-						break;
-					}
-					oldest.next();
-					oldest.remove();
-				}
-			}
-			DeptCacheEntry entry = new DeptCacheEntry();
-			entry.result = result;
-			entry.expireAt = now + DEPT_CACHE_TTL_MS;
-			DEPT_CACHE.put(cacheKey, entry);
 		}
-	}
-
-	private static final class DeptCacheKey {
-		final ORGAPI orgAPI;
-		final String key;
-
-		DeptCacheKey(ORGAPI orgAPI, String key) {
-			this.orgAPI = orgAPI;
-			this.key = key;
+		if (DEPT_CACHE.size() <= DEPT_CACHE_MAX_SIZE) {
+			return;
 		}
-
-		@Override
-		public int hashCode() {
-			return System.identityHashCode(orgAPI) * 31 + (key == null ? 0 : key.hashCode());
+		List<Map.Entry<String, DeptCacheEntry>> snapshot = new ArrayList<Map.Entry<String, DeptCacheEntry>>();
+		for (Map.Entry<String, DeptCacheEntry> entry : DEPT_CACHE.entrySet()) {
+			if (entry.getValue() != null) {
+				snapshot.add(entry);
+			}
 		}
-
-		@Override
-		public boolean equals(Object obj) {
-			if (this == obj) {
-				return true;
+		Collections.sort(snapshot, new Comparator<Map.Entry<String, DeptCacheEntry>>() {
+			@Override
+			public int compare(Map.Entry<String, DeptCacheEntry> a, Map.Entry<String, DeptCacheEntry> b) {
+				return Long.compare(a.getValue().expireAt, b.getValue().expireAt);
 			}
-			if (!(obj instanceof DeptCacheKey)) {
-				return false;
-			}
-			DeptCacheKey other = (DeptCacheKey) obj;
-			return orgAPI == other.orgAPI && (key == null ? other.key == null : key.equals(other.key));
+		});
+		int removeCount = snapshot.size() - DEPT_CACHE_TRIM_SIZE;
+		for (int i = 0; i < removeCount; i++) {
+			Map.Entry<String, DeptCacheEntry> entry = snapshot.get(i);
+			DEPT_CACHE.remove(entry.getKey(), entry.getValue());
 		}
 	}
 
 	private static final class DeptCacheEntry {
-		DeptLookupResult result;
-		long expireAt;
+		final DeptLookupResult result;
+		final long expireAt;
+
+		DeptCacheEntry(DeptLookupResult result, long expireAt) {
+			this.result = result;
+			this.expireAt = expireAt;
+		}
 	}
 
 	private static DeptLookupResult resolveBpmDeptUncached(ORGAPI orgAPI, String jtnm, String deptExpression,

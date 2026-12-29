@@ -1,6 +1,7 @@
 package com.tojoy.apps.fygl.event;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -9,7 +10,10 @@ import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
-import com.actionsoft.sdk.local.SDK;
+import com.actionsoft.sdk.local.api.LogAPI;
+import com.tojoy.apps.fygl.plzd.LedgerIdUtils;
+import com.tojoy.apps.fygl.plzd.RetryUtils;
+import com.tojoy.apps.fygl.plzd.SdkPlzdGateway;
 import com.tojoy.apps.fygl.util.DeptArchiveUtils;
 import com.tojoy.apps.fygl.util.OrgUserUtils;
 
@@ -66,7 +70,7 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 			boXjl.set("FKLX", "还款");
 		}
 		// 付款日期
-		boXjl.set("FKRQ", boFkbxM.getString("ZFRQ"));
+		boXjl.set("FKRQ", boFkbxM.get("ZFRQ"));
 		return boXjl;
 	}
 
@@ -81,12 +85,15 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 				List<BO> lsbXjl = new ArrayList<BO>();
 				String strJtSql = "select JTNM from BO_TJ_TJFRDW_DA where UNIFIED_CD=?";
 				String strJt = DBSql.getString(strJtSql, new Object[]{boFkbxM.getString("FKDW_PK")});
+				String processDefId = ctx.getProcessInstance().getProcessDefId();
 
 				List<BO> lsboFk = ctx.getBOQuery("BO_TJ_YC_FK_S").list();
 				if (lsboFk != null && !lsboFk.isEmpty()) {
 					for (BO boFk : lsboFk) {
 						// 每条付款明细生成独立台账BO，不能在循环中复用同一对象
 						BO boXjl = newXjlHeader(boFkbxM, strJt);
+						boXjl.set("ID", LedgerIdUtils.rowId(LedgerIdUtils.SOURCE_YC, boFk.getId()));
+						boXjl.set("PROCESSDEFID", processDefId);
 						// 用途
 						boXjl.set("FKYT", boFk.getString("FKYT"));
 						// 明细金额
@@ -127,7 +134,20 @@ public class fkywFkBxYgProcessAfterCompleted extends ExecuteListener {
 					}
 				}
 				if (!lsbXjl.isEmpty()) {
-					SDK.getBOAPI().create("BO_TJ_XJL_ZFTZ", lsbXjl, boFkbxM.getBindId(), "admin");
+					try {
+						final List<List<BO>> groups = new ArrayList<List<BO>>();
+						groups.add(lsbXjl);
+						final String bindId = boFkbxM.getBindId();
+						// 确定性行ID + 单据级DJBH幂等，短重试后仍失败则跳过，由后台任务/手动同步补录
+						RetryUtils.run("流程结束写入现金流台账", 2, new Runnable() {
+							@Override
+							public void run() {
+								new SdkPlzdGateway().insertLedgerGroups(groups, Collections.singletonList(bindId), "admin");
+							}
+						});
+					} catch (RuntimeException ex) {
+						LogAPI.getLogger(this.getClass()).error("事件写入现金流支付台账失败，跳过本次，由后台任务补录: " + ex.getMessage(), ex);
+					}
 				}
 			}
 		}

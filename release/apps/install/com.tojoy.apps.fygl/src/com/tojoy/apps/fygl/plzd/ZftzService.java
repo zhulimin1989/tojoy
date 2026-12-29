@@ -24,7 +24,7 @@ public class ZftzService {
 			+ "SUM(CASE WHEN FKRQ >= ? AND FKRQ < ? THEN MXJE END) AS JSJE "
 			+ "FROM BO_TJ_XJL_ZFTZ GROUP BY YWLX_LV3,FKJT";
 
-	private static final String ZFTZ_SQL = "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM,"
+	private static final String ZFTZ_SQL = "SELECT DISTINCT 'YC' AS SRC_TYPE,MX.ID AS SRC_MX_ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.JBR,M.JBRBM,"
 			+ "M.HTDH,M.SKDW,M.SKYG,M.DJBH,M.JSFS,M.FKSY,M.FKDW,M.HSBM,M.HSBM_PK,"
 			+ "M.FKJEHJ,M.FKTYPE,M.FKDW_PK,M.ZFRQ,MX.FKYT,MX.FKMXJE,MX.XJLMXXM,"
 			+ "MX.XJLMXXM_PK,MX.XMMC,MX.XMMC_PK,M.YWX "
@@ -32,7 +32,7 @@ public class ZftzService {
 			+ "WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end' AND (M.JSFS IS NULL OR M.JSFS <> '冲销') "
 			+ "AND M.DJBH IS NOT NULL AND NOT EXISTS (SELECT 1 FROM BO_TJ_XJL_ZFTZ Z WHERE Z.DJBH = M.DJBH) "
 			+ "UNION ALL "
-			+ "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
+			+ "SELECT DISTINCT 'DG' AS SRC_TYPE,MX.ID AS SRC_MX_ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
 			+ "M.OPERATOR_DEPARTMENT AS JBRBM,M.CONTRACT_NUMBER AS HTDH,M.PAYEE AS SKDW,"
 			+ "NULL AS SKYG,M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS,"
 			+ "M.ABSTRACT AS FKSY,M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK,"
@@ -44,7 +44,7 @@ public class ZftzService {
 			+ "WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end' AND (M.SETTLEMENT_METHOD IS NULL OR M.SETTLEMENT_METHOD <> '冲销') "
 			+ "AND M.DOCUMENT_NUMBER IS NOT NULL AND NOT EXISTS (SELECT 1 FROM BO_TJ_XJL_ZFTZ Z WHERE Z.DJBH = M.DOCUMENT_NUMBER) "
 			+ "UNION ALL "
-			+ "SELECT DISTINCT MX.ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
+			+ "SELECT DISTINCT 'YG' AS SRC_TYPE,MX.ID AS SRC_MX_ID,M.BINDID,M.PROCESSDEFID,M.CREATEDATE,M.OPERATOR AS JBR,"
 			+ "M.OPERATOR_DEPARTMENT AS JBRBM,NULL AS HTDH,NULL AS SKDW,M.PAYEE AS SKYG,"
 			+ "M.DOCUMENT_NUMBER AS DJBH,M.SETTLEMENT_METHOD AS JSFS,M.ABSTRACT AS FKSY,"
 			+ "M.PAYMENT_UNIT AS FKDW,NULL AS HSBM,NULL AS HSBM_PK,M.TOTAL_PAYMENT AS FKJEHJ,"
@@ -55,9 +55,8 @@ public class ZftzService {
 			+ "WHERE M.BINDID = WP.ID AND M.BINDID = MX.BINDID AND WP.CONTROLSTATE = 'end' AND (M.SETTLEMENT_METHOD IS NULL OR M.SETTLEMENT_METHOD <> '冲销') "
 			+ "AND M.DOCUMENT_NUMBER IS NOT NULL AND NOT EXISTS (SELECT 1 FROM BO_TJ_XJL_ZFTZ Z WHERE Z.DJBH = M.DOCUMENT_NUMBER)";
 
-	/** 台账重建互斥锁键（生产实现走数据库锁，跨节点生效） */
-	private static final String REBUILD_LOCK_KEY = "fygl:zftz:rebuild";
-	private static final long REBUILD_LOCK_TIMEOUT_SECONDS = 30L;
+	/** 费用查询台账重建表锁被占用时的提示 */
+	private static final String LOCK_BUSY_MESSAGE = "费用查询/支付台账正在同步，请稍后重试";
 
 	private final PlzdGateway gw;
 
@@ -102,26 +101,29 @@ public class ZftzService {
 	/**
 	 * 重建 BO_TJ_FYCX：
 	 * 本月累计发生 = 当月支付金额合计；4-X月累计发生 = 当前财年4月1日至本月底的累计金额
-	 * （原先写死 2024-03-31 ~ 2025-05-01）。先算好全部结果再清空重建，避免中途异常导致台账为空。
+	 * （原先写死 2024-03-31 ~ 2025-05-01）。慢查询与BO组装在锁外完成，
+	 * 清空与写入在同一个短事务内获取行锁后完成，失败回滚保留原台账数据。
 	 */
-	private void runWithLock(Runnable action) {
-		if (!gw.tryLock(REBUILD_LOCK_KEY, REBUILD_LOCK_TIMEOUT_SECONDS)) {
-			throw new BPMNError("fygl", "费用查询/支付台账正在同步，请稍后重试");
-		}
+	private void runSync(Runnable action) {
 		try {
 			action.run();
-		} finally {
-			gw.unlock(REBUILD_LOCK_KEY);
+		} catch (JobLockBusyException ex) {
+			throw new BPMNError("fygl", LOCK_BUSY_MESSAGE);
 		}
 	}
 
 	public void reshFytzh() {
-		runWithLock(new Runnable() {
+		runSync(new Runnable() {
 			@Override
 			public void run() {
 				doReshFytzh();
 			}
 		});
+	}
+
+	/** 供定时任务调用：锁被占用时抛出 JobLockBusyException，由任务决定跳过或告警 */
+	public void rebuildFycx() {
+		doReshFytzh();
 	}
 
 	private void doReshFytzh() {
@@ -153,8 +155,14 @@ public class ZftzService {
 			bo.set("FKJT", rm.getString("FKJT"));
 			toCreate.add(bo);
 		}
-		// 清空与重建由网关在同一事务内完成，失败回滚保留原台账数据
-		gw.replaceStandaloneData("BO_TJ_FYCX", "DELETE from BO_TJ_FYCX", new Object[] {}, toCreate, "", "admin");
+		// 清空与重建由网关在同一事务内获取表锁后完成，失败回滚保留原台账数据
+		RetryUtils.run("费用查询台账重建", new Runnable() {
+			@Override
+			public void run() {
+				gw.replaceStandaloneData("BO_TJ_FYCX", "DELETE from BO_TJ_FYCX", new Object[] {}, toCreate, "",
+						"admin");
+			}
+		});
 	}
 
 	// ------------------------------------------------------------------
@@ -162,7 +170,7 @@ public class ZftzService {
 	// ------------------------------------------------------------------
 
 	public void reshTzh() {
-		runWithLock(new Runnable() {
+		runSync(new Runnable() {
 			@Override
 			public void run() {
 				doReshTzh();
@@ -200,10 +208,11 @@ public class ZftzService {
 
 		List<BO> toCreate = new ArrayList<BO>();
 		List<String> bindIds = new ArrayList<String>();
-		List<String> djBhs = new ArrayList<String>();
 		Map<String, List<Integer>> groups = new LinkedHashMap<String, List<Integer>>();
 		for (RowMap rm : rows) {
 			BO bo = new BO();
+			bo.set("ID", LedgerIdUtils.rowId(rm.getString("SRC_TYPE"), rm.getString("SRC_MX_ID")));
+			bo.set("PROCESSDEFID", rm.getString("PROCESSDEFID"));
 			String jbrId = rm.getString("JBR");
 			bo.set("JBR_ID", jbrId);
 			bo.set("JBR", userNames.get(jbrId));
@@ -217,7 +226,7 @@ public class ZftzService {
 				bo.set("DJLX", "员工借款");
 				bo.set("SKYG", rm.getString("SKYG"));
 			}
-			bo.set("DJRQ", rm.getString("CREATEDATE"));
+			bo.set("DJRQ", rm.get("CREATEDATE"));
 			bo.set("DJBH", rm.getString("DJBH"));
 			bo.set("JSFS", rm.getString("JSFS"));
 			bo.set("ZFSY", rm.getString("FKSY"));
@@ -242,7 +251,7 @@ public class ZftzService {
 				bo.set("MXJE", dec(rm.get("FKMXJE")).multiply(PlzdFlow.NEG_ONE));
 				bo.set("FKJEHJ", dec(rm.get("FKJEHJ")).multiply(PlzdFlow.NEG_ONE));
 			}
-			bo.set("FKRQ", rm.getString("ZFRQ"));
+			bo.set("FKRQ", rm.get("ZFRQ"));
 			bo.set("FKYT", rm.getString("FKYT"));
 			bo.set("YWLX_LV3", rm.getString("XJLMXXM"));
 			String zxfl = zxflByName.get(rm.getString("XJLMXXM"));
@@ -269,7 +278,6 @@ public class ZftzService {
 			String bindId = rm.getString("BINDID");
 			String djbh = rm.getString("DJBH");
 			bindIds.add(bindId);
-			djBhs.add(djbh);
 			String gk = (bindId == null ? "" : bindId) + "\u0001" + (djbh == null ? "" : djbh);
 			List<Integer> grp = groups.get(gk);
 			if (grp == null) {
@@ -280,7 +288,6 @@ public class ZftzService {
 		}
 		List<List<BO>> groupData = new ArrayList<List<BO>>();
 		List<String> groupBindIds = new ArrayList<String>();
-		List<String> groupDjbhs = new ArrayList<String>();
 		for (List<Integer> grp : groups.values()) {
 			int first = grp.get(0);
 			List<BO> groupBos = new ArrayList<BO>(grp.size());
@@ -289,26 +296,16 @@ public class ZftzService {
 			}
 			groupData.add(groupBos);
 			groupBindIds.add(bindIds.get(first));
-			groupDjbhs.add(djBhs.get(first));
 		}
-		try {
-			// 全部分组在同一事务内创建，失败整体回滚
-			gw.createStandaloneGroups("BO_TJ_XJL_ZFTZ", groupData, groupBindIds, "admin");
-			doReshFytzh();
-		} catch (RuntimeException ex) {
-			// 兜底清理本次涉及的单据明细（事务已回滚时无数据可删）
-			for (int i = 0; i < groupBindIds.size(); i++) {
-				cleanupTzhGroup(groupBindIds.get(i), groupDjbhs.get(i));
+		// 确定性行ID + 单据级DJBH幂等，JDBC分批写入；临时错误由进程内短重试兜底
+		RetryUtils.run("现金流支付台账同步", new Runnable() {
+			@Override
+			public void run() {
+				gw.insertLedgerGroups(groupData, groupBindIds, "admin");
 			}
-			throw ex;
-		}
-	}
-
-	private void cleanupTzhGroup(String bindId, String djbh) {
-		try {
-			gw.update("DELETE from BO_TJ_XJL_ZFTZ where DJBH=? and BINDID=?", djbh, bindId);
-		} catch (RuntimeException ignore) {
-		}
+		});
+		// 台账写入已提交，再单独重建费用查询台账（各自短事务加锁）
+		doReshFytzh();
 	}
 
 	/** 判断单据是否包含员工往来业务：包含返回 "1"，否则 ""0" */

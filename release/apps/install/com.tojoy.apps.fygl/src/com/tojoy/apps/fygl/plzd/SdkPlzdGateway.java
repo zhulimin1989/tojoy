@@ -1,20 +1,25 @@
 package com.tojoy.apps.fygl.plzd;
 
 import java.math.BigDecimal;
-import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.sql.Types;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
+
+import com.actionsoft.bpms.org.model.CompanyModel;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
@@ -51,21 +56,38 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 			"COST_TYPE", "COST_TYPE_PK", "DEPT_EXPENSE_ATTRIBUTE" };
 	private static final Set<String> BX_BUSINESS_COLUMN_SET = new HashSet<String>(Arrays.asList(BX_BUSINESS_COLUMNS));
 	private static final String BX_INSERT_SQL = buildBxInsertSql();
+	/** 现金流支付台账表名 */
+	private static final String XJL_ZFTZ_TABLE = "BO_TJ_XJL_ZFTZ";
+	/** 费用查询台账表名 */
+	private static final String FYCX_TABLE = "BO_TJ_FYCX";
+	/** 费用查询全量切换时表锁等待秒数 */
+	private static final int FYCX_TABLE_LOCK_WAIT_SECONDS = 3;
+	/** 现金流台账每批提交的单据数 */
+	private static final int LEDGER_DOC_CHUNK_SIZE = 50;
 
-	/** 数据库锁会话句柄（key -> 持有锁的连接及lockhandle） */
-	private final Map<String, DbLockHolder> lockHolders = new ConcurrentHashMap<String, DbLockHolder>();
+	private static final String[] XJL_ZFTZ_SYSTEM_COLUMNS = { "ID", "ORGID", "BINDID", "CREATEDATE", "CREATEUSER",
+			"UPDATEDATE", "UPDATEUSER", "PROCESSDEFID", "ISEND" };
+	private static final String[] XJL_ZFTZ_BUSINESS_COLUMNS = { "JBR_ID", "JBR", "JBRBM", "DJLX", "DJRQ", "DJBH", "JSFS",
+			"HTBH", "ZFSY", "SKDW", "SKYG_ID", "SKYG", "FKDW", "HSBM_LV3", "HSBM_LV2", "HSBM_LV1", "FKJT", "FKJEHJ",
+			"FKLX", "FKRQ", "FKYT", "MXJE", "YWLX_LV3", "YWLX_LV2", "YWLX_LV1", "XMMC_LV3", "XMMC_LV2", "XMMC_LV1",
+			"CBXT", "REMARKS", "SKZH", "FKDW_PK", "ZXFL", "YWX" };
+	private static final String[] XJL_ZFTZ_COLUMNS = concatColumns(XJL_ZFTZ_SYSTEM_COLUMNS, XJL_ZFTZ_BUSINESS_COLUMNS);
+	private static final Set<String> XJL_ZFTZ_ALLOWED_BO_FIELDS = new HashSet<String>();
+	private static final String XJL_ZFTZ_INSERT_SQL = buildInsertSql(XJL_ZFTZ_TABLE, XJL_ZFTZ_COLUMNS);
+	private static final Set<String> XJL_ZFTZ_DATE_COLUMNS = new HashSet<String>(Arrays.asList("DJRQ", "FKRQ"));
+	private static final Set<String> XJL_ZFTZ_NUMBER_COLUMNS = new HashSet<String>(Arrays.asList("FKJEHJ", "MXJE"));
 
-	private static final class DbLockHolder {
-		final Connection connection;
-		final String lockHandle;
-		final Thread owner;
-		int depth = 1;
+	private static final String[] FYCX_COLUMNS = { "ID", "ORGID", "BINDID", "CREATEDATE", "CREATEUSER", "UPDATEDATE",
+			"UPDATEUSER", "PROCESSDEFID", "ISEND", "FTYWLX", "FTYWLX1", "FTYWLX2", "JSJE", "ADDUP", "FKJT", "ZXFL" };
+	private static final Set<String> FYCX_ALLOWED_BO_FIELDS = new HashSet<String>(
+			Arrays.asList("ID", "FTYWLX", "FTYWLX1", "FTYWLX2", "JSJE", "ADDUP", "FKJT", "ZXFL"));
+	private static final String FYCX_INSERT_SQL = buildInsertSql(FYCX_TABLE, FYCX_COLUMNS);
+	private static final Set<String> FYCX_DATE_COLUMNS = new HashSet<String>(Arrays.asList("CREATEDATE", "UPDATEDATE"));
 
-		DbLockHolder(Connection connection, String lockHandle) {
-			this.connection = connection;
-			this.lockHandle = lockHandle;
-			this.owner = Thread.currentThread();
-		}
+	static {
+		XJL_ZFTZ_ALLOWED_BO_FIELDS.add("ID");
+		XJL_ZFTZ_ALLOWED_BO_FIELDS.add("PROCESSDEFID");
+		XJL_ZFTZ_ALLOWED_BO_FIELDS.addAll(Arrays.asList(XJL_ZFTZ_BUSINESS_COLUMNS));
 	}
 
 	@Override
@@ -452,176 +474,267 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 		return sb.toString();
 	}
 
-	@Override
-	public boolean tryLock(String key, long timeoutSeconds) {
-		if (UtilString.isEmpty(key)) {
-			return true;
+	// ------------------------------------------------------------------
+	// 现金流支付台账写入（BO_TJ_XJL_ZFTZ）：确定性ID + JDBC批量 + 单据级幂等
+	// ------------------------------------------------------------------
+
+	private static final class LedgerGroup {
+		final List<BO> rows;
+		final String bindId;
+		final String djbh;
+
+		LedgerGroup(List<BO> rows, String bindId, String djbh) {
+			this.rows = rows;
+			this.bindId = bindId;
+			this.djbh = djbh;
 		}
-		DbLockHolder existing = lockHolders.get(key);
-		if (existing != null && existing.owner == Thread.currentThread()) {
-			synchronized (existing) {
-				existing.depth++;
-			}
-			return true;
+	}
+
+	@Override
+	public void insertLedgerGroups(List<List<BO>> groups, List<String> bindIds, String user) {
+		if (groups == null || groups.isEmpty()) {
+			return;
 		}
 		Connection conn = null;
+		PreparedStatement ps = null;
+		boolean oldAutoCommit = true;
 		try {
 			conn = DBSql.open();
-			CallableStatement alloc = conn.prepareCall("BEGIN DBMS_LOCK.ALLOCATE_UNIQUE(?, ?); END;");
-			String lockHandle;
-			try {
-				alloc.setString(1, key);
-				alloc.registerOutParameter(2, Types.VARCHAR);
-				alloc.execute();
-				lockHandle = alloc.getString(2);
-			} finally {
+			oldAutoCommit = conn.getAutoCommit();
+			conn.setAutoCommit(false);
+			String orgId = resolveOrgId(user);
+			Timestamp now = new Timestamp(System.currentTimeMillis());
+			ps = conn.prepareStatement(XJL_ZFTZ_INSERT_SQL);
+			for (int from = 0; from < groups.size(); from += LEDGER_DOC_CHUNK_SIZE) {
+				int to = Math.min(groups.size(), from + LEDGER_DOC_CHUNK_SIZE);
+				List<LedgerGroup> chunk = collectLedgerGroups(groups, bindIds, from, to);
+				if (chunk.isEmpty()) {
+					continue;
+				}
+				Set<String> existing = queryExistingDjbhs(conn, chunk);
+				List<LedgerGroup> toInsert = new ArrayList<LedgerGroup>();
+				for (LedgerGroup item : chunk) {
+					if (!UtilString.isEmpty(item.djbh) && existing.contains(item.djbh)) {
+						continue;
+					}
+					toInsert.add(item);
+				}
+				if (toInsert.isEmpty()) {
+					conn.commit();
+					continue;
+				}
 				try {
-					alloc.close();
+					addLedgerBatch(ps, toInsert, user, orgId, now);
+					ps.executeBatch();
+					clearBatchQuietly(ps);
+					conn.commit();
+				} catch (Exception ex) {
+					rollbackQuietly(conn);
+					clearBatchQuietly(ps);
+					if (isUniqueViolation(ex)) {
+						// 并发或重复单据：拆成单张单据处理，已存在则跳过
+						insertLedgerGroupsOneByOne(conn, ps, toInsert, user, orgId, now);
+					} else {
+						throw ex;
+					}
+				}
+			}
+		} catch (Exception ex) {
+			rollbackQuietly(conn);
+			if (ex instanceof RuntimeException) {
+				throw (RuntimeException) ex;
+			}
+			throw new RuntimeException("写入现金流支付台账失败: " + ex.getMessage(), ex);
+		} finally {
+			if (ps != null) {
+				try {
+					ps.close();
 				} catch (Exception ignore) {
 				}
 			}
-			int timeout = (int) Math.min(Integer.MAX_VALUE, Math.max(0L, timeoutSeconds));
-			CallableStatement req = conn.prepareCall("{? = call DBMS_LOCK.REQUEST(?, ?, ?)}");
-			int rc;
-			try {
-				req.registerOutParameter(1, Types.INTEGER);
-				req.setString(2, lockHandle);
-				req.setInt(3, 6);
-				req.setInt(4, timeout);
-				req.execute();
-				rc = req.getInt(1);
-			} finally {
-				try {
-					req.close();
-				} catch (Exception ignore) {
-				}
-			}
-			if (rc != 0) {
-				try {
-					conn.close();
-				} catch (Exception ignore) {
-				}
-				return false;
-			}
-			DbLockHolder holder = new DbLockHolder(conn, lockHandle);
-			DbLockHolder prev = lockHolders.putIfAbsent(key, holder);
-			if (prev != null) {
-				releaseDbLock(holder);
-				return false;
-			}
-			return true;
-		} catch (Throwable ex) {
 			if (conn != null) {
 				try {
-					conn.close();
+					conn.setAutoCommit(oldAutoCommit);
 				} catch (Exception ignore) {
 				}
-			}
-			// 数据库锁不可用时退回单JVM锁，保证至少实例内串行
-			return PlzdLocalLock.tryLock(key, timeoutSeconds);
-		}
-	}
-
-	@Override
-	public void unlock(String key) {
-		if (UtilString.isEmpty(key)) {
-			return;
-		}
-		DbLockHolder holder = lockHolders.get(key);
-		if (holder != null && holder.owner == Thread.currentThread()) {
-			boolean release = false;
-			synchronized (holder) {
-				holder.depth--;
-				if (holder.depth <= 0) {
-					release = true;
-				}
-			}
-			if (release) {
-				lockHolders.remove(key, holder);
-				releaseDbLock(holder);
-			}
-			return;
-		}
-		PlzdLocalLock.unlock(key);
-	}
-
-	private void releaseDbLock(DbLockHolder holder) {
-		if (holder == null) {
-			return;
-		}
-		try {
-			CallableStatement rel = holder.connection.prepareCall("{? = call DBMS_LOCK.RELEASE(?)}");
-			try {
-				rel.registerOutParameter(1, Types.INTEGER);
-				rel.setString(2, holder.lockHandle);
-				rel.execute();
-			} finally {
 				try {
-					rel.close();
+					DBSql.close(conn);
 				} catch (Exception ignore) {
 				}
-			}
-		} catch (Exception ignore) {
-		} finally {
-			try {
-				holder.connection.close();
-			} catch (Exception ignore) {
 			}
 		}
 	}
 
-	@Override
-	public boolean cleanupProcess(Object processHandle, String userId) {
-		if (!(processHandle instanceof ProcessHandle)) {
-			return true;
+	private static List<LedgerGroup> collectLedgerGroups(List<List<BO>> groups, List<String> bindIds, int from, int to) {
+		List<LedgerGroup> chunk = new ArrayList<LedgerGroup>();
+		Set<String> seenDjbhs = new HashSet<String>();
+		for (int i = from; i < to; i++) {
+			List<BO> rows = groups.get(i);
+			if (rows == null || rows.isEmpty()) {
+				continue;
+			}
+			String djbh = getBoString(rows.get(0), "DJBH");
+			if (!UtilString.isEmpty(djbh) && !seenDjbhs.add(djbh)) {
+				continue;
+			}
+			String bindId = bindIds != null && i < bindIds.size() ? bindIds.get(i) : "";
+			chunk.add(new LedgerGroup(rows, bindId, djbh));
 		}
-		ProcessHandle handle = (ProcessHandle) processHandle;
-		String processId = handle.processInstance == null ? null : handle.processInstance.getId();
-		if (UtilString.isEmpty(processId)) {
-			return true;
-		}
-		boolean cleaned = true;
-		String[] boNames = { "BO_TJ_YC_FKBX_M", "BO_TJ_YC_FK_S", "BO_TJ_YC_BX_S", "BO_TJ_YGWLMX" };
-		for (String boName : boNames) {
-			try {
-				SDK.getBOAPI().removeByBindId(boName, processId);
-			} catch (Exception ex) {
-				cleaned = false;
+		return chunk;
+	}
+
+	private static Set<String> queryExistingDjbhs(Connection conn, List<LedgerGroup> chunk) throws SQLException {
+		Set<String> result = new HashSet<String>();
+		List<String> djBhs = new ArrayList<String>();
+		for (LedgerGroup item : chunk) {
+			if (!UtilString.isEmpty(item.djbh)) {
+				djBhs.add(item.djbh);
 			}
 		}
-		try {
-			SDK.getProcessAPI().deleteById(processId, userId);
-		} catch (Exception ex) {
-			cleaned = false;
+		if (djBhs.isEmpty()) {
+			return result;
 		}
-		return cleaned;
+		StringBuilder sql = new StringBuilder("SELECT DJBH FROM ").append(XJL_ZFTZ_TABLE).append(" WHERE DJBH IN (");
+		for (int i = 0; i < djBhs.size(); i++) {
+			if (i > 0) {
+				sql.append(',');
+			}
+			sql.append('?');
+		}
+		sql.append(')');
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement(sql.toString());
+			for (int i = 0; i < djBhs.size(); i++) {
+				ps.setString(i + 1, djBhs.get(i));
+			}
+			rs = ps.executeQuery();
+			while (rs.next()) {
+				String value = rs.getString(1);
+				if (value != null) {
+					result.add(value);
+				}
+			}
+		} finally {
+			closeQuietly(rs);
+			closeQuietly(ps);
+		}
+		return result;
 	}
+
+	private static boolean existsDjbh(Connection conn, String djbh) throws SQLException {
+		if (UtilString.isEmpty(djbh)) {
+			return false;
+		}
+		PreparedStatement ps = null;
+		ResultSet rs = null;
+		try {
+			ps = conn.prepareStatement("SELECT 1 FROM " + XJL_ZFTZ_TABLE + " WHERE DJBH = ? AND ROWNUM = 1");
+			ps.setString(1, djbh);
+			rs = ps.executeQuery();
+			return rs.next();
+		} finally {
+			closeQuietly(rs);
+			closeQuietly(ps);
+		}
+	}
+
+	private void insertLedgerGroupsOneByOne(Connection conn, PreparedStatement ps, List<LedgerGroup> items, String user,
+			String orgId, Timestamp now) throws Exception {
+		for (LedgerGroup item : items) {
+			if (existsDjbh(conn, item.djbh)) {
+				conn.commit();
+				continue;
+			}
+			try {
+				addLedgerBatch(ps, Collections.singletonList(item), user, orgId, now);
+				ps.executeBatch();
+				clearBatchQuietly(ps);
+				conn.commit();
+			} catch (Exception ex) {
+				rollbackQuietly(conn);
+				clearBatchQuietly(ps);
+				if (isUniqueViolation(ex) && existsDjbh(conn, item.djbh)) {
+					conn.commit();
+					continue;
+				}
+				throw ex;
+			}
+		}
+	}
+
+	private static void addLedgerBatch(PreparedStatement ps, List<LedgerGroup> items, String user, String orgId,
+			Timestamp now) throws SQLException {
+		for (LedgerGroup item : items) {
+			for (BO bo : item.rows) {
+				if (bo == null) {
+					continue;
+				}
+				validateBoFields(bo, XJL_ZFTZ_ALLOWED_BO_FIELDS, XJL_ZFTZ_TABLE);
+				bindXjlZftzRow(ps, bo, item.bindId, user, orgId, now);
+				ps.addBatch();
+			}
+		}
+	}
+
+	private static void bindXjlZftzRow(PreparedStatement ps, BO bo, String bindId, String user, String orgId,
+			Timestamp now) throws SQLException {
+		for (int i = 0; i < XJL_ZFTZ_COLUMNS.length; i++) {
+			String col = XJL_ZFTZ_COLUMNS[i];
+			int idx = i + 1;
+			if ("ID".equals(col)) {
+				String id = getBoString(bo, "ID");
+				if (UtilString.isEmpty(id)) {
+					throw new IllegalArgumentException("现金流台账行ID为空，无法写入");
+				}
+				ps.setString(idx, id);
+			} else if ("ORGID".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(orgId) ? null : orgId);
+			} else if ("BINDID".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(bindId) ? null : bindId);
+			} else if ("CREATEDATE".equals(col) || "UPDATEDATE".equals(col)) {
+				ps.setTimestamp(idx, now);
+			} else if ("CREATEUSER".equals(col) || "UPDATEUSER".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(user) ? null : user);
+			} else if ("PROCESSDEFID".equals(col)) {
+				setNullableString(ps, idx, getBoString(bo, "PROCESSDEFID"));
+			} else if ("ISEND".equals(col)) {
+				ps.setInt(idx, 0);
+			} else if (XJL_ZFTZ_DATE_COLUMNS.contains(col)) {
+				setNullableTimestamp(ps, idx, bo.get(col));
+			} else if (XJL_ZFTZ_NUMBER_COLUMNS.contains(col)) {
+				setNullableNumber(ps, idx, bo.get(col));
+			} else {
+				setNullableString(ps, idx, getBoString(bo, col));
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 费用查询台账重建（BO_TJ_FYCX）：现有表锁 + JDBC批量短事务切换
+	// ------------------------------------------------------------------
 
 	@Override
 	public void replaceStandaloneData(String boName, String deleteSql, Object[] deleteParams, List<BO> list,
 			String bindId, String user) {
+		checkSqlIdentifier(boName);
 		Connection conn = null;
 		boolean oldAutoCommit = true;
 		try {
 			conn = DBSql.open();
 			oldAutoCommit = conn.getAutoCommit();
 			conn.setAutoCommit(false);
+			lockTableForRebuild(conn, boName);
 			DBSql.update(conn, deleteSql, deleteParams == null ? new Object[] {} : deleteParams);
-			if (list != null) {
-				for (BO bo : list) {
-					if (bo != null) {
-						SDK.getBOAPI().create(boName, bo, bindId, user, conn);
-					}
-				}
+			if (list != null && !list.isEmpty()) {
+				String orgId = resolveOrgId(user);
+				Timestamp now = new Timestamp(System.currentTimeMillis());
+				batchInsertFycxRows(conn, list, bindId, user, orgId, now);
 			}
 			conn.commit();
 		} catch (Exception ex) {
-			if (conn != null) {
-				try {
-					conn.rollback();
-				} catch (Exception ignore) {
-				}
-			}
+			rollbackQuietly(conn);
 			if (ex instanceof RuntimeException) {
 				throw (RuntimeException) ex;
 			}
@@ -640,51 +753,287 @@ public class SdkPlzdGateway implements PlzdGateway, OrgApiProvider {
 		}
 	}
 
-	@Override
-	public void createStandaloneGroups(String boName, List<List<BO>> groups, List<String> bindIds, String user) {
-		if (groups == null || groups.isEmpty()) {
-			return;
-		}
-		Connection conn = null;
-		boolean oldAutoCommit = true;
+	private static void lockTableForRebuild(Connection conn, String table) throws SQLException {
+		PreparedStatement ps = null;
 		try {
-			conn = DBSql.open();
-			oldAutoCommit = conn.getAutoCommit();
-			conn.setAutoCommit(false);
-			for (int i = 0; i < groups.size(); i++) {
-				List<BO> list = groups.get(i);
-				if (list == null || list.isEmpty()) {
-					continue;
-				}
-				String bindId = bindIds != null && i < bindIds.size() ? bindIds.get(i) : "";
-				for (BO bo : list) {
-					if (bo != null) {
-						SDK.getBOAPI().create(boName, bo, bindId, user, conn);
+			ps = conn.prepareStatement("LOCK TABLE " + table + " IN SHARE ROW EXCLUSIVE MODE WAIT "
+					+ FYCX_TABLE_LOCK_WAIT_SECONDS);
+			ps.execute();
+		} catch (SQLException ex) {
+			if (isLockBusy(ex)) {
+				throw new JobLockBusyException("fygl:zftz:fycx");
+			}
+			throw ex;
+		} finally {
+			closeQuietly(ps);
+		}
+	}
+
+	private static boolean isLockBusy(SQLException ex) {
+		SQLException cur = ex;
+		while (cur != null) {
+			int code = cur.getErrorCode();
+			if (code == 54 || code == 30006) {
+				return true;
+			}
+			String msg = cur.getMessage();
+			if (msg != null && (msg.contains("ORA-00054") || msg.contains("ORA-30006"))) {
+				return true;
+			}
+			cur = cur.getNextException();
+		}
+		return false;
+	}
+
+	private static boolean isUniqueViolation(Throwable ex) {
+		Throwable cur = ex;
+		while (cur != null) {
+			if (cur instanceof SQLException) {
+				for (SQLException one = (SQLException) cur; one != null; one = one.getNextException()) {
+					int code = one.getErrorCode();
+					if (code == 1) {
+						return true;
+					}
+					String msg = one.getMessage();
+					if (msg != null && msg.contains("ORA-00001")) {
+						return true;
 					}
 				}
 			}
-			conn.commit();
-		} catch (Exception ex) {
-			if (conn != null) {
-				try {
-					conn.rollback();
-				} catch (Exception ignore) {
+			cur = cur.getCause();
+		}
+		return false;
+	}
+
+	private static void batchInsertFycxRows(Connection conn, List<BO> list, String bindId, String user, String orgId,
+			Timestamp now) throws SQLException {
+		PreparedStatement ps = null;
+		try {
+			ps = conn.prepareStatement(FYCX_INSERT_SQL);
+			for (BO bo : list) {
+				if (bo == null) {
+					continue;
 				}
+				validateBoFields(bo, FYCX_ALLOWED_BO_FIELDS, FYCX_TABLE);
+				bindFycxRow(ps, bo, bindId, user, orgId, now);
+				ps.addBatch();
 			}
-			if (ex instanceof RuntimeException) {
-				throw (RuntimeException) ex;
-			}
-			throw new RuntimeException("批量创建分组数据失败[" + boName + "]: " + ex.getMessage(), ex);
+			ps.executeBatch();
 		} finally {
-			if (conn != null) {
-				try {
-					conn.setAutoCommit(oldAutoCommit);
-				} catch (Exception ignore) {
+			closeQuietly(ps);
+		}
+	}
+
+	private static void bindFycxRow(PreparedStatement ps, BO bo, String bindId, String user, String orgId,
+			Timestamp now) throws SQLException {
+		for (int i = 0; i < FYCX_COLUMNS.length; i++) {
+			String col = FYCX_COLUMNS[i];
+			int idx = i + 1;
+			if ("ID".equals(col)) {
+				String id = getBoString(bo, "ID");
+				if (UtilString.isEmpty(id)) {
+					id = UUID.randomUUID().toString();
 				}
+				ps.setString(idx, id);
+			} else if ("ORGID".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(orgId) ? null : orgId);
+			} else if ("BINDID".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(bindId) ? null : bindId);
+			} else if ("CREATEDATE".equals(col) || "UPDATEDATE".equals(col)) {
+				ps.setTimestamp(idx, now);
+			} else if ("CREATEUSER".equals(col) || "UPDATEUSER".equals(col)) {
+				setNullableString(ps, idx, UtilString.isEmpty(user) ? null : user);
+			} else if ("PROCESSDEFID".equals(col)) {
+				setNullableString(ps, idx, getBoString(bo, "PROCESSDEFID"));
+			} else if ("ISEND".equals(col)) {
+				ps.setInt(idx, 0);
+			} else if ("JSJE".equals(col) || "ADDUP".equals(col)) {
+				setNullableString(ps, idx, formatAmountText(bo.get(col)));
+			} else {
+				setNullableString(ps, idx, getBoString(bo, col));
+			}
+		}
+	}
+
+	// ------------------------------------------------------------------
+	// 通用小工具
+	// ------------------------------------------------------------------
+
+	private static String getBoString(BO bo, String field) {
+		if (bo == null) {
+			return null;
+		}
+		Object value = bo.get(field);
+		return value == null ? null : String.valueOf(value);
+	}
+
+	private static void validateBoFields(BO bo, Set<String> allowed, String table) {
+		Map<String, Object> values = bo.asMap();
+		if (values == null || values.isEmpty()) {
+			return;
+		}
+		for (String key : values.keySet()) {
+			if (!allowed.contains(key)) {
+				throw new RuntimeException("写入[" + table + "]遇到未配置字段[" + key + "]，请先更新SdkPlzdGateway字段映射");
+			}
+		}
+	}
+
+	private static void setNullableString(PreparedStatement ps, int idx, String value) throws SQLException {
+		if (value == null) {
+			ps.setNull(idx, Types.VARCHAR);
+		} else {
+			ps.setString(idx, value);
+		}
+	}
+
+	private static void setNullableTimestamp(PreparedStatement ps, int idx, Object value) throws SQLException {
+		Timestamp ts = toTimestamp(value);
+		if (ts == null) {
+			ps.setNull(idx, Types.TIMESTAMP);
+		} else {
+			ps.setTimestamp(idx, ts);
+		}
+	}
+
+	private static void setNullableNumber(PreparedStatement ps, int idx, Object value) throws SQLException {
+		if (value == null) {
+			ps.setNull(idx, Types.NUMERIC);
+			return;
+		}
+		if (value instanceof BigDecimal) {
+			ps.setBigDecimal(idx, (BigDecimal) value);
+			return;
+		}
+		if (value instanceof Number) {
+			ps.setBigDecimal(idx, new BigDecimal(value.toString()));
+			return;
+		}
+		String s = String.valueOf(value).trim();
+		if (s.isEmpty()) {
+			ps.setNull(idx, Types.NUMERIC);
+		} else {
+			ps.setBigDecimal(idx, new BigDecimal(s));
+		}
+	}
+
+	private static Timestamp toTimestamp(Object value) {
+		if (value == null) {
+			return null;
+		}
+		if (value instanceof Timestamp) {
+			return (Timestamp) value;
+		}
+		if (value instanceof Date) {
+			return new Timestamp(((Date) value).getTime());
+		}
+		String s = String.valueOf(value).trim();
+		if (s.isEmpty()) {
+			return null;
+		}
+		String normalized = s.replace('T', ' ').replace('/', '-');
+		if (normalized.length() == 10) {
+			normalized = normalized + " 00:00:00";
+		}
+		try {
+			return Timestamp.valueOf(normalized);
+		} catch (IllegalArgumentException ex) {
+			String[] patterns = { "yyyy-MM-dd HH:mm:ss", "yyyy-MM-dd", "yyyy-M-d H:m:s", "yyyy-M-d" };
+			for (String pattern : patterns) {
 				try {
-					DBSql.close(conn);
-				} catch (Exception ignore) {
+					SimpleDateFormat format = new SimpleDateFormat(pattern);
+					format.setLenient(false);
+					Date parsed = format.parse(normalized);
+					return new Timestamp(parsed.getTime());
+				} catch (ParseException ignore) {
 				}
+			}
+			throw new IllegalArgumentException("无法解析日期值[" + value + "]", ex);
+		}
+	}
+
+	private static String formatAmountText(Object value) {
+		if (value == null) {
+			return null;
+		}
+		if (value instanceof BigDecimal) {
+			BigDecimal bd = (BigDecimal) value;
+			return bd.stripTrailingZeros().toPlainString();
+		}
+		return String.valueOf(value);
+	}
+
+	private static String resolveOrgId(String user) {
+		try {
+			if (UtilString.isEmpty(user)) {
+				return null;
+			}
+			CompanyModel company = SDK.getORGAPI().getCompanyByUser(user);
+			return company == null ? null : company.getId();
+		} catch (Exception ex) {
+			return null;
+		}
+	}
+
+	private static String[] concatColumns(String[] first, String[] second) {
+		String[] result = new String[first.length + second.length];
+		System.arraycopy(first, 0, result, 0, first.length);
+		System.arraycopy(second, 0, result, first.length, second.length);
+		return result;
+	}
+
+	private static String buildInsertSql(String table, String[] columns) {
+		StringBuilder cols = new StringBuilder();
+		StringBuilder ph = new StringBuilder();
+		for (int i = 0; i < columns.length; i++) {
+			if (i > 0) {
+				cols.append(',');
+				ph.append(',');
+			}
+			cols.append(columns[i]);
+			ph.append('?');
+		}
+		return "insert into " + table + " (" + cols + ") values (" + ph + ")";
+	}
+
+	private static void checkSqlIdentifier(String name) {
+		if (name == null || !name.matches("[A-Za-z0-9_]+")) {
+			throw new IllegalArgumentException("非法SQL标识符[" + name + "]");
+		}
+	}
+
+	private static void rollbackQuietly(Connection conn) {
+		if (conn != null) {
+			try {
+				conn.rollback();
+			} catch (Exception ignore) {
+			}
+		}
+	}
+
+	private static void clearBatchQuietly(PreparedStatement ps) {
+		if (ps != null) {
+			try {
+				ps.clearBatch();
+			} catch (Exception ignore) {
+			}
+		}
+	}
+
+	private static void closeQuietly(ResultSet rs) {
+		if (rs != null) {
+			try {
+				rs.close();
+			} catch (Exception ignore) {
+			}
+		}
+	}
+
+	private static void closeQuietly(PreparedStatement ps) {
+		if (ps != null) {
+			try {
+				ps.close();
+			} catch (Exception ignore) {
 			}
 		}
 	}
