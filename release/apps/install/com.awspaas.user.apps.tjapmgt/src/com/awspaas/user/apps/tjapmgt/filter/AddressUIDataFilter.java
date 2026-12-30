@@ -21,13 +21,21 @@ import java.util.Set;
 /**
  * 核算部门地址簿数据过滤公共实现。
  *
- * <p>可见范围：当前用户主职部门所属的一级集团（单位），加上 ORGUSERMAP 中
- * 可见（isShow=true）兼职部门所属的一级集团（单位）。允许范围内集团的全部未注销
- * 部门均允许查询，其他集团及单位的数据不会返回。</p>
+ * <p>可见范围：优先取地址簿配置中当前值（字段默认值 @departmentId(process,@processId)，
+ * 即发起页所选身份部门）所属的一级集团（单位）；配置中取不到有效部门时回退为
+ * 当前用户主职部门所属的一级集团（单位），加上 ORGUSERMAP 中可见（isShow=true）
+ * 兼职部门所属的一级集团（单位）。允许范围内集团的全部未注销部门均允许查询，
+ * 其他集团及单位的数据不会返回。</p>
+ *
+ * <p>特殊账号（应用参数 special_account 中配置的账号，如 libin03dai）仍按原逻辑：
+ * 仅以指定单位（COMPANYNO=TOJYO00001）为根节点展示其下完整数据。</p>
  */
 public final class AddressUIDataFilter {
 
     private static final String SPECIAL_ACCOUNT_PARAM = "special_account";
+    private static final String CONFIG_VALUE = "value";
+    private static final String CONFIG_FORM_DATA = "formData";
+    private static final String FORM_DATA_ACCOUNT_DEPT_ID = "ACCOUNT_DEPARTMENT_PK";
     /**
      * 特殊账号仅以该单位（ORGCOMPANY.COMPANYNO）为根节点展示其下完整数据
      */
@@ -55,7 +63,7 @@ public final class AddressUIDataFilter {
             }
             Set<String> allowedCompanyIds = isSpecialAccount(appId, userContext)
                     ? resolveSpecialRootCompanyIds(orgAPI)
-                    : resolveAllowedCompanyIds(orgAPI, resolveAllowedGroupIds(orgAPI, user, uid));
+                    : resolveAllowedCompanyIds(orgAPI, resolveAllowedGroupIds(orgAPI, config, user, uid));
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -86,7 +94,7 @@ public final class AddressUIDataFilter {
                 return result;
             }
             boolean specialAccount = isSpecialAccount(appId, userContext);
-            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, config, user, uid);
             Set<String> allowedCompanyIds = specialAccount
                     ? resolveSpecialRootCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
@@ -145,7 +153,7 @@ public final class AddressUIDataFilter {
                 return result;
             }
             boolean specialAccount = isSpecialAccount(appId, userContext);
-            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, config, user, uid);
             Set<String> allowedCompanyIds = specialAccount
                     ? resolveSpecialRootCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
@@ -274,7 +282,7 @@ public final class AddressUIDataFilter {
                     return null;
                 }
             } else {
-                allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+                allowedGroupIds = resolveAllowedGroupIds(orgAPI, config, user, uid);
                 if (!isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
                     return null;
                 }
@@ -531,6 +539,83 @@ public final class AddressUIDataFilter {
             }
         }
         return companyIds;
+    }
+
+    /**
+     * 允许的集团范围：优先取地址簿配置中当前值（发起时由 @departmentId(process,@processId) 默认带出，
+     * 即发起页所选身份部门）所属的一级集团；配置中取不到有效部门时回退原有按用户主职/兼职部门计算的逻辑。
+     */
+    private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, JSONObject config, UserModel user, String uid) {
+        Set<String> valueGroupIds = resolveAllowedGroupIdsByValue(orgAPI, config);
+        if (valueGroupIds != null) {
+            return valueGroupIds;
+        }
+        return resolveAllowedGroupIds(orgAPI, user, uid);
+    }
+
+    private static Set<String> resolveAllowedGroupIdsByValue(ORGAPI orgAPI, JSONObject config) {
+        String value = resolveAnchorValue(config);
+        if (value == null) {
+            return null;
+        }
+        DepartmentModel dept = orgAPI.getDepartmentById(value);
+        if (dept == null && value.indexOf('/') >= 0) {
+            dept = orgAPI.getDepartmentById(value.substring(value.lastIndexOf('/') + 1));
+        }
+        if (dept == null) {
+            // 取不到部门（如空值、公司ID等）时回退原有逻辑
+            return null;
+        }
+        String topGroupId = resolveTopGroupId(orgAPI, dept);
+        if (topGroupId == null) {
+            return null;
+        }
+        DepartmentModel topGroup = orgAPI.getDepartmentById(topGroupId);
+        if (topGroup == null || topGroup.isClosed()) {
+            return null;
+        }
+        String companyId = trimToNull(topGroup.getCompanyId());
+        if (companyId == null) {
+            return null;
+        }
+        CompanyModel company = orgAPI.getCompanyById(companyId);
+        if (company == null || company.isClosed()) {
+            return null;
+        }
+        Set<String> allowedGroupIds = new LinkedHashSet<>();
+        allowedGroupIds.add(topGroupId);
+        return allowedGroupIds;
+    }
+
+    /**
+     * 地址簿配置中的当前字段值；优先取 config.value，为空时取 config.formData 中的核算部门字段
+     */
+    private static String resolveAnchorValue(JSONObject config) {
+        if (config == null) {
+            return null;
+        }
+        String value = trimToNull(config.getString(CONFIG_VALUE));
+        if (value != null) {
+            return value;
+        }
+        Object rawFormData = config.get(CONFIG_FORM_DATA);
+        if (rawFormData == null) {
+            return null;
+        }
+        JSONObject formData = null;
+        if (rawFormData instanceof JSONObject) {
+            formData = (JSONObject) rawFormData;
+        } else {
+            String formDataText = trimToNull(String.valueOf(rawFormData));
+            if (formDataText != null && formDataText.startsWith("{")) {
+                try {
+                    formData = JSONObject.parseObject(formDataText);
+                } catch (Exception ignore) {
+                    formData = null;
+                }
+            }
+        }
+        return formData == null ? null : trimToNull(formData.getString(FORM_DATA_ACCOUNT_DEPT_ID));
     }
 
     private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, UserModel user, String uid) {
