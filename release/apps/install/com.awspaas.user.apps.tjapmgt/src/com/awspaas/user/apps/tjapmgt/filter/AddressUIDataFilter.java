@@ -28,6 +28,8 @@ import java.util.Set;
 public final class AddressUIDataFilter {
 
     private static final String SPECIAL_ACCOUNT_PARAM = "special_account";
+    /** 特殊账号仅以该单位（ORGCOMPANY.COMPANYNO）为根节点展示其下完整数据 */
+    private static final String SPECIAL_ACCOUNT_ROOT_COMPANY_NO = "TOJYO00001";
     private static final String TYPE_COMPANY = "company";
     private static final String TYPE_DEPT = "dept";
     private static final String ROOT_PARENT_ID = "0";
@@ -50,7 +52,7 @@ public final class AddressUIDataFilter {
                 return result;
             }
             Set<String> allowedCompanyIds = isSpecialAccount(appId, userContext)
-                    ? resolveAllCompanyIds(orgAPI)
+                    ? resolveSpecialRootCompanyIds(orgAPI)
                     : resolveAllowedCompanyIds(orgAPI, resolveAllowedGroupIds(orgAPI, user, uid));
             if (allowedCompanyIds.isEmpty()) {
                 return result;
@@ -84,7 +86,7 @@ public final class AddressUIDataFilter {
             boolean specialAccount = isSpecialAccount(appId, userContext);
             Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
             Set<String> allowedCompanyIds = specialAccount
-                    ? resolveAllCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+                    ? resolveSpecialRootCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -143,7 +145,7 @@ public final class AddressUIDataFilter {
             boolean specialAccount = isSpecialAccount(appId, userContext);
             Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
             Set<String> allowedCompanyIds = specialAccount
-                    ? resolveAllCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+                    ? resolveSpecialRootCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -263,9 +265,17 @@ public final class AddressUIDataFilter {
                 return null;
             }
             boolean specialAccount = isSpecialAccount(appId, userContext);
-            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
-            if (!specialAccount && !isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
-                return null;
+            Set<String> allowedGroupIds = null;
+            if (specialAccount) {
+                // 特殊账号只允许指定单位（TOJYO00001）下的部门
+                if (!resolveSpecialRootCompanyIds(orgAPI).contains(companyId)) {
+                    return null;
+                }
+            } else {
+                allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
+                if (!isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
+                    return null;
+                }
             }
             CompanyModel company = orgAPI.getCompanyById(companyId);
             if (company == null || company.isClosed()) {
@@ -460,7 +470,8 @@ public final class AddressUIDataFilter {
     }
 
     /**
-     * 应用参数 special_account 中配置的账号可查询全部数据（不受部门范围过滤，等同不加任何过滤条件）。
+     * 应用参数 special_account 中配置的账号为特殊账号：仅以指定单位（COMPANYNO=TOJYO00001）为根节点，
+     * 展示该单位下的完整数据（不受集团/部门范围过滤）。
      * 参数值支持英文逗号、中文逗号、分号、顿号、空白（含全角空格）分隔多个账号，
      * 如 "libin03dai"、"libin03dai,zhangsan"、"libin03dai,  zhangsan"、"libin03dai，张三"、"libin03dai, zhangsan, lisi"。
      * 同时兼容配置用户UID或用户中文姓名（如 "libin03dai，张三"）。
@@ -498,8 +509,8 @@ public final class AddressUIDataFilter {
         return false;
     }
 
-    /** 特殊账号不受组织范围限制：全部未注销公司ID */
-    private static Set<String> resolveAllCompanyIds(ORGAPI orgAPI) {
+    /** 特殊账号的根节点范围：COMPANYNO 为 SPECIAL_ACCOUNT_ROOT_COMPANY_NO 的未注销单位 */
+    private static Set<String> resolveSpecialRootCompanyIds(ORGAPI orgAPI) {
         Set<String> companyIds = new LinkedHashSet<String>();
         List<CompanyModel> companies = orgAPI.getCompanys();
         if (companies != null) {
@@ -507,9 +518,12 @@ public final class AddressUIDataFilter {
                 if (company == null || company.isClosed()) {
                     continue;
                 }
-                String id = trimToNull(company.getId());
-                if (id != null) {
-                    companyIds.add(id);
+                String no = trimToNull(company.getNo());
+                if (no != null && SPECIAL_ACCOUNT_ROOT_COMPANY_NO.equals(no)) {
+                    String id = trimToNull(company.getId());
+                    if (id != null) {
+                        companyIds.add(id);
+                    }
                 }
             }
         }
