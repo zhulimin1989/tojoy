@@ -33,14 +33,42 @@ public class DataToQXController {
 
     private static final Logger log = LoggerFactory.getLogger(DataToQXController.class);
 
+    /**
+     * SQL标识符（列名/表名）白名单规则：仅允许字母开头的字母、数字、下划线，防止动态拼接注入
+     */
+    private static final String SQL_IDENTIFIER_REGEX = "^[A-Za-z][A-Za-z0-9_]{0,63}$";
+
+    /**
+     * sqlValue接口仅允许的只读查询起始关键字（select/with）
+     */
+    private static final java.util.regex.Pattern SQL_VALUE_READONLY_START = java.util.regex.Pattern.compile("(?is)^(select|with)\\b.*");
+
+    /**
+     * sqlValue接口禁止出现的高危关键字、Oracle系统包及数据字典视图
+     */
+    private static final java.util.regex.Pattern SQL_VALUE_FORBIDDEN = java.util.regex.Pattern.compile(
+            "(?i)\\b(insert|update|delete|merge|drop|alter|truncate|create|grant|revoke|rename|execute|exec|call|declare|begin|commit|rollback|savepoint|purge|flashback|analyze)\\b"
+                    + "|\\b(utl_|dbms_|owa_|ctxsys|sys_)\\w*"
+                    + "|\\bsys\\s*\"?\\s*\\."
+                    + "|\\b(extractvalue|existsnode|xmltype)\\b"
+                    + "|\\b\\w+\\$\\w*"
+                    + "|\\b(dba_|session_privs|all_(tables|views|objects|tab_|ind_|cons|constraints|source|procedures|sequences|triggers|synonyms|users|roles|directories|mviews|jobs)|user_(tables|views|objects|tab_|ind_|cons|constraints|source|procedures|sequences|triggers|synonyms|role_|sys_|tab_privs|directories|mviews|jobs|recyclebin))\\w*");
+
     @Mapping("com.awspaas.user.apps.gblc.FileGetDa_LIST")
     public String FileGetDa_LIST(String BINDID, String fj, String tablename) {
         ResponseObject ro = ResponseObject.newOkResponse();
+        if (UtilString.isEmpty(fj) || !fj.matches(SQL_IDENTIFIER_REGEX)) {
+            ro.err("参数fj不合法");
+            return ro.toString();
+        }
         if (tablename == null || tablename.isEmpty()) {
             tablename = "VIEW_EU_TJHTGLP_SPD";
+        } else if (!tablename.matches(SQL_IDENTIFIER_REGEX)) {
+            ro.err("参数tablename不合法");
+            return ro.toString();
         }
-        String strLsHtfjSql = "SELECT ID," + fj + " FROM " + tablename + " WHERE BINDID='" + BINDID + "' and (" + fj + " is not null )";
-        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[0]);
+        String strLsHtfjSql = "SELECT ID," + fj + " FROM " + tablename + " WHERE BINDID=? and (" + fj + " is not null )";
+        List<RowMap> lsLsHtfj = DBSql.getMaps(strLsHtfjSql, new Object[]{BINDID});
         JSONArray jaFjs = new JSONArray();
         if (!lsLsHtfj.isEmpty()) {
             for (RowMap rmLsHtfj : lsLsHtfj) {
@@ -64,10 +92,10 @@ public class DataToQXController {
     @Mapping("com.awspaas.user.apps.gblc.GetDa_LIST")
     public String getDaList(String DEPARTMENTNAME, String HSDW_SHORT_NM, String HSDW_SHORT_CD) {
         ResponseObject ro = ResponseObject.newOkResponse();
-        String sql = "SELECT COUNT(*) FROM BO_TJ_TJFRDW_DA WHERE HSDW_SHORT_NM='" + HSDW_SHORT_NM + "'";
-        String sql1 = "SELECT COUNT(*) FROM BO_TJ_TJFRDW_DA WHERE HSDW_SHORT_CD='" + HSDW_SHORT_CD + "'";
-        String count = DBSql.getString(sql);
-        String count1 = DBSql.getString(sql1);
+        String sql = "SELECT COUNT(*) FROM BO_TJ_TJFRDW_DA WHERE HSDW_SHORT_NM=?";
+        String sql1 = "SELECT COUNT(*) FROM BO_TJ_TJFRDW_DA WHERE HSDW_SHORT_CD=?";
+        String count = DBSql.getString(sql, new Object[]{HSDW_SHORT_NM});
+        String count1 = DBSql.getString(sql1, new Object[]{HSDW_SHORT_CD});
         log.error("com.awspaas.user.apps.gblc.GetDa_LIST_sql:{}", sql);
         if (count.equals("0") && count1.equals("0")) {
             ro.put("res", "T");
@@ -78,9 +106,42 @@ public class DataToQXController {
     }
 
     @Mapping("com.awspaas.user.apps.gblc.sqlValue")
-    public String getsqlValue(String sql) {
+    public String getsqlValue(UserContext me, String sql) {
         ResponseObject ro = ResponseObject.newOkResponse();
-        ro.put("res", SDK.getRuleAPI().executeAtScript("@sqlValue(" + sql + ")"));
+        String uid = me == null ? "" : me.getUID();
+        String trimmed = sql == null ? "" : sql.trim();
+        if (trimmed.endsWith(";")) {
+            trimmed = trimmed.substring(0, trimmed.length() - 1).trim();
+        }
+        // 后端加固：仅允许单条只读SELECT/with查询，禁止多语句、注释、@脚本转义及超长SQL
+        if (trimmed.isEmpty() || trimmed.length() > 2000
+                || !SQL_VALUE_READONLY_START.matcher(trimmed).matches()
+                || trimmed.contains(";") || trimmed.contains("--") || trimmed.contains("/*")
+                || trimmed.contains("*/") || trimmed.contains("@")) {
+            log.warn("com.awspaas.user.apps.gblc.sqlValue 拒绝非法SQL, uid={}, sql={}", uid, sql);
+            ro.err("仅允许执行单条只读SELECT查询");
+            return ro.toString();
+        }
+        int quoteCount = 0;
+        for (int i = 0; i < trimmed.length(); i++) {
+            if (trimmed.charAt(i) == '\'') {
+                quoteCount++;
+            }
+        }
+        if (quoteCount % 2 != 0) {
+            log.warn("com.awspaas.user.apps.gblc.sqlValue 拒绝引号不配对SQL, uid={}, sql={}", uid, sql);
+            ro.err("仅允许执行单条只读SELECT查询");
+            return ro.toString();
+        }
+        // 去除字符串字面量后再做关键字检查，避免误伤查询条件中的正常文本
+        String withoutLiterals = trimmed.replaceAll("'(?:[^']|'')*'", "''");
+        if (SQL_VALUE_FORBIDDEN.matcher(withoutLiterals).find()) {
+            log.warn("com.awspaas.user.apps.gblc.sqlValue 拒绝包含高危关键字的SQL, uid={}, sql={}", uid, sql);
+            ro.err("SQL包含不允许的关键字或系统对象");
+            return ro.toString();
+        }
+        log.info("com.awspaas.user.apps.gblc.sqlValue 执行只读查询, uid={}, sql={}", uid, trimmed);
+        ro.put("res", SDK.getRuleAPI().executeAtScript("@sqlValue(" + trimmed + ")"));
         return ro.toString();
     }
 

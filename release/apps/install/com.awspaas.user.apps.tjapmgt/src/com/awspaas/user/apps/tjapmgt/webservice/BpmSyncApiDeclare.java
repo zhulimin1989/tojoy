@@ -344,14 +344,14 @@ public class BpmSyncApiDeclare {
             String strDeptId = "";
             String zzdeptno = "";
             String strPathName = "";
-            String jbrSql = "select userid,userno,username from orguser where userid='" + jbr + "'";
-            RowMap jbrMap = DBSql.getMap(jbrSql);
+            String jbrSql = "select userid,userno,username from orguser where userid=?";
+            RowMap jbrMap = DBSql.getMap(jbrSql, new Object[]{jbr});
             if (jbrMap != null && !jbrMap.isEmpty()) {
                 boDGM.set("OPERATOR", jbr);
                 boDGM.set("OPERATOR_NO", jbrMap.getString("userno"));
 
-                String strDeptSql = "SELECT d.ID,d.DEPARTMENTNO FROM ORGUSER u left join orgdepartment d on d.id=u.departmentid WHERE u.USERID='" + jbr + "'";
-                RowMap zzdeptMap = DBSql.getMap(strDeptSql, new Object[]{});
+                String strDeptSql = "SELECT d.ID,d.DEPARTMENTNO FROM ORGUSER u left join orgdepartment d on d.id=u.departmentid WHERE u.USERID=?";
+                RowMap zzdeptMap = DBSql.getMap(strDeptSql, new Object[]{jbr});
                 if (zzdeptMap != null && !zzdeptMap.isEmpty()) {
                     strDeptId = zzdeptMap.getString("ID");
                     zzdeptno = zzdeptMap.getString("DEPARTMENTNO");
@@ -367,8 +367,8 @@ public class BpmSyncApiDeclare {
             String jbrbmno = fkbxm.getString("initiator_dept");
 
             if (!StringUtils.isEmpty(jbrbmno)) {
-                String jbrbmSql = "select d.id  from orgdepartment d left join orgusermap m on d.id=m.departmentid where m.userid='" + jbr + "' and d.departmentno='" + jbrbmno + "'";
-                strDeptId = DBSql.getString(jbrbmSql);
+                String jbrbmSql = "select d.id  from orgdepartment d left join orgusermap m on d.id=m.departmentid where m.userid=? and d.departmentno=?";
+                strDeptId = DBSql.getString(jbrbmSql, new Object[]{jbr, jbrbmno});
                 if (StringUtils.isEmpty(strDeptId) && (!zzdeptno.equals(jbrbmno))) {
                     return error("经办人发起身份【" + jbrbmno + "】不存在");
                 }
@@ -390,8 +390,8 @@ public class BpmSyncApiDeclare {
             String apv_bindid = fkbxm.getString("apv_bindid") != null ? fkbxm.getString("apv_bindid") : null;
             if (!StringUtils.isEmpty(apv_bindid)) {
                 String htSql = "select m.spdh,m.MA_CON_NO,m.con_nm,m.con_amt,m.ZFPHJ_AMT,m.con_pty,m.CON_TYPE_NM " +
-                        " from VIEW_EU_FKHTCD_INFO m where bindid='" + apv_bindid + "'  and m.ENDTIME is NOT NULL";
-                RowMap htMap = DBSql.getMap(htSql);
+                        " from VIEW_EU_FKHTCD_INFO m where bindid=?  and m.ENDTIME is NOT NULL";
+                RowMap htMap = DBSql.getMap(htSql, new Object[]{apv_bindid});
                 if (htMap != null && !htMap.isEmpty()) {
                     boDGM.set("CONTRACT_NUMBER", htMap.getString("spdh"));
                     boDGM.set("CONTRACT_AMOUNT", htMap.getString("con_amt"));
@@ -407,8 +407,8 @@ public class BpmSyncApiDeclare {
             }
 
             String ywx = checkRequired(fkbxm, "ywx", "业务线");
-            String ywxSql = "select YWX,SSJT,SSJTID from BO_EU_YWXWH where ywx='" + ywx + "'";
-            RowMap ywxMap = DBSql.getMap(ywxSql);
+            String ywxSql = "select YWX,SSJT,SSJTID from BO_EU_YWXWH where ywx=?";
+            RowMap ywxMap = DBSql.getMap(ywxSql, new Object[]{ywx});
 
             if (ywxMap != null && !ywxMap.isEmpty()) {
                 boDGM.set("YWX", ywx);
@@ -419,8 +419,8 @@ public class BpmSyncApiDeclare {
             }
 
             String yskm = checkRequired(fkbxm, "yskm", "预算科目");
-            String yskmSql = "select XL_LV2_PK,XL_LV2_nm,HTZF from BO_TJ_XJLLXM_DA where XL_LV2_PK='" + yskm + "' and  SFQY='1'";
-            RowMap yskmMap = DBSql.getMap(yskmSql);
+            String yskmSql = "select XL_LV2_PK,XL_LV2_nm,HTZF from BO_TJ_XJLLXM_DA where XL_LV2_PK=? and  SFQY='1'";
+            RowMap yskmMap = DBSql.getMap(yskmSql, new Object[]{yskm});
             if (yskmMap != null && !yskmMap.isEmpty()) {
                 boDGM.set("YSKM", yskmMap.getString("XL_LV2_nm"));
                 boDGM.set("XL_LV1_CD", yskmMap.getString("XL_LV2_PK"));
@@ -431,9 +431,9 @@ public class BpmSyncApiDeclare {
 
             String payee = checkRequired(fkbxm, "payee", "收款单位");
             String collection_account = checkRequired(fkbxm, "collection_account", "收款账号");
-            String strGysSql = "select UNIFIED_CD,GYSNM,GYSACCTNO from VIEW_TJ_SKGYS_DA where UNIFIED_CD='" +
-                    payee + "' and GYSACCTNO='" + collection_account + "'";
-            RowMap skdwMap = DBSql.getMap(strGysSql);
+            String strGysSql = "select UNIFIED_CD,GYSNM,GYSACCTNO from VIEW_TJ_SKGYS_DA where UNIFIED_CD=?" +
+                    " and GYSACCTNO=?";
+            RowMap skdwMap = DBSql.getMap(strGysSql, new Object[]{payee, collection_account});
             if (skdwMap != null && !skdwMap.isEmpty()) {
                 boDGM.set("PAYEE", skdwMap.getString("GYSNM"));
                 boDGM.set("PAYEE_PK", skdwMap.getString("UNIFIED_CD"));
@@ -445,14 +445,14 @@ public class BpmSyncApiDeclare {
             String payment_unit = checkRequired(fkbxm, "payment_unit", "付款单位");
             String strFrSql = "select DISTINCT f.UNIFIED_CD,f.DEPARTMENTNAME,fy.ywx from BO_TJ_TJFRDW_DA f " +
                     " left join BO_EU_FRDW_YWX fy on f.UNIFIED_CD=fy.UNIFIED_CD " +
-                    " where f.UNIFIED_CD='" + payment_unit + "' and fy.ywx='" + ywx + "' and f.CLOSED=0";
-            RowMap fkdwMap = DBSql.getMap(strFrSql, new Object[]{});
+                    " where f.UNIFIED_CD=? and fy.ywx=? and f.CLOSED=0";
+            RowMap fkdwMap = DBSql.getMap(strFrSql, new Object[]{payment_unit, ywx});
 
             if (fkdwMap != null && !fkdwMap.isEmpty()) {
                 boDGM.set("PAYMENT_UNIT", fkdwMap.getString("DEPARTMENTNAME"));
                 boDGM.set("PAYMENT_UNIT_PK", fkdwMap.getString("UNIFIED_CD"));
-                String strFkdwZHSql = "select DISTINCT UNIFIED_CD,ACCTNO,KHHNM from BO_TJ_TJFRDW_DA where UNIFIED_CD='" + payment_unit + "' and nvl(DEF,'')='Y' and CLOSED=0";
-                RowMap fkdwYHZHMap = DBSql.getMap(strFkdwZHSql, new Object[]{});
+                String strFkdwZHSql = "select DISTINCT UNIFIED_CD,ACCTNO,KHHNM from BO_TJ_TJFRDW_DA where UNIFIED_CD=? and nvl(DEF,'')='Y' and CLOSED=0";
+                RowMap fkdwYHZHMap = DBSql.getMap(strFkdwZHSql, new Object[]{payment_unit});
                 if (fkdwYHZHMap != null && !fkdwYHZHMap.isEmpty()) {
                     boDGM.set("PAYMENT_ACCOUNT", fkdwYHZHMap.getString("ACCTNO"));
                 }
@@ -504,8 +504,8 @@ public class BpmSyncApiDeclare {
                     String ywlx = checkRequired(dgfkBody, "ywlx", "业务类型");
                     String ywlxSql = "select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA " +
                             " where SFQY='1' and closed=0 and DJJZBS IN ('1','3','4','8','10','12','13') " +
-                            " and XL_LV3_PK='" + ywlx + "' and (XL_LV2_PK='" + yskm + "' or  XL_LV2_PK in('SZ04','SZ05'))  and XL_LV3_NM<>'业务退款'";
-                    RowMap ywlxMap = DBSql.getMap(ywlxSql);
+                            " and XL_LV3_PK=? and (XL_LV2_PK=? or  XL_LV2_PK in('SZ04','SZ05'))  and XL_LV3_NM<>'业务退款'";
+                    RowMap ywlxMap = DBSql.getMap(ywlxSql, new Object[]{ywlx, yskm});
                     if (ywlxMap != null && !ywlxMap.isEmpty()) {
                         boFks.set("BUSINESS_TYPE", ywlxMap.getString("XL_LV3_NM"));
                         boFks.set("BUSINESS_TYPE_PK", ywlxMap.getString("XL_LV3_PK"));
@@ -515,8 +515,8 @@ public class BpmSyncApiDeclare {
                     }
 
                     String xmmc = checkRequired(dgfkBody, "xmmc", "项目名称");
-                    String xmmcSql = " select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_FYXM_DA where PRJPK='" + xmmc + "'";
-                    RowMap xmmcMap = DBSql.getMap(xmmcSql);
+                    String xmmcSql = " select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_FYXM_DA where PRJPK=?";
+                    RowMap xmmcMap = DBSql.getMap(xmmcSql, new Object[]{xmmc});
                     if (xmmcMap != null && !xmmcMap.isEmpty()) {
                         boFks.set("ENTRY_NAME", xmmcMap.getString("PRJNM3"));
                         boFks.set("ENTRY_NAME_PK", xmmcMap.getString("PRJPK"));
@@ -525,8 +525,8 @@ public class BpmSyncApiDeclare {
                     }
 
                     String yt = checkRequired(dgfkBody, "yt", "用途");
-                    String ytSql = " select FKYWYT_NM,DA_ID from BO_TJ_FKYWYT_DA where DA_ID='" + yt + "' and CLOSED=0";
-                    RowMap ytMap = DBSql.getMap(ytSql);
+                    String ytSql = " select FKYWYT_NM,DA_ID from BO_TJ_FKYWYT_DA where DA_ID=? and CLOSED=0";
+                    RowMap ytMap = DBSql.getMap(ytSql, new Object[]{yt});
                     if (ytMap != null && !ytMap.isEmpty()) {
                         boFks.set("PURPOSE", ytMap.getString("FKYWYT_NM"));
                         boFks.set("PURPOSE_PK", ytMap.getString("DA_ID"));
@@ -550,8 +550,8 @@ public class BpmSyncApiDeclare {
                     String ywlx = checkRequired(dgcxBody, "ywlx", "业务类型");
                     String ywlxSql = "select XL_LV1_NM,XL_LV2_NM,XL_LV3_NM,XL_LV3_PK from BO_TJ_XJLLXM_DA " +
                             " where SFQY='1' and closed=0 and DJJZBS IN ('1','3','4','8','10','12','13') " +
-                            " and XL_LV3_PK='" + ywlx + "' and (XL_LV2_PK='" + yskm + "' or  XL_LV2_PK in('SZ04','SZ05'))  and XL_LV3_NM<>'业务退款'";
-                    RowMap ywlxMap = DBSql.getMap(ywlxSql, new Object[]{});
+                            " and XL_LV3_PK=? and (XL_LV2_PK=? or  XL_LV2_PK in('SZ04','SZ05'))  and XL_LV3_NM<>'业务退款'";
+                    RowMap ywlxMap = DBSql.getMap(ywlxSql, new Object[]{ywlx, yskm});
 
                     if (ywlxMap != null && !ywlxMap.isEmpty()) {
                         boBxs.set("BUSINESS_TYPE", ywlxMap.getString("XL_LV3_NM"));
@@ -562,8 +562,8 @@ public class BpmSyncApiDeclare {
                     }
 
                     String xmmc = checkRequired(dgcxBody, "xmmc", "项目名称");
-                    String xmmcSql = " select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_FYXM_DA where PRJPK='" + xmmc + "'";
-                    RowMap xmmcMap = DBSql.getMap(xmmcSql, new Object[]{});
+                    String xmmcSql = " select PRJNM1,PRJNM2,PRJNM3,PRJPK,PRJTYPE from VIEW_TJ_FYXM_DA where PRJPK=?";
+                    RowMap xmmcMap = DBSql.getMap(xmmcSql, new Object[]{xmmc});
 
                     if (xmmcMap != null && !xmmcMap.isEmpty()) {
                         boBxs.set("ENTRY_NAME", xmmcMap.getString("PRJNM3"));
@@ -574,8 +574,8 @@ public class BpmSyncApiDeclare {
 
                     String hsbm = checkRequired(dgcxBody, "hsbm", "核算部门");
                     String hsbmSql = " select DEPARTMENTNAME,UNIFIED_CD from VIEW_EU_CALCDEPT_DG " +
-                            " where PARENT_ID<>'1' and PK_ORG='" + payment_unit + "' and UNIFIED_CD='" + hsbm + "'";
-                    RowMap hsbmMap = DBSql.getMap(hsbmSql, new Object[]{});
+                            " where PARENT_ID<>'1' and PK_ORG=? and UNIFIED_CD=?";
+                    RowMap hsbmMap = DBSql.getMap(hsbmSql, new Object[]{payment_unit, hsbm});
 
                     if (hsbmMap != null && !hsbmMap.isEmpty()) {
                         boBxs.set("ACCOUNT_DEPARTMENT", hsbmMap.getString("DEPARTMENTNAME"));
