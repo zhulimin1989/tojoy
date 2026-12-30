@@ -37,9 +37,10 @@ public class fkExcelController {
     private static final String SQL_SUPPLIER_BY_ACCOUNT = "select UNIFIED_CD,GYSACCTNO from VIEW_TJ_SKGYS_DA "
             + "where GYSNM=? and GYSACCTNO=? order by UNIFIED_CD, GYSACCTNO";
     private static final String SQL_SUPPLIER_COUNT = "select count(*) CNT from VIEW_TJ_SKGYS_DA where GYSNM=?";
-    private static final String SQL_LEGAL_BY_FKDW = "select DISTINCT UNIFIED_CD from BO_TJ_TJFRDW_DA where DEPARTMENTNAME=? order by UNIFIED_CD";
+    private static final String SQL_LEGAL_BY_FKDW = "select DISTINCT UNIFIED_CD from BO_TJ_TJFRDW_DA "
+            + "where DEPARTMENTNAME=? and NVL(CLOSED,0)=0 order by UNIFIED_CD";
     private static final String SQL_DEFAULT_ACCOUNT = "select DISTINCT ACCTNO from BO_TJ_TJFRDW_DA "
-            + "where DEPARTMENTNAME=? and nvl(DEF,'~')='Y' order by ACCTNO";
+            + "where DEPARTMENTNAME=? and nvl(DEF,'~')='Y' and NVL(CLOSED,0)=0 order by ACCTNO";
 
     @Mapping("com.awspaas.user.apps.fkexcel.controller.fkExcelController")
     public String gsdrPlzd(UserContext uc, String zdType, String data) {
@@ -57,7 +58,7 @@ public class fkExcelController {
             int claimed = DBSql.update(buildClaimSql(type),
                     new Object[]{claimToken, strUid, type.fkTypeName, type.bxTypeName});
             if (claimed <= 0) {
-                ro.ok("当前没有可处理的待办数据（" + type.fkTypeName + "/" + type.bxTypeName + "待办为0条）");
+                ro.ok("当前无单可制单（" + type.fkTypeName + "/" + type.bxTypeName + "待办为0条或均处于处理中）");
                 return ro.toString();
             }
 
@@ -99,11 +100,11 @@ public class fkExcelController {
             Map<String, RowMap> contracts = loadContracts(htdhValues);
             Map<String, SupplierInfo> suppliers = loadSuppliers(supplierKeys);
             Map<String, String> ytPks = loadArchiveLookup("付款用途", "select FKYWYT_NM NAME, DA_ID PK "
-                    + "from BO_TJ_FKYWYT_DA where FKYWYT_NM in (%s)", ytValues);
+                    + "from BO_TJ_FKYWYT_DA where NVL(CLOSED,0)=0 and FKYWYT_NM in (%s)", ytValues);
             Map<String, String> ywlxPks = loadArchiveLookup("项目类型", "select XL_LV3_NM NAME, XL_LV3_PK PK "
-                    + "from BO_TJ_XJLLXM_DA where XL_LV3_NM in (%s)", ywlxValues);
+                    + "from BO_TJ_XJLLXM_DA where NVL(CLOSED,0)=0 and SFQY='1' and XL_LV3_NM in (%s)", ywlxValues);
             Map<String, String> xmmcPks = loadArchiveLookup("项目名称", "select PRJNM3 NAME, PRJPK PK "
-                    + "from VIEW_TJ_FYXM_DA where PRJNM3 in (%s)", xmmcValues);
+                    + "from VIEW_TJ_FYXM_DA where NVL(CLOSED,0)=0 and PRJNM3 in (%s)", xmmcValues);
             Map<String, RowMap> hsbmDepts = loadHsbmDepts(parsedRows, headArchives);
 
             String deptPath = OrgUserUtils.findDeptPath(strUid);
@@ -192,7 +193,10 @@ public class fkExcelController {
             // 第三阶段：创建流程与 BO；任意失败按已创建流程逆序补偿删除，并释放占位。
             List<String> createdProcIds = new ArrayList<String>();
             try {
+                // 续租并校验占位仍然有效，防止制单耗时超过30分钟被回收后重复制单
+                renewClaim(finalToken, finalUid, type, parsedRows.size());
                 for (GroupData g : groups.values()) {
+                    renewClaim(finalToken, finalUid, type, parsedRows.size());
                     String title = "对公付款导入批量制单-" + g.fkdw;
                     ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance(
                             PROC_DEF_ID, finalUid, title);
@@ -220,6 +224,9 @@ public class fkExcelController {
                         SDK.getBOAPI().create("BO_TJ_YC_BX_S", g.bxs, processInstance, uc);
                     }
                 }
+
+                // 创建流程期间再次续租，确保最终完成更新不会因占位过期而失败
+                renewClaim(finalToken, finalUid, type, parsedRows.size());
 
                 // 隐藏历史上已制单但可见标记未更新的同类数据（仅限当前用户、当前类型、已完成）。
                 DBSql.update(buildHideDoneSql(type),
@@ -281,6 +288,18 @@ public class fkExcelController {
         return "update BO_EU_FKBXDR set ISVISIBLE='否' where CREATEUSER=?"
                 + " and nvl(ISVISIBLE,'~')<>'否' and ZDFLAG='是' and CREATEDATE<=sysdate and "
                 + type.typeConditionSql();
+    }
+
+    /**
+     * 续租当前占位（刷新UPDATEDATE）并校验占位行数未变化；行数不一致说明占位已过期被回收或被其他请求抢占。
+     */
+    private static void renewClaim(String token, String uid, TypeConfig type, int expectedCount) throws BizException {
+        int renewed = DBSql.update("update BO_EU_FKBXDR set UPDATEDATE=sysdate where CREATEUSER=? and ZDFLAG=? and "
+                + type.typeConditionSql(), new Object[]{uid, token, type.fkTypeName, type.bxTypeName});
+        if (renewed != expectedCount) {
+            throw new BizException("待办数据占位已失效（预期" + expectedCount + "条，实际" + renewed
+                    + "条），本次制单已撤销，请刷新后重试");
+        }
     }
 
     private static void safeReleaseClaim(String token, String uid) {
@@ -354,6 +373,9 @@ public class fkExcelController {
             pr.amount = new BigDecimal(moneyStr);
         } catch (NumberFormatException e) {
             throw new BizException("第" + rowNo + "条明细金额格式不正确：" + moneyStr);
+        }
+        if (pr.amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BizException("第" + rowNo + "条明细金额必须大于0：" + moneyStr);
         }
         return pr;
     }

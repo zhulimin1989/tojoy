@@ -34,6 +34,11 @@ public class mvLsCxData implements IJob {
 		for (RowMap boFkbxM : lsBo) {
 			JSONObject joFkbxMData = new JSONObject();
 			String strDjrq = boFkbxM.getString("CREATEDATE");
+			if (strDjrq == null) {
+				strDjrq = "";
+			} else if (strDjrq.endsWith(".0")) {
+				strDjrq = strDjrq.substring(0, strDjrq.length() - 2);
+			}
 			// 应付组织（组织机构码）
 			joFkbxMData.put("zfdw", boFkbxM.get("FKDW_PK"));
 			joFkbxMData.put("sfzh", ""); // 员工身份证号
@@ -42,7 +47,7 @@ public class mvLsCxData implements IJob {
 			joFkbxMData.put("psn_acc", ""); // 员工银行账号
 			joFkbxMData.put("supplier", boFkbxM.get("SKDW_PK")); // 供应商（纳税人识别号）
 			joFkbxMData.put("sup_acc", boFkbxM.get("SKDWZH")); // 供应商银行账号
-			joFkbxMData.put("djrq", strDjrq.substring(0, strDjrq.length()-2)); // BPM单据日期
+			joFkbxMData.put("djrq", strDjrq); // BPM单据日期
 			joFkbxMData.put("djbh", boFkbxM.get("DJBH")); // BPM单据编号
 			joFkbxMData.put("jsfs", boFkbxM.get("JSFS")); // 结算方式 （名称）
 			joFkbxMData.put("dept", boFkbxM.get("HSBM_PK")); // 核算部门 （编码）
@@ -50,10 +55,10 @@ public class mvLsCxData implements IJob {
 			joFkbxMData.put("htcode", boFkbxM.get("HTDH")); // 合同编号
 			joFkbxMData.put("htmoney", boFkbxM.get("HTJE")); // 合同金额
 			String strJbr = boFkbxM.getString("JBR");
-			String strUserSql = "select USERNO,USERNAME from ORGUSER where USERID='" + strJbr + "'";
-			RowMap rmUser = DBSql.getMap(strUserSql, new Object[] {});
-			joFkbxMData.put("jbrcode", rmUser.getString("USERNO")); // 经办人工号
-			joFkbxMData.put("jbrname", rmUser.getString("USERNAME")); // 经办人姓名
+			String strUserSql = "select USERNO,USERNAME from ORGUSER where USERID=?";
+			RowMap rmUser = DBSql.getMap(strUserSql, new Object[] { strJbr });
+			joFkbxMData.put("jbrcode", rmUser == null ? "" : rmUser.getString("USERNO")); // 经办人工号
+			joFkbxMData.put("jbrname", rmUser == null ? "" : rmUser.getString("USERNAME")); // 经办人姓名
 			joFkbxMData.put("fktype", boFkbxM.get("FKTYPE")); // 付款业务类型
 			joFkbxMData.put("yftype", boFkbxM.get("YFTYPE")); // 应付业务类型
 			// 付款信息
@@ -85,7 +90,7 @@ public class mvLsCxData implements IJob {
 
 					joFksData.put("yt", boFks.get("FKYT_PK")); // 用途
 					joFksData.put("money", boFks.get("FKMXJE")); // 金额
-					joFksData.put("billbid", boFks.get("BINDID")); // BPM子表主键
+					joFksData.put("billbid", boFks.get("ID")); // BPM子表主键
 					jaFks.add(joFksData);
 				}
 			}
@@ -118,7 +123,7 @@ public class mvLsCxData implements IJob {
 					joBxsData.put("xmmc", strXmmc); // 项目名称（def1）
 
 					joBxsData.put("money", boBxs.get("BXMXJE")); // 金额
-					joBxsData.put("billbid", boBxs.get("BINDID")); // BPM子表主键
+					joBxsData.put("billbid", boBxs.get("ID")); // BPM子表主键
 					jaBxs.add(joBxsData);
 				}
 			}
@@ -133,9 +138,19 @@ public class mvLsCxData implements IJob {
 					joFjData.put("filename", boFj.get("FJM")); // 附件名称
 					// 附件url
 					List<FormFile> lsFiles = SDK.getBOAPI().getFiles(boFj.getString("ID"), "FJM");
+					if (lsFiles == null || lsFiles.isEmpty()) {
+						continue;
+					}
 					FormFile ffFile = lsFiles.get(0);
+					if (ffFile == null) {
+						continue;
+					}
 					DCContext dccFile = SDK.getBOAPI().getFileDCContext(ffFile);
-					joFjData.put("fileurl", dccFile.getDownloadURL().substring(1));
+					if (dccFile == null) {
+						continue;
+					}
+					String strDownloadUrl = dccFile.getDownloadURL();
+					joFjData.put("fileurl", strDownloadUrl == null ? "" : (strDownloadUrl.startsWith("/") ? strDownloadUrl.substring(1) : strDownloadUrl));
 					jaFjs.add(joFjData);
 				}
 			}
@@ -170,7 +185,7 @@ public class mvLsCxData implements IJob {
 				.connectTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
 				.writeTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS)
 				.readTimeout(fyglConst.TIME_OF_DURATION, TimeUnit.SECONDS).build();
-		MediaType mediaType = MediaType.parse("aplication/x-www-form-urlencoded");
+		MediaType mediaType = MediaType.parse("application/x-www-form-urlencoded");
 		RequestBody body = RequestBody.create(mediaType, strRequestData);
 		Request request = new Request.Builder().url(fyglConst.NCC_FYSQ_SJTB_URL).method("POST", body)
 				.addHeader("Content-Type", "application/x-www-form-urlencoded").build();

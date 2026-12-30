@@ -1,10 +1,13 @@
 package com.tojoy.apps.fygl.Controller;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.ProcessInstance;
 import com.actionsoft.bpms.bpmn.engine.model.run.delegate.TaskInstance;
+import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.commons.mvc.view.ResponseObject;
 import com.actionsoft.bpms.server.UserContext;
 import com.actionsoft.bpms.server.bind.annotation.Controller;
@@ -45,99 +48,71 @@ public class fykzController {
 	@Mapping("com.tojoy.apps.fygl.fykz.htyhs")
 	public String htyhs(UserContext uc, String yhs) {
 		ResponseObject ro = ResponseObject.newOkResponse();
-		String strOldCustnm = "";
-		String strOldYhsm = "";
-		JSONArray jaYhsData = JSONArray.fromObject(yhs);
-		for (Object element : jaYhsData) {
-			JSONObject joYhsData = JSONObject.fromObject(element);
-			String strCustnm = joYhsData.getString("custnm");
-			String strYhsm = joYhsData.getString("yhsm");
-			if (UtilString.isNotEmpty(strOldCustnm) && !strCustnm.equals(strOldCustnm)) {
-				throw new BPMNError("htyhs001", "选择的合同的我方单位不同，请修改为相同的我方单位后再提交！");
+		List<YhsRow> lsRows = parseYhsRows(yhs);
+		YhsRow first = lsRows.get(0);
+		String strTitle = uc.getUserName() + "发起的" + first.conno + "合同印花税申请";
+
+		ProcessInstance processInst = null;
+		try {
+			processInst = SDK.getProcessAPI()
+					.createBOProcessInstance("obj_e0475e40919b4cf8a044b297de5c136f", uc.getUID(), strTitle);
+			List<TaskInstance> lsTasks = SDK.getProcessAPI().start(processInst).fetchActiveTasks();
+			if (lsTasks == null || lsTasks.isEmpty()) {
+				throw new RuntimeException("合同印花税申请流程启动后未生成待办任务！");
 			}
-			if (UtilString.isNotEmpty(strOldYhsm) && !strYhsm.equals(strOldYhsm)) {
-				throw new BPMNError("htyhs002", "选择的合同的适用印花税税目不同，请修改为相同的适用印花税税目后再提交！");
+			TaskInstance taskInst = lsTasks.get(0);
+			SDK.getProcessAPI().setTrash(processInst.getId(), false);
+			SDK.getTaskAPI().setTrash(taskInst.getId(), false);
+
+			String strCustnm = first.custnm;
+			RowMap rmDw = DBSql.getMap("select DEPARTMENTNAME from BO_TJ_TJFRDW_DA where UNIFIED_CD=?",
+					new Object[] { first.pkcust });
+			if (rmDw != null && UtilString.isNotEmpty(rmDw.getString("DEPARTMENTNAME"))) {
+				strCustnm = rmDw.getString("DEPARTMENTNAME");
 			}
-			strOldCustnm = strCustnm;
-			strOldYhsm = strYhsm;
+
+			BO boJnyhsjl = new BO();
+			boJnyhsjl.set("WFDW", strCustnm); // 我方单位
+			boJnyhsjl.set("YHSM", first.yhsm); // 适用印花税税目
+			boJnyhsjl.set("JSJE", first.jsje); // 计税金额(元)
+			boJnyhsjl.set("YHSL", first.yhsl); // 税率
+			boJnyhsjl.set("YJSE", first.bdYjse); // 应交税额(元)
+			boJnyhsjl.set("YHSGX_ID", first.id); // 印花税更新标识
+			boJnyhsjl.set("CON_NO", first.conno); // 合同编号
+			boJnyhsjl.set("CON_PTY", first.conpty); // 签约方
+			boJnyhsjl.set("CON_AMT", first.conamt);
+			boJnyhsjl.set("SIGN_DT", first.signdt);
+			SDK.getBOAPI().create("BO_TJ_JNYHSJL", boJnyhsjl, processInst, uc);
+
+			// 为每一份选中的合同创建明细行
+			List<BO> lsJnyhsHt = new ArrayList<>();
+			for (YhsRow row : lsRows) {
+				BO boJnyhsHt = new BO();
+				boJnyhsHt.set("CON_NO", row.conno);
+				boJnyhsHt.set("JSJE", row.jsje);
+				boJnyhsHt.set("CON_PTY", row.conpty);
+				boJnyhsHt.set("YHSGX_ID", row.id);
+				lsJnyhsHt.add(boJnyhsHt);
+			}
+			SDK.getBOAPI().create("BO_TJ_JNYHS_HT", lsJnyhsHt, processInst, uc);
+
+			// 合同印花税申请单据URL
+			String url = SDK.getFormAPI().getFormURL("", uc.getSessionId(), processInst.getId(), taskInst.getId(), 1, "", "", "");
+			ro.put("info", "ok");
+			ro.put("url", url);
+			return ro.toString();
+		} catch (Exception ex) {
+			if (processInst != null) {
+				try {
+					SDK.getProcessAPI().deleteById(processInst.getId(), uc.getUID());
+				} catch (Exception e) {
+					// 清理流程实例失败时忽略，保留原始异常
+				}
+			}
+			ro.err(ex);
+			return ro.toString();
 		}
-
-		JSONObject joYhsData = JSONObject.fromObject(jaYhsData.get(0));
-		String strId = joYhsData.getString("id");
-		String strConno = joYhsData.getString("conno");
-		String strCustnm = joYhsData.getString("custnm");
-		String strConpty = joYhsData.getString("conpty");
-		String strJsje = joYhsData.getString("jsje");
-		String strYhsm = joYhsData.getString("yhsm");
-		String strYhsl = joYhsData.getString("yhsl");
-		String strConamt = joYhsData.getString("conamt");
-		String strSigndt = joYhsData.getString("signdt");
-		String strpkcust = joYhsData.getString("pkcust");
-
-		String strTitle = uc.getUserName() + "发起的" + strConno + "合同印花税申请";
-
-		ProcessInstance processInst = SDK.getProcessAPI()
-				.createBOProcessInstance("obj_e0475e40919b4cf8a044b297de5c136f", uc.getUID(), strTitle);
-		TaskInstance taskInst = SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
-		SDK.getProcessAPI().setTrash(processInst.getId(), false);
-		SDK.getTaskAPI().setTrash(taskInst.getId(), false);
-
-		BigDecimal bgJsje = new BigDecimal(strJsje);
-		BigDecimal bgYhsl = new BigDecimal(strYhsl);
-		BigDecimal bgYjse = bgJsje.multiply(bgYhsl);
-
-
-		strCustnm=DBSql.getString("select  DEPARTMENTNAME  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+strpkcust+"'");
-		BO boJnyhsjl = new BO();
-		boJnyhsjl.set("WFDW", strCustnm); // 我方单位
-		boJnyhsjl.set("YHSM", strYhsm); // 适用印花税税目
-		boJnyhsjl.set("JSJE", strJsje); // 计税金额(元)
-		boJnyhsjl.set("YHSL", strYhsl); // 税率
-		boJnyhsjl.set("YJSE", bgYjse); // 应交税额(元)
-		boJnyhsjl.set("YHSGX_ID", strId); // 印花税更新标识
-		boJnyhsjl.set("CON_NO", strConno); // 合同编号
-		boJnyhsjl.set("CON_PTY", strConpty); // 签约方
-		boJnyhsjl.set("CON_AMT", strConamt);
-		boJnyhsjl.set("SIGN_DT", strSigndt);
-		SDK.getBOAPI().create("BO_TJ_JNYHSJL", boJnyhsjl, processInst, uc);
-
-//		for (int i = 0; i < jaYhsData.size(); i++) {
-//			joYhsData = JSONObject.fromObject(jaYhsData.get(i));
-//			String strId = joYhsData.getString("id");
-//			String strConno = joYhsData.getString("conno");
-//			String strCustnm = joYhsData.getString("custnm");
-//			String strConpty = joYhsData.getString("conpty");
-//			String strJsje = joYhsData.getString("jsje");
-//			String strYhsm = joYhsData.getString("yhsm");
-//			String strYhsl = joYhsData.getString("yhsl");
-//			if (i == 0) {
-//				BigDecimal bgJsje = new BigDecimal(strJsje);
-//				BigDecimal bgYhsl = new BigDecimal(strYhsl);
-//				BigDecimal bgYjse = bgJsje.multiply(bgYhsl);
-//				BO boJnyhsjl = new BO();
-//				boJnyhsjl.set("WFDW", strCustnm);
-//				boJnyhsjl.set("YHSM", strYhsm);
-//				boJnyhsjl.set("JSJE", strJsje);
-//				boJnyhsjl.set("YHSL", strYhsl);
-//				boJnyhsjl.set("YJSE", bgYjse);
-//				SDK.getBOAPI().create("BO_TJ_JNYHSJL", boJnyhsjl, processInst, uc);
-//			}
-//			BO boJnyhsHt = new BO();
-//			boJnyhsHt.set("CON_NO", strConno);
-//			boJnyhsHt.set("JSJE", strJsje);
-//			boJnyhsHt.set("CON_PTY", strConpty);
-//			boJnyhsHt.set("YHSGX_ID", strId);
-//			SDK.getBOAPI().create("BO_TJ_JNYHS_HT", boJnyhsHt, processInst, uc);
-//		}
-
-		// 合同印花税申请单据URL
-		String url = SDK.getFormAPI().getFormURL("", uc.getSessionId(), processInst.getId(), taskInst.getId(), 1, "",
-				"", "");
-		ro.put("info", "ok");
-		ro.put("url", url);
-		return ro.toString();
 	}
-
 
 	/**
 	 * 发起非合同印花税流程并初始化部分数据
@@ -149,76 +124,72 @@ public class fykzController {
 	@Mapping("com.tojoy.apps.fygl.fykz.Nhtyhs")
 	public String Nhtyhs(UserContext uc, String yhs) {
 		ResponseObject ro = ResponseObject.newOkResponse();
-		String strOldCustnm = "";
-		String strOldYhsm = "";
-		JSONArray jaYhsData = JSONArray.fromObject(yhs);
-		for (Object element : jaYhsData) {
-			JSONObject joYhsData = JSONObject.fromObject(element);
-			String strCustnm = joYhsData.getString("custnm");
-			String strYhsm = joYhsData.getString("yhsm");
-			if (UtilString.isNotEmpty(strOldCustnm) && !strCustnm.equals(strOldCustnm)) {
-				throw new BPMNError("htyhs001", "选择的合同的我方单位不同，请修改为相同的我方单位后再提交！");
+		List<YhsRow> lsRows = parseYhsRows(yhs);
+		YhsRow first = lsRows.get(0);
+		String strTitle = uc.getUserName() + "发起的" + first.conno + "合同印花税申请";
+
+		ProcessInstance processInst = null;
+		try {
+			processInst = SDK.getProcessAPI()
+					.createBOProcessInstance("obj_b87ac6e2cece4e178ff5b9287ac49b79", uc.getUID(), strTitle);
+			List<TaskInstance> lsTasks = SDK.getProcessAPI().start(processInst).fetchActiveTasks();
+			if (lsTasks == null || lsTasks.isEmpty()) {
+				throw new RuntimeException("非合同印花税申请流程启动后未生成待办任务！");
 			}
-			if (UtilString.isNotEmpty(strOldYhsm) && !strYhsm.equals(strOldYhsm)) {
-				throw new BPMNError("htyhs002", "选择的合同的适用印花税税目不同，请修改为相同的适用印花税税目后再提交！");
+			TaskInstance taskInst = lsTasks.get(0);
+			SDK.getProcessAPI().setTrash(processInst.getId(), false);
+			SDK.getTaskAPI().setTrash(taskInst.getId(), false);
+
+			String strCustnm = first.custnm;
+			String HSDW_SHORT_CD = "";
+			RowMap rmDw = DBSql.getMap("select DEPARTMENTNAME,HSDW_SHORT_CD from BO_TJ_TJFRDW_DA where UNIFIED_CD=?",
+					new Object[] { first.pkcust });
+			if (rmDw != null) {
+				if (UtilString.isNotEmpty(rmDw.getString("DEPARTMENTNAME"))) {
+					strCustnm = rmDw.getString("DEPARTMENTNAME");
+				}
+				HSDW_SHORT_CD = rmDw.getString("HSDW_SHORT_CD") == null ? "" : rmDw.getString("HSDW_SHORT_CD");
 			}
-			strOldCustnm = strCustnm;
-			strOldYhsm = strYhsm;
+
+			// 为每一份选中的合同创建一条非合同印花税记录
+			List<BO> lsQtyhssjl = new ArrayList<>();
+			for (YhsRow row : lsRows) {
+				BO boJnyhsjl = new BO();
+				boJnyhsjl.set("OUR_COMPANY_NAME", strCustnm); // 我方单位
+				boJnyhsjl.set("HSDW_SHORT_CD", HSDW_SHORT_CD); // 单位简码
+				boJnyhsjl.set("STAMP_TAX_ITEM", row.yhsm); // 适用印花税税目
+				boJnyhsjl.set("TAX_PAYABLE", row.jsje); // 计税金额(元)
+				boJnyhsjl.set("TAX_RATE", row.yhsl); // 税率
+				boJnyhsjl.set("TAX_AMOUNT", row.bdYjse); // 应交税额(元)
+				boJnyhsjl.set("YHSGX_ID", row.id); // 印花税更新标识
+				boJnyhsjl.set("OPPOSITE_COMPANY_NAME", row.conpty); // 签约方
+				boJnyhsjl.set("AMT", row.conamt);
+				boJnyhsjl.set("ZZNM", row.connm);
+				boJnyhsjl.set("QDRQ", row.signdt);
+				lsQtyhssjl.add(boJnyhsjl);
+			}
+			SDK.getBOAPI().create("BO_TJ_QTYHSSJL", lsQtyhssjl, processInst, uc);
+
+			// 合同印花税申请单据URL
+			String url = SDK.getFormAPI().getFormURL("", uc.getSessionId(), processInst.getId(), taskInst.getId(), 1, "", "", "");
+			ro.put("info", "ok");
+			ro.put("url", url);
+			return ro.toString();
+		} catch (Exception ex) {
+			if (processInst != null) {
+				try {
+					SDK.getProcessAPI().deleteById(processInst.getId(), uc.getUID());
+				} catch (Exception e) {
+					// 清理流程实例失败时忽略，保留原始异常
+				}
+			}
+			ro.err(ex);
+			return ro.toString();
 		}
-
-		JSONObject joYhsData = JSONObject.fromObject(jaYhsData.get(0));
-		String strId = joYhsData.getString("id");
-		String strConno = joYhsData.getString("conno");
-		String strCustnm = joYhsData.getString("custnm");
-		String strConpty = joYhsData.getString("conpty");
-		String strJsje = joYhsData.getString("jsje");
-		String strYhsm = joYhsData.getString("yhsm");
-		String strYhsl = joYhsData.getString("yhsl");
-		String strConamt = joYhsData.getString("conamt");
-		String strSigndt = joYhsData.getString("signdt");
-		String strpkcust = joYhsData.getString("pkcust");
-		String connm = joYhsData.getString("connm");
-
-		String strTitle = uc.getUserName() + "发起的" + strConno + "合同印花税申请";
-
-		ProcessInstance processInst = SDK.getProcessAPI()
-				.createBOProcessInstance("obj_b87ac6e2cece4e178ff5b9287ac49b79", uc.getUID(), strTitle);
-		TaskInstance taskInst = SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
-		SDK.getProcessAPI().setTrash(processInst.getId(), false);
-		SDK.getTaskAPI().setTrash(taskInst.getId(), false);
-
-		BigDecimal bgJsje = new BigDecimal(strJsje);
-		BigDecimal bgYhsl = new BigDecimal(strYhsl);
-		BigDecimal bgYjse = bgJsje.multiply(bgYhsl);
-
-
-		strCustnm=DBSql.getString("select  DEPARTMENTNAME  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+strpkcust+"'");
-		String	HSDW_SHORT_CD=DBSql.getString("select  HSDW_SHORT_CD  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+strpkcust+"'");
-		BO boJnyhsjl = new BO();
-		boJnyhsjl.set("OUR_COMPANY_NAME", strCustnm); // 我方单位
-		boJnyhsjl.set("HSDW_SHORT_CD", HSDW_SHORT_CD); // 单位简码
-		boJnyhsjl.set("STAMP_TAX_ITEM", strYhsm); // 适用印花税税目
-		boJnyhsjl.set("TAX_PAYABLE", strJsje); // 计税金额(元)
-		boJnyhsjl.set("TAX_RATE", strYhsl); // 税率
-		boJnyhsjl.set("TAX_AMOUNT", bgYjse); // 应交税额(元)
-		boJnyhsjl.set("YHSGX_ID", strId); // 印花税更新标识
-		boJnyhsjl.set("OPPOSITE_COMPANY_NAME", strConpty); // 签约方
-		boJnyhsjl.set("AMT", strConamt);
-		boJnyhsjl.set("ZZNM", connm);
-		boJnyhsjl.set("QDRQ", strSigndt);
-		SDK.getBOAPI().create("BO_TJ_QTYHSSJL", boJnyhsjl, processInst, uc);
-
-
-		// 合同印花税申请单据URL
-		String url = SDK.getFormAPI().getFormURL("", uc.getSessionId(), processInst.getId(), taskInst.getId(), 1, "",
-				"", "");
-		ro.put("info", "ok");
-		ro.put("url", url);
-		return ro.toString();
 	}
 
 	/**
-	 * 根据合同申请ID返回对应的申请单地址
+	 * 根据合同申请ID返回对应的申请单地址（校验当前用户对该合同申请单的查看权限）
 	 *
 	 * @author 张志东
 	 * @param uc
@@ -229,14 +200,207 @@ public class fykzController {
 	public String htsqcklj(UserContext uc, String htsqid) {
 		ResponseObject ro = ResponseObject.newOkResponse();
 		try {
-			String strHtSql = "select BINDID from BO_TJ_HTSQJL where ID='" + htsqid + "'";
-			String strInstId = DBSql.getString(strHtSql);
+			if (UtilString.isEmpty(htsqid)) {
+				ro.err("缺少合同申请单ID，无法打开！");
+				return ro.toString();
+			}
+			BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", htsqid).detail();
+			if (boHtsq == null) {
+				ro.err("未找到对应的合同申请单！");
+				return ro.toString();
+			}
+			if (!hasHtsqckPermission(boHtsq, uc.getUID())) {
+				ro.err("您没有查看该合同申请单的权限！");
+				return ro.toString();
+			}
+			String strInstId = boHtsq.getString("BINDID");
+			if (UtilString.isEmpty(strInstId)) {
+				ro.err("该合同申请单尚未生成流程实例，无法打开！");
+				return ro.toString();
+			}
 			String formUrl = SDK.getFormAPI().getFormURL("", uc.getSessionId(), strInstId, "", 1, "", "", "");
-			// ro.ok("合同申请单Url获取处理成功");
 			ro.setData(formUrl);
 		} catch (Exception ex) {
 			ro.err(ex);
 		}
 		return ro.toString();
+	}
+
+	/**
+	 * 解析并校验全部印花税合同行（先校验后启动流程）
+	 */
+	private List<YhsRow> parseYhsRows(String yhs) {
+		JSONArray jaYhsData;
+		try {
+			jaYhsData = JSONArray.fromObject(yhs);
+		} catch (Exception e) {
+			throw new BPMNError("htyhs000", "选择的合同数据格式不正确，请重新选择后再提交！");
+		}
+		if (jaYhsData == null || jaYhsData.isEmpty()) {
+			throw new BPMNError("htyhs000", "请选择需要申请印花税的合同！");
+		}
+		List<YhsRow> lsRows = new ArrayList<>();
+		String strOldCustnm = null;
+		String strOldYhsm = null;
+		String strOldPkcust = null;
+		for (Object element : jaYhsData) {
+			JSONObject joYhsData = JSONObject.fromObject(element);
+			YhsRow row = new YhsRow();
+			row.id = trim(joYhsData.optString("id", ""));
+			row.conno = trim(joYhsData.optString("conno", ""));
+			row.custnm = trim(joYhsData.optString("custnm", ""));
+			row.conpty = trim(joYhsData.optString("conpty", ""));
+			row.jsje = trim(joYhsData.optString("jsje", ""));
+			row.yhsm = trim(joYhsData.optString("yhsm", ""));
+			row.yhsl = trim(joYhsData.optString("yhsl", ""));
+			row.conamt = trim(joYhsData.optString("conamt", ""));
+			row.signdt = trim(joYhsData.optString("signdt", ""));
+			row.pkcust = trim(joYhsData.optString("pkcust", ""));
+			row.connm = trim(joYhsData.optString("connm", ""));
+			if (row.id.isEmpty() || row.conno.isEmpty() || row.pkcust.isEmpty() || row.yhsm.isEmpty()) {
+				throw new BPMNError("htyhs003", "选择的合同数据不完整（缺少合同标识、合同编号、我方单位或印花税税目），请重新选择后再提交！");
+			}
+			if (strOldCustnm != null && !row.custnm.equals(strOldCustnm)) {
+				throw new BPMNError("htyhs001", "选择的合同的我方单位不同，请修改为相同的我方单位后再提交！");
+			}
+			if (strOldYhsm != null && !row.yhsm.equals(strOldYhsm)) {
+				throw new BPMNError("htyhs002", "选择的合同的适用印花税税目不同，请修改为相同的适用印花税税目后再提交！");
+			}
+			if (strOldPkcust != null && !row.pkcust.equals(strOldPkcust)) {
+				throw new BPMNError("htyhs004", "选择的合同的我方单位不一致，请修改为相同的我方单位后再提交！");
+			}
+			try {
+				row.bdJsje = new BigDecimal(row.jsje);
+				row.bdYhsl = new BigDecimal(row.yhsl);
+			} catch (NumberFormatException e) {
+				throw new BPMNError("htyhs005", "合同[" + row.conno + "]的计税金额或税率格式不正确，请确认后再提交！");
+			}
+			if (row.bdJsje.compareTo(BigDecimal.ZERO) < 0 || row.bdYhsl.compareTo(BigDecimal.ZERO) < 0) {
+				throw new BPMNError("htyhs006", "合同[" + row.conno + "]的计税金额或税率不能为负数，请确认后再提交！");
+			}
+			row.bdYjse = row.bdJsje.multiply(row.bdYhsl);
+			strOldCustnm = row.custnm;
+			strOldYhsm = row.yhsm;
+			strOldPkcust = row.pkcust;
+			lsRows.add(row);
+		}
+		return lsRows;
+	}
+
+	private String trim(String str) {
+		return str == null ? "" : str.trim();
+	}
+
+	/**
+	 * 合同申请单查看权限：管理员、经办人、合同审批人(HTSPRS)、合同查询授权(BO_TJ_HTCXSQ)
+	 */
+	private boolean hasHtsqckPermission(BO boHtsq, String strUid) {
+		if (boHtsq == null || UtilString.isEmpty(strUid)) {
+			return false;
+		}
+		if ("admin".equals(strUid)) {
+			return true;
+		}
+		if (strUid.equals(boHtsq.getString("OPERATOR"))) {
+			return true;
+		}
+		if (containsUserToken(boHtsq.getString("HTSPRS"), strUid)) {
+			return true;
+		}
+		if ("草稿".equals(boHtsq.getString("APV_ST"))) {
+			return false;
+		}
+		List<RowMap> lsSq = DBSql.getMaps(
+				"select SQTYPE,OWNERSHIP,CON_PTY,CON_TYPE_LVL1,CON_TYPE_LVL2,CON_TYPE_LVL3 from BO_TJ_HTCXSQ where SQUSERID=?",
+				new Object[] { strUid });
+		if (lsSq == null || lsSq.isEmpty()) {
+			return false;
+		}
+		for (RowMap mSq : lsSq) {
+			if ("1".equals(mSq.getString("SQTYPE"))) {
+				return true;
+			}
+		}
+		for (RowMap mSq : lsSq) {
+			boolean bOk = true;
+			if ("2".equals(mSq.getString("SQTYPE"))) {
+				if (UtilString.isNotEmpty(mSq.getString("OWNERSHIP"))) {
+					bOk = matchTokenList(mSq.getString("OWNERSHIP"), boHtsq.getString("OWNERSHIP"));
+				}
+			} else {
+				if (UtilString.isNotEmpty(mSq.getString("CON_PTY"))) {
+					bOk = containsAnyToken(boHtsq.getString("CON_PTY"), mSq.getString("CON_PTY"));
+				}
+			}
+			if (bOk && UtilString.isNotEmpty(mSq.getString("CON_TYPE_LVL1"))) {
+				bOk = matchTokenList(mSq.getString("CON_TYPE_LVL1"), boHtsq.getString("CON_TYPE_LVL1"));
+			}
+			if (bOk && UtilString.isNotEmpty(mSq.getString("CON_TYPE_LVL2"))) {
+				bOk = matchTokenList(mSq.getString("CON_TYPE_LVL2"), boHtsq.getString("CON_TYPE_LVL2"));
+			}
+			if (bOk && UtilString.isNotEmpty(mSq.getString("CON_TYPE_LVL3"))) {
+				bOk = matchTokenList(mSq.getString("CON_TYPE_LVL3"), boHtsq.getString("CON_TYPE_LVL3"));
+			}
+			if (bOk) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean containsUserToken(String strUsers, String strUid) {
+		if (UtilString.isEmpty(strUsers) || UtilString.isEmpty(strUid)) {
+			return false;
+		}
+		String[] arrUsers = strUsers.split(",");
+		for (String strUser : arrUsers) {
+			if (strUid.equals(strUser.trim())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean matchTokenList(String strConfigList, String strValue) {
+		if (UtilString.isEmpty(strConfigList) || UtilString.isEmpty(strValue)) {
+			return false;
+		}
+		String[] arrConfig = strConfigList.split(",");
+		for (String strTmp : arrConfig) {
+			if (strValue.equals(strTmp.trim())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean containsAnyToken(String strFieldValue, String strConfigList) {
+		if (UtilString.isEmpty(strFieldValue) || UtilString.isEmpty(strConfigList)) {
+			return false;
+		}
+		String[] arrConfig = strConfigList.split(",");
+		for (String strTmp : arrConfig) {
+			if (UtilString.isNotEmpty(strTmp) && strFieldValue.contains(strTmp.trim())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static class YhsRow {
+		String id;
+		String conno;
+		String custnm;
+		String conpty;
+		String jsje;
+		String yhsm;
+		String yhsl;
+		String conamt;
+		String signdt;
+		String pkcust;
+		String connm;
+		BigDecimal bdJsje;
+		BigDecimal bdYhsl;
+		BigDecimal bdYjse;
 	}
 }

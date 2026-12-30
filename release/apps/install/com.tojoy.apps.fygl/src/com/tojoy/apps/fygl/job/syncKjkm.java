@@ -85,12 +85,12 @@ public class syncKjkm implements IJob {
                 + " LEFT JOIN bd_defdoc cbxt ON cbxt.pk_defdoc=d.def4 "
                 + " LEFT JOIN bd_defdoc bs ON bs.pk_defdoc=d.def3 "
                 + " WHERE l.code='GL0004' AND d.def2='3'"
-                + " AND ((" + " TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
+                + " AND ((" + " TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ))";
         List<RowMap> lsLv3Data = rdsapi.getMaps(strLv3Sql);
 
         String strLv2Sql = "SELECT d.pk_defdoc AS DA_ID,NVL(pd.pk_defdoc,1) AS PARENT_ID,d.name AS SZXMZZ,d.def1 AS UNIFIED_CD,"
@@ -187,12 +187,12 @@ public class syncKjkm implements IJob {
                 + " d.modifiedtime AS VERSION_DATE,d.enablestate AS CLOSED" + " FROM bd_defdoc d"
                 + " LEFT JOIN bd_defdoclist l ON d.pk_defdoclist = l.pk_defdoclist"
                 + " LEFT JOIN bd_defdoc pd ON pd.pk_defdoc = d.pid" + " WHERE l.code = 'GL0003' AND d.def2='3'"
-                + " AND ((" + " TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))" + " ORDER BY pd.pk_defdoc desc";
+                + " AND ((" + " TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ))" + " ORDER BY pd.pk_defdoc desc";
         List<RowMap> lsLv3Data = rdsapi.getMaps(strLv3Sql, new Object[]{});
 
         String strLv2Sql = "SELECT d.pk_defdoc AS DA_ID,NVL(pd.pk_defdoc,1) AS PARENT_ID,d.name AS SSXM,d.def1 AS UNIFIED_CD,"

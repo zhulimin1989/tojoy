@@ -77,16 +77,19 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
 
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
-        if (strHtsqId == null || strHtsqId.isEmpty()) {
-            return true;
-        }
-
-        //根据合同ID获取合同申请表
-        BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
+        //结算方式（冲销判断在合同分支外也要使用）
+        String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
         //是否开口 0：否  1：是
         String IS_KAIKOU = "";
         //二合一：0 历史单据：1
         String state = "";
+        BO boHtsq = null;
+        BigDecimal bdHtamt = baseUtil.safeDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
+        //合同单号
+        String strHtbh = boFkbx.getString("CONTRACT_NUMBER");
+        if (!UtilString.isEmpty(strHtsqId)) {
+        //根据合同ID获取合同申请表
+        boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
 
         if (boHtsq != null) {
             IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
@@ -97,6 +100,9 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                 IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
                 state = "0";
             }
+        }
+        if (boHtsq == null) {
+            throw new BPMNError("关联合同不存在，请重新关联后提交！");
         }
 
         String bindid = boHtsq.getString("BINDID");
@@ -111,11 +117,6 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
             }
         }
 
-        BigDecimal bdHtamt = baseUtil.safeDecimal(boFkbx.getString("CONTRACT_AMOUNT"));
-        //结算方式
-        String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
-        //合同单号
-        String strHtbh = boFkbx.getString("CONTRACT_NUMBER");
         if (!"冲销".equals(strJslx) && "0".equals(state)) {
             //收款单位
             String PAYEE_PK = boFkbx.getString("PAYEE_PK");
@@ -124,6 +125,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
             if ("0".equals(stateo)) {
                 throw new BPMNError("PayeeError", "收款单位与合同资金计划收款单位不符！");
             }
+        }
         }
 
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
@@ -170,7 +172,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                 throw new BPMNError("dgApplyFormCompleteValidate02", "您没有可用的工作经费额度，工作经费字段不能选是！");
             }
 
-        } else {
+        } else if (!UtilString.isEmpty(strHtsqId)) {
             // 合同金额校验
 
             String htSql = "select distinct CON_CATEGORY from BO_TJ_HTSQJL where MA_CON_NO='" + strHtbh + "' or CON_NO='" + strHtbh + "' ";
@@ -249,7 +251,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
             }
         }
         String TOTAL_PAYMENT = boFkbx.getString("TOTAL_PAYMENT");
-        if (!"冲销".equals(strJslx) && (TOTAL_PAYMENT.isEmpty() || "0".equals(TOTAL_PAYMENT))) {
+        if (!"冲销".equals(strJslx) && (UtilString.isEmpty(TOTAL_PAYMENT) || "0".equals(TOTAL_PAYMENT))) {
             throw new BPMNError("无付款金额！");
         }
 

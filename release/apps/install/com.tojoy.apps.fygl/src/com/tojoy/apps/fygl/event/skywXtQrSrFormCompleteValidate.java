@@ -36,11 +36,10 @@ public class skywXtQrSrFormCompleteValidate extends InterruptListener implements
         List<RowMap> dataList = DBSql.getMaps(sql);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
+                // YWZL 为业务种类（1:收款|2:退款），与应收明细BO定义一致，不再错误匹配现金流量项目档案
                 String BUSINESS_TYPE = rowMap.getString("YWZL");
-                String BUSINESS_TYPE_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_NM='" + BUSINESS_TYPE + "'";
-                int BUSINESS_TYPE_iCkCnt = DBSql.getInt(BUSINESS_TYPE_Sql, "BM_CNT");
-                if (BUSINESS_TYPE_iCkCnt == 0) {
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "业务类型" + BUSINESS_TYPE + "不匹配，请修改后再提交！");
+                if (!"1".equals(BUSINESS_TYPE) && !"2".equals(BUSINESS_TYPE)) {
+                    throw new BPMNError("dgApplyFormCompleteValidate03", "业务种类" + BUSINESS_TYPE + "不合法（1:收款|2:退款），请修改后再提交！");
                 }
             }
         }
@@ -48,6 +47,9 @@ public class skywXtQrSrFormCompleteValidate extends InterruptListener implements
 
         //经办人部门全路径
         String OPERATOR_DEPARTMENT = boFkbx.getString("JBRBM");
+        if (OPERATOR_DEPARTMENT == null) {
+            OPERATOR_DEPARTMENT = "";
+        }
         //付款单位pk
         String PAYMENT_UNIT_PK = boFkbx.getString("SKDW_PK");
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
@@ -60,27 +62,53 @@ public class skywXtQrSrFormCompleteValidate extends InterruptListener implements
         }
 
         String sate = DBSql.getString(sqljy);
-        if (sate.equals("0")) {
+        if (sate == null || "0".equals(sate)) {
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
 
         List<BO> lsboYss = ctx.getBOQuery("BO_TJ_YC_YS_S").list();
-        for (BO boYss : lsboYss) {
-            // 对款编号
-            String strDkbh = boYss.getString("DKBH");
-            // 金额
-            BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE"));
-            // 收款金额
-            BigDecimal bdDkje = new BigDecimal(boYss.getString("SKJE"));
-            // 累计确认收入金额
-            BigDecimal bdLjqrsrje = new BigDecimal(boYss.getString("LJQRSRJE"));
-            BigDecimal bdLjTmp;
-            bdLjTmp = bdLjqrsrje.add(bdYsje);
-            if (bdLjTmp.compareTo(bdDkje) > 0) {
-                throw new BPMNError("skywXtQrSrFormCompleteValidate01", strDkbh + "的确认收入金额超出到款金额，请确认并修改后再提交！");
+        if (lsboYss != null) {
+            for (BO boYss : lsboYss) {
+                if (boYss == null) {
+                    continue;
+                }
+                // 对款编号
+                String strDkbh = boYss.getString("DKBH");
+                // 金额
+                BigDecimal bdYsje = reqDec(boYss.getString("YSJE"), "确认收入金额");
+                if (bdYsje.compareTo(BigDecimal.ZERO) < 0) {
+                    throw new BPMNError("skywXtQrSrFormCompleteValidate02", strDkbh + "的确认收入金额不能为负数，请确认并修改后再提交！");
+                }
+                // 收款金额
+                BigDecimal bdDkje = dec(boYss.getString("SKJE"));
+                // 累计确认收入金额
+                BigDecimal bdLjqrsrje = dec(boYss.getString("LJQRSRJE"));
+                BigDecimal bdLjTmp;
+                bdLjTmp = bdLjqrsrje.add(bdYsje);
+                if (bdLjTmp.compareTo(bdDkje) > 0) {
+                    throw new BPMNError("skywXtQrSrFormCompleteValidate01", strDkbh + "的确认收入金额超出到款金额，请确认并修改后再提交！");
+                }
             }
         }
         return true;
+    }
+
+    private BigDecimal dec(String str) {
+        if (str == null || str.trim().isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+        return new BigDecimal(str.trim());
+    }
+
+    private BigDecimal reqDec(String str, String label) {
+        if (str == null || str.trim().isEmpty()) {
+            throw new BPMNError("金额[" + label + "]为空，请确认并修改后再提交！");
+        }
+        try {
+            return new BigDecimal(str.trim());
+        } catch (NumberFormatException e) {
+            throw new BPMNError("金额[" + label + "]格式不正确：" + str);
+        }
     }
 
 }

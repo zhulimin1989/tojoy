@@ -27,15 +27,22 @@ public class fkywDgJbrTaskAfterUndo extends ExecuteListener implements ExecuteLi
     @Override
     public void execute(ProcessExecutionContext ctx) throws Exception {
         BO boFkbx = ctx.getBO("BO_TJ_YC_FKBX_M");
-        BigDecimal bdFkje = new BigDecimal(boFkbx.getString("FKJEHJ"));
-        BigDecimal bdBxje = new BigDecimal(boFkbx.getString("BXJEHJ"));
+        if (boFkbx == null) {
+            return;
+        }
+        BigDecimal bdFkje = dec(boFkbx.getString("FKJEHJ"));
+        BigDecimal bdBxje = dec(boFkbx.getString("BXJEHJ"));
         String strHtsqId = boFkbx.getString("HTSQID");
         BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
-        BigDecimal bdHtyf = new BigDecimal(boHtsq.getString("ZFKZJE"));
-        BigDecimal bdHtKp = new BigDecimal(boHtsq.getString("KPKZJE"));
+        if (boHtsq == null) {
+            return;
+        }
+        BigDecimal bdHtyf = dec(boHtsq.getString("ZFKZJE"));
+        BigDecimal bdHtKp = dec(boHtsq.getString("KPKZJE"));
 
-        BigDecimal bdTmp1 = BigDecimal.ZERO; 
-        BigDecimal bdTmp2 = BigDecimal.ZERO; 
+        //仅 FKTYPE/YFTYPE 命中 1/2 时调整对应控制金额；未知/空类型保留原值
+        BigDecimal bdTmp1 = bdHtyf;
+        BigDecimal bdTmp2 = bdHtKp;
         if ("1".equals(boFkbx.get("FKTYPE"))) {
             bdTmp1 = bdHtyf.subtract(bdFkje);
         }
@@ -53,6 +60,17 @@ public class fkywDgJbrTaskAfterUndo extends ExecuteListener implements ExecuteLi
         boHtsqjl.set("ZFKZJE", bdTmp1);
         boHtsqjl.set("KPKZJE", bdTmp2);
         SDK.getBOAPI().update("BO_TJ_HTSQJL", boHtsqjl);
+    }
+
+    private static BigDecimal dec(String v) {
+        if (v == null || v.trim().isEmpty() || "null".equalsIgnoreCase(v.trim())) {
+            return BigDecimal.ZERO;
+        }
+        try {
+            return new BigDecimal(v.trim());
+        } catch (RuntimeException ex) {
+            return BigDecimal.ZERO;
+        }
     }
 
 }

@@ -28,22 +28,48 @@ public class skywSgQrSrFormCompleteValidate extends InterruptListener implements
 	@Override
 	public boolean execute(ProcessExecutionContext ctx) throws Exception {
 		List<BO> lsboYss = ctx.getBOQuery("BO_TJ_YC_YS_S").list();
-		for (BO boYss : lsboYss) {
-			// 对款编号
-			String strDkbh = boYss.getString("DKBH");
-			// 金额
-			BigDecimal bdYsje = new BigDecimal(boYss.getString("YSJE"));
-			// 收款金额
-			BigDecimal bdDkje = new BigDecimal(boYss.getString("SKJE"));
-			// 累计确认收入金额
-			BigDecimal bdLjqrsrje = new BigDecimal(boYss.getString("LJQRSRJE"));
-			BigDecimal bdLjTmp;
-			bdLjTmp = bdLjqrsrje.add(bdYsje);
-			if (bdLjTmp.compareTo(bdDkje) > 0) {
-				throw new BPMNError("skywXtQrSrFormCompleteValidate01", strDkbh + "的确认收入金额超出到款金额，请确认并修改后再提交！");
+		if (lsboYss != null) {
+			for (BO boYss : lsboYss) {
+				if (boYss == null) {
+					continue;
+				}
+				// 对款编号
+				String strDkbh = boYss.getString("DKBH");
+				// 金额
+				BigDecimal bdYsje = reqDec(boYss.getString("YSJE"), "确认收入金额");
+				if (bdYsje.compareTo(BigDecimal.ZERO) < 0) {
+					throw new BPMNError("skywXtQrSrFormCompleteValidate02", strDkbh + "的确认收入金额不能为负数，请确认并修改后再提交！");
+				}
+				// 收款金额
+				BigDecimal bdDkje = dec(boYss.getString("SKJE"));
+				// 累计确认收入金额
+				BigDecimal bdLjqrsrje = dec(boYss.getString("LJQRSRJE"));
+				BigDecimal bdLjTmp;
+				bdLjTmp = bdLjqrsrje.add(bdYsje);
+				if (bdLjTmp.compareTo(bdDkje) > 0) {
+					throw new BPMNError("skywXtQrSrFormCompleteValidate01", strDkbh + "的确认收入金额超出到款金额，请确认并修改后再提交！");
+				}
 			}
 		}
 		return true;
+	}
+
+	private BigDecimal dec(String str) {
+		if (str == null || str.trim().isEmpty()) {
+			return BigDecimal.ZERO;
+		}
+		return new BigDecimal(str.trim());
+	}
+
+	private BigDecimal reqDec(String str, String label) {
+		if (str == null || str.trim().isEmpty()) {
+			throw new BPMNError("金额[" + label + "]为空，请确认并修改后再提交！");
+		}
+		try {
+			return new BigDecimal(str.trim());
+		} catch (NumberFormatException e) {
+			throw new BPMNError("金额[" + label + "]格式不正确：" + str);
+		}
 	}
 
 }

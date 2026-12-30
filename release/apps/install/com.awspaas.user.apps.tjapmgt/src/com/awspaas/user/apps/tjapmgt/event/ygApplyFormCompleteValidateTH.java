@@ -107,64 +107,59 @@ public class ygApplyFormCompleteValidateTH extends InterruptListener implements 
         String HTZF = boFkbx.getString("SFHTZF");
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
-        if (strHtsqId == null || strHtsqId.isEmpty()) {
-            if ("是".equals(HTZF)) {
-                throw new BPMNError("关联合同有误，请重新关联后提交！");
-            } else {
-                return true;
-            }
-        }
-
-        //根据合同ID获取合同申请表
-        BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
-        //是否开口 0：否  1：是
-        String IS_KAIKOU = "";
-        //二合一：0 历史单据：1
-        String state = "";
-        if (boHtsq != null) {
-            IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
-            state = "1";
-        } else {
-            boHtsq = (BO) ((BOQueryAPI) SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", strHtsqId)).detail();
-            if (boHtsq != null) {
-                IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
-                state = "0";
-            }
-        }
-
-        assert boHtsq != null;
-        String bindid = boHtsq.getString("BINDID");
-        //审核单位PK
-        String REV_COMP_PK = boHtsq.getString("REV_COMP_PK");
-
         //付款单位pk
         String PAYMENT_UNIT_PK = boFkbx.getString("PAYMENT_UNIT_PK");
         if (dm.jdbc.util.StringUtil.isEmpty(HTZF)) {
             HTZF = "否";
-
         }
-
         //结算方式
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
-
-        if ("0".equals(state) && "是".equals(HTZF)) {
-            String sqlCUST_CODE = DBSql.getString("select count(*)  from   BO_EU_TJHTGLS_QSF  where  bindid='" + bindid + "'  and  CUST_CODE='" + PAYMENT_UNIT_PK + "'");
-            if (!REV_COMP_PK.equals(PAYMENT_UNIT_PK) && "0".equals(sqlCUST_CODE) && "是".equals(HTZF)) {
-                throw new BPMNError("付款单位与合同签署方不符！");
+        //是否开口 0：否  1：是（无关联合同时按非开口处理，且不校验合同金额）
+        String IS_KAIKOU = "1";
+        if (UtilString.isEmpty(strHtsqId)) {
+            if ("是".equals(HTZF)) {
+                throw new BPMNError("关联合同有误，请重新关联后提交！");
             }
-            if (!"冲销".equals(strJslx) && "0".equals(state) && "是".equals(HTZF)) {
-                //收款单位
-                String PAYEE_PK = boFkbx.getString("PAYEE_CARD");
-                String sqlPAYEE = "select  COUNT(*)  from  BO_EU_TJHTGLS_QSF  where CUST_CODE='" + PAYEE_PK + "'  and bindid='" + boHtsq.getString("BINDID") + "'";
-                String stateo = DBSql.getString(sqlPAYEE);
-
-                String fklz = DBSql.getString("select  count(1) from  BO_EU_APMGT_YGPD where BUSINESS_TYPE like '%离职补偿%' and bindid='" + bindId + "' ");
-                String cxlz = DBSql.getString("select  count(1) from  BO_EU_APMGT_YGRD where BUSINESS_TYPE like '%离职补偿%' and bindid='" + bindId + "' ");
-
-                if ((!"0".equals(fklz) || !"0".equals(cxlz)) && "0".equals(stateo)) {
-                    throw new BPMNError("PayeeError", "收款单位与合同签署方不符！");
+        } else {
+            //根据合同ID获取合同申请表
+            BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
+            //二合一：0 历史单据：1
+            String state = "";
+            if (boHtsq != null) {
+                IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
+                state = "1";
+            } else {
+                boHtsq = (BO) ((BOQueryAPI) SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", strHtsqId)).detail();
+                if (boHtsq != null) {
+                    IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
+                    state = "0";
                 }
+            }
+            if (boHtsq == null) {
+                throw new BPMNError("关联合同不存在，请重新关联后提交！");
+            }
+            String bindid = boHtsq.getString("BINDID");
+            //审核单位PK
+            String REV_COMP_PK = boHtsq.getString("REV_COMP_PK");
 
+            if ("0".equals(state) && "是".equals(HTZF)) {
+                String sqlCUST_CODE = DBSql.getString("select count(*)  from   BO_EU_TJHTGLS_QSF  where  bindid='" + bindid + "'  and  CUST_CODE='" + PAYMENT_UNIT_PK + "'");
+                if (!REV_COMP_PK.equals(PAYMENT_UNIT_PK) && "0".equals(sqlCUST_CODE) && "是".equals(HTZF)) {
+                    throw new BPMNError("付款单位与合同签署方不符！");
+                }
+                if (!"冲销".equals(strJslx) && "0".equals(state) && "是".equals(HTZF)) {
+                    //收款单位
+                    String PAYEE_PK = boFkbx.getString("PAYEE_CARD");
+                    String sqlPAYEE = "select  COUNT(*)  from  BO_EU_TJHTGLS_QSF  where CUST_CODE='" + PAYEE_PK + "'  and bindid='" + boHtsq.getString("BINDID") + "'";
+                    String stateo = DBSql.getString(sqlPAYEE);
+
+                    String fklz = DBSql.getString("select  count(1) from  BO_EU_APMGT_YGPD where BUSINESS_TYPE like '%离职补偿%' and bindid='" + bindId + "' ");
+                    String cxlz = DBSql.getString("select  count(1) from  BO_EU_APMGT_YGRD where BUSINESS_TYPE like '%离职补偿%' and bindid='" + bindId + "' ");
+
+                    if ((!"0".equals(fklz) || !"0".equals(cxlz)) && "0".equals(stateo)) {
+                        throw new BPMNError("PayeeError", "收款单位与合同签署方不符！");
+                    }
+                }
             }
         }
 
@@ -235,7 +230,7 @@ public class ygApplyFormCompleteValidateTH extends InterruptListener implements 
                             " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
                             " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
                             " WHERE M.BINDID = P.ID" +
-                            " AND ( P.CONTROLSTATE = 'active'  ) " +
+                            " AND ( P.CONTROLSTATE = 'active' OR P.CONTROLSTATE = 'end' ) " +
                             " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                             " GROUP BY M.CONTRACT_NUMBER )";
                     String strJehjSqlYG =
@@ -291,7 +286,7 @@ public class ygApplyFormCompleteValidateTH extends InterruptListener implements 
         }
 
         String TOTAL_PAYMENT = boFkbx.getString("TOTAL_PAYMENT");
-        if (!"冲销".equals(strJslx) && (TOTAL_PAYMENT.isEmpty() || "0".equals(TOTAL_PAYMENT))) {
+        if (!"冲销".equals(strJslx) && (UtilString.isEmpty(TOTAL_PAYMENT) || "0".equals(TOTAL_PAYMENT))) {
             throw new BPMNError("无付款金额！");
         }
 

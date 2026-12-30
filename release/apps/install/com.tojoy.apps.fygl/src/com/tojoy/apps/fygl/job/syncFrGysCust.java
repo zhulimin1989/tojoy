@@ -76,28 +76,28 @@ public class syncFrGysCust implements IJob {
                 + " LEFT JOIN bd_bankaccsub sub ON sub.pk_bankaccsub = cb.pk_bankaccsub"
                 + " LEFT JOIN bd_bankaccbas ba ON ba.pk_bankaccbas = sub.pk_bankaccbas AND cb.pk_bankaccbas = ba.pk_bankaccbas"
                 + " LEFT JOIN bd_bankdoc bk ON bk.pk_bankdoc = ba.pk_bankdoc" + " WHERE nvl( s.dr, 0 ) = 0" + " AND (("
-                + " TO_DATE(s.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(s.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(s.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(s.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(s.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(s.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(s.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(s.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(ba.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(ba.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(ba.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(ba.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(ba.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(ba.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(ba.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(ba.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(bk.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bk.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(bk.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(bk.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(bk.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bk.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(bk.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(bk.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
@@ -175,28 +175,28 @@ public class syncFrGysCust implements IJob {
                 + " LEFT JOIN bd_bankaccbas bas ON bas.pk_bankaccbas = cb.pk_bankaccbas AND bas.accclass = 1"
                 + " LEFT JOIN bd_bankaccsub sub ON sub.pk_bankaccbas = bas.pk_bankaccbas AND sub.pk_bankaccbas = cb.pk_bankaccbas AND sub.pk_bankaccsub = cb.pk_bankaccsub"
                 + " LEFT JOIN bd_bankdoc k ON bas.pk_bankdoc = k.pk_bankdoc" + " WHERE nvl( c.dr, 0 ) = 0" + " AND (("
-                + " TO_DATE(c.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(c.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(c.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(c.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(c.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(c.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(c.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(c.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(bas.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bas.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(bas.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(bas.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(bas.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(bas.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(bas.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(bas.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(k.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(k.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(k.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(k.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ) OR ("
-                + " TO_DATE(k.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(k.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')"
+                + " TO_DATE(k.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(k.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')"
                 + " ))";
 
         // NC系统数据库服务

@@ -49,7 +49,10 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
         if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团"))) {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
         } else {
-            sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
+            //非五大集团经办人：NVL(JTNM,'-') 使 JTNM 为空的法人单位不被 Oracle 的 NULL 比较误判为不可用；
+            //同一 UNIFIED_CD 可能有多行（如不同账户），只要存在五大集团 JTNM 行即仍按五大集团单位拦截
+            sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where NVL(JTNM,'-') <>'企服总部' and NVL(JTNM,'-') <>'平台集团'  and NVL(JTNM,'-') <>'网科集团' and  NVL(JTNM,'-') <>'开发集团' and NVL(JTNM,'-') <>'孵化集团'  )"
+                    + " and UNIFIED_CD not in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团' or JTNM ='网科集团' or JTNM ='开发集团' or JTNM ='孵化集团' )";
         }
 
         String sate = DBSql.getString(sqljy, sqljyParams.toArray());
@@ -57,12 +60,12 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
 
-        double bdHtamt = parseDouble(boFkbx.getString("HTJE"));
+        BigDecimal bdHtamt = dec(boFkbx.getString("HTJE"));
 
         String HTDH = boFkbx.getString("HTDH");
         String ZFPHJ_AMT = DBSql.getString("select  ZFPHJ_AMT  from  VIEW_EU_FKHTCD_INFO  where  MA_CON_NO='" + HTDH + "'");
         if (ZFPHJ_AMT != null && !ZFPHJ_AMT.isEmpty() && !ZFPHJ_AMT.equals("0")) {
-            bdHtamt = parseDouble(ZFPHJ_AMT);
+            bdHtamt = dec(ZFPHJ_AMT);
         }
         //开口合同
         String sfkk = DBSql.getString("select  IS_KAIKOU  from  BO_TJ_HTSQJL  where  NVL( MA_CON_NO,CON_NO )='" + HTDH + "'  ORDER BY CREATEDATE DESC");
@@ -75,7 +78,7 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
         if (lsboFk == null) {
             lsboFk = new ArrayList<BO>();
         }
-        double bdFkmx = 0.00;
+        BigDecimal bdFkmx = BigDecimal.ZERO;
         // 经办人节点、财务官节点
         if ("obj_ca0dcb6e71a00001da59e8713ec86620".equals(strNodeId)
                 || "obj_ca0decc9a4f00001e9853d6016301279".equals(strNodeId)
@@ -123,7 +126,7 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
                     if (UtilString.isEmpty(boFkmx.get("FKYT_PK")) || UtilString.isEmpty(boFkmx.get("FKYT"))) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate04", "付款明细的用途未录入，请完成录入后再提交！");
                     }
-                    if (("0").equals(boFkmx.getString("FKMXJE"))) {
+                    if (dec(boFkmx.getString("FKMXJE")).compareTo(BigDecimal.ZERO) <= 0) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate05", "付款明细的明细金额未录入，请完成录入后再提交！");
                     }
                     if (UtilString.isEmpty(boFkmx.get("XJLMXXM")) || UtilString.isEmpty(boFkmx.get("XJLMXXM_PK"))) {
@@ -133,7 +136,8 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate07", "付款明细的项目名称未录入，请完成录入后再提交！");
                     }
                 }
-                if (!"冲销".equals(strJslx) && "1".equals(boFkbx.getString("FKTYPE")) && "0".equals(sfkk)
+                //sfkk 为空或非 "1" 一律按非开口合同处理，不跳过合同累计上限校验
+                if (!"冲销".equals(strJslx) && "1".equals(boFkbx.getString("FKTYPE")) && !"1".equals(sfkk)
                         && ("obj_ca0dcb6e71a00001da59e8713ec86620".equals(strNodeId)
                         || "obj_ca2eb0aefbf000018eba9cbe1e651cb0".equals(strNodeId))) {
                     String strJehjSql = "SELECT SUM(FKJEHJ) AS FKJEHJ FROM (" +
@@ -167,11 +171,11 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
                     String strJehj = DBSql.getString(strJehjSql);
 
                     if (strJehj != null && !strJehj.isEmpty()) {
-                        bdFkmx = parseDouble(strJehj);
+                        bdFkmx = dec(strJehj);
                     }
                     System.out.println("fkywFkBxDgFormCompleteValidate08_bdFkmx:" + bdFkmx);
                     System.out.println("fkywFkBxDgFormCompleteValidate08_bdHtamt:" + bdHtamt);
-                    if (bdFkmx > bdHtamt) {
+                    if (bdFkmx.compareTo(bdHtamt) > 0) {
                         throw new BPMNError("fkywFkBxDgFormCompleteValidate08", "付款金额合计超过合同总金额/资金计划总金额，请确认并修改后再提交！");
                     }
                 }
@@ -221,7 +225,8 @@ public class fkywFkBxDgFormCompleteValidate extends InterruptListener implements
             }
 
             String strYggzjf = boFkbx.getString("YGGZJF"); // 工作经费
-            if ("1".equals(strYggzjf)) {
+            //FKTYPE=2 为还款，不占用工作经费额度，跳过工作经费校验
+            if ("1".equals(strYggzjf) && !"2".equals(boFkbx.getString("FKTYPE"))) {
                 String strYgbh = boFkbx.getString("YGBH"); // 员工编号
                 String strGzjfSql = "select EDSY_FLD3,EDSY_FLD4 from BO_EU_RYFL_EDSY where EDSY_FLD2=?";
                 RowMap rmGzjf = DBSql.getMap(strGzjfSql, new Object[]{strYgbh});

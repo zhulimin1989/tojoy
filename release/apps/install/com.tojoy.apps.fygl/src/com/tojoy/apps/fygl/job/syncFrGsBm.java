@@ -86,12 +86,12 @@ public class syncFrGsBm implements IJob {
                 + " LEFT JOIN org_corp c ON o.pk_org = c.pk_corp"
                 + " LEFT JOIN org_orgs fo ON fo.pk_org = o.pk_fatherorg"
                 + " WHERE bas.accclass = 2 and fo.pk_org IS NOT NULL "
-                + " AND ((" + " TO_DATE(o.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(o.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(o.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(o.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
+                + " AND ((" + " TO_DATE(o.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(o.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(o.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(o.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
         if (rdsapi == null) {
@@ -157,12 +157,12 @@ public class syncFrGsBm implements IJob {
         String strSql = "SELECT DISTINCT d.pk_dept AS DEPT_ID,translate( d.pk_fatherorg, '~', '1' ) AS PARENT_ID,d.name AS DEPARTMENTNAME,o.organizationcode AS PK_ORG,d.MODIFIEDTIME,d.enablestate AS CLOSED,d.code AS UNIFIED_CD "
                 + " FROM org_dept d LEFT JOIN org_dept pd ON pd.pk_dept = d.pk_fatherorg LEFT JOIN org_orgs o ON o.pk_org = d.pk_org "
                 + " WHERE NVL( d.dr, 0 ) = 0 " + " AND (("
-                + " TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ) OR ("
-                + " TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') >= To_date('" + beginDate
-                + "','yyyy/mm/dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy/mm/dd hh24:mi:ss') <= To_date('"
-                + endDate + "','yyyy/mm/dd hh24:mi:ss')" + " ))";
+                + " TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.modifiedtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ) OR ("
+                + " TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') >= To_date('" + beginDate
+                + "','yyyy-mm-dd hh24:mi:ss')" + " AND TO_DATE(d.creationtime,'yyyy-mm-dd hh24:mi:ss') <= To_date('"
+                + endDate + "','yyyy-mm-dd hh24:mi:ss')" + " ))";
         // NC系统数据库服务
         RDSAPI rdsapi = SDK.getCCAPI().getRDSAPI("e47e6044-0828-4a40-9d55-e306f41cec9a");
         if (rdsapi == null) {

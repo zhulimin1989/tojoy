@@ -93,7 +93,7 @@ public class DataToQXController {
                             ro.err("发票ID：" + FPID + " " + "客商信息不存在请NCC维护客商后再上传！");
                             break;
                         } else {
-                            sk = gmfmc;
+                            sk = xhfmc;
                         }
                     }
 

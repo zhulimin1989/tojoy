@@ -7,6 +7,7 @@ import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.actionsoft.bpms.util.UtilString;
+import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
 import com.tojoy.apps.fygl.util.AmountUtils;
 
@@ -40,6 +41,11 @@ public class fkywLsjkCxProcessCompleted extends ExecuteListener {
 
 	@Override
 	public void execute(ProcessExecutionContext ctx) throws Exception {
+		//同一流程重复触发时不再重复扣减
+		Object applied = ctx.getVariable("lscxApplied");
+		if (applied != null && "1".equals(applied.toString())) {
+			return;
+		}
 		Object varCx = ctx.getVariable("lscxmx");
 		if (varCx != null && !UtilString.isEmpty(varCx.toString())) {
 			// 新流程：按发起时保存的逐笔借款冲销明细反写，每笔借款分别扣减
@@ -63,6 +69,7 @@ public class fkywLsjkCxProcessCompleted extends ExecuteListener {
 					BigDecimal cxje = dec(item.get("cxje"));
 					updateLoan(djbh.trim(), cxje);
 				}
+				ctx.setVariable("lscxApplied", "1");
 				return;
 			}
 		}
@@ -86,12 +93,14 @@ public class fkywLsjkCxProcessCompleted extends ExecuteListener {
 				}
 				updateLoan(djbh.trim(), cxje);
 			}
+			ctx.setVariable("lscxApplied", "1");
 			return;
 		}
 		// 兼容历史流程：lsdjbh 为单个借款编号，冲销金额取主表合计
 		BO boM = ctx.getBO("BO_TJ_YC_FKBX_M");
 		BigDecimal bdCxje = boM == null ? BigDecimal.ZERO : dec(boM.getString("BXJEHJ"));
 		updateLoan(strLsdjbh, bdCxje);
+		ctx.setVariable("lscxApplied", "1");
 	}
 
 	private void updateLoan(String djbh, BigDecimal cxje) {
@@ -100,7 +109,12 @@ public class fkywLsjkCxProcessCompleted extends ExecuteListener {
 			return;
 		}
 		BigDecimal bdWcxje = dec(boLs.getString("WCYE"));
-		BigDecimal bdTmp = bdWcxje.subtract(cxje == null ? BigDecimal.ZERO : cxje);
+		BigDecimal bdCx = cxje == null ? BigDecimal.ZERO : cxje;
+		//冲销金额不得超过该笔借款未冲余额
+		if (bdCx.compareTo(bdWcxje) > 0) {
+			throw new BPMNError("fygl", "借款[" + djbh + "]本次冲销金额" + bdCx + "超过未冲余额" + bdWcxje + "，不允许冲销！");
+		}
+		BigDecimal bdTmp = bdWcxje.subtract(bdCx);
 		BO boLsData = new BO();
 		boLsData.setId(boLs.getId());
 		boLsData.set("WCYE", bdTmp);

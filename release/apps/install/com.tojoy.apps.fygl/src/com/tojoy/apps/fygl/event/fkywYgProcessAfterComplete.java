@@ -50,6 +50,10 @@ public class fkywYgProcessAfterComplete extends ExecuteListener {
                 return;
             }
             String strState = ctx.getProcessInstance().getControlState();
+            //非终态（end/terminate）不更新额度表，避免把余额 EDSY_FLD6 写回 0
+            if (!"end".equals(strState) && !"terminate".equals(strState)) {
+                return;
+            }
             BigDecimal bdFfed = dec(rmGzjf.getString("EDSY_FLD3")); // 发放额度
             BigDecimal bdZyed = dec(rmGzjf.getString("EDSY_FLD4")); // 占用额度
             BigDecimal bdYbxed = dec(rmGzjf.getString("EDSY_FLD5")); // 已报销额度

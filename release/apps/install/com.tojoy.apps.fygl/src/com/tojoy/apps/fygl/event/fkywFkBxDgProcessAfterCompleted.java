@@ -68,14 +68,12 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
             String strFktType = boFkbxM.getString("FKTYPE");
             String strYfType = boFkbxM.getString("YFTYPE");
 
-            // 历史合同申请记录：逐条按各自当前金额计算并更新对应记录，避免仅用第一行覆盖全部历史合同
-            String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE (MA_CON_NO=? OR CON_NO=?)";
+            // 历史合同申请记录：仅对当前有效（最新）合同版本记账，避免多版本合同重复累加
+            String strHistHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT FROM BO_TJ_HTSQJL WHERE (MA_CON_NO=? OR CON_NO=?) ORDER BY CREATEDATE DESC, ID DESC";
             List<RowMap> lsHistHtmx = DBSql.getMaps(strHistHtjlSql, new Object[]{strHtdh, strHtdh});
             if (lsHistHtmx != null && !lsHistHtmx.isEmpty()) {
-                for (RowMap rmHistHtmx : lsHistHtmx) {
-                    if (rmHistHtmx == null) {
-                        continue;
-                    }
+                RowMap rmHistHtmx = lsHistHtmx.get(0);
+                if (rmHistHtmx != null) {
                     String strBindId = rmHistHtmx.getString("BINDID");
                     BO boSjfkjl = new BO();
                     boSjfkjl.set("DJBH", strFkdjbh);
@@ -95,19 +93,22 @@ public class fkywFkBxDgProcessAfterCompleted extends ExecuteListener {
                 }
             }
 
-            String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO=?";
+            String strHtjlSql = "SELECT ID,BINDID,OCCURRED_AMT,INVOICE_AMT,UNINVOICED_AMT FROM BO_EU_TJHTGLP_SPD WHERE MA_CON_NO=? ORDER BY CREATEDATE DESC, ID DESC";
             List<RowMap> lsHtmx = DBSql.getMaps(strHtjlSql, new Object[]{strHtdh});
             if (lsHtmx != null && !lsHtmx.isEmpty()) {
-                for (RowMap rmHtmx : lsHtmx) {
-                    if (rmHtmx == null) {
-                        continue;
-                    }
+                RowMap rmHtmx = lsHtmx.get(0);
+                if (rmHtmx != null) {
                     String strBindId = rmHtmx.getString("BINDID");
+                    //按 BO_EU_APMGT_DGM 实际模型字段写入（原 DJBH/FKJEHJ/BXJEHJ/FK_DATE 列不存在，会被 BOAPI 静默丢弃成空壳行）
                     BO boZfr = new BO();
-                    boZfr.set("DJBH", strFkdjbh);
-                    boZfr.set("FKJEHJ", bdFkje);
-                    boZfr.set("BXJEHJ", bdCxje);
-                    boZfr.set("FK_DATE", boFkbxM.getString("PAYMENT_DATE"));
+                    boZfr.set("DOCUMENT_NUMBER", strFkdjbh);
+                    boZfr.set("CONTRACT_NUMBER", strHtdh);
+                    boZfr.set("CONTRACT_APPLY_ID", rmHtmx.getString("ID"));
+                    boZfr.set("PAYMENT_TYPE", strFktType);
+                    boZfr.set("TOTAL_PAYMENT", bdFkje);
+                    boZfr.set("REIMBURSEMENT_TYPE", strYfType);
+                    boZfr.set("TOTAL_REIMBURSEMENT", bdCxje);
+                    boZfr.set("PAYMENT_DATE", boFkbxM.get("ZFRQ"));
                     SDK.getBOAPI().create("BO_EU_APMGT_DGM", boZfr, strBindId, "admin");
 
                     BigDecimal bdHtyf = dec(rmHtmx.getString("OCCURRED_AMT"));

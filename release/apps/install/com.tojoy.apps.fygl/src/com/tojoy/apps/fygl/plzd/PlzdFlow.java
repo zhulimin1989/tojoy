@@ -385,11 +385,10 @@ public abstract class PlzdFlow {
 	}
 
 	/**
-	 * 重复导入/重复制单校验（任何写操作之前执行）：
+	 * 重复导入校验（任何写操作之前执行）：
 	 * 1) 同一批待制单数据业务键重复（同一文件重复导入）；
-	 * 2) 与其他用户的待制单数据业务键重复；
-	 * 3) 与已制单归档台账业务键和金额完全相同（重复导入已制单月份的数据）；
-	 * 4) 员工往来明细在同一批内重复或与归档台账完全相同。
+	 * 2) 同一批员工往来明细重复。
+	 * 说明：业务要求允许不同用户持有相同业务键的待制单数据，也允许与历史归档数据重复，不做跨用户及归档重复校验。
 	 */
 	protected void checkDuplicateImport(String uid, List<RowMap> rows) {
 		int[] keyFlds = dupKeyFlds();
@@ -409,55 +408,7 @@ public abstract class PlzdFlow {
 			}
 		}
 
-		// 2) 其他用户的未归档数据（含待制单0/制单中2/已制单未归档1，避免并发/中断期间跨用户重复制单）
-		Map<String, List<RowMap>> othersByFrdw = new HashMap<String, List<RowMap>>();
-		for (RowMap r : rows) {
-			String frdw = r.getString(fld(1));
-			if (blank(frdw)) {
-				continue;
-			}
-			List<RowMap> others = othersByFrdw.get(frdw);
-			if (others == null) {
-				StringBuilder cols = new StringBuilder("CREATEUSER");
-				for (int n : keyFlds) {
-					cols.append(",").append(fld(n));
-				}
-				others = gw.queryMaps("select " + cols + " from " + mainTable() + " where " + fld(1) + "=? and CREATEUSER<>?", frdw, uid);
-				othersByFrdw.put(frdw, others);
-			}
-			String k = dupKey(r, keyFlds);
-			for (RowMap o : others) {
-				if (k.equals(dupKey(o, keyFlds))) {
-					throw new BPMNError("fygl", "检测到重复导入数据：" + dupDesc(r, keyFlds) + " 与用户[" + o.getString("CREATEUSER") + "]的待制单数据重复，请核实后再制单");
-				}
-			}
-		}
-
-		// 3) 已制单归档台账
-		Map<String, Map<String, RowMap>> tzSigByFrdw = new HashMap<String, Map<String, RowMap>>();
-		int[] contentFlds = dupContentFlds();
-		for (RowMap r : rows) {
-			String frdw = r.getString(fld(1));
-			if (blank(frdw)) {
-				continue;
-			}
-			Map<String, RowMap> tzSigs = tzSigByFrdw.get(frdw);
-			if (tzSigs == null) {
-				List<RowMap> tzRows = loadTzRows(frdw, keyFlds, contentFlds);
-				tzSigs = new LinkedHashMap<String, RowMap>();
-				for (RowMap tz : tzRows) {
-					tzSigs.put(rowSignature(tz, keyFlds, contentFlds), tz);
-				}
-				tzSigByFrdw.put(frdw, tzSigs);
-			}
-			RowMap hit = tzSigs.get(rowSignature(r, keyFlds, contentFlds));
-			if (hit != null) {
-				throw new BPMNError("fygl", "检测到重复制单数据：" + dupDesc(r, keyFlds) + " 已于[" + fmtDate(hit.get("CREATEDATE")) + "]由[" + hit.getString("CREATEUSER")
-						+ "]制单归档，请勿重复导入或制单（该账号为历史归档制单人，非当前待制单数据创建人；当前批次存在与历史归档完全一致的待制单行，请删除该重复行后再制单）");
-			}
-		}
-
-		// 4) 员工往来重复
+		// 2) 员工往来重复
 		checkYgwlDuplicate(uid, rows);
 	}
 
@@ -511,8 +462,7 @@ public abstract class PlzdFlow {
 	}
 
 	private void checkYgwlDuplicate(String uid, List<RowMap> rows) {
-		String yt = ygwlTable();
-		if (yt == null) {
+		if (ygwlTable() == null) {
 			return;
 		}
 		// 仅校验本次待处理 (法人单位, 月份) 对应的员工往来数据（月份按规范值比较）
@@ -522,7 +472,6 @@ public abstract class PlzdFlow {
 			String month = monthKey(r.getString(fld(5)));
 			pairs.put((frdw == null ? "" : frdw) + SEP + month, new String[] { frdw, month });
 		}
-		String ytz = ygwlTzTable();
 		for (String[] p : pairs.values()) {
 			String frdw = p[0];
 			String month = p[1];
@@ -543,37 +492,6 @@ public abstract class PlzdFlow {
 			for (List<RowMap> l : bySig.values()) {
 				if (l.size() > 1) {
 					throw new BPMNError("fygl", "检测到重复导入的员工往来数据：" + ygwlDesc(l.get(0)) + " 共" + l.size() + "条，请删除重复记录后再制单");
-				}
-			}
-			if (pending.isEmpty()) {
-				continue;
-			}
-			// 其他用户未归档的员工往来数据重复（同法人单位+同规范月份+同人员/金额）
-			List<RowMap> others = gw.queryMaps("select CREATEUSER,YGWL_FLD1,YGWL_FLD2,YGWL_FLD3,YGWL_FLD4,YGWL_FLD5 from " + yt
-					+ " where YGWL_FLD1=? and CREATEUSER<>?", frdw, uid);
-			for (RowMap o : others) {
-				if (!month.equals(monthKey(o.getString("YGWL_FLD2")))) {
-					continue;
-				}
-				String sig = ygwlSig(o);
-				if (bySig.containsKey(sig)) {
-					throw new BPMNError("fygl", "检测到重复导入的员工往来数据：" + ygwlDesc(bySig.get(sig).get(0)) + " 与用户[" + o.getString("CREATEUSER")
-							+ "]的待制单数据重复，请核实后再制单");
-				}
-			}
-			if (ytz == null) {
-				continue;
-			}
-			List<RowMap> tzRows = gw.queryMaps("select CREATEUSER,CREATEDATE,YGWL_FLD1,YGWL_FLD2,YGWL_FLD3,YGWL_FLD4,YGWL_FLD5 from " + ytz + " where YGWL_FLD1=?", frdw);
-			Map<String, RowMap> tzBySig = new HashMap<String, RowMap>();
-			for (RowMap tz : tzRows) {
-				tzBySig.put(ygwlSig(tz), tz);
-			}
-			for (String sig : bySig.keySet()) {
-				RowMap hit = tzBySig.get(sig);
-				if (hit != null) {
-					throw new BPMNError("fygl", "检测到重复制单的员工往来数据：" + ygwlDesc(bySig.get(sig).get(0)) + " 已于[" + fmtDate(hit.get("CREATEDATE")) + "]由["
-							+ hit.getString("CREATEUSER") + "]制单归档，请勿重复导入或制单");
 				}
 			}
 		}

@@ -109,7 +109,7 @@ public class fkywFkBxDgTaskAfterComplete extends ExecuteListener implements Exec
             // 同一流程只生成一次代扣代缴工资个税制单，避免任务重复执行产生重复流程
             String strTaxCreated = getVariableString(ctx, "fkBxDgTaxCreated");
             if (!"1".equals(strTaxCreated)) {
-                String strGzgsSql = "SELECT BXMXJE FROM BO_TJ_YC_BX_S WHERE FZLRMXXM_PK='SZ0415' AND BINDID=?";
+                String strGzgsSql = "SELECT SUM(BXMXJE) AS BXMXJE FROM BO_TJ_YC_BX_S WHERE FZLRMXXM_PK='SZ0415' AND BINDID=?";
                 String strGzgs = DBSql.getString(strGzgsSql, new Object[]{strBindId});
                 if (UtilString.isNotEmpty(strGzgs)) {
                     BigDecimal bdGzgs = dec(strGzgs).multiply(new BigDecimal("-1"));

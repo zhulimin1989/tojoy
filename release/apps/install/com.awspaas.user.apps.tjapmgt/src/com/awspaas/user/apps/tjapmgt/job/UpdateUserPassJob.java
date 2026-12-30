@@ -49,73 +49,81 @@ public class UpdateUserPassJob implements IJob {
             }
 
             //=========旧数据处理
-            //统计付款记录 单据编号数量
-            int iDjcnt = "0".equals(DBSql.getString("select COUNT(DJBH) AS DJCNT from BO_TJ_SJFKJL where DJBH=?", new Object[]{strDocNum})) ? 0 : 1;
-            //如果没有付款记录创建付款记录
-            if (iDjcnt == 0 && !isBlank(strHtsqId)) {
+            if (!isBlank(strHtsqId)) {
                 //根据合同ID获取合同申请表
                 BO boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
                 if (boHtsq != null) {
-                    //已付累计金额
-                    BigDecimal bdHtyf = decimal(boHtsq.getString("OCCURRED_AMT"));
-                    //已收票金额
-                    BigDecimal bdHtKp = decimal(boHtsq.getString("INVOICE_AMT"));
-                    //付款合计
-                    BigDecimal bdFklj = decimal(boFkbxM.getString("TOTAL_PAYMENT"));
-                    //报销合计
-                    BigDecimal bdKplj = decimal(boFkbxM.getString("TOTAL_REIMBURSEMENT"));
-
-                    BigDecimal bdTmp1 = BigDecimal.ZERO;
-                    BigDecimal bdTmp2 = BigDecimal.ZERO;
-                    //付款类型1:付款 2还款
-                    if ("1".equals(boFkbxM.get("PAYMENT_TYPE"))) {
-                        bdTmp1 = bdHtyf.add(bdFklj);
-                    }
-                    if ("2".equals(boFkbxM.get("PAYMENT_TYPE"))) {
-                        bdTmp1 = bdHtyf.subtract(bdFklj);
-                    }
-                    //报销类型1:收票 2:退票
-                    if ("1".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
-                        bdTmp2 = bdHtKp.add(bdKplj);
-                    }
-                    if ("2".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
-                        bdTmp2 = bdHtKp.subtract(bdKplj);
-                    }
-                    //应冲金额=支付总金额-冲销总金额
-                    BigDecimal bdTmp3 = bdTmp1.subtract(bdTmp2);
-
-                    //更新合同申请表 已付累计金额    已收票金额
-                    BO boHtsqjl = new BO();
-                    boHtsqjl.setId(strHtsqId);
-                    boHtsqjl.set("OCCURRED_AMT", bdTmp1);
-                    boHtsqjl.set("INVOICE_AMT", bdTmp2);
-                    boHtsqjl.set("UNINVOICED_AMT", bdTmp3);
-                    SDK.getBOAPI().update("BO_TJ_HTSQJL", boHtsqjl);
-
-                    BO boSjfkjl = new BO();
-                    boSjfkjl.set("DJBH", strDocNum);
-                    boSjfkjl.set("FKJEHJ", boFkbxM.getString("TOTAL_PAYMENT"));
-                    boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
-                    //增加新的付款记录
                     String htBindId = boHtsq.getBindId();
-                    if (isBlank(htBindId)) {
-                        UserContext uc = isBlank(strJbr) ? null : UserContext.fromUID(strJbr);
-                        SDK.getBOAPI().createDataBO("BO_TJ_SJFKJL", boSjfkjl, uc);
-                    } else {
-                        SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, htBindId, boFkbxM.getString("OPERATOR"));
+                    //付款记录按 单据编号 + 合同 BINDID 联合判重（无 BINDID 的历史记录按单号兼容）
+                    int iDjcnt = isBlank(htBindId)
+                            ? countFlag("select COUNT(DJBH) AS DJCNT from BO_TJ_SJFKJL where DJBH=?", new Object[]{strDocNum})
+                            : countFlag("select COUNT(DJBH) AS DJCNT from BO_TJ_SJFKJL where DJBH=? and BINDID=?", new Object[]{strDocNum, htBindId});
+                    //如果没有付款记录创建付款记录
+                    if (iDjcnt == 0) {
+                        //已付累计金额
+                        BigDecimal bdHtyf = decimal(boHtsq.getString("OCCURRED_AMT"));
+                        //已收票金额
+                        BigDecimal bdHtKp = decimal(boHtsq.getString("INVOICE_AMT"));
+                        //付款合计
+                        BigDecimal bdFklj = decimal(boFkbxM.getString("TOTAL_PAYMENT"));
+                        //报销合计
+                        BigDecimal bdKplj = decimal(boFkbxM.getString("TOTAL_REIMBURSEMENT"));
+
+                        BigDecimal bdTmp1 = BigDecimal.ZERO;
+                        BigDecimal bdTmp2 = BigDecimal.ZERO;
+                        //付款类型1:付款 2还款
+                        if ("1".equals(boFkbxM.get("PAYMENT_TYPE"))) {
+                            bdTmp1 = bdHtyf.add(bdFklj);
+                        }
+                        if ("2".equals(boFkbxM.get("PAYMENT_TYPE"))) {
+                            bdTmp1 = bdHtyf.subtract(bdFklj);
+                        }
+                        //报销类型1:收票 2:退票
+                        if ("1".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
+                            bdTmp2 = bdHtKp.add(bdKplj);
+                        }
+                        if ("2".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
+                            bdTmp2 = bdHtKp.subtract(bdKplj);
+                        }
+                        //应冲金额=支付总金额-冲销总金额
+                        BigDecimal bdTmp3 = bdTmp1.subtract(bdTmp2);
+
+                        //更新合同申请表 已付累计金额    已收票金额
+                        BO boHtsqjl = new BO();
+                        boHtsqjl.setId(strHtsqId);
+                        boHtsqjl.set("OCCURRED_AMT", bdTmp1);
+                        boHtsqjl.set("INVOICE_AMT", bdTmp2);
+                        boHtsqjl.set("UNINVOICED_AMT", bdTmp3);
+                        SDK.getBOAPI().update("BO_TJ_HTSQJL", boHtsqjl);
+
+                        BO boSjfkjl = new BO();
+                        boSjfkjl.set("DJBH", strDocNum);
+                        boSjfkjl.set("FKJEHJ", boFkbxM.getString("TOTAL_PAYMENT"));
+                        boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
+                        //增加新的付款记录
+                        if (isBlank(htBindId)) {
+                            UserContext uc = isBlank(strJbr) ? null : UserContext.fromUID(strJbr);
+                            SDK.getBOAPI().createDataBO("BO_TJ_SJFKJL", boSjfkjl, uc);
+                        } else {
+                            SDK.getBOAPI().create("BO_TJ_SJFKJL", boSjfkjl, htBindId, boFkbxM.getString("OPERATOR"));
+                        }
                     }
                 }
             }
 
             //=========新数据处理
-            //统计付款记录 单据编号数量
-            iDjcnt = "0".equals(DBSql.getString("select COUNT(DJBH) AS DJCNT from BO_EU_TJHTGLS_ZFR where DJBH=?", new Object[]{strDocNum})) ? 0 : 1;
-            //如果没有付款记录创建付款记录
-            if (iDjcnt == 0 && !isBlank(strHtsqId)) {
+            if (!isBlank(strHtsqId)) {
                 //根据合同ID获取合同申请表
                 BO boHtsq = SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", strHtsqId).detail();
                 if (boHtsq != null) {
-                    String strHtbh = DBSql.getString("SELECT NVL(CON_NO,MA_CON_NO) AS MA_CON_NO from BO_EU_TJHTGLP_SPD where ID=?", new Object[]{strHtsqId});
+                    String htBindId = boHtsq.getBindId();
+                    //付款记录按 单据编号 + 合同 BINDID 联合判重（无 BINDID 的历史记录按单号兼容）
+                    int iDjcnt = isBlank(htBindId)
+                            ? countFlag("select COUNT(DJBH) AS DJCNT from BO_EU_TJHTGLS_ZFR where DJBH=?", new Object[]{strDocNum})
+                            : countFlag("select COUNT(DJBH) AS DJCNT from BO_EU_TJHTGLS_ZFR where DJBH=? and BINDID=?", new Object[]{strDocNum, htBindId});
+                    //如果没有付款记录创建付款记录
+                    if (iDjcnt == 0) {
+                    String strHtbh = DBSql.getString("SELECT NVL(MA_CON_NO,CON_NO) AS MA_CON_NO from BO_EU_TJHTGLP_SPD where ID=?", new Object[]{strHtsqId});
 
                     //已付累计金额
                     String strJehjSql = DBSql.getString("SELECT SUM(FKJEHJ) AS FKJEHJ FROM (" +
@@ -148,32 +156,10 @@ public class UpdateUserPassJob implements IJob {
                             " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                             " GROUP BY M.CONTRACT_NUMBER )");
 
-                    //已付累计金额
-                    BigDecimal bdHtyf = decimal(strJehjSql);
+                    //已付累计金额（SQL 已汇总当前已结束单据，不再重复加/减当前单据金额）
+                    BigDecimal bdTmp1 = decimal(strJehjSql);
                     //已收票金额
-                    BigDecimal bdHtKp = decimal(cxJehjSql);
-                    //付款合计
-                    BigDecimal bdFklj = decimal(boFkbxM.getString("TOTAL_PAYMENT"));
-                    //报销合计
-                    BigDecimal bdKplj = decimal(boFkbxM.getString("TOTAL_REIMBURSEMENT"));
-
-                    BigDecimal bdTmp1 = BigDecimal.ZERO;
-                    BigDecimal bdTmp2 = BigDecimal.ZERO;
-                    //付款类型1:付款 2还款
-                    if ("1".equals(boFkbxM.get("PAYMENT_TYPE"))) {
-                        bdTmp1 = bdHtyf.add(bdFklj);
-                    }
-                    if ("2".equals(boFkbxM.get("PAYMENT_TYPE"))) {
-                        bdTmp1 = bdHtyf.subtract(bdFklj);
-                    }
-                    //报销类型1:收票 2:退票
-                    if ("1".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
-                        bdTmp2 = bdHtKp.add(bdKplj);
-                    }
-                    if ("2".equals(boFkbxM.get("REIMBURSEMENT_TYPE"))) {
-                        bdTmp2 = bdHtKp.subtract(bdKplj);
-                    }
-
+                    BigDecimal bdTmp2 = decimal(cxJehjSql);
                     //应冲金额=支付总金额-冲销总金额
                     BigDecimal bdTmp3 = bdTmp1.subtract(bdTmp2);
 
@@ -191,18 +177,21 @@ public class UpdateUserPassJob implements IJob {
                     boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
 
                     //增加新的付款记录
-                    String htBindId = boHtsq.getBindId();
                     if (isBlank(htBindId)) {
                         UserContext uc = isBlank(strJbr) ? null : UserContext.fromUID(strJbr);
                         SDK.getBOAPI().createDataBO("BO_EU_TJHTGLS_ZFR", boSjfkjl, uc);
                     } else {
                         SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", boSjfkjl, htBindId, boFkbxM.getString("OPERATOR"));
                     }
-                    DBSql.update("UPDATE BO_EU_TJHTGLP_SPD set OCCURRED_AMT=?, INVOICE_AMT=?, UNINVOICED_AMT=? where ID=?",
-                            new Object[]{bdTmp1, bdTmp2, bdTmp3, strHtsqId});
+                    }
                 }
             }
         }
+    }
+
+    private int countFlag(String sql, Object[] params) {
+        String cnt = DBSql.getString(sql, params);
+        return (cnt == null || "0".equals(cnt.trim())) ? 0 : 1;
     }
 
     private boolean isBlank(String value) {
