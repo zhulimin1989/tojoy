@@ -16,9 +16,11 @@ import com.actionsoft.sdk.local.api.BOQueryAPI;
 import com.awspaas.user.apps.tjhtgl.Const.tjhtglConst;
 import com.awspaas.user.apps.tjhtgl.event.htSecurityLabelThreads;
 import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
 import net.sf.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -54,13 +56,12 @@ public class ContractbusinessController {
             //合同编号补偿事件
             //获取需要补偿的合同
             String sql = "SELECT * from BO_EU_HTDHBC where STATE='0'";
-            System.out.println("获取需要补偿的合同:" + sql);
-            List<RowMap> dataList = DBSql.getMaps(sql, new Object[0]);
-            if (dataList != null && dataList.size() > 0) {
-                for(RowMap rowMap : dataList) {
+            List<RowMap> dataList = DBSql.getMaps(sql);
+            if (dataList != null && !dataList.isEmpty()) {
+                for (RowMap rowMap : dataList) {
                     String SPDH = rowMap.getString("OLDBINDID");
                     String BINDID = rowMap.getString("BINDID");
-                    BO boHtzb = (BO)((BOQueryAPI)((BOQueryAPI)((BOQueryAPI)SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
+                    BO boHtzb = (((SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
                     BO boUpdateData = new BO();
                     //申请类型   0：新建    1：变更合同  2：终止合同  3：变更单据
                     String strApplyType = boHtzb.getString("APPLY_TYPE");
@@ -92,7 +93,6 @@ public class ContractbusinessController {
         } catch (Exception ex) {
             ro.err(ex);
         }
-
         return ro.toString();
     }
 
@@ -103,10 +103,9 @@ public class ContractbusinessController {
             //条形码补偿事件
             //获取需要补偿的合同
             String sql = "SELECT * from BO_EU_HTEWMBC where STATE='0'";
-            log.info("获取需要补偿的合同:{}", sql);
-            List<RowMap> dataList = DBSql.getMaps(sql, new Object[0]);
-            if (dataList != null && dataList.size() > 0) {
-                for(RowMap rowMap : dataList) {
+            List<RowMap> dataList = DBSql.getMaps(sql);
+            if (dataList != null && !dataList.isEmpty()) {
+                for (RowMap rowMap : dataList) {
                     String SPDH = rowMap.getString("OLDBINDID");
                     String BINDID = rowMap.getString("BINDID");
                     try {
@@ -114,7 +113,7 @@ public class ContractbusinessController {
                             log.warn("htordBuChang: OLDBINDID 为空，跳过 BINDID={}", BINDID);
                             continue;
                         }
-                        BO boHt = (BO)((BOQueryAPI)((BOQueryAPI)((BOQueryAPI)SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
+                        BO boHt = (((SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("SPDH=", SPDH)).orderBy("CREATEDATE")).desc()).detail();
                         if (boHt == null) {
                             log.warn("htordBuChang: 未找到合同 SPDH={} BINDID={}", SPDH, BINDID);
                             continue;
@@ -126,11 +125,9 @@ public class ContractbusinessController {
                         } else {
                             strDjbh = boHt.getString("CON_NO");
                         }
-
                         if (UtilString.isEmpty(strDjbh)) {
                             strDjbh = boHt.getString("MA_CON_NO");
                         }
-
                         String strId = boHt.getString("ID");
                         if (UtilString.isEmpty(strId) || UtilString.isEmpty(strDjbh)) {
                             log.warn("htordBuChang: 合同ID或单号为空 SPDH={} BINDID={}", SPDH, BINDID);
@@ -164,40 +161,39 @@ public class ContractbusinessController {
     @Mapping("com.awspaas.user.apps.tjhtgl.htordjChange")
     public String htordjChange(UserContext me, RequestParams params) {
         String strChangePk = params.get("ChangePk");
-        System.out.println(strChangePk);
         ResponseObject ro = ResponseObject.newOkResponse();
         try {
             ProcessInstance processBgyInst = SDK.getProcessAPI().getInstanceById(strChangePk);
             if ("end".equals(processBgyInst.getControlState())) {
-                BO boTjhtgl = (BO)((BOQueryAPI)SDK.getBOAPI().query("VIEW_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
+                BO boTjhtgl = (BO) ((BOQueryAPI) SDK.getBOAPI().query("VIEW_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
                 String strProcessDefid = boTjhtgl.getString("PROCESSDEFID");
                 String strTitle = me.getUserName() + "发起的" + boTjhtgl.getString("MA_CON_NO") + "的合同和支付审批变更流程";
                 String strProcessdefid = "obj_8ce3d91e7fbe43a58336a91263618603";
                 String strAccount = me.getUID();
                 ProcessInstance processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, strAccount, strTitle);
-                TaskInstance taskInst = (TaskInstance)SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
+                TaskInstance taskInst = (TaskInstance) SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
                 SDK.getProcessAPI().setTrash(processInst.getId(), false);
                 SDK.getTaskAPI().setTrash(taskInst.getId(), false);
                 if ("obj_8ce3d91e7fbe43a58336a91263618603".equals(strProcessDefid)) {
                     SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").bindId(strChangePk).copyTo("BO_EU_TJHTGLP_SPD", processInst).removeMapping("APPLY_TYPE").removeMapping("CON_NO").removeMapping("MEMO_MSG").removeMapping("FILING_LOCALE").removeMapping("OWNERSHIP").removeMapping("CON_PTY").removeMapping("").removeMapping("").removeMapping("").addNewData("APPLY_TYPE", "3").addNewData("SQLX", "变更").exec();
                     // 履约方
                     List<BO> lsQsf = SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(strChangePk).list();
-                    if (lsQsf.size() > 0) {
+                    if (!lsQsf.isEmpty()) {
                         SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(strChangePk).copyTo("BO_EU_TJHTGLS_QSF", processInst).exec();
                     }
                     // 资金计划
                     List<BO> lsZjjh = SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(strChangePk).list();
-                    if (lsZjjh.size() > 0) {
+                    if (!lsZjjh.isEmpty()) {
                         SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(strChangePk).copyTo("BO_EU_TJHTGLS_ZFP", processInst).exec();
                     }
                     // 执行跟踪(付款记录)
                     List<BO> lsZfr = SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFR").bindId(strChangePk).list();
-                    if (lsZfr.size() > 0) {
+                    if (!lsZfr.isEmpty()) {
                         SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFR").bindId(strChangePk).copyTo("BO_EU_TJHTGLS_ZFR", processInst).exec();
                     }
                     // 执行跟踪(变更记录)
                     List<BO> lsBgr = SDK.getBOAPI().query("BO_EU_TJHTGLS_BGR").bindId(strChangePk).list();
-                    if (lsBgr.size() > 0) {
+                    if (!lsBgr.isEmpty()) {
                         SDK.getBOAPI().query("BO_EU_TJHTGLS_BGR").bindId(strChangePk).copyTo("BO_EU_TJHTGLS_BGR", processInst).exec();
                     }
                 } else {
@@ -252,10 +248,9 @@ public class ContractbusinessController {
                     SDK.getBOAPI().create("BO_EU_TJHTGLP_SPD", boCreateTjht, processInst, me);
                     // 履约方
                     List<BO> lsQsf = SDK.getBOAPI().query("BO_TJ_HTQYF").bindId(strChangePk).list();
-                    if (lsQsf.size() > 0) {
-                        List<BO> lsQsfData = new ArrayList();
-
-                        for(BO boQsfData : lsQsf) {
+                    if (!lsQsf.isEmpty()) {
+                        List<BO> lsQsfData = new ArrayList<>();
+                        for (BO boQsfData : lsQsf) {
                             BO boHtqsf = new BO();
                             boHtqsf.set("CUST_NM", boQsfData.getString("CUST_NM"));
                             boHtqsf.set("SIGNER", boQsfData.getString("SIGNER"));
@@ -263,7 +258,6 @@ public class ContractbusinessController {
                             boHtqsf.set("CUSTSUPPROP", boQsfData.getString("CUSTSUPPROP"));
                             lsQsfData.add(boHtqsf);
                         }
-
                         SDK.getBOAPI().create("BO_EU_TJHTGLS_QSF", lsQsfData, processInst, me);
                     }
 
@@ -271,7 +265,7 @@ public class ContractbusinessController {
                     List<BO> lsZfr = SDK.getBOAPI().query("BO_TJ_SJFKJL").bindId(strChangePk).list();
                     if (!lsZfr.isEmpty()) {
                         List<BO> lsZfrData = new ArrayList<>();
-                        for(BO boZfrData : lsZfr) {
+                        for (BO boZfrData : lsZfr) {
                             BO boZfr = new BO();
                             boZfr.set("DJBH", boZfrData.getString("DJBH"));
                             boZfr.set("FKJEHJ", boZfrData.getString("FKJEHJ"));
@@ -287,9 +281,8 @@ public class ContractbusinessController {
                     // 执行跟踪(变更记录)
                     List<BO> lsBgr = SDK.getBOAPI().query("BO_TJ_HTSQPC").bindId(strChangePk).list();
                     if (!lsBgr.isEmpty()) {
-                        List<BO> lsBgrData = new ArrayList();
-
-                        for(BO boBgrData : lsBgr) {
+                        List<BO> lsBgrData = new ArrayList<>();
+                        for (BO boBgrData : lsBgr) {
                             BO boBgr = new BO();
                             boBgr.set("CHANGE_DATE", boBgrData.getCreateDate());
                             boBgr.set("OPERATOR", boBgrData.getCreateUser());
@@ -298,7 +291,6 @@ public class ContractbusinessController {
                             boBgr.set("APV_BINDID", boBgrData.getString("APV_BINDID"));
                             lsBgrData.add(boBgr);
                         }
-
                         SDK.getBOAPI().create("BO_EU_TJHTGLS_BGR", lsBgrData, processInst, me);
                     }
                 }
@@ -317,7 +309,6 @@ public class ContractbusinessController {
 
         return ro.toString();
     }
-
 
     @Mapping("com.awspaas.user.apps.tjhtgl.htordjCancel")
     public String htordjCancel(UserContext me, RequestParams params) {

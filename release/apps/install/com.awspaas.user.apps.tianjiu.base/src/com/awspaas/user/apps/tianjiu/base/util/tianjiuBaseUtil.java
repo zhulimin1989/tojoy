@@ -17,10 +17,8 @@ import java.util.concurrent.TimeUnit;
 
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.util.DBSql;
-import com.actionsoft.bpms.util.UtilDate;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.sdk.local.SDK;
-
 import com.actionsoft.sdk.local.api.LogAPI;
 import com.awspaas.user.apps.tianjiu.base.webservice.AsyncExecutor;
 import net.sf.json.JSONException;
@@ -32,13 +30,13 @@ import okhttp3.RequestBody;
 import okhttp3.Response;
 
 public class tianjiuBaseUtil {
+
     /**
      * 从网络Url中下载文件
      *
      * @param urlStr
      * @param fileName
      * @param savePath
-     * @throws IOException
      */
     public static void downLoadFromUrl(String urlStr, String fileName, String savePath) throws IOException {
         URL url = new URL(urlStr);
@@ -279,13 +277,13 @@ public class tianjiuBaseUtil {
         }
         // add by ncm 20231117 start
         // 子项目编号
-        String subprojectId="";
+        String subprojectId = "";
         if (!UtilString.isEmpty(jsoXmdk.get("subprojectId"))) {
-            subprojectId=jsoXmdk.getString(("subprojectId"));
+            subprojectId = jsoXmdk.getString(("subprojectId"));
             boXmdk.set("SUBPROJECTID", subprojectId);
-            String sql="select h.PROJECTOWNERSHIPGROUP,h.PROJECTNAME,b.SUBPROJECTID,b.SUBPROJECTIDNAME,b.SUBPROJECTTYPENAME from BO_EU_SUBPROJECT b left join BO_EU_PROJECT h on h.PROJECTID=b.PROJECTID where b.SUBPROJECTID=?";
+            String sql = "select h.PROJECTOWNERSHIPGROUP,h.PROJECTNAME,b.SUBPROJECTID,b.SUBPROJECTIDNAME,b.SUBPROJECTTYPENAME from BO_EU_SUBPROJECT b left join BO_EU_PROJECT h on h.PROJECTID=b.PROJECTID where b.SUBPROJECTID=?";
             Map<String, Object> prjMap = DBSql.getMap(sql, new Object[]{subprojectId});
-            if(prjMap!=null){
+            if (prjMap != null) {
                 if (prjMap.get("PROJECTOWNERSHIPGROUP") != null) {
                     boXmdk.set("PROJECTOWNERSHIPGROUP", prjMap.get("PROJECTOWNERSHIPGROUP").toString());//项目归属集团
                 }
@@ -304,7 +302,7 @@ public class tianjiuBaseUtil {
             }
 
         }
-        System.out.println("jsoXmdk111111========"+jsoXmdk);
+        System.out.println("jsoXmdk111111========" + jsoXmdk);
 //        List<BO> logBOs = new ArrayList<BO>();
 //        BO logBO=new BO();
 //        logBO.set("BILLTYPE","业务到款");
@@ -314,12 +312,12 @@ public class tianjiuBaseUtil {
 //        logBOs.add(logBO);
 //        SDK.getBOAPI().createDataBO("BO_TJ_SYNCLOG",logBOs,null);
         // add by ncm 20231117 end
-        System.out.println("jsoXmdk235768654========"+jsoXmdk);
+        System.out.println("jsoXmdk235768654========" + jsoXmdk);
         // 款项性质
         if (!UtilString.isEmpty(jsoXmdk.get("kxxz"))) {
             boXmdk.set("KXXZ", jsoXmdk.get("kxxz"));
         }
-        System.out.println("jsoXmdk11222========"+jsoXmdk);
+        System.out.println("jsoXmdk11222========" + jsoXmdk);
         // 到款类别
         if (!UtilString.isEmpty(jsoXmdk.get("dklb"))) {
             boXmdk.set("DKLB", jsoXmdk.get("dklb"));
@@ -336,7 +334,7 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("lyqyp"))) {
             boXmdk.set("LYQYP", jsoXmdk.get("lyqyp"));
         }
-        System.out.println("jsoXmdk11333========"+jsoXmdk);
+        System.out.println("jsoXmdk11333========" + jsoXmdk);
         // 联营区域（地市）
         if (!UtilString.isEmpty(jsoXmdk.get("lyquc"))) {
             boXmdk.set("LYQUC", jsoXmdk.get("lyquc"));
@@ -353,7 +351,7 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("ygssjt"))) {
             boXmdk.set("YGSSJT", jsoXmdk.get("ygssjt"));
         }
-        System.out.println("jsoXmdk11444========"+jsoXmdk);
+        System.out.println("jsoXmdk11444========" + jsoXmdk);
         // 所属事业部
         if (!UtilString.isEmpty(jsoXmdk.get("ygsssyb"))) {
             boXmdk.set("YGSSSYB", jsoXmdk.get("ygsssyb"));
@@ -366,7 +364,7 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("ygsszjltd"))) {
             boXmdk.set("YGSSZJLTD", jsoXmdk.get("ygsszjltd"));
         }
-        System.out.println("jsoXmdk11555========"+jsoXmdk);
+        System.out.println("jsoXmdk11555========" + jsoXmdk);
         // 所属总监团队
         if (!UtilString.isEmpty(jsoXmdk.get("ygsszjtd"))) {
             boXmdk.set("YGSSZJTD", jsoXmdk.get("ygsszjtd"));
@@ -383,7 +381,7 @@ public class tianjiuBaseUtil {
         if (!UtilString.isEmpty(jsoXmdk.get("cyzgzdw"))) {
             boXmdk.set("CYZGZDW", jsoXmdk.get("cyzgzdw"));
         }
-        System.out.println("jsoXmdk11666========"+jsoXmdk);
+        System.out.println("jsoXmdk11666========" + jsoXmdk);
         // 冷静期结束时间
         if (!UtilString.isEmpty(jsoXmdk.get("ljqjs_date"))) {
             boXmdk.set("LJQJS_DATE", jsoXmdk.get("ljqjs_date"));
@@ -405,7 +403,7 @@ public class tianjiuBaseUtil {
             boXmdk.set("DDBH", jsoXmdk.get("ddbh"));
         }
 
-        System.out.println("jsoXmdk22222========"+jsoXmdk);
+        System.out.println("jsoXmdk22222========" + jsoXmdk);
         if (UtilString.isEmpty(strDkbh)) {
             // 缺少到款编号时不查询、不更新，交由调用方识别为非法记录
             boXmdk.set("SFQRDK", "未确认");
@@ -417,13 +415,13 @@ public class tianjiuBaseUtil {
             boXmdk.setId(boYwdk.getId());
             if ((!"4".equals(jsoXmdk.get("data_src"))) && (!"6".equals(jsoXmdk.get("data_src")))) {
                 SDK.getBOAPI().update("BO_TJ_XMDKSJ", boXmdk);
-                System.out.println("jsoXmdk3333========"+jsoXmdk);
-            }else if("4".equals(jsoXmdk.get("data_src"))){
+                System.out.println("jsoXmdk3333========" + jsoXmdk);
+            } else if ("4".equals(jsoXmdk.get("data_src"))) {
                 SDK.getBOAPI().remove("BO_TJ_XMDKSJ", boXmdk.getId());
-            }else if("6".equals(jsoXmdk.get("data_src"))){
-                boYwdk.set("DATA_SRC",jsoXmdk.get("data_src"));
-                boYwdk.set("SJTK_DATE",jsoXmdk.get("sjtk_date"));
-                boYwdk.set("TKJE",jsoXmdk.get("tkje"));
+            } else if ("6".equals(jsoXmdk.get("data_src"))) {
+                boYwdk.set("DATA_SRC", jsoXmdk.get("data_src"));
+                boYwdk.set("SJTK_DATE", jsoXmdk.get("sjtk_date"));
+                boYwdk.set("TKJE", jsoXmdk.get("tkje"));
                 SDK.getBOAPI().update("BO_TJ_XMDKSJ", boYwdk);
             }
             return null;

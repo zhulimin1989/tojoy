@@ -26,7 +26,7 @@ public class htDqFormCompleteValidate extends InterruptListener implements Inter
         //获取bindId
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
         //使用事件上下文，直接判断 审核菜单是不是电签
-        Boolean c1 = ctx.isChoiceActionMenu("电签");
+        boolean c1 = ctx.isChoiceActionMenu("电签");
         if (c1) {
             //存档文件
             String ARCHIVES_FILE = boHtzb.getString("ARCHIVES_FILE");
