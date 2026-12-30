@@ -4,8 +4,12 @@ import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
 import com.actionsoft.bpms.bpmn.engine.listener.ExecuteListener;
 import com.tojoy.apps.fygl.util.baseUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SKApplyCompletedAfterT extends ExecuteListener {
+
+    private static final Logger log = LoggerFactory.getLogger(SKApplyCompletedAfterT.class);
 
     public String getDescription() {
         return "收款回写执行数";
@@ -28,7 +32,7 @@ public class SKApplyCompletedAfterT extends ExecuteListener {
         String PAYMENT_UNIT = boFkbhxM.getString("SKDW");
         String PAYMENT_TYPE = "1";
         if (YWX.equals("平台集团") || YWX.equals("企服总部") || YWX.equals("网科集团") || YWX.equals("开发板块") || YWX.equals("智慧企服") || (PAYMENT_UNIT.equals("海南天九叁号飞享管理咨询中心（有限合伙）") && PAYMENT_TYPE.equals("1")) || (PAYMENT_UNIT.equals("海南天九二号飞享管理咨询中心（有限合伙）") && PAYMENT_TYPE.equals("1")) || (PAYMENT_UNIT.equals("海南天九一号飞享管理咨询中心（有限合伙）") && PAYMENT_TYPE.equals("1")) || (PAYMENT_UNIT.equals("海南天九五号飞享管理咨询中心（有限合伙）") && PAYMENT_TYPE.equals("1"))) {
-            System.out.println("企服暂时不回写！");
+            log.info("企服暂时不回写！");
         } else {
             baseUtil.hxzxsSK(BINDID, boFkbhxM);
         }
