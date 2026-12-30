@@ -27,6 +27,7 @@ import java.util.Set;
  */
 public final class AddressUIDataFilter {
 
+    private static final String SPECIAL_ACCOUNT_PARAM = "special_account";
     private static final String TYPE_COMPANY = "company";
     private static final String TYPE_DEPT = "dept";
     private static final String ROOT_PARENT_ID = "0";
@@ -48,8 +49,9 @@ public final class AddressUIDataFilter {
             if (user == null) {
                 return result;
             }
-            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
-            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            Set<String> allowedCompanyIds = isSpecialAccount(appId, userContext)
+                    ? resolveAllCompanyIds(orgAPI)
+                    : resolveAllowedCompanyIds(orgAPI, resolveAllowedGroupIds(orgAPI, user, uid));
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -63,8 +65,7 @@ public final class AddressUIDataFilter {
         return result;
     }
 
-    public static JSONArray getSubJsonData(String appId, JSONObject config, UserContext userContext,
-                                           String pid, String pType) {
+    public static JSONArray getSubJsonData(String appId, JSONObject config, UserContext userContext, String pid, String pType) {
         JSONArray result = new JSONArray();
         try {
             ORGAPI orgAPI = SDK.getORGAPI();
@@ -80,8 +81,10 @@ public final class AddressUIDataFilter {
             if (user == null) {
                 return result;
             }
-            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
-            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            boolean specialAccount = isSpecialAccount(appId, userContext);
+            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedCompanyIds = specialAccount
+                    ? resolveAllCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -109,7 +112,7 @@ public final class AddressUIDataFilter {
                 if (company == null || company.isClosed()) {
                     return result;
                 }
-                if (!isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds)) {
+                if (!specialAccount && !isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds)) {
                     return result;
                 }
                 appendOpenChildDepts(result, orgAPI, orgAPI.getSubDepartments(parentId),
@@ -137,8 +140,10 @@ public final class AddressUIDataFilter {
             if (user == null) {
                 return result;
             }
-            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
-            Set<String> allowedCompanyIds = resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
+            boolean specialAccount = isSpecialAccount(appId, userContext);
+            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
+            Set<String> allowedCompanyIds = specialAccount
+                    ? resolveAllCompanyIds(orgAPI) : resolveAllowedCompanyIds(orgAPI, allowedGroupIds);
             if (allowedCompanyIds.isEmpty()) {
                 return result;
             }
@@ -257,8 +262,9 @@ public final class AddressUIDataFilter {
             if (companyId == null) {
                 return null;
             }
-            Set<String> allowedGroupIds = resolveAllowedGroupIds(orgAPI, user, uid);
-            if (!isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
+            boolean specialAccount = isSpecialAccount(appId, userContext);
+            Set<String> allowedGroupIds = specialAccount ? null : resolveAllowedGroupIds(orgAPI, user, uid);
+            if (!specialAccount && !isDeptUnderAllowedGroup(orgAPI, dept, allowedGroupIds)) {
                 return null;
             }
             CompanyModel company = orgAPI.getCompanyById(companyId);
@@ -276,7 +282,7 @@ public final class AddressUIDataFilter {
                 if (parentDept != null
                         && (!companyId.equals(parentDept.getCompanyId())
                         || parentDept.isClosed()
-                        || !isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds))) {
+                        || (!specialAccount && !isDeptUnderAllowedGroup(orgAPI, parentDept, allowedGroupIds)))) {
                     parentDept = null;
                 }
             }
@@ -370,24 +376,34 @@ public final class AddressUIDataFilter {
         // 在内存中按父子关系计算允许集团下的全部部门（含已注销中间节点，保持原递归口径），
         // 避免对每个部门递归调用 getSubDepartments 的 N+1 查询。
         Set<String> allowedDeptIds = new HashSet<String>();
-        for (DepartmentModel dept : allDepts) {
-            String deptId = trimToNull(dept.getId());
-            if (deptId != null && allowedGroupIds != null && allowedGroupIds.contains(deptId)) {
-                allowedDeptIds.add(deptId);
-            }
-        }
-        boolean changed = true;
-        for (int pass = 0; changed && pass < MAX_TREE_DEPTH; pass++) {
-            changed = false;
+        if (allowedGroupIds == null) {
+            // 特殊账号不受集团范围限制：单位内全部部门均可查
             for (DepartmentModel dept : allDepts) {
                 String deptId = trimToNull(dept.getId());
-                if (deptId == null || allowedDeptIds.contains(deptId)) {
-                    continue;
-                }
-                String parentId = trimToNull(dept.getParentDepartmentId());
-                if (parentId != null && allowedDeptIds.contains(parentId)) {
+                if (deptId != null) {
                     allowedDeptIds.add(deptId);
-                    changed = true;
+                }
+            }
+        } else {
+            for (DepartmentModel dept : allDepts) {
+                String deptId = trimToNull(dept.getId());
+                if (deptId != null && allowedGroupIds.contains(deptId)) {
+                    allowedDeptIds.add(deptId);
+                }
+            }
+            boolean changed = true;
+            for (int pass = 0; changed && pass < MAX_TREE_DEPTH; pass++) {
+                changed = false;
+                for (DepartmentModel dept : allDepts) {
+                    String deptId = trimToNull(dept.getId());
+                    if (deptId == null || allowedDeptIds.contains(deptId)) {
+                        continue;
+                    }
+                    String parentId = trimToNull(dept.getParentDepartmentId());
+                    if (parentId != null && allowedDeptIds.contains(parentId)) {
+                        allowedDeptIds.add(deptId);
+                        changed = true;
+                    }
                 }
             }
         }
@@ -441,6 +457,63 @@ public final class AddressUIDataFilter {
             current = parent;
         }
         return false;
+    }
+
+    /**
+     * 应用参数 special_account 中配置的账号可查询全部数据（不受部门范围过滤，等同不加任何过滤条件）。
+     * 参数值支持英文逗号、中文逗号、分号、顿号、空白（含全角空格）分隔多个账号，
+     * 如 "libin03dai"、"libin03dai,zhangsan"、"libin03dai,  zhangsan"、"libin03dai，张三"、"libin03dai, zhangsan, lisi"。
+     * 同时兼容配置用户UID或用户中文姓名（如 "libin03dai，张三"）。
+     */
+    private static boolean isSpecialAccount(String appId, UserContext userContext) {
+        if (userContext == null) {
+            return false;
+        }
+        String accounts;
+        try {
+            accounts = SDK.getAppAPI().getProperty(appId, SPECIAL_ACCOUNT_PARAM);
+        } catch (Exception e) {
+            warn("特殊账号参数读取", e);
+            return false;
+        }
+        if (accounts == null || accounts.trim().isEmpty()) {
+            return false;
+        }
+        return matchesSpecialAccount(accounts, userContext.getUID())
+                || matchesSpecialAccount(accounts, userContext.getUserName());
+    }
+
+    /** 判断账号/姓名是否在 special_account 配置列表中（按分隔符拆分后逐个比较，忽略各项前后空白） */
+    static boolean matchesSpecialAccount(String accounts, String accountOrName) {
+        String target = trimToNull(accountOrName);
+        if (accounts == null || target == null) {
+            return false;
+        }
+        String[] parts = accounts.split("[,，;；、\\s\\u3000]+");
+        for (String part : parts) {
+            if (target.equals(part.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 特殊账号不受组织范围限制：全部未注销公司ID */
+    private static Set<String> resolveAllCompanyIds(ORGAPI orgAPI) {
+        Set<String> companyIds = new LinkedHashSet<String>();
+        List<CompanyModel> companies = orgAPI.getCompanys();
+        if (companies != null) {
+            for (CompanyModel company : companies) {
+                if (company == null || company.isClosed()) {
+                    continue;
+                }
+                String id = trimToNull(company.getId());
+                if (id != null) {
+                    companyIds.add(id);
+                }
+            }
+        }
+        return companyIds;
     }
 
     private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, UserModel user, String uid) {
