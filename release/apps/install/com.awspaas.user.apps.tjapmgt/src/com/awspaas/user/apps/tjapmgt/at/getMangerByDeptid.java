@@ -6,6 +6,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.exception.AWSExpressionException;
 
 public class getMangerByDeptid extends AbstExpression {
+
     public String getDescription() {
         return "根据部门id找部门管理者";
     }

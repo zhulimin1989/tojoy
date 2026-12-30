@@ -1132,11 +1132,7 @@ public class baseUtil {
                 }
                 rows.add(row);
                 if (row.bm != null) {
-                    List<BudgetRow> list = rowsByBm.get(row.bm);
-                    if (list == null) {
-                        list = new ArrayList<BudgetRow>();
-                        rowsByBm.put(row.bm, list);
-                    }
+                    List<BudgetRow> list = rowsByBm.computeIfAbsent(row.bm, k -> new ArrayList<>());
                     list.add(row);
                 }
             }

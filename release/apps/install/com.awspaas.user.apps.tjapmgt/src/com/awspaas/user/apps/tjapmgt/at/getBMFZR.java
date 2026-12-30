@@ -21,8 +21,8 @@ public class getBMFZR extends AbstExpression {
 
     public getBMFZR(ExpressionContext atContext, String expressionValue) {
         super(atContext, expressionValue);
-        // TODO Auto-generated constructor stub
     }
+
     @Override
     public String execute(String expression) throws AWSExpressionException {
         String strUid = getParameter(expression, 1); // 流程创建人的uid

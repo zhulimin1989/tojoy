@@ -28,7 +28,9 @@ import java.util.Set;
 public final class AddressUIDataFilter {
 
     private static final String SPECIAL_ACCOUNT_PARAM = "special_account";
-    /** 特殊账号仅以该单位（ORGCOMPANY.COMPANYNO）为根节点展示其下完整数据 */
+    /**
+     * 特殊账号仅以该单位（ORGCOMPANY.COMPANYNO）为根节点展示其下完整数据
+     */
     private static final String SPECIAL_ACCOUNT_ROOT_COMPANY_NO = "TOJYO00001";
     private static final String TYPE_COMPANY = "company";
     private static final String TYPE_DEPT = "dept";
@@ -364,11 +366,9 @@ public final class AddressUIDataFilter {
                                                   Set<String> allowedGroupIds,
                                                   Set<String> visitedDeptIds, List<DeptWithCompany> result) {
         String companyId = trimToEmpty(company.getId());
-        if (companyId.isEmpty()) {
-            return;
-        }
+        if (companyId.isEmpty()) return;
         // 一次按层加载单位内全部部门；层为空说明树已结束，不再继续查询后续层级。
-        List<DepartmentModel> allDepts = new ArrayList<DepartmentModel>();
+        List<DepartmentModel> allDepts = new ArrayList<>();
         for (int layer = 1; layer <= MAX_TREE_DEPTH; layer++) {
             List<DepartmentModel> layerDepts = orgAPI.getDepartmentsByCompanyId(layer, companyId);
             if (layerDepts == null || layerDepts.isEmpty()) {
@@ -385,7 +385,7 @@ public final class AddressUIDataFilter {
         }
         // 在内存中按父子关系计算允许集团下的全部部门（含已注销中间节点，保持原递归口径），
         // 避免对每个部门递归调用 getSubDepartments 的 N+1 查询。
-        Set<String> allowedDeptIds = new HashSet<String>();
+        Set<String> allowedDeptIds = new HashSet<>();
         if (allowedGroupIds == null) {
             // 特殊账号不受集团范围限制：单位内全部部门均可查
             for (DepartmentModel dept : allDepts) {
@@ -440,8 +440,8 @@ public final class AddressUIDataFilter {
         }
         DepartmentModel current = dept;
         String companyId = trimToNull(dept.getCompanyId());
-        Set<String> visited = new HashSet<String>();
-        for (int depth = 0; current != null && depth < MAX_TREE_DEPTH; depth++) {
+        Set<String> visited = new HashSet<>();
+        for (int depth = 0; depth < MAX_TREE_DEPTH; depth++) {
             String id = trimToNull(current.getId());
             if (id == null || !visited.add(id)) {
                 return false;
@@ -490,11 +490,12 @@ public final class AddressUIDataFilter {
         if (accounts == null || accounts.trim().isEmpty()) {
             return false;
         }
-        return matchesSpecialAccount(accounts, userContext.getUID())
-                || matchesSpecialAccount(accounts, userContext.getUserName());
+        return matchesSpecialAccount(accounts, userContext.getUID()) || matchesSpecialAccount(accounts, userContext.getUserName());
     }
 
-    /** 判断账号/姓名是否在 special_account 配置列表中（按分隔符拆分后逐个比较，忽略各项前后空白） */
+    /**
+     * 判断账号/姓名是否在 special_account 配置列表中（按分隔符拆分后逐个比较，忽略各项前后空白）
+     */
     static boolean matchesSpecialAccount(String accounts, String accountOrName) {
         String target = trimToNull(accountOrName);
         if (accounts == null || target == null) {
@@ -509,9 +510,11 @@ public final class AddressUIDataFilter {
         return false;
     }
 
-    /** 特殊账号的根节点范围：COMPANYNO 为 SPECIAL_ACCOUNT_ROOT_COMPANY_NO 的未注销单位 */
+    /**
+     * 特殊账号的根节点范围：COMPANYNO 为 SPECIAL_ACCOUNT_ROOT_COMPANY_NO 的未注销单位
+     */
     private static Set<String> resolveSpecialRootCompanyIds(ORGAPI orgAPI) {
-        Set<String> companyIds = new LinkedHashSet<String>();
+        Set<String> companyIds = new LinkedHashSet<>();
         List<CompanyModel> companies = orgAPI.getCompanys();
         if (companies != null) {
             for (CompanyModel company : companies) {
@@ -519,7 +522,7 @@ public final class AddressUIDataFilter {
                     continue;
                 }
                 String no = trimToNull(company.getNo());
-                if (no != null && SPECIAL_ACCOUNT_ROOT_COMPANY_NO.equals(no)) {
+                if (SPECIAL_ACCOUNT_ROOT_COMPANY_NO.equals(no)) {
                     String id = trimToNull(company.getId());
                     if (id != null) {
                         companyIds.add(id);
@@ -531,7 +534,7 @@ public final class AddressUIDataFilter {
     }
 
     private static Set<String> resolveAllowedGroupIds(ORGAPI orgAPI, UserModel user, String uid) {
-        Set<String> allowedGroupIds = new LinkedHashSet<String>();
+        Set<String> allowedGroupIds = new LinkedHashSet<>();
         if (user != null) {
             addAllowedGroupByDept(orgAPI, allowedGroupIds, user.getDepartmentId(), false);
         }
@@ -574,7 +577,7 @@ public final class AddressUIDataFilter {
 
     private static String resolveTopGroupId(ORGAPI orgAPI, DepartmentModel dept) {
         DepartmentModel current = dept;
-        Set<String> visited = new HashSet<String>();
+        Set<String> visited = new HashSet<>();
         for (int depth = 0; current != null && depth < MAX_TREE_DEPTH; depth++) {
             String id = trimToNull(current.getId());
             if (id == null || !visited.add(id)) return id;
@@ -615,8 +618,8 @@ public final class AddressUIDataFilter {
     }
 
     private static List<CompanyModel> orderedAllowedCompanies(ORGAPI orgAPI, Set<String> allowedCompanyIds) {
-        List<CompanyModel> companies = new ArrayList<CompanyModel>();
-        Set<String> seenIds = new HashSet<String>();
+        List<CompanyModel> companies = new ArrayList<>();
+        Set<String> seenIds = new HashSet<>();
         List<CompanyModel> allCompanies = orgAPI.getCompanys();
         if (allCompanies != null) {
             for (CompanyModel company : allCompanies) {
@@ -754,8 +757,7 @@ public final class AddressUIDataFilter {
         String deptId = trimToEmpty(dept.getId());
         item.put("id", deptId);
         item.put("text", firstNonEmpty(dept.getNameI18N(), dept.getName(), deptId));
-        item.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(),
-                dept.getPathNameI18NOfCache(), dept.getName()));
+        item.put("showtextsuffix", firstNonEmpty(dept.getPathNameOfCache(), dept.getPathNameI18NOfCache(), dept.getName()));
         item.putAll(toDeptBase(dept, company));
         return item;
     }
@@ -830,9 +832,7 @@ public final class AddressUIDataFilter {
     }
 
     private static String trimToNull(String value) {
-        if (value == null) {
-            return null;
-        }
+        if (value == null) return null;
         String trimmed = value.trim();
         return trimmed.isEmpty() ? null : trimmed;
     }

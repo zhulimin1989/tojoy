@@ -300,7 +300,7 @@ public class ygApplyFormCompleteValidateTH extends InterruptListener implements 
 
         String PAYMENT_ACCOUNT = SDK.getRuleAPI().executeAtScript("@sqlValue(select ACCTNO from  BO_TJ_TJFRDW_DA  where  DEF='Y'  and UNIFIED_CD='" + PAYMENT_UNIT_PK + "')");
         DBSql.update("update BO_EU_APMGT_YGM  set PAYMENT_ACCOUNT='" + PAYMENT_ACCOUNT + "' where  bindid='" + bindId + "'");
-        
+
         return true;
     }
 }

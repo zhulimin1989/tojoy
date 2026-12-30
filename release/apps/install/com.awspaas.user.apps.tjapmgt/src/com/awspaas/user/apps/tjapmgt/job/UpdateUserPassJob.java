@@ -34,7 +34,6 @@ public class UpdateUserPassJob implements IJob {
             if (isBlank(bindid)) {
                 continue;
             }
-
             //新旧数据实行分来处理
             //获取对公付款主表信息（主表只查询一次，避免重复查询）
             BO boFkbxM = SDK.getBOAPI().query("BO_EU_APMGT_DGM").detailByBindId(bindid);
@@ -123,66 +122,66 @@ public class UpdateUserPassJob implements IJob {
                             : countFlag("select COUNT(DJBH) AS DJCNT from BO_EU_TJHTGLS_ZFR where DJBH=? and BINDID=?", new Object[]{strDocNum, htBindId});
                     //如果没有付款记录创建付款记录
                     if (iDjcnt == 0) {
-                    String strHtbh = DBSql.getString("SELECT NVL(MA_CON_NO,CON_NO) AS MA_CON_NO from BO_EU_TJHTGLP_SPD where ID=?", new Object[]{strHtsqId});
+                        String strHtbh = DBSql.getString("SELECT NVL(MA_CON_NO,CON_NO) AS MA_CON_NO from BO_EU_TJHTGLP_SPD where ID=?", new Object[]{strHtsqId});
 
-                    //已付累计金额
-                    String strJehjSql = DBSql.getString("SELECT SUM(FKJEHJ) AS FKJEHJ FROM (" +
-                            " SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ" +
-                            " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
-                            " WHERE M.BINDID = P.ID" +
-                            " AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  " +
-                            " AND M.HTDH = '" + strHtbh + "'" +
-                            " GROUP BY M.HTDH" +
-                            " UNION ALL" +
-                            " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
-                            " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
-                            " WHERE M.BINDID = P.ID" +
-                            " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')   " +
-                            " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
-                            " GROUP BY M.CONTRACT_NUMBER )");
-                    //冲销总额
-                    String cxJehjSql = DBSql.getString("SELECT SUM(BXJEHJ) AS BXJEHJ FROM (" +
-                            " SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ" +
-                            " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
-                            " WHERE M.BINDID = P.ID" +
-                            " AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  " +
-                            " AND M.HTDH = '" + strHtbh + "'" +
-                            " GROUP BY M.HTDH" +
-                            " UNION ALL" +
-                            " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" +
-                            " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
-                            " WHERE M.BINDID = P.ID" +
-                            " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')   " +
-                            " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
-                            " GROUP BY M.CONTRACT_NUMBER )");
+                        //已付累计金额
+                        String strJehjSql = DBSql.getString("SELECT SUM(FKJEHJ) AS FKJEHJ FROM (" +
+                                " SELECT SUM( CASE WHEN M.FKTYPE = '1' THEN M.FKJEHJ ELSE ( - 1 * M.FKJEHJ ) END ) AS FKJEHJ" +
+                                " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
+                                " WHERE M.BINDID = P.ID" +
+                                " AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  " +
+                                " AND M.HTDH = '" + strHtbh + "'" +
+                                " GROUP BY M.HTDH" +
+                                " UNION ALL" +
+                                " SELECT SUM( CASE WHEN M.PAYMENT_TYPE = '1' THEN M.TOTAL_PAYMENT ELSE ( - 1 * M.TOTAL_PAYMENT ) END ) AS FKJEHJ" +
+                                " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
+                                " WHERE M.BINDID = P.ID" +
+                                " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')   " +
+                                " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
+                                " GROUP BY M.CONTRACT_NUMBER )");
+                        //冲销总额
+                        String cxJehjSql = DBSql.getString("SELECT SUM(BXJEHJ) AS BXJEHJ FROM (" +
+                                " SELECT SUM( CASE WHEN M.YFTYPE = '1' THEN M.BXJEHJ ELSE ( - 1 * M.BXJEHJ ) END ) AS BXJEHJ" +
+                                " FROM BO_TJ_YC_FKBX_M M,WFC_PROCESS P" +
+                                " WHERE M.BINDID = P.ID" +
+                                " AND   P.CONTROLSTATE = 'end' AND M.PROCESSDEFID  in ('obj_fd6a8933299e4d4481e7dbd75ed0dadc','obj_6078c19f550143a19e936e40ca95f464')  " +
+                                " AND M.HTDH = '" + strHtbh + "'" +
+                                " GROUP BY M.HTDH" +
+                                " UNION ALL" +
+                                " SELECT SUM( CASE WHEN M.REIMBURSEMENT_TYPE = '1' THEN M.TOTAL_REIMBURSEMENT ELSE ( - 1 * M.TOTAL_REIMBURSEMENT ) END ) AS BXJEHJ" +
+                                " FROM BO_EU_APMGT_DGM M,WFC_PROCESS P" +
+                                " WHERE M.BINDID = P.ID" +
+                                " AND  P.CONTROLSTATE = 'end'  AND M.PROCESSDEFID in ('obj_e51d4f13cde74312abada482104e0c27','obj_865d8b46b8ac483c9c4d7020db7d8e86','obj_38af3ac728c4486a984d1f07b21f7be9')   " +
+                                " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
+                                " GROUP BY M.CONTRACT_NUMBER )");
 
-                    //已付累计金额（SQL 已汇总当前已结束单据，不再重复加/减当前单据金额）
-                    BigDecimal bdTmp1 = decimal(strJehjSql);
-                    //已收票金额
-                    BigDecimal bdTmp2 = decimal(cxJehjSql);
-                    //应冲金额=支付总金额-冲销总金额
-                    BigDecimal bdTmp3 = bdTmp1.subtract(bdTmp2);
+                        //已付累计金额（SQL 已汇总当前已结束单据，不再重复加/减当前单据金额）
+                        BigDecimal bdTmp1 = decimal(strJehjSql);
+                        //已收票金额
+                        BigDecimal bdTmp2 = decimal(cxJehjSql);
+                        //应冲金额=支付总金额-冲销总金额
+                        BigDecimal bdTmp3 = bdTmp1.subtract(bdTmp2);
 
-                    //更新合同申请表 已付累计金额    已收票金额
-                    BO boHtsqjl = new BO();
-                    boHtsqjl.setId(strHtsqId);
-                    boHtsqjl.set("OCCURRED_AMT", bdTmp1);
-                    boHtsqjl.set("INVOICE_AMT", bdTmp2);
-                    boHtsqjl.set("UNINVOICED_AMT", bdTmp3);
-                    SDK.getBOAPI().update("BO_EU_TJHTGLP_SPD", boHtsqjl);
+                        //更新合同申请表 已付累计金额    已收票金额
+                        BO boHtsqjl = new BO();
+                        boHtsqjl.setId(strHtsqId);
+                        boHtsqjl.set("OCCURRED_AMT", bdTmp1);
+                        boHtsqjl.set("INVOICE_AMT", bdTmp2);
+                        boHtsqjl.set("UNINVOICED_AMT", bdTmp3);
+                        SDK.getBOAPI().update("BO_EU_TJHTGLP_SPD", boHtsqjl);
 
-                    BO boSjfkjl = new BO();
-                    boSjfkjl.set("DJBH", strDocNum);
-                    boSjfkjl.set("FKJEHJ", boFkbxM.getString("TOTAL_PAYMENT"));
-                    boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
+                        BO boSjfkjl = new BO();
+                        boSjfkjl.set("DJBH", strDocNum);
+                        boSjfkjl.set("FKJEHJ", boFkbxM.getString("TOTAL_PAYMENT"));
+                        boSjfkjl.set("BXJEHJ", boFkbxM.getString("TOTAL_REIMBURSEMENT"));
 
-                    //增加新的付款记录
-                    if (isBlank(htBindId)) {
-                        UserContext uc = isBlank(strJbr) ? null : UserContext.fromUID(strJbr);
-                        SDK.getBOAPI().createDataBO("BO_EU_TJHTGLS_ZFR", boSjfkjl, uc);
-                    } else {
-                        SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", boSjfkjl, htBindId, boFkbxM.getString("OPERATOR"));
-                    }
+                        //增加新的付款记录
+                        if (isBlank(htBindId)) {
+                            UserContext uc = isBlank(strJbr) ? null : UserContext.fromUID(strJbr);
+                            SDK.getBOAPI().createDataBO("BO_EU_TJHTGLS_ZFR", boSjfkjl, uc);
+                        } else {
+                            SDK.getBOAPI().create("BO_EU_TJHTGLS_ZFR", boSjfkjl, htBindId, boFkbxM.getString("OPERATOR"));
+                        }
                     }
                 }
             }

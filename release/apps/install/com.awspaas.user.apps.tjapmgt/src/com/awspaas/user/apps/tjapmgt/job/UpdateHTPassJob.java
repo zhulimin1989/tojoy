@@ -8,12 +8,12 @@ import java.util.Map;
 
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
-
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.schedule.IJob;
 import com.actionsoft.bpms.util.DBSql;
 
 public class UpdateHTPassJob implements IJob {
+
     private static final int BATCH_SIZE = 500;
 
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
@@ -76,17 +76,13 @@ public class UpdateHTPassJob implements IJob {
     }
 
     private void flush(List<String> updateSqls) {
-        if (updateSqls.isEmpty()) {
-            return;
-        }
+        if (updateSqls.isEmpty()) return;
         DBSql.batch(updateSqls.toArray(new String[0]));
         updateSqls.clear();
     }
 
     private BigDecimal decimal(String value) {
-        if (value == null) {
-            return BigDecimal.ZERO;
-        }
+        if (value == null) return BigDecimal.ZERO;
         String trimmed = value.trim();
         if (trimmed.isEmpty() || "null".equalsIgnoreCase(trimmed)) {
             return BigDecimal.ZERO;
