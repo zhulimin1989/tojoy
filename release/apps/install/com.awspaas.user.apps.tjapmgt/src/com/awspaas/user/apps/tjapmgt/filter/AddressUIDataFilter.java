@@ -5,6 +5,7 @@ import com.actionsoft.bpms.org.model.DepartmentModel;
 import com.actionsoft.bpms.org.model.UserMapModel;
 import com.actionsoft.bpms.org.model.UserModel;
 import com.actionsoft.bpms.server.UserContext;
+import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.sdk.local.SDK;
 import com.actionsoft.sdk.local.api.LogAPI;
 import com.actionsoft.sdk.local.api.ORGAPI;
@@ -45,6 +46,11 @@ public final class AddressUIDataFilter {
     private static final String ROOT_PARENT_ID = "0";
     private static final int DEFAULT_SEARCH_LIMIT = 12;
     private static final int MAX_TREE_DEPTH = 64;
+    /**
+     * 兼容旧核算部门编码（如 0400104_0103，带下划线，不在 BPM 组织中）：
+     * 从部门档案表 BO_TJ_TJFRBM_DA 按统一编码（UNIFIED_CD）取未停用部门（CLOSED = 0）的部门名称（DEPARTMENTNAME）。
+     */
+    private static final String LEGACY_DEPT_NAME_SQL = "SELECT DEPARTMENTNAME FROM BO_TJ_TJFRBM_DA WHERE CLOSED = 0 AND UNIFIED_CD = ? AND ROWNUM = 1";
 
     private AddressUIDataFilter() {
     }
@@ -240,6 +246,14 @@ public final class AddressUIDataFilter {
             }
         } catch (Exception e) {
             warn("显示值查询", e);
+        }
+        try {
+            String legacyDeptName = resolveLegacyDeptName(rawValue);
+            if (legacyDeptName != null) {
+                return legacyDeptDisplay(rawValue, legacyDeptName);
+            }
+        } catch (Exception e) {
+            warn("旧核算部门显示值查询", e);
         }
         return fallbackDisplay(rawValue);
     }
@@ -880,6 +894,24 @@ public final class AddressUIDataFilter {
     private static String normalizeKeyword(String keyWord) {
         String keyword = trimToNull(keyWord);
         return keyword == null ? "" : keyword.toLowerCase(Locale.ROOT);
+    }
+
+    private static String resolveLegacyDeptName(String rawValue) {
+        if (rawValue == null || rawValue.indexOf('_') < 0) {
+            return null;
+        }
+        return trimToNull(DBSql.getString(LEGACY_DEPT_NAME_SQL, new Object[]{rawValue}));
+    }
+
+    private static JSONObject legacyDeptDisplay(String rawValue, String deptName) {
+        JSONObject node = fallbackDisplay(rawValue);
+        node.put("name", deptName);
+        node.put("text", deptName);
+        node.put("sourceName", deptName);
+        node.put("DEPTNAME", deptName);
+        node.put("showtextsuffix", deptName);
+        node.put("type", TYPE_DEPT);
+        return node;
     }
 
     private static JSONObject fallbackDisplay(String value) {
