@@ -59,8 +59,6 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                 throw new BPMNError("请选择合同号！");
             }
         }
-
-
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
 
         if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.indexOf("企服总部") > -1 || OPERATOR_DEPARTMENT.indexOf("平台集团") > -1 || OPERATOR_DEPARTMENT.indexOf("网科集团") > -1)) {
@@ -200,11 +198,9 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                     if (strJehj == null || strJehj.isEmpty()) {
                         bdFkmx = new BigDecimal("0");
                     } else {
-
                         bdFkmx = baseUtil.safeDecimal(strJehj);
                     }
                     if ("0".equals(state)) {
-
                         bdHtamt = baseUtil.safeDecimal(boHtsq.getString("ZFPHJ_AMT"));
                     }
                     if (!"1".equals(IS_KAIKOU) && "1".equals(state)) {
@@ -220,7 +216,6 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                             throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过付款计划金额，请确认并修改后再提交！");
                         }
                     }
-
                 }
             }
         }

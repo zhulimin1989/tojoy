@@ -446,15 +446,6 @@ public class BpmSyncYGApiDeclare {
         if (dataList != null) {
             for (int i = 0; i < dataList.size(); i++) {
                 RowMap rowMap = dataList.get(i);
-                String strHsbmNm = rowMap.getString("ACCOUNT_DEPARTMENT");
-                String strHsbmPk = rowMap.getString("ACCOUNT_DEPARTMENT_PK");
-                int iCkCnt = DBSql.getInt(
-                        "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='"
-                                + sql(strHsbmPk) + "' and PK_ORG='" + sql(strFkdwPk) + "'",
-                        "BM_CNT");
-                if (iCkCnt == 0) {
-                    throw new BPMNError("ygApplyFormCompleteValidate03", "核算部门" + strHsbmNm + "与付款单位不匹配，请修改后再提交！");
-                }
                 assertBusinessType(rowMap.getString("BUSINESS_TYPE"), rowMap.getString("BUSINESS_TYPE_PK"));
             }
         }

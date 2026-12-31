@@ -828,23 +828,11 @@ public class BpmSyncApiDeclare {
             }
         }
 
-        log.info("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH:准备校验核算部门！");
-
-        String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
         String sql = "SELECT * from  BO_EU_APMGT_DGRD  WHERE bindid='" + bindId + "'";
         log.info("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——sql:{}", sql);
         List<RowMap> dataList = DBSql.getMaps(sql);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {
-                String strHsbmNm = rowMap.getString("ACCOUNT_DEPARTMENT");
-                String strHsbmPk = rowMap.getString("ACCOUNT_DEPARTMENT_PK");
-                String strHsbmCkSql = "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='"
-                        + strHsbmPk + "' and PK_ORG='" + strFkdwPk + "'";
-                log.info("Open Declaration com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidateTH——strHsbmCkSql:{}", strHsbmCkSql);
-                int iCkCnt = DBSql.getInt(strHsbmCkSql, "BM_CNT");
-                if (iCkCnt == 0) {
-                    throw new BPMNError("dgApplyFormCompleteValidate03", "核算部门" + strHsbmNm + "与付款单位不匹配，请修改后再提交！");
-                }
                 String BUSINESS_TYPE = rowMap.getString("BUSINESS_TYPE");
                 String BUSINESS_TYPE_Sql = "select COUNT(ID) AS BM_CNT from BO_TJ_XJLLXM_DA  where SFQY='1' and closed=0  and XL_LV3_NM='" + BUSINESS_TYPE + "'";
 
