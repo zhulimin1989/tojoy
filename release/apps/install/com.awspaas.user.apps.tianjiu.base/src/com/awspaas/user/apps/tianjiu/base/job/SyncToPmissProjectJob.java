@@ -19,7 +19,6 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.Header;
 import org.apache.http.HeaderElement;
@@ -33,7 +32,6 @@ import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
-
 import com.actionsoft.bpms.commons.database.RowMap;
 import com.actionsoft.bpms.commons.formfile.model.delegate.FormFile;
 import com.actionsoft.bpms.schedule.IJob;
@@ -85,7 +83,7 @@ public class SyncToPmissProjectJob implements IJob {
                 + "NVL( CON_NO,MA_CON_NO ) AS CON_NO ,b.CON_NM,b.CREATEDATE,b.IS_PAY,b.CON_AMT,b.COPIES,b.CON_TYPE_NM " + " FROM WFC_PROCESS a,BO_EU_TJHTGLP_SPD b "
                 + " WHERE a.ID=b.BINDID AND ( a.PROCESSDEFID='obj_8ce3d91e7fbe43a58336a91263618603'or  a.PROCESSDEFID='obj_a9475ba97cab4fa8a860fc0b6d006eb5' ) AND b.CON_CATEGORY='2'";
         List<RowMap> lsHt = DBSql.getMaps(strHtSql, new Object[]{});
-        if (lsHt != null && lsHt.size() > 0) {
+        if (lsHt != null && !lsHt.isEmpty()) {
             for (RowMap rmHt : lsHt) {
                 if (rmHt == null) {
                     continue;
@@ -120,7 +118,7 @@ public class SyncToPmissProjectJob implements IJob {
         if (CON_TYPE_NM == null) {
             CON_TYPE_NM = "";
         }
-        if (CON_TYPE_NM.indexOf("开发类项目") != -1) {
+        if (CON_TYPE_NM.contains("开发类项目")) {
             CON_TYPE_NM = CON_TYPE_NM;
         } else {
             CON_TYPE_NM = "开发类项目-" + CON_TYPE_NM;
@@ -143,7 +141,7 @@ public class SyncToPmissProjectJob implements IJob {
         String strGlfSql = "select CUST_NM,CUST_CODE from BO_TJ_HTQYF where BINDID=?";
         List<RowMap> lsGlf = DBSql.getMaps(strGlfSql, new Object[]{rmHt.getString("BINDID")});
         JSONArray jaCP = new JSONArray();
-        if (lsGlf != null && lsGlf.size() > 0) {
+        if (lsGlf != null && !lsGlf.isEmpty()) {
             for (RowMap rmGlf : lsGlf) {
                 JSONObject jaQsData = new JSONObject();
                 jaQsData.put("customer_name", rmGlf.getString("CUST_NM")); // 客户名称
@@ -168,7 +166,7 @@ public class SyncToPmissProjectJob implements IJob {
 
     private void attachContractFile(RowMap rmHt, JSONObject joHtjbData) {
         List<FormFile> lsFiles = SDK.getBOAPI().getFiles(rmHt.getString("ID"), "ARCHIVES_FILE");
-        if (lsFiles == null || lsFiles.size() == 0) {
+        if (lsFiles == null || lsFiles.isEmpty()) {
             return;
         }
         String sid = null;
@@ -220,10 +218,10 @@ public class SyncToPmissProjectJob implements IJob {
             }
             String jsonData = responseBody.string();
             JSONObject jsoUserData = JSON.parseObject(jsonData);
-            String code = jsoUserData.getString("code"); // 返回状态码
+            // 返回状态码
+            String code = jsoUserData.getString("code");
             if ("200".equals(code)) {
-                String strUfData = jsoUserData.getString("data");
-                return strUfData;
+                return jsoUserData.getString("data");
             } else {
                 throw new BPMNError("create_data", jsoUserData.getString("msg"));
             }
@@ -323,13 +321,13 @@ public class SyncToPmissProjectJob implements IJob {
             }
             String jsonData = responseBody.string();
             JSONObject jsoUserData = JSON.parseObject(jsonData);
-            String code = jsoUserData.getString("code"); // 返回状态码
+            // 返回状态码
+            String code = jsoUserData.getString("code");
             if ("200".equals(code)) {
                 String strUfData = jsoUserData.getString("data");
                 JSONObject jsoUfData = JSON.parseObject(strUfData);
                 JSONArray jaUf = JSONArray.parseArray(jsoUfData.get("sucList").toString());
-                String strUfRtn = jaUf.get(0).toString();
-                return strUfRtn;
+                return jaUf.get(0).toString();
             } else {
                 throw new BPMNError("upload_file", jsoUserData.getString("msg"));
             }
@@ -339,11 +337,8 @@ public class SyncToPmissProjectJob implements IJob {
     }
 
     /**
-     * 获取response要下载的文件的默认路径
-     *
-     * @param response
-     * @return
-     * @author zhangzhidong
+     * @param response 入参
+     * @return 获取response要下载的文件的默认路径
      */
     public static Map<String, String> getFilePath(HttpResponse response, String url, String diskUrl, String htNo) {
         Map<String, String> map = new HashMap<>();
@@ -387,13 +382,11 @@ public class SyncToPmissProjectJob implements IJob {
         return "";
     }
 
+
     /**
-     * 获取response header中Content-Disposition中的filename值
-     *
      * @param response
      * @param url
-     * @return
-     * @author zhangzhidong
+     * @return 获取response header中Content-Disposition中的filename值
      */
     public static String getFileName(HttpResponse response, String url) {
         Header contentHeader = response.getFirstHeader("Content-Disposition");

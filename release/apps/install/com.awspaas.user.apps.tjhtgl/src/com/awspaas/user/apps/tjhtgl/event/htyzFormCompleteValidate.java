@@ -42,21 +42,21 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
         }
         String REV_COMP_PK = boHtzb.getString("REV_COMP_PK");
         String SFFHTJH = boHtzb.getString("SFFHTJH");
-        if ("0".equals(boHtzb.get("IS_KAIKOU")) && !UtilString.isEmpty(boHtzb.get("CON_NM")) && CON_TYPE_NM.indexOf("保密") == -1) {
+        if ("0".equals(boHtzb.get("IS_KAIKOU")) && !UtilString.isEmpty(boHtzb.get("CON_NM")) && !CON_TYPE_NM.contains("保密")) {
             if (bdHtamt.compareTo(bdZero) == 0) {
                 throw new BPMNError("jbrNode01", "合同金额未录入，请确认并补录合同金额！");
             }
 
             BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
-            if (bdZfphjamt.compareTo(bdHtamt) != 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !"是".equals(SFFHTJH)) {
+            if (bdZfphjamt.compareTo(bdHtamt) != 0 && !CON_TYPE_NM.contains("收款业务") && !CON_TYPE_NM.contains("开发项目类") && !"是".equals(SFFHTJH)) {
                 throw new BPMNError("jbrNode01", "资金计划的支付总额不等于合同金额，请确认并订正资金计划！");
             }
         }
 
-        BO enterpriseBo1 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(bindId).detail();
+        BO enterpriseBo1 = SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(bindId).detail();
         String NumenterpriseBo1 = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "'");
-        BO enterpriseBo2 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(bindId).detail();
-        BO enterpriseBo3 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_SKP").bindId(bindId).detail();
+        BO enterpriseBo2 = SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(bindId).detail();
+        BO enterpriseBo3 = SDK.getBOAPI().query("BO_EU_TJHTGLS_SKP").bindId(bindId).detail();
         String CON_NM = boHtzb.getString("CON_NM");
         if (CON_NM == null) {
             CON_NM = "";
@@ -66,7 +66,6 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
             ORIG_FILE = "";
         }
         String REV_COMP = boHtzb.getString("REV_COMP");
-        System.out.println("CON_NM:" + CON_NM + CON_NM.isEmpty() + "  ORIG_FILE:" + ORIG_FILE + ORIG_FILE.isEmpty() + " enterpriseBo1:" + enterpriseBo1 + " enterpriseBo2:" + enterpriseBo2 + " enterpriseBo3:" + enterpriseBo3);
         if (enterpriseBo3 != null || enterpriseBo2 != null || enterpriseBo1 != null && !CON_NM.isEmpty() && !ORIG_FILE.isEmpty()) {
             if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && enterpriseBo1 != null) {
                 int hyCount = DBSql.getInt("select count(*) from BO_EU_TJHTGLS_QSF where bindid=? and CUST_CODE=?", new Object[]{bindId, REV_COMP_PK});
@@ -75,7 +74,6 @@ public class htyzFormCompleteValidate extends InterruptListener implements Inter
                 }
             }
 
-            System.out.println("com.awspaas.user.apps.tjhtgl.event.jbrNodeFormCompleteValidate_enterpriseBo3:" + enterpriseBo3 + " CON_NM:" + CON_NM + " ORIG_FILE:" + ORIG_FILE + " NumenterpriseBo1:" + NumenterpriseBo1);
             if (enterpriseBo3 != null || !CON_NM.isEmpty() || !ORIG_FILE.isEmpty()) {
                 if (NumenterpriseBo1.equals("1") || NumenterpriseBo1.equals("0")) {
                     throw new BPMNError("jbrNode04", "缺少履约方！");

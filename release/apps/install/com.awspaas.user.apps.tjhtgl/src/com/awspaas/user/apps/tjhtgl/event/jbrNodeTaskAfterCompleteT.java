@@ -64,25 +64,24 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
             // 资金计划无合同
             String SFFHTJH = boHtzb.getString("SFFHTJH");
             String type = "";
-            if (CON_TYPE_NM.indexOf(",") != -1) {
+            if (CON_TYPE_NM.contains(",")) {
                 throw new BPMNError("业务类型只能选择一个，请确认业务类型！");
             } else {
-                if (CON_TYPE_NM.indexOf("付款业务") != -1) {
-                    if (JBRBMNM.indexOf("企服总部") != -1) {
+                if (CON_TYPE_NM.contains("付款业务")) {
+                    if (JBRBMNM.contains("企服总部")) {
                         throw new BPMNError("财务中台-企服合同-付款业务已经停止使用，请转到BIP填报、审批！");
                     }
-
                     type = "付款方";
-                } else if (CON_TYPE_NM.indexOf("收款合同") != -1) {
+                } else if (CON_TYPE_NM.contains("收款合同")) {
                     type = "收款方";
                 } else {
                     type = "非资金";
                 }
                 // 如果不是开口合同并且合同名称不为空
-                if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && CON_TYPE_NM.indexOf("保密") == -1) {
+                if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && !CON_TYPE_NM.contains("保密")) {
                     BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
                     // 当单据分类不等于收入合同资金计划时校验合同金额与支付金额
-                    if (bdZfphjamt.compareTo(bdHtamt) > 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !"1".equals(SFFHTJH) && !"2".equals(APPLY_TYPE)) {
+                    if (bdZfphjamt.compareTo(bdHtamt) > 0 && !CON_TYPE_NM.contains("收款业务") && !CON_TYPE_NM.contains("开发项目类") && !"1".equals(SFFHTJH) && !"2".equals(APPLY_TYPE)) {
                         throw new BPMNError("资金计划的支付总额不能超过合同金额，请确认并订正资金计划！");
                     }
                 }
@@ -100,7 +99,7 @@ public class jbrNodeTaskAfterCompleteT extends InterruptListener implements Inte
                 if (ORIG_FILE == null) {
                     ORIG_FILE = "";
                 }
-                if (ORIG_FILE.indexOf("&") == -1 && ORIG_FILE.indexOf("?") == -1) {
+                if (!ORIG_FILE.contains("&") && !ORIG_FILE.contains("?")) {
                     if (!"2".equals(APPLY_TYPE)) {
                         if (enterpriseBo1 != null && !CON_NM.isEmpty()) {
                             ORIG_FILE.isEmpty();

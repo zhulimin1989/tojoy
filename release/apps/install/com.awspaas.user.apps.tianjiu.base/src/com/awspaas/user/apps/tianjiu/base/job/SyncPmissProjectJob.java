@@ -113,7 +113,7 @@ public class SyncPmissProjectJob implements IJob {
 					}
 				}
 				JSONArray jaUserData = JSON.parseArray(JSON.toJSONString(jsoUserData.get("data")));
-				if (jaUserData != null && jaUserData.size() > 0) {
+				if (jaUserData != null && !jaUserData.isEmpty()) {
 					for (int j = 0; j < jaUserData.size(); j++) {
 						JSONObject jsData = jaUserData.getJSONObject(j);
 						if (jsData == null) {
@@ -174,7 +174,7 @@ public class SyncPmissProjectJob implements IJob {
 			System.err.println("PMISS項目信息同步服务========开始");
 			System.err.println("同步开始时间:" + beginDate);
 			System.err.println("同步结束时间:" + endDate);
-			/** 1.执行PMISS項目信息同步定时任务 **/
+			// 1.执行PMISS項目信息同步定时任务
 			executePmissJob(beginDate, endDate);
 			System.err.println("PMISS項目信息同步服务========结束");
 		} catch (Exception e) {
@@ -219,7 +219,7 @@ public class SyncPmissProjectJob implements IJob {
 				SDK.getBOAPI().update("BO_TJ_XMZD", boTmp);
 			}
 		}
-		if (lsBoProj.size() > 0) {
+		if (!lsBoProj.isEmpty()) {
 			UserContext uc = UserContext.fromUID("admin");
 			SDK.getBOAPI().createDataBO("BO_TJ_XMZD", lsBoProj, uc);
 		}

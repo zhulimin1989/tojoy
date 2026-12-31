@@ -7,6 +7,7 @@ import com.actionsoft.exception.AWSExpressionException;
 import com.actionsoft.sdk.local.SDK;
 
 public class getCreateUserPathid extends AbstExpression {
+
     public String getDescription() {
         return "获取流程创建人所选的部门全路径ID";
     }
@@ -28,7 +29,6 @@ public class getCreateUserPathid extends AbstExpression {
         String strBindId = getParameter(expression, 1); // 流程实例ID
         String strDeptSql = "SELECT CREATEUSERDEPTID FROM WFC_PROCESS WHERE ID='" + strBindId + "'";
         String strDeptId = DBSql.getString(strDeptSql);
-        String strDeptPath = SDK.getRuleAPI().executeAtScript("@departmentPathId(" + "org," + strDeptId + ")");
-        return strDeptPath;
+        return SDK.getRuleAPI().executeAtScript("@departmentPathId(" + "org," + strDeptId + ")");
     }
 }

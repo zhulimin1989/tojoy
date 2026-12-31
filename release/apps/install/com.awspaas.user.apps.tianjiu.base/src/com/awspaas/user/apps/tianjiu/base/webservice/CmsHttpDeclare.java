@@ -24,7 +24,6 @@ import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -41,7 +40,7 @@ public class CmsHttpDeclare {
     private static int parsePageIndex(String pageIndex) {
         try {
             int v = Integer.parseInt(pageIndex);
-            return v < 1 ? 1 : v;
+            return Math.max(v, 1);
         } catch (Exception e) {
             return 1;
         }
@@ -53,7 +52,7 @@ public class CmsHttpDeclare {
             if (v < 1) {
                 return DEFAULT_PAGE_SIZE;
             }
-            return v > MAX_PAGE_SIZE ? MAX_PAGE_SIZE : v;
+            return Math.min(v, MAX_PAGE_SIZE);
         } catch (Exception e) {
             return DEFAULT_PAGE_SIZE;
         }
@@ -69,10 +68,8 @@ public class CmsHttpDeclare {
      * 追加 IN 条件（超过1000个值时按块拆分为 OR），使用 ? 占位符防止SQL注入
      */
     private static void appendInClause(StringBuilder sql, List<Object> params, String column, Collection<String> values) {
-        List<String> list = new ArrayList<String>(values);
-        if (list.isEmpty()) {
-            return;
-        }
+        List<String> list = new ArrayList<>(values);
+        if (list.isEmpty()) return;
         sql.append(" AND (");
         for (int start = 0; start < list.size(); start += IN_CHUNK_SIZE) {
             if (start > 0) {
@@ -92,47 +89,14 @@ public class CmsHttpDeclare {
         sql.append(") ");
     }
 
-    private static void appendDualInClause(StringBuilder sql, List<Object> params, String column1, String column2,
-                                           Collection<String> values) {
-        List<String> list = new ArrayList<String>(values);
-        if (list.isEmpty()) {
-            return;
-        }
-        sql.append(" AND (");
-        for (int start = 0; start < list.size(); start += IN_CHUNK_SIZE) {
-            if (start > 0) {
-                sql.append(" OR ");
-            }
-            int end = Math.min(list.size(), start + IN_CHUNK_SIZE);
-            sql.append("(").append(column1).append(" IN (");
-            for (int i = start; i < end; i++) {
-                if (i > start) {
-                    sql.append(",");
-                }
-                sql.append("?");
-                params.add(list.get(i));
-            }
-            sql.append(") OR ").append(column2).append(" IN (");
-            for (int i = start; i < end; i++) {
-                if (i > start) {
-                    sql.append(",");
-                }
-                sql.append("?");
-                params.add(list.get(i));
-            }
-            sql.append("))");
-        }
-        sql.append(") ");
-    }
-
     private static List<String> splitValues(String value) {
-        List<String> result = new ArrayList<String>();
+        List<String> result = new ArrayList<>();
         if (UtilString.isEmpty(value)) {
             return result;
         }
         String[] arr = value.split(",");
         for (String s : arr) {
-            if (s != null && s.trim().length() > 0) {
+            if (s != null && !s.trim().isEmpty()) {
                 result.add(s.trim());
             }
         }
@@ -140,18 +104,16 @@ public class CmsHttpDeclare {
     }
 
     /**
-     * 供应商信息查询接口
-     *
      * @param start_date 开始时间
      * @param end_date   结束时间
-     * @return
+     * @return 供应商信息查询接口
      */
     @Mapping(value = "CmsApiForHttp.getSupplierData")
     public String getSupplierData(@Param(value = "start_date", desc = "开始时间", required = false) String start_date,
                                   @Param(value = "end_date", desc = "结束时间", required = false) String end_date,
                                   @Param(value = "pageIndex", desc = "页码(从1开始)", required = false) String pageIndex,
                                   @Param(value = "pageSize", desc = "每页条数(最大500)", required = false) String pageSize) {
-        JSONObject jsonObj = new JSONObject();
+        JSONObject jsonObj;
         JSONArray jsonArr = new JSONArray();
         JSONObject rtnJsonObj = new JSONObject();
         String str = "select ID,field0012,field0013,field0014,field0015,field0016,field0017,field0018,field0019,field0020,field0021,field0022,field0023,field0024,field0025,field0026,field0027,field0028,field0029,field0040 from formmain_9753 ";
@@ -177,8 +139,7 @@ public class CmsHttpDeclare {
             List<RowMap> lsData = rds.getMaps(pagedSql, new Object[]{start_date, end_date, offset, offset + ps});
 
             if (lsData != null) {
-                for (int i = 0; i < lsData.size(); i++) {
-                    RowMap rm = lsData.get(i);
+                for (RowMap rm : lsData) {
                     if (rm == null) {
                         continue;
                     }
@@ -218,8 +179,6 @@ public class CmsHttpDeclare {
     }
 
     /**
-     * 合同信息查询接口
-     *
      * @param contractno       合同编号
      * @param contract_type    合同分类
      * @param ifmoney          有无金额
@@ -227,7 +186,7 @@ public class CmsHttpDeclare {
      * @param approval_status  合同审批状态
      * @param start_date       开始时间
      * @param end_date         结束时间
-     * @return
+     * @return 合同信息查询接口
      */
     @Mapping(value = "CmsApiForHttp.getContractInfo")
     public String getContractInfo(@Param(value = "contractno", desc = "合同编号", required = false) String contractno,
@@ -239,10 +198,10 @@ public class CmsHttpDeclare {
                                   @Param(value = "end_date", desc = "结束时间", required = false) String end_date,
                                   @Param(value = "pageIndex", desc = "页码(从1开始)", required = false) String pageIndex,
                                   @Param(value = "pageSize", desc = "每页条数(最大500)", required = false) String pageSize) {
-        JSONObject jsonObj = new JSONObject();
+        JSONObject jsonObj;
         JSONArray jsonArr = new JSONArray();
-        JSONObject jsParties = new JSONObject();
-        JSONArray jsonPartArr = new JSONArray();
+        JSONObject jsParties;
+        JSONArray jsonPartArr;
         JSONObject rtnJsonObj = new JSONObject();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
@@ -253,7 +212,7 @@ public class CmsHttpDeclare {
                 + "m.SSGS,m.SSYWTD,m.SSYXRY,m.LYQY,m.LYQYDS,m.LYQYQX,m.QYJJE,m.FQYJJE,m.JSBL,m.GQBL,m.BINDID "
                 + "FROM BO_EU_HT_MAIN m WHERE m.IFLAST = '1'";
         try {
-            List<Object> params = new ArrayList<Object>();
+            List<Object> params = new ArrayList<>();
             // 合同编号
             if (!UtilString.isEmpty(contractno)) {
                 List<String> values = splitValues(contractno);
@@ -262,7 +221,7 @@ public class CmsHttpDeclare {
                 }
                 StringBuilder sbIn = new StringBuilder();
                 appendInClause(sbIn, params, "m.CONTRACTNO", values);
-                str = str + sbIn.toString();
+                str = str + sbIn;
             }
 
             // 合同分类
@@ -273,7 +232,7 @@ public class CmsHttpDeclare {
                 }
                 StringBuilder sbIn = new StringBuilder();
                 appendInClause(sbIn, params, "m.PROCESSDEFID", values);
-                str = str + sbIn.toString();
+                str = str + sbIn;
             }
 
             // 有无金额
@@ -306,17 +265,21 @@ public class CmsHttpDeclare {
             // 合同审批状态（在SQL中先过滤，保证分页结果完整）
             if (!UtilString.isEmpty(approval_status)) {
                 String statusExpr = "NVL((SELECT MAX(t.STATUS) FROM BO_EU_HTTZ_MAIN t WHERE t.HTDLBINDID = m.BINDID), '')";
-                if ("1".equals(approval_status)) {
-                    str = str + " AND " + statusExpr + " = ''";
-                } else if ("3".equals(approval_status)) {
-                    str = str + " AND " + statusExpr + " = '10'";
-                } else if ("2".equals(approval_status)) {
-                    str = str + " AND " + statusExpr + " NOT IN ('', '10')";
-                } else {
-                    rtnJsonObj.put("result", jsonArr);
-                    rtnJsonObj.put("issuccess", "true");
-                    rtnJsonObj.put("msg", "信息查询成功!");
-                    return JSONObject.fromObject(rtnJsonObj).toString();
+                switch (approval_status) {
+                    case "1":
+                        str = str + " AND " + statusExpr + " = ''";
+                        break;
+                    case "3":
+                        str = str + " AND " + statusExpr + " = '10'";
+                        break;
+                    case "2":
+                        str = str + " AND " + statusExpr + " NOT IN ('', '10')";
+                        break;
+                    default:
+                        rtnJsonObj.put("result", jsonArr);
+                        rtnJsonObj.put("issuccess", "true");
+                        rtnJsonObj.put("msg", "信息查询成功!");
+                        return JSONObject.fromObject(rtnJsonObj).toString();
                 }
             }
 
@@ -326,20 +289,18 @@ public class CmsHttpDeclare {
             int maxRow = offset + ps;
             String pagedSql = "SELECT * FROM (SELECT t.*, ROWNUM AS RN FROM (" + str
                     + " ORDER BY m.CONTRACTNO, m.BINDID) t WHERE ROWNUM <= ?) WHERE RN > ?";
-            List<Object> queryParams = new ArrayList<Object>(params);
+            List<Object> queryParams = new ArrayList<>(params);
             queryParams.add(maxRow);
             queryParams.add(offset);
             List<RowMap> lsData = DBSql.getMaps(pagedSql, queryParams.toArray());
 
             if (lsData != null && !lsData.isEmpty()) {
                 // 批量收集关联主键，消除逐行查询(N+1)
-                Set<String> depIds = new LinkedHashSet<String>();
-                Set<String> xmIds = new LinkedHashSet<String>();
-                Set<String> bindIds = new LinkedHashSet<String>();
+                Set<String> depIds = new LinkedHashSet<>();
+                Set<String> xmIds = new LinkedHashSet<>();
+                Set<String> bindIds = new LinkedHashSet<>();
                 for (RowMap rm : lsData) {
-                    if (rm == null) {
-                        continue;
-                    }
+                    if (rm == null) continue;
                     addIfNotEmpty(depIds, rm.getString("FYZFDWMC"));
                     addIfNotEmpty(depIds, rm.getString("FYZFBMMC"));
                     addIfNotEmpty(depIds, rm.getString("YSCDDW"));
@@ -352,10 +313,10 @@ public class CmsHttpDeclare {
                     addIfNotEmpty(bindIds, rm.getString("BINDID"));
                 }
 
-                Map<String, String> depNameMap = new LinkedHashMap<String, String>();
+                Map<String, String> depNameMap = new LinkedHashMap<>();
                 if (!depIds.isEmpty()) {
                     StringBuilder sqlDep = new StringBuilder("SELECT ID, DEPARTMENTNAME FROM ORGDEPARTMENT WHERE 1=1");
-                    List<Object> depParams = new ArrayList<Object>();
+                    List<Object> depParams = new ArrayList<>();
                     appendInClause(sqlDep, depParams, "ID", depIds);
                     List<RowMap> lsDep = DBSql.getMaps(sqlDep.toString(), depParams.toArray());
                     if (lsDep != null) {
@@ -365,10 +326,10 @@ public class CmsHttpDeclare {
                     }
                 }
 
-                Map<String, String> xmNameMap = new LinkedHashMap<String, String>();
+                Map<String, String> xmNameMap = new LinkedHashMap<>();
                 if (!xmIds.isEmpty()) {
                     StringBuilder sqlXm = new StringBuilder("SELECT XMID, XMNAME FROM BO_EU_HT_XM WHERE 1=1");
-                    List<Object> xmParams = new ArrayList<Object>();
+                    List<Object> xmParams = new ArrayList<>();
                     appendInClause(sqlXm, xmParams, "XMID", xmIds);
                     List<RowMap> lsXm = DBSql.getMaps(sqlXm.toString(), xmParams.toArray());
                     if (lsXm != null) {
@@ -378,11 +339,11 @@ public class CmsHttpDeclare {
                     }
                 }
 
-                Map<String, String> statusMap = new LinkedHashMap<String, String>();
+                Map<String, String> statusMap = new LinkedHashMap<>();
                 if (!bindIds.isEmpty()) {
                     StringBuilder sqlTz = new StringBuilder(
                             "SELECT HTDLBINDID, STATUS FROM BO_EU_HTTZ_MAIN WHERE 1=1");
-                    List<Object> tzParams = new ArrayList<Object>();
+                    List<Object> tzParams = new ArrayList<>();
                     appendInClause(sqlTz, tzParams, "HTDLBINDID", bindIds);
                     List<RowMap> lsTz = DBSql.getMaps(sqlTz.toString(), tzParams.toArray());
                     if (lsTz != null) {
@@ -398,32 +359,25 @@ public class CmsHttpDeclare {
                     }
                 }
 
-                Map<String, List<RowMap>> partiesMap = new LinkedHashMap<String, List<RowMap>>();
+                Map<String, List<RowMap>> partiesMap = new LinkedHashMap<>();
                 if (!bindIds.isEmpty()) {
                     StringBuilder sqlPart = new StringBuilder(
                             "SELECT BINDID, ID, MAIN_NAME, HTDFLX, CUSTNAME, CORPORATION, SOCIALCODE, BANK, BANK_ACCOUNT "
                                     + "FROM BO_EU_CONTRACT_CUST_INFO WHERE 1=1");
-                    List<Object> partParams = new ArrayList<Object>();
+                    List<Object> partParams = new ArrayList<>();
                     appendInClause(sqlPart, partParams, "BINDID", bindIds);
                     List<RowMap> lsPartData = DBSql.getMaps(sqlPart.toString(), partParams.toArray());
                     if (lsPartData != null) {
                         for (RowMap rm : lsPartData) {
                             String bindId = rm.getString("BINDID");
-                            List<RowMap> list = partiesMap.get(bindId);
-                            if (list == null) {
-                                list = new ArrayList<RowMap>();
-                                partiesMap.put(bindId, list);
-                            }
+                            List<RowMap> list = partiesMap.computeIfAbsent(bindId, k -> new ArrayList<>());
                             list.add(rm);
                         }
                     }
                 }
 
-                for (int i = 0; i < lsData.size(); i++) {
-                    RowMap rmHt = lsData.get(i);
-                    if (rmHt == null) {
-                        continue;
-                    }
+                for (RowMap rmHt : lsData) {
+                    if (rmHt == null) continue;
                     jsonObj = new JSONObject();
                     jsonObj.put("bindid", rmHt.getString("BINDID")); // 合同记录主键
                     jsonObj.put("contractno", rmHt.getString("CONTRACTNO")); // 合同编号
@@ -481,7 +435,7 @@ public class CmsHttpDeclare {
                     jsonObj.put("settlement_proportion", rmHt.getString("JSBL")); // 服务费结算比例
                     jsonObj.put("equity_ratio", rmHt.getString("GQBL")); // 股权协议-股权比例
                     String strStatus = statusMap.get(rmHt.getString("BINDID"));
-                    String tmpStatus = "";
+                    String tmpStatus;
                     if (UtilString.isEmpty(strStatus)) {
                         jsonObj.put("approval_status", "1"); // 合同审批状态
                         tmpStatus = "1";
@@ -496,8 +450,7 @@ public class CmsHttpDeclare {
                     jsonPartArr = new JSONArray();
                     List<RowMap> lsPartData = partiesMap.get(rmHt.getString("BINDID"));
                     if (lsPartData != null) {
-                        for (int j = 0; j < lsPartData.size(); j++) {
-                            RowMap rmParty = lsPartData.get(j);
+                        for (RowMap rmParty : lsPartData) {
                             jsParties = new JSONObject();
                             jsParties.put("pk_contract_party", rmParty.getString("ID")); // 合同方主键
                             jsParties.put("contract_party", rmParty.getString("MAIN_NAME")); // 合同方
@@ -533,18 +486,17 @@ public class CmsHttpDeclare {
     }
 
     /**
-     * 下载合同附件
-     *
-     * @param account
-     * @param ip
-     * @param contractno
-     * @return
+     * @param account    账号
+     * @param ip         ip地址
+     * @param contractno 合同号
+     * @return 下载合同附件
      */
     @Mapping(value = "CmsApiForHttp.downloadAttachment")
-    public String downloadAttachment(@Param(value = "account", required = true, desc = "账户名") String account,
-                                     @Param(value = "ip", required = true, desc = "ip地址") String ip,
-                                     @Param(value = "contractno", desc = "合同编号", required = true) String contractno,
-                                     @Param(value = "version", desc = "版本号", required = true) String version) {
+    public String downloadAttachment(
+            @Param(value = "account", desc = "账户名") String account,
+            @Param(value = "ip", desc = "ip地址") String ip,
+            @Param(value = "contractno", desc = "合同编号") String contractno,
+            @Param(value = "version", desc = "版本号") String version) {
         JSONObject tmpJsonObj = new JSONObject();
         JSONObject rtnJsonObj = new JSONObject();
         SSOUtil ssoUtil = new SSOUtil();
@@ -552,16 +504,15 @@ public class CmsHttpDeclare {
             String sid = ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "pc");
             List<BO> lsHttz = SDK.getBOAPI().query("BO_EU_HT_MAIN").addQuery("BINDID = ", version).addQuery("IFXN = ", "0")
                     .addQuery("CONTRACTNO = ", contractno).list();
-            for (int i = 0; i < lsHttz.size(); ) {
+            for (BO bo : lsHttz) {
                 tmpJsonObj = new JSONObject();
-                BO tmpBo = lsHttz.get(i);
-                List<FormFile> lsFF = SDK.getBOAPI().getFiles(tmpBo.getId(), "FILES");
+                List<FormFile> lsFF = SDK.getBOAPI().getFiles(bo.getId(), "FILES");
                 FormFile iform = lsFF.get(0);
                 DCContext dcc = SDK.getBOAPI().getFileDCContext(iform);
 
                 dcc.setSession(UserContext.fromSessionId(sid));
                 String idcPath = dcc.getDownloadURL();
-                tmpJsonObj.put("filename", tmpBo.getString("FILES"));
+                tmpJsonObj.put("filename", bo.getString("FILES"));
                 tmpJsonObj.put("url", tianjiuBaseConst.WEBSERVER + idcPath.substring(1));
                 break;
             }
@@ -580,16 +531,14 @@ public class CmsHttpDeclare {
     }
 
     /**
-     * 支付状态返回接口
-     *
-     * @param bindid
-     * @return
+     * @param processinstid 流程实例ID
+     * @return 支付状态返回接口
      */
     @Mapping(value = "CmsApiForHttp.setPaymentStatus")
     public String setPaymentStatus(
-            @Param(value = "processinstid", required = true, desc = "流程实例ID") String processinstid,
-            @Param(value = "paymentStatusCode", required = true, desc = "付款状态编码") String paymentStatusCode,
-            @Param(value = "paymentStatusMessage", required = true, desc = "付款状态详细") String paymentStatusMessage) {
+            @Param(value = "processinstid", desc = "流程实例ID") String processinstid,
+            @Param(value = "paymentStatusCode", desc = "付款状态编码") String paymentStatusCode,
+            @Param(value = "paymentStatusMessage", desc = "付款状态详细") String paymentStatusMessage) {
         JSONObject rtnJsonObj = new JSONObject();
         String previousStatus = null;
         boolean claimed = false;
@@ -720,39 +669,35 @@ public class CmsHttpDeclare {
     }
 
     /**
-     * 查看付款附件参考信息
-     *
-     * @param account
-     * @param ip
-     * @param contractno
-     * @param version
-     * @return
+     * @param account    账号
+     * @param ip         ip地址
+     * @param contractno 合同号
+     * @param version    版本号
+     * @return 查看付款附件参考信息
      */
     @Mapping(value = "CmsApiForHttp.paymentAttachment")
-    public String paymentAttachment(@Param(value = "account", required = true, desc = "账户名") String account,
-                                    @Param(value = "ip", required = true, desc = "ip地址") String ip,
-                                    @Param(value = "contractno", desc = "合同编号", required = true) String contractno,
-                                    @Param(value = "version", desc = "版本号", required = true) String version) {
+    public String paymentAttachment(
+            @Param(value = "account", desc = "账户名") String account,
+            @Param(value = "ip", desc = "ip地址") String ip,
+            @Param(value = "contractno", desc = "合同编号") String contractno,
+            @Param(value = "version", desc = "版本号") String version) {
         JSONArray jsonArr = new JSONArray();
         JSONObject tmpJsonObj = new JSONObject();
-        JSONObject tmpJsonObj1 = new JSONObject();
+        JSONObject tmpJsonObj1;
         JSONObject rtnJsonObj = new JSONObject();
         SSOUtil ssoUtil = new SSOUtil();
         try {
             String sid = ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "pc");
             List<BO> lsFkInfo = SDK.getBOAPI().query("BO_EU_PMT_APRV_BILL").addQuery("BINDID = ", version).list();
-            for (int i = 0; i < lsFkInfo.size(); i++) {
+            for (BO value : lsFkInfo) {
                 tmpJsonObj = new JSONObject();
-                BO tmpBo = lsFkInfo.get(i);
-                List<FormFile> lsFF = SDK.getBOAPI().getFiles(tmpBo.getId(), "INVOICE_ATTACHMENT");
-                if (lsFF.size() > 0) {
-                    for (int m = 0; m < lsFF.size(); m++) {
-                        FormFile iform = lsFF.get(m);
-                        DCContext dcc = SDK.getBOAPI().getFileDCContext(iform);
-
+                List<FormFile> lsFF = SDK.getBOAPI().getFiles(value.getId(), "INVOICE_ATTACHMENT");
+                if (!lsFF.isEmpty()) {
+                    for (FormFile inform : lsFF) {
+                        DCContext dcc = SDK.getBOAPI().getFileDCContext(inform);
                         dcc.setSession(UserContext.fromSessionId(sid));
                         String idcPath = dcc.getDownloadURL();
-                        tmpJsonObj.put("filename", iform.getFileName());
+                        tmpJsonObj.put("filename", inform.getFileName());
                         tmpJsonObj.put("url", tianjiuBaseConst.WEBSERVER + idcPath.substring(1));
                         jsonArr.add(tmpJsonObj);
                     }
@@ -761,17 +706,15 @@ public class CmsHttpDeclare {
 
             List<BO> lsHt = SDK.getBOAPI().query("BO_EU_HT_MAIN").addQuery("CONTRACTNO = ", contractno)
                     .addQuery("IFLAST = ", "1").list();
-            for (int j = 0; j < lsHt.size(); j++) {
+            for (BO bo : lsHt) {
                 tmpJsonObj1 = new JSONObject();
-                BO tmpBo1 = lsHt.get(j);
-                List<FormFile> lsFF1 = SDK.getBOAPI().getFiles(tmpBo1.getId(), "HTSMJ");
-                if (lsFF1.size() > 0) {
+                List<FormFile> lsFF1 = SDK.getBOAPI().getFiles(bo.getId(), "HTSMJ");
+                if (!lsFF1.isEmpty()) {
                     FormFile iform1 = lsFF1.get(0);
                     DCContext dcc1 = SDK.getBOAPI().getFileDCContext(iform1);
-
                     dcc1.setSession(UserContext.fromSessionId(sid));
                     String idcPath1 = dcc1.getDownloadURL();
-                    tmpJsonObj1.put("filename", tmpBo1.getString("FILES"));
+                    tmpJsonObj1.put("filename", bo.getString("FILES"));
                     tmpJsonObj1.put("url", tianjiuBaseConst.WEBSERVER + idcPath1.substring(1));
                     jsonArr.add(tmpJsonObj1);
                 }

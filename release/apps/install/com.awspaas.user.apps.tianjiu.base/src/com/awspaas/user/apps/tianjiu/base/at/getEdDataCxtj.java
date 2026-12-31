@@ -6,6 +6,7 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.exception.AWSExpressionException;
 
 public class getEdDataCxtj extends AbstExpression {
+
     public String getDescription() {
         return "根据登录用户获取额度提报数据的查询条件";
     }

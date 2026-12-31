@@ -7,15 +7,17 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.AWSExpressionException;
 import com.actionsoft.sdk.local.SDK;
-import com.actionsoft.sdk.local.api.RuleAPI;
-import java.io.PrintStream;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.math.BigDecimal;
 import java.util.List;
 
-public class getPassedFlgByCwzf extends AbstExpression
-{
-    public String getDescription()
-    {
+public class getPassedFlgByCwzf extends AbstExpression {
+
+    private static final Logger log = LoggerFactory.getLogger(getPassedFlgByCwzf.class);
+
+    public String getDescription() {
         return "按配置的财务决策权限和财务支付审批规则判断是否经办当前审批节点";
     }
 
@@ -31,15 +33,13 @@ public class getPassedFlgByCwzf extends AbstExpression
         super(atContext, expressionValue);
     }
 
-    public String execute(String expression)
-            throws AWSExpressionException
-    {
+    public String execute(String expression) throws AWSExpressionException {
         String strSlId = getParameter(expression, 1);
         String strJcwd = getParameter(expression, 2);
         String strSpNode = getParameter(expression, 3);
         String strDgGr = getParameter(expression, 4);
         String strFkmSql = "";
-        System.out.println("getPassedFlgByCwzf==111==========" + strSlId);
+        log.info("getPassedFlgByCwzf==111=========={}", strSlId);
         if ("1".equals(strDgGr))
             strFkmSql = "select OPERATOR,TOTAL_PAYMENT from BO_EU_APMGT_DGM where BINDID='" + strSlId + "'";
         else {
@@ -53,48 +53,46 @@ public class getPassedFlgByCwzf extends AbstExpression
 
         // 部门Id路径
         String strDeptPath = SDK.getRuleAPI().executeAtScript("@departmentPathId(" + "org," + strDepId + ")");
-        System.out.println("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf_strDeptPath:"+strDeptPath);
+        log.info("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf_strDeptPath:{}", strDeptPath);
         String strDeptPathDept = SDK.getRuleAPI().executeAtScript("@departmentPathName(" + "org," + strDepId + ")");
-        System.out.println("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf_strDeptPathDept:"+strDeptPathDept);
+        log.info("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf_strDeptPathDept:{}", strDeptPathDept);
         String[] arrDepPathId = strDeptPath.split("/");
         String strJtId = arrDepPathId[0];
         String strYjId = "";
         if (arrDepPathId.length > 1) {
             strYjId = arrDepPathId[1];
         }
-        String  strFqrJtSql="";
-        if(strDeptPathDept.indexOf("企服总部")!=-1&&strDeptPathDept.indexOf("网科集团")!=-1){
+        String strFqrJtSql = "";
+        if (strDeptPathDept.contains("企服总部") && strDeptPathDept.contains("网科集团")) {
             strFqrJtSql = "select id from ORGDEPARTMENT where  DEPARTMENTNAME='网科集团' and parentdepartmentid <>'0'";
-            strYjId=DBSql.getString(strFqrJtSql);
+            strYjId = DBSql.getString(strFqrJtSql);
             strJtId = arrDepPathId[1];
             if (arrDepPathId.length > 2) {
                 strYjId = arrDepPathId[2];
             }
         }
-        if(strDeptPathDept.indexOf("企服总部")!=-1&&strDeptPathDept.indexOf("平台集团")!=-1){
+        if (strDeptPathDept.contains("企服总部") && strDeptPathDept.contains("平台集团")) {
             strFqrJtSql = "select id from ORGDEPARTMENT where  DEPARTMENTNAME='平台集团' and  parentdepartmentid <>'0'";
-            strYjId=DBSql.getString(strFqrJtSql);
+            strYjId = DBSql.getString(strFqrJtSql);
             strJtId = arrDepPathId[1];
             if (arrDepPathId.length > 3) {
                 strYjId = arrDepPathId[3];
             }
         }
 
-        System.out.println("getPassedFlgByCwzf==222==========" + strSlId);
-        System.out.println("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf-strYjId：" + strYjId);
+        log.info("getPassedFlgByCwzf==222=========={}", strSlId);
+        log.info("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf-strYjId：{}", strYjId);
         String strZgSql = "";
         String strZfSql = "";
         String strTtpk = "";
 
         if ("1".equals(strDgGr)) {
             strZgSql = "select PURPOSE_PK from BO_EU_APMGT_DGPD where BINDID='" + strSlId + "'";
-        }
-        else
-        {
+        } else {
             strZgSql = "select PURPOSE_PK from BO_EU_APMGT_YGPD where BINDID='" + strSlId + "'";
         }
 
-        System.out.println("getPassedFlgByCwzf==333==========" + strSlId);
+        log.info("getPassedFlgByCwzf==333=========={}", strSlId);
         List<RowMap> lsYtData = DBSql.getMaps(strZgSql, new Object[0]);
 
         for (RowMap rmYtData : lsYtData) {
@@ -103,46 +101,40 @@ public class getPassedFlgByCwzf extends AbstExpression
 
             List<RowMap> lsGz = DBSql.getMaps(strNodeSql, new Object[0]);
             boolean isPassedFlg = false;
-            System.out.println("getPassedFlgByCwzf==444==========" + strNodeSql);
-            if (lsGz.size() > 0) {
+            log.info("getPassedFlgByCwzf==444=========={}", strNodeSql);
+            if (!lsGz.isEmpty()) {
                 for (RowMap rmTmp : lsGz) {
-                    System.out.println("getPassedFlgByCwzf==555==========" + rmTmp.get("GZYWXBM") + "===" + strYjId);
+                    log.info("getPassedFlgByCwzf==555=========={}==={}", rmTmp.get("GZYWXBM"), strYjId);
                     if (UtilString.isEmpty(rmTmp.get("GZYWXBM"))) {
                         isPassedFlg = true;
-                    }
-                    else if (strYjId.equals(rmTmp.getString("GZYWXBM"))) {
+                    } else if (strYjId.equals(rmTmp.getString("GZYWXBM"))) {
                         isPassedFlg = true;
                     }
                 }
             }
 
-            if (isPassedFlg)
-            {
+            if (isPassedFlg) {
                 String strJcSql = "";
                 if ("JCWD01".equals(strJcwd)) {
                     strJcSql = "select D.JCJE from BO_EU_CWJCQX_M M,BO_EU_CWJCQX_D D  where M.BINDID=D.BINDID and D.JCWD='JCWD01' and M.JCJTNO='" + strJtId + "' and M.JCGNMK='ZTGN002' and JCJS='" + strSpNode + "'";
-                }
-                else
-                {
+                } else {
                     strJcSql = "select D.JCJE from BO_EU_CWJCQX_M M,BO_EU_CWJCQX_D D  where M.BINDID=D.BINDID and D.JCWD='JCWD02' and M.JCJTNO='" + strJtId + "' and M.JCGNMK='ZTGN002' and JCBMNO='" + strYjId + "' and JCJS='" + strSpNode + "'";
                 }
 
                 String strJcje = DBSql.getString(strJcSql);
-                System.out.println("strJcje============" + strJcje);
-                System.out.println("strFkhj============" + strFkhj);
-                System.out.println("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf——strJcSql============" + strJcSql);
-                if (UtilString.isNotEmpty(strJcje))
-                {
+                log.info("strJcje============{}", strJcje);
+                log.info("strFkhj============{}", strFkhj);
+                log.info("com.awspaas.user.apps.tianjiu.base.at.getPassedFlgByCwzf——strJcSql============{}", strJcSql);
+                if (UtilString.isNotEmpty(strJcje)) {
                     BigDecimal bdJcje = new BigDecimal(strJcje);
                     BigDecimal bdFkhj = new BigDecimal(strFkhj);
                     if (bdFkhj.compareTo(bdJcje) >= 0) {
                         return "1";
                     }
-                    System.out.println("bdFkhj.compareTo(bdJcje) ============" + bdFkhj.compareTo(bdJcje));
+                    log.info("bdFkhj.compareTo(bdJcje) ============{}", bdFkhj.compareTo(bdJcje));
                 }
             }
         }
-
         return "0";
     }
 }

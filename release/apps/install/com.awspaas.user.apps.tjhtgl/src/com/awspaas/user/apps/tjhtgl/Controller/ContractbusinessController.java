@@ -294,7 +294,6 @@ public class ContractbusinessController {
                         SDK.getBOAPI().create("BO_EU_TJHTGLS_BGR", lsBgrData, processInst, me);
                     }
                 }
-
                 String strFormUrl = SDK.getFormAPI().getFormURL("", me.getSessionId(), processInst.getId(), taskInst.getId(), 1, "", "", "");
                 JSONObject joUrl = new JSONObject();
                 joUrl.put("formUrl", strFormUrl);
@@ -306,7 +305,6 @@ public class ContractbusinessController {
         } catch (Exception ex) {
             ro.err(ex);
         }
-
         return ro.toString();
     }
 

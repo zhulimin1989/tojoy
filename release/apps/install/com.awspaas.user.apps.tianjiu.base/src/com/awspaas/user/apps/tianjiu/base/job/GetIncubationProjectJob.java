@@ -69,14 +69,14 @@ public class GetIncubationProjectJob implements IJob {
                 LogAPI.getLogger(this.getClass()).error("开发项目增量同步获取分页数据失败,startPoint=" + iCnt, e);
                 break;
             }
-            JSONArray jaData = null;
+            JSONArray jaData;
             try {
                 jaData = JSONArray.parseArray(strKfxmInfo);
             } catch (Exception parseEx) {
                 LogAPI.getLogger(this.getClass()).error("开发项目增量同步解析分页数据失败,startPoint=" + iCnt, parseEx);
                 break;
             }
-            if (jaData == null || jaData.size() == 0) {
+            if (jaData == null || jaData.isEmpty()) {
                 bLoop = false;
             } else {
                 for (int i = 0; i < jaData.size(); i++) {
@@ -90,7 +90,7 @@ public class GetIncubationProjectJob implements IJob {
                         String strNewProNo = jsoLine.getString("pro_no"); // 项目编号
                         // 项目所属集团
                         JSONArray jaProGro = jsoLine.getJSONArray("pro_group");
-                        if (jaProGro == null || jaProGro.size() == 0) {
+                        if (jaProGro == null || jaProGro.isEmpty()) {
                             LogAPI.getLogger(this.getClass()).warn("开发项目同步跳过缺少项目所属集团的记录,pro_no=" + strProNo);
                             continue;
                         }
@@ -163,11 +163,11 @@ public class GetIncubationProjectJob implements IJob {
             }
         } while (bLoop);
         // 项目字典表(BO_TJ_XMZD)数据创建
-        if (lsPrj.size() > 0) {
+        if (!lsPrj.isEmpty()) {
             SDK.getBOAPI().createDataBO("BO_TJ_XMZD", lsPrj, null);
         }
         // 新增和更新（及状态变更）的项目均同步到NCC
-        if (jaNccData.size() > 0) {
+        if (!jaNccData.isEmpty()) {
             JSONObject joNccData = new JSONObject();
             joNccData.put("data", jaNccData);
             try {
@@ -180,9 +180,6 @@ public class GetIncubationProjectJob implements IJob {
 
     /**
      * @param startPoint 从结果集的第几条开始查询
-     * @return
-     * @throws Exception
-     * @author 张志东
      */
     private static String getKfxmInfo(int startPoint) throws Exception {
         String dBegin = "";
@@ -195,11 +192,9 @@ public class GetIncubationProjectJob implements IJob {
         } else {
             SimpleDateFormat df1 = new SimpleDateFormat("yyyy-MM-dd 00:00:00");
             SimpleDateFormat df2 = new SimpleDateFormat("yyyy-MM-dd 23:59:59");
-
             Calendar nowDate = Calendar.getInstance();
             nowDate.add(Calendar.DATE, -1);
             Date dYt = nowDate.getTime();
-
             dBegin = tianjiuBaseUtil.TimeChangeToken(df1.format(dYt));
             dEnd = tianjiuBaseUtil.TimeChangeToken(df2.format(dYt));
         }
@@ -247,9 +242,6 @@ public class GetIncubationProjectJob implements IJob {
 
     /**
      * @param strPrjInfo 同步PMISS项目信息到NCC系统
-     * @return
-     * @throws Exception
-     * @author 张志东
      */
     private static void syncPmissPrjToNcc(String strPrjInfo) throws IOException {
         MediaType mediaType = MediaType.parse("application/x-www-form-urlencoded");

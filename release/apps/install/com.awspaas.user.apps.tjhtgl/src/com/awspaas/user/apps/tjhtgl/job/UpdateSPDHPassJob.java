@@ -16,7 +16,6 @@ public class UpdateSPDHPassJob implements IJob {
 
         //审批单编号补偿事件
         String sql = "SELECT a.SPDH,a.BINDID,a.rn FROM( SELECT row_number ( ) over ( partition BY SPDH ORDER BY CREATEDATE ASC ) rn, BO_EU_TJHTGLP_SPD.* FROM BO_EU_TJHTGLP_SPD ) a WHERE a.rn <> 1 AND a.APPLY_TYPE='0'";
-        System.out.println("获取需要补偿的合同:" + sql);
         List<RowMap> dataList = DBSql.getMaps(sql);
         if (dataList != null && !dataList.isEmpty()) {
             for (RowMap rowMap : dataList) {

@@ -26,7 +26,7 @@ public class blHistoryhtField implements IJob {
         String strLshtSql = "SELECT CONTRACTNO,BINDID FROM BO_EU_HT_MAIN " +
                 " WHERE IFLAST='1' AND CONTRACTNO IN (SELECT CON_NO FROM BO_TJ_HTSQJL WHERE BINDID IS NULL)";
         List<RowMap> lsLsht = DBSql.getMaps(strLshtSql, new Object[]{});
-        if (lsLsht.size() > 0) {
+        if (!lsLsht.isEmpty()) {
             for (RowMap rmLsht : lsLsht) {
                 String strConNo = rmLsht.getString("CONTRACTNO");
                 String strBindid = rmLsht.getString("BINDID");

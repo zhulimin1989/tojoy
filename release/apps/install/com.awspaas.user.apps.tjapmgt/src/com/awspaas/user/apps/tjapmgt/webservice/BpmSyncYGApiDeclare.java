@@ -421,7 +421,7 @@ public class BpmSyncYGApiDeclare {
         }
     }
 
-    public String validateTask(String taskId, String id, String bindId) throws BPMNError {
+    public void validateTask(String taskId, String id, String bindId) throws BPMNError {
         logger.info("旅途管家推送员工付款申请经办人提交时，进行流程表单办理前校验！");
         BO boFkbx = SDK.getBOAPI().get(BO_YGM, id);
         String strJslx = boFkbx.getString("SETTLEMENT_METHOD");
@@ -444,15 +444,13 @@ public class BpmSyncYGApiDeclare {
         String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
         List<RowMap> dataList = DBSql.getMaps("SELECT * from " + BO_YGRD + " WHERE bindid='" + sql(bindId) + "'");
         if (dataList != null) {
-            for (int i = 0; i < dataList.size(); i++) {
-                RowMap rowMap = dataList.get(i);
+            for (RowMap rowMap : dataList) {
                 assertBusinessType(rowMap.getString("BUSINESS_TYPE"), rowMap.getString("BUSINESS_TYPE_PK"));
             }
         }
         dataList = DBSql.getMaps("SELECT * from " + BO_YGPD + " WHERE bindid='" + sql(bindId) + "'");
         if (dataList != null) {
-            for (int i = 0; i < dataList.size(); i++) {
-                RowMap rowMap = dataList.get(i);
+            for (RowMap rowMap : dataList) {
                 assertBusinessType(rowMap.getString("BUSINESS_TYPE"), rowMap.getString("BUSINESS_TYPE_PK"));
             }
         }
@@ -542,17 +540,17 @@ public class BpmSyncYGApiDeclare {
             // 备注
             String strSy = boFkbx.getString("REMARKS");
             List<RowMap> lsMgzf = DBSql.getMaps("select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0", new Object[]{});
-            String strMgzfMsg = "";
+            StringBuilder strMgzfMsg = new StringBuilder();
             if (lsMgzf != null) {
-                for (int i = 0; i < lsMgzf.size(); i++) {
-                    String strMgzf = lsMgzf.get(i).getString("MINGANWZ");
-                    if (strSy.indexOf(strMgzf) != -1) {
-                        strMgzfMsg = strMgzfMsg + strMgzf + "、";
+                for (RowMap rowMap : lsMgzf) {
+                    String strMg = rowMap.getString("MINGANWZ");
+                    if (strSy.contains(strMg)) {
+                        strMgzfMsg.append(strMg).append("、");
                     }
                 }
             }
             if (strMgzfMsg.length() > 0) {
-                strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
+                strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
                 throw new BPMNError("ygApplyFormCompleteValidate01", "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
             }
         }
@@ -591,7 +589,6 @@ public class BpmSyncYGApiDeclare {
                         + sql(strFkdwPk) + "')");
         DBSql.update("update " + BO_YGM + " set PAYMENT_ACCOUNT='" + sql(paymentAccount)
                 + "' where bindid='" + sql(bindId) + "'");
-        return null;
     }
 
     private String fillBusinessAndProject(BO detail, JSONObject body, String yskm) throws Exception {

@@ -26,7 +26,7 @@ public class tjhtglPlugin implements PluginListener {
     }
 
     public List<AWSPluginProfile> register(AppContext appContext) {
-        List<AWSPluginProfile> lsTjhtgl = new ArrayList<>(12);
+        List<AWSPluginProfile> lsTjhtgl = new ArrayList<>(13);
         lsTjhtgl.add(new AtFormulaPluginProfile("天九合同管理AT公式", "@getHtblgzForNode(*str)", getHtblgzForNode.class.getName(), "获取审批节点经过标识", "获取配置的合同办理审批规则并返回是否经过当前审批节点的标识"));
         lsTjhtgl.add(new AtFormulaPluginProfile("天九合同管理AT公式", "@getHtglSpzg(*str)", getHtglSpzg.class.getName(), "获取专岗用户", "获取配置的合同办理审批专岗用户"));
         lsTjhtgl.add(new AtFormulaPluginProfile("天九合同管理AT公式", "@getHtglCwtxSpuser(*str)", getHtglCwtxSpuser.class.getName(), "获取财务条线审批用户", "获取配置的合同办理审批财务单位审批用户"));

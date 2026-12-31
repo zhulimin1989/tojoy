@@ -5,9 +5,7 @@ import com.actionsoft.apps.resource.AppContext;
 import com.actionsoft.apps.resource.plugin.profile.AWSPluginProfile;
 import com.actionsoft.apps.resource.plugin.profile.AtFormulaPluginProfile;
 import com.actionsoft.apps.resource.plugin.profile.OauthPluginProfile;
-import com.actionsoft.apps.resource.plugin.profile.ProcessPublicEventPluginProfile;
 import com.awspaas.user.apps.tianjiu.base.at.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +14,7 @@ public class Plugins implements PluginListener {
     @Override
     public List<AWSPluginProfile> register(AppContext context) {
         // 存放本应用的全部插件扩展点描述
-        List<AWSPluginProfile> list = new ArrayList<AWSPluginProfile>();
+        List<AWSPluginProfile> list = new ArrayList<>(14);
 //		// 注册TojoyTmpFileProcessor DC
 //		list.add(new DCPluginProfile("!form-ui-file-", TojoyTmpFileProcessor.class.getName(),
 //				"文件存放到该应用的!form-ui-file-录下", false));

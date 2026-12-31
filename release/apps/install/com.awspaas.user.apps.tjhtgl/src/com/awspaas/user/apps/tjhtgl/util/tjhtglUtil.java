@@ -215,8 +215,5 @@ public class tjhtglUtil {
         }
     }
 
-    public static void main(String[] args) {
-        System.out.println("jkahjksh:" + dateToyyyymmdd());
-    }
 
 }

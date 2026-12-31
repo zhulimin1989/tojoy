@@ -16,6 +16,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class edtbZsTaskAfterComplete extends ExecuteListener implements ExecuteListenerInterface {
+
     private static final String EDSY_PROCESS_DEFID = "obj_2f2af9c45a53420bade35d1f9350a813";
 
     @Override
@@ -43,16 +44,15 @@ public class edtbZsTaskAfterComplete extends ExecuteListener implements ExecuteL
             return;
         }
         for (BO boRyfl : lsRyfl) {
-            if (boRyfl == null) {
-                continue;
-            }
+            if (boRyfl == null) continue;
             String strRybm = boRyfl.getString("EDFF_FLD3"); // 人员编码
             if (UtilString.isEmpty(strRybm) || UtilString.isEmpty(strRybm.trim())) {
                 LogAPI.getLogger(edtbZsTaskAfterComplete.class).warn("额度使用状况更新跳过缺少人员编码的记录");
                 continue;
             }
             strRybm = strRybm.trim();
-            BigDecimal bRzje = parseAmount(boRyfl.get("EDFF_FLD6")); // 入账金额
+            // 入账金额
+            BigDecimal bRzje = parseAmount(boRyfl.get("EDFF_FLD6"));
             // 使用数据库原子累加，避免并发读取-修改-写回导致额度丢失更新
             int updated = DBSql.update(
                     "update BO_EU_RYFL_EDSY set EDSY_FLD3=NVL(EDSY_FLD3,0)+?, EDSY_FLD6=NVL(EDSY_FLD6,0)+? where EDSY_FLD2=?",
@@ -81,9 +81,7 @@ public class edtbZsTaskAfterComplete extends ExecuteListener implements ExecuteL
     }
 
     private static BigDecimal parseAmount(Object value) {
-        if (value == null) {
-            return BigDecimal.ZERO;
-        }
+        if (value == null) return BigDecimal.ZERO;
         String str = String.valueOf(value).trim();
         if (str.isEmpty()) {
             return BigDecimal.ZERO;

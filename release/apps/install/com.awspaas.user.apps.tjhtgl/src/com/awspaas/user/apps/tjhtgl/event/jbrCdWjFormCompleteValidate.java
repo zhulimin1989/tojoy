@@ -26,7 +26,7 @@ public class jbrCdWjFormCompleteValidate extends InterruptListener implements In
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
         String ORIG_FILE = boHtzb.getString("ARCHIVES_FILE");
-        if (ORIG_FILE.indexOf("&") != -1) {
+        if (ORIG_FILE.contains("&")) {
             throw new BPMNError("存档文件附件名称不能包含特殊字符，请修改名称后重新上传！");
         }
         return true;

@@ -30,17 +30,13 @@ public class jbrNodeFormBeforeRemove extends InterruptListener implements Interr
         String SQLX = boHtzb.getString("SQLX");
         // 单据编号
         String MA_CON_NO = boHtzb.getString("MA_CON_NO");
-        System.out.println("jbrNodeFormBeforeRemove_SQLX:" + SQLX);
         // BO表名
         String boName = param.getParameterOfString("$BONAME");
-        System.out.println("jbrNodeFormBeforeRemove_boName:" + boName);
         if (SQLX.equals("变更") && boName.equals("BO_EU_TJHTGLS_ZFP")) {
             //即将被删除的记录，可用与校验该数据是否存在依赖关系，是否可被删除等
             BO bo = (BO) param.getParameter("$REMOVED_BO");
             String PAYEE_PK = bo.getString("PAYEE_PK");
-            System.out.println("jbrNodeFormBeforeRemove_PAYEE_PK:" + PAYEE_PK);
             String bl = DBSql.getString("SELECT COUNT(*) FROM BO_EU_APMGT_DGM WHERE PAYEE_PK='" + PAYEE_PK + "' and  CONTRACT_NUMBER='" + MA_CON_NO + "'");
-            System.out.println("jbrNodeFormBeforeRemove_bl:" + bl);
             if (!bl.equals("0")) {
                 throw new BPMNError("数据已被引用，不能进行删除操作");
             }

@@ -40,6 +40,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class SyncHtDataToPmisJob implements IJob {
+
     public String getDescription() {
         return "合同完成归档后，调用天基道系统新增单条数据接口同步合同办理数据";
     }
@@ -55,30 +56,15 @@ public class SyncHtDataToPmisJob implements IJob {
     public static final int cache = 10 * 1024;
     public static final String targetUrl = "D:/filetmp/";
     private static final int DOWNLOAD_TIMEOUT_MS = 60 * 1000;
-    private static final OkHttpClient HTTP_CLIENT = new OkHttpClient().newBuilder()
-            .connectTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-            .writeTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS)
-            .readTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS).build();
+    private static final OkHttpClient HTTP_CLIENT = new OkHttpClient().newBuilder().connectTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS).writeTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS).readTimeout(tianjiuBaseConst.TIME_OF_DURATION, TimeUnit.SECONDS).build();
 
     @Override
     public void execute(JobExecutionContext arg0) throws JobExecutionException {
-        String strHtSql = "SELECT b.ID,b.BINDID,b.PRJ_CODE,b.PRJ_NM_LVL1,b.PRJ_NM_LVL2,b.PRJ_NM_LVL3,"
-                + "b.CON_NO,b.CON_NM,b.CREATEDATE,b.IS_PAY,b.CON_AMT,b.COPIES " + " FROM WFC_PROCESS a,BO_TJ_HTSQJL b "
-                + " WHERE a.ID=b.BINDID AND a.PROCESSDEFID='obj_e4fe4da75e17454c88bdbda6af55c1f4' "
-                + " AND a.ENDTIME BETWEEN to_date(to_char(SYSDATE - 1,'yyyy-mm-dd') || ' 00:00:00','yyyy-mm-dd hh24:mi:ss') "
-                + " AND to_date(to_char(SYSDATE - 1, 'yyyy-mm-dd') || ' 23:59:59','yyyy-mm-dd hh24:mi:ss')"
-                + "UNION ALL  "
-                + "SELECT b.ID,b.BINDID,b.PRJ_CODE,b.PRJ_NM_LVL1,b.PRJ_NM_LVL2,b.PRJ_NM_LVL3,"
-                + "NVL( CON_NO,MA_CON_NO ) AS CON_NO ,b.CON_NM,b.CREATEDATE,b.IS_PAY,b.CON_AMT,b.COPIES " + " FROM WFC_PROCESS a,BO_EU_TJHTGLP_SPD b "
-                + " WHERE a.ID=b.BINDID AND a.PROCESSDEFID='obj_8ce3d91e7fbe43a58336a91263618603' "
-                + " AND a.ENDTIME BETWEEN to_date(to_char(SYSDATE - 1,'yyyy-mm-dd') || ' 00:00:00','yyyy-mm-dd hh24:mi:ss') "
-                + " AND to_date(to_char(SYSDATE - 1, 'yyyy-mm-dd') || ' 23:59:59','yyyy-mm-dd hh24:mi:ss') AND b.CON_CATEGORY='2'";
+        String strHtSql = "SELECT b.ID,b.BINDID,b.PRJ_CODE,b.PRJ_NM_LVL1,b.PRJ_NM_LVL2,b.PRJ_NM_LVL3," + "b.CON_NO,b.CON_NM,b.CREATEDATE,b.IS_PAY,b.CON_AMT,b.COPIES " + " FROM WFC_PROCESS a,BO_TJ_HTSQJL b " + " WHERE a.ID=b.BINDID AND a.PROCESSDEFID='obj_e4fe4da75e17454c88bdbda6af55c1f4' " + " AND a.ENDTIME BETWEEN to_date(to_char(SYSDATE - 1,'yyyy-mm-dd') || ' 00:00:00','yyyy-mm-dd hh24:mi:ss') " + " AND to_date(to_char(SYSDATE - 1, 'yyyy-mm-dd') || ' 23:59:59','yyyy-mm-dd hh24:mi:ss')" + "UNION ALL  " + "SELECT b.ID,b.BINDID,b.PRJ_CODE,b.PRJ_NM_LVL1,b.PRJ_NM_LVL2,b.PRJ_NM_LVL3," + "NVL( CON_NO,MA_CON_NO ) AS CON_NO ,b.CON_NM,b.CREATEDATE,b.IS_PAY,b.CON_AMT,b.COPIES " + " FROM WFC_PROCESS a,BO_EU_TJHTGLP_SPD b " + " WHERE a.ID=b.BINDID AND a.PROCESSDEFID='obj_8ce3d91e7fbe43a58336a91263618603' " + " AND a.ENDTIME BETWEEN to_date(to_char(SYSDATE - 1,'yyyy-mm-dd') || ' 00:00:00','yyyy-mm-dd hh24:mi:ss') " + " AND to_date(to_char(SYSDATE - 1, 'yyyy-mm-dd') || ' 23:59:59','yyyy-mm-dd hh24:mi:ss') AND b.CON_CATEGORY='2'";
         List<RowMap> lsHt = DBSql.getMaps(strHtSql, new Object[]{});
-        if (lsHt != null && lsHt.size() > 0) {
+        if (lsHt != null && !lsHt.isEmpty()) {
             for (RowMap rmHt : lsHt) {
-                if (rmHt == null) {
-                    continue;
-                }
+                if (rmHt == null) continue;
                 try {
                     processContract(rmHt);
                 } catch (Exception ex) {
@@ -120,7 +106,7 @@ public class SyncHtDataToPmisJob implements IJob {
         String strGlfSql = "select CUST_NM,CUST_CODE from BO_TJ_HTQYF where BINDID=?";
         List<RowMap> lsGlf = DBSql.getMaps(strGlfSql, new Object[]{rmHt.getString("BINDID")});
         JSONArray jaCP = new JSONArray();
-        if (lsGlf != null && lsGlf.size() > 0) {
+        if (lsGlf != null && !lsGlf.isEmpty()) {
             for (RowMap rmGlf : lsGlf) {
                 JSONObject jaQsData = new JSONObject();
                 jaQsData.put("customer_name", rmGlf.getString("CUST_NM")); // 客户名称
@@ -145,7 +131,7 @@ public class SyncHtDataToPmisJob implements IJob {
 
     private void attachContractFile(RowMap rmHt, JSONObject joHtjbData) {
         List<FormFile> lsFiles = SDK.getBOAPI().getFiles(rmHt.getString("ID"), "ARCHIVES_FILE");
-        if (lsFiles == null || lsFiles.size() == 0) {
+        if (lsFiles == null || lsFiles.isEmpty()) {
             return;
         }
         String sid = null;
@@ -193,9 +179,7 @@ public class SyncHtDataToPmisJob implements IJob {
     public String postHtData(String strRequestBody) throws IOException {
         MediaType mediaType = MediaType.parse("application/json");
         RequestBody body = RequestBody.create(mediaType, strRequestBody);
-        Request request = new Request.Builder().url(tianjiuBaseConst.API_POST_HTDATA_URL).method("POST", body)
-                .addHeader("tj-apikey", tianjiuBaseConst.API_HEADER_TJ_APIKEY)
-                .addHeader("Content-Type", "application/json").build();
+        Request request = new Request.Builder().url(tianjiuBaseConst.API_POST_HTDATA_URL).method("POST", body).addHeader("tj-apikey", tianjiuBaseConst.API_HEADER_TJ_APIKEY).addHeader("Content-Type", "application/json").build();
         Response response = null;
         try {
             response = HTTP_CLIENT.newCall(request).execute();
@@ -207,8 +191,7 @@ public class SyncHtDataToPmisJob implements IJob {
             JSONObject jsoUserData = JSON.parseObject(jsonData);
             String code = jsoUserData.getString("code"); // 返回状态码
             if ("200".equals(code)) {
-                String strUfData = jsoUserData.getString("data");
-                return strUfData;
+                return jsoUserData.getString("data");
             } else {
                 throw new BPMNError("create_data", jsoUserData.getString("msg"));
             }
@@ -226,12 +209,8 @@ public class SyncHtDataToPmisJob implements IJob {
      * @author zhangzhidong
      */
     public static String uploadHtFile(String strHtFilePath) throws IOException {
-        RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM)
-                .addFormDataPart("uploadFiles", strHtFilePath,
-                        RequestBody.create(MediaType.parse("application/octet-stream"), new File(strHtFilePath)))
-                .build();
-        Request request = new Request.Builder().url(tianjiuBaseConst.API_POST_HTFILE_URL).method("POST", body)
-                .addHeader("tj-apikey", tianjiuBaseConst.API_HEADER_TJ_APIKEY).build();
+        RequestBody body = new MultipartBody.Builder().setType(MultipartBody.FORM).addFormDataPart("uploadFiles", strHtFilePath, RequestBody.create(MediaType.parse("application/octet-stream"), new File(strHtFilePath))).build();
+        Request request = new Request.Builder().url(tianjiuBaseConst.API_POST_HTFILE_URL).method("POST", body).addHeader("tj-apikey", tianjiuBaseConst.API_HEADER_TJ_APIKEY).build();
         Response response = null;
         try {
             response = HTTP_CLIENT.newCall(request).execute();
@@ -246,8 +225,7 @@ public class SyncHtDataToPmisJob implements IJob {
                 String strUfData = jsoUserData.getString("data");
                 JSONObject jsoUfData = JSON.parseObject(strUfData);
                 JSONArray jaUf = JSONArray.parseArray(jsoUfData.get("sucList").toString());
-                String strUfRtn = jaUf.get(0).toString();
-                return strUfRtn;
+                return jaUf.get(0).toString();
             } else {
                 throw new BPMNError("upload_file", jsoUserData.getString("msg"));
             }
@@ -277,11 +255,7 @@ public class SyncHtDataToPmisJob implements IJob {
         String filepath = "";
         String filename = "";
         File file = null;
-        RequestConfig requestConfig = RequestConfig.custom()
-                .setConnectTimeout(DOWNLOAD_TIMEOUT_MS)
-                .setSocketTimeout(DOWNLOAD_TIMEOUT_MS)
-                .setConnectionRequestTimeout(DOWNLOAD_TIMEOUT_MS)
-                .build();
+        RequestConfig requestConfig = RequestConfig.custom().setConnectTimeout(DOWNLOAD_TIMEOUT_MS).setSocketTimeout(DOWNLOAD_TIMEOUT_MS).setConnectionRequestTimeout(DOWNLOAD_TIMEOUT_MS).build();
         try (CloseableHttpClient client = HttpClients.custom().setDefaultRequestConfig(requestConfig).build()) {
             HttpGet httpget = new HttpGet(url);
             // 加入Referer,防止防盗链
@@ -300,8 +274,7 @@ public class SyncHtDataToPmisJob implements IJob {
                 if (file.getParentFile() != null) {
                     file.getParentFile().mkdirs();
                 }
-                try (InputStream is = entity.getContent();
-                     FileOutputStream fileout = new FileOutputStream(file)) {
+                try (InputStream is = entity.getContent(); FileOutputStream fileout = new FileOutputStream(file)) {
                     byte[] buffer = new byte[cache];
                     int ch = 0;
                     while ((ch = is.read(buffer)) != -1) {
@@ -327,18 +300,13 @@ public class SyncHtDataToPmisJob implements IJob {
         }
     }
 
+
     /**
-     * 根据contentType 获取对应的后缀 （列出常用的ContentType对应的后缀）
-     *
-     * @param contentType
-     * @return
-     * @author zhangzhidong
+     * @param contentType 入参
+     * @return 根据contentType 获取对应的后缀 （列出常用的ContentType对应的后缀）
      */
     static String getContentType(String contentType) {
         HashMap<String, String> map = new HashMap<String, String>() {
-            /**
-             *
-             */
             private static final long serialVersionUID = 1L;
 
             {
@@ -354,7 +322,6 @@ public class SyncHtDataToPmisJob implements IJob {
                 put("video/avi", ".avi");
                 put("text/html", ".htm");
                 put("image/png", ".png");
-                put("application/x-png", ".png");
                 put("audio/mpeg", ".mp3");
                 put("image/gif", ".gif");
             }

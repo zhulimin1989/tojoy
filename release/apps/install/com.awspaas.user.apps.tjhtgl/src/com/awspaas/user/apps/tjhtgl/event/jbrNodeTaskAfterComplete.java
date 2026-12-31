@@ -33,9 +33,8 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
 
     public void execute(ProcessExecutionContext ctx) throws Exception {
         BO boHtzb = ctx.getBO("BO_EU_TJHTGLP_SPD");
-        if (boHtzb == null) {
-            return;
-        }
+        if (boHtzb == null) return;
+
         String bindId = ctx.getProcessInstance().getId();
         BO boUpdateData = new BO();
         // 申请类型 0：新建  1：变更合同 2：终止合同 3：变更单据
@@ -119,12 +118,12 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         }
 
         List<BO> lsBoQyf = ctx.getBOQuery("BO_EU_TJHTGLS_QSF").list();
-        if (lsBoQyf != null && lsBoQyf.size() > 0) {
-            String strConPtyTmp = "";
+        if (lsBoQyf != null && !lsBoQyf.isEmpty()) {
+            StringBuilder strConPtyTmp = new StringBuilder();
 
             for (BO boData : lsBoQyf) {
-                strConPtyTmp = strConPtyTmp + boData.getString("CUST_NM");
-                strConPtyTmp = strConPtyTmp + "|";
+                strConPtyTmp.append(boData.getString("CUST_NM"));
+                strConPtyTmp.append("|");
             }
 
             if (strConPtyTmp.length() > 0) {
@@ -147,7 +146,7 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         }
 
         List<BO> lsBoFkjh = ctx.getBOQuery("BO_EU_TJHTGLS_ZFP").list();
-        if (lsBoFkjh != null && lsBoFkjh.size() > 0) {
+        if (lsBoFkjh != null && !lsBoFkjh.isEmpty()) {
             boUpdateData.set("IS_PAY", 1);
         }
 
@@ -162,6 +161,5 @@ public class jbrNodeTaskAfterComplete extends ExecuteListener implements Execute
         BigDecimal kyye = bdZfphjamt.subtract(occurredAmt);
         DBSql.update("update BO_EU_TJHTGLP_SPD set KYYE=? where  bindid=?", new Object[]{tjhtglUtil.amountToString(kyye), bindId});
     }
-
 
 }

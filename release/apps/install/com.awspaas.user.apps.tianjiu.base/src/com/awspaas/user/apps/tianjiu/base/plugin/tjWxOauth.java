@@ -18,7 +18,6 @@ public class tjWxOauth extends AbstractOauth {
 
     @Override
     public String validate(RequestParams requestParams) throws IOException {
-        String uid = requestParams.get("userno");
-        return uid;
+        return requestParams.get("userno");
     }
 }

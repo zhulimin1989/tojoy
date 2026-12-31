@@ -47,7 +47,7 @@ public class getPassedFlgByHtbl extends AbstExpression {
 		String strGzSql = "select HTXMPK,GZYWXBM,HTBLSP_NODE from BO_EU_HTBLGZ where GZJTNO='" + strJtId
 				+ "' and HTFLPK='" + strHtfl + "' and HTBLSP_NODE='" + strSpNode + "'";
 		List<RowMap> lsGz = DBSql.getMaps(strGzSql, new Object[] {});
-		if (lsGz.size() > 0) {
+		if (!lsGz.isEmpty()) {
 			boolean isPassedFlg = false;
 			String strXmpk = "";
 			if (!UtilString.isEmpty(rmHt.get("PRJ_CODE"))) {

@@ -21,7 +21,6 @@ public class getSpuserByZtfrgz extends AbstExpression {
 
 	public getSpuserByZtfrgz(ExpressionContext atContext, String expressionValue) {
 		super(atContext, expressionValue);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override

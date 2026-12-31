@@ -122,10 +122,9 @@ public class getDWFZR extends AbstExpression {
      * 按工号取未关闭用户的 USERID。
      */
     private static String findUserIdByWorkNo(String dwfzrGH) {
-        if (UtilString.isEmpty(dwfzrGH)) {
-            return "";
-        }
+        if (UtilString.isEmpty(dwfzrGH)) return "";
         String dwfzrid = DBSql.getString("select userid from orguser where userno='" + dwfzrGH + "' and closed=0");
         return UtilString.isEmpty(dwfzrid) ? "" : dwfzrid;
     }
+
 }

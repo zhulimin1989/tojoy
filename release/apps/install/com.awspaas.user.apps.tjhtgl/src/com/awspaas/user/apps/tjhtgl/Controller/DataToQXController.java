@@ -321,7 +321,7 @@ public class DataToQXController {
                                 SDK.getBOAPI().create("BO_EU_TJHTGLS_BGR", lsBgrData, processInst, me);
                             }
                         } else {
-                            boTjhtgl = (BO) ((BOQueryAPI) SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
+                            boTjhtgl = (SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
                             MA_CON_NO = boTjhtgl.getString("MA_CON_NO");
                             if (MA_CON_NO.isEmpty()) {
                                 MA_CON_NO = boTjhtgl.getString("CON_NO");
@@ -379,7 +379,7 @@ public class DataToQXController {
             ro.err("请联系当前合同的经办人发起补充流程！");
             return ro.toString();
         } else {
-            BO boTjhtgl = (BO) ((BOQueryAPI) SDK.getBOAPI().query("VIEW_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
+            BO boTjhtgl = (SDK.getBOAPI().query("VIEW_EU_TJHTGLP_SPD").addQuery("BINDID=", strChangePk)).detail();
             String strProcessDefid = boTjhtgl.getString("PROCESSDEFID");
             String MA_CON_NO = boTjhtgl.getString("MA_CON_NO");
             String SFFHTJH = boTjhtgl.getString("SFFHTJH");

@@ -45,16 +45,13 @@ public class getDWFZR_bak extends AbstExpression {
                     "  (select count(*) from orguser where userid='" + strUid + "' and departmentid='" + strDeptid + "' and roleid='ab2d12cd-6f5d-4e66-8cce-5bdfc4c1c94c' and closed=0) " +
                     "+ (select count(*) from orgusermap where userid='" + strUid + "' and departmentid='" + strDeptid + "' and roleid='ab2d12cd-6f5d-4e66-8cce-5bdfc4c1c94c' and isshow=1 )  " +
                     "  as totalcount from DUAL";
-            //System.out.println("getDWFZR--chkDeptSql:"+chkDeptSql);
             int deptCount = DBSql.getInt(chkDeptSql, "totalcount");
-            if (deptCount == 0) {
 
+            if (deptCount == 0) {
             }
 
             if (UtilString.isNotEmpty(deptid)) {
-
                 String bmcjSql = "select ext4,departmentname  from orgdepartment where closed=0 and id='" + deptid + "'";
-                //System.out.println("getDWFZR--bmcjSql:"+bmcjSql);
                 RowMap deptData = DBSql.getMap(bmcjSql, new Object[0]);
                 String dept_hierarchy_level_id = deptData.getString("ext4");
                 String deptName = deptData.getString("departmentname");
@@ -66,7 +63,6 @@ public class getDWFZR_bak extends AbstExpression {
                 }
                 String chkSql = "select * from BO_EU_OTHERDEPART where instr('" + strDeptPathid + "',DEPARTMENTID)>0" +
                         " and SUBSTR('" + strDeptPathid + "', -LENGTH(departmentid)) <>departmentid";
-                //System.out.println("getDWFZR--chkSql:"+chkSql);
                 RowMap rmCkData = DBSql.getMap(chkSql, new Object[0]);//判断是否是特殊部门表里的部门，特殊部门单位负责人不取一级 取二级
 
                 String level = "1";
@@ -76,11 +72,8 @@ public class getDWFZR_bak extends AbstExpression {
                 if ("11".equals(dept_hierarchy_level_id)) {
                     level = "11";
                 }
-                //System.out.println("getDWFZR--dept_hierarchy_level_id:"+dept_hierarchy_level_id);
                 if (UtilString.isNotEmpty(dept_hierarchy_level_id) && level.equals(dept_hierarchy_level_id)) {
                     String bmfzrSql = "select ext2 from orgdepartment where closed=0 and id='" + deptid + "'";
-                    //System.out.println("getDWFZR--bmfzrSql:"+bmfzrSql);
-
                     String bmfzr = DBSql.getString(bmfzrSql);
                     if (UtilString.isNotEmpty(bmfzr) && bmfzr.contains("TJ")) {
                         dwfzrGH = bmfzr.substring(bmfzr.indexOf("TJ"), bmfzr.indexOf("TJ") + 8);
@@ -89,24 +82,18 @@ public class getDWFZR_bak extends AbstExpression {
                     } else if (UtilString.isNotEmpty(bmfzr) && bmfzr.contains("JZ")) {
                         dwfzrGH = bmfzr.substring(bmfzr.indexOf("JZ"), bmfzr.indexOf("JZ") + 8);
                     }
-
                     String dwfzridSql = "select userid from orguser where userno='" + dwfzrGH + "' and closed=0";
-                    //System.out.println("getDWFZR--dwfzridSql:"+dwfzridSql);
                     String dwfzrid = DBSql.getString(dwfzridSql);
 
                     if (UtilString.isNotEmpty(dwfzrid)) {
                         dwfzr = dwfzrid;
-                        //System.out.println("getDWFZR--dwfzr111:"+dwfzr);
                     }
                     break;
                 } else {
                     String bmSql = "select parentdepartmentid from orgdepartment where closed=0 and id='" + deptid + "'";
-                    //System.out.println("getDWFZR--else--bmSql:"+bmSql);
                     deptid = DBSql.getString(bmSql);
                 }
-
             }
-
         }
         return dwfzr;
     }

@@ -51,7 +51,7 @@ public class getZguserByZtgnk extends AbstExpression {
                         + " where M.BINDID=HT.BINDID and M.GZJTNO='" + strJtId + "' and HT.HTFLPK='"
                         + rmHt.getString("CON_TYPE_ID") + "'";
                 List<RowMap> lsGz = DBSql.getMaps(strGzSql, new Object[]{});
-                if (lsGz.size() > 0) {
+                if (!lsGz.isEmpty()) {
                     for (RowMap rmTmp : lsGz) {
                         if (UtilString.isEmpty(rmTmp.get("GZYWXBM"))) {
                             return rmTmp.getString("ZGUSER");
@@ -109,7 +109,7 @@ public class getZguserByZtgnk extends AbstExpression {
                         + strTtpk
                         + "'";
                 List<RowMap> lsGz = DBSql.getMaps(strGzSql, new Object[]{});
-                if (lsGz.size() > 0) {
+                if (!lsGz.isEmpty()) {
                     for (RowMap rmTmp : lsGz) {
                         if (UtilString.isEmpty(rmTmp.get("GZYWXBM"))) {
                             return rmTmp.getString("ZGUSER");

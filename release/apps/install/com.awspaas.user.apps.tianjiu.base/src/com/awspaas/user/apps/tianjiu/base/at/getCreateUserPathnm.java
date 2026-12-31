@@ -28,7 +28,6 @@ public class getCreateUserPathnm extends AbstExpression {
         String strBindId = getParameter(expression, 1); // 流程实例ID
         String strDeptSql = "SELECT CREATEUSERDEPTID FROM WFC_PROCESS WHERE ID='" + strBindId + "'";
         String strDeptId = DBSql.getString(strDeptSql);
-        String strDeptPath = SDK.getRuleAPI().executeAtScript("@departmentPathName(" + "org," + strDeptId + ")");
-        return strDeptPath;
+        return SDK.getRuleAPI().executeAtScript("@departmentPathName(" + "org," + strDeptId + ")");
     }
 }

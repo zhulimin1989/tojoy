@@ -18,27 +18,21 @@ import com.awspaas.user.apps.tianjiu.base.po.refundAppData;
 import com.awspaas.user.apps.tianjiu.base.util.syncXmToClptUtil;
 import com.awspaas.user.apps.tianjiu.base.util.tianjiuBaseConst;
 import com.awspaas.user.apps.tianjiu.base.util.tianjiuBaseUtil;
-
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import net.sf.json.JsonConfig;
 import net.sf.json.util.CycleDetectionStrategy;
-import okhttp3.*;
 
 import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
 import java.util.*;
-import java.util.concurrent.TimeUnit;
 
 @Controller(type = HandlerType.OPENAPI, apiName = "GlyApiForHttp", desc = "业财中台数据接口API")
 public class GlyHttpApiDeclare {
     private static final int IN_CHUNK_SIZE = 500;
 
     private static void appendInClause(StringBuilder sql, List<Object> params, String column, Collection<String> values) {
-        List<String> list = new ArrayList<String>(values);
-        if (list.isEmpty()) {
-            return;
-        }
+        List<String> list = new ArrayList<>(values);
+        if (list.isEmpty()) return;
         sql.append(" AND (");
         for (int start = 0; start < list.size(); start += IN_CHUNK_SIZE) {
             if (start > 0) {
@@ -58,19 +52,16 @@ public class GlyHttpApiDeclare {
         sql.append(") ");
     }
 
-    private static void appendDualInClause(StringBuilder sql, List<Object> params, String column1, String column2,
-                                           Collection<String> values) {
-        List<String> list = new ArrayList<String>(values);
-        if (list.isEmpty()) {
-            return;
-        }
+    private static void appendDualInClause(StringBuilder sql, List<Object> params, Collection<String> values) {
+        List<String> list = new ArrayList<>(values);
+        if (list.isEmpty()) return;
         sql.append(" AND (");
         for (int start = 0; start < list.size(); start += IN_CHUNK_SIZE) {
             if (start > 0) {
                 sql.append(" OR ");
             }
             int end = Math.min(list.size(), start + IN_CHUNK_SIZE);
-            sql.append("(").append(column1).append(" IN (");
+            sql.append("(").append("CON_NO").append(" IN (");
             for (int i = start; i < end; i++) {
                 if (i > start) {
                     sql.append(",");
@@ -78,7 +69,7 @@ public class GlyHttpApiDeclare {
                 sql.append("?");
                 params.add(list.get(i));
             }
-            sql.append(") OR ").append(column2).append(" IN (");
+            sql.append(") OR ").append("MA_CON_NO").append(" IN (");
             for (int i = start; i < end; i++) {
                 if (i > start) {
                     sql.append(",");
@@ -99,44 +90,31 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 获取平台认证用的会话ID
-     *
-     * @param account
-     * @param ip
-     * @return
-     * @author 张志东
+     * @param account 账号
+     * @param ip      ip地址
+     * @return 获取平台认证用的会话ID
      */
     @Mapping(value = "GlyApiForHttp.getSsoSid")
-    public String getSsoSid(@Param(value = "account", required = true, desc = "经办人账号") String account,
-                            @Param(value = "ip", required = true, desc = "ip地址") String ip,
-                            @Param(value = "deviceType", required = false, desc = "终端类型") String deviceType) {
+    public String getSsoSid(@Param(value = "account", desc = "经办人账号") String account, @Param(value = "ip", desc = "ip地址") String ip, @Param(value = "deviceType", required = false, desc = "终端类型") String deviceType) {
         SSOUtil ssoUtil = new SSOUtil();
-        String sid = "";
         // 生成SID
         if ("mobile".equals(deviceType)) {
-            sid = ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "mobile");
+            return ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "mobile");
         } else {
-            sid = ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "pc");
+            return ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "pc");
         }
-
-        return sid;
     }
 
     /**
-     * 员工银行信息同步
-     *
-     * @param empAcctData
-     * @return
-     * @author 张志东
+     * @param empAcctData 入参
+     * @return 员工银行信息同步
      */
     @Mapping(value = "GlyApiForHttp.syncEmpAcct")
-    public String syncEmpAcct(
-            @Param(value = "empAcctData", required = true, desc = "{\"empnm\": \"员工\",\"empzh\": \"员工账户\",\"empcarid\": \"员工身份证\",\"empacctno\": \"银行账号\",\"closed\": \"是否被注销\"}") String empAcctData) {
+    public String syncEmpAcct(@Param(value = "empAcctData", desc = "{\"empnm\": \"员工\",\"empzh\": \"员工账户\",\"empcarid\": \"员工身份证\",\"empacctno\": \"银行账号\",\"closed\": \"是否被注销\"}") String empAcctData) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsoAcct = JSONObject.fromObject(empAcctData);
-            String strSelSql = "select ID from BO_TJ_EMPACCT where EMPCARID='" + jsoAcct.get("empcarid")
-                    + "' and EMPACCTNO='" + jsoAcct.get("empacctno") + "'";
+            String strSelSql = "select ID from BO_TJ_EMPACCT where EMPCARID='" + jsoAcct.get("empcarid") + "' and EMPACCTNO='" + jsoAcct.get("empacctno") + "'";
             BO acctBo = new BO();
             acctBo.set("EMPNM", jsoAcct.get("empnm"));
             acctBo.set("EMPZH", jsoAcct.get("empzh"));
@@ -161,17 +139,11 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * NCC同步签字结算状态
-     *
-     * @param djbh
-     * @param pmtStCode
-     * @param pmtStMsg
-     * @return
-     * @author 张志东
+     * @param nccpmtst 入参
+     * @return NCC同步签字结算状态
      */
     @Mapping(value = "GlyApiForHttp.syncNccPmtSt")
-    public String syncNccPmtSt(
-            @Param(value = "nccpmtst", required = true, desc = "{\"djbh\":\"\",\"pmtstcode\":\"\",\"zfrq\":\"\",\"pmtstmsg\":\"\"}") String nccpmtst) {
+    public String syncNccPmtSt(@Param(value = "nccpmtst", desc = "{\"djbh\":\"\",\"pmtstcode\":\"\",\"zfrq\":\"\",\"pmtstmsg\":\"\"}") String nccpmtst) {
         JSONObject rtnJsonObj = new JSONObject();
         String dedupKey = nccpmtst;
         try {
@@ -186,14 +158,11 @@ public class GlyHttpApiDeclare {
             // 解析失败时交由异步任务记录日志
         }
         final String nccData = nccpmtst;
-        boolean accepted = AsyncExecutor.submit("syncNccPmtSt:" + dedupKey, new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    triggerSyncNccPmtSt(nccData);
-                } catch (Exception e) {
-                    LogAPI.getLogger(GlyHttpApiDeclare.class).error("NCC同步银企直连状态异步任务异常", e);
-                }
+        boolean accepted = AsyncExecutor.submit("syncNccPmtSt:" + dedupKey, () -> {
+            try {
+                triggerSyncNccPmtSt(nccData);
+            } catch (Exception e) {
+                LogAPI.getLogger(GlyHttpApiDeclare.class).error("NCC同步银企直连状态异步任务异常", e);
             }
         });
         if (!accepted) {
@@ -224,32 +193,22 @@ public class GlyHttpApiDeclare {
                 strZfrq = jsoPmtSt.get("zfrq") == null ? "" : jsoPmtSt.getString("zfrq");
             }
             if (UtilString.isNotEmpty(strZfrq)) {
-                String strZfDataSql = "SELECT PROCESSDEFID,ID,PROCESSINSTID,CREATEUSER,ACTIVITYDEFID FROM ( "
-                        + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_TJ_YC_FKBX_M M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DJBH=? "
-                        + " UNION ALL"
-                        + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_DGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=? "
-                        + " UNION ALL "
-                        + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_YGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=?)";
+                String strZfDataSql = "SELECT PROCESSDEFID,ID,PROCESSINSTID,CREATEUSER,ACTIVITYDEFID FROM ( " + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_TJ_YC_FKBX_M M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DJBH=? " + " UNION ALL" + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_DGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=? " + " UNION ALL " + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_YGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=?)";
                 List<RowMap> lsZfData = DBSql.getMaps(strZfDataSql, new Object[]{strDjbh, strDjbh, strDjbh});
-                if (lsZfData != null && lsZfData.size() > 0) {
+                if (lsZfData != null && !lsZfData.isEmpty()) {
                     for (RowMap rmZfData : lsZfData) {
                         String strDefId = rmZfData.getString("PROCESSDEFID");
                         String strBindId = rmZfData.getString("PROCESSINSTID");
                         String strTaskId = rmZfData.getString("ID");
                         String strActivitydefId = rmZfData.getString("ACTIVITYDEFID");
-                        if ("obj_fd6a8933299e4d4481e7dbd75ed0dadc".equals(strDefId) || "obj_6078c19f550143a19e936e40ca95f464".equals(strDefId)
-                                || "obj_e01618d9927f4978a5d03501f43ab0fa".equals(strDefId)
-                                || "obj_96282a6b77f04fb79ad725dd04f43b3a".equals(strDefId)) {
-                            DBSql.update("update BO_TJ_YC_FKBX_M set ZFRQ=TO_DATE(?, 'yyyy-mm-dd') where DJBH=?",
-                                    new Object[]{strZfrq, strDjbh});
+                        if ("obj_fd6a8933299e4d4481e7dbd75ed0dadc".equals(strDefId) || "obj_6078c19f550143a19e936e40ca95f464".equals(strDefId) || "obj_e01618d9927f4978a5d03501f43ab0fa".equals(strDefId) || "obj_96282a6b77f04fb79ad725dd04f43b3a".equals(strDefId)) {
+                            DBSql.update("update BO_TJ_YC_FKBX_M set ZFRQ=TO_DATE(?, 'yyyy-mm-dd') where DJBH=?", new Object[]{strZfrq, strDjbh});
                             SDK.getTaskAPI().completeTaskAll(strBindId, strActivitydefId, null, "admin");
                         } else if (("obj_e51d4f13cde74312abada482104e0c27".equals(strDefId)) || ("obj_865d8b46b8ac483c9c4d7020db7d8e86".equals(strDefId)) || ("obj_38af3ac728c4486a984d1f07b21f7be9".equals(strDefId))) {
-                            DBSql.update("update BO_EU_APMGT_DGM set PAYMENT_DATE=TO_DATE(?, 'yyyy-mm-dd') where DOCUMENT_NUMBER=?",
-                                    new Object[]{strZfrq, strDjbh});
+                            DBSql.update("update BO_EU_APMGT_DGM set PAYMENT_DATE=TO_DATE(?, 'yyyy-mm-dd') where DOCUMENT_NUMBER=?", new Object[]{strZfrq, strDjbh});
                             SDK.getTaskAPI().completeTaskAll(strBindId, strActivitydefId, null, "admin");
                         } else if (("obj_3a0c7996be6d4a578c143116beaa14df".equals(strDefId)) || ("obj_b22e5061f70545098c7c47a6adccee38".equals(strDefId)) || ("obj_340259ded6614f5599bdd153b61ec11d".equals(strDefId))) {
-                            DBSql.update("update BO_EU_APMGT_YGM set PAYMENT_DATE=TO_DATE(?, 'yyyy-mm-dd') where DOCUMENT_NUMBER=?",
-                                    new Object[]{strZfrq, strDjbh});
+                            DBSql.update("update BO_EU_APMGT_YGM set PAYMENT_DATE=TO_DATE(?, 'yyyy-mm-dd') where DOCUMENT_NUMBER=?", new Object[]{strZfrq, strDjbh});
                             SDK.getTaskAPI().completeTaskAll(strBindId, strActivitydefId, null, "admin");
                         } else {
                             LogAPI.getLogger(this.getClass()).warn("未匹配的流程定义Id:" + strDefId + ", taskId=" + strTaskId);
@@ -259,20 +218,12 @@ public class GlyHttpApiDeclare {
                 }
             } else {
                 if ("0".equals(strCode)) {
-                    String strZfDataSql = "SELECT PROCESSDEFID FROM ( "
-                            + " SELECT PROCESSDEFID FROM BO_TJ_YC_FKBX_M WHERE DJBH=? "
-                            + " UNION ALL "
-                            + " SELECT PROCESSDEFID FROM BO_EU_APMGT_DGM WHERE DOCUMENT_NUMBER=? "
-                            + " UNION ALL "
-                            + " SELECT PROCESSDEFID FROM BO_EU_APMGT_YGM WHERE DOCUMENT_NUMBER=?) ";
+                    String strZfDataSql = "SELECT PROCESSDEFID FROM ( " + " SELECT PROCESSDEFID FROM BO_TJ_YC_FKBX_M WHERE DJBH=? " + " UNION ALL " + " SELECT PROCESSDEFID FROM BO_EU_APMGT_DGM WHERE DOCUMENT_NUMBER=? " + " UNION ALL " + " SELECT PROCESSDEFID FROM BO_EU_APMGT_YGM WHERE DOCUMENT_NUMBER=?) ";
                     List<RowMap> lsZfData = DBSql.getMaps(strZfDataSql, new Object[]{strDjbh, strDjbh, strDjbh});
                     if (lsZfData != null) {
                         for (RowMap rmZfData : lsZfData) {
                             String strDefId = rmZfData.getString("PROCESSDEFID");
-                            if ("obj_fd6a8933299e4d4481e7dbd75ed0dadc".equals(strDefId) || "obj_6078c19f550143a19e936e40ca95f464".equals(strDefId)
-                                    || "obj_e01618d9927f4978a5d03501f43ab0fa".equals(strDefId)
-                                    || "obj_96282a6b77f04fb79ad725dd04f43b3a".equals(strDefId)
-                                    || "obj_d158d5e8d2b74ff78709d0eebbda4cf8".equals(strDefId)) {
+                            if ("obj_fd6a8933299e4d4481e7dbd75ed0dadc".equals(strDefId) || "obj_6078c19f550143a19e936e40ca95f464".equals(strDefId) || "obj_e01618d9927f4978a5d03501f43ab0fa".equals(strDefId) || "obj_96282a6b77f04fb79ad725dd04f43b3a".equals(strDefId) || "obj_d158d5e8d2b74ff78709d0eebbda4cf8".equals(strDefId)) {
                                 DBSql.update("update BO_TJ_YC_FKBX_M set ZFRQ='' where DJBH=?", new Object[]{strDjbh});
                             } else if (("obj_e51d4f13cde74312abada482104e0c27".equals(strDefId)) || ("obj_865d8b46b8ac483c9c4d7020db7d8e86".equals(strDefId)) || ("obj_38af3ac728c4486a984d1f07b21f7be9".equals(strDefId))) {
                                 DBSql.update("update BO_EU_APMGT_DGM set PAYMENT_DATE='' where DOCUMENT_NUMBER=?", new Object[]{strDjbh});
@@ -285,12 +236,7 @@ public class GlyHttpApiDeclare {
                         }
                     }
                 } else {
-                    String strZfDataSql = "SELECT PROCESSDEFID,ID,PROCESSINSTID,CREATEUSER,ACTIVITYDEFID FROM ( "
-                            + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_TJ_YC_FKBX_M M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DJBH=? "
-                            + " UNION ALL"
-                            + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_DGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=? "
-                            + " UNION ALL "
-                            + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_YGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=?)";
+                    String strZfDataSql = "SELECT PROCESSDEFID,ID,PROCESSINSTID,CREATEUSER,ACTIVITYDEFID FROM ( " + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_TJ_YC_FKBX_M M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DJBH=? " + " UNION ALL" + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_DGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=? " + " UNION ALL " + " SELECT M.PROCESSDEFID,T.ID,T.PROCESSINSTID,M.CREATEUSER,T.ACTIVITYDEFID FROM BO_EU_APMGT_YGM M,WFC_TASK T WHERE M.BINDID=T.PROCESSINSTID AND T.CONTROLSTATE='active' AND T.TASKSTATE='1' AND DOCUMENT_NUMBER=?)";
                     List<RowMap> lsZfData = DBSql.getMaps(strZfDataSql, new Object[]{strDjbh, strDjbh, strDjbh});
                     if (lsZfData != null) {
                         for (RowMap rmZfData : lsZfData) {
@@ -331,108 +277,89 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 创建或作废退款申请流程
-     *
      * @param account               经办人账号
      * @param operationType         操作类型(1:创建流程,2:作废流程)
      * @param businessStage         退款流程阶段(1:第一阶段,2:第二阶段)
      * @param processInstId         退款流程实例
      * @param refundApplicationData 退款申请数据
-     * @return
+     * @return 创建或作废退款申请流程
      */
     @Mapping(value = "GlyApiForHttp.executeRefundApplication")
-    public String executeRefundApplication(@Param(value = "account", required = true, desc = "经办人账号") String
-                                                   account,
-                                           @Param(value = "operationType", desc = "操作类型", required = true) String operationType,
-                                           @Param(value = "businessStage", desc = "退款流程阶段", required = true) String businessStage,
-                                           @Param(value = "processInstId", desc = "退款流程实例", required = false) String processInstId,
-                                           @Param(value = "refundApplicationData", desc = "退款申请数据", required = false) String
-                                                   refundApplicationData) {
-//		System.out.println("经办人账号" + account);
-//		System.out.println("操作类型" + operationType);
-//		System.out.println("退款流程阶段" + businessStage);
-//		System.out.println("退款流程实例" + processInstId);
-//		System.out.println("退款申请数据" + refundApplicationData);
+    public String executeRefundApplication(@Param(value = "account", desc = "经办人账号") String account, @Param(value = "operationType", desc = "操作类型") String operationType, @Param(value = "businessStage", desc = "退款流程阶段") String businessStage, @Param(value = "processInstId", desc = "退款流程实例", required = false) String processInstId, @Param(value = "refundApplicationData", desc = "退款申请数据", required = false) String refundApplicationData) {
         JSONObject rtnJsonObj = new JSONObject();
-        String instId = "";
+        String instId;
         String strTaskInstId = "";
         try {
             UserContext uc = UserContext.fromUID(account);
             if ("1".equals(operationType)) {
                 String strUserNm = uc.getUserName();
-                String strTitle = "";
-
-                String strProcessdefid = ""; // 退款流程类型
+                String strTitle;
+                // 退款流程类型
+                String strProcessdefid;
                 JSONObject refundJsonObj = JSONObject.fromObject(refundApplicationData);
-
                 refundAppData radObj = (refundAppData) JSONObject.toBean(refundJsonObj, refundAppData.class);
                 String strProcessType = radObj.getRefundProcess();
-                if (UtilString.isEmpty(businessStage) || UtilString.isEmpty(radObj.getRefundAmount())
-//						|| UtilString.isEmpty(radObj.getDueCompanyId())
-                ) {
+                if (UtilString.isEmpty(businessStage) || UtilString.isEmpty(radObj.getRefundAmount())) {
                     rtnJsonObj.put("processInstId", "");
                     rtnJsonObj.put("issuccess", "false");
-//					rtnJsonObj.put("msg", "入参退款流程、退款金额、到账单位ID有为空字段，请确认！");
                     rtnJsonObj.put("msg", "入参退款流程、退款金额有为空字段，请确认！");
                     return rtnJsonObj.toString();
                 }
-//				// 根据退款流程阶段，判断发起哪个流程
-//				if ("1".equals(businessStage)) {
-//					strProcessdefid = "obj_12a3a78faa33441c8dff6edfa9bbc906";
-//					strTitle = "【退款】【" + strProcessType + "-" + refundJsonObj.get("applicationNo") + "】" + strUserNm
-//							+ "发起的销售方审批流程";
-//				} else {
-//					strProcessdefid = "obj_9e1ff0199e164af495af04bbdd93b898";
-//					strTitle = "【退款】【" + strProcessType + "-" + refundJsonObj.get("applicationNo") + "】" + strUserNm
-//							+ "发起的产品线审批流程";
-//				}
                 // 无审批，发起后流程直接结束
                 strProcessdefid = "obj_805953f6ec9d4148b6546c6d7cfb27ae";
                 strTitle = "【退款】【" + strProcessType + "-" + radObj.getApplicationNo() + "】" + strUserNm + "发起的无审批退款流程";
-                // System.out.println("流程标题" + strTitle);
+
                 // 发起退款申请流程
-                ProcessInstance processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, account,
-                        strTitle);
-                TaskInstance taskInst = (TaskInstance) SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
+                ProcessInstance processInst = SDK.getProcessAPI().createProcessInstance(strProcessdefid, account, strTitle);
+                TaskInstance taskInst = SDK.getProcessAPI().start(processInst).fetchActiveTasks().get(0);
                 instId = processInst.getId();
                 strTaskInstId = taskInst.getId();
                 SDK.getProcessAPI().setTrash(instId, false);
                 SDK.getTaskAPI().setTrash(strTaskInstId, false);
-
-                SDK.getProcessAPI().setVariable(instId, "refundDefid", strProcessdefid); // 退款流程定义ID
-                SDK.getProcessAPI().setVariable(instId, "refundBindid", instId); // 退款流程实例ID
-                SDK.getProcessAPI().setVariable(instId, "refundProcess", strProcessType); // 退款流程
-                SDK.getProcessAPI().setVariable(instId, "refundNo", radObj.getApplicationNo()); // 退款编号
-                SDK.getProcessAPI().setVariable(instId, "refundAmount", radObj.getRefundAmount()); // 退款金额
-                // SDK.getProcessAPI().setVariable(instId, "dueCompanyId",
-                // radObj.getDueCompanyId()); // 退款法人单位PK
-                SDK.getProcessAPI().setVariable(instId, "applicantId", account); // 申请人ID
-                // SDK.getProcessAPI().setVariable(instId, "assoManagerAccountNo",
-                // radObj.getAssociateManagerAccountNo()); // 联营经理账号
-                // SDK.getProcessAPI().setVariable(instId, "RefundProcessType", strProcessType);
+                // 退款流程定义ID
+                SDK.getProcessAPI().setVariable(instId, "refundDefid", strProcessdefid);
+                // 退款流程实例ID
+                SDK.getProcessAPI().setVariable(instId, "refundBindid", instId);
+                // 退款流程
+                SDK.getProcessAPI().setVariable(instId, "refundProcess", strProcessType);
+                // 退款编号
+                SDK.getProcessAPI().setVariable(instId, "refundNo", radObj.getApplicationNo());
+                // 退款金额
+                SDK.getProcessAPI().setVariable(instId, "refundAmount", radObj.getRefundAmount());
+                // 申请人ID
+                SDK.getProcessAPI().setVariable(instId, "applicantId", account);
 
                 // 创建退款申请数据BO表
                 BO refundBo = new BO();
                 if (UtilString.isNotEmpty(radObj.getApplicationNo())) {
-                    refundBo.set("APPLICATION_NO", radObj.getApplicationNo()); // 退款申请编号
+                    // 退款申请编号
+                    refundBo.set("APPLICATION_NO", radObj.getApplicationNo());
                 } else {
-                    refundBo.set("APPLICATION_NO", ""); // 退款申请编号
+                    // 退款申请编号
+                    refundBo.set("APPLICATION_NO", "");
                 }
                 if (UtilString.isNotEmpty(radObj.getApplicant())) {
-                    refundBo.set("APPLICANT", radObj.getApplicant()); // 申请人
+                    // 申请人
+                    refundBo.set("APPLICANT", radObj.getApplicant());
                 } else {
-                    refundBo.set("APPLICANT", ""); // 申请人
+                    // 申请人
+                    refundBo.set("APPLICANT", "");
                 }
-                refundBo.set("APPLICANT_ID", account); // 申请人账号
+                // 申请人账号
+                refundBo.set("APPLICANT_ID", account);
                 if (UtilString.isNotEmpty(radObj.getTeam())) {
-                    refundBo.set("TEAM", radObj.getTeam()); // 所属团队
+                    // 所属团队
+                    refundBo.set("TEAM", radObj.getTeam());
                 } else {
-                    refundBo.set("TEAM", ""); // 所属团队
+                    // 所属团队
+                    refundBo.set("TEAM", "");
                 }
                 if (UtilString.isNotEmpty(radObj.getCustomerId())) {
-                    refundBo.set("CUSTOMER_ID", radObj.getCustomerId()); // 客户ID
+                    // 客户ID
+                    refundBo.set("CUSTOMER_ID", radObj.getCustomerId());
                 } else {
-                    refundBo.set("CUSTOMER_ID", ""); // 客户ID
+                    // 客户ID
+                    refundBo.set("CUSTOMER_ID", "");
                 }
                 if (UtilString.isNotEmpty(radObj.getCustomerName())) {
                     refundBo.set("CUSTOMER_NAME", radObj.getCustomerName()); // 客户姓名
@@ -561,34 +488,12 @@ public class GlyHttpApiDeclare {
                     refundBo.set("POSTSCRIPT", ""); // 附言
                 }
                 refundBo.set("LOOKUP_RFD_PMT_VO", "查看文件"); // 附言
-                // System.out.println(refundBo);
                 SDK.getBOAPI().create("BO_EU_REFUND_APPLICATION", refundBo, processInst, uc);
-//				// 客户汇款凭证
-//				List<remVoucher> lsRv = radObj.getRemittanceVoucher();
-//				for (remVoucher rvData : lsRv) {
-//					// 创建退款申请数据BO表
-//					BO rvBo = new BO();
-//					rvBo.set("PICTURE_NAME", rvData.getPictureName()); // 客户汇款凭证
-//					rvBo.set("PICTURE_PATH", rvData.getPicturePath()); // 客户汇款凭证URL
-//					rvBo.set("LOOKUP_ATTACHMENT", "查看附件"); // 客户汇款凭证URL
-//					SDK.getBOAPI().create("BO_EU_REMITTANCE_VOUCHER", rvBo, processInst, uc);
-//				}
-//				// 终止协议附件
-//				List<terAgreement> lsTa = radObj.getTerminationAgreement();
-//				for (terAgreement taData : lsTa) {
-//					// 创建退款申请数据BO表
-//					BO taBo = new BO();
-//					taBo.set("AGREEMENT_NAME", taData.getAgreementName()); // 终止协议
-//					taBo.set("AGREEMENT_PATH", taData.getAgreementPath()); // 终止协议URL
-//					taBo.set("LOOKUP_ATTACHMENT", "查看附件"); // 终止协议URL
-//					SDK.getBOAPI().create("BO_EU_TERMINATION_AGREEMENT", taBo, processInst, uc);
-//				}
             } else {
                 ProcessInstance processInst = SDK.getProcessAPI().getInstanceById(processInstId);
                 SDK.getProcessAPI().delete(processInst, uc);
                 instId = processInstId;
             }
-
             rtnJsonObj.put("processInstId", instId);
             rtnJsonObj.put("issuccess", "true");
             rtnJsonObj.put("msg", "创建或作废退款申请流程处理正常！");
@@ -596,36 +501,27 @@ public class GlyHttpApiDeclare {
                 SDK.getTaskAPI().completeTask(strTaskInstId, "admin");
             }
         } catch (Exception ex) {
-            // System.out.println("创建或作废退款申请流程" + ex);
             rtnJsonObj.put("processInstId", "");
             rtnJsonObj.put("issuccess", "false");
             rtnJsonObj.put("msg", ex.getMessage());
         }
-        // System.out.println("创建或作废退款申请流程" + rtnJsonObj);
         return rtnJsonObj.toString();
     }
 
     /**
-     * 退款审批单地址获取接口
-     *
      * @param account       经办人账号
      * @param ip            ip地址
      * @param processInstId 退款流程实例
-     * @return
+     * @return 退款审批单地址获取接口
      */
     @Mapping(value = "GlyApiForHttp.getRefundAppBillPath")
-    public String getRefundAppBillPath(@Param(value = "account", required = true, desc = "经办人账号") String
-                                               account,
-                                       @Param(value = "ip", required = true, desc = "ip地址") String ip,
-                                       @Param(value = "processInstId", required = true, desc = "退款流程实例") String processInstId) {
+    public String getRefundAppBillPath(@Param(value = "account", desc = "经办人账号") String account, @Param(value = "ip", desc = "ip地址") String ip, @Param(value = "processInstId", desc = "退款流程实例") String processInstId) {
         JSONObject rtnJsonObj = new JSONObject();
         SSOUtil ssoUtil = new SSOUtil();
         try {
             // 生成SID
             String sid = ssoUtil.registerClientSessionNoPassword(account, "cn", ip, "pc");
-
-            String strBillPath = tianjiuBaseConst.BPM_SSO_URL + sid + tianjiuBaseConst.REFUND_DW_FORM_URL
-                    + processInstId + tianjiuBaseConst.HTTZ_DW_FORM_URL;
+            String strBillPath = tianjiuBaseConst.BPM_SSO_URL + sid + tianjiuBaseConst.REFUND_DW_FORM_URL + processInstId + tianjiuBaseConst.HTTZ_DW_FORM_URL;
             rtnJsonObj.put("applyBillUrl", strBillPath);
             rtnJsonObj.put("issuccess", "true");
             rtnJsonObj.put("msg", "信息查询成功!");
@@ -637,17 +533,14 @@ public class GlyHttpApiDeclare {
         return rtnJsonObj.toString();
     }
 
+
     /**
-     * CRM到款数据同步接口
-     *
-     * @param ywdkdata
-     * @return
-     * @author 张志东
+     * @param ywdkdata 入参
+     * @return CRM到款数据同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncYwdkData")
-    public String syncYwdkData(@Param(value = "ywdkdata", required = true, desc = "业务到款数据") String ywdkdata) {
+    public String syncYwdkData(@Param(value = "ywdkdata", desc = "业务到款数据") String ywdkdata) {
         JSONObject rtnJsonObj = new JSONObject();
-        System.out.println("CRM到款数据同步处理========开始");
         try {
             UserContext uc = UserContext.fromUID("admin");
             JSONObject jsoYwdkData = JSONObject.fromObject(ywdkdata);
@@ -658,9 +551,8 @@ public class GlyHttpApiDeclare {
                 return rtnJsonObj.toString();
             }
             JSONArray jaYwdk = JSONArray.fromObject(dataObj);
-            System.out.println(jaYwdk.toString());
             // 批次内按DKBH去重，后出现的记录覆盖先出现的记录
-            LinkedHashMap<String, BO> boMap = new LinkedHashMap<String, BO>();
+            LinkedHashMap<String, BO> boMap = new LinkedHashMap<>();
             int failedCount = 0;
             for (int i = 0; i < jaYwdk.size(); i++) {
                 try {
@@ -681,16 +573,16 @@ public class GlyHttpApiDeclare {
                     LogAPI.getLogger(GlyHttpApiDeclare.class).error("CRM到款数据同步第" + i + "条记录处理失败", rowEx);
                 }
             }
-            List<BO> lsDkjl = new ArrayList<BO>();
+            List<BO> lsDkjl = new ArrayList<>();
             if (!boMap.isEmpty()) {
                 // 过滤数据库中已存在的DKBH，保证重复推送幂等
-                Set<String> existingDkbh = new HashSet<String>();
-                List<String> dkbhList = new ArrayList<String>(boMap.keySet());
+                Set<String> existingDkbh = new HashSet<>();
+                List<String> dkbhList = new ArrayList<>(boMap.keySet());
                 for (int start = 0; start < dkbhList.size(); start += IN_CHUNK_SIZE) {
                     int end = Math.min(dkbhList.size(), start + IN_CHUNK_SIZE);
                     List<String> chunk = dkbhList.subList(start, end);
                     StringBuilder sql = new StringBuilder("SELECT DKBH FROM BO_TJ_XMDKSJ WHERE 1=1");
-                    List<Object> params = new ArrayList<Object>();
+                    List<Object> params = new ArrayList<>();
                     appendInClause(sql, params, "DKBH", chunk);
                     try {
                         List<RowMap> existRows = DBSql.getMaps(sql.toString(), params.toArray());
@@ -712,8 +604,7 @@ public class GlyHttpApiDeclare {
                     }
                 }
             }
-            System.out.println("lsDkjl999========"+lsDkjl.size());
-            if (lsDkjl.size() > 0) {
+            if (!lsDkjl.isEmpty()) {
                 // 项目到款数据创建
                 SDK.getBOAPI().createDataBO("BO_TJ_XMDKSJ", lsDkjl, uc);
             }
@@ -728,31 +619,24 @@ public class GlyHttpApiDeclare {
             rtnJsonObj.put("code", "0");
             rtnJsonObj.put("message", ex);
         }
-        System.out.println("CRM到款数据同步处理========结束");
         return rtnJsonObj.toString();
     }
 
     /**
-     * 合同编号及审批状态查询接口
-     *
-     * @param cxtj
-     * @return
-     * @author 张志东
+     * @param cxtj 入参
+     * @return 合同编号及审批状态查询接口
      */
     @Mapping(value = "GlyApiForHttp.queryHtnoAndZt")
-    public String queryHtnoAndZt(@Param(value = "cxtj", required = true, desc = "查询条件") String cxtj) {
-        System.out.println("合同编号及审批状态查询接口========");
+    public String queryHtnoAndZt(@Param(value = "cxtj", desc = "查询条件") String cxtj) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsoCxtjData = JSONObject.fromObject(cxtj);
-            System.out.println("合同编号及审批状态查询接口jsoCxtjData========"+jsoCxtjData);
-            LinkedHashSet<String> htnos = new LinkedHashSet<String>();
+            LinkedHashSet<String> htnos = new LinkedHashSet<>();
             Object htnosObj = jsoCxtjData.get("htnos");
             if (htnosObj != null) {
                 JSONArray jaHtnos = jsoCxtjData.getJSONArray("htnos");
                 if (jaHtnos != null) {
-                    for (int i = 0; i < jaHtnos.size(); i++) {
-                        Object item = jaHtnos.get(i);
+                    for (Object item : jaHtnos) {
                         String htno = "";
                         if (item instanceof JSONObject) {
                             JSONObject jsoHtnoData = (JSONObject) item;
@@ -772,27 +656,23 @@ public class GlyHttpApiDeclare {
             String strQsf = jsoCxtjData.get("qsf") == null ? "" : jsoCxtjData.getString("qsf").trim();
             String strCjrFrom = jsoCxtjData.get("cjrqfrom") == null ? "" : jsoCxtjData.getString("cjrqfrom").trim();
             String strCjrTo = jsoCxtjData.get("cjrqto") == null ? "" : jsoCxtjData.getString("cjrqto").trim();
-            boolean bJyjg = true;
-            if (htnos.isEmpty() && (UtilString.isEmpty(strJbr) || UtilString.isEmpty(strQsf))) {
-                bJyjg = false;
-            }
+            boolean bJyjg = !htnos.isEmpty() || (!UtilString.isEmpty(strJbr) && !UtilString.isEmpty(strQsf));
             if (!bJyjg) {
                 rtnJsonObj.put("code", "0");
                 rtnJsonObj.put("message", "接口传入的查询条件不满足约定的查询规则！");
                 return rtnJsonObj.toString();
             }
             StringBuilder strSql = new StringBuilder();
-            strSql.append("SELECT * from ( SELECT MA_CON_NO,CON_NO,OPERATOR,CON_PTY,CREATEDATE,APV_ST FROM VIEW_TJ_HTYTJJL WHERE CON_CATEGORY='1'")
-                    .append(" UNION SELECT MA_CON_NO,NVL(CON_NO, MA_CON_NO) AS CON_NO,OPERATOR,CON_PTY,CREATEDATE,APV_ST FROM VIEW_EU_TJHTGLP_SPD WHERE CON_CATEGORY='1' ) a where 1=1 ");
-            List<Object> params = new ArrayList<Object>();
+            strSql.append("SELECT * from ( SELECT MA_CON_NO,CON_NO,OPERATOR,CON_PTY,CREATEDATE,APV_ST FROM VIEW_TJ_HTYTJJL WHERE CON_CATEGORY='1'").append(" UNION SELECT MA_CON_NO,NVL(CON_NO, MA_CON_NO) AS CON_NO,OPERATOR,CON_PTY,CREATEDATE,APV_ST FROM VIEW_EU_TJHTGLP_SPD WHERE CON_CATEGORY='1' ) a where 1=1 ");
+            List<Object> params = new ArrayList<>();
             if (!htnos.isEmpty()) {
-                appendDualInClause(strSql, params, "CON_NO", "MA_CON_NO", htnos);
+                appendDualInClause(strSql, params, htnos);
             }
             if (UtilString.isNotEmpty(strJbr)) {
-                List<Object> userParams = new ArrayList<Object>();
+                List<Object> userParams = new ArrayList<>();
                 userParams.add(strJbr);
                 List<RowMap> lsJbr = DBSql.getMaps("select DISTINCT USERID from ORGUSER where USERNAME=?", userParams.toArray());
-                LinkedHashSet<String> jbrIds = new LinkedHashSet<String>();
+                LinkedHashSet<String> jbrIds = new LinkedHashSet<>();
                 if (lsJbr != null) {
                     for (RowMap boJbr : lsJbr) {
                         String userId = boJbr.getString("USERID");
@@ -824,7 +704,7 @@ public class GlyHttpApiDeclare {
             }
             List<RowMap> lsHt = DBSql.getMaps(strSql.toString(), params.toArray());
             // 批量查询经办人姓名，避免逐行查询
-            LinkedHashSet<String> operatorIds = new LinkedHashSet<String>();
+            LinkedHashSet<String> operatorIds = new LinkedHashSet<>();
             if (lsHt != null) {
                 for (RowMap rmHt : lsHt) {
                     String operator = rmHt.getString("OPERATOR");
@@ -833,14 +713,14 @@ public class GlyHttpApiDeclare {
                     }
                 }
             }
-            Map<String, String> userNameMap = new HashMap<String, String>();
+            Map<String, String> userNameMap = new HashMap<>();
             if (!operatorIds.isEmpty()) {
-                List<String> idList = new ArrayList<String>(operatorIds);
+                List<String> idList = new ArrayList<>(operatorIds);
                 for (int start = 0; start < idList.size(); start += IN_CHUNK_SIZE) {
                     int end = Math.min(idList.size(), start + IN_CHUNK_SIZE);
                     List<String> chunk = idList.subList(start, end);
                     StringBuilder userSql = new StringBuilder("select USERID,USERNAME from ORGUSER where 1=1");
-                    List<Object> userParams = new ArrayList<Object>();
+                    List<Object> userParams = new ArrayList<>();
                     appendInClause(userSql, userParams, "USERID", chunk);
                     List<RowMap> users = DBSql.getMaps(userSql.toString(), userParams.toArray());
                     if (users != null) {
@@ -853,7 +733,7 @@ public class GlyHttpApiDeclare {
                     }
                 }
             }
-            JSONObject joTmpData = new JSONObject();
+            JSONObject joTmpData;
             JSONArray jaTmpData = new JSONArray();
             if (lsHt != null) {
                 for (RowMap rmHt : lsHt) {
@@ -893,14 +773,11 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 业务类型档案实时同步接口
-     *
-     * @param ywlxdaData
-     * @return
-     * @author 张志东
+     * @param ywlxdaData 入参
+     * @return 业务类型档案实时同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncYwlxda")
-    public String syncYwlxda(@Param(value = "ywlxdaData", required = true, desc = "业务类型档案") String ywlxdaData) {
+    public String syncYwlxda(@Param(value = "ywlxdaData", desc = "业务类型档案") String ywlxdaData) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsoywlxda = JSONObject.fromObject(ywlxdaData);
@@ -923,8 +800,7 @@ public class GlyHttpApiDeclare {
                 boywlx.set("DJJZBS", jsoywlxda.get("djjzbs"));
                 SDK.getBOAPI().createDataBO("BO_TJ_XJLLXM_DA", boywlx, null);
             } else if ("2".equals(strSyncstate)) {
-                String strCzSql = "select COUNT(ID) AS CZCNT from BO_TJ_XJLLXM_DA where XL_LV3_PK='"
-                        + jsoywlxda.get("lv3_cd") + "'";
+                String strCzSql = "select COUNT(ID) AS CZCNT from BO_TJ_XJLLXM_DA where XL_LV3_PK='" + jsoywlxda.get("lv3_cd") + "'";
                 int iCz = DBSql.getInt(strCzSql, "CZCNT");
                 if (iCz == 0) {
                     BO boywlx = new BO();
@@ -942,21 +818,14 @@ public class GlyHttpApiDeclare {
                     boywlx.set("DJJZBS", jsoywlxda.get("djjzbs"));
                     SDK.getBOAPI().createDataBO("BO_TJ_XJLLXM_DA", boywlx, null);
                 } else {
-                    String updSql = "update BO_TJ_XJLLXM_DA set XL_LV1_NM='" + jsoywlxda.get("lv1_nm") + "',XL_LV2_NM='"
-                            + jsoywlxda.get("lv2_nm") + "',XL_LV3_NM='" + jsoywlxda.get("lv3_nm") + "',XL_LV1_PK='"
-                            + jsoywlxda.get("lv1_cd") + "',XL_LV2_PK='" + jsoywlxda.get("lv2_cd") + "',XL_LV1_CD='"
-                            + jsoywlxda.get("lv1_pk") + "',XL_LV2_CD='" + jsoywlxda.get("lv2_pk") + "',CBXT='"
-                            + jsoywlxda.get("cbxt") + "',DJJZBS='" + jsoywlxda.get("djjzbs") + "' where XL_LV3_PK='"
-                            + jsoywlxda.get("lv3_cd") + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
+                    String updSql = "update BO_TJ_XJLLXM_DA set XL_LV1_NM='" + jsoywlxda.get("lv1_nm") + "',XL_LV2_NM='" + jsoywlxda.get("lv2_nm") + "',XL_LV3_NM='" + jsoywlxda.get("lv3_nm") + "',XL_LV1_PK='" + jsoywlxda.get("lv1_cd") + "',XL_LV2_PK='" + jsoywlxda.get("lv2_cd") + "',XL_LV1_CD='" + jsoywlxda.get("lv1_pk") + "',XL_LV2_CD='" + jsoywlxda.get("lv2_pk") + "',CBXT='" + jsoywlxda.get("cbxt") + "',DJJZBS='" + jsoywlxda.get("djjzbs") + "' where XL_LV3_PK='" + jsoywlxda.get("lv3_cd") + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
                     DBSql.update(updSql);
                 }
             } else if ("3".equals(strSyncstate)) {
-                String updSql = "update BO_TJ_XJLLXM_DA set CLOSED=1 where XL_LV3_PK='" + jsoywlxda.get("lv3_cd")
-                        + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
+                String updSql = "update BO_TJ_XJLLXM_DA set CLOSED=1 where XL_LV3_PK='" + jsoywlxda.get("lv3_cd") + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
                 DBSql.update(updSql);
             } else if ("4".equals(strSyncstate)) {
-                String delSql = "delete from BO_TJ_XJLLXM_DA where XL_LV3_PK='" + jsoywlxda.get("lv3_cd")
-                        + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
+                String delSql = "delete from BO_TJ_XJLLXM_DA where XL_LV3_PK='" + jsoywlxda.get("lv3_cd") + "' and XL_LV3_CD='" + jsoywlxda.get("lv3_pk") + "'";
                 DBSql.update(delSql);
             } else {
                 rtnJsonObj.put("code", "1");
@@ -972,15 +841,13 @@ public class GlyHttpApiDeclare {
         return rtnJsonObj.toString();
     }
 
+
     /**
-     * 项目档案实时同步接口
-     *
-     * @param syncCwxmda
-     * @return
-     * @author 张志东
+     * @param cwxmdaData 入参
+     * @return 项目档案实时同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncCwxmda")
-    public String syncCwxmda(@Param(value = "cwxmdaData", required = true, desc = "项目档案") String cwxmdaData) {
+    public String syncCwxmda(@Param(value = "cwxmdaData", desc = "项目档案") String cwxmdaData) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsocwxmda = JSONObject.fromObject(cwxmdaData);
@@ -1006,8 +873,7 @@ public class GlyHttpApiDeclare {
                 }
                 SDK.getBOAPI().createDataBO("BO_TJ_JTXM_DA", bocwxm, null);
             } else if ("2".equals(strSyncstate)) {
-                String strCzSql = "select COUNT(ID) AS CZCNT from BO_TJ_JTXM_DA where XM_LV3_PK='"
-                        + jsocwxmda.get("lv3_cd") + "'";
+                String strCzSql = "select COUNT(ID) AS CZCNT from BO_TJ_JTXM_DA where XM_LV3_PK='" + jsocwxmda.get("lv3_cd") + "'";
                 int iCz = DBSql.getInt(strCzSql, "CZCNT");
                 if (iCz == 0) {
                     BO bocwxm = new BO();
@@ -1028,21 +894,14 @@ public class GlyHttpApiDeclare {
                     }
                     SDK.getBOAPI().createDataBO("BO_TJ_JTXM_DA", bocwxm, null);
                 } else {
-                    String updSql = "update BO_TJ_JTXM_DA set XM_LV1_NM='" + jsocwxmda.get("lv1_nm") + "',XM_LV2_NM='"
-                            + jsocwxmda.get("lv2_nm") + "',XM_LV3_NM='" + jsocwxmda.get("lv3_nm") + "',XM_LV1_PK='"
-                            + jsocwxmda.get("lv1_cd") + "',XM_LV2_PK='" + jsocwxmda.get("lv2_cd") + "',XM_LV1_CD='"
-                            + jsocwxmda.get("lv1_pk") + "',XM_LV2_CD='" + jsocwxmda.get("lv2_pk")
-                            + "' where XM_LV3_PK='" + jsocwxmda.get("lv3_cd") + "' and XM_LV3_CD='"
-                            + jsocwxmda.get("lv3_pk") + "'";
+                    String updSql = "update BO_TJ_JTXM_DA set XM_LV1_NM='" + jsocwxmda.get("lv1_nm") + "',XM_LV2_NM='" + jsocwxmda.get("lv2_nm") + "',XM_LV3_NM='" + jsocwxmda.get("lv3_nm") + "',XM_LV1_PK='" + jsocwxmda.get("lv1_cd") + "',XM_LV2_PK='" + jsocwxmda.get("lv2_cd") + "',XM_LV1_CD='" + jsocwxmda.get("lv1_pk") + "',XM_LV2_CD='" + jsocwxmda.get("lv2_pk") + "' where XM_LV3_PK='" + jsocwxmda.get("lv3_cd") + "' and XM_LV3_CD='" + jsocwxmda.get("lv3_pk") + "'";
                     DBSql.update(updSql);
                 }
             } else if ("3".equals(strSyncstate)) {
-                String updSql = "update BO_TJ_JTXM_DA set CLOSED=1 where XM_LV3_PK='" + jsocwxmda.get("lv3_cd")
-                        + "' and XM_LV3_CD='" + jsocwxmda.get("lv3_pk") + "'";
+                String updSql = "update BO_TJ_JTXM_DA set CLOSED=1 where XM_LV3_PK='" + jsocwxmda.get("lv3_cd") + "' and XM_LV3_CD='" + jsocwxmda.get("lv3_pk") + "'";
                 DBSql.update(updSql);
             } else if ("4".equals(strSyncstate)) {
-                String delSql = "delete from BO_TJ_JTXM_DA where XM_LV3_PK='" + jsocwxmda.get("lv3_cd")
-                        + "' and XM_LV3_CD='" + jsocwxmda.get("lv3_pk") + "'";
+                String delSql = "delete from BO_TJ_JTXM_DA where XM_LV3_PK='" + jsocwxmda.get("lv3_cd") + "' and XM_LV3_CD='" + jsocwxmda.get("lv3_pk") + "'";
                 DBSql.update(delSql);
             } else {
                 rtnJsonObj.put("code", "1");
@@ -1062,14 +921,11 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 供应商档案实时同步接口
-     *
-     * @param syncGysda
-     * @return
-     * @author 张志东
+     * @param gysdaData 入参
+     * @return 供应商档案实时同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncGysda")
-    public String syncGysda(@Param(value = "gysdaData", required = true, desc = "供应商档案") String gysdaData) {
+    public String syncGysda(@Param(value = "gysdaData", desc = "供应商档案") String gysdaData) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsogysda = JSONObject.fromObject(gysdaData);
@@ -1083,39 +939,32 @@ public class GlyHttpApiDeclare {
                 if (null != jsogysda.get("gysacctno")) {
                     bogys.set("GYSACCTNO", jsogysda.get("gysacctno"));
                     bogys.set("KHHNM", jsogysda.get("khhnm"));
-                    String delSql = "delete from BO_TJ_GYS_DA where UNIFIED_CD='" + jsogysda.get("unified_cd")
-                            + "' and GYSACCTNO is null";
+                    String delSql = "delete from BO_TJ_GYS_DA where UNIFIED_CD='" + jsogysda.get("unified_cd") + "' and GYSACCTNO is null";
                     DBSql.update(delSql);
                 }
                 bogys.set("SUPPROP", jsogysda.get("supprop"));
                 bogys.set("CLOSED", 0);
                 SDK.getBOAPI().createDataBO("BO_TJ_GYS_DA", bogys, null);
             } else if ("2".equals(strSyncstate)) {
-                String updSql = "";
+                String updSql;
                 if (null != jsogysda.get("gysacctno")) {
-                    updSql = "update BO_TJ_GYS_DA set GYSNM='" + jsogysda.get("gysnm") + "',KHHNM='"
-                            + jsogysda.get("khhnm") + "',SUPPROP='" + jsogysda.get("supprop")
-                            + "',CLOSED=0 where UNIFIED_CD='" + jsogysda.get("unified_cd") + "' and GYSACCTNO='"
-                            + jsogysda.get("gysacctno") + "'";
+                    updSql = "update BO_TJ_GYS_DA set GYSNM='" + jsogysda.get("gysnm") + "',KHHNM='" + jsogysda.get("khhnm") + "',SUPPROP='" + jsogysda.get("supprop") + "',CLOSED=0 where UNIFIED_CD='" + jsogysda.get("unified_cd") + "' and GYSACCTNO='" + jsogysda.get("gysacctno") + "'";
                 } else {
-                    updSql = "update BO_TJ_GYS_DA set GYSNM='" + jsogysda.get("gysnm") + "',CLOSED=0 where UNIFIED_CD='"
-                            + jsogysda.get("unified_cd") + "'";
+                    updSql = "update BO_TJ_GYS_DA set GYSNM='" + jsogysda.get("gysnm") + "',CLOSED=0 where UNIFIED_CD='" + jsogysda.get("unified_cd") + "'";
                 }
                 DBSql.update(updSql);
             } else if ("3".equals(strSyncstate)) {
-                String updSql = "";
+                String updSql;
                 if (null != jsogysda.get("gysacctno")) {
-                    updSql = "update BO_TJ_GYS_DA set CLOSED=1 where UNIFIED_CD='" + jsogysda.get("unified_cd")
-                            + "' and GYSACCTNO='" + jsogysda.get("gysacctno") + "'";
+                    updSql = "update BO_TJ_GYS_DA set CLOSED=1 where UNIFIED_CD='" + jsogysda.get("unified_cd") + "' and GYSACCTNO='" + jsogysda.get("gysacctno") + "'";
                 } else {
                     updSql = "update BO_TJ_GYS_DA set CLOSED=1 where UNIFIED_CD='" + jsogysda.get("unified_cd") + "'";
                 }
                 DBSql.update(updSql);
             } else if ("4".equals(strSyncstate)) {
-                String delSql = "";
+                String delSql;
                 if (null != jsogysda.get("gysacctno")) {
-                    delSql = "delete from BO_TJ_GYS_DA where UNIFIED_CD='" + jsogysda.get("unified_cd")
-                            + "' and GYSACCTNO='" + jsogysda.get("gysacctno") + "'";
+                    delSql = "delete from BO_TJ_GYS_DA where UNIFIED_CD='" + jsogysda.get("unified_cd") + "' and GYSACCTNO='" + jsogysda.get("gysacctno") + "'";
                 } else {
                     delSql = "delete from BO_TJ_GYS_DA where UNIFIED_CD='" + jsogysda.get("unified_cd") + "'";
                 }
@@ -1135,14 +984,11 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 客户档案实时同步接口
-     *
-     * @param syncKhda
-     * @return
-     * @author 张志东
+     * @param khdaData 入参
+     * @return 客户档案实时同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncKhda")
-    public String syncKhda(@Param(value = "khdaData", required = true, desc = "客户档案") String khdaData) {
+    public String syncKhda(@Param(value = "khdaData", desc = "客户档案") String khdaData) {
         JSONObject rtnJsonObj = new JSONObject();
         try {
             JSONObject jsokhda = JSONObject.fromObject(khdaData);
@@ -1156,38 +1002,32 @@ public class GlyHttpApiDeclare {
                 if (null != jsokhda.get("custacctno")) {
                     bogys.set("CUSTACCTNO", jsokhda.get("custacctno"));
                     bogys.set("KHHNM", jsokhda.get("khhnm"));
-                    String delSql = "delete from BO_TJ_CUST_DA where UNIFIED_CD='" + jsokhda.get("unified_cd")
-                            + "' and CUSTACCTNO is null";
+                    String delSql = "delete from BO_TJ_CUST_DA where UNIFIED_CD='" + jsokhda.get("unified_cd") + "' and CUSTACCTNO is null";
                     DBSql.update(delSql);
                 }
                 bogys.set("CUSTPROP", jsokhda.get("custprop"));
                 bogys.set("CLOSED", 0);
                 SDK.getBOAPI().createDataBO("BO_TJ_CUST_DA", bogys, null);
             } else if ("2".equals(strSyncstate)) {
-                String updSql = "";
+                String updSql;
                 if (null != jsokhda.get("custacctno")) {
-                    updSql = "update BO_TJ_CUST_DA set CUSTNM='" + jsokhda.get("custnm") + "',CLOSED=0,KHHNM='"
-                            + jsokhda.get("khhnm") + "',CUSTPROP='" + jsokhda.get("custprop") + "' where UNIFIED_CD='"
-                            + jsokhda.get("unified_cd") + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
+                    updSql = "update BO_TJ_CUST_DA set CUSTNM='" + jsokhda.get("custnm") + "',CLOSED=0,KHHNM='" + jsokhda.get("khhnm") + "',CUSTPROP='" + jsokhda.get("custprop") + "' where UNIFIED_CD='" + jsokhda.get("unified_cd") + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
                 } else {
-                    updSql = "update BO_TJ_CUST_DA set CUSTNM='" + jsokhda.get("custnm")
-                            + "',CLOSED=0 where UNIFIED_CD='" + jsokhda.get("unified_cd") + "'";
+                    updSql = "update BO_TJ_CUST_DA set CUSTNM='" + jsokhda.get("custnm") + "',CLOSED=0 where UNIFIED_CD='" + jsokhda.get("unified_cd") + "'";
                 }
                 DBSql.update(updSql);
             } else if ("3".equals(strSyncstate)) {
-                String updSql = "";
+                String updSql;
                 if (null != jsokhda.get("custacctno")) {
-                    updSql = "update BO_TJ_CUST_DA set CLOSED=1 where UNIFIED_CD='" + jsokhda.get("unified_cd")
-                            + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
+                    updSql = "update BO_TJ_CUST_DA set CLOSED=1 where UNIFIED_CD='" + jsokhda.get("unified_cd") + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
                 } else {
                     updSql = "update BO_TJ_CUST_DA set CLOSED=1 where UNIFIED_CD='" + jsokhda.get("unified_cd") + "'";
                 }
                 DBSql.update(updSql);
             } else if ("4".equals(strSyncstate)) {
-                String delSql = "";
+                String delSql;
                 if (null != jsokhda.get("custacctno")) {
-                    delSql = "delete from BO_TJ_CUST_DA where UNIFIED_CD='" + jsokhda.get("unified_cd")
-                            + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
+                    delSql = "delete from BO_TJ_CUST_DA where UNIFIED_CD='" + jsokhda.get("unified_cd") + "' and CUSTACCTNO='" + jsokhda.get("custacctno") + "'";
                 } else {
                     delSql = "delete from BO_TJ_CUST_DA where UNIFIED_CD='" + jsokhda.get("unified_cd") + "'";
                 }
@@ -1207,33 +1047,21 @@ public class GlyHttpApiDeclare {
     }
 
     /**
-     * 研发项目收款单同步接口
-     *
-     * @param yfxmskdData
-     * @return
-     * @author 张志东
+     * @param yfxmskdData 入参
+     * @return 研发项目收款单同步接口
      */
     @Mapping(value = "GlyApiForHttp.syncYfxmskdData")
-    public String syncYfxmskdData
-    (@Param(value = "yfxmskdData", required = true, desc = "研发项目收款单数据") String yfxmskdData) {
+    public String syncYfxmskdData(@Param(value = "yfxmskdData", desc = "研发项目收款单数据") String yfxmskdData) {
         JSONObject rtnJsonObj = new JSONObject();
         JSONObject rtnJsonSubObj = new JSONObject();
-        System.out.println("结算单同步接口1111：syncYfxmskdData入参"+yfxmskdData);
         try {
             JSONObject jsoyfkfd = JSONObject.fromObject(yfxmskdData);
-            System.out.println("结算单同步接口222：jsoyfkfd"+jsoyfkfd);
             if (UtilString.isEmpty(jsoyfkfd.get("fkdw"))) {
                 rtnJsonObj.put("code", "0");
                 rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的付款单位为空！");
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-//            if (UtilString.isEmpty(jsoyfkfd.get("fkdwyhzh"))) {
-//                rtnJsonObj.put("code", "0");
-//                rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的银行账号为空！");
-//                rtnJsonObj.put("data", rtnJsonSubObj);
-//                return rtnJsonObj.toString();
-//            }
             if (UtilString.isEmpty(jsoyfkfd.get("jsdh"))) {
                 rtnJsonObj.put("code", "0");
                 rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的结算单号为空！");
@@ -1258,12 +1086,6 @@ public class GlyHttpApiDeclare {
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-//            if (UtilString.isEmpty(jsoyfkfd.get("xmmc"))) {
-//                rtnJsonObj.put("code", "0");
-//                rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的项目名称为空！");
-//                rtnJsonObj.put("data", rtnJsonSubObj);
-//                return rtnJsonObj.toString();
-//            }
             if (UtilString.isEmpty(jsoyfkfd.get("subprojectIdName"))) {
                 rtnJsonObj.put("code", "0");
                 rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的子项目名称为空！");
@@ -1283,24 +1105,31 @@ public class GlyHttpApiDeclare {
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-            System.out.println("结算单同步接口33333");
-            String strJsdh = jsoyfkfd.getString("jsdh"); // 结算单号
-            String strFkdw = jsoyfkfd.getString("fkdw"); // 付款单位
-            String strSkdw = jsoyfkfd.getString("skdw"); // 收款单位
+            // 结算单号
+            String strJsdh = jsoyfkfd.getString("jsdh");
+            // 付款单位
+            String strFkdw = jsoyfkfd.getString("fkdw");
+            // 收款单位
+            String strSkdw = jsoyfkfd.getString("skdw");
 //            String strFkdwyhzh = jsoyfkfd.getString("fkdwyhzh"); // 银行账号
-            String strSkywzl = jsoyfkfd.getString("skywzl"); // 收款业务种类
-            String strSkje = jsoyfkfd.getString("skje"); // 金额
+            // 收款业务种类
+            String strSkywzl = jsoyfkfd.getString("skywzl");
+            // 金额
+            String strSkje = jsoyfkfd.getString("skje");
             if ("收款".equals(strSkywzl)) {
-                strSkje=strSkje;
-            }else{
-                strSkje=(new BigDecimal(strSkje).multiply(new BigDecimal(-1))).toString();
+                strSkje = strSkje;
+            } else {
+                strSkje = (new BigDecimal(strSkje).multiply(new BigDecimal(-1))).toString();
 
             }
-            String strYwlx = jsoyfkfd.getString("ywlx"); // 业务类型
-//            String strXmmc = jsoyfkfd.getString("xmmc"); // 项目名称
-            String subprojectIdName = jsoyfkfd.getString("subprojectIdName"); // 子项目名称
-            String subprojectId = jsoyfkfd.getString("subprojectId"); // 子项目编号
-            System.out.println("结算单同步接口44444");
+            // 业务类型
+            String strYwlx = jsoyfkfd.getString("ywlx");
+            // 项目名称
+//            String strXmmc = jsoyfkfd.getString("xmmc");
+            // 子项目名称
+            String subprojectIdName = jsoyfkfd.getString("subprojectIdName");
+            // 子项目编号
+            String subprojectId = jsoyfkfd.getString("subprojectId");
 
             String strFkdwCkSql = "select UNIFIED_CD from BO_TJ_CUST_DA where CUSTNM='" + strFkdw + "' and ROWNUM=1";
             String strFkdwPk = DBSql.getString(strFkdwCkSql);
@@ -1310,7 +1139,6 @@ public class GlyHttpApiDeclare {
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-            System.out.println("结算单同步接口55555");
             String strSkdwCkSql = "select DEPARTMENTNAME from BO_TJ_TJFRDW_DA where UNIFIED_CD='" + strSkdw + "' and ROWNUM=1";
             String strSkdwNm = DBSql.getString(strSkdwCkSql);
             if (UtilString.isEmpty(strSkdwNm)) {
@@ -1327,17 +1155,8 @@ public class GlyHttpApiDeclare {
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-            System.out.println("结算单同步接口66666");
-//            String strXmmcCkSql = "select PRJ_CODE from BO_TJ_XMZD where PRJ_NM_LVL1='开发项目' AND PRJ_NM_LVL3='" + strXmmc + "'";
-//            String strXmmcPk = DBSql.getString(strXmmcCkSql);
-//            if (UtilString.isEmpty(strXmmcPk)) {
-//                rtnJsonObj.put("code", "0");
-//                rtnJsonSubObj.put("errmsg", "研发项目收款单同步接口的项目名称在档案中不存在！");
-//                rtnJsonObj.put("data", rtnJsonSubObj);
-//                return rtnJsonObj.toString();
-//            }
 
-            String strXmmcCkSql = "select subprojectId from BO_EU_SUBPROJECT where SUBPROJECTID='"+subprojectId+"'";
+            String strXmmcCkSql = "select subprojectId from BO_EU_SUBPROJECT where SUBPROJECTID='" + subprojectId + "'";
             String strXmmcPk = DBSql.getString(strXmmcCkSql);
             if (UtilString.isEmpty(strXmmcPk)) {
                 rtnJsonObj.put("code", "0");
@@ -1345,8 +1164,7 @@ public class GlyHttpApiDeclare {
                 rtnJsonObj.put("data", rtnJsonSubObj);
                 return rtnJsonObj.toString();
             }
-            System.out.println("结算单同步接口777777777：strXmmcPk"+strXmmcPk);
-            /**收款单制单流程**/
+            // 收款单制单流程
             // 收款业务主表(BO_TJ_YC_SKYS_M)
             BO boM = new BO();
             boM.set("JBR", "pengguofang");
@@ -1371,23 +1189,22 @@ public class GlyHttpApiDeclare {
             boS.set("XJLMXXM", strYwlx);
 //            boS.set("XMMC", strXmmc);
 //            boS.set("XMMC_PK", strXmmcPk);
-            boS.set("XMMC", subprojectIdName);//子项目名称
-            boS.set("XMMC_PK", subprojectId);//子项目编号
+            //子项目名称
+            boS.set("XMMC", subprojectIdName);
+            //子项目编号
+            boS.set("XMMC_PK", subprojectId);
             boS.set("SKJE", strSkje);
             boS.set("XJLMXXM_PK", strYwlxPk);
 
-            System.out.println("结算单同步接口888888");
             String title = strJsdh + "的研发项目收款单制单";
             UserContext uc = UserContext.fromUID("admin");
-            ProcessInstance processInstance = SDK.getProcessAPI()
-                    .createProcessInstance("obj_6344af1946854725b80cc5582f583550", uc.getUID(), title);
+            ProcessInstance processInstance = SDK.getProcessAPI().createProcessInstance("obj_6344af1946854725b80cc5582f583550", uc.getUID(), title);
             TaskInstance taskInst = SDK.getProcessAPI().start(processInstance).fetchActiveTasks().get(0);
             SDK.getProcessAPI().setTrash(processInstance.getId(), false);
             SDK.getTaskAPI().setTrash(taskInst.getId(), false);
             SDK.getBOAPI().create("BO_TJ_YC_SKYS_M", boM, processInstance, uc);
             SDK.getBOAPI().create("BO_TJ_YC_SK_S", boS, processInstance, uc);
             SDK.getTaskAPI().completeTask(taskInst.getId(), "pengguofang");
-            System.out.println("结算单同步接口9999");
             rtnJsonObj.put("code", "1");
             String strYfxmSql = "SELECT DJBH FROM BO_TJ_YC_SKYS_M WHERE BINDID='" + processInstance.getId() + "'";
             String strDjbh = DBSql.getString(strYfxmSql);
@@ -1399,16 +1216,7 @@ public class GlyHttpApiDeclare {
             rtnJsonSubObj.put("errmsg", "研发项目收款单数据同步失败");
             rtnJsonObj.put("data", rtnJsonSubObj);
         }
-//        List<BO> logBOs = new ArrayList<BO>();
-//        BO logBO=new BO();
-//        logBO.set("BILLTYPE","结算单");
-//        logBO.set("RECEIV",yfxmskdData);
-//        logBO.set("BILLPK","");
-//        logBO.set("ts",new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format( Calendar.getInstance().getTime()));
-//        logBOs.add(logBO);
-//        SDK.getBOAPI().createDataBO("BO_TJ_SYNCLOG",logBOs,null);
         return rtnJsonObj.toString();
     }
-
 
 }

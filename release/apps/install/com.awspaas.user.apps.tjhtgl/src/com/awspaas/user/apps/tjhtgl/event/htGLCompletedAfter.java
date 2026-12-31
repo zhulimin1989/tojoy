@@ -32,7 +32,7 @@ public class htGLCompletedAfter extends ExecuteListener {
         String MA_CON_NO = boFkbx.getString("CONTRACT_NUMBER");
         String dictSql = "SELECT * FROM BO_EU_HBHTLCZB where bindId='" + bindId + "'";
         List<RowMap> dictRowMaps = DBSql.getMaps(dictSql, new Object[0]);
-        if (dictRowMaps != null && dictRowMaps.size() > 0) {
+        if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
             for(RowMap enterpriseBo : dictRowMaps) {
                 String SPDH = enterpriseBo.getString("SPDH");
                 String CON_ID = enterpriseBo.getString("CON_ID");

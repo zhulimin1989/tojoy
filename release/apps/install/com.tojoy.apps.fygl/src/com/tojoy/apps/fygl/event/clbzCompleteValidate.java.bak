@@ -45,10 +45,10 @@ public class clbzCompleteValidate extends InterruptListener implements Interrupt
 		          	String strMgSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
 		          	List<RowMap> lsMgzf = DBSql.getMaps(strMgSql, new Object[]{});
 		          	String strMgzfMsg = "";
-		          	for (RowMap rmMgzf : lsMgzf) {
-		          		String strMgzf = rmMgzf.getString("MINGANWZ");
-		          		if (strSy.indexOf(strMgzf) != -1) {
-		          			strMgzfMsg = strMgzfMsg + strMgzf;
+		          	for (RowMap rmMg : lsMgzf) {
+		          		String strMg = rmMg.getString("MINGANWZ");
+		          		if (strSy.indexOf(strMg) != -1) {
+		          			strMgzfMsg = strMgzfMsg + strMg;
 		          			strMgzfMsg = strMgzfMsg + "、";
 		          		}
 		          	}

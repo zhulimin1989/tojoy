@@ -10,6 +10,7 @@ import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.awspaas.user.apps.tjhtgl.util.tjhtglUtil;
 import com.actionsoft.sdk.local.SDK;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -61,34 +62,37 @@ public class jbrNodeFormCompleteValidate extends InterruptListener implements In
             // 资金计划无合同
             String SFFHTJH = boHtzb.getString("SFFHTJH");
             String type = "";
-            if (CON_TYPE_NM.indexOf(",") != -1) {
+            if (CON_TYPE_NM.contains(",")) {
                 throw new BPMNError("业务类型只能选择一个，请确认业务类型！");
             } else {
-                if (CON_TYPE_NM.indexOf("付款业务") != -1) {
-                    if (JBRBMNM.indexOf("企服总部") != -1) {
+                if (CON_TYPE_NM.contains("付款业务")) {
+                    if (JBRBMNM.contains("企服总部")) {
                         throw new BPMNError("财务中台-企服合同-付款业务已经停止使用，请转到BIP填报、审批！");
                     }
                     type = "付款方";
-                } else if (CON_TYPE_NM.indexOf("收款合同") != -1) {
+                } else if (CON_TYPE_NM.contains("收款合同")) {
                     type = "收款方";
                 } else {
                     type = "非资金";
                 }
 
-                if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && CON_TYPE_NM.indexOf("保密") == -1) {
+                if (!UtilString.isEmpty(boHtzb.get("CON_NM")) && !CON_TYPE_NM.contains("保密")) {
                     BigDecimal bdZfphjamt = tjhtglUtil.toBigDecimal(boHtzb.get("ZFPHJ_AMT"));
                     // 当单据分类不等于收入合同资金计划时校验合同金额与支付金额
-                    if (bdZfphjamt.compareTo(bdHtamt) > 0 && CON_TYPE_NM.indexOf("收款业务") == -1 && CON_TYPE_NM.indexOf("开发项目类") == -1 && !"1".equals(SFFHTJH) && !"2".equals(APPLY_TYPE)) {
+                    if (bdZfphjamt.compareTo(bdHtamt) > 0
+                            && !CON_TYPE_NM.contains("收款业务")
+                            && !CON_TYPE_NM.contains("开发项目类")
+                            && !"1".equals(SFFHTJH) && !"2".equals(APPLY_TYPE)) {
                         throw new BPMNError("资金计划的支付总额不能超过合同金额，请确认并订正资金计划！");
                     }
                 }
 
                 // 获取合同信息子表
-                BO enterpriseBo1 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(bindId).detail();
+                BO enterpriseBo1 = SDK.getBOAPI().query("BO_EU_TJHTGLS_QSF").bindId(bindId).detail();
                 String NumenterpriseBo1 = DBSql.getString("select  count(*)  from BO_EU_TJHTGLS_QSF where bindid='" + bindId + "'");
                 // 获取资金计划
-                BO enterpriseBo2 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(bindId).detail();
-                BO enterpriseBo3 = (BO)SDK.getBOAPI().query("BO_EU_TJHTGLS_SKP").bindId(bindId).detail();
+                BO enterpriseBo2 = SDK.getBOAPI().query("BO_EU_TJHTGLS_ZFP").bindId(bindId).detail();
+                BO enterpriseBo3 = SDK.getBOAPI().query("BO_EU_TJHTGLS_SKP").bindId(bindId).detail();
                 // 合同名称
                 String CON_NM = boHtzb.getString("CON_NM");
                 if (CON_NM == null) {
@@ -99,13 +103,11 @@ public class jbrNodeFormCompleteValidate extends InterruptListener implements In
                 if (ORIG_FILE == null) {
                     ORIG_FILE = "";
                 }
-                if (ORIG_FILE.indexOf("&") == -1 && ORIG_FILE.indexOf("?") == -1) {
-                    System.out.println("CON_NM:" + CON_NM + CON_NM.isEmpty() + "  ORIG_FILE:" + ORIG_FILE + ORIG_FILE.isEmpty() + " enterpriseBo1:" + enterpriseBo1 + " enterpriseBo2:" + enterpriseBo2 + " enterpriseBo3:" + enterpriseBo3);
+                if (!ORIG_FILE.contains("&") && !ORIG_FILE.contains("?")) {
                     if (!"2".equals(APPLY_TYPE)) {
                         if ((enterpriseBo1 == null || CON_NM.isEmpty() || ORIG_FILE.isEmpty() || enterpriseBo2 == null) && (enterpriseBo2 != null || bdHtamt.compareTo(BigDecimal.ZERO) != 0 || !"0".equals(boHtzb.getString("IS_KAIKOU")) || !"0".equals(boHtzb.getString("SFFHTJH"))) && enterpriseBo2 == null && enterpriseBo3 == null && CON_TYPE_NM.indexOf("开发项目类") == -1 && CON_TYPE_NM.indexOf("保密") == -1) {
                             throw new BPMNError("资金计划未填写！");
                         }
-
                         if ((enterpriseBo1 == null || CON_NM.isEmpty() || ORIG_FILE.isEmpty()) && "0".equals(SFFHTJH)) {
                             throw new BPMNError("合同信息未填写！");
                         }
@@ -140,7 +142,6 @@ public class jbrNodeFormCompleteValidate extends InterruptListener implements In
                         }
                     }
 
-                    System.out.println("com.awspaas.user.apps.tjhtgl.event.jbrNodeFormCompleteValidate_enterpriseBo3:" + enterpriseBo3 + " CON_NM:" + CON_NM + " ORIG_FILE:" + ORIG_FILE + " NumenterpriseBo1:" + NumenterpriseBo1);
                     if (enterpriseBo3 != null || !CON_NM.isEmpty() || !ORIG_FILE.isEmpty()) {
                         if ((NumenterpriseBo1.equals("1") || NumenterpriseBo1.equals("0")) && "0".equals(SFFHTJH)) {
                             throw new BPMNError("缺少履约方！");
@@ -153,72 +154,65 @@ public class jbrNodeFormCompleteValidate extends InterruptListener implements In
                     }
 
                     if (!UtilString.isEmpty(CON_NM)) {
-                        String strSy = CON_NM;
                         String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
                         List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[0]);
-                        String strMgzfMsg = "";
-
-                        for(RowMap rmMgzf : lsMgzf) {
-                            String strMgzf = rmMgzf.getString("MINGANWZ");
-                            if (strSy.indexOf(strMgzf) != -1) {
-                                strMgzfMsg = strMgzfMsg + strMgzf;
-                                strMgzfMsg = strMgzfMsg + "、";
+                        StringBuilder strMgzfMsg = new StringBuilder();
+                        for (RowMap rmMg : lsMgzf) {
+                            String strMgzf = rmMg.getString("MINGANWZ");
+                            if (CON_NM.contains(strMgzf)) {
+                                strMgzfMsg.append(strMgzf);
+                                strMgzfMsg.append("、");
                             }
                         }
 
                         if (strMgzfMsg.length() > 0) {
-                            strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                            strMgzfMsg = "合同名称字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                            throw new BPMNError(strMgzfMsg);
+                            strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                            strMgzfMsg = new StringBuilder("合同名称字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                            throw new BPMNError(strMgzfMsg.toString());
                         }
                     }
 
                     String KEY_CLAUSES = boHtzb.getString("KEY_CLAUSES");
                     if (!UtilString.isEmpty(KEY_CLAUSES)) {
-                        String strSy = KEY_CLAUSES;
                         String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
                         List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[0]);
-                        String strMgzfMsg = "";
-
-                        for(RowMap rmMgzf : lsMgzf) {
-                            String strMgzf = rmMgzf.getString("MINGANWZ");
-                            if (strSy.indexOf(strMgzf) != -1) {
-                                strMgzfMsg = strMgzfMsg + strMgzf;
-                                strMgzfMsg = strMgzfMsg + "、";
+                        StringBuilder strMgzfMsg = new StringBuilder();
+                        for (RowMap rmMg : lsMgzf) {
+                            String strMgzf = rmMg.getString("MINGANWZ");
+                            if (KEY_CLAUSES.contains(strMgzf)) {
+                                strMgzfMsg.append(strMgzf);
+                                strMgzfMsg.append("、");
                             }
                         }
 
                         if (strMgzfMsg.length() > 0) {
-                            strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                            strMgzfMsg = "关键条款字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                            throw new BPMNError(strMgzfMsg);
+                            strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                            strMgzfMsg = new StringBuilder("关键条款字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                            throw new BPMNError(strMgzfMsg.toString());
                         }
                     }
 
                     String dictSql = "select PAYEE_PK from BO_EU_TJHTGLS_ZFP where bindid='" + bindId + "'";
                     List<RowMap> dictRowMaps = DBSql.getMaps(dictSql, new Object[0]);
-                    if (dictRowMaps != null && dictRowMaps.size() > 0) {
-                        for(RowMap boData : dictRowMaps) {
+                    if (dictRowMaps != null && !dictRowMaps.isEmpty()) {
+                        for (RowMap boData : dictRowMaps) {
                             //付款条件
                             String FK_WHERE = boData.getString("FK_WHERE");
                             if (!UtilString.isEmpty(FK_WHERE)) {
-                                String strSy = FK_WHERE;
                                 String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
                                 List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[0]);
-                                String strMgzfMsg = "";
-
-                                for(RowMap rmMgzf : lsMgzf) {
-                                    String strMgzf = rmMgzf.getString("MINGANWZ");
-                                    if (strSy.indexOf(strMgzf) != -1) {
-                                        strMgzfMsg = strMgzfMsg + strMgzf;
-                                        strMgzfMsg = strMgzfMsg + "、";
+                                StringBuilder strMgzfMsg = new StringBuilder();
+                                for (RowMap rmMg : lsMgzf) {
+                                    String strMgzf = rmMg.getString("MINGANWZ");
+                                    if (FK_WHERE.contains(strMgzf)) {
+                                        strMgzfMsg.append(strMgzf);
+                                        strMgzfMsg.append("、");
                                     }
                                 }
-
                                 if (strMgzfMsg.length() > 0) {
-                                    strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                                    strMgzfMsg = "付款条件字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                                    throw new BPMNError(strMgzfMsg);
+                                    strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                                    strMgzfMsg = new StringBuilder("付款条件字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                                    throw new BPMNError(strMgzfMsg.toString());
                                 }
                             }
                         }
