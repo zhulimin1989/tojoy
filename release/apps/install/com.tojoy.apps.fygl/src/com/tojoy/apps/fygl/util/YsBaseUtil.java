@@ -1843,17 +1843,17 @@ public class YsBaseUtil {
                     jhid = "";
                 }
                 String ssyf = rowMap1.getString("SSYF");
-                if (ssyf == null || ssyf.trim().length() == 0) {
+                if (ssyf == null || ssyf.trim().isEmpty()) {
                     ssyf = getSSYF();
                 } else {
                     ssyf = ssyf.trim();
                 }
                 String bindId = rowMap1.getString("BINDID");
-                if (bindId == null || bindId.trim().length() == 0) {
+                if (bindId == null || bindId.trim().isEmpty()) {
                     bindId = DBSql.getString("select bindid from BO_EU_YS_JTTB_M where SSJT=? and SSYF=? and ISEND='1'",
                             new Object[] { jhid, ssyf });
                 }
-                if (bindId == null || bindId.trim().length() == 0) {
+                if (bindId == null || bindId.trim().isEmpty()) {
                     continue;
                 }
                 DBSql.update(updateMonths, new Object[] { jhid, ssyf, bindId });
@@ -1906,14 +1906,10 @@ public class YsBaseUtil {
                         //明细金额
                         String DETAILED_AMOUNT = rowMap1.getString("DETAILED_AMOUNT");
                         String SK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYEE_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
-                        // String  FK_UNIFIED_CD=SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYMENT_UNIT_PK+"'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
-
                         //指标名称
                         String zbmc = rowMap1.getString("BUSINESS_TYPE");
-
                         if (zbmc.equals("商品销售收入") || zbmc.equals("提供服务收入") || zbmc.equals("提供租赁服务收入") || zbmc.equals("出行服务预存收") || zbmc.equals("代订机票收入") || zbmc.equals("代订火车票收入") || zbmc.equals("代订住宿收入") || zbmc.equals("代订用车收入") || zbmc.equals("代订服务收入")) {
                             zbmc = "经营性净到款V5";
-
                         }
                         if (zbmc.equals("资本金") || zbmc.equals("资本溢价")) {
                             zbmc = "战略项目净到款V5";
@@ -1942,16 +1938,22 @@ public class YsBaseUtil {
                             String sk_ywx = "";
 
                             //天九总部
-                            if (SK_UNIFIED_CD.equals("d07454c6-2f05-4e53-ba3b-9f7f88e25d2e")) {
-                                sk_ywx = "财务管理中心";
-                            } else if (SK_UNIFIED_CD.equals("716ce3c2-a37c-432d-8de6-872220aed5da")) {
-                                sk_ywx = "康老板集团事务";
-                            } else if (SK_UNIFIED_CD.equals("3c53bcc2-4821-44bb-8573-8e637dbad404")) {
-                                sk_ywx = "康旅集团事务";
-                            } else if (SK_UNIFIED_CD.equals("e8a64bb4-4922-4016-92cc-87aa51f4e554")) {
-                                sk_ywx = "锦上集团事务";
-                            } else if (SK_UNIFIED_CD.equals("0f4276d2-c490-4fd0-9146-f3b0311fc98e")) {
-                                sk_ywx = "数科集团事务";
+                            switch (SK_UNIFIED_CD) {
+                                case "d07454c6-2f05-4e53-ba3b-9f7f88e25d2e":
+                                    sk_ywx = "财务管理中心";
+                                    break;
+                                case "716ce3c2-a37c-432d-8de6-872220aed5da":
+                                    sk_ywx = "康老板集团事务";
+                                    break;
+                                case "3c53bcc2-4821-44bb-8573-8e637dbad404":
+                                    sk_ywx = "康旅集团事务";
+                                    break;
+                                case "e8a64bb4-4922-4016-92cc-87aa51f4e554":
+                                    sk_ywx = "锦上集团事务";
+                                    break;
+                                case "0f4276d2-c490-4fd0-9146-f3b0311fc98e":
+                                    sk_ywx = "数科集团事务";
+                                    break;
                             }
                             String skbid = DBSql.getString("select bindid from  (select  bindid from  BO_EU_YS_YWXTB_M where TBZX='" + sk_ywx + "'   ORDER BY UPDATEDATE DESC) WHERE  ROWNUM = 1");
 
@@ -1972,18 +1974,10 @@ public class YsBaseUtil {
                                 updateSqlFK = "update  BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + "  where bindid='" + fkbid + "' and ZBMC='" + FKZBMC + "'";
                             }
                             DBSql.update(updateSqlFK);
-//									 String jtbid=DBSql.getString("select bindid from  BO_EU_JTTB_M where SSJT='"+SK_UNIFIED_CD+"' and SSYF='"+SSYF+"'  ");
-//									 DBSql.update("update  BO_EU_JTTB_Z  set  "+YF+"='"+YF+"+"+DETAILED_AMOUNT+"'   where bindid='"+jtbid+"' and ZBMC='"+FKZBMC+"'");
-                            System.out.println("com.tojoy.apps.fundingplan.util.YsBaseUtil.YSDGywx_updateSqlFK:" + updateSqlFK);
-
-
                         } else {
-
-
                             String zb = DBSql.getString("select count(*) from  BO_EU_TBMBMX  where  ZBMC='" + zbmc + "' and BM like '2.%'");
                             String updateSql = "";
                             if (!zb.equals("0")) {
-
                                 updateSql = "update   BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "' and  BM like '" + bm + "'";
                             } else {
                                 updateSql = "update   BO_EU_YS_YWXTB_Z  set  " + YF + "=" + YF + zf + DETAILED_AMOUNT + " where ZBMC='" + zbmc + "' and bindid='" + bindid + "'";
@@ -2013,7 +2007,6 @@ public class YsBaseUtil {
         List<RowMap> dataList = null;
         //对公业务线回写补偿
         String dDg = "select  * from  BO_TJ_YC_FKBX_M  where  YWX is not null and bindid in (SELECT ID from  WFC_PROCESS where  CONTROLSTATE='end') and TO_CHAR(ZFRQ, 'YYYY-MM') = '" + SSYF + "'";
-        // String dDg="select  * from  BO_EU_APMGT_DGM  where  DOCUMENT_NUMBER='ZF202502060062' or DOCUMENT_NUMBER='ZF202502210157'";
         dataList = DBSql.getMaps(dDg);
         //准备回写执行数
         if (dataList != null && !dataList.isEmpty()) {
@@ -2049,7 +2042,6 @@ public class YsBaseUtil {
                         //明细金额
                         String DETAILED_AMOUNT = rowMap1.getString("FKMXJE");
                         String SK_UNIFIED_CD = SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select   JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='" + PAYEE_PK + "'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
-                        // String  FK_UNIFIED_CD=SDK.getRuleAPI().executeAtScript("@sqlValue(select id from ORGDEPARTMENT where  DEPARTMENTNAME=(select JTNM  from  BO_TJ_TJFRDW_DA  where UNIFIED_CD='"+PAYMENT_UNIT_PK+"'  and JTNM is not null  and  CLOSED='0' GROUP BY JTNM) )");
                         //指标名称
                         String zbmc = rowMap1.getString("XJLMXXM");
                         if (zbmc.equals("商品销售收入") || zbmc.equals("提供服务收入") || zbmc.equals("提供租赁服务收入") || zbmc.equals("出行服务预存收") || zbmc.equals("代订机票收入") || zbmc.equals("代订火车票收入") || zbmc.equals("代订住宿收入") || zbmc.equals("代订用车收入") || zbmc.equals("代订服务收入")) {

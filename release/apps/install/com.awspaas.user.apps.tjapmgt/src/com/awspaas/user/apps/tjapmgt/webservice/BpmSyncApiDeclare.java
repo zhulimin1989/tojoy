@@ -170,6 +170,7 @@ public class BpmSyncApiDeclare {
     }
 
     // ====================== 核算部门接口（极简）======================
+    // 1.按照最新的需求(2026-12-31)调整核算部门为BPM系统中组织部门树中的4A系统的ID
     @Mapping(value = "BpmSyncApi.queryHSBM")
     public String queryHSBM(
             @Param(value = "startTime", required = true) String startTime,
@@ -375,13 +376,11 @@ public class BpmSyncApiDeclare {
                 strPathName = SDK.getRuleAPI()
                         .executeAtScript("@departmentPathName(org," + strDeptId + ")");
             }
-
             boDGM.set("OPERATOR_DEPARTMENT", strPathName);
-
             String jsfs = checkRequired(fkbxm, "jsfs", "结算方式");
             boDGM.set("SETTLEMENT_METHOD", jsfs);
-
-            boDGM.set("REMARKS", fkbxm.getString("remarks"));//20260811增加备注字段
+            //20260811增加备注字段
+            boDGM.set("REMARKS", fkbxm.getString("remarks"));
 
 
             //String contract_apply_id = checkRequired(fkbxm, "contract_apply_id", "合同申请ID");
@@ -656,12 +655,16 @@ public class BpmSyncApiDeclare {
                             byte[] byteArray = new sun.misc.BASE64Decoder().decodeBuffer(fileStream);
                             // 2. 组装DC参数
                             JSONObject groupValue = new JSONObject();
-                            groupValue.put("processInstId", processInstance.getId());      // BPM会自动赋值
+                            // BPM会自动赋值
+                            groupValue.put("processInstId", processInstance.getId());
                             groupValue.put("taskInstId", processInstance.getStartTaskInstId());
-                            groupValue.put("boId", boDGM.getId());     // 主单据ID
+                            // 主单据ID
+                            groupValue.put("boId", boDGM.getId());
                             groupValue.put("formFileId", "");
-                            groupValue.put("boDefId", "278c1174-6409-470a-a216-e55ed9d31dfa"); // 主单据模型ID
-                            groupValue.put("boItemName", "ATTACHMENT_NAME"); // ←你的附件字段
+                            // 主单据模型ID
+                            groupValue.put("boDefId", "278c1174-6409-470a-a216-e55ed9d31dfa");
+                            // ←你的附件字段
+                            groupValue.put("boItemName", "ATTACHMENT_NAME");
                             groupValue.put("remark", "旅途管家附件");
 
                             // 3. DC上下文
@@ -673,10 +676,8 @@ public class BpmSyncApiDeclare {
                                     "ATTACHMENT_NAME",  // ←你的附件字段
                                     fileName
                             );
-
                             // 4. 上传附件
                             boolean r = SDK.getDCAPI().write(new ByteArrayInputStream(byteArray), dc);
-
                         } catch (Exception e) {
                             return error("附件上传失败：" + e.getMessage());
                         }
@@ -820,7 +821,6 @@ public class BpmSyncApiDeclare {
                 }
             }
         } else {
-
             //收款账号
             String COLLECTION_ACCOUNT = boFkbx.getString("COLLECTION_ACCOUNT");
             if (COLLECTION_ACCOUNT == null || COLLECTION_ACCOUNT.isEmpty()) {
@@ -913,7 +913,6 @@ public class BpmSyncApiDeclare {
         if (sate.equals("0")) {
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
-
 
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
@@ -1193,9 +1192,7 @@ public class BpmSyncApiDeclare {
     }
 
     // ====================== 【万能统一入口】验签 + 分页 + 查询 ======================
-    private String execute(Map<String, Object> args,
-                           String tableName, String whereCondition, String selectFields
-    ) {
+    private String execute(Map<String, Object> args, String tableName, String whereCondition, String selectFields) {
         try {
             String startTime = args.get("startTime") != null ? args.get("startTime").toString() : null;
             String stopTime = args.get("stopTime") != null ? args.get("stopTime").toString() : null;
@@ -1216,11 +1213,9 @@ public class BpmSyncApiDeclare {
             if (pageNum > 100000) pageNum = 100000;
             int startRow = (pageNum - 1) * pageSizeInt;
             int endRow = pageNum * pageSizeInt;
-
             // 3. 拼接WHERE条件（重点：时间为空就不拼！）
             StringBuilder sqlWhere = new StringBuilder();
             sqlWhere.append(" WHERE ").append(whereCondition);
-
             if ("BpmSyncApi.queryHTInfo".equals(cmd)) {
                 if (fkdw != null) {
                     sqlWhere.append("AND  spd.rev_comp_pk = '").append(escapeSqlLiteral(fkdw)).append("'");
@@ -1233,9 +1228,8 @@ public class BpmSyncApiDeclare {
                     sqlWhere.append(" AND qsf.CUST_CODE IS NOT NULL ");
                 }
             }
-
             // 只有 startTime 不为空才拼接时间范围
-            List<Object> params = new ArrayList<>();
+            List<Object> params = new ArrayList<>(4);
             if (startTime != null && !startTime.isEmpty() && stopTime != null && !stopTime.isEmpty()) {
                 sqlWhere.append(" AND ( (a.createdate >= to_date(?,'YYYY-MM-DD HH24:MI:SS') AND a.createdate <= to_date(?,'YYYY-MM-DD HH24:MI:SS')) ");
                 sqlWhere.append(" OR (a.updatedate >= to_date(?,'YYYY-MM-DD HH24:MI:SS') AND a.updatedate <= to_date(?,'YYYY-MM-DD HH24:MI:SS')) )");
@@ -1244,12 +1238,10 @@ public class BpmSyncApiDeclare {
                 params.add(startTime);
                 params.add(stopTime);
             }
-
             // 4. 统计总数
             String countSql = "SELECT COUNT(*) FROM " + tableName + sqlWhere;
             int total = DBSql.getInt(countSql, params.toArray());
             log.info("旅途管家查询接口countSql-----{}", countSql);
-
             // 5. 分页SQL
             String pageSql = "SELECT * FROM (" +
                     "   SELECT t.*, ROWNUM rn FROM (" +
@@ -1263,18 +1255,15 @@ public class BpmSyncApiDeclare {
             log.info("旅途管家查询接口pageSql-----{}", pageSql);
             params.add(endRow);
             params.add(startRow);
-
             // 6. 查询
             List<RowMap> list = DBSql.getMaps(pageSql, params.toArray());
-
             // 7. 返回
-            Map<String, Object> data = new HashMap<>();
+            Map<String, Object> data = new HashMap<>(4);
             data.put("pageIndex", pageNum);
             data.put("pageSize", pageSizeInt);
             data.put("total", total);
             data.put("list", list);
             return success(data);
-
         } catch (Exception e) {
             return error("系统异常：" + e.getMessage());
         }
@@ -1326,16 +1315,13 @@ public class BpmSyncApiDeclare {
         params.put("timestamp", timestamp);
         putIfNotNull(params, "sig_method", sigMethod);
         putIfNotNull(params, "format", format);
-
         // 生成签名并对比
         String localSig = ApiUtils.makeSig(params, PARTNER_SECRET, null);
         return localSig.equals(sig) ? "true" : error("签名校验失败");
     }
 
     private int parsePositiveInt(String value, int defaultValue) {
-        if (value == null || value.trim().isEmpty()) {
-            return defaultValue;
-        }
+        if (value == null || value.trim().isEmpty()) return defaultValue;
         try {
             int parsed = Integer.parseInt(value.trim());
             return parsed > 0 ? parsed : defaultValue;
@@ -1379,7 +1365,7 @@ public class BpmSyncApiDeclare {
     }
 
     private String error(String msg) {
-        Map<String, Object> res = new HashMap<>();
+        Map<String, Object> res = new HashMap<>(6);
         res.put("code", "-1");
         res.put("message", msg);
         res.put("total", 0);

@@ -1,7 +1,9 @@
 package com.awspaas.user.apps.tjapmgt.event;
 
 import java.math.BigDecimal;
+
 import com.awspaas.user.apps.tjapmgt.util.baseUtil;
+
 import java.util.List;
 
 import com.actionsoft.bpms.bo.engine.BO;
@@ -13,9 +15,9 @@ import com.actionsoft.bpms.util.DBSql;
 import com.actionsoft.bpms.util.UtilString;
 import com.actionsoft.exception.BPMNError;
 import com.actionsoft.sdk.local.SDK;
-import com.actionsoft.sdk.local.api.BOQueryAPI;
 
 public class dgApplyFormCompleteValidateT extends InterruptListener implements InterruptListenerInterface {
+
     @Override
     public String getDescription() {
         return "对公付款申请经办人提交时，进行流程表单办理前校验";
@@ -34,19 +36,15 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
     @Override
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
 
-
         BO boFkbx = ctx.getBO("BO_EU_APMGT_DGM");
-        if (boFkbx == null) {
-            return true;
-        }
-
+        if (boFkbx == null) return true;
 
         //经办人部门全路径 
         String OPERATOR_DEPARTMENT = boFkbx.getString("OPERATOR_DEPARTMENT");
         //付款单位pk
         String PAYMENT_UNIT_PK = boFkbx.getString("PAYMENT_UNIT_PK");
-//        //付款单位
-//        String PAYMENT_UNIT = boFkbx.getString("PAYMENT_UNIT");
+        //付款单位
+        // String PAYMENT_UNIT = boFkbx.getString("PAYMENT_UNIT");
         //合同号
         String CONTRACT_NUMBER = boFkbx.getString("CONTRACT_NUMBER");
 
@@ -61,7 +59,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
         }
         String sqljy = "select count(*) from BO_TJ_TJFRDW_DA  where  UNIFIED_CD='" + PAYMENT_UNIT_PK + "' ";
 
-        if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.indexOf("企服总部") > -1 || OPERATOR_DEPARTMENT.indexOf("平台集团") > -1 || OPERATOR_DEPARTMENT.indexOf("网科集团") > -1)) {
+        if (OPERATOR_DEPARTMENT != null && (OPERATOR_DEPARTMENT.contains("企服总部") || OPERATOR_DEPARTMENT.contains("平台集团") || OPERATOR_DEPARTMENT.contains("网科集团"))) {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM ='企服总部' or JTNM ='平台集团'  or JTNM ='网科集团'  or JTNM ='开发集团' or JTNM ='孵化集团' )";
         } else {
             sqljy = sqljy + " and UNIFIED_CD in (select UNIFIED_CD  from  BO_TJ_TJFRDW_DA  where JTNM <>'企服总部' and JTNM <>'平台集团'  and JTNM <>'网科集团' and  JTNM <>'开发集团' and JTNM <>'孵化集团'  )";
@@ -71,7 +69,6 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
         if ("0".equals(sate)) {
             throw new BPMNError("当前经办人无该法人单位使用权限！");
         }
-
 
         //获取对公付款主表合同单ID
         String strHtsqId = boFkbx.getString("CONTRACT_APPLY_ID");
@@ -86,74 +83,75 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
         //合同单号
         String strHtbh = boFkbx.getString("CONTRACT_NUMBER");
         if (!UtilString.isEmpty(strHtsqId)) {
-        //根据合同ID获取合同申请表
-        boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
-
-        if (boHtsq != null) {
-            IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
-            state = "1";
-        } else {
-            boHtsq = (BO) ((BOQueryAPI) SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", strHtsqId)).detail();
+            //根据合同ID获取合同申请表
+            boHtsq = SDK.getBOAPI().query("BO_TJ_HTSQJL").addQuery("ID=", strHtsqId).detail();
             if (boHtsq != null) {
                 IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
-                state = "0";
+                state = "1";
+            } else {
+                boHtsq = (SDK.getBOAPI().query("BO_EU_TJHTGLP_SPD").addQuery("ID=", strHtsqId)).detail();
+                if (boHtsq != null) {
+                    IS_KAIKOU = boHtsq.getString("IS_KAIKOU");
+                    state = "0";
+                }
             }
-        }
-        if (boHtsq == null) {
-            throw new BPMNError("关联合同不存在，请重新关联后提交！");
-        }
-
-        String bindid = boHtsq.getString("BINDID");
-        String REV_COMP_PK = boHtsq.getString("REV_COMP_PK");
-
-
-        if ("0".equals(state)) {
-
-            String sqlCUST_CODE = DBSql.getString("select count(*)  from   BO_EU_TJHTGLS_QSF  where  bindid='" + bindid + "'  and  CUST_CODE='" + PAYMENT_UNIT_PK + "'");
-            if (!REV_COMP_PK.equals(PAYMENT_UNIT_PK) && "0".equals(sqlCUST_CODE)) {
-                throw new BPMNError("付款单位与合同签署方不符！");
+            if (boHtsq == null) {
+                throw new BPMNError("关联合同不存在，请重新关联后提交！");
             }
-        }
 
-        if (!"冲销".equals(strJslx) && "0".equals(state)) {
-            //收款单位
-            String PAYEE_PK = boFkbx.getString("PAYEE_PK");
-            String sqlPAYEE = "select  COUNT(*)  from  BO_EU_TJHTGLS_ZFP  where PAYEE_PK='" + PAYEE_PK + "'  and bindid='" + boHtsq.getString("BINDID") + "'";
-            String stateo = DBSql.getString(sqlPAYEE);
-            if ("0".equals(stateo)) {
-                throw new BPMNError("PayeeError", "收款单位与合同资金计划收款单位不符！");
+            String bindid = boHtsq.getString("BINDID");
+            String REV_COMP_PK = boHtsq.getString("REV_COMP_PK");
+
+            if ("0".equals(state)) {
+                String sqlCUST_CODE = DBSql.getString("select count(*) from BO_EU_TJHTGLS_QSF where bindid='" + bindid + "' and CUST_CODE='" + PAYMENT_UNIT_PK + "'");
+                if (!REV_COMP_PK.equals(PAYMENT_UNIT_PK) && "0".equals(sqlCUST_CODE)) {
+                    throw new BPMNError("付款单位与合同签署方不符！");
+                }
             }
-        }
+
+            if (!"冲销".equals(strJslx) && "0".equals(state)) {
+                //收款单位
+                String PAYEE_PK = boFkbx.getString("PAYEE_PK");
+                String sqlPAYEE = "select  COUNT(*)  from  BO_EU_TJHTGLS_ZFP  where PAYEE_PK='" + PAYEE_PK + "'  and bindid='" + boHtsq.getString("BINDID") + "'";
+                String stateo = DBSql.getString(sqlPAYEE);
+                if ("0".equals(stateo)) {
+                    throw new BPMNError("PayeeError", "收款单位与合同资金计划收款单位不符！");
+                }
+            }
         }
 
         if (!UtilString.isEmpty(boFkbx.get("REMARKS"))) {
             String strSy = boFkbx.getString("REMARKS");
             String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
-            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql, new Object[]{});
-            String strMgzfMsg = "";
+            List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql);
+            StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
-                if (strSy.indexOf(strMgzf) != -1) {
-                    strMgzfMsg = strMgzfMsg + strMgzf;
-                    strMgzfMsg = strMgzfMsg + "、";
+                if (strSy.contains(strMgzf)) {
+                    strMgzfMsg.append(strMgzf);
+                    strMgzfMsg.append("、");
                 }
             }
             if (strMgzfMsg.length() > 0) {
-                strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                strMgzfMsg = "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg);
+                strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                strMgzfMsg = new StringBuilder("备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg.toString());
             }
         }
 
         if ("1".equals(boFkbx.get("YGGZJF"))) {
             String strYgbh = boFkbx.getString("OPERATOR_NO");
             String strGzjfSql = "select * from BO_EU_RYFL_EDSY where EDSY_FLD2='" + strYgbh + "'";
-            RowMap rmGzjf = DBSql.getMap(strGzjfSql, new Object[]{});
+            RowMap rmGzjf = DBSql.getMap(strGzjfSql);
             if (rmGzjf != null) {
-                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT")); // 付款金额合计
-                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3")); // 发放额度
-                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4")); // 占用额度
-                BigDecimal bdKyed = bdFfed.subtract(bdZyed); // 可用额度
+                // 付款金额合计
+                BigDecimal bdSqed = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT"));
+                // 发放额度
+                BigDecimal bdFfed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD3"));
+                // 占用额度
+                BigDecimal bdZyed = baseUtil.safeDecimal(rmGzjf.getString("EDSY_FLD4"));
+                // 可用额度
+                BigDecimal bdKyed = bdFfed.subtract(bdZyed);
 
 
                 double TOTAL_PAYMENT = baseUtil.safeDecimal(boFkbx.getString("TOTAL_PAYMENT")).doubleValue();// 付款金额合计
@@ -193,8 +191,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                             " GROUP BY M.CONTRACT_NUMBER )";
                     String strJehj = DBSql.getString(strJehjSql);
 
-                    BigDecimal bdFkmx = new BigDecimal("0");
-                    System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:" + strJehj);
+                    BigDecimal bdFkmx;
                     if (strJehj == null || strJehj.isEmpty()) {
                         bdFkmx = new BigDecimal("0");
                     } else {
@@ -221,7 +218,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
         }
 
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
-        if (lsYgBx.size() > 0) {
+        if (!lsYgBx.isEmpty()) {
             String strFkdwPk = boFkbx.getString("PAYMENT_UNIT_PK");
             for (BO boYgBx : lsYgBx) {
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
@@ -240,7 +237,7 @@ public class dgApplyFormCompleteValidateT extends InterruptListener implements I
                 throw new BPMNError("dgApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
             } else {
                 List<BO> lsDgFkmx = ctx.getBOQuery("BO_EU_APMGT_DGPD").list();
-                if (lsDgFkmx.size() > 0) {
+                if (!lsDgFkmx.isEmpty()) {
                     throw new BPMNError("dgApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");
                 }
             }

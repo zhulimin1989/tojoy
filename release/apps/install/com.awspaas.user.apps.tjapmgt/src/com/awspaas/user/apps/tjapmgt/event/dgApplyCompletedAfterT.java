@@ -2,6 +2,7 @@ package com.awspaas.user.apps.tjapmgt.event;
 
 import java.util.Date;
 import java.util.List;
+
 import org.apache.commons.lang.StringUtils;
 import com.actionsoft.bpms.bo.engine.BO;
 import com.actionsoft.bpms.bpmn.engine.core.delegate.ProcessExecutionContext;
@@ -52,16 +53,12 @@ public class dgApplyCompletedAfterT extends ExecuteListener {
                     // 插入回调消息表 → 状态=待发送
                     SDK.getBOAPI().createDataBO("BO_EU_CALLBACK_RECORD", callbackBO, null);
                 }
-
             }
             // 旅途管家单据状态回调：流程结束后插入到回调记录表中end
-
-            //新旧数据实行分来处理
-
+            // 新旧数据实行分来处理
             String PAYMENT_TYPE = boFkbxM.getString("PAYMENT_TYPE");
             if (PAYMENT_TYPE.equals("2")) {
-                DBSql.update("update  BO_EU_APMGT_DGM  set  PAYMENT_DATE=SYSDATE  where  bindid='" + BINDID + "' ");
-
+                DBSql.update("UPDATE BO_EU_APMGT_DGM SET PAYMENT_DATE=SYSDATE WHERE BINDID='" + BINDID + "' ");
             }
             //=========旧数据处理
 
@@ -248,7 +245,6 @@ public class dgApplyCompletedAfterT extends ExecuteListener {
         //准备回写执行数
         JBDateUP(boFkbxM != null ? boFkbxM.getString("DOCUMENT_NUMBER") : "");
     }
-
 
     public void JBDateUP(String h) {
         //流程补偿事件：付款类型为冲销时，将当前单据对应的付款台账记录置为负数（使用ABS保证幂等）

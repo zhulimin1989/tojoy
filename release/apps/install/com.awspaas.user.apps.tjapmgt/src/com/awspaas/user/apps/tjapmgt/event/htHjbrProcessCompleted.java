@@ -47,7 +47,6 @@ public class htHjbrProcessCompleted extends ExecuteListener {
             String updSql3 = "UPDATE BO_EU_TJHTGLP_SPD SET OPERATOR='" + strXsqr + "',RESP_DEPT='" + strXsqrDep
                     + "' WHERE MA_CON_NO='" + strConno + "'";
             DBSql.update(updSql3);
-
         }
     }
 

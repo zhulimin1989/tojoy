@@ -102,7 +102,6 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
                     throw new BPMNError("dgApplyFormCompleteValidate02", "付款金额合计超过合同总金额，请确认并修改后再提交！");
                 }
             }
-
         }
 
         List<BO> lsYgBx = ctx.getBOQuery("BO_EU_APMGT_DGRD").list();
@@ -113,14 +112,12 @@ public class dgApplyFormCompleteValidateZD extends InterruptListener implements 
                 String strHsbmNm = boYgBx.getString("ACCOUNT_DEPARTMENT");
                 String strHsbmPk = boYgBx.getString("ACCOUNT_DEPARTMENT_PK");
                 String strHsbmCkSql = "select COUNT(UNIFIED_CD) AS BM_CNT from BO_TJ_TJFRBM_DA where CLOSED=0 and UNIFIED_CD='" + strHsbmPk + "' and PK_ORG='" + strFkdwPk + "'";
-
                 int iCkCnt = DBSql.getInt(strHsbmCkSql, "BM_CNT");
                 if (iCkCnt == 0) {
                     throw new BPMNError("dgApplyFormCompleteValidate03", "核算部门" + strHsbmNm + "与付款单位不匹配，请修改后再提交！");
                 }
             }
         }
-
         if ("冲销".equals(strJslx)) {
             if (!UtilString.isEmpty(boFkbx.get("PAYMENT_TYPE"))) {
                 throw new BPMNError("dgApplyFormCompleteValidate04", "冲销的场合请删除付款信息再提交！");

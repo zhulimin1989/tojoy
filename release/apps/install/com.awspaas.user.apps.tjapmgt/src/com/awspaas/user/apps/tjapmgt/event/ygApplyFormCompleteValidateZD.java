@@ -32,10 +32,7 @@ public class ygApplyFormCompleteValidateZD extends InterruptListener implements 
     public boolean execute(ProcessExecutionContext ctx) throws Exception {
         String strNodeId = ctx.getTaskInstance().getActivityDefId();
         BO boFkbx = ctx.getBO("BO_EU_APMGT_YGM");
-        if (boFkbx == null) {
-            return true;
-        }
-
+        if (boFkbx == null) return true;
         //经办人部门全路径
         String OPERATOR_DEPARTMENT = boFkbx.getString("OPERATOR_DEPARTMENT");
         //付款单位pk

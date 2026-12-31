@@ -42,18 +42,18 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
             String strSy = boFkbx.getString("REMARKS");
             String strMgzfSql = "select MINGANWZ from BO_TJ_MINGANWZ_DA where CLOSED=0";
             List<RowMap> lsMgzf = DBSql.getMaps(strMgzfSql);
-            String strMgzfMsg = "";
+            StringBuilder strMgzfMsg = new StringBuilder();
             for (RowMap rmMgzf : lsMgzf) {
                 String strMgzf = rmMgzf.getString("MINGANWZ");
                 if (strMgzf != null && strSy.contains(strMgzf)) {
-                    strMgzfMsg = strMgzfMsg + strMgzf;
-                    strMgzfMsg = strMgzfMsg + "、";
+                    strMgzfMsg.append(strMgzf);
+                    strMgzfMsg.append("、");
                 }
             }
-            if (!strMgzfMsg.isEmpty()) {
-                strMgzfMsg = strMgzfMsg.substring(0, strMgzfMsg.length() - 1);
-                strMgzfMsg = "备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！";
-                throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg);
+            if (strMgzfMsg.length() > 0) {
+                strMgzfMsg = new StringBuilder(strMgzfMsg.substring(0, strMgzfMsg.length() - 1));
+                strMgzfMsg = new StringBuilder("备注字段包含“" + strMgzfMsg + "”等敏感文字，删除后再提交！");
+                throw new BPMNError("dgApplyFormCompleteValidate01", strMgzfMsg.toString());
             }
         }
 
@@ -91,9 +91,6 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                         " AND M.CONTRACT_NUMBER = '" + strHtbh + "'" +
                         " GROUP BY M.CONTRACT_NUMBER )";
                 String strJehj = DBSql.getString(strJehjSql);
-
-                System.out.println("com.awspaas.user.apps.tjapmgt.event.dgApplyFormCompleteValidate_strJehj:" + strJehj);
-
                 if (strJehj != null && !strJehj.isEmpty()) {
                     BigDecimal bdFkmx = baseUtil.safeDecimal(strJehj);
                     if (bdHtamt.compareTo(bdFkmx) < 0) {
@@ -128,7 +125,6 @@ public class dgApplyFormCompleteValidate extends InterruptListener implements In
                 }
             }
         }
-
         return true;
     }
 }

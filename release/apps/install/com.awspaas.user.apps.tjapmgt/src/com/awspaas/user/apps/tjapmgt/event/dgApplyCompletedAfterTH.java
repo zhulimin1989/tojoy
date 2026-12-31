@@ -39,7 +39,7 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
             //新旧数据实行分来处理
             //=========旧数据处理
             //获取对公付款主表信息
-//      BO boFkbxM = ctx.getBO("BO_EU_APMGT_DGM");
+            // BO boFkbxM = ctx.getBO("BO_EU_APMGT_DGM");
             //统计付款记录 单据编号数量
             String strDjSql = "select COUNT(DJBH) AS DJCNT from BO_TJ_SJFKJL where DJBH='" + boFkbxM.getString("DOCUMENT_NUMBER") + "'";
 
@@ -528,9 +528,7 @@ public class dgApplyCompletedAfterTH extends ExecuteListener {
 //    
     }
 
-
     public void JBDateUP(String h) throws JobExecutionException {
-
         //流程补偿事件：仅将当前单据（或未指定单据时的全部历史冲销单据）付款台账金额置为负数，ABS保证幂等
         if (StringUtil.isNotEmpty(h)) {
             DBSql.update("UPDATE BO_EU_TJHTGLS_ZFR SET FKJEHJ=-ABS(FKJEHJ) WHERE DJBH=? AND FKJEHJ>0 " +
