@@ -27,7 +27,7 @@ public final class V3AccountDeptPKValidate {
      */
     public static Result validateLeaf(ORGAPI orgAPI, List<String> accountDepartmentPks) {
         Result result = new Result();
-        List<String> pkList = normalize(accountDepartmentPks);
+        List<String> pkList = filterLegacyDeptCodes(normalize(accountDepartmentPks));
         if (pkList.isEmpty()) {
             result.valid = true;
             result.message = "";
@@ -60,6 +60,30 @@ public final class V3AccountDeptPKValidate {
             result.message = buildMessage(result);
         }
         return result;
+    }
+
+    /**
+     * 兼容旧核算部门编码（如 0400104_0103）：旧编码带下划线，不是 BPM 部门ID，跳过末级部门校验。
+     */
+    private static List<String> filterLegacyDeptCodes(List<String> pkList) {
+        if (pkList == null || pkList.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<String> result = new ArrayList<>();
+        for (String pk : pkList) {
+            if (isLegacyDeptCode(pk)) {
+                continue;
+            }
+            result.add(pk);
+        }
+        return result;
+    }
+
+    /**
+     * 判断是否为旧核算部门编码（带下划线，如 0400104_0103）。
+     */
+    public static boolean isLegacyDeptCode(String pk) {
+        return pk != null && pk.indexOf('_') >= 0;
     }
 
     /**
